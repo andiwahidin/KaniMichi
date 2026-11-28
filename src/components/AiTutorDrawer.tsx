@@ -1,6 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bot,
+  Check,
+  RefreshCw,
   Send,
   SlidersHorizontal,
   Sparkles,
@@ -12,12 +14,16 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
+  AiApiError,
   askAiTutor,
   buildLearnerContext,
+  fetchAiAccountStatus,
   resolveAiTutorProfile,
+  saveAiAgentProfile,
+  subscribeAiUsageUpdated,
   type AiTutorMessage,
 } from '../lib/aiTutor';
-import type { AiCoachingStyle } from '../types/curriculum';
+import type { AiAccountStatus, AiCoachingStyle } from '../types/curriculum';
 import { speakText, stopSpeech } from '../utils/audio';
 
 export const OPEN_AI_TUTOR_EVENT = 'leksika:open-ai-tutor';
@@ -174,6 +180,10 @@ export const AiTutorDrawer: React.FC = () => {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [accountStatus, setAccountStatus] = useState<AiAccountStatus | null>(null);
+  const [statusLoading, setStatusLoading] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [profileSavedOk, setProfileSavedOk] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const messages: AiTutorMessage[] = state.aiTutorHistory ?? [];
@@ -186,6 +196,38 @@ export const AiTutorDrawer: React.FC = () => {
     () => buildLearnerContext(state, dataset, userProfile),
     [state, dataset, userProfile]
   );
+
+  const refreshAccountStatus = useCallback(async () => {
+    setStatusLoading(true);
+    try {
+      const status = await fetchAiAccountStatus();
+      setAccountStatus(status);
+      if (status.agentProfile) {
+        updateSettings({
+          aiTutorProfile: {
+            ...resolveAiTutorProfile(state.settings.aiTutorProfile),
+            ...status.agentProfile,
+          },
+        });
+      }
+    } catch {
+      // Keep last known status silently
+    } finally {
+      setStatusLoading(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cloudUser?.id]);
+
+  useEffect(() => {
+    if (!open) return;
+    void refreshAccountStatus();
+  }, [open, cloudUser?.id, refreshAccountStatus]);
+
+  useEffect(() => {
+    return subscribeAiUsageUpdated((usageToday) => {
+      setAccountStatus((prev) => (prev ? { ...prev, usageToday } : prev));
+    });
+  }, []);
 
   useEffect(() => {
     setTutorLang(activeLanguage);
@@ -217,7 +259,17 @@ export const AiTutorDrawer: React.FC = () => {
         ...nextMessages,
         { role: 'assistant', content: res.reply, createdAt: Date.now() },
       ]);
+      if (res.usageToday) {
+        setAccountStatus((prev) =>
+          prev ? { ...prev, isLinked: true, usageToday: res.usageToday! } : prev
+        );
+      }
     } catch (err) {
+      if (err instanceof AiApiError && err.code === 'ACCOUNT_AI_NOT_LINKED') {
+        setAccountStatus((prev) =>
+          prev ? { ...prev, isLinked: false, reason: err.message } : prev
+        );
+      }
       setError(err instanceof Error ? err.message : 'Gagal menghubungi Tutor AI.');
     } finally {
       setLoading(false);
@@ -256,9 +308,34 @@ export const AiTutorDrawer: React.FC = () => {
         ...partial,
       },
     });
+    setProfileSavedOk(false);
+  };
+
+  const handleSaveProfileToCloud = async () => {
+    if (!cloudUser) {
+      setProfileSavedOk(true);
+      window.setTimeout(() => setProfileSavedOk(false), 2200);
+      return;
+    }
+    setSavingProfile(true);
+    try {
+      const res = await saveAiAgentProfile(aiProfile);
+      updateSettings({ aiTutorProfile: res.agentProfile });
+      setProfileSavedOk(true);
+      window.setTimeout(() => setProfileSavedOk(false), 2200);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menyimpan profil AI Agent.');
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   if (!open) return null;
+
+  const isAccountLinked = Boolean(cloudUser && accountStatus?.isLinked);
+  const canSendAi = Boolean(cloudUser && (accountStatus === null || accountStatus.isLinked));
+  const usageToday = accountStatus?.usageToday;
+  const displayMentorName = aiProfile.mentorName?.trim() || 'Tutor AI Pribadi';
 
   const starters = QUICK_PROMPTS[tutorLang] ?? QUICK_PROMPTS.all;
   const ttsLocale =
@@ -287,78 +364,155 @@ export const AiTutorDrawer: React.FC = () => {
         className="w-full max-w-lg bg-white dark:bg-[#161A22] border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col h-full"
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-lg bg-[#0284C7] text-white flex items-center justify-center shrink-0">
-              <Bot className="w-5 h-5" />
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-lg bg-[#0284C7] text-white flex items-center justify-center shrink-0">
+                <Bot className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-display text-base font-bold text-slate-900 dark:text-white truncate">
+                  {displayMentorName}
+                </h2>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  {cloudUser
+                    ? `Akun ${userProfile?.displayName || cloudUser.email}`
+                    : 'Masuk akun untuk mengaktifkan AI Agent pribadi'}
+                </p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <h2 className="font-display text-base font-bold text-slate-900 dark:text-white truncate">
-                Tutor AI Pribadi
-              </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                {cloudUser
-                  ? `Tersinkron ke akun ${userProfile?.displayName || cloudUser.email}`
-                  : 'Aktif otomatis tanpa pengaturan kode · Bahasa Indonesia'}
-              </p>
-            </div>
-          </div>
 
-          <div className="flex items-center gap-1 shrink-0">
-            <button
-              type="button"
-              onClick={() => setShowPrefs((v) => !v)}
-              title="Atur gaya mengajar & target ujian"
-              className={`p-2 rounded-lg transition-colors cursor-pointer ${
-                showPrefs
-                  ? 'bg-[#0284C7]/10 text-[#0284C7] dark:text-sky-400'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              <SlidersHorizontal className="w-4 h-4" />
-            </button>
-            {messages.length > 0 && (
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => void refreshAccountStatus()}
+                disabled={statusLoading}
+                title="Periksa ulang status AI akun"
+                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer disabled:opacity-40"
+              >
+                <RefreshCw className={`w-4 h-4 ${statusLoading ? 'animate-spin' : ''}`} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowPrefs((v) => !v)}
+                title="Atur profil AI Agent & instruksi khusus"
+                className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                  showPrefs
+                    ? 'bg-[#0284C7]/10 text-[#0284C7] dark:text-sky-400'
+                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <SlidersHorizontal className="w-4 h-4" />
+              </button>
+              {messages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateAiTutorHistory([]);
+                    setError(null);
+                  }}
+                  title="Bersihkan percakapan"
+                  className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {
-                  updateAiTutorHistory([]);
-                  setError(null);
+                  stopSpeech();
+                  setOpen(false);
                 }}
-                title="Bersihkan percakapan"
+                aria-label="Tutup Tutor AI"
                 className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
-                <Trash2 className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                stopSpeech();
-                setOpen(false);
-              }}
-              aria-label="Tutup Tutor AI"
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            </div>
           </div>
+
+          {/* Clean unboxed read-only status & daily usage bar (no pills) */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-600 dark:text-slate-400">
+            <span
+              className={
+                !cloudUser
+                  ? 'font-semibold text-slate-500 dark:text-slate-400'
+                  : isAccountLinked
+                  ? 'font-semibold text-emerald-700 dark:text-emerald-400'
+                  : 'font-semibold text-amber-700 dark:text-amber-400'
+              }
+            >
+              {!cloudUser
+                ? 'Belum Masuk Akun'
+                : statusLoading && !accountStatus
+                ? 'Memeriksa Koneksi AI Akun...'
+                : isAccountLinked
+                ? `${accountStatus?.keyLabel || 'AI Akun Pribadi'} Aktif`
+                : 'Koneksi AI Akun Belum Tertaut'}
+            </span>
+            {cloudUser && usageToday && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono-num">
+                  Aktivitas Hari Ini: {usageToday.totalCount} sesi
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>Akses Tanpa Batas</span>
+              </>
+            )}
+          </div>
+          {cloudUser && usageToday && usageToday.totalCount > 0 && (
+            <div className="text-[11px] font-mono-num text-slate-500 dark:text-slate-400">
+              Chat {usageToday.tutorCount} · Writing {usageToday.writingCount} · Speaking{' '}
+              {usageToday.speakingCount} · Penjelas {usageToday.explainCount}
+            </div>
+          )}
         </div>
 
-        {/* Collapsible Zero-Code Per-Account AI Personalization Panel */}
+        {/* Collapsible Per-Account AI Personalization Panel */}
         {showPrefs && (
           <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 space-y-3.5 text-xs">
             <div className="flex items-center justify-between gap-2">
               <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                 <Target className="w-3.5 h-3.5 text-[#0284C7]" />
-                Pengaturan Tutor Pribadi (Tanpa Kode)
+                Profil AI Agent Pribadi
               </div>
-              <button
-                type="button"
-                onClick={() => setShowPrefs(false)}
-                className="text-[11px] font-semibold text-[#0284C7] hover:underline cursor-pointer"
-              >
-                Selesai
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={savingProfile}
+                  onClick={() => void handleSaveProfileToCloud()}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0284C7] hover:bg-[#0369A1] text-white text-[11px] font-semibold cursor-pointer disabled:opacity-50"
+                >
+                  {profileSavedOk && <Check className="w-3 h-3" />}
+                  {savingProfile
+                    ? 'Menyimpan...'
+                    : profileSavedOk
+                    ? 'Tersimpan'
+                    : 'Simpan Profil'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowPrefs(false)}
+                  className="text-[11px] font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                Nama Panggilan Mentor AI
+              </label>
+              <input
+                type="text"
+                value={aiProfile.mentorName ?? ''}
+                onChange={(e) => updateAiProfile({ mentorName: e.target.value })}
+                placeholder="Contoh: Sensei Leksika / Mentor Pribadi"
+                maxLength={50}
+                className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F1115] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+              />
             </div>
 
             <div className="space-y-1.5">
@@ -407,6 +561,20 @@ export const AiTutorDrawer: React.FC = () => {
                   </button>
                 ))}
               </div>
+            </div>
+
+            <div className="space-y-1">
+              <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                Instruksi Kebiasaan Khusus Pribadi
+              </label>
+              <textarea
+                rows={2}
+                value={aiProfile.customInstructions ?? ''}
+                onChange={(e) => updateAiProfile({ customInstructions: e.target.value })}
+                placeholder="Contoh: Selalu tampilkan romaji di samping hiragana, dan koreksi partikel terlebih dahulu."
+                maxLength={400}
+                className="w-full resize-none px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F1115] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+              />
             </div>
 
             <div className="flex items-center justify-between gap-3 pt-1 border-t border-slate-200/80 dark:border-slate-800">
@@ -460,11 +628,11 @@ export const AiTutorDrawer: React.FC = () => {
           ))}
         </div>
 
-        {/* Account Sync Nudge for Guests */}
+        {/* Account Login Gate or Unlinked Account Read-Only Notice */}
         {isSupabaseEnabled && !cloudUser && (
-          <div className="px-5 py-2 border-b border-slate-100 dark:border-slate-800 bg-sky-50/60 dark:bg-sky-950/20 flex items-center justify-between gap-2 text-[11px]">
+          <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between gap-3 text-xs">
             <span className="text-slate-600 dark:text-slate-300">
-              Masuk akun agar riwayat Tutor AI &amp; gaya belajarmu ikut tersimpan di semua perangkat.
+              Masuk ke akun Anda untuk memakai AI Agent pribadi yang tertaut ke akun masing-masing.
             </span>
             <button
               type="button"
@@ -472,11 +640,21 @@ export const AiTutorDrawer: React.FC = () => {
                 setOpen(false);
                 openAuthModal();
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0284C7] text-white font-semibold whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0284C7] text-white font-semibold whitespace-nowrap cursor-pointer shrink-0"
             >
-              <UserCheck className="w-3 h-3" />
-              Masuk
+              <UserCheck className="w-3.5 h-3.5" />
+              Masuk Akun
             </button>
+          </div>
+        )}
+
+        {cloudUser && accountStatus && !accountStatus.isLinked && (
+          <div className="px-5 py-3 border-b border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/25 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+            <div className="font-semibold">Koneksi AI Akun Belum Tertaut</div>
+            <p className="text-[11px] leading-relaxed text-amber-800/90 dark:text-amber-300/90">
+              {accountStatus.reason ||
+                'Setiap akun menggunakan koneksi Gemini masing-masing. Hubungi Administrator untuk mengaktifkan tautan AI akun Anda melalui Supabase Dashboard.'}
+            </p>
           </div>
         )}
 
@@ -487,12 +665,12 @@ export const AiTutorDrawer: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0284C7] dark:text-sky-400">
                   <Sparkles className="w-3.5 h-3.5" />
-                  Halo{userProfile?.displayName ? `, ${userProfile.displayName}` : ''}! Tutor AI Pribadi Siap Membantu
+                  Halo{userProfile?.displayName ? `, ${userProfile.displayName}` : ''}! {displayMentorName} Siap Membantu
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Tutor AI sudah langsung aktif untuk akun Anda tanpa perlu pengaturan kode apa pun.
-                  Tanyakan arti kosakata, tata bahasa, bacaan Arab gundul, koreksi kalimat, atau
-                  minta latihan khusus sesuai kelemahan belajar Anda.
+                  AI Agent ini berjalan khusus menggunakan koneksi Gemini akun Anda sendiri tanpa
+                  batas kuota buatan. Tanyakan arti kosakata, tata bahasa, bacaan Arab gundul,
+                  koreksi kalimat, atau minta latihan sesuai kelemahan belajar Anda.
                 </p>
                 {aiProfile.targetGoal && (
                   <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-200 pt-1">
@@ -501,7 +679,7 @@ export const AiTutorDrawer: React.FC = () => {
                 )}
               </div>
 
-              {hasWeakItems && aiProfile.personalizeWithProgress && (
+              {hasWeakItems && aiProfile.personalizeWithProgress && canSendAi && (
                 <button
                   type="button"
                   onClick={() =>
@@ -597,6 +775,7 @@ export const AiTutorDrawer: React.FC = () => {
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            disabled={!canSendAi}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
@@ -604,12 +783,18 @@ export const AiTutorDrawer: React.FC = () => {
               }
             }}
             rows={2}
-            placeholder="Tulis pertanyaan, kalimat yang ingin dicek, atau soal yang belum dipahami..."
-            className="flex-1 resize-none rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+            placeholder={
+              !cloudUser
+                ? 'Masuk ke akun Anda terlebih dahulu untuk memulai sesi AI Agent pribadi...'
+                : !canSendAi
+                ? 'Koneksi AI akun belum tertaut — hubungi Administrator untuk mengaktifkan...'
+                : 'Tulis pertanyaan, kalimat yang ingin dicek, atau soal yang belum dipahami...'
+            }
+            className="flex-1 resize-none rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0284C7] disabled:opacity-60"
           />
           <button
             type="submit"
-            disabled={loading || !input.trim()}
+            disabled={loading || !input.trim() || !canSendAi}
             className="h-11 px-4 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer shrink-0"
           >
             <Send className="w-4 h-4" />

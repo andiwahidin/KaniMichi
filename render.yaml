@@ -1,0 +1,23 @@
+# Render Blueprint — Deploy Mandiri 1-Klik tanpa coding
+# Cukup hubungkan repo GitHub Anda ke https://dashboard.render.com -> New -> Blueprint
+services:
+  - type: web
+    name: leksika-selfhost
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:selfhost
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ENABLE_SELF_HOST_KEY_LINKING
+        value: "true"
+      - key: AI_CREDENTIAL_ENCRYPTION_KEY
+        generateValue: true
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

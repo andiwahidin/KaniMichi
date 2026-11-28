@@ -727,13 +727,26 @@ export async function adminCreateUser(params: {
     throw new Error('Sesi Administrator tidak valid. Silakan masuk ulang.');
   }
 
-  const res = await fetch('/api/admin/create-user', {
+  const explicitMode = (env.VITE_AI_GATEWAY_MODE || '').trim().toLowerCase();
+  const isGithubPages =
+    typeof window !== 'undefined' &&
+    (window.location.hostname.endsWith('.github.io') ||
+      window.location.protocol === 'capacitor:' ||
+      window.location.protocol === 'file:');
+  const useEdge = Boolean(supabaseUrl) && (explicitMode === 'edge' || isGithubPages);
+  const endpoint = useEdge ? `${supabaseUrl.replace(/\/+$/, '')}/functions/v1/ai-gateway` : '/api/admin/create-user';
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${accessToken}`,
+  };
+  if (useEdge && supabasePublicKey) {
+    headers.apikey = supabasePublicKey;
+  }
+
+  const res = await fetch(endpoint, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${accessToken}`,
-    },
-    body: JSON.stringify(params),
+    headers,
+    body: JSON.stringify(useEdge ? { action: 'admin-create-user', ...params } : params),
   });
 
   const data = (await res.json().catch(() => ({}))) as Partial<AdminCreateUserResponse> & {

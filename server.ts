@@ -1,11 +1,12 @@
 import 'dotenv/config';
+import crypto from 'crypto';
 import express, { type Request, type Response } from 'express';
 import fs from 'fs';
 import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,13 +14,7 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 
-function getAiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error(
-      'GEMINI_API_KEY belum terpasang di server. Silakan cek pengaturan Secrets di AI Studio.'
-    );
-  }
+function createAiClientFromKey(apiKey: string): GoogleGenAI {
   return new GoogleGenAI({
     apiKey,
     httpOptions: {
@@ -28,6 +23,490 @@ function getAiClient(): GoogleGenAI {
       },
     },
   });
+}
+
+function getAiClient(): GoogleGenAI {
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) {
+    throw new Error(
+      'GEMINI_API_KEY belum terpasang di server. Silakan cek pengaturan Secrets di AI Studio.'
+    );
+  }
+  return createAiClientFromKey(apiKey);
+}
+
+interface SupabaseServerConfig {
+  url: string;
+  publicKey: string;
+  serviceKey: string;
+}
+
+function getSupabaseServerConfig(): SupabaseServerConfig {
+  return {
+    url: (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').trim(),
+    publicKey: (
+      process.env.SUPABASE_PUBLISHABLE_KEY ||
+      process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+      process.env.VITE_SUPABASE_ANON_KEY ||
+      ''
+    ).trim(),
+    serviceKey: (
+      process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.supabase_service_role_key ||
+      ''
+    ).trim(),
+  };
+}
+
+function getSupabaseServiceClient(): SupabaseClient | null {
+  const cfg = getSupabaseServerConfig();
+  if (!cfg.url || !cfg.serviceKey) return null;
+  return createClient(cfg.url, cfg.serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+function extractBearerToken(req: Request): string {
+  const authHeader = String(req.headers.authorization || '');
+  return authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+}
+
+interface VerifiedUser {
+  id: string;
+  email: string;
+  role: 'user' | 'admin';
+  isSuspended: boolean;
+}
+
+async function verifySupabaseBearerUser(
+  req: Request
+): Promise<
+  | { ok: true; user: VerifiedUser; bearerToken: string }
+  | { ok: false; status: number; code: string; error: string }
+> {
+  const bearerToken = extractBearerToken(req);
+  if (!bearerToken) {
+    return {
+      ok: false,
+      status: 401,
+      code: 'AUTH_REQUIRED',
+      error: 'Silakan masuk ke akun Anda terlebih dahulu untuk menggunakan AI Agent pribadi.',
+    };
+  }
+
+  const cfg = getSupabaseServerConfig();
+  if (!cfg.url || (!cfg.publicKey && !cfg.serviceKey)) {
+    return {
+      ok: false,
+      status: 503,
+      code: 'SUPABASE_NOT_CONFIGURED',
+      error: 'Konfigurasi Supabase di server belum lengkap.',
+    };
+  }
+
+  const verifier = createClient(cfg.url, cfg.serviceKey || cfg.publicKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: cfg.serviceKey
+      ? undefined
+      : { headers: { Authorization: `Bearer ${bearerToken}` } },
+  });
+
+  const { data: authData, error: authErr } = await verifier.auth.getUser(bearerToken);
+  if (authErr || !authData?.user) {
+    return {
+      ok: false,
+      status: 401,
+      code: 'AUTH_INVALID',
+      error: 'Sesi akun Anda tidak valid atau telah kedaluwarsa. Silakan masuk ulang.',
+    };
+  }
+
+  let role: 'user' | 'admin' = 'user';
+  let isSuspended = false;
+  try {
+    const { data: prof } = await verifier
+      .from('profiles')
+      .select('role, is_suspended')
+      .eq('id', authData.user.id)
+      .maybeSingle();
+    if (prof) {
+      role = prof.role === 'admin' ? 'admin' : 'user';
+      isSuspended = Boolean(prof.is_suspended);
+    }
+  } catch {
+    // Ignore if profiles table is not yet initialized
+  }
+
+  if (isSuspended) {
+    return {
+      ok: false,
+      status: 403,
+      code: 'ACCOUNT_SUSPENDED',
+      error: 'Akun Anda sedang ditangguhkan oleh Administrator.',
+    };
+  }
+
+  return {
+    ok: true,
+    bearerToken,
+    user: {
+      id: authData.user.id,
+      email: authData.user.email || '',
+      role,
+      isSuspended,
+    },
+  };
+}
+
+function isMissingRelationError(err: { code?: string; message?: string } | null | undefined): boolean {
+  if (!err) return false;
+  const msg = (err.message || '').toLowerCase();
+  return (
+    err.code === '42P01' ||
+    err.code === 'PGRST205' ||
+    err.code === '42883' ||
+    msg.includes('does not exist') ||
+    msg.includes('could not find the table') ||
+    msg.includes('could not find the function')
+  );
+}
+
+function getEncryptionSecret(): string {
+  return (
+    process.env.AI_CREDENTIAL_ENCRYPTION_KEY ||
+    process.env.ai_credential_encryption_key ||
+    ''
+  ).trim();
+}
+
+function isSelfHostKeyLinkingEnabled(): boolean {
+  return (process.env.ENABLE_SELF_HOST_KEY_LINKING || '').trim().toLowerCase() === 'true';
+}
+
+function encryptAccountApiKey(plaintext: string): string | null {
+  const secret = getEncryptionSecret();
+  const clean = plaintext.trim();
+  if (!secret || !clean) return null;
+  const keyBuf = crypto.createHash('sha256').update(secret).digest();
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', keyBuf, iv);
+  const encrypted = Buffer.concat([cipher.update(clean, 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `v1:${iv.toString('base64')}:${tag.toString('base64')}:${encrypted.toString('base64')}`;
+}
+
+function decryptAccountApiKey(rawEncrypted: string): string | null {
+  const secret = getEncryptionSecret();
+  if (!secret || !rawEncrypted.startsWith('v1:')) return null;
+  try {
+    const parts = rawEncrypted.split(':');
+    if (parts.length !== 4) return null;
+    const keyBuf = crypto.createHash('sha256').update(secret).digest();
+    const iv = Buffer.from(parts[1], 'base64');
+    const tag = Buffer.from(parts[2], 'base64');
+    const ciphertext = Buffer.from(parts[3], 'base64');
+    const decipher = crypto.createDecipheriv('aes-256-gcm', keyBuf, iv);
+    decipher.setAuthTag(tag);
+    const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
+    return decrypted.trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+const credentialRateBuckets = new Map<string, number[]>();
+const CREDENTIAL_RATE_WINDOW_MS = 15 * 60 * 1000;
+const CREDENTIAL_RATE_MAX = 10;
+
+function checkCredentialRateLimit(userId: string): boolean {
+  const now = Date.now();
+  const recent = (credentialRateBuckets.get(userId) ?? []).filter(
+    (ts) => now - ts < CREDENTIAL_RATE_WINDOW_MS
+  );
+  if (recent.length >= CREDENTIAL_RATE_MAX) {
+    credentialRateBuckets.set(userId, recent);
+    return false;
+  }
+  recent.push(now);
+  credentialRateBuckets.set(userId, recent);
+  return true;
+}
+
+async function verifyGeminiApiKeyLive(apiKey: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    const testClient = createAiClientFromKey(apiKey);
+    await testClient.models.generateContent({
+      model: 'gemini-3.1-flash-lite',
+      contents: 'Balas dengan satu kata: OK',
+      config: { maxOutputTokens: 4 },
+    });
+    return { ok: true };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    const lower = msg.toLowerCase();
+    // 429 / quota limit proves the API key is valid and recognized by Google AI
+    if (lower.includes('429') || lower.includes('resource_exhausted') || lower.includes('quota')) {
+      return { ok: true };
+    }
+    if (
+      lower.includes('api_key_invalid') ||
+      lower.includes('api key not valid') ||
+      lower.includes('401') ||
+      lower.includes('403') ||
+      lower.includes('permission_denied') ||
+      lower.includes('unauthenticated')
+    ) {
+      return {
+        ok: false,
+        error:
+          'Gemini API Key tidak valid atau belum aktif. Pastikan Anda menyalin seluruh kunci dari Google AI Studio (aistudio.google.com/apikey).',
+      };
+    }
+    return {
+      ok: false,
+      error: 'Gagal menguji koneksi ke Google Gemini. Coba beberapa saat lagi.',
+    };
+  }
+}
+
+interface AccountAgentProfileRecord {
+  mentorName: string;
+  coachingStyle: 'friendly' | 'examiner' | 'step-by-step';
+  targetGoal: string;
+  customInstructions: string;
+  personalizeWithProgress: boolean;
+}
+
+interface DailyUsageRecord {
+  usageDate: string;
+  tutorCount: number;
+  writingCount: number;
+  speakingCount: number;
+  explainCount: number;
+  totalCount: number;
+  lastUsedAt: string | null;
+}
+
+type AiUsageFeature = 'tutor' | 'writing' | 'speaking' | 'explain';
+
+function getUtcDateKey(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function createEmptyDailyUsage(usageDate = getUtcDateKey()): DailyUsageRecord {
+  return {
+    usageDate,
+    tutorCount: 0,
+    writingCount: 0,
+    speakingCount: 0,
+    explainCount: 0,
+    totalCount: 0,
+    lastUsedAt: null,
+  };
+}
+
+const memoryDailyUsage = new Map<string, DailyUsageRecord>();
+
+async function resolvePerAccountAiCredential(userId: string): Promise<
+  | { ok: true; ai: GoogleGenAI; keyLabel: string; schemaReady: true }
+  | { ok: false; status: number; code: string; error: string; schemaReady: boolean; serverReady: boolean }
+> {
+  const serviceClient = getSupabaseServiceClient();
+  if (!serviceClient) {
+    return {
+      ok: false,
+      status: 503,
+      code: 'SERVER_SUPABASE_NOT_READY',
+      schemaReady: false,
+      serverReady: false,
+      error:
+        'Server belum memiliki kunci akses Supabase (supabase_service_role_key) untuk membaca kredensial AI per akun.',
+    };
+  }
+
+  const { data: cred, error: credErr } = await serviceClient
+    .from('user_ai_credentials')
+    .select('gemini_api_key, encrypted_api_key, vault_secret_name, key_label, is_active')
+    .eq('user_id', userId)
+    .maybeSingle();
+
+  if (credErr) {
+    if (isMissingRelationError(credErr)) {
+      return {
+        ok: false,
+        status: 503,
+        code: 'SCHEMA_NOT_READY',
+        schemaReady: false,
+        serverReady: true,
+        error:
+          'Tabel user_ai_credentials belum tersedia di Supabase. Jalankan ulang file supabase/schema.sql di Supabase SQL Editor.',
+      };
+    }
+    return {
+      ok: false,
+      status: 500,
+      code: 'CREDENTIAL_LOOKUP_ERROR',
+      schemaReady: true,
+      serverReady: true,
+      error: 'Gagal memeriksa status koneksi AI akun di server.',
+    };
+  }
+
+  if (!cred || cred.is_active === false) {
+    return {
+      ok: false,
+      status: 403,
+      code: 'ACCOUNT_AI_NOT_LINKED',
+      schemaReady: true,
+      serverReady: true,
+      error:
+        'Koneksi AI untuk akun ini belum tertaut. Hubungi Administrator untuk menautkan kunci Gemini akun Anda melalui Supabase Dashboard.',
+    };
+  }
+
+  let resolvedKey = '';
+  const vaultName = typeof cred.vault_secret_name === 'string' ? cred.vault_secret_name.trim() : '';
+  if (vaultName) {
+    const { data: vaultSecret } = await serviceClient.rpc('get_user_vault_secret', {
+      p_secret_name: vaultName,
+    });
+    if (typeof vaultSecret === 'string' && vaultSecret.trim()) {
+      resolvedKey = vaultSecret.trim();
+    }
+  }
+
+  if (!resolvedKey && typeof cred.encrypted_api_key === 'string' && cred.encrypted_api_key.trim()) {
+    const decrypted = decryptAccountApiKey(cred.encrypted_api_key.trim());
+    if (decrypted) resolvedKey = decrypted;
+  }
+
+  if (!resolvedKey && typeof cred.gemini_api_key === 'string' && cred.gemini_api_key.trim()) {
+    resolvedKey = cred.gemini_api_key.trim();
+  }
+
+  if (!resolvedKey) {
+    return {
+      ok: false,
+      status: 403,
+      code: 'ACCOUNT_AI_NOT_LINKED',
+      schemaReady: true,
+      serverReady: true,
+      error:
+        'Koneksi AI untuk akun ini belum memiliki kunci Gemini aktif. Hubungi Administrator untuk mengaktifkannya di Supabase Dashboard.',
+    };
+  }
+
+  return {
+    ok: true,
+    ai: createAiClientFromKey(resolvedKey),
+    keyLabel: typeof cred.key_label === 'string' && cred.key_label.trim() ? cred.key_label.trim() : 'AI Akun Pribadi',
+    schemaReady: true,
+  };
+}
+
+async function fetchAccountAgentProfile(userId: string): Promise<AccountAgentProfileRecord | undefined> {
+  const serviceClient = getSupabaseServiceClient();
+  if (!serviceClient) return undefined;
+  try {
+    const { data, error } = await serviceClient
+      .from('user_ai_agents')
+      .select('mentor_name, coaching_style, target_goal, custom_instructions, personalize_with_progress')
+      .eq('user_id', userId)
+      .maybeSingle();
+    if (error || !data) return undefined;
+    const style =
+      data.coaching_style === 'examiner' || data.coaching_style === 'step-by-step'
+        ? data.coaching_style
+        : 'friendly';
+    return {
+      mentorName: String(data.mentor_name || 'Tutor AI Pribadi').slice(0, 50),
+      coachingStyle: style,
+      targetGoal: String(data.target_goal || '').slice(0, 120),
+      customInstructions: String(data.custom_instructions || '').slice(0, 600),
+      personalizeWithProgress: data.personalize_with_progress !== false,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+async function fetchAccountUsageToday(userId: string): Promise<DailyUsageRecord> {
+  const today = getUtcDateKey();
+  const memKey = `${userId}:${today}`;
+  const serviceClient = getSupabaseServiceClient();
+  if (!serviceClient) {
+    return memoryDailyUsage.get(memKey) ?? createEmptyDailyUsage(today);
+  }
+  try {
+    const { data, error } = await serviceClient
+      .from('user_ai_usage_daily')
+      .select('usage_date, tutor_count, writing_count, speaking_count, explain_count, total_count, last_used_at')
+      .eq('user_id', userId)
+      .eq('usage_date', today)
+      .maybeSingle();
+    if (error) {
+      return memoryDailyUsage.get(memKey) ?? createEmptyDailyUsage(today);
+    }
+    if (!data) return createEmptyDailyUsage(today);
+    return {
+      usageDate: String(data.usage_date || today),
+      tutorCount: Number(data.tutor_count || 0),
+      writingCount: Number(data.writing_count || 0),
+      speakingCount: Number(data.speaking_count || 0),
+      explainCount: Number(data.explain_count || 0),
+      totalCount: Number(data.total_count || 0),
+      lastUsedAt: data.last_used_at ? String(data.last_used_at) : null,
+    };
+  } catch {
+    return memoryDailyUsage.get(memKey) ?? createEmptyDailyUsage(today);
+  }
+}
+
+async function recordAccountAiUsage(
+  userId: string,
+  feature: AiUsageFeature
+): Promise<DailyUsageRecord> {
+  const today = getUtcDateKey();
+  const memKey = `${userId}:${today}`;
+  const serviceClient = getSupabaseServiceClient();
+
+  if (serviceClient) {
+    try {
+      const { data, error } = await serviceClient.rpc('increment_user_ai_usage', {
+        p_user_id: userId,
+        p_feature: feature,
+      });
+      const row = Array.isArray(data) ? data[0] : data;
+      if (!error && row) {
+        const mapped: DailyUsageRecord = {
+          usageDate: String(row.usage_date || today),
+          tutorCount: Number(row.tutor_count || 0),
+          writingCount: Number(row.writing_count || 0),
+          speakingCount: Number(row.speaking_count || 0),
+          explainCount: Number(row.explain_count || 0),
+          totalCount: Number(row.total_count || 0),
+          lastUsedAt: row.last_used_at ? String(row.last_used_at) : new Date().toISOString(),
+        };
+        memoryDailyUsage.set(memKey, mapped);
+        return mapped;
+      }
+    } catch {
+      // Fall back to non-blocking memory counter below
+    }
+  }
+
+  const prev = memoryDailyUsage.get(memKey) ?? createEmptyDailyUsage(today);
+  const next: DailyUsageRecord = {
+    usageDate: today,
+    tutorCount: prev.tutorCount + (feature === 'tutor' ? 1 : 0),
+    writingCount: prev.writingCount + (feature === 'writing' ? 1 : 0),
+    speakingCount: prev.speakingCount + (feature === 'speaking' ? 1 : 0),
+    explainCount: prev.explainCount + (feature === 'explain' ? 1 : 0),
+    totalCount: prev.totalCount + 1,
+    lastUsedAt: new Date().toISOString(),
+  };
+  memoryDailyUsage.set(memKey, next);
+  return next;
 }
 
 function isTransientAiError(err: unknown): boolean {
@@ -106,14 +585,14 @@ function handleApiError(res: Response, err: unknown, fallbackMsg: string) {
   if (lower.includes('api_key_invalid') || lower.includes('permission_denied') || lower.includes('403')) {
     res.status(403).json({
       error:
-        'Kunci API AI tidak valid atau belum memiliki izin. Silakan periksa API Key pada panel Settings > Secrets.',
+        'Kunci Gemini yang tertaut pada akun ini tidak valid atau belum memiliki izin. Hubungi Administrator untuk memperbarui tautan kunci akun di Supabase.',
     });
     return;
   }
   if (lower.includes('resource_exhausted') || lower.includes('429') || lower.includes('quota')) {
     res.status(429).json({
       error:
-        'Kuota API Gemini pada kunci saat ini sedang penuh. Tunggu sebentar lalu coba lagi, atau periksa / ganti API Key pada panel Settings > Secrets.',
+        'Kuota API Gemini pada akun Anda saat ini sedang penuh. Tunggu sebentar lalu coba lagi.',
     });
     return;
   }
@@ -129,8 +608,10 @@ function handleApiError(res: Response, err: unknown, fallbackMsg: string) {
 
 interface LearnerContextPayload {
   displayName?: string;
+  mentorName?: string;
   coachingStyle?: 'friendly' | 'examiner' | 'step-by-step';
   targetGoal?: string;
+  customInstructions?: string;
   jlptStage?: string;
   weakItems?: string[];
   recentExams?: string[];
@@ -138,14 +619,37 @@ interface LearnerContextPayload {
   streakDays?: number;
 }
 
+function mergeLearnerContextWithAgent(
+  ctx: LearnerContextPayload | undefined,
+  agent: AccountAgentProfileRecord | undefined
+): LearnerContextPayload | undefined {
+  if (!agent) return ctx;
+  return {
+    ...(ctx ?? {}),
+    mentorName: (ctx?.mentorName || agent.mentorName || '').trim() || undefined,
+    coachingStyle: ctx?.coachingStyle ?? agent.coachingStyle,
+    targetGoal: (ctx?.targetGoal || agent.targetGoal || '').trim() || undefined,
+    customInstructions:
+      (ctx?.customInstructions || agent.customInstructions || '').trim() || undefined,
+  };
+}
+
 function formatLearnerContextPrompt(ctx?: LearnerContextPayload): string {
   if (!ctx || typeof ctx !== 'object') return '';
   const lines: string[] = [];
+  if (ctx.mentorName) {
+    lines.push(`- Nama panggilan kamu (AI Agent milik akun ini): ${String(ctx.mentorName).slice(0, 50)}`);
+  }
   if (ctx.displayName) {
     lines.push(`- Nama pelajar: ${String(ctx.displayName).slice(0, 60)}`);
   }
   if (ctx.targetGoal) {
     lines.push(`- Target pribadi pelajar: ${String(ctx.targetGoal).slice(0, 120)}`);
+  }
+  if (ctx.customInstructions) {
+    lines.push(
+      `- Instruksi kebiasaan khusus dari pelajar (ikuti secara konsisten): ${String(ctx.customInstructions).slice(0, 600)}`
+    );
   }
   if (ctx.jlptStage) {
     lines.push(`- Posisi belajar Bahasa Jepang saat ini: ${String(ctx.jlptStage).slice(0, 60)}`);
@@ -197,14 +701,436 @@ async function createApp() {
   app.use(express.json({ limit: '15mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({ ok: true, hasAiKey: Boolean(process.env.GEMINI_API_KEY) });
+    const cfg = getSupabaseServerConfig();
+    res.json({
+      ok: true,
+      perAccountAiMode: true,
+      hasSupabaseServiceKey: Boolean(cfg.url && cfg.serviceKey),
+      hasEncryptionKey: Boolean(getEncryptionSecret()),
+      selfHostKeyLinkingEnabled: isSelfHostKeyLinkingEnabled(),
+    });
   });
 
   // ---------------------------------------------------------------------------
-  // 1. POST /api/ai/tutor — Tutor AI Multibahasa Interaktif (Bahasa Indonesia)
+  // 0a. GET /api/ai/account-status — Status Read-Only Koneksi AI & Aktivitas Hari Ini
+  // ---------------------------------------------------------------------------
+  app.get('/api/ai/account-status', async (req: Request, res: Response) => {
+    try {
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(200).json({
+          authenticated: false,
+          isLinked: false,
+          keyLabel: '',
+          schemaReady: true,
+          serverReady: Boolean(getSupabaseServiceClient()),
+          reason: auth.error,
+          usageToday: createEmptyDailyUsage(),
+        });
+        return;
+      }
+
+      const [credResult, agentProfile, usageToday] = await Promise.all([
+        resolvePerAccountAiCredential(auth.user.id),
+        fetchAccountAgentProfile(auth.user.id),
+        fetchAccountUsageToday(auth.user.id),
+      ]);
+
+      if (!credResult.ok) {
+        res.json({
+          authenticated: true,
+          isLinked: false,
+          keyLabel: '',
+          schemaReady: credResult.schemaReady,
+          serverReady: credResult.serverReady,
+          reason: credResult.error,
+          agentProfile,
+          usageToday,
+        });
+        return;
+      }
+
+      res.json({
+        authenticated: true,
+        isLinked: true,
+        keyLabel: credResult.keyLabel,
+        schemaReady: true,
+        serverReady: true,
+        agentProfile,
+        usageToday,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Gagal memuat status AI akun.',
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // 0b. PUT /api/ai/agent-profile — Simpan Profil & Instruksi Khusus AI Agent Pribadi
+  // ---------------------------------------------------------------------------
+  app.put('/api/ai/agent-profile', async (req: Request, res: Response) => {
+    try {
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(auth.status).json({ error: auth.error, code: auth.code });
+        return;
+      }
+
+      const body = (req.body ?? {}) as Partial<AccountAgentProfileRecord>;
+      const mentorName = String(body.mentorName || 'Tutor AI Pribadi').trim().slice(0, 50) || 'Tutor AI Pribadi';
+      const coachingStyle =
+        body.coachingStyle === 'examiner' || body.coachingStyle === 'step-by-step'
+          ? body.coachingStyle
+          : 'friendly';
+      const targetGoal = String(body.targetGoal || '').trim().slice(0, 120);
+      const customInstructions = String(body.customInstructions || '').trim().slice(0, 600);
+      const personalizeWithProgress = body.personalizeWithProgress !== false;
+
+      const serviceClient = getSupabaseServiceClient();
+      if (serviceClient) {
+        const { error } = await serviceClient.from('user_ai_agents').upsert(
+          {
+            user_id: auth.user.id,
+            mentor_name: mentorName,
+            coaching_style: coachingStyle,
+            target_goal: targetGoal,
+            custom_instructions: customInstructions,
+            personalize_with_progress: personalizeWithProgress,
+          },
+          { onConflict: 'user_id' }
+        );
+        if (error && !isMissingRelationError(error)) {
+          res.status(500).json({ error: 'Gagal menyimpan profil AI Agent ke database.' });
+          return;
+        }
+      }
+
+      res.json({
+        ok: true,
+        agentProfile: {
+          mentorName,
+          coachingStyle,
+          targetGoal,
+          customInstructions,
+          personalizeWithProgress,
+        },
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Gagal menyimpan profil AI Agent.',
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // 0b-2. PUT & DELETE /api/ai/account-credential — Penautan Kunci Mandiri (Mode Self-Host)
+  // Aktif hanya bila ENABLE_SELF_HOST_KEY_LINKING=true dan AI_CREDENTIAL_ENCRYPTION_KEY terpasang.
+  // Kunci selalu dienkripsi AES-256-GCM sebelum disimpan ke Supabase dan tidak pernah dikembalikan.
+  // ---------------------------------------------------------------------------
+  app.put('/api/ai/account-credential', async (req: Request, res: Response) => {
+    try {
+      if (!isSelfHostKeyLinkingEnabled()) {
+        res.status(403).json({
+          code: 'SELF_HOST_MODE_REQUIRED',
+          error:
+            'Penautan kunci mandiri via API hanya aktif pada mode deploy mandiri (set ENABLE_SELF_HOST_KEY_LINKING=true di server Anda).',
+        });
+        return;
+      }
+
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(auth.status).json({ error: auth.error, code: auth.code });
+        return;
+      }
+
+      if (!checkCredentialRateLimit(auth.user.id)) {
+        res.status(429).json({
+          code: 'RATE_LIMITED',
+          error: 'Terlalu banyak percobaan pembaruan koneksi AI. Tunggu beberapa menit lalu coba lagi.',
+        });
+        return;
+      }
+
+      const serviceClient = getSupabaseServiceClient();
+      if (!serviceClient) {
+        res.status(503).json({
+          code: 'SERVER_SUPABASE_NOT_READY',
+          error: 'Server belum memiliki SUPABASE_SERVICE_ROLE_KEY untuk menyimpan koneksi AI.',
+        });
+        return;
+      }
+
+      if (!getEncryptionSecret()) {
+        res.status(503).json({
+          code: 'ENCRYPTION_KEY_MISSING',
+          error:
+            'Server deploy mandiri wajib mengatur AI_CREDENTIAL_ENCRYPTION_KEY agar kunci pengguna selalu tersimpan terenkripsi.',
+        });
+        return;
+      }
+
+      const body = (req.body ?? {}) as {
+        apiKey?: unknown;
+        keyLabel?: unknown;
+        skipVerify?: unknown;
+      };
+      const rawKey = typeof body.apiKey === 'string' ? body.apiKey.trim() : '';
+      const keyLabel =
+        (typeof body.keyLabel === 'string' ? body.keyLabel.trim().slice(0, 60) : '') ||
+        'Gemini Pribadi';
+      const skipVerify = body.skipVerify === true;
+
+      if (rawKey.length < 20 || rawKey.length > 256 || !/^[\x21-\x7E]+$/.test(rawKey)) {
+        res.status(400).json({
+          code: 'INVALID_KEY_FORMAT',
+          error: 'Format Gemini API Key tidak valid. Pastikan tidak ada spasi atau teks tambahan.',
+        });
+        return;
+      }
+
+      if (!skipVerify) {
+        const verification = await verifyGeminiApiKeyLive(rawKey);
+        if (!verification.ok) {
+          res.status(400).json({
+            code: 'KEY_VERIFICATION_FAILED',
+            error: verification.error,
+          });
+          return;
+        }
+      }
+
+      const encrypted = encryptAccountApiKey(rawKey);
+      if (!encrypted) {
+        res.status(500).json({ error: 'Gagal mengenkripsi kredensial AI di server.' });
+        return;
+      }
+
+      const { error } = await serviceClient.from('user_ai_credentials').upsert(
+        {
+          user_id: auth.user.id,
+          encrypted_api_key: encrypted,
+          gemini_api_key: null,
+          vault_secret_name: null,
+          key_label: keyLabel,
+          is_active: true,
+        },
+        { onConflict: 'user_id' }
+      );
+
+      if (error) {
+        if (isMissingRelationError(error)) {
+          res.status(503).json({
+            code: 'SCHEMA_NOT_READY',
+            error: 'Tabel user_ai_credentials belum dibuat di Supabase. Jalankan supabase/schema.sql terlebih dahulu.',
+          });
+          return;
+        }
+        res.status(500).json({ error: 'Gagal menyimpan koneksi AI akun ke database.' });
+        return;
+      }
+
+      res.json({
+        ok: true,
+        isLinked: true,
+        keyLabel,
+        encrypted: true,
+      });
+    } catch {
+      res.status(500).json({
+        error: 'Terjadi kesalahan saat menautkan koneksi AI akun.',
+      });
+    }
+  });
+
+  app.delete('/api/ai/account-credential', async (req: Request, res: Response) => {
+    try {
+      if (!isSelfHostKeyLinkingEnabled()) {
+        res.status(403).json({
+          code: 'SELF_HOST_MODE_REQUIRED',
+          error: 'Penghapusan koneksi mandiri via API hanya aktif pada mode deploy mandiri.',
+        });
+        return;
+      }
+
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(auth.status).json({ error: auth.error, code: auth.code });
+        return;
+      }
+
+      if (!checkCredentialRateLimit(auth.user.id)) {
+        res.status(429).json({
+          code: 'RATE_LIMITED',
+          error: 'Terlalu banyak permintaan. Tunggu beberapa menit lalu coba lagi.',
+        });
+        return;
+      }
+
+      const serviceClient = getSupabaseServiceClient();
+      if (!serviceClient) {
+        res.status(503).json({ error: 'Server belum terhubung ke Supabase service role.' });
+        return;
+      }
+
+      const { error } = await serviceClient
+        .from('user_ai_credentials')
+        .delete()
+        .eq('user_id', auth.user.id);
+
+      if (error && !isMissingRelationError(error)) {
+        res.status(500).json({ error: 'Gagal memutus koneksi AI akun.' });
+        return;
+      }
+
+      res.json({ ok: true, isLinked: false });
+    } catch {
+      res.status(500).json({ error: 'Terjadi kesalahan saat memutus koneksi AI akun.' });
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // 0c. GET /api/admin/ai-usage-summary — Monitoring Read-Only Status & Aktivitas AI (Admin)
+  // ---------------------------------------------------------------------------
+  app.get('/api/admin/ai-usage-summary', async (req: Request, res: Response) => {
+    try {
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(auth.status).json({ error: auth.error, code: auth.code });
+        return;
+      }
+      if (auth.user.role !== 'admin') {
+        res.status(403).json({ error: 'Akses khusus Administrator.' });
+        return;
+      }
+
+      const serviceClient = getSupabaseServiceClient();
+      if (!serviceClient) {
+        res.json({
+          totalLinkedAccounts: 0,
+          totalCallsToday: 0,
+          totalCalls30d: 0,
+          schemaReady: false,
+          byUserId: {},
+        });
+        return;
+      }
+
+      const today = getUtcDateKey();
+      const d30 = new Date();
+      d30.setUTCDate(d30.getUTCDate() - 30);
+      const since30d = d30.toISOString().slice(0, 10);
+
+      const [{ data: creds, error: credErr }, { data: usageRows, error: usageErr }] =
+        await Promise.all([
+          serviceClient
+            .from('user_ai_credentials')
+            .select('user_id, key_label, is_active, gemini_api_key, encrypted_api_key, vault_secret_name'),
+          serviceClient
+            .from('user_ai_usage_daily')
+            .select('user_id, usage_date, total_count, last_used_at')
+            .gte('usage_date', since30d),
+        ]);
+
+      if (isMissingRelationError(credErr) || isMissingRelationError(usageErr)) {
+        res.json({
+          totalLinkedAccounts: 0,
+          totalCallsToday: 0,
+          totalCalls30d: 0,
+          schemaReady: false,
+          byUserId: {},
+        });
+        return;
+      }
+
+      const byUserId: Record<
+        string,
+        {
+          isLinked: boolean;
+          keyLabel: string;
+          callsToday: number;
+          calls30d: number;
+          lastUsedAt: string | null;
+        }
+      > = {};
+
+      let totalLinkedAccounts = 0;
+      for (const row of creds ?? []) {
+        const hasAnySecret = Boolean(
+          row.is_active !== false &&
+            ((typeof row.gemini_api_key === 'string' && row.gemini_api_key.trim()) ||
+              (typeof row.encrypted_api_key === 'string' && row.encrypted_api_key.trim()) ||
+              (typeof row.vault_secret_name === 'string' && row.vault_secret_name.trim()))
+        );
+        if (hasAnySecret) totalLinkedAccounts += 1;
+        byUserId[row.user_id] = {
+          isLinked: hasAnySecret,
+          keyLabel: typeof row.key_label === 'string' ? row.key_label : '',
+          callsToday: 0,
+          calls30d: 0,
+          lastUsedAt: null,
+        };
+      }
+
+      let totalCallsToday = 0;
+      let totalCalls30d = 0;
+      for (const row of usageRows ?? []) {
+        const uid = String(row.user_id);
+        const cnt = Number(row.total_count || 0);
+        const dateStr = String(row.usage_date || '');
+        const lastUsed = row.last_used_at ? String(row.last_used_at) : null;
+        if (!byUserId[uid]) {
+          byUserId[uid] = {
+            isLinked: false,
+            keyLabel: '',
+            callsToday: 0,
+            calls30d: 0,
+            lastUsedAt: null,
+          };
+        }
+        byUserId[uid].calls30d += cnt;
+        totalCalls30d += cnt;
+        if (dateStr === today) {
+          byUserId[uid].callsToday += cnt;
+          totalCallsToday += cnt;
+        }
+        if (lastUsed && (!byUserId[uid].lastUsedAt || lastUsed > byUserId[uid].lastUsedAt!)) {
+          byUserId[uid].lastUsedAt = lastUsed;
+        }
+      }
+
+      res.json({
+        totalLinkedAccounts,
+        totalCallsToday,
+        totalCalls30d,
+        schemaReady: true,
+        byUserId,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Gagal memuat ringkasan aktivitas AI Admin.',
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // 1. POST /api/ai/tutor — Tutor AI Multibahasa Interaktif (Kunci Per Akun)
   // ---------------------------------------------------------------------------
   app.post('/api/ai/tutor', async (req: Request, res: Response) => {
     try {
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(auth.status).json({ error: auth.error, code: auth.code });
+        return;
+      }
+
+      const cred = await resolvePerAccountAiCredential(auth.user.id);
+      if (!cred.ok) {
+        res.status(cred.status).json({ error: cred.error, code: cred.code });
+        return;
+      }
+
       const {
         language = 'all',
         examTarget = '',
@@ -224,7 +1150,10 @@ async function createApp() {
         return;
       }
 
-      const ai = getAiClient();
+      const savedAgent = await fetchAccountAgentProfile(auth.user.id);
+      const mergedContext = mergeLearnerContextWithAgent(learnerContext, savedAgent);
+
+      const ai = cred.ai;
       const langContext =
         language === 'ja'
           ? 'Bahasa Jepang (JLPT N5 hingga N1: Kanji, Kosakata, Tata Bahasa, Dokkai, Chōkai, Sakubun/Writing, Kaiwa/Speaking)'
@@ -234,7 +1163,7 @@ async function createApp() {
           ? 'Bahasa Arab Fusha (TOAFL UIN/PTKIN: Mufradat, Nahwu & Shorof, Tarakib, Qira’ah, Istima’, Insya’/Writing, Muhadatsah/Speaking)'
           : 'Multibahasa (Bahasa Jepang JLPT N5–N1, Bahasa Inggris TOEFL/IELTS/TOEIC, Bahasa Arab TOAFL)';
 
-      const personalBlock = formatLearnerContextPrompt(learnerContext);
+      const personalBlock = formatLearnerContextPrompt(mergedContext);
       const evalBlock = String(evaluationContext || '').trim()
         ? `\n\nKONTEKS HASIL EVALUASI WRITING/SPEAKING YANG SEDANG DIDISKUSIKAN:\n${String(evaluationContext).slice(0, 5000)}\nGunakan konteks evaluasi di atas secara langsung untuk menjawab pertanyaan lanjutan pelajar tentang skor, koreksi kalimat, pelafalan, atau revisi paragraf.`
         : '';
@@ -265,8 +1194,10 @@ ATURAN WAJIB:
         },
       });
 
+      const usageToday = await recordAccountAiUsage(auth.user.id, 'tutor');
       res.json({
         reply: (response.text ?? '').trim() || 'Maaf, Tutor AI belum dapat menyusun jawaban. Silakan coba lagi.',
+        usageToday,
       });
     } catch (err) {
       handleApiError(res, err, 'Gagal menghubungi Tutor AI.');
@@ -278,6 +1209,18 @@ ATURAN WAJIB:
   // ---------------------------------------------------------------------------
   app.post('/api/ai/evaluate-writing', async (req: Request, res: Response) => {
     try {
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(auth.status).json({ error: auth.error, code: auth.code });
+        return;
+      }
+
+      const cred = await resolvePerAccountAiCredential(auth.user.id);
+      if (!cred.ok) {
+        res.status(cred.status).json({ error: cred.error, code: cred.code });
+        return;
+      }
+
       const {
         language = 'en',
         examTrack = 'ielts',
@@ -308,7 +1251,10 @@ ATURAN WAJIB:
         return;
       }
 
-      const ai = getAiClient();
+      const savedAgent = await fetchAccountAgentProfile(auth.user.id);
+      const mergedContext = mergeLearnerContextWithAgent(learnerContext, savedAgent);
+
+      const ai = cred.ai;
       const isIelts = examTrack === 'ielts';
       const isToeflIbt = examTrack === 'toefl-ibt';
       const maxScore = isIelts ? 9 : isToeflIbt ? 30 : 100;
@@ -331,10 +1277,10 @@ ATURAN WAJIB:
           ? 'Bahasa target adalah BAHASA ARAB FUSHA (Insya’ / TOAFL). Evaluasi ketepatan Nahwu (I’rab), Shorof, kesesuaian mudzakkar/muannats, dan pilihan uslub/kosakata Fusha. Pada improvedSample dan bagian corrected, WAJIB sertakan harakat lengkap agar pelajar Indonesia mudah membacanya.'
           : 'Bahasa target adalah BAHASA INGGRIS (IELTS / TOEFL iBT / Akademik). Evaluasi kejelasan argumen, kohesi antar paragraf, variasi kosakata akademik, dan akurasi tata bahasa.';
 
-      const personalBlock = formatLearnerContextPrompt(learnerContext);
+      const personalBlock = formatLearnerContextPrompt(mergedContext);
       const hasPriorStudio =
-        Array.isArray(learnerContext?.recentStudioMemory) &&
-        learnerContext.recentStudioMemory.length > 0;
+        Array.isArray(mergedContext?.recentStudioMemory) &&
+        mergedContext.recentStudioMemory.length > 0;
 
       const systemInstruction = `Kamu adalah AI Agent Penguji Resmi Writing (${examTrack.toUpperCase()}) sekaligus Mentor Bahasa Pribadi yang menjelaskan SEMUA umpan balik, alasan koreksi, perbandingan progres, dan saran dalam Bahasa Indonesia yang sangat jelas, ramah, dan mudah dipahami.
 ${scoringGuide}
@@ -437,6 +1383,7 @@ Berikan hasil evaluasi JSON yang lengkap dalam Bahasa Indonesia untuk seluruh pe
 
       const parsed = JSON.parse((response.text ?? '{}').trim());
       parsed.maxScore = maxScore;
+      parsed.usageToday = await recordAccountAiUsage(auth.user.id, 'writing');
       res.json(parsed);
     } catch (err) {
       handleApiError(res, err, 'Gagal menilai esai dengan AI.');
@@ -444,10 +1391,22 @@ Berikan hasil evaluasi JSON yang lengkap dalam Bahasa Indonesia untuk seluruh pe
   });
 
   // ---------------------------------------------------------------------------
-  // 3. POST /api/ai/evaluate-speaking — Transkripsi Audio + Pemeriksa Speaking AI
+  // 3. POST /api/ai/evaluate-speaking — Transkripsi Audio + Pemeriksa Speaking AI (Kunci Per Akun)
   // ---------------------------------------------------------------------------
   app.post('/api/ai/evaluate-speaking', async (req: Request, res: Response) => {
     try {
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(auth.status).json({ error: auth.error, code: auth.code });
+        return;
+      }
+
+      const cred = await resolvePerAccountAiCredential(auth.user.id);
+      if (!cred.ok) {
+        res.status(cred.status).json({ error: cred.error, code: cred.code });
+        return;
+      }
+
       const {
         language = 'en',
         examTrack = 'ielts',
@@ -481,7 +1440,10 @@ Berikan hasil evaluasi JSON yang lengkap dalam Bahasa Indonesia untuk seluruh pe
         return;
       }
 
-      const ai = getAiClient();
+      const savedAgent = await fetchAccountAgentProfile(auth.user.id);
+      const mergedContext = mergeLearnerContextWithAgent(learnerContext, savedAgent);
+
+      const ai = cred.ai;
       let finalTranscript = manualTranscript;
 
       // Step A: Transcribe uploaded browser audio via gemini-3.5-transcribe (with multimodal fallback)
@@ -543,10 +1505,10 @@ Berikan hasil evaluasi JSON yang lengkap dalam Bahasa Indonesia untuk seluruh pe
           : 'Bahasa target adalah BAHASA INGGRIS (IELTS / TOEFL iBT / Percakapan). Nilai kelancaran, koherensi, variasi kosakata alami, tata bahasa lisan, dan saran pengucapan.';
 
       const hasPriorStudio =
-        Array.isArray(learnerContext?.recentStudioMemory) &&
-        learnerContext.recentStudioMemory.length > 0;
+        Array.isArray(mergedContext?.recentStudioMemory) &&
+        mergedContext.recentStudioMemory.length > 0;
 
-      const personalBlock = formatLearnerContextPrompt(learnerContext);
+      const personalBlock = formatLearnerContextPrompt(mergedContext);
       const evalPrompt = `Kamu adalah AI Agent Penguji Speaking Resmi (${examTrack.toUpperCase()}) sekaligus Mentor Bahasa Pribadi untuk pelajar Indonesia.
 ${scoringGuide}
 ${speakingLangGuide}${personalBlock}
@@ -642,6 +1604,7 @@ Berikan seluruh penjelasan, komentar, catatan pelafalan/kelancaran, perbandingan
       const parsed = JSON.parse((evalResp.text ?? '{}').trim());
       parsed.transcript = finalTranscript;
       parsed.maxScore = maxScore;
+      parsed.usageToday = await recordAccountAiUsage(auth.user.id, 'speaking');
       res.json(parsed);
     } catch (err) {
       handleApiError(res, err, 'Gagal menilai Speaking dengan AI.');
@@ -649,10 +1612,22 @@ Berikan seluruh penjelasan, komentar, catatan pelafalan/kelancaran, perbandingan
   });
 
   // ---------------------------------------------------------------------------
-  // 4. POST /api/ai/explain — Penerjemah & Penjelas Soal Instan Bahasa Indonesia
+  // 4. POST /api/ai/explain — Penerjemah & Penjelas Soal Instan Bahasa Indonesia (Kunci Per Akun)
   // ---------------------------------------------------------------------------
   app.post('/api/ai/explain', async (req: Request, res: Response) => {
     try {
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(auth.status).json({ error: auth.error, code: auth.code });
+        return;
+      }
+
+      const cred = await resolvePerAccountAiCredential(auth.user.id);
+      if (!cred.ok) {
+        res.status(cred.status).json({ error: cred.error, code: cred.code });
+        return;
+      }
+
       const {
         language = 'ja',
         contextType = 'question',
@@ -676,7 +1651,7 @@ Berikan seluruh penjelasan, komentar, catatan pelafalan/kelancaran, perbandingan
         return;
       }
 
-      const ai = getAiClient();
+      const ai = cred.ai;
       const prompt = `Kamu adalah Tutor Bahasa terbaik untuk pelajar Indonesia.
 Tugasmu: Terjemahkan dan jelaskan materi/soal berikut ke dalam Bahasa Indonesia yang alami, sangat mudah dipahami, dan membantu pelajar lulus ujian.
 
@@ -723,6 +1698,7 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
       });
 
       const parsed = JSON.parse((response.text ?? '{}').trim());
+      parsed.usageToday = await recordAccountAiUsage(auth.user.id, 'explain');
       res.json(parsed);
     } catch (err) {
       handleApiError(res, err, 'Gagal memuat penjelasan Tutor AI.');
@@ -1130,7 +2106,11 @@ ${inputLines}`;
         process.env.VITE_SUPABASE_ANON_KEY ||
         ''
       ).trim();
-      const supabaseServiceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+      const supabaseServiceKey = (
+        process.env.SUPABASE_SERVICE_ROLE_KEY ||
+        process.env.supabase_service_role_key ||
+        ''
+      ).trim();
 
       if (!supabaseUrl || (!supabasePublicKey && !supabaseServiceKey)) {
         res.status(503).json({

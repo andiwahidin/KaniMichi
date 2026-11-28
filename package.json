@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
+    "start:selfhost": "NODE_ENV=production tsx server.ts",
+    "link-ai-key": "node scripts/link-user-ai-key.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",

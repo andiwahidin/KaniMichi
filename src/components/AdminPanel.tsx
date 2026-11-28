@@ -29,9 +29,11 @@ import {
   toggleAnnouncementActive,
   upsertCurriculumOverride,
 } from '../lib/supabase';
+import { fetchAdminAiUsageSummary } from '../lib/aiTutor';
 import { getLevelMeta, LEVEL_TIERS, MAX_LEVEL } from '../data/curriculum';
 import { useApp } from '../context/AppContext';
 import {
+  AdminAiUsageSummary,
   AdminUserRecord,
   Announcement,
   AnnouncementCategory,
@@ -56,6 +58,7 @@ export const AdminPanel: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [users, setUsers] = useState<AdminUserRecord[]>([]);
   const [allAnnouncements, setAllAnnouncements] = useState<Announcement[]>([]);
+  const [aiUsageSummary, setAiUsageSummary] = useState<AdminAiUsageSummary | null>(null);
   const [loadingData, setLoadingData] = useState(true);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -103,12 +106,14 @@ export const AdminPanel: React.FC = () => {
   const loadAdminData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [userList, annList] = await Promise.all([
+      const [userList, annList, aiSummary] = await Promise.all([
         fetchAllUsersForAdmin(),
         fetchAnnouncements(true),
+        fetchAdminAiUsageSummary().catch(() => null),
       ]);
       setUsers(userList);
       setAllAnnouncements(annList);
+      setAiUsageSummary(aiSummary);
       const lvlMap: Record<string, number> = {};
       for (const u of userList) lvlMap[u.id] = u.currentLevel;
       setLevelEdits(lvlMap);
@@ -554,6 +559,38 @@ export const AdminPanel: React.FC = () => {
             </div>
           </section>
 
+          <section className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-xs text-slate-500 dark:text-slate-400">
+                Status Koneksi &amp; Aktivitas AI Per Akun (Read-Only)
+              </div>
+              <div className="font-display text-base font-bold text-slate-900 dark:text-white">
+                <span className="font-mono-num">
+                  {aiUsageSummary?.totalLinkedAccounts ?? 0} / {stats.totalUsers}
+                </span>{' '}
+                akun tertaut kunci Gemini pribadi
+              </div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">
+                Penautan kunci Gemini per akun dikelola langsung melalui tabel server-only{' '}
+                <span className="font-mono-num">user_ai_credentials</span> di Supabase Dashboard.
+              </div>
+            </div>
+            <div className="flex items-center gap-6 shrink-0 font-mono-num">
+              <div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Sesi AI Hari Ini</div>
+                <div className="text-2xl font-bold text-[#0284C7]">
+                  {aiUsageSummary?.totalCallsToday ?? 0}
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Total 30 Hari</div>
+                <div className="text-2xl font-bold text-slate-900 dark:text-white">
+                  {aiUsageSummary?.totalCalls30d ?? 0}
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
             <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
               Distribusi Tingkat JLPT Pengguna (N5–N1)
@@ -792,6 +829,7 @@ export const AdminPanel: React.FC = () => {
                 <tr>
                   <th className="py-3 px-4 font-semibold">Pengguna</th>
                   <th className="py-3 px-4 font-semibold">Peran</th>
+                  <th className="py-3 px-4 font-semibold">AI Akun &amp; Aktivitas</th>
                   <th className="py-3 px-4 font-semibold">Level (1–60)</th>
                   <th className="py-3 px-4 font-semibold">Review / Streak</th>
                   <th className="py-3 px-4 font-semibold text-right">Aksi Admin</th>
@@ -800,7 +838,7 @@ export const AdminPanel: React.FC = () => {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {filteredUsers.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-xs text-slate-500">
+                    <td colSpan={6} className="py-8 text-center text-xs text-slate-500">
                       Tidak ada pengguna yang cocok dengan filter.
                     </td>
                   </tr>
@@ -808,6 +846,7 @@ export const AdminPanel: React.FC = () => {
                   filteredUsers.map((u) => {
                     const isSelf = u.id === cloudUser?.id;
                     const busy = busyUserId === u.id;
+                    const aiInfo = aiUsageSummary?.byUserId?.[u.id];
                     return (
                       <tr key={u.id} className={u.isSuspended ? 'opacity-60' : ''}>
                         <td className="py-3.5 px-4">
@@ -831,6 +870,20 @@ export const AdminPanel: React.FC = () => {
                           >
                             {u.role === 'admin' ? 'Administrator' : 'Pelajar'}
                           </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-xs">
+                          <div
+                            className={
+                              aiInfo?.isLinked
+                                ? 'font-semibold text-emerald-700 dark:text-emerald-400'
+                                : 'font-semibold text-slate-500 dark:text-slate-400'
+                            }
+                          >
+                            {aiInfo?.isLinked ? 'AI Tertaut' : 'Belum Tertaut'}
+                          </div>
+                          <div className="font-mono-num text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                            Hari ini: {aiInfo?.callsToday ?? 0} · 30h: {aiInfo?.calls30d ?? 0}
+                          </div>
                         </td>
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-1.5">

@@ -101,9 +101,48 @@ export type SrsMode = 'open' | 'fast' | 'standard';
 export type AiCoachingStyle = 'friendly' | 'examiner' | 'step-by-step';
 
 export interface AiTutorProfileSettings {
+  mentorName?: string;
   coachingStyle: AiCoachingStyle;
   targetGoal: string;
+  customInstructions?: string;
   personalizeWithProgress: boolean;
+}
+
+export interface AiDailyUsageSummary {
+  usageDate: string;
+  tutorCount: number;
+  writingCount: number;
+  speakingCount: number;
+  explainCount: number;
+  totalCount: number;
+  lastUsedAt: string | null;
+}
+
+export interface AiAccountStatus {
+  authenticated: boolean;
+  isLinked: boolean;
+  keyLabel: string;
+  schemaReady: boolean;
+  serverReady: boolean;
+  reason?: string;
+  agentProfile?: AiTutorProfileSettings;
+  usageToday: AiDailyUsageSummary;
+}
+
+export interface AdminUserAiSummary {
+  isLinked: boolean;
+  keyLabel: string;
+  callsToday: number;
+  calls30d: number;
+  lastUsedAt: string | null;
+}
+
+export interface AdminAiUsageSummary {
+  totalLinkedAccounts: number;
+  totalCallsToday: number;
+  totalCalls30d: number;
+  schemaReady: boolean;
+  byUserId: Record<string, AdminUserAiSummary>;
 }
 
 export interface AiSavedChatMessage {

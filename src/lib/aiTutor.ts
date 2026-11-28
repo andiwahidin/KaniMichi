@@ -1,6 +1,10 @@
 import { getLevelMeta, type CurriculumDataset } from '../data/curriculum';
+import { supabase } from './supabase';
 import type {
+  AdminAiUsageSummary,
+  AiAccountStatus,
   AiCoachingStyle,
+  AiDailyUsageSummary,
   AiTutorProfileSettings,
   UserProfile,
   UserState,
@@ -14,8 +18,10 @@ export interface AiTutorMessage {
 
 export interface AiLearnerContext {
   displayName?: string;
+  mentorName?: string;
   coachingStyle?: AiCoachingStyle;
   targetGoal?: string;
+  customInstructions?: string;
   jlptStage?: string;
   weakItems?: string[];
   recentExams?: string[];
@@ -48,6 +54,7 @@ export interface AiWritingEvaluation {
   corrections: AiTextCorrection[];
   improvedSample: string;
   examTipsId: string;
+  usageToday?: AiDailyUsageSummary;
 }
 
 export interface AiSpeakingEvaluation {
@@ -62,6 +69,7 @@ export interface AiSpeakingEvaluation {
   grammarAndVocabFixes: AiTextCorrection[];
   naturalPhrasingSample: string;
   confidenceTipId: string;
+  usageToday?: AiDailyUsageSummary;
 }
 
 export interface AiExplanationResult {
@@ -69,11 +77,26 @@ export interface AiExplanationResult {
   explanationId: string;
   keyPointsId: string[];
   examTipId: string;
+  usageToday?: AiDailyUsageSummary;
+}
+
+export class AiApiError extends Error {
+  status: number;
+  code?: string;
+
+  constructor(message: string, status: number, code?: string) {
+    super(message);
+    this.name = 'AiApiError';
+    this.status = status;
+    this.code = code;
+  }
 }
 
 export const DEFAULT_AI_TUTOR_PROFILE: AiTutorProfileSettings = {
+  mentorName: 'Tutor AI Pribadi',
   coachingStyle: 'friendly',
   targetGoal: '',
+  customInstructions: '',
   personalizeWithProgress: true,
 };
 
@@ -81,10 +104,36 @@ export function resolveAiTutorProfile(
   profile?: Partial<AiTutorProfileSettings>
 ): AiTutorProfileSettings {
   return {
+    mentorName: profile?.mentorName?.trim() || DEFAULT_AI_TUTOR_PROFILE.mentorName,
     coachingStyle: profile?.coachingStyle ?? DEFAULT_AI_TUTOR_PROFILE.coachingStyle,
     targetGoal: profile?.targetGoal ?? DEFAULT_AI_TUTOR_PROFILE.targetGoal,
+    customInstructions:
+      profile?.customInstructions ?? DEFAULT_AI_TUTOR_PROFILE.customInstructions,
     personalizeWithProgress:
       profile?.personalizeWithProgress ?? DEFAULT_AI_TUTOR_PROFILE.personalizeWithProgress,
+  };
+}
+
+// Live event bus so daily usage counter refreshes immediately across Tutor & Studio panels
+const usageListeners = new Set<(usage: AiDailyUsageSummary) => void>();
+
+export function emitAiUsageUpdated(usage?: AiDailyUsageSummary | null) {
+  if (!usage) return;
+  for (const fn of usageListeners) {
+    try {
+      fn(usage);
+    } catch {
+      // Ignore subscriber error
+    }
+  }
+}
+
+export function subscribeAiUsageUpdated(
+  listener: (usage: AiDailyUsageSummary) => void
+): () => void {
+  usageListeners.add(listener);
+  return () => {
+    usageListeners.delete(listener);
   };
 }
 
@@ -96,8 +145,10 @@ export function buildLearnerContext(
   const aiProfile = resolveAiTutorProfile(state.settings.aiTutorProfile);
   const ctx: AiLearnerContext = {
     displayName: userProfile?.displayName || undefined,
+    mentorName: aiProfile.mentorName?.trim() || undefined,
     coachingStyle: aiProfile.coachingStyle,
     targetGoal: aiProfile.targetGoal.trim() || undefined,
+    customInstructions: aiProfile.customInstructions?.trim() || undefined,
   };
 
   if (!aiProfile.personalizeWithProgress) {
@@ -176,17 +227,121 @@ export function buildLearnerContext(
   return ctx;
 }
 
-async function postJson<T>(url: string, body: Record<string, unknown>): Promise<T> {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const data = (await res.json().catch(() => ({}))) as T & { error?: string };
+function getEdgeGatewayConfig(): { enabled: boolean; url: string; publishableKey: string } {
+  const env =
+    typeof import.meta !== 'undefined' && import.meta.env
+      ? (import.meta.env as Record<string, string | undefined>)
+      : {};
+  const supabaseUrl = (env.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const publishableKey = (
+    env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    env.VITE_SUPABASE_ANON_KEY ||
+    ''
+  ).trim();
+  const explicitUrl = (env.VITE_AI_GATEWAY_URL || '').trim();
+  const explicitMode = (env.VITE_AI_GATEWAY_MODE || '').trim().toLowerCase();
+  const isGithubPages =
+    typeof window !== 'undefined' &&
+    (window.location.hostname.endsWith('.github.io') ||
+      window.location.protocol === 'capacitor:' ||
+      window.location.protocol === 'file:');
+
+  const url = explicitUrl || (supabaseUrl ? `${supabaseUrl}/functions/v1/ai-gateway` : '');
+  const enabled = Boolean(url) && (explicitMode === 'edge' || Boolean(explicitUrl) || isGithubPages);
+  return { enabled, url, publishableKey };
+}
+
+async function getAuthHeaders(extraApikey?: string): Promise<Record<string, string>> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  if (extraApikey) {
+    headers.apikey = extraApikey;
+  }
+  if (supabase) {
+    try {
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+    } catch {
+      // Ignore session read error; backend will return 401 cleanly
+    }
+  }
+  return headers;
+}
+
+async function requestJson<T>(
+  url: string,
+  options: { method?: 'GET' | 'POST' | 'PUT'; body?: Record<string, unknown>; edgeAction?: string } = {}
+): Promise<T> {
+  const edge = getEdgeGatewayConfig();
+  const useEdge = edge.enabled && Boolean(options.edgeAction);
+  const targetUrl = useEdge ? edge.url : url;
+  const headers = await getAuthHeaders(useEdge ? edge.publishableKey : undefined);
+  const fetchInit: RequestInit = useEdge
+    ? {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ action: options.edgeAction, ...(options.body ?? {}) }),
+      }
+    : {
+        method: options.method ?? 'POST',
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      };
+
+  const res = await fetch(targetUrl, fetchInit);
+  const data = (await res.json().catch(() => ({}))) as T & {
+    error?: string;
+    code?: string;
+    usageToday?: AiDailyUsageSummary;
+  };
   if (!res.ok) {
-    throw new Error(data.error || `Permintaan AI gagal (HTTP ${res.status}).`);
+    throw new AiApiError(
+      data.error || `Permintaan AI gagal (HTTP ${res.status}).`,
+      res.status,
+      data.code
+    );
+  }
+  if (data.usageToday) {
+    emitAiUsageUpdated(data.usageToday);
   }
   return data;
+}
+
+export async function fetchAiAccountStatus(): Promise<AiAccountStatus> {
+  return requestJson<AiAccountStatus>('/api/ai/account-status', {
+    method: 'GET',
+    edgeAction: 'account-status',
+  });
+}
+
+export async function saveAiAgentProfile(
+  profile: AiTutorProfileSettings
+): Promise<{ ok: boolean; agentProfile: AiTutorProfileSettings }> {
+  return requestJson<{ ok: boolean; agentProfile: AiTutorProfileSettings }>(
+    '/api/ai/agent-profile',
+    {
+      method: 'PUT',
+      edgeAction: 'save-agent-profile',
+      body: {
+        mentorName: profile.mentorName ?? 'Tutor AI Pribadi',
+        coachingStyle: profile.coachingStyle,
+        targetGoal: profile.targetGoal,
+        customInstructions: profile.customInstructions ?? '',
+        personalizeWithProgress: profile.personalizeWithProgress,
+      },
+    }
+  );
+}
+
+export async function fetchAdminAiUsageSummary(): Promise<AdminAiUsageSummary> {
+  return requestJson<AdminAiUsageSummary>('/api/admin/ai-usage-summary', {
+    method: 'GET',
+    edgeAction: 'admin-usage-summary',
+  });
 }
 
 export async function askAiTutor(params: {
@@ -195,8 +350,12 @@ export async function askAiTutor(params: {
   messages: AiTutorMessage[];
   learnerContext?: AiLearnerContext;
   evaluationContext?: string;
-}): Promise<{ reply: string }> {
-  return postJson<{ reply: string }>('/api/ai/tutor', params);
+}): Promise<{ reply: string; usageToday?: AiDailyUsageSummary }> {
+  return requestJson<{ reply: string; usageToday?: AiDailyUsageSummary }>('/api/ai/tutor', {
+    method: 'POST',
+    edgeAction: 'tutor',
+    body: params,
+  });
 }
 
 export async function evaluateWritingWithAi(params: {
@@ -210,7 +369,11 @@ export async function evaluateWritingWithAi(params: {
   rubricCriteria: { id: string; name: string; description: string }[];
   learnerContext?: AiLearnerContext;
 }): Promise<AiWritingEvaluation> {
-  return postJson<AiWritingEvaluation>('/api/ai/evaluate-writing', params);
+  return requestJson<AiWritingEvaluation>('/api/ai/evaluate-writing', {
+    method: 'POST',
+    edgeAction: 'evaluate-writing',
+    body: params,
+  });
 }
 
 export async function evaluateSpeakingWithAi(params: {
@@ -224,7 +387,11 @@ export async function evaluateSpeakingWithAi(params: {
   rubricCriteria: { id: string; name: string; description: string }[];
   learnerContext?: AiLearnerContext;
 }): Promise<AiSpeakingEvaluation> {
-  return postJson<AiSpeakingEvaluation>('/api/ai/evaluate-speaking', params);
+  return requestJson<AiSpeakingEvaluation>('/api/ai/evaluate-speaking', {
+    method: 'POST',
+    edgeAction: 'evaluate-speaking',
+    body: params,
+  });
 }
 
 export async function explainWithAi(params: {
@@ -236,7 +403,11 @@ export async function explainWithAi(params: {
   userAnswer?: string;
   existingNote?: string;
 }): Promise<AiExplanationResult> {
-  return postJson<AiExplanationResult>('/api/ai/explain', params);
+  return requestJson<AiExplanationResult>('/api/ai/explain', {
+    method: 'POST',
+    edgeAction: 'explain',
+    body: params,
+  });
 }
 
 export function blobToBase64(blob: Blob): Promise<string> {

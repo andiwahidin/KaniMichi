@@ -21,7 +21,7 @@ export default defineConfig(({command}) => {
           'pwa-maskable-512x512.png',
         ],
         manifest: {
-          id: '/',
+          id: './',
           name: 'Leksika — Tutor Multibahasa & Sertifikasi Global',
           short_name: 'Leksika',
           description:
@@ -31,8 +31,8 @@ export default defineConfig(({command}) => {
           background_color: '#F8F9FA',
           display: 'standalone',
           orientation: 'any',
-          scope: '/',
-          start_url: '/',
+          scope: './',
+          start_url: './',
           categories: ['education', 'books', 'productivity'],
           icons: [
             {

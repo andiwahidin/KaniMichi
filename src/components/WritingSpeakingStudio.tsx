@@ -25,10 +25,13 @@ import {
   buildLearnerContext,
   evaluateSpeakingWithAi,
   evaluateWritingWithAi,
+  fetchAiAccountStatus,
+  subscribeAiUsageUpdated,
   type AiSpeakingEvaluation,
   type AiTutorMessage,
   type AiWritingEvaluation,
 } from '../lib/aiTutor';
+import type { AiAccountStatus } from '../types/curriculum';
 import type {
   StudioExamTrack,
   StudioPromptItem,
@@ -370,9 +373,11 @@ export const WritingSpeakingStudio: React.FC = () => {
   const {
     dataset,
     state,
+    cloudUser,
     userProfile,
     activeLanguage,
     setActiveView,
+    openAuthModal,
     recordStudioAttempt,
   } = useApp();
 
@@ -431,6 +436,25 @@ export const WritingSpeakingStudio: React.FC = () => {
   const [followUpInput, setFollowUpInput] = useState('');
   const [followUpLoading, setFollowUpLoading] = useState(false);
   const [followUpError, setFollowUpError] = useState<string | null>(null);
+  const [aiAccountStatus, setAiAccountStatus] = useState<AiAccountStatus | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchAiAccountStatus()
+      .then((status) => {
+        if (active) setAiAccountStatus(status);
+      })
+      .catch(() => {
+        // Keep silent if offline
+      });
+    const unsub = subscribeAiUsageUpdated((usageToday) => {
+      setAiAccountStatus((prev) => (prev ? { ...prev, usageToday } : prev));
+    });
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, [cloudUser?.id]);
 
   const enAccent = state.settings.englishAccent ?? 'en-US';
 
@@ -1825,6 +1849,46 @@ export const WritingSpeakingStudio: React.FC = () => {
             AI Agent pribadi untuk memeriksa tulisan dan rekaman suara Bahasa Inggris, Jepang, dan
             Arab — lengkap dengan memori kesalahan akun Anda, skor rubrik, dan diskusi lanjutan.
           </p>
+          {/* Clean unboxed read-only per-account AI status & daily usage */}
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-1 text-xs text-slate-600 dark:text-slate-400">
+            <span
+              className={
+                !cloudUser
+                  ? 'font-semibold text-slate-600 dark:text-slate-400'
+                  : aiAccountStatus?.isLinked
+                  ? 'font-semibold text-emerald-700 dark:text-emerald-400'
+                  : 'font-semibold text-amber-700 dark:text-amber-400'
+              }
+            >
+              {!cloudUser
+                ? 'Masuk akun untuk memakai Pemeriksa AI pribadi'
+                : aiAccountStatus?.isLinked
+                ? `${aiAccountStatus.keyLabel || 'AI Akun Pribadi'} Aktif`
+                : 'Koneksi AI Akun Belum Tertaut (Hubungi Administrator)'}
+            </span>
+            {cloudUser && aiAccountStatus?.usageToday && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono-num">
+                  Aktivitas Hari Ini: {aiAccountStatus.usageToday.totalCount} sesi
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>Akses Tanpa Batas</span>
+              </>
+            )}
+            {!cloudUser && (
+              <>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={openAuthModal}
+                  className="font-semibold text-[#0284C7] hover:underline cursor-pointer"
+                >
+                  Masuk Akun
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
 
