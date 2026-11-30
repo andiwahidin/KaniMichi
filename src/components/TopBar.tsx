@@ -221,7 +221,7 @@ export const TopBar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-30 safe-top bg-white/95 dark:bg-[#161A22]/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-6 min-w-0">
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"
@@ -229,7 +229,7 @@ export const TopBar: React.FC = () => {
             setActiveLanguage('all', 'dashboard');
             setMobileMenuOpen(false);
           }}
-          className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284C7] cursor-pointer"
+          className="font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284C7] cursor-pointer"
         >
           Leksika
         </button>
@@ -321,7 +321,7 @@ export const TopBar: React.FC = () => {
         </nav>
 
         {/* Zone 3: Compact Language Switcher + Primary CTA + Mobile Trigger */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
           {/* Header Language Switcher */}
           <div ref={langDropdownRef} className="relative">
             <button
@@ -329,7 +329,7 @@ export const TopBar: React.FC = () => {
               aria-haspopup="menu"
               aria-expanded={langMenuOpen}
               onClick={() => setLangMenuOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 min-h-[36px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 min-h-[38px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap transition-colors cursor-pointer"
             >
               <Globe className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
               <span>{currentLangMeta.shortLabel}</span>
@@ -339,7 +339,7 @@ export const TopBar: React.FC = () => {
             {langMenuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 mt-2 w-60 rounded-xl bg-white dark:bg-[#161A22] border border-slate-200 dark:border-slate-800 shadow-xl py-1.5 z-50"
+                className="absolute right-0 mt-2 w-60 max-w-[calc(100vw-1.5rem)] rounded-xl bg-white dark:bg-[#161A22] border border-slate-200 dark:border-slate-800 shadow-xl py-1.5 z-50"
               >
                 <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                   Pilih Jalur Bahasa
@@ -356,7 +356,7 @@ export const TopBar: React.FC = () => {
                         setLangMenuOpen(false);
                         setMobileMenuOpen(false);
                       }}
-                      className={`w-full text-left px-3 py-2 flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                      className={`w-full text-left px-3 py-2.5 flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                         selected
                           ? 'bg-slate-100 dark:bg-slate-800/80 text-slate-950 dark:text-white'
                           : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/40'
@@ -365,9 +365,9 @@ export const TopBar: React.FC = () => {
                       <div className="min-w-0">
                         <div className="text-sm font-semibold flex items-center gap-2">
                           <span className={`w-2 h-2 rounded-full shrink-0 ${opt.accentDot}`} />
-                          <span>{opt.label}</span>
+                          <span className="truncate">{opt.label}</span>
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 pl-4">
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 pl-4 truncate">
                           {opt.subtitle}
                         </div>
                       </div>
@@ -385,23 +385,25 @@ export const TopBar: React.FC = () => {
 
           <button
             type="button"
+            aria-label="Buka Tutor AI"
             onClick={() => {
               setMobileMenuOpen(false);
               openAiTutorWithPrompt('', activeLanguage);
             }}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 min-h-[36px] rounded-lg border border-sky-200 dark:border-sky-900 bg-sky-50/70 dark:bg-sky-950/30 hover:bg-sky-100/80 dark:hover:bg-sky-950/60 text-xs sm:text-sm font-semibold text-[#0284C7] dark:text-sky-300 whitespace-nowrap transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 min-h-[38px] min-w-[38px] rounded-lg border border-sky-200 dark:border-sky-900 bg-sky-50/70 dark:bg-sky-950/30 hover:bg-sky-100/80 dark:hover:bg-sky-950/60 text-xs sm:text-sm font-semibold text-[#0284C7] dark:text-sky-300 whitespace-nowrap transition-colors cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">Tutor AI</span>
-            <span className="sm:hidden">AI</span>
           </button>
 
-          <PWAInstallButton variant="topbar" />
+          <div className="hidden md:block">
+            <PWAInstallButton variant="topbar" />
+          </div>
 
           <button
             type="button"
             onClick={handlePrimaryAction}
-            className={`px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white rounded-lg transition-colors whitespace-nowrap shrink-0 font-mono-num cursor-pointer ${accentBg}`}
+            className={`px-2.5 sm:px-4 py-1.5 sm:py-2 min-h-[38px] max-w-[116px] sm:max-w-none truncate text-xs sm:text-sm font-semibold text-white rounded-lg transition-colors whitespace-nowrap shrink-0 font-mono-num cursor-pointer ${accentBg}`}
           >
             {primaryLabel}
           </button>
@@ -410,7 +412,7 @@ export const TopBar: React.FC = () => {
             type="button"
             aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="lg:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-lg cursor-pointer"
+            className="lg:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-lg cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

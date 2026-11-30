@@ -1,0 +1,1672 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  TOEFL_PART_A_DIALOGUES,
+  TOEFL_LONGER_CONVERSATIONS,
+  TOEFL_ACADEMIC_TALKS,
+  TOEFL_STRUCTURE_QUESTIONS,
+  TOEFL_ERROR_ID_QUESTIONS,
+} from './exam-banks/en-listening-structure.mjs';
+import { ACADEMIC_READING_PASSAGES } from './exam-banks/en-reading-bank.mjs';
+import {
+  TOEIC_PART1_SCENES,
+  TOEIC_PART2_QR,
+  TOEIC_PART3_CONVERSATIONS,
+  TOEIC_PART4_TALKS,
+  TOEIC_PART5_SENTENCES,
+  TOEIC_PART6_PASSAGES,
+  TOEIC_PART7_PASSAGES,
+} from './exam-banks/en-toeic-bank.mjs';
+import {
+  TOEIC_PART3_EXTRA,
+  TOEIC_PART4_EXTRA,
+  TOEIC_PART7_EXTRA,
+} from './exam-banks/en-toeic-extra.mjs';
+import {
+  TOAFL_HIWAR_QASHIR,
+  TOAFL_HIWAR_THAWIL,
+  TOAFL_MUHADHARAH,
+  TOAFL_IKMAL_QUESTIONS,
+  TOAFL_ERROR_ID_QUESTIONS,
+  TOAFL_READING_PASSAGES,
+} from './exam-banks/ar-bank.mjs';
+import {
+  JLPT_STAR_ORDER,
+  JLPT_PASSAGE_GRAMMAR,
+  JLPT_INFO_RETRIEVAL,
+  JLPT_QUICK_RESPONSE,
+} from './exam-banks/ja-bank.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT, 'public', 'data');
+const OUT_DIR = path.join(DATA_DIR, 'exam-packages');
+
+fs.mkdirSync(OUT_DIR, { recursive: true });
+
+// Deterministic PRNG for reproducible distractor shuffling
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleWithSeed(arr, seed) {
+  const rng = mulberry32(seed);
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function stripFurigana(text) {
+  return String(text || '').replace(/\[[^\]]+\]/g, '');
+}
+
+function makeChoicesShuffled(correct, distractors, seed) {
+  const uniq = [correct];
+  for (const d of distractors) {
+    if (d && !uniq.includes(d)) uniq.push(d);
+    if (uniq.length === 4) break;
+  }
+  const shuffled = shuffleWithSeed(uniq, seed);
+  return {
+    choices: shuffled,
+    answerIndex: shuffled.indexOf(correct),
+  };
+}
+
+function finalizeSection(pkgId, sectionSpec) {
+  const subTypeCounts = new Map();
+  const subTypeLabels = new Map();
+  for (const q of sectionSpec.questions) {
+    subTypeCounts.set(q.subTypeId, (subTypeCounts.get(q.subTypeId) || 0) + 1);
+    subTypeLabels.set(q.subTypeId, q.subTypeLabel);
+  }
+  const subTypes = Array.from(subTypeCounts.entries()).map(([id, count]) => ({
+    id,
+    label: subTypeLabels.get(id),
+    count,
+  }));
+  return {
+    ...sectionSpec,
+    subTypes,
+  };
+}
+
+function finalizePackage(pkg) {
+  let num = 1;
+  const sections = pkg.sections.map((sec, sIdx) => {
+    const questions = sec.questions.map((q, qIdx) => ({
+      ...q,
+      number: num++,
+      sectionId: sec.id,
+      id: `${pkg.id}__${q.subTypeId}__${sIdx + 1}_${qIdx + 1}`,
+    }));
+    return finalizeSection(pkg.id, { ...sec, order: sIdx + 1, questions });
+  });
+
+  const totalQuestions = sections.reduce((sum, s) => sum + s.questions.length, 0);
+  const totalDurationSec = sections.reduce((sum, s) => sum + s.timeLimitSec, 0);
+
+  return {
+    ...pkg,
+    totalQuestions,
+    totalDurationSec,
+    sections,
+  };
+}
+
+// ============================================================================
+// Load Existing JLPT Data Banks (curriculum-60 + 4 packs each for N5..N1)
+// ============================================================================
+
+function loadJson(relPath) {
+  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, relPath), 'utf8'));
+}
+
+function loadAllJlptPacks(folder, levelLower) {
+  const names = [`${levelLower}.json`, `${levelLower}-pack2.json`, `${levelLower}-pack3.json`, `${levelLower}-pack4.json`];
+  const out = [];
+  for (const name of names) {
+    const full = path.join(DATA_DIR, folder, name);
+    if (fs.existsSync(full)) {
+      const data = JSON.parse(fs.readFileSync(full, 'utf8'));
+      const items = Array.isArray(data) ? data : data.items || [];
+      out.push(...items);
+    }
+  }
+  return out;
+}
+
+const curriculumRaw = loadJson('curriculum-60.json').items;
+const kanjiByJlpt = { 5: [], 4: [], 3: [], 2: [], 1: [] };
+const kanjiJlptLookup = new Map();
+for (const row of curriculumRaw) {
+  if (row[1] === 1) {
+    const jlptNum = row[11];
+    kanjiJlptLookup.set(row[0], jlptNum);
+    if (kanjiByJlpt[jlptNum]) {
+      kanjiByJlpt[jlptNum].push({
+        id: row[0],
+        char: row[3],
+        meaning: row[4],
+        onyomi: row[6] || [],
+        kunyomi: row[7] || [],
+      });
+    }
+  }
+}
+
+const vocabByJlpt = { 5: [], 4: [], 3: [], 2: [], 1: [] };
+for (const row of curriculumRaw) {
+  if (row[1] === 2) {
+    const word = row[3];
+    const meaning = row[4];
+    const readings = row[6] || [];
+    const pos = row[7] || '';
+    const kIds = row[8] || [];
+    const wkLevel = row[2];
+    let jlptNum = 3;
+    if (kIds.length > 0) {
+      const levels = kIds.map((id) => kanjiJlptLookup.get(id)).filter(Boolean);
+      if (levels.length > 0) jlptNum = Math.min(...levels);
+    } else if (wkLevel <= 10) jlptNum = 5;
+    else if (wkLevel <= 20) jlptNum = 4;
+    else if (wkLevel <= 35) jlptNum = 3;
+    else if (wkLevel <= 48) jlptNum = 2;
+    else jlptNum = 1;
+
+    if (word && readings[0] && /[\u4e00-\u9faf]/.test(word) && vocabByJlpt[jlptNum]) {
+      vocabByJlpt[jlptNum].push({
+        id: row[0],
+        word,
+        reading: readings[0],
+        meaning,
+        pos,
+      });
+    }
+  }
+}
+
+// ============================================================================
+// 1. JLPT Builder (N5 Paket 1 & 2, N4–N1 Paket 1)
+// ============================================================================
+
+function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
+  const levelStr = `N${levelNum}`;
+  const levelLower = `n${levelNum}`;
+  const variantId = `jlpt-${levelLower}`;
+  const pkgId = `${variantId}-0${pkgNum}`;
+
+  const allGrammar = loadAllJlptPacks('grammar', levelLower);
+  const allKanaVocab = loadAllJlptPacks('kana-vocab', levelLower);
+  const allReading = loadAllJlptPacks('reading', levelLower);
+  const allListening = loadAllJlptPacks('listening', levelLower);
+  const allVocab = vocabByJlpt[levelNum];
+
+  // Disjoint half-slicing when pkgNum === 2 so N5 Paket 1 & Paket 2 have zero overlap
+  const sliceForPkg = (arr, count) => {
+    if (pkgNum === 1) return arr.slice(0, count);
+    const offset = Math.min(count, Math.max(0, arr.length - count));
+    return arr.slice(offset, offset + count);
+  };
+
+  // --- Moji-Goi counts per level ---
+  const counts = {
+    5: { kanjiRead: 10, kanjiWrite: 8, context: 7, synonym: 5, sentGram: 12, star: 5, passGram: 4, readingTarget: 17, info: 2, listenTracks: 19, quick: 6 },
+    4: { kanjiRead: 10, kanjiWrite: 8, context: 8, synonym: 6, sentGram: 14, star: 5, passGram: 4, readingTarget: 17, info: 2, listenTracks: 20, quick: 6 },
+    3: { kanjiRead: 10, kanjiWrite: 8, context: 10, synonym: 7, sentGram: 14, star: 5, passGram: 4, readingTarget: 17, info: 2, listenTracks: 22, quick: 6 },
+    2: { kanjiRead: 10, kanjiWrite: 8, context: 10, synonym: 7, sentGram: 14, star: 5, passGram: 4, readingTarget: 15, info: 2, listenTracks: 24, quick: 6 },
+    1: { kanjiRead: 10, kanjiWrite: 8, context: 10, synonym: 7, sentGram: 14, star: 5, passGram: 4, readingTarget: 15, info: 2, listenTracks: 24, quick: 6 },
+  }[levelNum];
+
+  const mojiQuestions = [];
+  const shuffledVocab = shuffleWithSeed(allVocab, seedBase + 11);
+  const vocabSliceOffset = pkgNum === 2 ? 40 : 0;
+
+  // 1a. Kanji Reading (漢字読み)
+  const kanjiReadPool = shuffledVocab.slice(vocabSliceOffset, vocabSliceOffset + counts.kanjiRead);
+  kanjiReadPool.forEach((v, i) => {
+    const distractors = shuffledVocab
+      .filter((o) => o.reading !== v.reading && Math.abs(o.reading.length - v.reading.length) <= 2)
+      .slice(i * 3, i * 3 + 12)
+      .map((o) => o.reading);
+    const { choices, answerIndex } = makeChoicesShuffled(v.reading, distractors, seedBase + 100 + i);
+    mojiQuestions.push({
+      subTypeId: 'moji-kanji-read',
+      subTypeLabel: 'Cara Baca Kanji (漢字読み)',
+      format: 'mcq',
+      prompt: `次のことばの読み方として最もよいものを一つ選びなさい：「${v.word}」`,
+      promptSub: `Arti kata: ${v.meaning}`,
+      choices,
+      answerIndex,
+      explanationId: `Kosakata 「${v.word}」 (${v.meaning}) dibaca 「${v.reading}」.`,
+    });
+  });
+
+  // 1b. Kanji Orthography (表記)
+  const kanjiWritePool = shuffledVocab.slice(vocabSliceOffset + counts.kanjiRead, vocabSliceOffset + counts.kanjiRead + counts.kanjiWrite);
+  kanjiWritePool.forEach((v, i) => {
+    const distractors = shuffledVocab
+      .filter((o) => o.word !== v.word)
+      .slice(i * 4 + 5, i * 4 + 20)
+      .map((o) => o.word);
+    const { choices, answerIndex } = makeChoicesShuffled(v.word, distractors, seedBase + 200 + i);
+    mojiQuestions.push({
+      subTypeId: 'moji-kanji-write',
+      subTypeLabel: 'Penulisan Kanji (表記)',
+      format: 'mcq',
+      prompt: `次のひらがなの漢字の書き方として最もよいものを一つ選びなさい：「${v.reading}」`,
+      promptSub: `Makna: ${v.meaning}`,
+      choices,
+      answerIndex,
+      explanationId: `Penulisan kanji yang tepat untuk 「${v.reading}」 (${v.meaning}) adalah 「${v.word}」.`,
+    });
+  });
+
+  // 1c. Contextual Vocabulary (文脈規定) from kana-vocab packs
+  const kvSlice = sliceForPkg(allKanaVocab, counts.context + counts.synonym);
+  kvSlice.slice(0, counts.context).forEach((kv, i) => {
+    if (kv.quiz && kv.quiz.choices && kv.quiz.choices.length >= 4) {
+      const sentence = kv.quiz.sentence || `${kv.quiz.sentenceBefore || ''}（　　　）${kv.quiz.sentenceAfter || ''}`;
+      const ansIdx = kv.quiz.choices.indexOf(kv.quiz.answer);
+      const safeAns = ansIdx >= 0 ? ansIdx : 0;
+      mojiQuestions.push({
+        subTypeId: 'moji-context',
+        subTypeLabel: 'Kosakata Kontekstual (文脈規定)',
+        format: 'mcq',
+        prompt: `（　　　）に入れるのに最もよいものを一つ選びなさい。`,
+        promptSub: sentence,
+        choices: kv.quiz.choices.slice(0, 4),
+        answerIndex: safeAns,
+        explanationId: `「${kv.word}」 berarti "${kv.primaryMeaning}". ${kv.usageNote || ''}`,
+      });
+    } else {
+      const distractors = allKanaVocab.filter((o) => o.word !== kv.word).slice(i * 3, i * 3 + 10).map((o) => o.word);
+      const { choices, answerIndex } = makeChoicesShuffled(kv.word, distractors, seedBase + 300 + i);
+      const exBlank = kv.example?.jp ? kv.example.jp.replace(kv.word, '（　　　）') : `（　　　） — ${kv.primaryMeaning}`;
+      mojiQuestions.push({
+        subTypeId: 'moji-context',
+        subTypeLabel: 'Kosakata Kontekstual (文脈規定)',
+        format: 'mcq',
+        prompt: `（　　　）に入れるのに最もよいものを一つ選びなさい。`,
+        promptSub: exBlank,
+        choices,
+        answerIndex,
+        explanationId: `Kata yang sesuai konteks adalah 「${kv.word}」 (${kv.primaryMeaning}).`,
+      });
+    }
+  });
+
+  // 1d. Paraphrase / Meaning (言い換え類義)
+  kvSlice.slice(counts.context, counts.context + counts.synonym).forEach((kv, i) => {
+    const distractors = allKanaVocab
+      .filter((o) => o.primaryMeaning !== kv.primaryMeaning)
+      .slice(i * 3 + 2, i * 3 + 15)
+      .map((o) => o.primaryMeaning);
+    const { choices, answerIndex } = makeChoicesShuffled(kv.primaryMeaning, distractors, seedBase + 400 + i);
+    mojiQuestions.push({
+      subTypeId: 'moji-synonym',
+      subTypeLabel: 'Sinonim & Makna (言い換え類義)',
+      format: 'mcq',
+      prompt: `次の文の「${kv.word}」の意味に最も近いものを一つ選びなさい。`,
+      promptSub: kv.example?.jp || kv.word,
+      choices,
+      answerIndex,
+      explanationId: `「${kv.word}」 bermakna "${kv.primaryMeaning}".`,
+    });
+  });
+
+  // --- Bunpou & Dokkai ---
+  const bunpouDokkaiStimuli = [];
+  const bunpouDokkaiQuestions = [];
+
+  // 2a. Sentence Grammar (文の文法 1)
+  const gramSlice = sliceForPkg(allGrammar, counts.sentGram);
+  gramSlice.forEach((g, i) => {
+    const qz = g.quiz || {};
+    const sent = `${qz.sentenceBefore || ''}（　　　）${qz.sentenceAfter || ''}`;
+    const rawChoices = Array.isArray(qz.choices) && qz.choices.length >= 4
+      ? qz.choices.slice(0, 4)
+      : [g.pattern, 'のに', 'ながら', 'ばかり'];
+    const answerText = qz.answer || rawChoices[0];
+    const { choices, answerIndex } = makeChoicesShuffled(
+      answerText,
+      rawChoices.filter((c) => c !== answerText),
+      seedBase + 500 + i
+    );
+    bunpouDokkaiQuestions.push({
+      subTypeId: 'bunpou-sentence',
+      subTypeLabel: 'Tata Bahasa Kalimat (文の文法)',
+      format: 'mcq',
+      prompt: `次の文の（　　　）に入れるのに最もよいものを一つ選びなさい。`,
+      promptSub: sent,
+      choices,
+      answerIndex,
+      explanationId: `Pola 「${g.pattern}」 bermakna "${g.meaning}". Struktur: ${g.structure || '-'}.`,
+    });
+  });
+
+  // 2b. Star-Order ★ (文の組み立て)
+  const starBank = JLPT_STAR_ORDER[levelStr] || JLPT_STAR_ORDER.N5;
+  const starSlice = pkgNum === 2 && starBank.length >= 10 ? starBank.slice(6, 6 + counts.star) : starBank.slice(0, counts.star);
+  starSlice.forEach((st) => {
+    bunpouDokkaiQuestions.push({
+      subTypeId: 'bunpou-star',
+      subTypeLabel: 'Susun Kalimat ★ (文の組み立て)',
+      format: 'star-order',
+      prompt: '次の文の ★ に入る最もよいものを一つ選びなさい。',
+      starTemplate: {
+        before: st.before,
+        after: st.after,
+        starSlotIndex: st.starSlotIndex,
+      },
+      choices: st.choices,
+      answerIndex: st.answerIndex,
+      explanationId: st.explanationId,
+    });
+  });
+
+  // 2c. Passage Grammar (文章の文法)
+  const passGramBank = JLPT_PASSAGE_GRAMMAR[levelStr];
+  const passGramEntry = pkgNum === 2 && passGramBank.length > 1 ? passGramBank[1] : passGramBank[0];
+  const pgStimId = `${pkgId}-pg-1`;
+  bunpouDokkaiStimuli.push({
+    id: pgStimId,
+    kind: 'passage',
+    title: `文章の文法：${passGramEntry.title}`,
+    subtitle: 'Tata Bahasa Wacana (Cloze)',
+    paragraphs: passGramEntry.paragraphs,
+  });
+  passGramEntry.questions.slice(0, counts.passGram).forEach(([prompt, choices, answerIndex, explanationId]) => {
+    bunpouDokkaiQuestions.push({
+      subTypeId: 'bunpou-passage',
+      subTypeLabel: 'Tata Bahasa Wacana (文章の文法)',
+      format: 'cloze',
+      stimulusId: pgStimId,
+      prompt,
+      choices,
+      answerIndex,
+      explanationId,
+    });
+  });
+
+  // 2d. Reading Comprehension (読解: Short, Mid, Long) from public/data/reading/
+  const readingPool = pkgNum === 2
+    ? allReading.slice(Math.floor(allReading.length / 2))
+    : allReading;
+  let readQCount = 0;
+  for (const rp of readingPool) {
+    if (readQCount >= counts.readingTarget) break;
+    const stimId = `${pkgId}-rd-${rp.id}`;
+    const pType = rp.passageType || 'short';
+    const subId = pType === 'long' ? 'dokkai-long' : pType === 'medium' || pType === 'mid' ? 'dokkai-mid' : 'dokkai-short';
+    const subLabel =
+      subId === 'dokkai-long'
+        ? 'Membaca Panjang (長文読解)'
+        : subId === 'dokkai-mid'
+        ? 'Membaca Menengah (中文読解)'
+        : 'Membaca Pendek (短文読解)';
+
+    bunpouDokkaiStimuli.push({
+      id: stimId,
+      kind: 'passage',
+      title: stripFurigana(rp.titleJp),
+      subtitle: rp.titleEn,
+      paragraphs: (rp.paragraphs || []).map((p) => stripFurigana(p)),
+      glossary: (rp.keyVocab || []).slice(0, 6).map((kv) => ({
+        term: `${kv.jp}${kv.reading ? ` (${kv.reading})` : ''}`,
+        meaningId: kv.en,
+      })),
+    });
+
+    for (const rq of rp.questions || []) {
+      if (readQCount >= counts.readingTarget) break;
+      bunpouDokkaiQuestions.push({
+        subTypeId: subId,
+        subTypeLabel: subLabel,
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt: stripFurigana(rq.promptJp),
+        choices: (rq.choices || []).map((c) => stripFurigana(c)),
+        answerIndex: rq.answerIndex,
+        explanationId: rq.explanationEn
+          ? `Penjelasan: ${rq.explanationEn}`
+          : 'Jawaban sesuai informasi eksplisit pada teks bacaan di sebelah kiri.',
+      });
+      readQCount += 1;
+    }
+  }
+
+  // 2e. Information Retrieval (情報検索)
+  const infoBank = JLPT_INFO_RETRIEVAL[levelStr];
+  const infoEntry = pkgNum === 2 && infoBank.length > 1 ? infoBank[1] : infoBank[0];
+  const infoStimId = `${pkgId}-info-1`;
+  bunpouDokkaiStimuli.push({
+    id: infoStimId,
+    kind: 'notice',
+    title: `情報検索：${infoEntry.title}`,
+    subtitle: 'Pencarian Informasi (Jadwal & Pengumuman)',
+    paragraphs: infoEntry.paragraphs,
+  });
+  infoEntry.questions.slice(0, counts.info).forEach(([prompt, choices, answerIndex, explanationId]) => {
+    bunpouDokkaiQuestions.push({
+      subTypeId: 'dokkai-info',
+      subTypeLabel: 'Pencarian Informasi (情報検索)',
+      format: 'mcq',
+      stimulusId: infoStimId,
+      prompt,
+      choices,
+      answerIndex,
+      explanationId,
+    });
+  });
+
+  // --- Choukai (Listening) ---
+  const choukaiStimuli = [];
+  const choukaiQuestions = [];
+  const listeningPool = sliceForPkg(allListening, counts.listenTracks);
+
+  const taskLabelMap = {
+    kadai: ['choukai-kadai', 'Pemahaman Tugas (課題理解)'],
+    point: ['choukai-point', 'Pemahaman Poin Kunci (ポイント理解)'],
+    gaiyou: ['choukai-gaiyou', 'Pemahaman Garis Besar (概要理解)'],
+    hatsugen: ['choukai-point', 'Ekspresi & Poin Kunci (発話表現)'],
+    tougou: ['choukai-gaiyou', 'Pemahaman Terpadu (統合理解)'],
+  };
+
+  listeningPool.forEach((tr) => {
+    const stimId = `${pkgId}-ls-${tr.id}`;
+    const [subId, subLabel] = taskLabelMap[tr.taskType] || ['choukai-kadai', 'Pemahaman Tugas (課題理解)'];
+    const audioLines = [];
+    if (tr.introJp) {
+      audioLines.push({
+        speaker: 'Narrator',
+        role: 'narrator',
+        text: stripFurigana(tr.introJp),
+        translationId: tr.introEn,
+      });
+    }
+    for (const ln of tr.lines || []) {
+      audioLines.push({
+        speaker: ln.speaker,
+        role: ln.role || 'narrator',
+        text: stripFurigana(ln.jp),
+        translationId: ln.en,
+      });
+    }
+    if (tr.questionJp) {
+      audioLines.push({
+        speaker: 'Question',
+        role: 'narrator',
+        text: stripFurigana(tr.questionJp),
+        translationId: tr.questionEn,
+      });
+    }
+
+    choukaiStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: stripFurigana(tr.titleJp),
+      subtitle: tr.titleEn,
+      audioLocale: 'ja-JP',
+      audioLines,
+    });
+
+    choukaiQuestions.push({
+      subTypeId: subId,
+      subTypeLabel: subLabel,
+      format: 'mcq',
+      stimulusId: stimId,
+      prompt: stripFurigana(tr.questionJp || '正しい答えを一つ選びなさい。'),
+      choices: (tr.choices || []).map((c) => stripFurigana(c)),
+      answerIndex: tr.answerIndex,
+      explanationId: tr.explanationEn
+        ? `Penjelasan: ${tr.explanationEn}`
+        : 'Jawaban sesuai informasi inti yang diucapkan dalam rekaman audio.',
+    });
+  });
+
+  // Quick Response (即時応答)
+  const quickBank = JLPT_QUICK_RESPONSE[levelStr];
+  const quickSlice = pkgNum === 2 && quickBank.length >= 12 ? quickBank.slice(6, 6 + counts.quick) : quickBank.slice(0, counts.quick);
+  quickSlice.forEach(([utterance, choices, answerIndex, explanationId], idx) => {
+    const stimId = `${pkgId}-qr-${idx + 1}`;
+    choukaiStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `即時応答 #${idx + 1}`,
+      subtitle: 'Respons Cepat (Quick Response)',
+      audioLocale: 'ja-JP',
+      audioLines: [
+        { speaker: 'Speaker', role: idx % 2 === 0 ? 'female' : 'male', text: stripFurigana(utterance) },
+      ],
+    });
+    choukaiQuestions.push({
+      subTypeId: 'choukai-quick',
+      subTypeLabel: 'Respons Cepat (即時応答)',
+      format: 'mcq',
+      stimulusId: stimId,
+      prompt: '文を聞いて、１から３の中から最もよい返事を一つ選びなさい。',
+      choices,
+      answerIndex,
+      explanationId,
+    });
+  });
+
+  // Official JLPT section structure:
+  // N5–N3 have 3 separately timed sections; N2–N1 combine Language Knowledge & Reading into 1 long section + Listening!
+  const timingMap = {
+    5: { sec1: 20 * 60, sec2: 40 * 60, sec3: 30 * 60, pass: 'Lulus ≥ 80/180 (Cutoff 38/120 & 19/60)' },
+    4: { sec1: 25 * 60, sec2: 55 * 60, sec3: 35 * 60, pass: 'Lulus ≥ 90/180 (Cutoff 38/120 & 19/60)' },
+    3: { sec1: 30 * 60, sec2: 70 * 60, sec3: 40 * 60, pass: 'Lulus ≥ 95/180 (Cutoff 19/60 tiap seksi)' },
+    2: { combined: 105 * 60, listen: 50 * 60, pass: 'Lulus ≥ 90/180 (Cutoff 19/60 tiap seksi)' },
+    1: { combined: 110 * 60, listen: 55 * 60, pass: 'Lulus ≥ 100/180 (Cutoff 19/60 tiap seksi)' },
+  }[levelNum];
+
+  const sections = levelNum >= 3
+    ? [
+        {
+          id: 'moji-goi',
+          title: 'Pengetahuan Bahasa (Moji・Goi)',
+          nativeTitle: '言語知識（文字・語彙）',
+          timeLimitSec: timingMap.sec1,
+          isListening: false,
+          maxAudioPlays: 0,
+          instructionsId: `Uji penguasaan cara baca kanji, penulisan kanji, kosakata kontekstual, dan sinonim tingkat JLPT ${levelStr}. Setelah seksi ini selesai, Anda tidak dapat kembali.`,
+          stimuli: [],
+          questions: mojiQuestions,
+        },
+        {
+          id: 'bunpou-dokkai',
+          title: 'Tata Bahasa & Membaca (Bunpou・Dokkai)',
+          nativeTitle: '言語知識（文法）・読解',
+          timeLimitSec: timingMap.sec2,
+          isListening: false,
+          maxAudioPlays: 0,
+          instructionsId: `Mencakup tata bahasa kalimat, susun kalimat ★, tata bahasa wacana, pemahaman bacaan pendek–panjang, dan pencarian informasi (情報検索).`,
+          stimuli: bunpouDokkaiStimuli,
+          questions: bunpouDokkaiQuestions,
+        },
+        {
+          id: 'choukai',
+          title: 'Menyimak (Choukai)',
+          nativeTitle: '聴解',
+          timeLimitSec: timingMap.sec3,
+          isListening: true,
+          maxAudioPlays: 1,
+          instructionsId: 'Aturan ketat JLPT: setiap rekaman percakapan dan respons cepat hanya dapat diputar 1 kali. Dengarkan saksama sebelum memilih jawaban.',
+          stimuli: choukaiStimuli,
+          questions: choukaiQuestions,
+        },
+      ]
+    : [
+        {
+          id: 'gengo-dokkai',
+          title: 'Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)',
+          nativeTitle: '言語知識（文字・語彙・文法）・読解',
+          timeLimitSec: timingMap.combined,
+          isListening: false,
+          maxAudioPlays: 0,
+          instructionsId: `Sesuai format resmi JLPT ${levelStr}, seluruh soal Kosakata, Kanji, Tata Bahasa, Susun Kalimat ★, dan Membaca digabung dalam satu sesi penuh (${timingMap.combined / 60} menit). Atur kecepatan Anda dengan cermat.`,
+          stimuli: bunpouDokkaiStimuli,
+          questions: [...mojiQuestions, ...bunpouDokkaiQuestions],
+        },
+        {
+          id: 'choukai',
+          title: 'Menyimak (Choukai)',
+          nativeTitle: '聴解',
+          timeLimitSec: timingMap.listen,
+          isListening: true,
+          maxAudioPlays: 1,
+          instructionsId: `Aturan ketat JLPT ${levelStr}: setiap rekaman audio hanya diputar 1 kali tanpa pengulangan.`,
+          stimuli: choukaiStimuli,
+          questions: choukaiQuestions,
+        },
+      ];
+
+  return finalizePackage({
+    id: pkgId,
+    variantId,
+    language: 'ja',
+    packageNumber: pkgNum,
+    title: `JLPT ${levelStr} — Paket ${pkgNum}`,
+    subtitle: pkgNum === 1 ? `Simulasi Penuh Standar Resmi ${levelStr} (Set A)` : `Simulasi Penuh Standar Resmi ${levelStr} (Set B — Soal Berbeda)`,
+    difficultyLabel: `Resmi JLPT ${levelStr}`,
+    officialScaleLabel: 'Skala 0–180 (Cutoff Seksi Resmi)',
+    passingBenchmarkLabel: timingMap.pass,
+    sections,
+  });
+}
+
+// ============================================================================
+// 2. TOEFL ITP Builder (Paket 1 & Paket 2 — 140 Qs, 115 min each, zero overlap)
+// ============================================================================
+
+function buildToeflItpPackage(pkgNum) {
+  const pkgId = `toefl-itp-0${pkgNum}`;
+  const isSet2 = pkgNum === 2;
+
+  // Section 1: Listening Comprehension (50 Qs, 35 min)
+  const lStimuli = [];
+  const lQuestions = [];
+  const partADialogues = TOEFL_PART_A_DIALOGUES.slice(isSet2 ? 30 : 0, isSet2 ? 60 : 30);
+  partADialogues.forEach((d, idx) => {
+    const stimId = `${pkgId}-l-a-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part A — Short Dialogue #${idx + 1}`,
+      subtitle: 'Campus & Daily Conversation',
+      audioLocale: 'en-US',
+      audioLines: d.lines,
+    });
+    lQuestions.push({
+      subTypeId: 'listening-part-a',
+      subTypeLabel: 'Part A: Dialog Singkat',
+      format: 'mcq',
+      stimulusId: stimId,
+      prompt: d.prompt,
+      choices: d.choices,
+      answerIndex: d.answerIndex,
+      explanationId: d.explanationId,
+    });
+  });
+
+  const convos = TOEFL_LONGER_CONVERSATIONS.slice(isSet2 ? 2 : 0, isSet2 ? 4 : 2);
+  convos.forEach((c, idx) => {
+    const stimId = `${pkgId}-l-b-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part B — ${c.title}`,
+      subtitle: 'Extended Campus Conversation (4 Questions)',
+      audioLocale: 'en-US',
+      audioLines: c.lines,
+    });
+    c.questions.forEach((q) => {
+      lQuestions.push({
+        subTypeId: 'listening-part-b',
+        subTypeLabel: 'Part B: Percakapan Panjang',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt: q.prompt,
+        choices: q.choices,
+        answerIndex: q.answerIndex,
+        explanationId: q.explanationId,
+      });
+    });
+  });
+
+  const talks = TOEFL_ACADEMIC_TALKS.slice(isSet2 ? 3 : 0, isSet2 ? 6 : 3);
+  talks.forEach((t, idx) => {
+    const stimId = `${pkgId}-l-c-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part C — ${t.title}`,
+      subtitle: 'Academic Mini-Lecture (4 Questions)',
+      audioLocale: 'en-US',
+      audioLines: t.lines,
+    });
+    t.questions.forEach((q) => {
+      lQuestions.push({
+        subTypeId: 'listening-part-c',
+        subTypeLabel: 'Part C: Kuliah Akademik (Talks)',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt: q.prompt,
+        choices: q.choices,
+        answerIndex: q.answerIndex,
+        explanationId: q.explanationId,
+      });
+    });
+  });
+
+  // Section 2: Structure & Written Expression (40 Qs, 25 min)
+  const sQuestions = [];
+  const structSlice = TOEFL_STRUCTURE_QUESTIONS.slice(isSet2 ? 15 : 0, isSet2 ? 30 : 15);
+  structSlice.forEach((s) => {
+    sQuestions.push({
+      subTypeId: 'structure-completion',
+      subTypeLabel: 'Structure (Melengkapi Kalimat)',
+      format: 'mcq',
+      prompt: s.prompt,
+      choices: s.choices,
+      answerIndex: s.answerIndex,
+      explanationId: s.explanationId,
+    });
+  });
+
+  const errSlice = TOEFL_ERROR_ID_QUESTIONS.slice(isSet2 ? 25 : 0, isSet2 ? 50 : 25);
+  errSlice.forEach((e) => {
+    const parts = e.errorSentenceParts || e.parts || [];
+    const segmentLabels = ['A', 'B', 'C', 'D'].map((letter) => {
+      const part = parts.find((p) => p.segment === letter);
+      return `(${letter}) ${part ? part.text : letter}`;
+    });
+    sQuestions.push({
+      subTypeId: 'written-expression',
+      subTypeLabel: 'Written Expression (Error ID)',
+      format: 'error-id',
+      prompt: 'Identify the ONE underlined word or phrase (A, B, C, or D) that must be changed in order for the sentence to be correct.',
+      errorSentenceParts: parts,
+      choices: segmentLabels,
+      answerIndex: e.answerIndex,
+      explanationId: e.explanationId,
+    });
+  });
+
+  // Section 3: Reading Comprehension (50 Qs, 55 min — 5 passages × 10 Qs)
+  const rStimuli = [];
+  const rQuestions = [];
+  const passages = ACADEMIC_READING_PASSAGES.slice(isSet2 ? 5 : 0, isSet2 ? 10 : 5);
+  passages.forEach((p, idx) => {
+    const stimId = `${pkgId}-r-${idx + 1}`;
+    rStimuli.push({
+      id: stimId,
+      kind: 'passage',
+      title: `Passage ${idx + 1}: ${p.title}`,
+      subtitle: p.subtitle,
+      paragraphs: p.paragraphs,
+    });
+    p.questions.forEach((q) => {
+      // For TOEFL ITP, convert TFNG & short-answer into standard 4-choice MCQ while preserving rich question variety
+      const isItpAdjusted = q.format === 'tfng' || q.format === 'short-answer';
+      const prompt =
+        q.format === 'tfng'
+          ? `Based on the passage, which statement accurately evaluates the following claim? "${q.prompt}"`
+          : q.format === 'short-answer'
+          ? q.prompt.replace(/^Write ONE WORD from paragraph \d+:\s*/i, 'Choose the word from the passage that best completes the statement: ')
+          : q.prompt;
+      const choices =
+        q.format === 'tfng'
+          ? [
+              'The passage directly supports this statement as true.',
+              'The passage directly contradicts this statement.',
+              'The passage provides no information to verify this statement.',
+              'The statement is mentioned only as a future prediction.',
+            ]
+          : q.choices;
+
+      rQuestions.push({
+        subTypeId: isItpAdjusted ? 'reading-detail' : q.subTypeId,
+        subTypeLabel: isItpAdjusted ? 'Detail Factual & Negatif' : q.subTypeLabel,
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt,
+        choices,
+        answerIndex: q.answerIndex,
+        explanationId: q.explanationId,
+      });
+    });
+  });
+
+  return finalizePackage({
+    id: pkgId,
+    variantId: 'toefl-itp',
+    language: 'en',
+    packageNumber: pkgNum,
+    title: `TOEFL ITP — Paket ${pkgNum}`,
+    subtitle: pkgNum === 1 ? 'Simulasi Resmi 140 Soal · 115 Menit (Form A)' : 'Simulasi Resmi 140 Soal · 115 Menit (Form B — Soal Berbeda)',
+    difficultyLabel: 'Level 1 Akademik (CEFR B1–C1)',
+    officialScaleLabel: 'Skala 310–677',
+    passingBenchmarkLabel: 'Target ≥ 550 (Beasiswa / Pascasarjana)',
+    sections: [
+      {
+        id: 'listening',
+        title: 'Section 1: Listening Comprehension',
+        timeLimitSec: 35 * 60,
+        isListening: true,
+        maxAudioPlays: 1,
+        instructionsId: '50 soal dalam 35 menit (Part A Dialog Singkat, Part B Percakapan Panjang, Part C Kuliah Akademik). Setiap audio hanya dapat diputar 1 kali.',
+        stimuli: lStimuli,
+        questions: lQuestions,
+      },
+      {
+        id: 'structure',
+        title: 'Section 2: Structure & Written Expression',
+        timeLimitSec: 25 * 60,
+        isListening: false,
+        maxAudioPlays: 0,
+        instructionsId: '40 soal dalam 25 menit (15 soal Structure + 25 soal Error Identification A/B/C/D). Perhatikan kesesuaian subjek-verba, paralelisme, dan klausa.',
+        stimuli: [],
+        questions: sQuestions,
+      },
+      {
+        id: 'reading',
+        title: 'Section 3: Reading Comprehension',
+        timeLimitSec: 55 * 60,
+        isListening: false,
+        maxAudioPlays: 0,
+        instructionsId: '50 soal dari 5 teks akademik dalam 55 menit. Baca teks di panel kiri dan jawab pertanyaan di panel kanan.',
+        stimuli: rStimuli,
+        questions: rQuestions,
+      },
+    ],
+  });
+}
+
+// ============================================================================
+// 3. TOEFL iBT Builder (Paket 1 — 48 objective Qs, 71 min + Productive Bridge)
+// ============================================================================
+
+function buildToeflIbtPackage() {
+  const pkgId = 'toefl-ibt-01';
+  // Reading: 2 Academic Passages × 10 Qs = 20 Qs (35 min)
+  const rStimuli = [];
+  const rQuestions = [];
+  [ACADEMIC_READING_PASSAGES[0], ACADEMIC_READING_PASSAGES[5]].forEach((p, idx) => {
+    const stimId = `${pkgId}-r-${idx + 1}`;
+    rStimuli.push({
+      id: stimId,
+      kind: 'passage',
+      title: `Academic Passage ${idx + 1}: ${p.title}`,
+      subtitle: p.subtitle,
+      paragraphs: p.paragraphs,
+    });
+    p.questions.forEach((q) => {
+      const prompt =
+        q.format === 'tfng'
+          ? `Which choice accurately reflects the passage regarding this statement? "${q.prompt}"`
+          : q.format === 'short-answer'
+          ? q.prompt.replace(/^Write ONE WORD from paragraph \d+:\s*/i, 'Select the term from the passage that completes the summary: ')
+          : q.prompt;
+      const choices =
+        q.format === 'tfng'
+          ? ['Directly confirmed by the passage', 'Directly contradicted by the passage', 'Not mentioned in the passage', 'Presented only as an unverified rumor']
+          : q.choices;
+      rQuestions.push({
+        subTypeId: q.format === 'tfng' || q.format === 'short-answer' ? 'ibt-reading-detail' : `ibt-${q.subTypeId}`,
+        subTypeLabel: q.format === 'tfng' || q.format === 'short-answer' ? 'Factual & Prose Summary' : q.subTypeLabel,
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt,
+        choices,
+        answerIndex: q.answerIndex,
+        explanationId: q.explanationId,
+      });
+    });
+  });
+
+  // Listening: 2 Campus Convos × 4 (8 Qs) + 5 Academic Lectures × 4 (20 Qs) = 28 Qs (36 min)
+  const lStimuli = [];
+  const lQuestions = [];
+  TOEFL_LONGER_CONVERSATIONS.slice(0, 2).forEach((c, idx) => {
+    const stimId = `${pkgId}-lc-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Campus Conversation ${idx + 1}: ${c.title}`,
+      subtitle: 'Service Encounter / Office Hours',
+      audioLocale: 'en-US',
+      audioLines: c.lines,
+    });
+    c.questions.forEach((q) => {
+      lQuestions.push({
+        subTypeId: 'ibt-listen-convo',
+        subTypeLabel: 'Campus Conversation',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt: q.prompt,
+        choices: q.choices,
+        answerIndex: q.answerIndex,
+        explanationId: q.explanationId,
+      });
+    });
+  });
+  TOEFL_ACADEMIC_TALKS.slice(0, 5).forEach((t, idx) => {
+    const stimId = `${pkgId}-ll-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Academic Lecture ${idx + 1}: ${t.title}`,
+      subtitle: 'University Classroom Lecture',
+      audioLocale: 'en-US',
+      audioLines: t.lines,
+    });
+    t.questions.forEach((q) => {
+      lQuestions.push({
+        subTypeId: 'ibt-listen-lecture',
+        subTypeLabel: 'Academic Lecture',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt: q.prompt,
+        choices: q.choices,
+        answerIndex: q.answerIndex,
+        explanationId: q.explanationId,
+      });
+    });
+  });
+
+  return finalizePackage({
+    id: pkgId,
+    variantId: 'toefl-ibt',
+    language: 'en',
+    packageNumber: 1,
+    title: 'TOEFL iBT — Paket 1',
+    subtitle: 'Format Modern iBT: Reading (20 Soal) + Listening (28 Soal) · 71 Menit',
+    difficultyLabel: 'Akademik Pascasarjana (CEFR B2–C2)',
+    officialScaleLabel: 'Skala 0–120 (Proyeksi Objektif)',
+    passingBenchmarkLabel: 'Target ≥ 90 / 120',
+    productiveBridgeNote: 'Untuk melengkapi simulasi 4 keterampilan iBT, lanjutkan latihan Speaking (4 tugas) & Writing (Integrated + Academic Discussion) di modul Latihan Bahasa Inggris.',
+    sections: [
+      {
+        id: 'ibt-reading',
+        title: 'Section 1: Academic Reading',
+        timeLimitSec: 35 * 60,
+        isListening: false,
+        maxAudioPlays: 0,
+        instructionsId: '2 teks akademik panjang (20 soal) dalam 35 menit sesuai format iBT terbaru.',
+        stimuli: rStimuli,
+        questions: rQuestions,
+      },
+      {
+        id: 'ibt-listening',
+        title: 'Section 2: Campus & Lecture Listening',
+        timeLimitSec: 36 * 60,
+        isListening: true,
+        maxAudioPlays: 1,
+        instructionsId: '2 percakapan kampus dan 5 kuliah akademik (28 soal) dalam 36 menit. Setiap rekaman hanya dapat diputar 1 kali.',
+        stimuli: lStimuli,
+        questions: lQuestions,
+      },
+    ],
+  });
+}
+
+// ============================================================================
+// 4. IELTS Academic Builder (Paket 1 — 80 objective Qs, 90 min + TFNG/Completion)
+// ============================================================================
+
+function buildIeltsPackage() {
+  const pkgId = 'ielts-01';
+  // Listening: 40 Qs in 30 min (4 Official Parts × 10 Qs)
+  const lStimuli = [];
+  const lQuestions = [];
+
+  // Part 1 (Everyday Social Transactional — 10 Qs from short dialogues)
+  TOEFL_PART_A_DIALOGUES.slice(0, 10).forEach((d, i) => {
+    const stimId = `${pkgId}-lp1-${i + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part 1 · Everyday Context #${i + 1}`,
+      subtitle: 'Social & Transactional Dialogue',
+      audioLocale: 'en-GB',
+      audioLines: d.lines,
+    });
+    lQuestions.push({
+      subTypeId: 'ielts-listen-p1',
+      subTypeLabel: 'Listening Part 1: Dialog Sehari-hari',
+      format: 'mcq',
+      stimulusId: stimId,
+      prompt: d.prompt,
+      choices: d.choices,
+      answerIndex: d.answerIndex,
+      explanationId: d.explanationId,
+    });
+  });
+
+  // Part 2 (Everyday Monologue / Public Info — 10 Qs from TOEIC talks)
+  const ieltsP2Talks = [...TOEIC_PART4_TALKS.slice(0, 3), TOEIC_PART4_EXTRA[2]];
+  let p2Count = 0;
+  ieltsP2Talks.forEach((t, idx) => {
+    const stimId = `${pkgId}-lp2-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part 2 · Public Information: ${t.title}`,
+      subtitle: 'Everyday Monologue',
+      audioLocale: 'en-GB',
+      audioLines: t.lines,
+    });
+    for (const [prompt, choices, answerIndex, explanationId] of t.questions) {
+      if (p2Count >= 10) break;
+      lQuestions.push({
+        subTypeId: 'ielts-listen-p2',
+        subTypeLabel: 'Listening Part 2: Monolog Informasi Publik',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt,
+        choices,
+        answerIndex,
+        explanationId,
+      });
+      p2Count += 1;
+    }
+  });
+
+  // Part 3 (Academic Discussion — 10 Qs from longer academic convos)
+  let p3Count = 0;
+  TOEFL_LONGER_CONVERSATIONS.slice(0, 3).forEach((c, idx) => {
+    const stimId = `${pkgId}-lp3-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part 3 · Academic Discussion: ${c.title}`,
+      subtitle: 'University Tutorial / Research Planning',
+      audioLocale: 'en-GB',
+      audioLines: c.lines,
+    });
+    for (const q of c.questions) {
+      if (p3Count >= 10) break;
+      lQuestions.push({
+        subTypeId: 'ielts-listen-p3',
+        subTypeLabel: 'Listening Part 3: Diskusi Akademik',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt: q.prompt,
+        choices: q.choices,
+        answerIndex: q.answerIndex,
+        explanationId: q.explanationId,
+      });
+      p3Count += 1;
+    }
+  });
+
+  // Part 4 (Academic Lecture — 10 Qs from academic talks)
+  let p4Count = 0;
+  TOEFL_ACADEMIC_TALKS.slice(0, 3).forEach((t, idx) => {
+    const stimId = `${pkgId}-lp4-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part 4 · Academic Lecture: ${t.title}`,
+      subtitle: 'University Lecture Monologue',
+      audioLocale: 'en-GB',
+      audioLines: t.lines,
+    });
+    for (const q of t.questions) {
+      if (p4Count >= 10) break;
+      lQuestions.push({
+        subTypeId: 'ielts-listen-p4',
+        subTypeLabel: 'Listening Part 4: Kuliah Akademik',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt: q.prompt,
+        choices: q.choices,
+        answerIndex: q.answerIndex,
+        explanationId: q.explanationId,
+      });
+      p4Count += 1;
+    }
+  });
+
+  // Academic Reading: 4 Passages × 10 Qs = 40 Qs in 60 min (preserving TFNG & Short-Answer Completion!)
+  const rStimuli = [];
+  const rQuestions = [];
+  [ACADEMIC_READING_PASSAGES[1], ACADEMIC_READING_PASSAGES[3], ACADEMIC_READING_PASSAGES[6], ACADEMIC_READING_PASSAGES[9]].forEach(
+    (p, idx) => {
+      const stimId = `${pkgId}-r-${idx + 1}`;
+      rStimuli.push({
+        id: stimId,
+        kind: 'passage',
+        title: `Reading Passage ${idx + 1}: ${p.title}`,
+        subtitle: p.subtitle,
+        paragraphs: p.paragraphs,
+      });
+      p.questions.forEach((q) => {
+        rQuestions.push({
+          subTypeId: `ielts-${q.subTypeId}`,
+          subTypeLabel: q.subTypeLabel,
+          format: q.format,
+          stimulusId: stimId,
+          prompt: q.prompt,
+          choices: q.choices,
+          answerIndex: q.answerIndex,
+          acceptedAnswers: q.acceptedAnswers,
+          explanationId: q.explanationId,
+        });
+      });
+    }
+  );
+
+  return finalizePackage({
+    id: pkgId,
+    variantId: 'ielts',
+    language: 'en',
+    packageNumber: 1,
+    title: 'IELTS Academic — Paket 1',
+    subtitle: 'Simulasi Penuh Objektif: Listening (40 Soal · 30m) + Academic Reading (40 Soal · 60m)',
+    difficultyLabel: 'IELTS Academic (Band 4.0–9.0)',
+    officialScaleLabel: 'Band 0.0–9.0',
+    passingBenchmarkLabel: 'Target Band ≥ 6.5',
+    productiveBridgeNote: 'Untuk latihan Writing Task 1 & Task 2 serta Speaking Part 1–3 dengan penilaian rubrik Band 0–9, lanjutkan ke modul Writing & Speaking Bahasa Inggris.',
+    sections: [
+      {
+        id: 'ielts-listening',
+        title: 'Section 1: IELTS Listening (Parts 1–4)',
+        timeLimitSec: 30 * 60,
+        isListening: true,
+        maxAudioPlays: 1,
+        instructionsId: '40 soal dalam 30 menit (4 bagian dari percakapan sosial hingga kuliah akademik). Audio hanya dapat diputar 1 kali sesuai standar IELTS.',
+        stimuli: lStimuli,
+        questions: lQuestions,
+      },
+      {
+        id: 'ielts-reading',
+        title: 'Section 2: IELTS Academic Reading',
+        timeLimitSec: 60 * 60,
+        isListening: false,
+        maxAudioPlays: 0,
+        instructionsId: '40 soal dalam 60 menit mencakup Pilihan Ganda, True / False / Not Given, dan Isian Singkat (One-Word Completion). Perhatikan batas kata pada soal isian.',
+        stimuli: rStimuli,
+        questions: rQuestions,
+      },
+    ],
+  });
+}
+
+// ============================================================================
+// 5. TOEIC L&R Builder (Paket 1 — Full 200 Qs, 120 min, Parts 1–7)
+// ============================================================================
+
+function buildToeicPackage() {
+  const pkgId = 'toeic-01';
+  const lStimuli = [];
+  const lQuestions = [];
+
+  // Part 1: Photographs / Scene Description (6 Qs)
+  TOEIC_PART1_SCENES.forEach((sc, i) => {
+    const stimId = `${pkgId}-p1-${i + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part 1 · Photograph #${i + 1}`,
+      subtitle: 'Workplace Scene Description',
+      sceneDescription: sc.scene,
+      audioLocale: 'en-US',
+      audioLines: sc.lines,
+    });
+    lQuestions.push({
+      subTypeId: 'toeic-part1',
+      subTypeLabel: 'Part 1: Deskripsi Foto (Photographs)',
+      format: 'mcq',
+      stimulusId: stimId,
+      prompt: 'Choose the statement (A–D) that best describes the scene.',
+      choices: sc.choices,
+      answerIndex: sc.answerIndex,
+      explanationId: sc.explanationId,
+    });
+  });
+
+  // Part 2: Question-Response (25 Qs)
+  TOEIC_PART2_QR.forEach(([qText, choices, answerIndex, explanationId], i) => {
+    const stimId = `${pkgId}-p2-${i + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part 2 · Question-Response #${i + 1}`,
+      subtitle: 'Choose the best spoken response (A–C)',
+      audioLocale: i % 2 === 0 ? 'en-US' : 'en-GB',
+      audioLines: [
+        { speaker: 'Speaker', role: i % 2 === 0 ? 'female' : 'male', text: qText },
+      ],
+    });
+    lQuestions.push({
+      subTypeId: 'toeic-part2',
+      subTypeLabel: 'Part 2: Tanya-Jawab (Question-Response)',
+      format: 'mcq',
+      stimulusId: stimId,
+      prompt: 'Listen to the question or statement and select the most natural response.',
+      choices,
+      answerIndex,
+      explanationId,
+    });
+  });
+
+  // Part 3: Conversations (13 × 3 = 39 Qs)
+  [...TOEIC_PART3_CONVERSATIONS, ...TOEIC_PART3_EXTRA].forEach((c, i) => {
+    const stimId = `${pkgId}-p3-${i + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part 3 · Conversation #${i + 1}: ${c.title}`,
+      subtitle: 'Workplace Dialogue (3 Questions)',
+      audioLocale: 'en-US',
+      audioLines: c.lines,
+    });
+    c.questions.forEach(([prompt, choices, answerIndex, explanationId]) => {
+      lQuestions.push({
+        subTypeId: 'toeic-part3',
+        subTypeLabel: 'Part 3: Percakapan Kantor',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt,
+        choices,
+        answerIndex,
+        explanationId,
+      });
+    });
+  });
+
+  // Part 4: Talks (10 × 3 = 30 Qs)
+  [...TOEIC_PART4_TALKS, ...TOEIC_PART4_EXTRA].forEach((t, i) => {
+    const stimId = `${pkgId}-p4-${i + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `Part 4 · Talk #${i + 1}: ${t.title}`,
+      subtitle: 'Business Announcement / Voicemail / Broadcast (3 Questions)',
+      audioLocale: i % 3 === 0 ? 'en-GB' : 'en-US',
+      audioLines: t.lines,
+    });
+    t.questions.forEach(([prompt, choices, answerIndex, explanationId]) => {
+      lQuestions.push({
+        subTypeId: 'toeic-part4',
+        subTypeLabel: 'Part 4: Pengumuman & Monolog Bisnis',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt,
+        choices,
+        answerIndex,
+        explanationId,
+      });
+    });
+  });
+
+  // Section 2: Reading (Parts 5–7 = 100 Qs, 75 min)
+  const rStimuli = [];
+  const rQuestions = [];
+
+  // Part 5: Incomplete Sentences (30 Qs)
+  TOEIC_PART5_SENTENCES.forEach(([prompt, choices, answerIndex, explanationId]) => {
+    rQuestions.push({
+      subTypeId: 'toeic-part5',
+      subTypeLabel: 'Part 5: Melengkapi Kalimat Bisnis',
+      format: 'mcq',
+      prompt,
+      choices,
+      answerIndex,
+      explanationId,
+    });
+  });
+
+  // Part 6: Text Completion (4 × 4 = 16 Qs)
+  TOEIC_PART6_PASSAGES.forEach((p, i) => {
+    const stimId = `${pkgId}-p6-${i + 1}`;
+    rStimuli.push({
+      id: stimId,
+      kind: 'notice',
+      title: `Part 6 · ${p.title}`,
+      subtitle: 'Text Completion (4 Blanks)',
+      paragraphs: p.paragraphs,
+    });
+    p.questions.forEach(([prompt, choices, answerIndex, explanationId]) => {
+      rQuestions.push({
+        subTypeId: 'toeic-part6',
+        subTypeLabel: 'Part 6: Melengkapi Teks (Memo/Email)',
+        format: 'cloze',
+        stimulusId: stimId,
+        prompt,
+        choices,
+        answerIndex,
+        explanationId,
+      });
+    });
+  });
+
+  // Part 7: Reading Comprehension Single & Multi-Passage (54 Qs)
+  [...TOEIC_PART7_PASSAGES, ...TOEIC_PART7_EXTRA].forEach((p, i) => {
+    const stimId = `${pkgId}-p7-${i + 1}`;
+    const isMulti = p.title.toLowerCase().includes('double');
+    rStimuli.push({
+      id: stimId,
+      kind: 'notice',
+      title: `Part 7 · ${p.title}`,
+      subtitle: p.subtitle,
+      paragraphs: p.paragraphs,
+    });
+    p.questions.forEach(([prompt, choices, answerIndex, explanationId]) => {
+      rQuestions.push({
+        subTypeId: isMulti ? 'toeic-part7-multi' : 'toeic-part7-single',
+        subTypeLabel: isMulti ? 'Part 7: Bacaan Ganda (Multi-Passage)' : 'Part 7: Bacaan Tunggal (Email/Notice)',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt,
+        choices,
+        answerIndex,
+        explanationId,
+      });
+    });
+  });
+
+  return finalizePackage({
+    id: pkgId,
+    variantId: 'toeic',
+    language: 'en',
+    packageNumber: 1,
+    title: 'TOEIC L&R — Paket 1',
+    subtitle: 'Simulasi Penuh 200 Soal (Parts 1–7) · 120 Menit Standar Korporasi',
+    difficultyLabel: 'Bahasa Inggris Profesional (Skor 10–990)',
+    officialScaleLabel: 'Skala 10–990 (Listening 495 + Reading 495)',
+    passingBenchmarkLabel: 'Target ≥ 785 (Working Proficiency Plus)',
+    sections: [
+      {
+        id: 'toeic-listening',
+        title: 'Section 1: Listening (Parts 1–4)',
+        timeLimitSec: 45 * 60,
+        isListening: true,
+        maxAudioPlays: 1,
+        instructionsId: '100 soal dalam 45 menit (Part 1 Foto, Part 2 Tanya-Jawab, Part 3 Percakapan Kantor, Part 4 Pengumuman Bisnis). Audio hanya diputar 1 kali.',
+        stimuli: lStimuli,
+        questions: lQuestions,
+      },
+      {
+        id: 'toeic-reading',
+        title: 'Section 2: Reading (Parts 5–7)',
+        timeLimitSec: 75 * 60,
+        isListening: false,
+        maxAudioPlays: 0,
+        instructionsId: '100 soal dalam 75 menit (Part 5 Kalimat, Part 6 Memo/Email Cloze, Part 7 Dokumen Tunggal & Ganda). Jaga ritme rata-rata 45 detik/soal.',
+        stimuli: rStimuli,
+        questions: rQuestions,
+      },
+    ],
+  });
+}
+
+// ============================================================================
+// 6. TOAFL Builder (Paket 1 — Full 140 Qs, 115 min, Fusha)
+// ============================================================================
+
+function buildToaflPackage() {
+  const pkgId = 'toafl-01';
+
+  // Section 1: Fahm al-Masmu' (50 Qs, 35 min)
+  const lStimuli = [];
+  const lQuestions = [];
+
+  TOAFL_HIWAR_QASHIR.forEach((d, idx) => {
+    const stimId = `${pkgId}-ar-hq-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `الحوار القصير #${idx + 1}`,
+      subtitle: 'Hiwar Qashir (Dialog Singkat)',
+      audioLocale: 'ar-SA',
+      audioLines: d.lines,
+    });
+    lQuestions.push({
+      subTypeId: 'toafl-hiwar-qashir',
+      subTypeLabel: 'Hiwar Qashir (Dialog Singkat)',
+      format: 'mcq',
+      stimulusId: stimId,
+      prompt: d.prompt,
+      choices: d.choices,
+      answerIndex: d.answerIndex,
+      explanationId: d.explanationId,
+    });
+  });
+
+  TOAFL_HIWAR_THAWIL.forEach((c, idx) => {
+    const stimId = `${pkgId}-ar-ht-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `الحوار الطويل #${idx + 1}: ${c.title}`,
+      subtitle: 'Hiwar Thawil (Percakapan Panjang)',
+      audioLocale: 'ar-SA',
+      audioLines: c.lines,
+    });
+    c.questions.forEach(([prompt, choices, answerIndex, explanationId]) => {
+      lQuestions.push({
+        subTypeId: 'toafl-hiwar-thawil',
+        subTypeLabel: 'Hiwar Thawil (Percakapan Panjang)',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt,
+        choices,
+        answerIndex,
+        explanationId,
+      });
+    });
+  });
+
+  TOAFL_MUHADHARAH.forEach((m, idx) => {
+    const stimId = `${pkgId}-ar-mh-${idx + 1}`;
+    lStimuli.push({
+      id: stimId,
+      kind: 'audio',
+      title: `المحاضرة #${idx + 1}: ${m.title}`,
+      subtitle: 'Muhadharah & Akhbar (Monolog Akademik)',
+      audioLocale: 'ar-SA',
+      audioLines: m.lines,
+    });
+    m.questions.forEach(([prompt, choices, answerIndex, explanationId]) => {
+      lQuestions.push({
+        subTypeId: 'toafl-muhadharah',
+        subTypeLabel: 'Muhadharah & Akhbar (Kuliah/Berita)',
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt,
+        choices,
+        answerIndex,
+        explanationId,
+      });
+    });
+  });
+
+  // Section 2: Al-Tarakib wa al-Ta'birat (40 Qs, 25 min)
+  const gQuestions = [];
+  TOAFL_IKMAL_QUESTIONS.forEach(([prompt, choices, answerIndex, explanationId]) => {
+    gQuestions.push({
+      subTypeId: 'toafl-ikmal',
+      subTypeLabel: "Ikmal al-Jumlah (Melengkapi Kalimat)",
+      format: 'mcq',
+      prompt,
+      choices,
+      answerIndex,
+      explanationId,
+    });
+  });
+
+  TOAFL_ERROR_ID_QUESTIONS.forEach((e) => {
+    const labels = ['A', 'B', 'C', 'D'].map((letter) => {
+      const p = e.parts.find((x) => x.segment === letter);
+      return `(${letter}) ${p ? p.text : letter}`;
+    });
+    gQuestions.push({
+      subTypeId: 'toafl-error-id',
+      subTypeLabel: "Tahlil al-Khatha' (Analisis Kesalahan)",
+      format: 'error-id',
+      prompt: 'اخْتَرِ الْجُزْءَ الْخَاطِئَ نَحْوِيًّا أَوْ صَرْفِيًّا (A / B / C / D) فِي الْجُمْلَةِ التَّالِيَةِ:',
+      errorSentenceParts: e.parts,
+      choices: labels,
+      answerIndex: e.answerIndex,
+      explanationId: e.explanationId,
+    });
+  });
+
+  // Section 3: Fahm al-Maqru' (50 Qs, 55 min — 5 Passages × 10 Qs)
+  const rStimuli = [];
+  const rQuestions = [];
+  TOAFL_READING_PASSAGES.forEach((p, idx) => {
+    const stimId = `${pkgId}-ar-rd-${idx + 1}`;
+    rStimuli.push({
+      id: stimId,
+      kind: 'passage',
+      title: `النَّصُّ ${idx + 1}: ${p.title}`,
+      subtitle: p.subtitle,
+      paragraphs: p.paragraphs,
+    });
+    p.questions.forEach(([subId, subAr, prompt, choices, answerIndex, explanationId]) => {
+      const labelMap = {
+        'reading-main': 'Gagasan Utama (الفكرة الرئيسية)',
+        'reading-detail': 'Detail Factual (المعلومات التفصيلية)',
+        'reading-vocab': 'Kosakata Konteks (معاني المفردات)',
+        'reading-ref': 'Rujukan Dhamir (الإحالة الضميرية)',
+        'reading-inference': 'Inferensi (الاستنتاج)',
+      };
+      rQuestions.push({
+        subTypeId: `toafl-${subId}`,
+        subTypeLabel: labelMap[subId] || subAr,
+        format: 'mcq',
+        stimulusId: stimId,
+        prompt,
+        choices,
+        answerIndex,
+        explanationId,
+      });
+    });
+  });
+
+  return finalizePackage({
+    id: pkgId,
+    variantId: 'toafl',
+    language: 'ar',
+    packageNumber: 1,
+    title: 'TOAFL — Paket 1',
+    subtitle: 'Simulasi Penuh 140 Soal Standar UIN/PTKIN · 115 Menit (Fusha)',
+    difficultyLabel: 'Bahasa Arab Akademik Fusha (Skor 310–677)',
+    officialScaleLabel: 'Skala 310–677',
+    passingBenchmarkLabel: 'Target ≥ 500 (S2 / Beasiswa Timur Tengah)',
+    sections: [
+      {
+        id: 'fahm-masmu',
+        title: "Section 1: Fahm al-Masmu' (Menyimak)",
+        nativeTitle: 'فهم المسموع',
+        timeLimitSec: 35 * 60,
+        isListening: true,
+        maxAudioPlays: 1,
+        instructionsId: '50 soal dalam 35 menit (Hiwar Qashir, Hiwar Thawil, dan Muhadharah). Setiap rekaman hanya diputar 1 kali sesuai aturan TOAFL.',
+        stimuli: lStimuli,
+        questions: lQuestions,
+      },
+      {
+        id: 'tarakib',
+        title: "Section 2: Al-Tarakib wa al-Ta'birat",
+        nativeTitle: 'التراكيب والتعبيرات',
+        timeLimitSec: 25 * 60,
+        isListening: false,
+        maxAudioPlays: 0,
+        instructionsId: "40 soal dalam 25 menit (15 Ikmal al-Jumlah + 25 Tahlil al-Khatha' identifikasi kesalahan nahwu/sharaf A–D).",
+        stimuli: [],
+        questions: gQuestions,
+      },
+      {
+        id: 'fahm-maqru',
+        title: "Section 3: Fahm al-Maqru' (Membaca)",
+        nativeTitle: 'فهم المقروء',
+        timeLimitSec: 55 * 60,
+        isListening: false,
+        maxAudioPlays: 0,
+        instructionsId: '50 soal dari 5 wacana akademik Fusha dalam 55 menit. Baca teks di panel kiri/atas dan jawab dengan teliti.',
+        stimuli: rStimuli,
+        questions: rQuestions,
+      },
+    ],
+  });
+}
+
+// ============================================================================
+// Assemble, Validate & Write All 12 Packages + manifest.json
+// ============================================================================
+
+const packages = [
+  buildJlptPackage({ levelNum: 5, pkgNum: 1, seedBase: 501 }),
+  buildJlptPackage({ levelNum: 5, pkgNum: 2, seedBase: 502 }),
+  buildJlptPackage({ levelNum: 4, pkgNum: 1, seedBase: 401 }),
+  buildJlptPackage({ levelNum: 3, pkgNum: 1, seedBase: 301 }),
+  buildJlptPackage({ levelNum: 2, pkgNum: 1, seedBase: 201 }),
+  buildJlptPackage({ levelNum: 1, pkgNum: 1, seedBase: 101 }),
+  buildToeflItpPackage(1),
+  buildToeflItpPackage(2),
+  buildToeflIbtPackage(),
+  buildIeltsPackage(),
+  buildToeicPackage(),
+  buildToaflPackage(),
+];
+
+// Strict validation
+const globalIds = new Set();
+const manifestPackages = [];
+
+for (const pkg of packages) {
+  let qCountCheck = 0;
+  const subTypeEntries = [];
+
+  for (const sec of pkg.sections) {
+    const stimIds = new Set(sec.stimuli.map((s) => s.id));
+    for (const q of sec.questions) {
+      qCountCheck += 1;
+      if (globalIds.has(q.id)) {
+        throw new Error(`Duplicate question ID detected: ${q.id}`);
+      }
+      globalIds.add(q.id);
+      if (!q.prompt || !Array.isArray(q.choices) || q.choices.length < 3) {
+        throw new Error(`Invalid choices/prompt in ${q.id}`);
+      }
+      if (q.answerIndex < 0 || q.answerIndex >= q.choices.length) {
+        throw new Error(`answerIndex out of bounds in ${q.id}: ${q.answerIndex} / ${q.choices.length}`);
+      }
+      if (q.stimulusId && !stimIds.has(q.stimulusId)) {
+        throw new Error(`Missing stimulusId ${q.stimulusId} referenced by ${q.id}`);
+      }
+    }
+    for (const st of sec.subTypes) {
+      subTypeEntries.push({
+        sectionId: sec.id,
+        sectionTitle: sec.title,
+        id: st.id,
+        label: st.label,
+        count: st.count,
+      });
+    }
+  }
+
+  if (qCountCheck !== pkg.totalQuestions) {
+    throw new Error(`Question count mismatch in ${pkg.id}: ${qCountCheck} !== ${pkg.totalQuestions}`);
+  }
+
+  const fileName = `${pkg.id}.json`;
+  fs.writeFileSync(path.join(OUT_DIR, fileName), JSON.stringify(pkg), 'utf8');
+
+  manifestPackages.push({
+    id: pkg.id,
+    variantId: pkg.variantId,
+    language: pkg.language,
+    packageNumber: pkg.packageNumber,
+    title: pkg.title,
+    subtitle: pkg.subtitle,
+    totalQuestions: pkg.totalQuestions,
+    totalDurationMin: Math.round(pkg.totalDurationSec / 60),
+    officialScaleLabel: pkg.officialScaleLabel,
+    passingBenchmarkLabel: pkg.passingBenchmarkLabel,
+    file: fileName,
+    sections: pkg.sections.map((s) => ({
+      id: s.id,
+      title: s.title,
+      questionCount: s.questions.length,
+      durationMin: Math.round(s.timeLimitSec / 60),
+      isListening: s.isListening,
+    })),
+    subTypes: subTypeEntries,
+  });
+
+  console.log(
+    `[OK] ${fileName.padEnd(20)} | ${String(pkg.totalQuestions).padStart(3)} Qs | ${String(
+      Math.round(pkg.totalDurationSec / 60)
+    ).padStart(3)} min | ${pkg.sections.length} sections | ${subTypeEntries.length} sub-types`
+  );
+}
+
+const manifest = {
+  version: 1,
+  updatedAt: new Date().toISOString(),
+  packages: manifestPackages,
+};
+
+fs.writeFileSync(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
+console.log(`\nGenerated ${packages.length} full exam packages (${globalIds.size} total unique questions) -> public/data/exam-packages/manifest.json`);

@@ -2019,7 +2019,7 @@ export const PronunciationHub: React.FC = () => {
           {/* Controls & Session Metrics */}
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-900/70 p-0.5 text-xs">
+              <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-lg bg-slate-100 dark:bg-slate-900/70 p-0.5 gap-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => {
@@ -2030,13 +2030,13 @@ export const PronunciationHub: React.FC = () => {
                         : MINIMAL_PAIRS.filter((p) => p.category === earCategory);
                     loadNextEarQuestion(nextPool);
                   }}
-                  className={`px-3 py-1.5 rounded-md font-semibold cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-md font-semibold text-center cursor-pointer ${
                     earSource === 'curated'
                       ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
                       : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
-                  Pasangan Kurasi ({MINIMAL_PAIRS.length})
+                  Kurasi ({MINIMAL_PAIRS.length})
                 </button>
                 <button
                   type="button"
@@ -2047,13 +2047,13 @@ export const PronunciationHub: React.FC = () => {
                       loadNextEarQuestion(dbHomophonePairs);
                     }
                   }}
-                  className={`px-3 py-1.5 rounded-md font-semibold cursor-pointer disabled:opacity-40 ${
+                  className={`px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-md font-semibold text-center cursor-pointer disabled:opacity-40 ${
                     earSource === 'database'
                       ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
                       : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
-                  Homofon Database ({dbHomophonePairs.length})
+                  Homofon ({dbHomophonePairs.length})
                 </button>
               </div>
 
@@ -2122,11 +2122,11 @@ export const PronunciationHub: React.FC = () => {
                 </strong>
               </div>
 
-              <div className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-900/70 p-0.5 text-xs">
+              <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-lg bg-slate-100 dark:bg-slate-900/70 p-0.5 gap-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => setEarAudioMode('voice-and-tone')}
-                  className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer ${
+                  className={`px-2.5 py-2 sm:py-1 rounded-md font-semibold text-center cursor-pointer ${
                     earAudioMode === 'voice-and-tone'
                       ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
                       : 'text-slate-500 dark:text-slate-400'
@@ -2137,7 +2137,7 @@ export const PronunciationHub: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setEarAudioMode('voice-only')}
-                  className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer ${
+                  className={`px-2.5 py-2 sm:py-1 rounded-md font-semibold text-center cursor-pointer ${
                     earAudioMode === 'voice-only'
                       ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
                       : 'text-slate-500 dark:text-slate-400'

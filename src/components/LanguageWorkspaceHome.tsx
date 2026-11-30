@@ -357,11 +357,11 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
                   {mod.subtitle}
                 </p>
               </div>
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
-                <span className="font-mono-num text-slate-500 dark:text-slate-400">
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-mono-num text-slate-500 dark:text-slate-400 min-w-0 break-words">
                   {mod.metric}
                 </span>
-                <span className={`font-semibold inline-flex items-center gap-1 ${langDef.accentTextClass}`}>
+                <span className={`font-semibold inline-flex items-center gap-1 shrink-0 ${langDef.accentTextClass}`}>
                   Buka <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -390,11 +390,11 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
                 className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
                       {track.name}
                     </h3>
-                    <span className="font-mono-num text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-mono-num text-xs text-slate-500 dark:text-slate-400 shrink-0">
                       {track.scoreRangeLabel}
                     </span>
                   </div>
@@ -405,10 +405,10 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
                     {track.passingBenchmarks.map((bm) => (
                       <div
                         key={bm.label}
-                        className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400"
+                        className="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400"
                       >
-                        <span>{bm.label}</span>
-                        <span className="font-mono-num font-semibold text-slate-900 dark:text-white">
+                        <span className="min-w-0 truncate">{bm.label}</span>
+                        <span className="font-mono-num font-semibold text-slate-900 dark:text-white shrink-0">
                           {bm.value}
                         </span>
                       </div>
@@ -416,15 +416,15 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                  <span className="text-xs font-mono-num text-slate-500 dark:text-slate-400">
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+                  <span className="text-xs font-mono-num text-slate-500 dark:text-slate-400 min-w-0">
                     {best ? `Skor terbaik: ${best.scaledLabel}` : 'Belum ada riwayat skor'}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleTrackLaunch(track.id)}
                     style={{ backgroundColor: langDef.accentHex }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white hover:opacity-95 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold text-white hover:opacity-95 cursor-pointer shrink-0 w-full sm:w-auto"
                   >
                     Simulasi {track.shortName}
                     <ArrowRight className="w-3.5 h-3.5" />

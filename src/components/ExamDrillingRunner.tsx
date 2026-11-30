@@ -1,0 +1,992 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Headphones,
+  Loader2,
+  Play,
+  RotateCcw,
+  Square,
+  Target,
+  Volume2,
+  XCircle,
+} from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import {
+  buildDrillingQuestionPool,
+  type DrillingQuestionEntry,
+  formatExamClock,
+  getExamVariantMeta,
+  isQuestionAnswerCorrect,
+  loadAllPackagesForVariant,
+} from '../data/examPackageLoader';
+import type {
+  DrillingSessionRecord,
+  ExamPackageManifestItem,
+  ExamVariantId,
+  FullExamPackage,
+} from '../types/examPackage';
+import { formatArabicDisplay } from '../utils/arabic';
+import { playMultiLangDialogue, stopSpeech } from '../utils/audio';
+import { AiExplainButton } from './AiExplainButton';
+
+interface ExamDrillingRunnerProps {
+  variantId: ExamVariantId;
+  manifestItems: ExamPackageManifestItem[];
+  initialSectionId?: string;
+  initialSubTypeId?: string;
+  autoStart?: boolean;
+  onConsumeAutoStart?: () => void;
+  onGoToWeakness?: () => void;
+}
+
+const CHOICE_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
+  variantId,
+  manifestItems,
+  initialSectionId,
+  initialSubTypeId,
+  autoStart = false,
+  onConsumeAutoStart,
+  onGoToWeakness,
+}) => {
+  const { state, recordExamDrillingSession } = useApp();
+  const variantMeta = getExamVariantMeta(variantId);
+  const isArabic = variantMeta.language === 'ar';
+  const defaultEnLocale = state.settings.englishAccent ?? 'en-US';
+
+  const [packages, setPackages] = useState<FullExamPackage[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  // Configuration state
+  const [selectedSectionId, setSelectedSectionId] = useState<string>(initialSectionId ?? 'all');
+  const [selectedSubTypeId, setSelectedSubTypeId] = useState<string>(initialSubTypeId ?? 'all');
+  const [filterMode, setFilterMode] = useState<'all' | 'wrong' | 'unattempted'>('all');
+  const [sessionSize, setSessionSize] = useState<10 | 20 | 30>(10);
+
+  // Active drilling state
+  const [sessionItems, setSessionItems] = useState<DrillingQuestionEntry[] | null>(null);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [submittedAnswers, setSubmittedAnswers] = useState<Record<string, number | string>>({});
+  const [draftShortAnswer, setDraftShortAnswer] = useState('');
+  const [itemTimes, setItemTimes] = useState<Record<string, number>>({});
+  const [questionStartedAt, setQuestionStartedAt] = useState<number>(Date.now());
+  const [sessionStartedAt, setSessionStartedAt] = useState<number>(Date.now());
+  const [completedRecord, setCompletedRecord] = useState<DrillingSessionRecord | null>(null);
+
+  // Helpers for listening & Arabic
+  const [showTranscript, setShowTranscript] = useState(false);
+  const [showHarakat, setShowHarakat] = useState(true);
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const cancelAudioRef = useRef<(() => void) | null>(null);
+
+  // Sync external pre-selection (e.g. from Weakness Analytics "Latih Sekarang")
+  useEffect(() => {
+    if (initialSectionId) setSelectedSectionId(initialSectionId);
+    if (initialSubTypeId) setSelectedSubTypeId(initialSubTypeId);
+  }, [initialSectionId, initialSubTypeId]);
+
+  // Reset when variant changes
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError(null);
+    setSessionItems(null);
+    setCompletedRecord(null);
+    if (!initialSectionId) setSelectedSectionId('all');
+    if (!initialSubTypeId) setSelectedSubTypeId('all');
+
+    loadAllPackagesForVariant(variantId)
+      .then((loaded) => {
+        if (!active) return;
+        setPackages(loaded);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setError(err instanceof Error ? err.message : 'Gagal memuat bank soal latihan.');
+        setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [variantId, initialSectionId, initialSubTypeId]);
+
+  const stopAudio = useCallback(() => {
+    if (cancelAudioRef.current) {
+      cancelAudioRef.current();
+      cancelAudioRef.current = null;
+    }
+    stopSpeech();
+    setIsPlayingAudio(false);
+  }, []);
+
+  useEffect(() => {
+    return () => stopAudio();
+  }, [stopAudio]);
+
+  // Derive wrong & attempted IDs for this variant
+  const wrongIds = useMemo(
+    () => new Set(state.examWrongQuestionIds?.[variantId] ?? []),
+    [state.examWrongQuestionIds, variantId]
+  );
+
+  const attemptedIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const att of state.fullExamAttempts ?? []) {
+      if (att.variantId !== variantId) continue;
+      for (const qId of Object.keys(att.answers ?? {})) {
+        ids.add(qId);
+      }
+    }
+    return ids;
+  }, [state.fullExamAttempts, variantId]);
+
+  // Extract section & sub-type hierarchy from manifest items for this variant
+  const catalogStructure = useMemo(() => {
+    const sectionsMap = new Map<
+      string,
+      {
+        id: string;
+        title: string;
+        subTypes: { id: string; label: string; totalAvailable: number }[];
+      }
+    >();
+
+    for (const m of manifestItems) {
+      if (m.variantId !== variantId) continue;
+      for (const st of m.subTypes) {
+        let sec = sectionsMap.get(st.sectionId);
+        if (!sec) {
+          sec = { id: st.sectionId, title: st.sectionTitle, subTypes: [] };
+          sectionsMap.set(st.sectionId, sec);
+        }
+        const existingSt = sec.subTypes.find((x) => x.id === st.id);
+        if (existingSt) {
+          existingSt.totalAvailable += st.count;
+        } else {
+          sec.subTypes.push({ id: st.id, label: st.label, totalAvailable: st.count });
+        }
+      }
+    }
+    return Array.from(sectionsMap.values());
+  }, [manifestItems, variantId]);
+
+  const visibleSubTypes = useMemo(() => {
+    if (selectedSectionId === 'all') {
+      return catalogStructure.flatMap((s) =>
+        s.subTypes.map((st) => ({ ...st, sectionId: s.id, sectionTitle: s.title }))
+      );
+    }
+    const found = catalogStructure.find((s) => s.id === selectedSectionId);
+    return found
+      ? found.subTypes.map((st) => ({ ...st, sectionId: found.id, sectionTitle: found.title }))
+      : [];
+  }, [catalogStructure, selectedSectionId]);
+
+  const startDrilling = useCallback(
+    (overrideSection?: string, overrideSubType?: string, overrideFilter?: 'all' | 'wrong' | 'unattempted') => {
+      if (packages.length === 0) return;
+      const secId = overrideSection ?? selectedSectionId;
+      const stId = overrideSubType ?? selectedSubTypeId;
+      const filt = overrideFilter ?? filterMode;
+
+      let pool = buildDrillingQuestionPool(packages, {
+        sectionId: secId,
+        subTypeId: stId,
+        filter: filt,
+        wrongIds,
+        attemptedIds,
+        limit: sessionSize,
+      });
+
+      // Fallback to 'all' if 'wrong' or 'unattempted' returned empty
+      if (pool.length === 0 && filt !== 'all') {
+        pool = buildDrillingQuestionPool(packages, {
+          sectionId: secId,
+          subTypeId: stId,
+          filter: 'all',
+          wrongIds,
+          attemptedIds,
+          limit: sessionSize,
+        });
+      }
+
+      if (pool.length === 0) return;
+
+      stopAudio();
+      setSessionItems(pool);
+      setCurrentIdx(0);
+      setSubmittedAnswers({});
+      setDraftShortAnswer('');
+      setItemTimes({});
+      setShowTranscript(false);
+      setCompletedRecord(null);
+      const now = Date.now();
+      setSessionStartedAt(now);
+      setQuestionStartedAt(now);
+    },
+    [attemptedIds, filterMode, packages, selectedSectionId, selectedSubTypeId, sessionSize, stopAudio, wrongIds]
+  );
+
+  // Auto-start when redirected from Weakness Analytics "Latih Sekarang"
+  useEffect(() => {
+    if (autoStart && !loading && packages.length > 0 && !sessionItems) {
+      startDrilling(initialSectionId, initialSubTypeId, 'all');
+      onConsumeAutoStart?.();
+    }
+  }, [autoStart, initialSectionId, initialSubTypeId, loading, onConsumeAutoStart, packages.length, sessionItems, startDrilling]);
+
+  const handlePlayAudio = (entry: DrillingQuestionEntry) => {
+    if (!entry.stimulus?.audioLines?.length) return;
+    if (isPlayingAudio) {
+      stopAudio();
+      return;
+    }
+    const locale =
+      entry.stimulus.audioLocale ??
+      (variantMeta.language === 'ja'
+        ? 'ja-JP'
+        : variantMeta.language === 'ar'
+        ? 'ar-SA'
+        : defaultEnLocale);
+    setIsPlayingAudio(true);
+    const cancel = playMultiLangDialogue(
+      entry.stimulus.audioLines.map((l, idx) => ({
+        id: String(idx),
+        text: l.text,
+        role: l.role,
+        lang: l.localeOverride ?? locale,
+      })),
+      {
+        defaultLang: locale,
+        rate: variantMeta.language === 'ja' ? 0.94 : 0.95,
+        onComplete: () => {
+          setIsPlayingAudio(false);
+          cancelAudioRef.current = null;
+        },
+        onError: () => {
+          setIsPlayingAudio(false);
+          cancelAudioRef.current = null;
+        },
+      }
+    );
+    cancelAudioRef.current = cancel;
+  };
+
+  const handleSubmitChoice = (qId: string, value: number | string) => {
+    if (submittedAnswers[qId] !== undefined) return;
+    const secSpent = Math.max(2, Math.round((Date.now() - questionStartedAt) / 1000));
+    setSubmittedAnswers((prev) => ({ ...prev, [qId]: value }));
+    setItemTimes((prev) => ({ ...prev, [qId]: secSpent }));
+  };
+
+  const handleFinishSession = () => {
+    if (!sessionItems) return;
+    stopAudio();
+    const elapsedSec = Math.max(1, Math.round((Date.now() - sessionStartedAt) / 1000));
+    let correctCount = 0;
+
+    const outcomes = sessionItems.map((entry) => {
+      const ok = isQuestionAnswerCorrect(entry.question, submittedAnswers[entry.question.id]);
+      if (ok) correctCount += 1;
+      return {
+        questionId: entry.question.id,
+        sectionId: entry.section.id,
+        sectionTitle: entry.section.title,
+        subTypeId: entry.question.subTypeId,
+        subTypeLabel: entry.question.subTypeLabel,
+        correct: ok,
+        timeSec: itemTimes[entry.question.id] ?? Math.max(4, Math.round(elapsedSec / sessionItems.length)),
+      };
+    });
+
+    const first = sessionItems[0];
+    const subLabel =
+      selectedSubTypeId === 'all'
+        ? selectedSectionId === 'all'
+          ? 'Campuran Semua Komponen'
+          : first.section.title
+        : first.question.subTypeLabel;
+
+    const record: DrillingSessionRecord = {
+      id: `drill-${variantId}-${Date.now()}`,
+      variantId,
+      language: variantMeta.language,
+      sectionId: selectedSectionId === 'all' ? first.section.id : selectedSectionId,
+      sectionTitle: selectedSectionId === 'all' ? 'Campuran Seksi' : first.section.title,
+      subTypeId: selectedSubTypeId === 'all' ? first.question.subTypeId : selectedSubTypeId,
+      subTypeLabel: subLabel,
+      correct: correctCount,
+      total: sessionItems.length,
+      elapsedSec,
+      completedAt: Date.now(),
+    };
+
+    recordExamDrillingSession(record, outcomes);
+    setCompletedRecord(record);
+  };
+
+  const renderArabicSafe = (txt: string) => (isArabic ? formatArabicDisplay(txt, showHarakat) : txt);
+
+  if (loading) {
+    return (
+      <div className="py-16 flex flex-col items-center justify-center gap-3 text-slate-500 dark:text-slate-400">
+        <Loader2 className="w-6 h-6 animate-spin text-sky-600" />
+        <p className="text-sm font-medium">Menyiapkan bank soal drilling {variantMeta.label}...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="p-6 rounded-2xl border border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/20 text-sm text-rose-700 dark:text-rose-300">
+        {error}
+      </div>
+    );
+  }
+
+  // ============================================================================
+  // SUMMARY VIEW AFTER DRILLING SESSION
+  // ============================================================================
+  if (completedRecord && sessionItems) {
+    const pct = Math.round((completedRecord.correct / Math.max(1, completedRecord.total)) * 100);
+    return (
+      <div className="max-w-3xl mx-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-8 space-y-6">
+        <div className="space-y-1.5 text-center">
+          <p className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+            Sesi Drilling Selesai · {variantMeta.label}
+          </p>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white break-words">
+            {completedRecord.subTypeLabel}
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Statistik penguasaan dan daftar soal salah otomatis diperbarui di tab Analisis Kelemahan.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+          <div className="p-3 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 min-w-0">
+            <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Akurasi</div>
+            <div
+              className={`text-xl sm:text-3xl font-extrabold font-mono-num mt-1 ${
+                pct >= 75
+                  ? 'text-emerald-600 dark:text-emerald-400'
+                  : pct >= 55
+                  ? 'text-amber-600 dark:text-amber-400'
+                  : 'text-rose-600 dark:text-rose-400'
+              }`}
+            >
+              {pct}%
+            </div>
+          </div>
+          <div className="p-3 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 min-w-0">
+            <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Benar</div>
+            <div className="text-xl sm:text-3xl font-extrabold font-mono-num text-slate-900 dark:text-white mt-1">
+              {completedRecord.correct}/{completedRecord.total}
+            </div>
+          </div>
+          <div className="p-3 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 min-w-0">
+            <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Durasi</div>
+            <div className="text-xl sm:text-3xl font-extrabold font-mono-num text-slate-900 dark:text-white mt-1">
+              {formatExamClock(completedRecord.elapsedSec)}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 pt-2">
+          <button
+            type="button"
+            onClick={() => startDrilling()}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            Latih Lagi Sub-Tipe Ini
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSessionItems(null);
+              setCompletedRecord(null);
+            }}
+            className="px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            Pilih Komponen Lain
+          </button>
+          {onGoToWeakness && (
+            <button
+              type="button"
+              onClick={onGoToWeakness}
+              className="px-4 py-2.5 min-h-[44px] rounded-xl border border-sky-200 dark:border-sky-900 text-sm font-semibold text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/40 cursor-pointer"
+            >
+              Lihat Peta Kelemahan →
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ============================================================================
+  // ACTIVE DRILLING QUESTION VIEW (INSTANT FEEDBACK + UNLIMITED AUDIO REPLAY)
+  // ============================================================================
+  if (sessionItems && sessionItems[currentIdx]) {
+    const entry = sessionItems[currentIdx];
+    const q = entry.question;
+    const stim = entry.stimulus;
+    const userAnswer = submittedAnswers[q.id];
+    const isAnswered = userAnswer !== undefined;
+    const isCorrect = isAnswered && isQuestionAnswerCorrect(q, userAnswer);
+    const hasSplitPassage = Boolean(
+      stim && (stim.kind === 'passage' || stim.kind === 'notice' || stim.kind === 'table')
+    );
+    const correctText =
+      q.format === 'short-answer' && q.acceptedAnswers?.length
+        ? q.acceptedAnswers[0]
+        : q.choices[q.answerIndex];
+
+    return (
+      <div className="space-y-4 pb-12">
+        {/* Top Drilling Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 sm:px-4 py-3 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => {
+                stopAudio();
+                setSessionItems(null);
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shrink-0 min-h-[36px] cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">Keluar Drilling</span>
+              <span className="sm:hidden">Keluar</span>
+            </button>
+            <span className="text-slate-300 dark:text-slate-700 shrink-0">·</span>
+            <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
+              {q.subTypeLabel}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono-num shrink-0">
+            {isArabic && (
+              <button
+                type="button"
+                onClick={() => setShowHarakat((v) => !v)}
+                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-sans font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+              >
+                {showHarakat ? 'Harakat: ON' : 'Gundul'}
+              </button>
+            )}
+            <span className="font-bold text-slate-900 dark:text-white">
+              {currentIdx + 1}/{sessionItems.length}
+            </span>
+            <span className="text-slate-400">·</span>
+            <span className="text-emerald-700 dark:text-emerald-400 font-bold">
+              {Object.entries(submittedAnswers).filter(([id, ans]) => {
+                const found = sessionItems.find((x) => x.question.id === id);
+                return found ? isQuestionAnswerCorrect(found.question, ans) : false;
+              }).length}{' '}
+              Benar
+            </span>
+          </div>
+        </div>
+
+        {/* Workspace */}
+        <div
+          className={
+            hasSplitPassage
+              ? 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-start'
+              : 'max-w-4xl mx-auto'
+          }
+        >
+          {hasSplitPassage && stim && (
+            <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 lg:max-h-[calc(100vh-160px)] lg:overflow-y-auto space-y-4">
+              <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  {entry.packageTitle}
+                </div>
+                <h3
+                  dir={isArabic ? 'rtl' : 'ltr'}
+                  className="text-lg font-bold text-slate-900 dark:text-white mt-1"
+                >
+                  {renderArabicSafe(stim.title)}
+                </h3>
+              </div>
+              <div
+                dir={isArabic ? 'rtl' : 'ltr'}
+                className={`space-y-4 text-slate-800 dark:text-slate-200 ${
+                  isArabic ? 'text-base sm:text-lg leading-[2.1]' : 'text-sm leading-7'
+                }`}
+              >
+                {stim.paragraphs?.map((p, i) => (
+                  <p key={i} className="whitespace-pre-line">
+                    {renderArabicSafe(p)}
+                  </p>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div
+            className={`${
+              hasSplitPassage ? 'lg:col-span-5' : 'w-full'
+            } rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-5`}
+          >
+            <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              {entry.packageTitle} · {entry.section.title}
+            </div>
+
+            {/* Unlimited Audio Replay + Transcript Toggle for Listening */}
+            {stim?.kind === 'audio' && (
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 sm:p-4 space-y-3 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 min-w-0">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 dark:text-sky-400 min-w-0 break-words">
+                    <Headphones className="w-4 h-4 shrink-0" />
+                    <span className="break-words">{renderArabicSafe(stim.title)}</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handlePlayAudio(entry)}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
+                    >
+                      {isPlayingAudio ? <Square className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                      {isPlayingAudio ? 'Hentikan' : 'Putar Audio'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowTranscript((v) => !v)}
+                      className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[38px] rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                    >
+                      {showTranscript ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                      {showTranscript ? 'Tutup Transkrip' : 'Transkrip'}
+                    </button>
+                  </div>
+                </div>
+
+                {stim.sceneDescription && (
+                  <p className="text-xs text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800 break-words">
+                    <strong>Adegan: </strong>
+                    {stim.sceneDescription}
+                  </p>
+                )}
+
+                {showTranscript && stim.audioLines && (
+                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+                    {stim.audioLines.map((ln, i) => (
+                      <div key={i} dir={isArabic ? 'rtl' : 'ltr'} className="leading-relaxed break-words">
+                        <span className="font-bold text-sky-700 dark:text-sky-400">{ln.speaker}: </span>
+                        <span className="text-slate-800 dark:text-slate-200">{renderArabicSafe(ln.text)}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Prompt & Special Formats */}
+            <div dir={isArabic ? 'rtl' : 'ltr'} className="space-y-3 min-w-0">
+              <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed break-words">
+                {renderArabicSafe(q.prompt)}
+              </p>
+
+              {q.format === 'error-id' && q.errorSentenceParts && (
+                <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm sm:text-base leading-loose text-slate-900 dark:text-slate-100 break-words">
+                  {q.errorSentenceParts.map((part, idx) =>
+                    part.segment ? (
+                      <span
+                        key={idx}
+                        className="inline mx-0.5 px-1 rounded bg-sky-50 dark:bg-sky-950/50 underline decoration-2 underline-offset-4 decoration-sky-600 font-semibold"
+                      >
+                        {renderArabicSafe(part.text)}
+                        <sup className="ml-0.5 text-[11px] font-extrabold text-sky-700 dark:text-sky-300">
+                          ({part.segment})
+                        </sup>
+                      </span>
+                    ) : (
+                      <span key={idx}>{renderArabicSafe(part.text)}</span>
+                    )
+                  )}
+                </div>
+              )}
+
+              {q.format === 'star-order' && q.starTemplate && (
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-base font-medium text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5">
+                  <span>{q.starTemplate.before}</span>
+                  {[0, 1, 2, 3].map((slot) => (
+                    <span
+                      key={slot}
+                      className={`inline-flex items-center justify-center min-w-[3.2rem] px-2 py-0.5 border-b-2 font-bold ${
+                        slot === q.starTemplate?.starSlotIndex
+                          ? 'border-amber-500 text-amber-600 dark:text-amber-400 bg-amber-50/70 dark:bg-amber-950/40 rounded-t'
+                          : 'border-slate-400 dark:border-slate-600 text-slate-400'
+                      }`}
+                    >
+                      {slot === q.starTemplate?.starSlotIndex ? '★' : '＿＿'}
+                    </span>
+                  ))}
+                  <span>{q.starTemplate.after}</span>
+                </div>
+              )}
+
+              {q.promptSub && (
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-base text-slate-900 dark:text-slate-100">
+                  {renderArabicSafe(q.promptSub)}
+                </div>
+              )}
+            </div>
+
+            {/* Answer Controls */}
+            {q.format === 'short-answer' ? (
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  disabled={isAnswered}
+                  value={isAnswered ? String(userAnswer) : draftShortAnswer}
+                  onChange={(e) => setDraftShortAnswer(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !isAnswered && draftShortAnswer.trim()) {
+                      handleSubmitChoice(q.id, draftShortAnswer.trim());
+                    }
+                  }}
+                  placeholder="Ketik 1 kata jawaban..."
+                  className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-semibold text-slate-900 dark:text-white"
+                />
+                {!isAnswered && (
+                  <button
+                    type="button"
+                    disabled={!draftShortAnswer.trim()}
+                    onClick={() => handleSubmitChoice(q.id, draftShortAnswer.trim())}
+                    className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                  >
+                    Periksa
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {q.choices.map((choice, cIdx) => {
+                  const chosen = userAnswer === cIdx;
+                  const isRightChoice = cIdx === q.answerIndex;
+                  let cls =
+                    'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700';
+                  if (isAnswered) {
+                    if (isRightChoice) {
+                      cls =
+                        'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 ring-1 ring-emerald-500/30';
+                    } else if (chosen) {
+                      cls =
+                        'border-rose-500 bg-rose-50/70 dark:bg-rose-950/40 ring-1 ring-rose-500/30';
+                    } else {
+                      cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+                    }
+                  }
+
+                  return (
+                    <button
+                      key={cIdx}
+                      type="button"
+                      disabled={isAnswered}
+                      dir={isArabic ? 'rtl' : 'ltr'}
+                      onClick={() => handleSubmitChoice(q.id, cIdx)}
+                      className={`w-full text-left flex items-start gap-3 p-3.5 rounded-xl border transition-all ${
+                        isAnswered ? 'cursor-default' : 'cursor-pointer'
+                      } ${cls}`}
+                    >
+                      <span className="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold font-mono-num bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        {q.format === 'tfng' ? cIdx + 1 : CHOICE_LETTERS[cIdx] ?? cIdx + 1}
+                      </span>
+                      <span className="text-sm text-slate-900 dark:text-slate-100 leading-relaxed flex-1">
+                        {renderArabicSafe(choice)}
+                      </span>
+                      {isAnswered && isRightChoice && (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      )}
+                      {isAnswered && chosen && !isRightChoice && (
+                        <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Instant Feedback & Explanation */}
+            {isAnswered && (
+              <div
+                className={`p-4 rounded-xl border space-y-3 ${
+                  isCorrect
+                    ? 'border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/20'
+                    : 'border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/20'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                  <span
+                    className={`inline-flex items-center gap-1.5 ${
+                      isCorrect
+                        ? 'text-emerald-700 dark:text-emerald-400'
+                        : 'text-rose-700 dark:text-rose-400'
+                    }`}
+                  >
+                    {isCorrect ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
+                    {isCorrect ? 'Jawaban Tepat!' : `Kurang Tepat · Kunci: ${correctText}`}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                  {q.explanationId}
+                </p>
+                <AiExplainButton
+                  language={variantMeta.language}
+                  examContext={`Drilling ${variantMeta.label} · ${q.subTypeLabel}`}
+                  content={q.promptSub ? `${q.prompt}\n${q.promptSub}` : q.prompt}
+                  choices={q.choices}
+                  correctAnswer={correctText}
+                  userAnswer={typeof userAnswer === 'string' ? userAnswer : q.choices[Number(userAnswer)]}
+                  existingNote={q.explanationId}
+                  compact
+                />
+              </div>
+            )}
+
+            {/* Next / Finish Action */}
+            <div className="flex items-center justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
+              {currentIdx + 1 < sessionItems.length ? (
+                <button
+                  type="button"
+                  disabled={!isAnswered}
+                  onClick={() => {
+                    stopAudio();
+                    setCurrentIdx((i) => i + 1);
+                    setDraftShortAnswer('');
+                    setShowTranscript(false);
+                    setQuestionStartedAt(Date.now());
+                  }}
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white text-xs font-bold cursor-pointer disabled:cursor-not-allowed"
+                >
+                  Soal Berikutnya
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={!isAnswered}
+                  onClick={handleFinishSession}
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-xs font-bold cursor-pointer disabled:cursor-not-allowed"
+                >
+                  Selesai & Simpan Progres
+                  <CheckCircle2 className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ============================================================================
+  // DRILLING SETUP WORKSPACE (SELECT SECTION -> SUB-TYPE -> SIZE & FILTER)
+  // ============================================================================
+  return (
+    <div className="space-y-6">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div className="space-y-1">
+            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <Target className="w-5 h-5 text-sky-600 dark:text-sky-400" />
+              Latihan Fokus Per Komponen ({variantMeta.label})
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Pilih satu seksi atau sub-tipe soal spesifik untuk berlatih dengan pembahasan instan dan audio bebas ulang.
+            </p>
+          </div>
+          <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono-num">
+            {packages.length} Paket Tersedia · {wrongIds.size} Soal Pernah Salah
+          </div>
+        </div>
+
+        {/* Step 1: Section Selector */}
+        <div className="space-y-2">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            1. Pilih Seksi Ujian
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedSectionId('all');
+                setSelectedSubTypeId('all');
+              }}
+              className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
+                selectedSectionId === 'all'
+                  ? 'border-sky-600 bg-sky-600 text-white'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              Semua Seksi
+            </button>
+            {catalogStructure.map((sec) => (
+              <button
+                key={sec.id}
+                type="button"
+                onClick={() => {
+                  setSelectedSectionId(sec.id);
+                  setSelectedSubTypeId('all');
+                }}
+                className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
+                  selectedSectionId === sec.id
+                    ? 'border-sky-600 bg-sky-600 text-white'
+                    : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                {sec.title}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Step 2: Sub-Type Grid with Live Mastery */}
+        <div className="space-y-2.5">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            2. Pilih Sub-Tipe Soal Spesifik
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <button
+              type="button"
+              onClick={() => setSelectedSubTypeId('all')}
+              className={`text-left p-4 rounded-xl border transition-all cursor-pointer ${
+                selectedSubTypeId === 'all'
+                  ? 'border-sky-600 dark:border-sky-400 bg-sky-50/60 dark:bg-sky-950/40 ring-1 ring-sky-600/20'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
+              }`}
+            >
+              <div className="text-sm font-bold text-slate-900 dark:text-white">
+                Campuran Semua Sub-Tipe
+              </div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Mengacak soal dari seluruh sub-tipe pada seksi terpilih
+              </div>
+            </button>
+
+            {visibleSubTypes.map((st) => {
+              const stat = state.examComponentStats?.[`${variantId}::${st.id}`];
+              const acc = stat && stat.attempts > 0 ? Math.round((stat.correct / stat.attempts) * 100) : null;
+              const active = selectedSubTypeId === st.id;
+              return (
+                <button
+                  key={`${st.sectionId}-${st.id}`}
+                  type="button"
+                  onClick={() => {
+                    setSelectedSectionId(st.sectionId);
+                    setSelectedSubTypeId(st.id);
+                  }}
+                  className={`text-left p-4 rounded-xl border transition-all cursor-pointer space-y-1.5 ${
+                    active
+                      ? 'border-sky-600 dark:border-sky-400 bg-sky-50/60 dark:bg-sky-950/40 ring-1 ring-sky-600/20'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                      {st.label}
+                    </span>
+                    <span
+                      className={`text-xs font-mono-num font-extrabold shrink-0 ${
+                        acc === null
+                          ? 'text-slate-400'
+                          : acc < 55
+                          ? 'text-rose-600 dark:text-rose-400'
+                          : acc < 75
+                          ? 'text-amber-600 dark:text-amber-400'
+                          : 'text-emerald-600 dark:text-emerald-400'
+                      }`}
+                    >
+                      {acc === null ? 'Baru' : `${acc}%`}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono-num">
+                    {st.totalAvailable} soal tersedia · {stat ? `${stat.attempts}× dilatih` : 'Belum diuji'}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Step 3: Filter & Session Length */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div className="space-y-2 min-w-0">
+            <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              3. Filter Prioritas Soal
+            </div>
+            <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-50 dark:bg-slate-950 gap-1">
+              {(
+                [
+                  ['all', 'Semua Soal', 'Semua'],
+                  ['wrong', `Pernah Salah (${wrongIds.size})`, `Salah (${wrongIds.size})`],
+                  ['unattempted', 'Belum Dikerjakan', 'Belum Diuji'],
+                ] as const
+              ).map(([key, fullLabel, shortLabel]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setFilterMode(key)}
+                  className={`px-2 sm:px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer text-center ${
+                    filterMode === key
+                      ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <span className="hidden sm:inline">{fullLabel}</span>
+                  <span className="sm:hidden">{shortLabel}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2 min-w-0">
+            <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              4. Jumlah Soal Per Sesi
+            </div>
+            <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-50 dark:bg-slate-950 gap-1">
+              {([10, 20, 30] as const).map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setSessionSize(n)}
+                  className={`px-3 sm:px-4 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg text-xs font-mono-num font-bold transition-colors cursor-pointer text-center ${
+                    sessionSize === n
+                      ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {n} Soal
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex justify-end pt-2">
+          <button
+            type="button"
+            onClick={() => startDrilling()}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm cursor-pointer"
+          >
+            <Play className="w-4 h-4" />
+            Mulai Latihan Komponen
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

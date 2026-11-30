@@ -1,0 +1,1351 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-30T09:09:26.883Z",
+  "packages": [
+    {
+      "id": "jlpt-n5-01",
+      "variantId": "jlpt-n5",
+      "language": "ja",
+      "packageNumber": 1,
+      "title": "JLPT N5 — Paket 1",
+      "subtitle": "Simulasi Penuh Standar Resmi N5 (Set A)",
+      "totalQuestions": 95,
+      "totalDurationMin": 90,
+      "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
+      "passingBenchmarkLabel": "Lulus ≥ 80/180 (Cutoff 38/120 & 19/60)",
+      "file": "jlpt-n5-01.json",
+      "sections": [
+        {
+          "id": "moji-goi",
+          "title": "Pengetahuan Bahasa (Moji・Goi)",
+          "questionCount": 30,
+          "durationMin": 20,
+          "isListening": false
+        },
+        {
+          "id": "bunpou-dokkai",
+          "title": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "questionCount": 40,
+          "durationMin": 40,
+          "isListening": false
+        },
+        {
+          "id": "choukai",
+          "title": "Menyimak (Choukai)",
+          "questionCount": 25,
+          "durationMin": 30,
+          "isListening": true
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-kanji-read",
+          "label": "Cara Baca Kanji (漢字読み)",
+          "count": 10
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-kanji-write",
+          "label": "Penulisan Kanji (表記)",
+          "count": 8
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-context",
+          "label": "Kosakata Kontekstual (文脈規定)",
+          "count": 7
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-synonym",
+          "label": "Sinonim & Makna (言い換え類義)",
+          "count": 5
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-sentence",
+          "label": "Tata Bahasa Kalimat (文の文法)",
+          "count": 12
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-star",
+          "label": "Susun Kalimat ★ (文の組み立て)",
+          "count": 5
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-passage",
+          "label": "Tata Bahasa Wacana (文章の文法)",
+          "count": 4
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "dokkai-short",
+          "label": "Membaca Pendek (短文読解)",
+          "count": 17
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "dokkai-info",
+          "label": "Pencarian Informasi (情報検索)",
+          "count": 2
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-kadai",
+          "label": "Pemahaman Tugas (課題理解)",
+          "count": 12
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-point",
+          "label": "Pemahaman Poin Kunci (ポイント理解)",
+          "count": 7
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-quick",
+          "label": "Respons Cepat (即時応答)",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n5-02",
+      "variantId": "jlpt-n5",
+      "language": "ja",
+      "packageNumber": 2,
+      "title": "JLPT N5 — Paket 2",
+      "subtitle": "Simulasi Penuh Standar Resmi N5 (Set B — Soal Berbeda)",
+      "totalQuestions": 95,
+      "totalDurationMin": 90,
+      "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
+      "passingBenchmarkLabel": "Lulus ≥ 80/180 (Cutoff 38/120 & 19/60)",
+      "file": "jlpt-n5-02.json",
+      "sections": [
+        {
+          "id": "moji-goi",
+          "title": "Pengetahuan Bahasa (Moji・Goi)",
+          "questionCount": 30,
+          "durationMin": 20,
+          "isListening": false
+        },
+        {
+          "id": "bunpou-dokkai",
+          "title": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "questionCount": 40,
+          "durationMin": 40,
+          "isListening": false
+        },
+        {
+          "id": "choukai",
+          "title": "Menyimak (Choukai)",
+          "questionCount": 25,
+          "durationMin": 30,
+          "isListening": true
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-kanji-read",
+          "label": "Cara Baca Kanji (漢字読み)",
+          "count": 10
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-kanji-write",
+          "label": "Penulisan Kanji (表記)",
+          "count": 8
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-context",
+          "label": "Kosakata Kontekstual (文脈規定)",
+          "count": 7
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-synonym",
+          "label": "Sinonim & Makna (言い換え類義)",
+          "count": 5
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-sentence",
+          "label": "Tata Bahasa Kalimat (文の文法)",
+          "count": 12
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-star",
+          "label": "Susun Kalimat ★ (文の組み立て)",
+          "count": 5
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-passage",
+          "label": "Tata Bahasa Wacana (文章の文法)",
+          "count": 4
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "dokkai-short",
+          "label": "Membaca Pendek (短文読解)",
+          "count": 17
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "dokkai-info",
+          "label": "Pencarian Informasi (情報検索)",
+          "count": 2
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-point",
+          "label": "Pemahaman Poin Kunci (ポイント理解)",
+          "count": 8
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-kadai",
+          "label": "Pemahaman Tugas (課題理解)",
+          "count": 11
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-quick",
+          "label": "Respons Cepat (即時応答)",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n4-01",
+      "variantId": "jlpt-n4",
+      "language": "ja",
+      "packageNumber": 1,
+      "title": "JLPT N4 — Paket 1",
+      "subtitle": "Simulasi Penuh Standar Resmi N4 (Set A)",
+      "totalQuestions": 100,
+      "totalDurationMin": 115,
+      "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
+      "passingBenchmarkLabel": "Lulus ≥ 90/180 (Cutoff 38/120 & 19/60)",
+      "file": "jlpt-n4-01.json",
+      "sections": [
+        {
+          "id": "moji-goi",
+          "title": "Pengetahuan Bahasa (Moji・Goi)",
+          "questionCount": 32,
+          "durationMin": 25,
+          "isListening": false
+        },
+        {
+          "id": "bunpou-dokkai",
+          "title": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "questionCount": 42,
+          "durationMin": 55,
+          "isListening": false
+        },
+        {
+          "id": "choukai",
+          "title": "Menyimak (Choukai)",
+          "questionCount": 26,
+          "durationMin": 35,
+          "isListening": true
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-kanji-read",
+          "label": "Cara Baca Kanji (漢字読み)",
+          "count": 10
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-kanji-write",
+          "label": "Penulisan Kanji (表記)",
+          "count": 8
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-context",
+          "label": "Kosakata Kontekstual (文脈規定)",
+          "count": 8
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-synonym",
+          "label": "Sinonim & Makna (言い換え類義)",
+          "count": 6
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-sentence",
+          "label": "Tata Bahasa Kalimat (文の文法)",
+          "count": 14
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-star",
+          "label": "Susun Kalimat ★ (文の組み立て)",
+          "count": 5
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-passage",
+          "label": "Tata Bahasa Wacana (文章の文法)",
+          "count": 4
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "dokkai-short",
+          "label": "Membaca Pendek (短文読解)",
+          "count": 17
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "dokkai-info",
+          "label": "Pencarian Informasi (情報検索)",
+          "count": 2
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-kadai",
+          "label": "Pemahaman Tugas (課題理解)",
+          "count": 12
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-point",
+          "label": "Pemahaman Poin Kunci (ポイント理解)",
+          "count": 4
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-gaiyou",
+          "label": "Pemahaman Garis Besar (概要理解)",
+          "count": 4
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-quick",
+          "label": "Respons Cepat (即時応答)",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n3-01",
+      "variantId": "jlpt-n3",
+      "language": "ja",
+      "packageNumber": 1,
+      "title": "JLPT N3 — Paket 1",
+      "subtitle": "Simulasi Penuh Standar Resmi N3 (Set A)",
+      "totalQuestions": 105,
+      "totalDurationMin": 140,
+      "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
+      "passingBenchmarkLabel": "Lulus ≥ 95/180 (Cutoff 19/60 tiap seksi)",
+      "file": "jlpt-n3-01.json",
+      "sections": [
+        {
+          "id": "moji-goi",
+          "title": "Pengetahuan Bahasa (Moji・Goi)",
+          "questionCount": 35,
+          "durationMin": 30,
+          "isListening": false
+        },
+        {
+          "id": "bunpou-dokkai",
+          "title": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "questionCount": 42,
+          "durationMin": 70,
+          "isListening": false
+        },
+        {
+          "id": "choukai",
+          "title": "Menyimak (Choukai)",
+          "questionCount": 28,
+          "durationMin": 40,
+          "isListening": true
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-kanji-read",
+          "label": "Cara Baca Kanji (漢字読み)",
+          "count": 10
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-kanji-write",
+          "label": "Penulisan Kanji (表記)",
+          "count": 8
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-context",
+          "label": "Kosakata Kontekstual (文脈規定)",
+          "count": 10
+        },
+        {
+          "sectionId": "moji-goi",
+          "sectionTitle": "Pengetahuan Bahasa (Moji・Goi)",
+          "id": "moji-synonym",
+          "label": "Sinonim & Makna (言い換え類義)",
+          "count": 7
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-sentence",
+          "label": "Tata Bahasa Kalimat (文の文法)",
+          "count": 14
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-star",
+          "label": "Susun Kalimat ★ (文の組み立て)",
+          "count": 5
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "bunpou-passage",
+          "label": "Tata Bahasa Wacana (文章の文法)",
+          "count": 4
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "dokkai-short",
+          "label": "Membaca Pendek (短文読解)",
+          "count": 17
+        },
+        {
+          "sectionId": "bunpou-dokkai",
+          "sectionTitle": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+          "id": "dokkai-info",
+          "label": "Pencarian Informasi (情報検索)",
+          "count": 2
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-kadai",
+          "label": "Pemahaman Tugas (課題理解)",
+          "count": 9
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-point",
+          "label": "Pemahaman Poin Kunci (ポイント理解)",
+          "count": 9
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-gaiyou",
+          "label": "Pemahaman Garis Besar (概要理解)",
+          "count": 4
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-quick",
+          "label": "Respons Cepat (即時応答)",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n2-01",
+      "variantId": "jlpt-n2",
+      "language": "ja",
+      "packageNumber": 1,
+      "title": "JLPT N2 — Paket 1",
+      "subtitle": "Simulasi Penuh Standar Resmi N2 (Set A)",
+      "totalQuestions": 105,
+      "totalDurationMin": 155,
+      "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
+      "passingBenchmarkLabel": "Lulus ≥ 90/180 (Cutoff 19/60 tiap seksi)",
+      "file": "jlpt-n2-01.json",
+      "sections": [
+        {
+          "id": "gengo-dokkai",
+          "title": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "questionCount": 75,
+          "durationMin": 105,
+          "isListening": false
+        },
+        {
+          "id": "choukai",
+          "title": "Menyimak (Choukai)",
+          "questionCount": 30,
+          "durationMin": 50,
+          "isListening": true
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "moji-kanji-read",
+          "label": "Cara Baca Kanji (漢字読み)",
+          "count": 10
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "moji-kanji-write",
+          "label": "Penulisan Kanji (表記)",
+          "count": 8
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "moji-context",
+          "label": "Kosakata Kontekstual (文脈規定)",
+          "count": 10
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "moji-synonym",
+          "label": "Sinonim & Makna (言い換え類義)",
+          "count": 7
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "bunpou-sentence",
+          "label": "Tata Bahasa Kalimat (文の文法)",
+          "count": 14
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "bunpou-star",
+          "label": "Susun Kalimat ★ (文の組み立て)",
+          "count": 5
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "bunpou-passage",
+          "label": "Tata Bahasa Wacana (文章の文法)",
+          "count": 4
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "dokkai-short",
+          "label": "Membaca Pendek (短文読解)",
+          "count": 15
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "dokkai-info",
+          "label": "Pencarian Informasi (情報検索)",
+          "count": 2
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-kadai",
+          "label": "Pemahaman Tugas (課題理解)",
+          "count": 10
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-point",
+          "label": "Pemahaman Poin Kunci (ポイント理解)",
+          "count": 5
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-gaiyou",
+          "label": "Pemahaman Garis Besar (概要理解)",
+          "count": 9
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-quick",
+          "label": "Respons Cepat (即時応答)",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "jlpt-n1-01",
+      "variantId": "jlpt-n1",
+      "language": "ja",
+      "packageNumber": 1,
+      "title": "JLPT N1 — Paket 1",
+      "subtitle": "Simulasi Penuh Standar Resmi N1 (Set A)",
+      "totalQuestions": 105,
+      "totalDurationMin": 165,
+      "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
+      "passingBenchmarkLabel": "Lulus ≥ 100/180 (Cutoff 19/60 tiap seksi)",
+      "file": "jlpt-n1-01.json",
+      "sections": [
+        {
+          "id": "gengo-dokkai",
+          "title": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "questionCount": 75,
+          "durationMin": 110,
+          "isListening": false
+        },
+        {
+          "id": "choukai",
+          "title": "Menyimak (Choukai)",
+          "questionCount": 30,
+          "durationMin": 55,
+          "isListening": true
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "moji-kanji-read",
+          "label": "Cara Baca Kanji (漢字読み)",
+          "count": 10
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "moji-kanji-write",
+          "label": "Penulisan Kanji (表記)",
+          "count": 8
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "moji-context",
+          "label": "Kosakata Kontekstual (文脈規定)",
+          "count": 10
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "moji-synonym",
+          "label": "Sinonim & Makna (言い換え類義)",
+          "count": 7
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "bunpou-sentence",
+          "label": "Tata Bahasa Kalimat (文の文法)",
+          "count": 14
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "bunpou-star",
+          "label": "Susun Kalimat ★ (文の組み立て)",
+          "count": 5
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "bunpou-passage",
+          "label": "Tata Bahasa Wacana (文章の文法)",
+          "count": 4
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "dokkai-short",
+          "label": "Membaca Pendek (短文読解)",
+          "count": 15
+        },
+        {
+          "sectionId": "gengo-dokkai",
+          "sectionTitle": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+          "id": "dokkai-info",
+          "label": "Pencarian Informasi (情報検索)",
+          "count": 2
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-kadai",
+          "label": "Pemahaman Tugas (課題理解)",
+          "count": 10
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-point",
+          "label": "Pemahaman Poin Kunci (ポイント理解)",
+          "count": 5
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-gaiyou",
+          "label": "Pemahaman Garis Besar (概要理解)",
+          "count": 9
+        },
+        {
+          "sectionId": "choukai",
+          "sectionTitle": "Menyimak (Choukai)",
+          "id": "choukai-quick",
+          "label": "Respons Cepat (即時応答)",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "toefl-itp-01",
+      "variantId": "toefl-itp",
+      "language": "en",
+      "packageNumber": 1,
+      "title": "TOEFL ITP — Paket 1",
+      "subtitle": "Simulasi Resmi 140 Soal · 115 Menit (Form A)",
+      "totalQuestions": 140,
+      "totalDurationMin": 115,
+      "officialScaleLabel": "Skala 310–677",
+      "passingBenchmarkLabel": "Target ≥ 550 (Beasiswa / Pascasarjana)",
+      "file": "toefl-itp-01.json",
+      "sections": [
+        {
+          "id": "listening",
+          "title": "Section 1: Listening Comprehension",
+          "questionCount": 50,
+          "durationMin": 35,
+          "isListening": true
+        },
+        {
+          "id": "structure",
+          "title": "Section 2: Structure & Written Expression",
+          "questionCount": 40,
+          "durationMin": 25,
+          "isListening": false
+        },
+        {
+          "id": "reading",
+          "title": "Section 3: Reading Comprehension",
+          "questionCount": 50,
+          "durationMin": 55,
+          "isListening": false
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "listening",
+          "sectionTitle": "Section 1: Listening Comprehension",
+          "id": "listening-part-a",
+          "label": "Part A: Dialog Singkat",
+          "count": 30
+        },
+        {
+          "sectionId": "listening",
+          "sectionTitle": "Section 1: Listening Comprehension",
+          "id": "listening-part-b",
+          "label": "Part B: Percakapan Panjang",
+          "count": 8
+        },
+        {
+          "sectionId": "listening",
+          "sectionTitle": "Section 1: Listening Comprehension",
+          "id": "listening-part-c",
+          "label": "Part C: Kuliah Akademik (Talks)",
+          "count": 12
+        },
+        {
+          "sectionId": "structure",
+          "sectionTitle": "Section 2: Structure & Written Expression",
+          "id": "structure-completion",
+          "label": "Structure (Melengkapi Kalimat)",
+          "count": 15
+        },
+        {
+          "sectionId": "structure",
+          "sectionTitle": "Section 2: Structure & Written Expression",
+          "id": "written-expression",
+          "label": "Written Expression (Error ID)",
+          "count": 25
+        },
+        {
+          "sectionId": "reading",
+          "sectionTitle": "Section 3: Reading Comprehension",
+          "id": "reading-main",
+          "label": "Gagasan Utama (Main Idea)",
+          "count": 5
+        },
+        {
+          "sectionId": "reading",
+          "sectionTitle": "Section 3: Reading Comprehension",
+          "id": "reading-detail",
+          "label": "Detail Factual & Negatif",
+          "count": 25
+        },
+        {
+          "sectionId": "reading",
+          "sectionTitle": "Section 3: Reading Comprehension",
+          "id": "reading-vocab",
+          "label": "Kosakata dalam Konteks",
+          "count": 10
+        },
+        {
+          "sectionId": "reading",
+          "sectionTitle": "Section 3: Reading Comprehension",
+          "id": "reading-inference",
+          "label": "Inferensi & Sikap Penulis",
+          "count": 5
+        },
+        {
+          "sectionId": "reading",
+          "sectionTitle": "Section 3: Reading Comprehension",
+          "id": "reading-ref",
+          "label": "Rujukan Kata Ganti & Organisasi",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "toefl-itp-02",
+      "variantId": "toefl-itp",
+      "language": "en",
+      "packageNumber": 2,
+      "title": "TOEFL ITP — Paket 2",
+      "subtitle": "Simulasi Resmi 140 Soal · 115 Menit (Form B — Soal Berbeda)",
+      "totalQuestions": 140,
+      "totalDurationMin": 115,
+      "officialScaleLabel": "Skala 310–677",
+      "passingBenchmarkLabel": "Target ≥ 550 (Beasiswa / Pascasarjana)",
+      "file": "toefl-itp-02.json",
+      "sections": [
+        {
+          "id": "listening",
+          "title": "Section 1: Listening Comprehension",
+          "questionCount": 50,
+          "durationMin": 35,
+          "isListening": true
+        },
+        {
+          "id": "structure",
+          "title": "Section 2: Structure & Written Expression",
+          "questionCount": 40,
+          "durationMin": 25,
+          "isListening": false
+        },
+        {
+          "id": "reading",
+          "title": "Section 3: Reading Comprehension",
+          "questionCount": 50,
+          "durationMin": 55,
+          "isListening": false
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "listening",
+          "sectionTitle": "Section 1: Listening Comprehension",
+          "id": "listening-part-a",
+          "label": "Part A: Dialog Singkat",
+          "count": 30
+        },
+        {
+          "sectionId": "listening",
+          "sectionTitle": "Section 1: Listening Comprehension",
+          "id": "listening-part-b",
+          "label": "Part B: Percakapan Panjang",
+          "count": 8
+        },
+        {
+          "sectionId": "listening",
+          "sectionTitle": "Section 1: Listening Comprehension",
+          "id": "listening-part-c",
+          "label": "Part C: Kuliah Akademik (Talks)",
+          "count": 12
+        },
+        {
+          "sectionId": "structure",
+          "sectionTitle": "Section 2: Structure & Written Expression",
+          "id": "structure-completion",
+          "label": "Structure (Melengkapi Kalimat)",
+          "count": 15
+        },
+        {
+          "sectionId": "structure",
+          "sectionTitle": "Section 2: Structure & Written Expression",
+          "id": "written-expression",
+          "label": "Written Expression (Error ID)",
+          "count": 25
+        },
+        {
+          "sectionId": "reading",
+          "sectionTitle": "Section 3: Reading Comprehension",
+          "id": "reading-main",
+          "label": "Gagasan Utama (Main Idea)",
+          "count": 5
+        },
+        {
+          "sectionId": "reading",
+          "sectionTitle": "Section 3: Reading Comprehension",
+          "id": "reading-detail",
+          "label": "Detail Factual & Negatif",
+          "count": 25
+        },
+        {
+          "sectionId": "reading",
+          "sectionTitle": "Section 3: Reading Comprehension",
+          "id": "reading-vocab",
+          "label": "Kosakata dalam Konteks",
+          "count": 10
+        },
+        {
+          "sectionId": "reading",
+          "sectionTitle": "Section 3: Reading Comprehension",
+          "id": "reading-inference",
+          "label": "Inferensi & Sikap Penulis",
+          "count": 5
+        },
+        {
+          "sectionId": "reading",
+          "sectionTitle": "Section 3: Reading Comprehension",
+          "id": "reading-ref",
+          "label": "Rujukan Kata Ganti & Organisasi",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "toefl-ibt-01",
+      "variantId": "toefl-ibt",
+      "language": "en",
+      "packageNumber": 1,
+      "title": "TOEFL iBT — Paket 1",
+      "subtitle": "Format Modern iBT: Reading (20 Soal) + Listening (28 Soal) · 71 Menit",
+      "totalQuestions": 48,
+      "totalDurationMin": 71,
+      "officialScaleLabel": "Skala 0–120 (Proyeksi Objektif)",
+      "passingBenchmarkLabel": "Target ≥ 90 / 120",
+      "file": "toefl-ibt-01.json",
+      "sections": [
+        {
+          "id": "ibt-reading",
+          "title": "Section 1: Academic Reading",
+          "questionCount": 20,
+          "durationMin": 35,
+          "isListening": false
+        },
+        {
+          "id": "ibt-listening",
+          "title": "Section 2: Campus & Lecture Listening",
+          "questionCount": 28,
+          "durationMin": 36,
+          "isListening": true
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "ibt-reading",
+          "sectionTitle": "Section 1: Academic Reading",
+          "id": "ibt-reading-main",
+          "label": "Gagasan Utama (Main Idea)",
+          "count": 2
+        },
+        {
+          "sectionId": "ibt-reading",
+          "sectionTitle": "Section 1: Academic Reading",
+          "id": "ibt-reading-detail",
+          "label": "Factual & Prose Summary",
+          "count": 10
+        },
+        {
+          "sectionId": "ibt-reading",
+          "sectionTitle": "Section 1: Academic Reading",
+          "id": "ibt-reading-vocab",
+          "label": "Kosakata dalam Konteks",
+          "count": 4
+        },
+        {
+          "sectionId": "ibt-reading",
+          "sectionTitle": "Section 1: Academic Reading",
+          "id": "ibt-reading-inference",
+          "label": "Inferensi & Sikap Penulis",
+          "count": 2
+        },
+        {
+          "sectionId": "ibt-reading",
+          "sectionTitle": "Section 1: Academic Reading",
+          "id": "ibt-reading-ref",
+          "label": "Rujukan Kata Ganti & Organisasi",
+          "count": 2
+        },
+        {
+          "sectionId": "ibt-listening",
+          "sectionTitle": "Section 2: Campus & Lecture Listening",
+          "id": "ibt-listen-convo",
+          "label": "Campus Conversation",
+          "count": 8
+        },
+        {
+          "sectionId": "ibt-listening",
+          "sectionTitle": "Section 2: Campus & Lecture Listening",
+          "id": "ibt-listen-lecture",
+          "label": "Academic Lecture",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "ielts-01",
+      "variantId": "ielts",
+      "language": "en",
+      "packageNumber": 1,
+      "title": "IELTS Academic — Paket 1",
+      "subtitle": "Simulasi Penuh Objektif: Listening (40 Soal · 30m) + Academic Reading (40 Soal · 60m)",
+      "totalQuestions": 80,
+      "totalDurationMin": 90,
+      "officialScaleLabel": "Band 0.0–9.0",
+      "passingBenchmarkLabel": "Target Band ≥ 6.5",
+      "file": "ielts-01.json",
+      "sections": [
+        {
+          "id": "ielts-listening",
+          "title": "Section 1: IELTS Listening (Parts 1–4)",
+          "questionCount": 40,
+          "durationMin": 30,
+          "isListening": true
+        },
+        {
+          "id": "ielts-reading",
+          "title": "Section 2: IELTS Academic Reading",
+          "questionCount": 40,
+          "durationMin": 60,
+          "isListening": false
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "ielts-listening",
+          "sectionTitle": "Section 1: IELTS Listening (Parts 1–4)",
+          "id": "ielts-listen-p1",
+          "label": "Listening Part 1: Dialog Sehari-hari",
+          "count": 10
+        },
+        {
+          "sectionId": "ielts-listening",
+          "sectionTitle": "Section 1: IELTS Listening (Parts 1–4)",
+          "id": "ielts-listen-p2",
+          "label": "Listening Part 2: Monolog Informasi Publik",
+          "count": 10
+        },
+        {
+          "sectionId": "ielts-listening",
+          "sectionTitle": "Section 1: IELTS Listening (Parts 1–4)",
+          "id": "ielts-listen-p3",
+          "label": "Listening Part 3: Diskusi Akademik",
+          "count": 10
+        },
+        {
+          "sectionId": "ielts-listening",
+          "sectionTitle": "Section 1: IELTS Listening (Parts 1–4)",
+          "id": "ielts-listen-p4",
+          "label": "Listening Part 4: Kuliah Akademik",
+          "count": 10
+        },
+        {
+          "sectionId": "ielts-reading",
+          "sectionTitle": "Section 2: IELTS Academic Reading",
+          "id": "ielts-reading-main",
+          "label": "Gagasan Utama (Main Idea)",
+          "count": 4
+        },
+        {
+          "sectionId": "ielts-reading",
+          "sectionTitle": "Section 2: IELTS Academic Reading",
+          "id": "ielts-reading-detail",
+          "label": "Detail Factual & Negatif",
+          "count": 12
+        },
+        {
+          "sectionId": "ielts-reading",
+          "sectionTitle": "Section 2: IELTS Academic Reading",
+          "id": "ielts-reading-vocab",
+          "label": "Kosakata dalam Konteks",
+          "count": 8
+        },
+        {
+          "sectionId": "ielts-reading",
+          "sectionTitle": "Section 2: IELTS Academic Reading",
+          "id": "ielts-reading-inference",
+          "label": "Inferensi & Sikap Penulis",
+          "count": 4
+        },
+        {
+          "sectionId": "ielts-reading",
+          "sectionTitle": "Section 2: IELTS Academic Reading",
+          "id": "ielts-reading-ref",
+          "label": "Rujukan Kata Ganti & Organisasi",
+          "count": 4
+        },
+        {
+          "sectionId": "ielts-reading",
+          "sectionTitle": "Section 2: IELTS Academic Reading",
+          "id": "ielts-reading-tfng",
+          "label": "True / False / Not Given",
+          "count": 4
+        },
+        {
+          "sectionId": "ielts-reading",
+          "sectionTitle": "Section 2: IELTS Academic Reading",
+          "id": "ielts-reading-short",
+          "label": "Isian Singkat (Completion)",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "toeic-01",
+      "variantId": "toeic",
+      "language": "en",
+      "packageNumber": 1,
+      "title": "TOEIC L&R — Paket 1",
+      "subtitle": "Simulasi Penuh 200 Soal (Parts 1–7) · 120 Menit Standar Korporasi",
+      "totalQuestions": 200,
+      "totalDurationMin": 120,
+      "officialScaleLabel": "Skala 10–990 (Listening 495 + Reading 495)",
+      "passingBenchmarkLabel": "Target ≥ 785 (Working Proficiency Plus)",
+      "file": "toeic-01.json",
+      "sections": [
+        {
+          "id": "toeic-listening",
+          "title": "Section 1: Listening (Parts 1–4)",
+          "questionCount": 100,
+          "durationMin": 45,
+          "isListening": true
+        },
+        {
+          "id": "toeic-reading",
+          "title": "Section 2: Reading (Parts 5–7)",
+          "questionCount": 100,
+          "durationMin": 75,
+          "isListening": false
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "toeic-listening",
+          "sectionTitle": "Section 1: Listening (Parts 1–4)",
+          "id": "toeic-part1",
+          "label": "Part 1: Deskripsi Foto (Photographs)",
+          "count": 6
+        },
+        {
+          "sectionId": "toeic-listening",
+          "sectionTitle": "Section 1: Listening (Parts 1–4)",
+          "id": "toeic-part2",
+          "label": "Part 2: Tanya-Jawab (Question-Response)",
+          "count": 25
+        },
+        {
+          "sectionId": "toeic-listening",
+          "sectionTitle": "Section 1: Listening (Parts 1–4)",
+          "id": "toeic-part3",
+          "label": "Part 3: Percakapan Kantor",
+          "count": 39
+        },
+        {
+          "sectionId": "toeic-listening",
+          "sectionTitle": "Section 1: Listening (Parts 1–4)",
+          "id": "toeic-part4",
+          "label": "Part 4: Pengumuman & Monolog Bisnis",
+          "count": 30
+        },
+        {
+          "sectionId": "toeic-reading",
+          "sectionTitle": "Section 2: Reading (Parts 5–7)",
+          "id": "toeic-part5",
+          "label": "Part 5: Melengkapi Kalimat Bisnis",
+          "count": 30
+        },
+        {
+          "sectionId": "toeic-reading",
+          "sectionTitle": "Section 2: Reading (Parts 5–7)",
+          "id": "toeic-part6",
+          "label": "Part 6: Melengkapi Teks (Memo/Email)",
+          "count": 16
+        },
+        {
+          "sectionId": "toeic-reading",
+          "sectionTitle": "Section 2: Reading (Parts 5–7)",
+          "id": "toeic-part7-single",
+          "label": "Part 7: Bacaan Tunggal (Email/Notice)",
+          "count": 36
+        },
+        {
+          "sectionId": "toeic-reading",
+          "sectionTitle": "Section 2: Reading (Parts 5–7)",
+          "id": "toeic-part7-multi",
+          "label": "Part 7: Bacaan Ganda (Multi-Passage)",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "id": "toafl-01",
+      "variantId": "toafl",
+      "language": "ar",
+      "packageNumber": 1,
+      "title": "TOAFL — Paket 1",
+      "subtitle": "Simulasi Penuh 140 Soal Standar UIN/PTKIN · 115 Menit (Fusha)",
+      "totalQuestions": 140,
+      "totalDurationMin": 115,
+      "officialScaleLabel": "Skala 310–677",
+      "passingBenchmarkLabel": "Target ≥ 500 (S2 / Beasiswa Timur Tengah)",
+      "file": "toafl-01.json",
+      "sections": [
+        {
+          "id": "fahm-masmu",
+          "title": "Section 1: Fahm al-Masmu' (Menyimak)",
+          "questionCount": 50,
+          "durationMin": 35,
+          "isListening": true
+        },
+        {
+          "id": "tarakib",
+          "title": "Section 2: Al-Tarakib wa al-Ta'birat",
+          "questionCount": 40,
+          "durationMin": 25,
+          "isListening": false
+        },
+        {
+          "id": "fahm-maqru",
+          "title": "Section 3: Fahm al-Maqru' (Membaca)",
+          "questionCount": 50,
+          "durationMin": 55,
+          "isListening": false
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "fahm-masmu",
+          "sectionTitle": "Section 1: Fahm al-Masmu' (Menyimak)",
+          "id": "toafl-hiwar-qashir",
+          "label": "Hiwar Qashir (Dialog Singkat)",
+          "count": 30
+        },
+        {
+          "sectionId": "fahm-masmu",
+          "sectionTitle": "Section 1: Fahm al-Masmu' (Menyimak)",
+          "id": "toafl-hiwar-thawil",
+          "label": "Hiwar Thawil (Percakapan Panjang)",
+          "count": 8
+        },
+        {
+          "sectionId": "fahm-masmu",
+          "sectionTitle": "Section 1: Fahm al-Masmu' (Menyimak)",
+          "id": "toafl-muhadharah",
+          "label": "Muhadharah & Akhbar (Kuliah/Berita)",
+          "count": 12
+        },
+        {
+          "sectionId": "tarakib",
+          "sectionTitle": "Section 2: Al-Tarakib wa al-Ta'birat",
+          "id": "toafl-ikmal",
+          "label": "Ikmal al-Jumlah (Melengkapi Kalimat)",
+          "count": 15
+        },
+        {
+          "sectionId": "tarakib",
+          "sectionTitle": "Section 2: Al-Tarakib wa al-Ta'birat",
+          "id": "toafl-error-id",
+          "label": "Tahlil al-Khatha' (Analisis Kesalahan)",
+          "count": 25
+        },
+        {
+          "sectionId": "fahm-maqru",
+          "sectionTitle": "Section 3: Fahm al-Maqru' (Membaca)",
+          "id": "toafl-reading-main",
+          "label": "Gagasan Utama (الفكرة الرئيسية)",
+          "count": 5
+        },
+        {
+          "sectionId": "fahm-maqru",
+          "sectionTitle": "Section 3: Fahm al-Maqru' (Membaca)",
+          "id": "toafl-reading-detail",
+          "label": "Detail Factual (المعلومات التفصيلية)",
+          "count": 25
+        },
+        {
+          "sectionId": "fahm-maqru",
+          "sectionTitle": "Section 3: Fahm al-Maqru' (Membaca)",
+          "id": "toafl-reading-vocab",
+          "label": "Kosakata Konteks (معاني المفردات)",
+          "count": 10
+        },
+        {
+          "sectionId": "fahm-maqru",
+          "sectionTitle": "Section 3: Fahm al-Maqru' (Membaca)",
+          "id": "toafl-reading-ref",
+          "label": "Rujukan Dhamir (الإحالة الضميرية)",
+          "count": 5
+        },
+        {
+          "sectionId": "fahm-maqru",
+          "sectionTitle": "Section 3: Fahm al-Maqru' (Membaca)",
+          "id": "toafl-reading-inference",
+          "label": "Inferensi (الاستنتاج)",
+          "count": 5
+        }
+      ]
+    }
+  ]
+}

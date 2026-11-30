@@ -1006,7 +1006,7 @@ export const Dashboard: React.FC = () => {
           {/* LEVEL ITEMS CARD (RADIKAL, KANJI & KOSAKATA) */}
           <section
             id="level-items-section"
-            className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-6 space-y-5 scroll-mt-20"
+            className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5 scroll-mt-20 min-w-0"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -1051,7 +1051,7 @@ export const Dashboard: React.FC = () => {
                     <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5 font-mono-num tabular-nums">
                       Radikal {levelMeta.jlpt} Bab {levelMeta.unitInTier} · {levelMastery.radicals.mastered}/{levelRadicals.length} dikuasai
                     </div>
-                    <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 gap-2">
                       {levelRadicals.map((rad) => {
                         const stage = state.progress[rad.id]?.srsStage ?? null;
                         const locked = stage === null;
@@ -1089,7 +1089,7 @@ export const Dashboard: React.FC = () => {
                     <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5 font-mono-num tabular-nums">
                       Kanji {levelMeta.jlpt} Bab {levelMeta.unitInTier} · {levelMastery.kanji.mastered}/{levelKanji.length} dikuasai
                     </div>
-                    <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-9 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 gap-2">
                       {levelKanji.map((kanji) => {
                         const stage = state.progress[kanji.id]?.srsStage ?? null;
                         const locked = stage === null;
@@ -1255,7 +1255,7 @@ export const Dashboard: React.FC = () => {
           </Suspense>
 
           {/* EXTRA STUDY + CRITICAL & RECENTLY UNLOCKED */}
-          <section className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-6 space-y-6">
+          <section className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-6">
             <div>
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
                 Latihan Tambahan (Extra Study)
@@ -1402,7 +1402,7 @@ export const Dashboard: React.FC = () => {
         {/* RIGHT COLUMN (4 cols) */}
         <aside className="lg:col-span-4 space-y-6">
           {/* REVIEW FORECAST */}
-          <section className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <section className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
                 Prakiraan Review
@@ -1485,7 +1485,7 @@ export const Dashboard: React.FC = () => {
           </section>
 
           {/* QUICK SRS SUMMARY & SETTINGS */}
-          <section className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <section className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
                 Ringkasan Target Hari Ini

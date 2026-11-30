@@ -13,6 +13,11 @@ import type {
   MultiExamResult,
   StudioRubricAttempt,
 } from './language';
+import type {
+  ComponentMasteryStat,
+  DrillingSessionRecord,
+  FullExamAttemptRecord,
+} from './examPackage';
 
 export type ItemType = 'radical' | 'kanji' | 'vocabulary';
 
@@ -191,6 +196,14 @@ export interface UserState {
   langStudioHistory?: StudioRubricAttempt[];
   /** Official scaled mock exam results (TOEFL ITP/iBT, IELTS, TOEIC, TOAFL) */
   langMockExamHistory?: MultiExamResult[];
+  /** Full-length official-spec exam package attempts across JLPT/TOEFL/IELTS/TOEIC/TOAFL */
+  fullExamAttempts?: FullExamAttemptRecord[];
+  /** Aggregated per-sub-type mastery stats feeding weakness analytics & drilling recommendations */
+  examComponentStats?: Record<string, ComponentMasteryStat>;
+  /** Focused component drilling session logs */
+  examDrillingHistory?: DrillingSessionRecord[];
+  /** Question IDs answered incorrectly per exam variant (for targeted error drilling) */
+  examWrongQuestionIds?: Record<string, string[]>;
   /** Per-account AI Tutor conversation memory synced to cloud */
   aiTutorHistory?: AiSavedChatMessage[];
   history: ReviewHistoryEntry[];

@@ -984,30 +984,30 @@ export const GrammarHub: React.FC = () => {
             <span className="text-xs text-slate-500 dark:text-slate-400">
               Mode Menjawab:
             </span>
-            <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A22] p-0.5">
+            <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A22] p-0.5 gap-0.5">
               <button
                 type="button"
                 onClick={() => setInputMode('choice')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   inputMode === 'choice'
                     ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                <ListChecks className="w-3.5 h-3.5" />
-                Pilihan Ganda (JLPT)
+                <ListChecks className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">Pilihan Ganda</span>
               </button>
               <button
                 type="button"
                 onClick={() => setInputMode('type')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   inputMode === 'type'
                     ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                <Keyboard className="w-3.5 h-3.5" />
-                Ketik IME (ひらがな)
+                <Keyboard className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">Ketik IME (かな)</span>
               </button>
             </div>
           </div>

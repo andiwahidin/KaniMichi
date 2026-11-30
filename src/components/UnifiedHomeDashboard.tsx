@@ -159,45 +159,45 @@ export const UnifiedHomeDashboard: React.FC = () => {
       </section>
 
       {/* Cross-Language Daily KPI Row */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-5 min-w-0">
           <div className="text-xs text-slate-500 dark:text-slate-400">
             Review SRS Jatuh Tempo
           </div>
           <div className="font-mono-num text-2xl sm:text-3xl font-bold text-[#0284C7] mt-1">
             {stats.totalDue}
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono-num">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono-num break-words">
             JA {stats.jaDue} · EN {stats.enDue} · AR {stats.arDue}
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+        <div className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-5 min-w-0">
           <div className="text-xs text-slate-500 dark:text-slate-400">
             Total Item Dipelajari
           </div>
           <div className="font-mono-num text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
             {stats.totalLearned.toLocaleString('id-ID')}
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono-num">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">
             Lintas Jepang, Inggris &amp; Arab
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+        <div className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-5 min-w-0">
           <div className="text-xs text-slate-500 dark:text-slate-400">
             Streak Belajar Gabungan
           </div>
-          <div className="font-mono-num text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 flex items-center gap-1.5">
+          <div className="font-mono-num text-xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 flex items-center gap-1.5">
             <Flame className="w-5 h-5 text-amber-500 shrink-0" />
-            {state.streakDays} hari
+            <span className="truncate">{state.streakDays} hari</span>
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono-num">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono-num">
             {state.totalReviewsDone.toLocaleString('id-ID')} review selesai
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+        <div className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-5 min-w-0">
           <div className="text-xs text-slate-500 dark:text-slate-400">
             Simulasi Selesai
           </div>
@@ -205,7 +205,7 @@ export const UnifiedHomeDashboard: React.FC = () => {
             {(state.mockExamHistory?.length ?? 0) +
               (state.langMockExamHistory?.length ?? 0)}
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">
             6 format sertifikasi resmi
           </div>
         </div>
@@ -213,7 +213,7 @@ export const UnifiedHomeDashboard: React.FC = () => {
 
       {/* Active Language Workspaces */}
       <section className="space-y-4">
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
           <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
             Jalur Bahasa Aktif
           </h2>
@@ -243,8 +243,8 @@ export const UnifiedHomeDashboard: React.FC = () => {
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className={`text-xs font-semibold ${lang.accentTextClass}`}>
+                    <div className="min-w-0">
+                      <div className={`text-xs font-semibold break-words ${lang.accentTextClass}`}>
                         {lang.shortCode} · {lang.examTracks.map((t) => t.shortName).join(' · ')}
                       </div>
                       <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mt-0.5">
@@ -253,7 +253,7 @@ export const UnifiedHomeDashboard: React.FC = () => {
                     </div>
                     <span
                       dir={lang.direction}
-                      className={`text-xl font-bold text-slate-400 dark:text-slate-500 shrink-0 ${
+                      className={`text-lg sm:text-xl font-bold text-slate-400 dark:text-slate-500 shrink-0 ${
                         isAr ? 'font-ar' : isJa ? 'font-jp' : 'font-display'
                       }`}
                     >
@@ -416,7 +416,7 @@ export const UnifiedHomeDashboard: React.FC = () => {
 
       {/* Direct Official Certification Simulator Launcher */}
       <section className="space-y-4">
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
           <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
             Simulasi Ujian Sertifikasi Resmi
           </h2>

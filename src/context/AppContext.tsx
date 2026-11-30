@@ -39,6 +39,12 @@ import type { KanaVocabProgress } from '../types/kanaVocab';
 import type { ReadingProgress } from '../types/reading';
 import type { ListeningProgress } from '../types/listening';
 import type { MockExamResult } from '../types/mockExam';
+import type {
+  ComponentMasteryStat,
+  DrillingSessionRecord,
+  ExamVariantId,
+  FullExamAttemptRecord,
+} from '../types/examPackage';
 import type { WritingCharProgress } from '../types/writing';
 import type {
   PronunciationProgress,
@@ -177,6 +183,30 @@ interface AppContextValue {
   ) => void;
   recordStudioAttempt: (attempt: StudioRubricAttempt) => void;
   recordMultiExamResult: (result: MultiExamResult) => void;
+  recordFullExamAttempt: (
+    attempt: FullExamAttemptRecord,
+    itemOutcomes: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ) => void;
+  recordExamDrillingSession: (
+    session: DrillingSessionRecord,
+    itemOutcomes: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ) => void;
   updateAiTutorHistory: (messages: AiSavedChatMessage[]) => void;
   updateSettings: (partial: Partial<UserSettings>) => void;
   changeSrsMode: (mode: SrsMode) => {
@@ -408,6 +438,48 @@ function mergeCloudAndLocalModules(
     needsCloudPush = true;
   }
 
+  const fullExamMap = new Map<string, FullExamAttemptRecord>();
+  for (const item of remote.fullExamAttempts ?? []) fullExamMap.set(item.id, item);
+  for (const item of local.fullExamAttempts ?? []) {
+    if (!fullExamMap.has(item.id)) {
+      fullExamMap.set(item.id, item);
+      needsCloudPush = true;
+    }
+  }
+  const fullExamAttempts = Array.from(fullExamMap.values())
+    .sort((a, b) => b.completedAt - a.completedAt)
+    .slice(0, 60);
+
+  const examCompStats = mergeRecordByRecency(
+    remote.examComponentStats,
+    local.examComponentStats,
+    (s) => s.attempts * 10000 + (s.lastPracticedAt ?? 0) / 1000
+  );
+  if (examCompStats.localContributed) needsCloudPush = true;
+
+  const drillingMap = new Map<string, DrillingSessionRecord>();
+  for (const item of remote.examDrillingHistory ?? []) drillingMap.set(item.id, item);
+  for (const item of local.examDrillingHistory ?? []) {
+    if (!drillingMap.has(item.id)) {
+      drillingMap.set(item.id, item);
+      needsCloudPush = true;
+    }
+  }
+  const examDrillingHistory = Array.from(drillingMap.values())
+    .sort((a, b) => b.completedAt - a.completedAt)
+    .slice(0, 80);
+
+  const examWrongQuestionIds: Record<string, string[]> = {
+    ...(remote.examWrongQuestionIds ?? {}),
+  };
+  for (const [vid, localIds] of Object.entries(local.examWrongQuestionIds ?? {})) {
+    const mergedSet = Array.from(new Set([...(examWrongQuestionIds[vid] ?? []), ...localIds])).slice(-250);
+    if (mergedSet.length > (examWrongQuestionIds[vid]?.length ?? 0)) {
+      examWrongQuestionIds[vid] = mergedSet;
+      needsCloudPush = true;
+    }
+  }
+
   return {
     merged: {
       ...remote,
@@ -423,6 +495,10 @@ function mergeCloudAndLocalModules(
       langPracticeProgress: langPractice.merged,
       langStudioHistory,
       langMockExamHistory,
+      fullExamAttempts,
+      examComponentStats: examCompStats.merged,
+      examDrillingHistory,
+      examWrongQuestionIds,
       aiTutorHistory,
     },
     needsCloudPush,
@@ -1773,6 +1849,157 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  const applyComponentOutcomes = (
+    prev: UserState,
+    variantId: ExamVariantId,
+    language: 'ja' | 'en' | 'ar',
+    ts: number,
+    itemOutcomes: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ): {
+    examComponentStats: Record<string, ComponentMasteryStat>;
+    examWrongQuestionIds: Record<string, string[]>;
+  } => {
+    const nextStats: Record<string, ComponentMasteryStat> = { ...(prev.examComponentStats ?? {}) };
+    const wrongSet = new Set<string>(prev.examWrongQuestionIds?.[variantId] ?? []);
+
+    for (const o of itemOutcomes) {
+      const key = `${variantId}::${o.subTypeId}`;
+      const existing = nextStats[key] ?? {
+        key,
+        variantId,
+        language,
+        sectionId: o.sectionId,
+        sectionTitle: o.sectionTitle,
+        subTypeId: o.subTypeId,
+        subTypeLabel: o.subTypeLabel,
+        attempts: 0,
+        correct: 0,
+        totalTimeSec: 0,
+        recentOutcomes: [],
+        lastPracticedAt: ts,
+      };
+      nextStats[key] = {
+        ...existing,
+        sectionId: o.sectionId,
+        sectionTitle: o.sectionTitle,
+        subTypeLabel: o.subTypeLabel,
+        attempts: existing.attempts + 1,
+        correct: existing.correct + (o.correct ? 1 : 0),
+        totalTimeSec: existing.totalTimeSec + Math.max(0, o.timeSec ?? 0),
+        recentOutcomes: [...existing.recentOutcomes, o.correct].slice(-20),
+        lastPracticedAt: ts,
+      };
+
+      if (o.correct) {
+        wrongSet.delete(o.questionId);
+      } else {
+        wrongSet.add(o.questionId);
+      }
+    }
+
+    return {
+      examComponentStats: nextStats,
+      examWrongQuestionIds: {
+        ...(prev.examWrongQuestionIds ?? {}),
+        [variantId]: Array.from(wrongSet).slice(-250),
+      },
+    };
+  };
+
+  const recordFullExamAttempt = (
+    attempt: FullExamAttemptRecord,
+    itemOutcomes: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ) => {
+    const ts = Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const fullExamAttempts = [attempt, ...(prev.fullExamAttempts ?? [])].slice(0, 60);
+      const { examComponentStats, examWrongQuestionIds } = applyComponentOutcomes(
+        prev,
+        attempt.variantId,
+        attempt.language,
+        ts,
+        itemOutcomes
+      );
+      const activity = updateHistoryAndStreak(
+        prev,
+        attempt.totalQuestions,
+        attempt.totalCorrect,
+        0,
+        ts,
+        Math.max(1, Math.round((attempt.elapsedSec / 60) * 10) / 10),
+        0
+      );
+      return {
+        ...prev,
+        ...activity,
+        fullExamAttempts,
+        examComponentStats,
+        examWrongQuestionIds,
+      };
+    });
+  };
+
+  const recordExamDrillingSession = (
+    session: DrillingSessionRecord,
+    itemOutcomes: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ) => {
+    const ts = Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const examDrillingHistory = [session, ...(prev.examDrillingHistory ?? [])].slice(0, 80);
+      const { examComponentStats, examWrongQuestionIds } = applyComponentOutcomes(
+        prev,
+        session.variantId,
+        session.language,
+        ts,
+        itemOutcomes
+      );
+      const activity = updateHistoryAndStreak(
+        prev,
+        session.total,
+        session.correct,
+        0,
+        ts,
+        Math.max(1, Math.round((session.elapsedSec / 60) * 10) / 10),
+        0
+      );
+      return {
+        ...prev,
+        ...activity,
+        examDrillingHistory,
+        examComponentStats,
+        examWrongQuestionIds,
+      };
+    });
+  };
+
   const updateAiTutorHistory = (messages: AiSavedChatMessage[]) => {
     setState((prev) =>
       prev
@@ -2347,6 +2574,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         recordLangPractice,
         recordStudioAttempt,
         recordMultiExamResult,
+        recordFullExamAttempt,
+        recordExamDrillingSession,
         updateAiTutorHistory,
         updateSettings,
         changeSrsMode,

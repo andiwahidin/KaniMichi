@@ -491,7 +491,7 @@ export const SettingsModal: React.FC = () => {
                   Jeda sebelum otomatis pindah ke soal berikutnya tanpa tekan Enter
                 </div>
               </div>
-              <div className="inline-flex self-start sm:self-auto items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg shrink-0">
+              <div className="grid grid-cols-4 sm:inline-flex w-full sm:w-auto items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg shrink-0">
                 {(
                   [
                     { ms: 1000, label: '1 dtk' },
@@ -506,7 +506,7 @@ export const SettingsModal: React.FC = () => {
                       key={opt.ms}
                       type="button"
                       onClick={() => updateSettings({ autoAdvanceDelayMs: opt.ms })}
-                      className={`px-2.5 py-1.5 text-xs font-semibold rounded-md font-mono-num transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`px-2 sm:px-2.5 py-2 sm:py-1.5 text-xs font-semibold text-center rounded-md font-mono-num transition-colors cursor-pointer whitespace-nowrap ${
                         activeMs === opt.ms
                           ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'

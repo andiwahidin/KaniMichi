@@ -1943,12 +1943,12 @@ export const WritingSpeakingStudio: React.FC = () => {
           </div>
 
           {/* Language Selector */}
-          <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-1 gap-1">
+          <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-1 gap-1">
             {(
               [
-                { id: 'en', label: 'Inggris' },
-                { id: 'ja', label: 'Jepang (JLPT)' },
-                { id: 'ar', label: 'Arab (TOAFL)' },
+                { id: 'en', label: 'Inggris', mobileLabel: 'Inggris' },
+                { id: 'ja', label: 'Jepang (JLPT)', mobileLabel: 'Jepang' },
+                { id: 'ar', label: 'Arab (TOAFL)', mobileLabel: 'Arab' },
               ] as const
             ).map((opt) => (
               <button
@@ -1960,13 +1960,14 @@ export const WritingSpeakingStudio: React.FC = () => {
                     opt.id === 'ja' ? 'jlpt' : opt.id === 'ar' ? 'toafl' : 'ielts'
                   );
                 }}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2 sm:px-3 py-2 sm:py-1.5 rounded-md text-xs font-semibold text-center transition-colors cursor-pointer ${
                   freeLang === opt.id
                     ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                {opt.label}
+                <span className="sm:hidden">{opt.mobileLabel}</span>
+                <span className="hidden sm:inline">{opt.label}</span>
               </button>
             ))}
           </div>
