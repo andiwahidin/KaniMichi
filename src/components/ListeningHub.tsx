@@ -10,6 +10,7 @@ import {
   EyeOff,
   FileText,
   Headphones,
+  Loader2,
   Play,
   RotateCcw,
   Square,
@@ -17,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { ActiveSpeakerStage } from './ActiveSpeakerStage';
 import { AiExplainButton } from './AiExplainButton';
 import { JLPT_LEVELS } from '../data/grammar';
 import {
@@ -30,14 +32,20 @@ import { JlptLevel } from '../types/grammar';
 import {
   ListeningTaskType,
   ListeningTrack,
+  SpeakerRole,
 } from '../types/listening';
 import {
   DialogueCue,
   isSpeechSupported,
-  playDialogueSequence,
-  speakJapanese,
   stopSpeech,
 } from '../utils/audio';
+import {
+  type DialogueAudioSource,
+  type HybridDialoguePlaybackHandle,
+  playHybridDialogue,
+  prefetchHybridDialogue,
+  stopHybridDialogue,
+} from '../utils/hybridDialoguePlayer';
 import { useAutoIndonesian } from '../utils/idTranslator';
 
 const SPEED_OPTIONS = [0.75, 0.9, 1.0, 1.15] as const;
@@ -119,11 +127,18 @@ export const ListeningHub: React.FC = () => {
 
   // Audio playback state
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [isLoadingAudio, setIsLoadingAudio] = useState<boolean>(false);
   const [activeCueId, setActiveCueId] = useState<string | null>(null);
   const [activeCueIdx, setActiveCueIdx] = useState<number>(-1);
+  const [activeSpeakerRole, setActiveSpeakerRole] = useState<SpeakerRole | null>(null);
+  const [audioSource, setAudioSource] = useState<DialogueAudioSource | null>(null);
+  const [fallbackReason, setFallbackReason] = useState<string | null>(null);
   const [totalCues, setTotalCues] = useState<number>(0);
   const [listenCount, setListenCount] = useState<number>(0);
-  const cancelPlaybackRef = useRef<(() => void) | null>(null);
+  const playbackHandleRef = useRef<HybridDialoguePlaybackHandle | null>(null);
+
+  const voiceEngine = state.settings.listeningVoiceEngine ?? 'neural-free';
+  const prefetchEnabled = state.settings.listeningPrefetchNext !== false;
 
   // Question / submission state
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
@@ -182,7 +197,9 @@ export const ListeningHub: React.FC = () => {
   // Always stop speech cleanly when unmounting
   useEffect(() => {
     return () => {
-      cancelPlaybackRef.current?.();
+      playbackHandleRef.current?.cancel();
+      playbackHandleRef.current = null;
+      stopHybridDialogue();
       stopSpeech();
     };
   }, []);
@@ -270,17 +287,22 @@ export const ListeningHub: React.FC = () => {
     LISTENING_TASK_TYPES.find((t) => t.id === type) ?? LISTENING_TASK_TYPES[0];
 
   const stopAudio = () => {
-    cancelPlaybackRef.current?.();
-    cancelPlaybackRef.current = null;
+    playbackHandleRef.current?.cancel();
+    playbackHandleRef.current = null;
+    stopHybridDialogue();
     stopSpeech();
     setIsPlaying(false);
+    setIsLoadingAudio(false);
     setActiveCueId(null);
     setActiveCueIdx(-1);
+    setActiveSpeakerRole(null);
   };
 
   const openTrack = (track: ListeningTrack) => {
     stopAudio();
     setActiveTrack(track);
+    setAudioSource(null);
+    setFallbackReason(null);
     setSelectedChoice(null);
     setSubmitted(false);
     setListenCount(0);
@@ -335,9 +357,23 @@ export const ListeningHub: React.FC = () => {
     return cues;
   };
 
+  // Prefetch next JLPT Chōkai track silently into IndexedDB cache
+  useEffect(() => {
+    if (!activeTrack || !prefetchEnabled || voiceEngine === 'browser') return;
+    const sameLevel = tracksByLevel[activeTrack.jlpt] ?? [];
+    const idx = sameLevel.findIndex((t) => t.id === activeTrack.id);
+    if (idx < 0 || idx + 1 >= sameLevel.length) return;
+    const nextTrack = sameLevel[idx + 1];
+    prefetchHybridDialogue(buildTrackCues(nextTrack), {
+      defaultLang: 'ja-JP',
+      rate: playbackRate,
+      engine: voiceEngine,
+    });
+  }, [activeTrack, playbackRate, prefetchEnabled, tracksByLevel, voiceEngine]);
+
   const handlePlayFullTrack = () => {
     if (!activeTrack) return;
-    if (isPlaying) {
+    if (isPlaying || isLoadingAudio) {
       stopAudio();
       return;
     }
@@ -345,25 +381,38 @@ export const ListeningHub: React.FC = () => {
     const cues = buildTrackCues(activeTrack);
     setTotalCues(cues.length);
     setIsPlaying(true);
+    setFallbackReason(null);
     setListenCount((c) => c + 1);
 
-    cancelPlaybackRef.current = playDialogueSequence(cues, {
+    playbackHandleRef.current = playHybridDialogue(cues, {
+      defaultLang: 'ja-JP',
       rate: playbackRate,
-      onCueStart: (cueId, idx) => {
+      engine: voiceEngine,
+      onLoadingChange: setIsLoadingAudio,
+      onSourceResolved: (source, reason) => {
+        setAudioSource(source);
+        setFallbackReason(reason ?? null);
+      },
+      onCueStart: (cueId, idx, role) => {
         setActiveCueId(cueId);
         setActiveCueIdx(idx);
+        setActiveSpeakerRole(role);
       },
       onComplete: () => {
-        cancelPlaybackRef.current = null;
+        playbackHandleRef.current = null;
         setIsPlaying(false);
+        setIsLoadingAudio(false);
         setActiveCueId(null);
         setActiveCueIdx(-1);
+        setActiveSpeakerRole(null);
       },
       onError: () => {
-        cancelPlaybackRef.current = null;
+        playbackHandleRef.current = null;
         setIsPlaying(false);
+        setIsLoadingAudio(false);
         setActiveCueId(null);
         setActiveCueIdx(-1);
+        setActiveSpeakerRole(null);
       },
     });
   };
@@ -377,11 +426,35 @@ export const ListeningHub: React.FC = () => {
     setIsPlaying(true);
     setActiveCueId(cueId);
     setActiveCueIdx(-1);
+    setActiveSpeakerRole(role);
     setTotalCues(0);
-    speakJapanese(text, playbackRate, role, () => {
-      setIsPlaying(false);
-      setActiveCueId(null);
-    });
+    playbackHandleRef.current = playHybridDialogue(
+      [{ id: cueId, role, text, lang: 'ja-JP', pauseAfterMs: 120 }],
+      {
+        defaultLang: 'ja-JP',
+        rate: playbackRate,
+        engine: voiceEngine,
+        onLoadingChange: setIsLoadingAudio,
+        onSourceResolved: (source, reason) => {
+          setAudioSource(source);
+          setFallbackReason(reason ?? null);
+        },
+        onComplete: () => {
+          playbackHandleRef.current = null;
+          setIsPlaying(false);
+          setIsLoadingAudio(false);
+          setActiveCueId(null);
+          setActiveSpeakerRole(null);
+        },
+        onError: () => {
+          playbackHandleRef.current = null;
+          setIsPlaying(false);
+          setIsLoadingAudio(false);
+          setActiveCueId(null);
+          setActiveSpeakerRole(null);
+        },
+      }
+    );
   };
 
   const handlePlayChoiceAudio = (idx: number, e: React.MouseEvent) => {
@@ -626,9 +699,9 @@ export const ListeningHub: React.FC = () => {
               </div>
 
               <div className="p-5 sm:p-6 space-y-4">
-                {!speechAvailable && (
+                {!speechAvailable && voiceEngine === 'browser' && (
                   <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs text-amber-800 dark:text-amber-300">
-                    Browser ini tidak mendukung Web Speech API bahasa Jepang. Aktifkan <strong>Mode Latihan</strong> di atas untuk membaca transkrip dialog.
+                    Browser ini tidak mendukung Web Speech API bahasa Jepang. Aktifkan <strong>Suara Neural Gratis</strong> di Pengaturan atau <strong>Mode Latihan</strong> di atas untuk membaca transkrip dialog.
                   </div>
                 )}
 
@@ -638,12 +711,17 @@ export const ListeningHub: React.FC = () => {
                     type="button"
                     onClick={handlePlayFullTrack}
                     className={`min-h-[48px] flex-1 inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl text-sm sm:text-base font-semibold transition-colors cursor-pointer ${
-                      isPlaying
+                      isPlaying || isLoadingAudio
                         ? 'bg-rose-600 hover:bg-rose-700 text-white'
                         : 'bg-[#0284C7] hover:bg-[#0369A1] text-white'
                     }`}
                   >
-                    {isPlaying ? (
+                    {isLoadingAudio ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Menyiapkan Audio Multi-Pembicara...
+                      </>
+                    ) : isPlaying ? (
                       <>
                         <Square className="w-4 h-4 fill-current" />
                         Hentikan Audio
@@ -675,6 +753,17 @@ export const ListeningHub: React.FC = () => {
                     </button>
                   )}
                 </div>
+
+                {/* Active Multi-Speaker Stage */}
+                <ActiveSpeakerStage
+                  roles={buildTrackCues(activeTrack).map((c) => c.role)}
+                  activeRole={activeSpeakerRole}
+                  isLoading={isLoadingAudio}
+                  isPlaying={isPlaying}
+                  audioSource={audioSource}
+                  fallbackReason={fallbackReason}
+                  metaDetail={`Jepang (Tokyo) · Kecepatan ${playbackRate}x`}
+                />
 
                 {/* Live Playback Progress */}
                 <div className="space-y-1.5">

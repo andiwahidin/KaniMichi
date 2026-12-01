@@ -123,16 +123,36 @@ export interface AiDailyUsageSummary {
   lastUsedAt: string | null;
 }
 
+export interface AiAccountKeySummary {
+  id: string;
+  label: string;
+  maskedKey: string;
+  enabled: boolean;
+  isPrimary: boolean;
+  addedAt: string;
+  coolingDownUntil?: number;
+}
+
 export interface AiAccountStatus {
   authenticated: boolean;
   isLinked: boolean;
   keyLabel: string;
+  keys?: AiAccountKeySummary[];
+  activeKeyCount?: number;
+  driveCacheConfigured?: boolean;
+  selfHostKeyLinkingEnabled?: boolean;
   schemaReady: boolean;
   serverReady: boolean;
   reason?: string;
   agentProfile?: AiTutorProfileSettings;
   usageToday: AiDailyUsageSummary;
 }
+
+export type ListeningVoiceEngine = 'neural-free' | 'browser' | 'gemini-ai';
+
+export type BrowserVoiceOverrides = Partial<
+  Record<'ja' | 'en' | 'ar', Partial<Record<'female' | 'male' | 'narrator', string>>>
+>;
 
 export interface AdminUserAiSummary {
   isLinked: boolean;
@@ -174,6 +194,12 @@ export interface UserSettings {
   englishAccent?: EnglishAccent;
   /** Show Arabic harakat (diacritics) by default in study views */
   arabicShowHarakat?: boolean;
+  /** Listening multi-speaker voice engine mode: default 'neural-free' (0 token Gemini) */
+  listeningVoiceEngine?: ListeningVoiceEngine;
+  /** Automatically prefetch next Listening question audio in background */
+  listeningPrefetchNext?: boolean;
+  /** Optional manual OS/browser voiceURI overrides per language & gender for offline fallback */
+  browserVoiceOverrides?: BrowserVoiceOverrides;
   /** Per-account AI Tutor coaching preferences (synced via Supabase without code) */
   aiTutorProfile?: AiTutorProfileSettings;
 }

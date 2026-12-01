@@ -7,6 +7,17 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import {
+  driveCheckAudioKeys,
+  driveGetAudioBundle,
+  drivePutAudioBundle,
+  getDriveBridgeConfig,
+  synthesizeDialogueEdgeNeural,
+  synthesizeDialogueGeminiTts,
+  type ServerAudioEngine,
+  type ServerDialogueCueInput,
+  type ServerSpeakerRole,
+} from './server/dialogueTts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -175,12 +186,25 @@ function getEncryptionSecret(): string {
   return (
     process.env.AI_CREDENTIAL_ENCRYPTION_KEY ||
     process.env.ai_credential_encryption_key ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.supabase_service_role_key ||
     ''
   ).trim();
 }
 
+function getEncryptionSecretsToTry(): string[] {
+  return [
+    (process.env.AI_CREDENTIAL_ENCRYPTION_KEY || '').trim(),
+    (process.env.ai_credential_encryption_key || '').trim(),
+    (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim(),
+    (process.env.supabase_service_role_key || '').trim(),
+  ].filter((s, idx, arr) => Boolean(s) && arr.indexOf(s) === idx);
+}
+
 function isSelfHostKeyLinkingEnabled(): boolean {
-  return (process.env.ENABLE_SELF_HOST_KEY_LINKING || '').trim().toLowerCase() === 'true';
+  const flag = (process.env.ENABLE_SELF_HOST_KEY_LINKING || '').trim().toLowerCase();
+  if (flag === 'false' || flag === '0') return false;
+  return Boolean(getEncryptionSecret());
 }
 
 function encryptAccountApiKey(plaintext: string): string | null {
@@ -196,22 +220,167 @@ function encryptAccountApiKey(plaintext: string): string | null {
 }
 
 function decryptAccountApiKey(rawEncrypted: string): string | null {
-  const secret = getEncryptionSecret();
-  if (!secret || !rawEncrypted.startsWith('v1:')) return null;
-  try {
-    const parts = rawEncrypted.split(':');
-    if (parts.length !== 4) return null;
-    const keyBuf = crypto.createHash('sha256').update(secret).digest();
-    const iv = Buffer.from(parts[1], 'base64');
-    const tag = Buffer.from(parts[2], 'base64');
-    const ciphertext = Buffer.from(parts[3], 'base64');
-    const decipher = crypto.createDecipheriv('aes-256-gcm', keyBuf, iv);
-    decipher.setAuthTag(tag);
-    const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
-    return decrypted.trim() || null;
-  } catch {
-    return null;
+  if (!rawEncrypted.startsWith('v1:')) return null;
+  const parts = rawEncrypted.split(':');
+  if (parts.length !== 4) return null;
+  const iv = Buffer.from(parts[1], 'base64');
+  const tag = Buffer.from(parts[2], 'base64');
+  const ciphertext = Buffer.from(parts[3], 'base64');
+  for (const secret of getEncryptionSecretsToTry()) {
+    try {
+      const keyBuf = crypto.createHash('sha256').update(secret).digest();
+      const decipher = crypto.createDecipheriv('aes-256-gcm', keyBuf, iv);
+      decipher.setAuthTag(tag);
+      const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
+      if (decrypted.trim()) return decrypted.trim();
+    } catch {
+      // Try next secret candidate
+    }
   }
+  return null;
+}
+
+const MAX_ACCOUNT_API_KEYS = 10;
+const KEY_COOLDOWN_MS = 90_000;
+const keyCooldownUntil = new Map<string, number>();
+
+interface AccountKeyEntry {
+  id: string;
+  label: string;
+  apiKey: string;
+  maskedKey: string;
+  enabled: boolean;
+  addedAt: string;
+}
+
+interface AccountKeySummary {
+  id: string;
+  label: string;
+  maskedKey: string;
+  enabled: boolean;
+  isPrimary: boolean;
+  addedAt: string;
+  coolingDownUntil?: number;
+}
+
+function maskApiKey(rawKey: string): string {
+  const clean = rawKey.trim();
+  if (clean.length <= 8) return '••••';
+  return `${clean.slice(0, 4)}••••${clean.slice(-4)}`;
+}
+
+function parseDecryptedKeyring(rawPlaintext: string, fallbackLabel = 'Gemini Pribadi'): AccountKeyEntry[] {
+  const trimmed = rawPlaintext.trim();
+  if (!trimmed) return [];
+  if (trimmed.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(trimmed) as { version?: number; keys?: Partial<AccountKeyEntry>[] };
+      if (parsed && Array.isArray(parsed.keys)) {
+        return parsed.keys
+          .map((item, idx) => {
+            const apiKey = typeof item?.apiKey === 'string' ? item.apiKey.trim() : '';
+            if (!apiKey) return null;
+            return {
+              id: typeof item?.id === 'string' && item.id.trim() ? item.id.trim() : `k_${idx + 1}`,
+              label:
+                typeof item?.label === 'string' && item.label.trim()
+                  ? item.label.trim().slice(0, 60)
+                  : `Kunci #${idx + 1}`,
+              apiKey,
+              maskedKey:
+                typeof item?.maskedKey === 'string' && item.maskedKey.trim()
+                  ? item.maskedKey.trim()
+                  : maskApiKey(apiKey),
+              enabled: item?.enabled !== false,
+              addedAt:
+                typeof item?.addedAt === 'string' && item.addedAt.trim()
+                  ? item.addedAt.trim()
+                  : new Date().toISOString(),
+            } as AccountKeyEntry;
+          })
+          .filter((x): x is AccountKeyEntry => Boolean(x))
+          .slice(0, MAX_ACCOUNT_API_KEYS);
+      }
+    } catch {
+      // Fall through to legacy single-key format
+    }
+  }
+  return [
+    {
+      id: 'k_primary',
+      label: fallbackLabel || 'Gemini Pribadi',
+      apiKey: trimmed,
+      maskedKey: maskApiKey(trimmed),
+      enabled: true,
+      addedAt: new Date().toISOString(),
+    },
+  ];
+}
+
+function serializeKeyring(keys: AccountKeyEntry[]): string {
+  return JSON.stringify({
+    version: 2,
+    keys: keys.slice(0, MAX_ACCOUNT_API_KEYS),
+  });
+}
+
+function summarizeKeyring(keys: AccountKeyEntry[]): {
+  keyLabel: string;
+  activeKeyCount: number;
+  summaries: AccountKeySummary[];
+} {
+  const now = Date.now();
+  const summaries: AccountKeySummary[] = keys.map((k, idx) => {
+    const cd = keyCooldownUntil.get(k.id);
+    return {
+      id: k.id,
+      label: k.label,
+      maskedKey: k.maskedKey || maskApiKey(k.apiKey),
+      enabled: k.enabled,
+      isPrimary: idx === 0,
+      addedAt: k.addedAt,
+      coolingDownUntil: cd && cd > now ? cd : undefined,
+    };
+  });
+  const active = keys.filter((k) => k.enabled);
+  const primary = active[0] ?? keys[0];
+  const keyLabel = primary
+    ? active.length > 1
+      ? `${primary.label} (+${active.length - 1} cadangan)`
+      : primary.label
+    : '';
+  return {
+    keyLabel,
+    activeKeyCount: active.length,
+    summaries,
+  };
+}
+
+function isKeyQuotaOrRateLimitError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  const lower = msg.toLowerCase();
+  return (
+    lower.includes('429') ||
+    lower.includes('resource_exhausted') ||
+    lower.includes('quota') ||
+    lower.includes('rate limit') ||
+    lower.includes('503') ||
+    lower.includes('overloaded') ||
+    lower.includes('unavailable')
+  );
+}
+
+function isKeyInvalidAuthError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  const lower = msg.toLowerCase();
+  return (
+    lower.includes('api_key_invalid') ||
+    lower.includes('api key not valid') ||
+    lower.includes('401') ||
+    lower.includes('403') ||
+    lower.includes('permission_denied') ||
+    lower.includes('unauthenticated')
+  );
 }
 
 const credentialRateBuckets = new Map<string, number[]>();
@@ -307,9 +476,24 @@ function createEmptyDailyUsage(usageDate = getUtcDateKey()): DailyUsageRecord {
 
 const memoryDailyUsage = new Map<string, DailyUsageRecord>();
 
-async function resolvePerAccountAiCredential(userId: string): Promise<
-  | { ok: true; ai: GoogleGenAI; keyLabel: string; schemaReady: true }
-  | { ok: false; status: number; code: string; error: string; schemaReady: boolean; serverReady: boolean }
+async function resolvePerAccountKeyPool(userId: string): Promise<
+  | {
+      ok: true;
+      keys: AccountKeyEntry[];
+      keyLabel: string;
+      activeKeyCount: number;
+      summaries: AccountKeySummary[];
+      schemaReady: true;
+    }
+  | {
+      ok: false;
+      status: number;
+      code: string;
+      error: string;
+      schemaReady: boolean;
+      serverReady: boolean;
+      keys?: AccountKeySummary[];
+    }
 > {
   const serviceClient = getSupabaseServiceClient();
   if (!serviceClient) {
@@ -360,31 +544,37 @@ async function resolvePerAccountAiCredential(userId: string): Promise<
       schemaReady: true,
       serverReady: true,
       error:
-        'Koneksi AI untuk akun ini belum tertaut. Hubungi Administrator untuk menautkan kunci Gemini akun Anda melalui Supabase Dashboard.',
+        'Koneksi AI untuk akun ini belum tertaut. Tautkan minimal satu Gemini API Key pada menu Pengaturan.',
+      keys: [],
     };
   }
 
-  let resolvedKey = '';
+  const fallbackLabel =
+    typeof cred.key_label === 'string' && cred.key_label.trim()
+      ? cred.key_label.trim()
+      : 'AI Akun Pribadi';
+  let resolvedRaw = '';
   const vaultName = typeof cred.vault_secret_name === 'string' ? cred.vault_secret_name.trim() : '';
   if (vaultName) {
     const { data: vaultSecret } = await serviceClient.rpc('get_user_vault_secret', {
       p_secret_name: vaultName,
     });
     if (typeof vaultSecret === 'string' && vaultSecret.trim()) {
-      resolvedKey = vaultSecret.trim();
+      resolvedRaw = vaultSecret.trim();
     }
   }
 
-  if (!resolvedKey && typeof cred.encrypted_api_key === 'string' && cred.encrypted_api_key.trim()) {
+  if (!resolvedRaw && typeof cred.encrypted_api_key === 'string' && cred.encrypted_api_key.trim()) {
     const decrypted = decryptAccountApiKey(cred.encrypted_api_key.trim());
-    if (decrypted) resolvedKey = decrypted;
+    if (decrypted) resolvedRaw = decrypted;
   }
 
-  if (!resolvedKey && typeof cred.gemini_api_key === 'string' && cred.gemini_api_key.trim()) {
-    resolvedKey = cred.gemini_api_key.trim();
+  if (!resolvedRaw && typeof cred.gemini_api_key === 'string' && cred.gemini_api_key.trim()) {
+    resolvedRaw = cred.gemini_api_key.trim();
   }
 
-  if (!resolvedKey) {
+  const keys = parseDecryptedKeyring(resolvedRaw, fallbackLabel);
+  if (keys.length === 0) {
     return {
       ok: false,
       status: 403,
@@ -392,16 +582,128 @@ async function resolvePerAccountAiCredential(userId: string): Promise<
       schemaReady: true,
       serverReady: true,
       error:
-        'Koneksi AI untuk akun ini belum memiliki kunci Gemini aktif. Hubungi Administrator untuk mengaktifkannya di Supabase Dashboard.',
+        'Koneksi AI untuk akun ini belum memiliki kunci Gemini aktif. Tambahkan kunci Gemini di Pengaturan.',
+      keys: [],
     };
   }
 
+  const { keyLabel, activeKeyCount, summaries } = summarizeKeyring(keys);
   return {
     ok: true,
-    ai: createAiClientFromKey(resolvedKey),
-    keyLabel: typeof cred.key_label === 'string' && cred.key_label.trim() ? cred.key_label.trim() : 'AI Akun Pribadi',
+    keys,
+    keyLabel,
+    activeKeyCount,
+    summaries,
     schemaReady: true,
   };
+}
+
+async function saveAccountKeyPool(
+  serviceClient: SupabaseClient,
+  userId: string,
+  keys: AccountKeyEntry[]
+): Promise<{ ok: true; keyLabel: string; activeKeyCount: number; summaries: AccountKeySummary[] } | { ok: false; status: number; code?: string; error: string }> {
+  if (keys.length === 0) {
+    const { error } = await serviceClient
+      .from('user_ai_credentials')
+      .delete()
+      .eq('user_id', userId);
+    if (error && !isMissingRelationError(error)) {
+      return { ok: false, status: 500, error: 'Gagal menghapus koneksi AI akun.' };
+    }
+    return { ok: true, keyLabel: '', activeKeyCount: 0, summaries: [] };
+  }
+
+  const serialized = serializeKeyring(keys);
+  const encrypted = encryptAccountApiKey(serialized);
+  if (!encrypted) {
+    return { ok: false, status: 500, error: 'Gagal mengenkripsi kredensial AI di server.' };
+  }
+
+  const { keyLabel, activeKeyCount, summaries } = summarizeKeyring(keys);
+  const { error } = await serviceClient.from('user_ai_credentials').upsert(
+    {
+      user_id: userId,
+      encrypted_api_key: encrypted,
+      gemini_api_key: null,
+      vault_secret_name: null,
+      key_label: keyLabel || 'Gemini Pribadi',
+      is_active: true,
+    },
+    { onConflict: 'user_id' }
+  );
+
+  if (error) {
+    if (isMissingRelationError(error)) {
+      return {
+        ok: false,
+        status: 503,
+        code: 'SCHEMA_NOT_READY',
+        error: 'Tabel user_ai_credentials belum dibuat di Supabase. Jalankan supabase/schema.sql terlebih dahulu.',
+      };
+    }
+    return { ok: false, status: 500, error: 'Gagal menyimpan koneksi AI akun ke database.' };
+  }
+
+  return { ok: true, keyLabel, activeKeyCount, summaries };
+}
+
+async function executeWithAccountKeyFailover<T>(
+  pool: AccountKeyEntry[],
+  runner: (ai: GoogleGenAI, entry: AccountKeyEntry) => Promise<T>
+): Promise<{ result: T; usedKeyLabel: string; usedKeyId: string; switchedFrom?: string }> {
+  const enabledKeys = pool.filter((k) => k.enabled);
+  if (enabledKeys.length === 0) {
+    throw new Error(
+      'Semua Gemini API Key pada akun Anda sedang dinonaktifkan. Aktifkan minimal satu kunci di Pengaturan.'
+    );
+  }
+
+  const now = Date.now();
+  const ready = enabledKeys.filter((k) => (keyCooldownUntil.get(k.id) ?? 0) <= now);
+  const cooling = enabledKeys.filter((k) => (keyCooldownUntil.get(k.id) ?? 0) > now);
+  const ordered = [...ready, ...cooling];
+
+  let lastErr: unknown = null;
+  let firstFailedLabel: string | undefined;
+
+  for (let i = 0; i < ordered.length; i += 1) {
+    const entry = ordered[i];
+    const ai = createAiClientFromKey(entry.apiKey);
+    try {
+      const result = await runner(ai, entry);
+      keyCooldownUntil.delete(entry.id);
+      return {
+        result,
+        usedKeyLabel: entry.label,
+        usedKeyId: entry.id,
+        switchedFrom: firstFailedLabel,
+      };
+    } catch (err) {
+      lastErr = err;
+      const canFailover =
+        ordered.length > 1 && (isKeyQuotaOrRateLimitError(err) || isKeyInvalidAuthError(err));
+      if (isKeyQuotaOrRateLimitError(err)) {
+        keyCooldownUntil.set(entry.id, Date.now() + KEY_COOLDOWN_MS);
+      }
+      if (!canFailover) {
+        throw err;
+      }
+      if (!firstFailedLabel) {
+        firstFailedLabel = entry.label;
+      }
+      console.warn(
+        `[AI-Pool] Key "${entry.label}" (${entry.maskedKey}) gagal/limit, berpindah ke kunci berikutnya (${i + 2}/${ordered.length}).`
+      );
+    }
+  }
+
+  if (lastErr instanceof Error && isKeyQuotaOrRateLimitError(lastErr) && ordered.length > 1) {
+    throw new Error(
+      `429 RESOURCE_EXHAUSTED: Semua ${ordered.length} kunci Gemini aktif di akun Anda sedang mencapai batas kuota. Tunggu beberapa menit atau tambahkan kunci cadangan.`
+    );
+  }
+  throw lastErr ?? new Error('Gagal memanggil layanan AI Gemini.');
 }
 
 async function fetchAccountAgentProfile(userId: string): Promise<AccountAgentProfileRecord | undefined> {
@@ -716,12 +1018,18 @@ async function createApp() {
   // ---------------------------------------------------------------------------
   app.get('/api/ai/account-status', async (req: Request, res: Response) => {
     try {
+      const driveCacheConfigured = getDriveBridgeConfig().configured;
+      const selfHostKeyLinkingEnabled = isSelfHostKeyLinkingEnabled();
       const auth = await verifySupabaseBearerUser(req);
       if (!auth.ok) {
         res.status(200).json({
           authenticated: false,
           isLinked: false,
           keyLabel: '',
+          keys: [],
+          activeKeyCount: 0,
+          driveCacheConfigured,
+          selfHostKeyLinkingEnabled,
           schemaReady: true,
           serverReady: Boolean(getSupabaseServiceClient()),
           reason: auth.error,
@@ -731,7 +1039,7 @@ async function createApp() {
       }
 
       const [credResult, agentProfile, usageToday] = await Promise.all([
-        resolvePerAccountAiCredential(auth.user.id),
+        resolvePerAccountKeyPool(auth.user.id),
         fetchAccountAgentProfile(auth.user.id),
         fetchAccountUsageToday(auth.user.id),
       ]);
@@ -741,6 +1049,10 @@ async function createApp() {
           authenticated: true,
           isLinked: false,
           keyLabel: '',
+          keys: credResult.keys ?? [],
+          activeKeyCount: 0,
+          driveCacheConfigured,
+          selfHostKeyLinkingEnabled,
           schemaReady: credResult.schemaReady,
           serverReady: credResult.serverReady,
           reason: credResult.error,
@@ -752,8 +1064,12 @@ async function createApp() {
 
       res.json({
         authenticated: true,
-        isLinked: true,
+        isLinked: credResult.activeKeyCount > 0,
         keyLabel: credResult.keyLabel,
+        keys: credResult.summaries,
+        activeKeyCount: credResult.activeKeyCount,
+        driveCacheConfigured,
+        selfHostKeyLinkingEnabled,
         schemaReady: true,
         serverReady: true,
         agentProfile,
@@ -824,9 +1140,9 @@ async function createApp() {
   });
 
   // ---------------------------------------------------------------------------
-  // 0b-2. PUT & DELETE /api/ai/account-credential — Penautan Kunci Mandiri (Mode Self-Host)
-  // Aktif hanya bila ENABLE_SELF_HOST_KEY_LINKING=true dan AI_CREDENTIAL_ENCRYPTION_KEY terpasang.
-  // Kunci selalu dienkripsi AES-256-GCM sebelum disimpan ke Supabase dan tidak pernah dikembalikan.
+  // 0b-2. PUT / PATCH / DELETE /api/ai/account-credential — Pool Multi-API-Key Gemini
+  // Mendukung hingga 10 kunci terenkripsi AES-256-GCM per akun (Admin maupun Pengguna)
+  // dengan failover otomatis saat 429/limit.
   // ---------------------------------------------------------------------------
   app.put('/api/ai/account-credential', async (req: Request, res: Response) => {
     try {
@@ -834,7 +1150,7 @@ async function createApp() {
         res.status(403).json({
           code: 'SELF_HOST_MODE_REQUIRED',
           error:
-            'Penautan kunci mandiri via API hanya aktif pada mode deploy mandiri (set ENABLE_SELF_HOST_KEY_LINKING=true di server Anda).',
+            'Penautan kunci mandiri via API sedang dinonaktifkan oleh konfigurasi server.',
         });
         return;
       }
@@ -862,25 +1178,15 @@ async function createApp() {
         return;
       }
 
-      if (!getEncryptionSecret()) {
-        res.status(503).json({
-          code: 'ENCRYPTION_KEY_MISSING',
-          error:
-            'Server deploy mandiri wajib mengatur AI_CREDENTIAL_ENCRYPTION_KEY agar kunci pengguna selalu tersimpan terenkripsi.',
-        });
-        return;
-      }
-
       const body = (req.body ?? {}) as {
         apiKey?: unknown;
         keyLabel?: unknown;
         skipVerify?: unknown;
+        replaceAll?: unknown;
       };
       const rawKey = typeof body.apiKey === 'string' ? body.apiKey.trim() : '';
-      const keyLabel =
-        (typeof body.keyLabel === 'string' ? body.keyLabel.trim().slice(0, 60) : '') ||
-        'Gemini Pribadi';
       const skipVerify = body.skipVerify === true;
+      const replaceAll = body.replaceAll === true;
 
       if (rawKey.length < 20 || rawKey.length > 256 || !/^[\x21-\x7E]+$/.test(rawKey)) {
         res.status(400).json({
@@ -889,6 +1195,29 @@ async function createApp() {
         });
         return;
       }
+
+      const existing = await resolvePerAccountKeyPool(auth.user.id);
+      const currentKeys: AccountKeyEntry[] = !replaceAll && existing.ok ? [...existing.keys] : [];
+
+      if (currentKeys.some((k) => k.apiKey === rawKey)) {
+        res.status(409).json({
+          code: 'DUPLICATE_KEY',
+          error: 'Gemini API Key tersebut sudah terdaftar di pool akun Anda.',
+        });
+        return;
+      }
+
+      if (currentKeys.length >= MAX_ACCOUNT_API_KEYS) {
+        res.status(400).json({
+          code: 'KEY_POOL_FULL',
+          error: `Maksimal ${MAX_ACCOUNT_API_KEYS} kunci Gemini per akun. Hapus salah satu kunci lama terlebih dahulu.`,
+        });
+        return;
+      }
+
+      const keyLabel =
+        (typeof body.keyLabel === 'string' ? body.keyLabel.trim().slice(0, 60) : '') ||
+        (currentKeys.length === 0 ? 'Kunci Utama' : `Kunci Cadangan #${currentKeys.length}`);
 
       if (!skipVerify) {
         const verification = await verifyGeminiApiKeyLive(rawKey);
@@ -901,40 +1230,28 @@ async function createApp() {
         }
       }
 
-      const encrypted = encryptAccountApiKey(rawKey);
-      if (!encrypted) {
-        res.status(500).json({ error: 'Gagal mengenkripsi kredensial AI di server.' });
-        return;
-      }
+      const newEntry: AccountKeyEntry = {
+        id: `k_${crypto.randomBytes(5).toString('hex')}`,
+        label: keyLabel,
+        apiKey: rawKey,
+        maskedKey: maskApiKey(rawKey),
+        enabled: true,
+        addedAt: new Date().toISOString(),
+      };
+      currentKeys.push(newEntry);
 
-      const { error } = await serviceClient.from('user_ai_credentials').upsert(
-        {
-          user_id: auth.user.id,
-          encrypted_api_key: encrypted,
-          gemini_api_key: null,
-          vault_secret_name: null,
-          key_label: keyLabel,
-          is_active: true,
-        },
-        { onConflict: 'user_id' }
-      );
-
-      if (error) {
-        if (isMissingRelationError(error)) {
-          res.status(503).json({
-            code: 'SCHEMA_NOT_READY',
-            error: 'Tabel user_ai_credentials belum dibuat di Supabase. Jalankan supabase/schema.sql terlebih dahulu.',
-          });
-          return;
-        }
-        res.status(500).json({ error: 'Gagal menyimpan koneksi AI akun ke database.' });
+      const saved = await saveAccountKeyPool(serviceClient, auth.user.id, currentKeys);
+      if (!saved.ok) {
+        res.status(saved.status).json({ code: saved.code, error: saved.error });
         return;
       }
 
       res.json({
         ok: true,
-        isLinked: true,
-        keyLabel,
+        isLinked: saved.activeKeyCount > 0,
+        keyLabel: saved.keyLabel,
+        activeKeyCount: saved.activeKeyCount,
+        keys: saved.summaries,
         encrypted: true,
       });
     } catch {
@@ -944,12 +1261,94 @@ async function createApp() {
     }
   });
 
+  app.patch('/api/ai/account-credential', async (req: Request, res: Response) => {
+    try {
+      if (!isSelfHostKeyLinkingEnabled()) {
+        res.status(403).json({
+          code: 'SELF_HOST_MODE_REQUIRED',
+          error: 'Pengelolaan pool kunci mandiri sedang dinonaktifkan oleh server.',
+        });
+        return;
+      }
+
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(auth.status).json({ error: auth.error, code: auth.code });
+        return;
+      }
+
+      const serviceClient = getSupabaseServiceClient();
+      if (!serviceClient) {
+        res.status(503).json({ error: 'Server belum terhubung ke Supabase service role.' });
+        return;
+      }
+
+      const existing = await resolvePerAccountKeyPool(auth.user.id);
+      if (!existing.ok) {
+        res.status(existing.status).json({ error: existing.error, code: existing.code });
+        return;
+      }
+
+      const body = (req.body ?? {}) as {
+        keyId?: unknown;
+        operation?: unknown;
+        label?: unknown;
+      };
+      const keyId = typeof body.keyId === 'string' ? body.keyId.trim() : '';
+      const operation = typeof body.operation === 'string' ? body.operation.trim() : '';
+      const idx = existing.keys.findIndex((k) => k.id === keyId);
+      if (idx === -1) {
+        res.status(404).json({ error: 'Kunci API tidak ditemukan pada pool akun Anda.' });
+        return;
+      }
+
+      const nextKeys = [...existing.keys];
+      if (operation === 'set-primary') {
+        const [target] = nextKeys.splice(idx, 1);
+        target.enabled = true;
+        nextKeys.unshift(target);
+      } else if (operation === 'toggle-enabled') {
+        nextKeys[idx] = { ...nextKeys[idx], enabled: !nextKeys[idx].enabled };
+        keyCooldownUntil.delete(nextKeys[idx].id);
+      } else if (operation === 'rename') {
+        const cleanLabel = typeof body.label === 'string' ? body.label.trim().slice(0, 60) : '';
+        if (!cleanLabel) {
+          res.status(400).json({ error: 'Label kunci tidak boleh kosong.' });
+          return;
+        }
+        nextKeys[idx] = { ...nextKeys[idx], label: cleanLabel };
+      } else if (operation === 'remove') {
+        keyCooldownUntil.delete(nextKeys[idx].id);
+        nextKeys.splice(idx, 1);
+      } else {
+        res.status(400).json({ error: 'Operasi pengelolaan kunci tidak dikenali.' });
+        return;
+      }
+
+      const saved = await saveAccountKeyPool(serviceClient, auth.user.id, nextKeys);
+      if (!saved.ok) {
+        res.status(saved.status).json({ code: saved.code, error: saved.error });
+        return;
+      }
+
+      res.json({
+        ok: true,
+        isLinked: saved.activeKeyCount > 0,
+        keyLabel: saved.keyLabel,
+        activeKeyCount: saved.activeKeyCount,
+        keys: saved.summaries,
+      });
+    } catch {
+      res.status(500).json({ error: 'Gagal memperbarui pool kunci AI akun.' });
+    }
+  });
+
   app.delete('/api/ai/account-credential', async (req: Request, res: Response) => {
     try {
       if (!isSelfHostKeyLinkingEnabled()) {
         res.status(403).json({
           code: 'SELF_HOST_MODE_REQUIRED',
-          error: 'Penghapusan koneksi mandiri via API hanya aktif pada mode deploy mandiri.',
+          error: 'Penghapusan koneksi mandiri via API sedang dinonaktifkan oleh server.',
         });
         return;
       }
@@ -974,6 +1373,33 @@ async function createApp() {
         return;
       }
 
+      const keyId =
+        (typeof (req.body as { keyId?: unknown } | undefined)?.keyId === 'string'
+          ? String((req.body as { keyId?: string }).keyId).trim()
+          : '') ||
+        (typeof req.query?.keyId === 'string' ? req.query.keyId.trim() : '');
+
+      if (keyId) {
+        const existing = await resolvePerAccountKeyPool(auth.user.id);
+        if (existing.ok) {
+          const remaining = existing.keys.filter((k) => k.id !== keyId);
+          keyCooldownUntil.delete(keyId);
+          const saved = await saveAccountKeyPool(serviceClient, auth.user.id, remaining);
+          if (!saved.ok) {
+            res.status(saved.status).json({ error: saved.error });
+            return;
+          }
+          res.json({
+            ok: true,
+            isLinked: saved.activeKeyCount > 0,
+            keyLabel: saved.keyLabel,
+            activeKeyCount: saved.activeKeyCount,
+            keys: saved.summaries,
+          });
+          return;
+        }
+      }
+
       const { error } = await serviceClient
         .from('user_ai_credentials')
         .delete()
@@ -984,7 +1410,7 @@ async function createApp() {
         return;
       }
 
-      res.json({ ok: true, isLinked: false });
+      res.json({ ok: true, isLinked: false, keyLabel: '', activeKeyCount: 0, keys: [] });
     } catch {
       res.status(500).json({ error: 'Terjadi kesalahan saat memutus koneksi AI akun.' });
     }
@@ -1125,7 +1551,7 @@ async function createApp() {
         return;
       }
 
-      const cred = await resolvePerAccountAiCredential(auth.user.id);
+      const cred = await resolvePerAccountKeyPool(auth.user.id);
       if (!cred.ok) {
         res.status(cred.status).json({ error: cred.error, code: cred.code });
         return;
@@ -1153,7 +1579,6 @@ async function createApp() {
       const savedAgent = await fetchAccountAgentProfile(auth.user.id);
       const mergedContext = mergeLearnerContextWithAgent(learnerContext, savedAgent);
 
-      const ai = cred.ai;
       const langContext =
         language === 'ja'
           ? 'Bahasa Jepang (JLPT N5 hingga N1: Kanji, Kosakata, Tata Bahasa, Dokkai, Chōkai, Sakubun/Writing, Kaiwa/Speaking)'
@@ -1185,18 +1610,23 @@ ATURAN WAJIB:
         parts: [{ text: String(m.content || '').slice(0, 4000) }],
       }));
 
-      const response = await generateWithFallback(ai, {
-        models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
-        contents: recentHistory,
-        config: {
-          systemInstruction,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        },
-      });
+      const { result: response, usedKeyLabel } = await executeWithAccountKeyFailover(
+        cred.keys,
+        (ai) =>
+          generateWithFallback(ai, {
+            models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
+            contents: recentHistory,
+            config: {
+              systemInstruction,
+              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            },
+          })
+      );
 
       const usageToday = await recordAccountAiUsage(auth.user.id, 'tutor');
       res.json({
         reply: (response.text ?? '').trim() || 'Maaf, Tutor AI belum dapat menyusun jawaban. Silakan coba lagi.',
+        usedKeyLabel,
         usageToday,
       });
     } catch (err) {
@@ -1215,7 +1645,7 @@ ATURAN WAJIB:
         return;
       }
 
-      const cred = await resolvePerAccountAiCredential(auth.user.id);
+      const cred = await resolvePerAccountKeyPool(auth.user.id);
       if (!cred.ok) {
         res.status(cred.status).json({ error: cred.error, code: cred.code });
         return;
@@ -1254,7 +1684,6 @@ ATURAN WAJIB:
       const savedAgent = await fetchAccountAgentProfile(auth.user.id);
       const mergedContext = mergeLearnerContextWithAgent(learnerContext, savedAgent);
 
-      const ai = cred.ai;
       const isIelts = examTrack === 'ielts';
       const isToeflIbt = examTrack === 'toefl-ibt';
       const maxScore = isIelts ? 9 : isToeflIbt ? 30 : 100;
@@ -1311,75 +1740,77 @@ ${
 
 Berikan hasil evaluasi JSON yang lengkap dalam Bahasa Indonesia untuk seluruh penjelasan, komentar, kelebihan, kekurangan, dan alasan koreksi. Untuk field "improvedSample", tuliskan versi peningkatan dari tulisan pelajar dalam bahasa target (${language.toUpperCase()}) yang setara skor tinggi sambil mempertahankan ide utama pelajar.`;
 
-      const response = await generateWithFallback(ai, {
-        models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
-        contents: userPrompt,
-        config: {
-          systemInstruction,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              overallScore: { type: Type.NUMBER, description: 'Skor keseluruhan numerik sesuai skala ujian.' },
-              maxScore: { type: Type.NUMBER, description: 'Skor maksimal skala ujian.' },
-              scoreLabel: { type: Type.STRING, description: 'Label singkat kategori nilai (mis. Competent User / Baik).' },
-              summaryId: { type: Type.STRING, description: 'Ringkasan evaluasi keseluruhan tulisan dalam 2-3 kalimat Bahasa Indonesia.' },
-              progressComparisonId: { type: Type.STRING, description: 'Perbandingan perkembangan dengan latihan sebelumnya (atau catatan baseline awal) dalam 2-3 kalimat Bahasa Indonesia.' },
-              criteriaFeedback: {
-                type: Type.ARRAY,
-                items: {
-                  type: Type.OBJECT,
-                  properties: {
-                    criterionId: { type: Type.STRING },
-                    criterionName: { type: Type.STRING },
-                    score: { type: Type.NUMBER },
-                    commentId: { type: Type.STRING, description: 'Komentar penilaian kriteria ini dalam Bahasa Indonesia.' },
+      const { result: response } = await executeWithAccountKeyFailover(cred.keys, (ai) =>
+        generateWithFallback(ai, {
+          models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
+          contents: userPrompt,
+          config: {
+            systemInstruction,
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                overallScore: { type: Type.NUMBER, description: 'Skor keseluruhan numerik sesuai skala ujian.' },
+                maxScore: { type: Type.NUMBER, description: 'Skor maksimal skala ujian.' },
+                scoreLabel: { type: Type.STRING, description: 'Label singkat kategori nilai (mis. Competent User / Baik).' },
+                summaryId: { type: Type.STRING, description: 'Ringkasan evaluasi keseluruhan tulisan dalam 2-3 kalimat Bahasa Indonesia.' },
+                progressComparisonId: { type: Type.STRING, description: 'Perbandingan perkembangan dengan latihan sebelumnya (atau catatan baseline awal) dalam 2-3 kalimat Bahasa Indonesia.' },
+                criteriaFeedback: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      criterionId: { type: Type.STRING },
+                      criterionName: { type: Type.STRING },
+                      score: { type: Type.NUMBER },
+                      commentId: { type: Type.STRING, description: 'Komentar penilaian kriteria ini dalam Bahasa Indonesia.' },
+                    },
+                    required: ['criterionId', 'criterionName', 'score', 'commentId'],
                   },
-                  required: ['criterionId', 'criterionName', 'score', 'commentId'],
                 },
-              },
-              strengthsId: {
-                type: Type.ARRAY,
-                items: { type: Type.STRING },
-                description: 'Daftar 2-3 kelebihan tulisan dalam Bahasa Indonesia.',
-              },
-              improvementsId: {
-                type: Type.ARRAY,
-                items: { type: Type.STRING },
-                description: 'Daftar 2-3 area perbaikan utama dalam Bahasa Indonesia.',
-              },
-              corrections: {
-                type: Type.ARRAY,
-                items: {
-                  type: Type.OBJECT,
-                  properties: {
-                    original: { type: Type.STRING, description: 'Kutipan kalimat asli pelajar yang perlu diperbaiki.' },
-                    corrected: { type: Type.STRING, description: 'Versi kalimat yang sudah diperbaiki dalam bahasa target.' },
-                    reasonId: { type: Type.STRING, description: 'Alasan perbaikan dalam Bahasa Indonesia yang jelas.' },
+                strengthsId: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                  description: 'Daftar 2-3 kelebihan tulisan dalam Bahasa Indonesia.',
+                },
+                improvementsId: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                  description: 'Daftar 2-3 area perbaikan utama dalam Bahasa Indonesia.',
+                },
+                corrections: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      original: { type: Type.STRING, description: 'Kutipan kalimat asli pelajar yang perlu diperbaiki.' },
+                      corrected: { type: Type.STRING, description: 'Versi kalimat yang sudah diperbaiki dalam bahasa target.' },
+                      reasonId: { type: Type.STRING, description: 'Alasan perbaikan dalam Bahasa Indonesia yang jelas.' },
+                    },
+                    required: ['original', 'corrected', 'reasonId'],
                   },
-                  required: ['original', 'corrected', 'reasonId'],
                 },
+                improvedSample: { type: Type.STRING, description: 'Contoh versi revisi tulisan yang lebih alami dan bernilai tinggi dalam bahasa target.' },
+                examTipsId: { type: Type.STRING, description: 'Tips praktis ujian dalam Bahasa Indonesia.' },
               },
-              improvedSample: { type: Type.STRING, description: 'Contoh versi revisi tulisan yang lebih alami dan bernilai tinggi dalam bahasa target.' },
-              examTipsId: { type: Type.STRING, description: 'Tips praktis ujian dalam Bahasa Indonesia.' },
+              required: [
+                'overallScore',
+                'maxScore',
+                'scoreLabel',
+                'summaryId',
+                'progressComparisonId',
+                'criteriaFeedback',
+                'strengthsId',
+                'improvementsId',
+                'corrections',
+                'improvedSample',
+                'examTipsId',
+              ],
             },
-            required: [
-              'overallScore',
-              'maxScore',
-              'scoreLabel',
-              'summaryId',
-              'progressComparisonId',
-              'criteriaFeedback',
-              'strengthsId',
-              'improvementsId',
-              'corrections',
-              'improvedSample',
-              'examTipsId',
-            ],
           },
-        },
-      });
+        })
+      );
 
       const parsed = JSON.parse((response.text ?? '{}').trim());
       parsed.maxScore = maxScore;
@@ -1401,7 +1832,7 @@ Berikan hasil evaluasi JSON yang lengkap dalam Bahasa Indonesia untuk seluruh pe
         return;
       }
 
-      const cred = await resolvePerAccountAiCredential(auth.user.id);
+      const cred = await resolvePerAccountKeyPool(auth.user.id);
       if (!cred.ok) {
         res.status(cred.status).json({ error: cred.error, code: cred.code });
         return;
@@ -1443,30 +1874,31 @@ Berikan hasil evaluasi JSON yang lengkap dalam Bahasa Indonesia untuk seluruh pe
       const savedAgent = await fetchAccountAgentProfile(auth.user.id);
       const mergedContext = mergeLearnerContextWithAgent(learnerContext, savedAgent);
 
-      const ai = cred.ai;
       let finalTranscript = manualTranscript;
 
-      // Step A: Transcribe uploaded browser audio via gemini-3.5-transcribe (with multimodal fallback)
+      // Step A: Transcribe uploaded browser audio via gemini-3.5-transcribe (with multimodal + multi-key failover)
       if (hasAudio) {
         const cleanBase64 = audioBase64.includes(',')
           ? audioBase64.split(',')[1]
           : audioBase64;
-        const transcribeResp = await generateWithFallback(ai, {
-          models: ['gemini-3.5-transcribe', 'gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
-          contents: {
-            parts: [
-              {
-                inlineData: {
-                  mimeType: audioMimeType || 'audio/webm',
-                  data: cleanBase64,
+        const { result: transcribeResp } = await executeWithAccountKeyFailover(cred.keys, (ai) =>
+          generateWithFallback(ai, {
+            models: ['gemini-3.5-transcribe', 'gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
+            contents: {
+              parts: [
+                {
+                  inlineData: {
+                    mimeType: audioMimeType || 'audio/webm',
+                    data: cleanBase64,
+                  },
                 },
-              },
-              {
-                text: `Transkripsikan rekaman suara ini secara akurat apa adanya (termasuk jeda atau pengulangan bila ada) dalam bahasa ${language.toUpperCase()}. Kembalikan hanya teks transkripnya saja tanpa komentar tambahan.`,
-              },
-            ],
-          },
-        });
+                {
+                  text: `Transkripsikan rekaman suara ini secara akurat apa adanya (termasuk jeda atau pengulangan bila ada) dalam bahasa ${language.toUpperCase()}. Kembalikan hanya teks transkripnya saja tanpa komentar tambahan.`,
+                },
+              ],
+            },
+          })
+        );
         const transcribed = (transcribeResp.text ?? '').trim();
         if (transcribed) {
           finalTranscript = transcribed;
@@ -1536,70 +1968,72 @@ ${
 
 Berikan seluruh penjelasan, komentar, catatan pelafalan/kelancaran, perbandingan progres, dan alasan perbaikan dalam Bahasa Indonesia yang sangat jelas dan aplikatif. Sertakan "naturalPhrasingSample" dalam bahasa target (${language.toUpperCase()}) sebagai contoh jawaban lisan yang alami dan bernilai tinggi.`;
 
-      const evalResp = await generateWithFallback(ai, {
-        models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
-        contents: evalPrompt,
-        config: {
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              transcript: { type: Type.STRING, description: 'Transkrip jawaban lisan pelajar.' },
-              overallScore: { type: Type.NUMBER, description: 'Skor keseluruhan numerik sesuai skala ujian.' },
-              maxScore: { type: Type.NUMBER, description: 'Skor maksimal skala ujian.' },
-              scoreLabel: { type: Type.STRING, description: 'Label singkat kategori nilai.' },
-              summaryId: { type: Type.STRING, description: 'Ringkasan evaluasi performa Speaking dalam 2-3 kalimat Bahasa Indonesia (BUKAN kode ID).' },
-              progressComparisonId: { type: Type.STRING, description: 'Perbandingan perkembangan dengan sesi sebelumnya (atau catatan baseline awal) dalam 2-3 kalimat Bahasa Indonesia.' },
-              criteriaFeedback: {
-                type: Type.ARRAY,
-                items: {
-                  type: Type.OBJECT,
-                  properties: {
-                    criterionId: { type: Type.STRING },
-                    criterionName: { type: Type.STRING },
-                    score: { type: Type.NUMBER },
-                    commentId: { type: Type.STRING, description: 'Komentar penilaian kriteria ini dalam Bahasa Indonesia.' },
+      const { result: evalResp } = await executeWithAccountKeyFailover(cred.keys, (ai) =>
+        generateWithFallback(ai, {
+          models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
+          contents: evalPrompt,
+          config: {
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                transcript: { type: Type.STRING, description: 'Transkrip jawaban lisan pelajar.' },
+                overallScore: { type: Type.NUMBER, description: 'Skor keseluruhan numerik sesuai skala ujian.' },
+                maxScore: { type: Type.NUMBER, description: 'Skor maksimal skala ujian.' },
+                scoreLabel: { type: Type.STRING, description: 'Label singkat kategori nilai.' },
+                summaryId: { type: Type.STRING, description: 'Ringkasan evaluasi performa Speaking dalam 2-3 kalimat Bahasa Indonesia (BUKAN kode ID).' },
+                progressComparisonId: { type: Type.STRING, description: 'Perbandingan perkembangan dengan sesi sebelumnya (atau catatan baseline awal) dalam 2-3 kalimat Bahasa Indonesia.' },
+                criteriaFeedback: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      criterionId: { type: Type.STRING },
+                      criterionName: { type: Type.STRING },
+                      score: { type: Type.NUMBER },
+                      commentId: { type: Type.STRING, description: 'Komentar penilaian kriteria ini dalam Bahasa Indonesia.' },
+                    },
+                    required: ['criterionId', 'criterionName', 'score', 'commentId'],
                   },
-                  required: ['criterionId', 'criterionName', 'score', 'commentId'],
                 },
-              },
-              pronunciationAndFluencyId: {
-                type: Type.ARRAY,
-                items: { type: Type.STRING },
-                description: 'Daftar 2-3 catatan pelafalan, intonasi, dan kelancaran dalam Bahasa Indonesia.',
-              },
-              grammarAndVocabFixes: {
-                type: Type.ARRAY,
-                items: {
-                  type: Type.OBJECT,
-                  properties: {
-                    original: { type: Type.STRING, description: 'Frasa asli pelajar.' },
-                    corrected: { type: Type.STRING, description: 'Versi frasa yang lebih tepat dan alami dalam bahasa target.' },
-                    reasonId: { type: Type.STRING, description: 'Penjelasan perbaikan dalam Bahasa Indonesia.' },
+                pronunciationAndFluencyId: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                  description: 'Daftar 2-3 catatan pelafalan, intonasi, dan kelancaran dalam Bahasa Indonesia.',
+                },
+                grammarAndVocabFixes: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      original: { type: Type.STRING, description: 'Frasa asli pelajar.' },
+                      corrected: { type: Type.STRING, description: 'Versi frasa yang lebih tepat dan alami dalam bahasa target.' },
+                      reasonId: { type: Type.STRING, description: 'Penjelasan perbaikan dalam Bahasa Indonesia.' },
+                    },
+                    required: ['original', 'corrected', 'reasonId'],
                   },
-                  required: ['original', 'corrected', 'reasonId'],
                 },
+                naturalPhrasingSample: { type: Type.STRING, description: 'Contoh jawaban lisan yang alami dan bernilai tinggi dalam bahasa target.' },
+                confidenceTipId: { type: Type.STRING, description: 'Tips singkat meningkatkan kelancaran dan percaya diri dalam Bahasa Indonesia.' },
               },
-              naturalPhrasingSample: { type: Type.STRING, description: 'Contoh jawaban lisan yang alami dan bernilai tinggi dalam bahasa target.' },
-              confidenceTipId: { type: Type.STRING, description: 'Tips singkat meningkatkan kelancaran dan percaya diri dalam Bahasa Indonesia.' },
+              required: [
+                'transcript',
+                'overallScore',
+                'maxScore',
+                'scoreLabel',
+                'summaryId',
+                'progressComparisonId',
+                'criteriaFeedback',
+                'pronunciationAndFluencyId',
+                'grammarAndVocabFixes',
+                'naturalPhrasingSample',
+                'confidenceTipId',
+              ],
             },
-            required: [
-              'transcript',
-              'overallScore',
-              'maxScore',
-              'scoreLabel',
-              'summaryId',
-              'progressComparisonId',
-              'criteriaFeedback',
-              'pronunciationAndFluencyId',
-              'grammarAndVocabFixes',
-              'naturalPhrasingSample',
-              'confidenceTipId',
-            ],
           },
-        },
-      });
+        })
+      );
 
       const parsed = JSON.parse((evalResp.text ?? '{}').trim());
       parsed.transcript = finalTranscript;
@@ -1622,7 +2056,7 @@ Berikan seluruh penjelasan, komentar, catatan pelafalan/kelancaran, perbandingan
         return;
       }
 
-      const cred = await resolvePerAccountAiCredential(auth.user.id);
+      const cred = await resolvePerAccountKeyPool(auth.user.id);
       if (!cred.ok) {
         res.status(cred.status).json({ error: cred.error, code: cred.code });
         return;
@@ -1651,7 +2085,6 @@ Berikan seluruh penjelasan, komentar, catatan pelafalan/kelancaran, perbandingan
         return;
       }
 
-      const ai = cred.ai;
       const prompt = `Kamu adalah Tutor Bahasa terbaik untuk pelajar Indonesia.
 Tugasmu: Terjemahkan dan jelaskan materi/soal berikut ke dalam Bahasa Indonesia yang alami, sangat mudah dipahami, dan membantu pelajar lulus ujian.
 
@@ -1664,38 +2097,40 @@ ${correctAnswer ? `\nJawaban benar: ${correctAnswer}` : ''}
 ${userAnswer ? `\nJawaban pelajar: ${userAnswer}` : ''}
 ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indonesia): ${existingNote}` : ''}`;
 
-      const response = await generateWithFallback(ai, {
-        models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              translationId: {
-                type: Type.STRING,
-                description: 'Terjemahan Bahasa Indonesia yang akurat dan natural.',
+      const { result: response } = await executeWithAccountKeyFailover(cred.keys, (ai) =>
+        generateWithFallback(ai, {
+          models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
+          contents: prompt,
+          config: {
+            responseMimeType: 'application/json',
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                translationId: {
+                  type: Type.STRING,
+                  description: 'Terjemahan Bahasa Indonesia yang akurat dan natural.',
+                },
+                explanationId: {
+                  type: Type.STRING,
+                  description:
+                    'Penjelasan mudah dipahami mengapa jawaban tersebut benar atau bagaimana cara mengingat pola/kata ini.',
+                },
+                keyPointsId: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                  description: '2-3 poin ringkas kosakata/tata bahasa kunci.',
+                },
+                examTipId: {
+                  type: Type.STRING,
+                  description: '1 tips praktis agar tidak terjebak di soal ujian serupa.',
+                },
               },
-              explanationId: {
-                type: Type.STRING,
-                description:
-                  'Penjelasan mudah dipahami mengapa jawaban tersebut benar atau bagaimana cara mengingat pola/kata ini.',
-              },
-              keyPointsId: {
-                type: Type.ARRAY,
-                items: { type: Type.STRING },
-                description: '2-3 poin ringkas kosakata/tata bahasa kunci.',
-              },
-              examTipId: {
-                type: Type.STRING,
-                description: '1 tips praktis agar tidak terjebak di soal ujian serupa.',
-              },
+              required: ['translationId', 'explanationId', 'keyPointsId', 'examTipId'],
             },
-            required: ['translationId', 'explanationId', 'keyPointsId', 'examTipId'],
           },
-        },
-      });
+        })
+      );
 
       const parsed = JSON.parse((response.text ?? '{}').trim());
       parsed.usageToday = await recordAccountAiUsage(auth.user.id, 'explain');
@@ -2320,6 +2755,193 @@ ${inputLines}`;
       res.status(500).json({
         error: err instanceof Error ? err.message : 'Gagal memproses pendaftaran pengguna.',
       });
+    }
+  });
+
+  // =========================================================================
+  // Multi-Speaker Dialogue TTS (Drive Archive + 0-Token Edge Neural + Gemini 3.8 TTS)
+  // =========================================================================
+  const VALID_SPEAKER_ROLES = new Set<ServerSpeakerRole>([
+    'female',
+    'male',
+    'female2',
+    'male2',
+    'narrator',
+  ]);
+
+  app.post('/api/tts/drive-check', async (req: Request, res: Response) => {
+    try {
+      const body = (req.body ?? {}) as { keys?: unknown };
+      const keys = Array.isArray(body.keys)
+        ? body.keys
+            .map((k) => String(k ?? '').trim())
+            .filter((k) => /^[a-zA-Z0-9_-]{8,80}$/.test(k))
+            .slice(0, 200)
+        : [];
+      const result = await driveCheckAudioKeys(keys);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json(result);
+    } catch (err) {
+      res.status(502).json({
+        configured: getDriveBridgeConfig().configured,
+        statuses: {},
+        error: err instanceof Error ? err.message : 'Gagal memeriksa arsip Google Drive.',
+      });
+    }
+  });
+
+  app.post('/api/tts/dialogue', async (req: Request, res: Response) => {
+    try {
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const defaultLang =
+        typeof body.defaultLang === 'string' && body.defaultLang.trim()
+          ? body.defaultLang.trim()
+          : 'en-US';
+      const baseRate = Number.isFinite(Number(body.rate))
+        ? Math.max(0.6, Math.min(1.4, Number(body.rate)))
+        : 0.95;
+      const cacheKey =
+        typeof body.cacheKey === 'string' && /^[a-zA-Z0-9_-]{8,80}$/.test(body.cacheKey.trim())
+          ? body.cacheKey.trim()
+          : '';
+      const requestedEngine: ServerAudioEngine =
+        body.engine === 'gemini-ai' ? 'gemini-ai' : 'neural-free';
+      const forceRegenerate = body.forceRegenerate === true;
+      const overwriteDrive = body.overwriteDrive === true;
+
+      const rawCues = Array.isArray(body.cues) ? body.cues : [];
+      if (rawCues.length === 0 || rawCues.length > 40) {
+        res.status(400).json({ error: 'Daftar kalimat dialog tidak valid (1–40 baris).' });
+        return;
+      }
+
+      const cues: ServerDialogueCueInput[] = rawCues
+        .map((item, idx) => {
+          const obj = (item ?? {}) as Record<string, unknown>;
+          const rawRole = String(obj.role ?? 'narrator') as ServerSpeakerRole;
+          const role: ServerSpeakerRole = VALID_SPEAKER_ROLES.has(rawRole)
+            ? rawRole
+            : 'narrator';
+          const text = String(obj.text ?? '').trim().slice(0, 1200);
+          return {
+            id: String(obj.id ?? idx),
+            role,
+            text,
+            lang: typeof obj.lang === 'string' && obj.lang.trim() ? obj.lang.trim() : undefined,
+            rate: Number.isFinite(Number(obj.rate)) ? Number(obj.rate) : undefined,
+            pauseAfterMs: Number.isFinite(Number(obj.pauseAfterMs))
+              ? Math.max(120, Math.min(2500, Number(obj.pauseAfterMs)))
+              : 420,
+          };
+        })
+        .filter((c) => c.text.length > 0);
+
+      if (cues.length === 0) {
+        res.status(400).json({ error: 'Teks dialog kosong.' });
+        return;
+      }
+
+      // Layer 0B: Check developer Google Drive archive first (0 tokens for all students)
+      if (cacheKey && !forceRegenerate && getDriveBridgeConfig().configured) {
+        const archived = await driveGetAudioBundle(cacheKey);
+        if (archived && archived.segments.length > 0) {
+          // If student explicitly asks for Gemini AI while archive is only neural-free and forceRegenerate is false,
+          // still serve the archived audio unless requestedEngine === 'gemini-ai' AND caller passed preferGeminiOverNeuralArchive
+          const shouldUpgrade =
+            requestedEngine === 'gemini-ai' &&
+            archived.engine !== 'gemini-ai' &&
+            body.upgradeNeuralArchive === true;
+          if (!shouldUpgrade) {
+            res.setHeader('Cache-Control', 'no-store');
+            res.json({
+              ...archived,
+              storageSource: 'gdrive',
+            });
+            return;
+          }
+        }
+      }
+
+      // Layer 2: Gemini 3.8 Multi-Speaker TTS (uses caller's encrypted Multi-API-Key pool)
+      if (requestedEngine === 'gemini-ai') {
+        const auth = await verifySupabaseBearerUser(req);
+        if (!auth.ok) {
+          res.status(auth.status).json({ error: auth.error, code: auth.code });
+          return;
+        }
+        const cred = await resolvePerAccountKeyPool(auth.user.id);
+        if (!cred.ok) {
+          res.status(cred.status).json({ error: cred.error, code: cred.code });
+          return;
+        }
+
+        const {
+          result: bundle,
+          usedKeyLabel,
+          switchedFrom,
+        } = await executeWithAccountKeyFailover(cred.keys, (ai) =>
+          synthesizeDialogueGeminiTts({
+            ai,
+            cues,
+            defaultLang,
+            baseRate,
+          })
+        );
+
+        let savedToDrive = false;
+        if (cacheKey && getDriveBridgeConfig().configured) {
+          if (forceRegenerate) {
+            savedToDrive = await drivePutAudioBundle(cacheKey, bundle, true);
+          } else {
+            void drivePutAudioBundle(cacheKey, bundle, true);
+          }
+        }
+
+        res.setHeader('Cache-Control', 'no-store');
+        res.json({
+          ...bundle,
+          storageSource: 'synthesized',
+          savedToDrive,
+          usedKeyLabel,
+          switchedFrom,
+        });
+        return;
+      }
+
+      // Layer 1 (Default): Edge Neural Multi-Speaker TTS (0 Gemini tokens)
+      const bundle = await synthesizeDialogueEdgeNeural({
+        cues,
+        defaultLang,
+        baseRate,
+      });
+
+      let savedToDrive = false;
+      if (cacheKey && getDriveBridgeConfig().configured) {
+        if (forceRegenerate) {
+          savedToDrive = await drivePutAudioBundle(cacheKey, bundle, overwriteDrive);
+        } else {
+          // Never overwrite an existing Gemini Studio recording during passive student playback
+          void drivePutAudioBundle(cacheKey, bundle, false);
+        }
+      }
+
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        ...bundle,
+        storageSource: 'synthesized',
+        savedToDrive,
+      });
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Gagal menyintesis suara multi-pembicara.';
+      const lower = msg.toLowerCase();
+      if (lower.includes('429') || lower.includes('resource_exhausted') || lower.includes('quota')) {
+        res.status(429).json({ error: msg, code: 'GEMINI_QUOTA_EXHAUSTED' });
+        return;
+      }
+      res.status(502).json({ error: msg, code: 'TTS_SYNTHESIS_FAILED' });
     }
   });
 

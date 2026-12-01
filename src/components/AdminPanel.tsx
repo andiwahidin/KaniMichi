@@ -4,6 +4,7 @@ import {
   BookMarked,
   Check,
   Copy,
+  Headphones,
   KeyRound,
   Megaphone,
   RefreshCw,
@@ -41,8 +42,9 @@ import {
   UserRole,
 } from '../types/curriculum';
 import { getItemTypeLabel } from '../utils/srs';
+import { AdminAudioPreSynthStudio } from './AdminAudioPreSynthStudio';
 
-type AdminTab = 'overview' | 'users' | 'curriculum' | 'announcements';
+type AdminTab = 'overview' | 'users' | 'curriculum' | 'audio-studio' | 'announcements';
 
 export const AdminPanel: React.FC = () => {
   const {
@@ -443,6 +445,7 @@ export const AdminPanel: React.FC = () => {
     { id: 'overview', label: 'Ringkasan', icon: <BarChart3 className="w-4 h-4" /> },
     { id: 'users', label: `Pengguna (${users.length})`, icon: <Users className="w-4 h-4" /> },
     { id: 'curriculum', label: 'Editor Kurikulum', icon: <BookMarked className="w-4 h-4" /> },
+    { id: 'audio-studio', label: 'Pra-Sintesis Audio', icon: <Headphones className="w-4 h-4" /> },
     { id: 'announcements', label: 'Pengumuman', icon: <Megaphone className="w-4 h-4" /> },
   ];
 
@@ -1237,6 +1240,9 @@ export const AdminPanel: React.FC = () => {
           </section>
         </div>
       )}
+
+      {/* TAB 5: ADMIN AUDIO PRE-SYNTHESIS STUDIO */}
+      {activeTab === 'audio-studio' && <AdminAudioPreSynthStudio />}
     </main>
   );
 };

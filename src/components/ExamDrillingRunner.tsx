@@ -34,13 +34,22 @@ import type {
   ExamVariantId,
   FullExamPackage,
 } from '../types/examPackage';
+import type { SpeakerRole } from '../types/listening';
 import { formatArabicDisplay } from '../utils/arabic';
-import { playMultiLangDialogue, stopSpeech } from '../utils/audio';
+import { stopSpeech } from '../utils/audio';
 import {
   buildExamDialogueCues,
   formatAccentBadge,
   getExamListeningAudioProfile,
 } from '../utils/examAudioProfile';
+import {
+  type DialogueAudioSource,
+  type HybridDialoguePlaybackHandle,
+  playHybridDialogue,
+  prefetchHybridDialogue,
+  stopHybridDialogue,
+} from '../utils/hybridDialoguePlayer';
+import { ActiveSpeakerStage } from './ActiveSpeakerStage';
 import { AiExplainButton } from './AiExplainButton';
 import {
   AiRubricGradeCard,
@@ -104,7 +113,14 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
   const [showTranscript, setShowTranscript] = useState(false);
   const [showHarakat, setShowHarakat] = useState(true);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const cancelAudioRef = useRef<(() => void) | null>(null);
+  const [isLoadingAudio, setIsLoadingAudio] = useState(false);
+  const [activeSpeakerRole, setActiveSpeakerRole] = useState<SpeakerRole | null>(null);
+  const [audioSource, setAudioSource] = useState<DialogueAudioSource | null>(null);
+  const [fallbackReason, setFallbackReason] = useState<string | null>(null);
+  const playbackHandleRef = useRef<HybridDialoguePlaybackHandle | null>(null);
+
+  const voiceEngine = state.settings.listeningVoiceEngine ?? 'neural-free';
+  const prefetchEnabled = state.settings.listeningPrefetchNext !== false;
 
   // Sync external pre-selection (e.g. from Weakness Analytics "Latih Sekarang")
   useEffect(() => {
@@ -140,17 +156,46 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
   }, [variantId, initialSectionId, initialSubTypeId]);
 
   const stopAudio = useCallback(() => {
-    if (cancelAudioRef.current) {
-      cancelAudioRef.current();
-      cancelAudioRef.current = null;
+    if (playbackHandleRef.current) {
+      playbackHandleRef.current.cancel();
+      playbackHandleRef.current = null;
     }
+    stopHybridDialogue();
     stopSpeech();
     setIsPlayingAudio(false);
+    setIsLoadingAudio(false);
+    setActiveSpeakerRole(null);
   }, []);
 
   useEffect(() => {
     return () => stopAudio();
   }, [stopAudio]);
+
+  // Reset source badge & silently prefetch next listening question in drilling session
+  useEffect(() => {
+    setAudioSource(null);
+    setFallbackReason(null);
+    if (!sessionItems || !prefetchEnabled || voiceEngine === 'browser') return;
+    const nextEntry = sessionItems[currentIdx + 1];
+    if (!nextEntry?.stimulus?.audioLines?.length) return;
+    const fallbackLocale =
+      variantMeta.language === 'ja'
+        ? 'ja-JP'
+        : variantMeta.language === 'ar'
+        ? 'ar-SA'
+        : defaultEnLocale;
+    const { cues, resolvedLocale, effectiveRate } = buildExamDialogueCues(
+      nextEntry.stimulus,
+      variantId,
+      nextEntry.question.subTypeId,
+      fallbackLocale
+    );
+    prefetchHybridDialogue(cues, {
+      defaultLang: resolvedLocale,
+      rate: effectiveRate,
+      engine: voiceEngine,
+    });
+  }, [currentIdx, defaultEnLocale, prefetchEnabled, sessionItems, variantId, variantMeta.language, voiceEngine]);
 
   // Derive wrong & attempted IDs for this variant
   const wrongIds = useMemo(
@@ -270,7 +315,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
 
   const handlePlayAudio = (entry: DrillingQuestionEntry) => {
     if (!entry.stimulus?.audioLines?.length) return;
-    if (isPlayingAudio) {
+    if (isPlayingAudio || isLoadingAudio) {
       stopAudio();
       return;
     }
@@ -287,19 +332,32 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
       fallbackLocale
     );
     setIsPlayingAudio(true);
-    const cancel = playMultiLangDialogue(cues, {
+    setFallbackReason(null);
+    playbackHandleRef.current = playHybridDialogue(cues, {
       defaultLang: resolvedLocale,
       rate: effectiveRate,
+      engine: voiceEngine,
+      onLoadingChange: setIsLoadingAudio,
+      onSourceResolved: (source, reason) => {
+        setAudioSource(source);
+        setFallbackReason(reason ?? null);
+      },
+      onCueStart: (_cueId, _idx, role) => {
+        setActiveSpeakerRole(role);
+      },
       onComplete: () => {
         setIsPlayingAudio(false);
-        cancelAudioRef.current = null;
+        setIsLoadingAudio(false);
+        setActiveSpeakerRole(null);
+        playbackHandleRef.current = null;
       },
       onError: () => {
         setIsPlayingAudio(false);
-        cancelAudioRef.current = null;
+        setIsLoadingAudio(false);
+        setActiveSpeakerRole(null);
+        playbackHandleRef.current = null;
       },
     });
-    cancelAudioRef.current = cancel;
   };
 
   const handleSubmitChoice = (qId: string, value: number | string) => {
@@ -625,15 +683,29 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                     <button
                       type="button"
                       onClick={() => handlePlayAudio(entry)}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
+                      className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg text-white text-xs font-bold cursor-pointer transition-colors ${
+                        isPlayingAudio || isLoadingAudio
+                          ? 'bg-rose-600 hover:bg-rose-700'
+                          : 'bg-sky-600 hover:bg-sky-700'
+                      }`}
                     >
-                      {isPlayingAudio ? <Square className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                      {isPlayingAudio ? 'Hentikan' : 'Putar Audio'}
+                      {isLoadingAudio ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : isPlayingAudio ? (
+                        <Square className="w-3.5 h-3.5" />
+                      ) : (
+                        <Volume2 className="w-3.5 h-3.5" />
+                      )}
+                      {isLoadingAudio
+                        ? 'Menyiapkan...'
+                        : isPlayingAudio
+                        ? 'Hentikan'
+                        : 'Putar Audio'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowTranscript((v) => !v)}
-                      className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[38px] rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[40px] rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
                     >
                       {showTranscript ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                       {showTranscript ? 'Tutup Transkrip' : 'Transkrip'}
@@ -641,16 +713,35 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                   </div>
                 </div>
 
-                <div className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
-                  {stim.audioAccentLabel ??
+                <ActiveSpeakerStage
+                  roles={
+                    buildExamDialogueCues(
+                      stim,
+                      variantId,
+                      q.subTypeId,
+                      variantMeta.language === 'ja'
+                        ? 'ja-JP'
+                        : variantMeta.language === 'ar'
+                        ? 'ar-SA'
+                        : defaultEnLocale
+                    ).cues.map((c) => c.role)
+                  }
+                  activeRole={activeSpeakerRole}
+                  isLoading={isLoadingAudio}
+                  isPlaying={isPlayingAudio}
+                  audioSource={audioSource}
+                  fallbackReason={fallbackReason}
+                  metaDetail={`${
+                    stim.audioAccentLabel ??
                     formatAccentBadge(
                       stim.audioLocale ??
                         getExamListeningAudioProfile(variantId, q.subTypeId).defaultLocale
-                    )}{' '}
-                  ·{' '}
-                  {stim.audioSpeedLabel ??
-                    getExamListeningAudioProfile(variantId, q.subTypeId).speedLabel}
-                </div>
+                    )
+                  } · ${
+                    stim.audioSpeedLabel ??
+                    getExamListeningAudioProfile(variantId, q.subTypeId).speedLabel
+                  }`}
+                />
 
                 {stim.sceneDescription && (
                   <p className="text-xs text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800 break-words">

@@ -5,6 +5,7 @@ import {
   Eye,
   EyeOff,
   Headphones,
+  Loader2,
   Play,
   RotateCcw,
   Square,
@@ -13,8 +14,16 @@ import {
 import { useApp } from '../context/AppContext';
 import { getLangListeningLoader } from '../data/langPackLoader';
 import type { LangListeningTrack } from '../types/language';
+import type { SpeakerRole } from '../types/listening';
 import { formatArabicDisplay } from '../utils/arabic';
-import { playMultiLangDialogue, stopSpeech } from '../utils/audio';
+import {
+  playHybridDialogue,
+  prefetchHybridDialogue,
+  stopHybridDialogue,
+  type DialogueAudioSource,
+  type HybridDialoguePlaybackHandle,
+} from '../utils/hybridDialoguePlayer';
+import { ActiveSpeakerStage } from './ActiveSpeakerStage';
 import { AiExplainButton } from './AiExplainButton';
 
 interface LanguageListeningHubProps {
@@ -32,18 +41,24 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
   const [activeTrackId, setActiveTrackId] = useState<string | null>(null);
   const [rate, setRate] = useState(0.95);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoadingAudio, setIsLoadingAudio] = useState(false);
   const [activeLineIdx, setActiveLineIdx] = useState<number | null>(null);
+  const [activeSpeakerRole, setActiveSpeakerRole] = useState<SpeakerRole | null>(null);
+  const [audioSource, setAudioSource] = useState<DialogueAudioSource | null>(null);
+  const [fallbackReason, setFallbackReason] = useState<string | null>(null);
   const [listenCount, setListenCount] = useState(0);
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
   const [startedAt, setStartedAt] = useState<number>(Date.now());
 
-  const cancelPlaybackRef = useRef<(() => void) | null>(null);
+  const playbackHandleRef = useRef<HybridDialoguePlaybackHandle | null>(null);
 
   const isAr = lang === 'ar';
   const showHarakat = state.settings.arabicShowHarakat !== false;
   const enAccent = state.settings.englishAccent ?? 'en-US';
+  const voiceEngine = state.settings.listeningVoiceEngine ?? 'neural-free';
+  const prefetchEnabled = state.settings.listeningPrefetchNext !== false;
   const defaultTtsLocale = isAr ? 'ar-SA' : enAccent;
   const accentBtnClass = isAr
     ? 'bg-[#059669] hover:bg-[#047857] text-white'
@@ -53,13 +68,15 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
     : 'text-[#2563EB] dark:text-blue-400';
 
   const stopPlayback = () => {
-    if (cancelPlaybackRef.current) {
-      cancelPlaybackRef.current();
-      cancelPlaybackRef.current = null;
+    if (playbackHandleRef.current) {
+      playbackHandleRef.current.cancel();
+      playbackHandleRef.current = null;
     }
-    stopSpeech();
+    stopHybridDialogue();
     setIsPlaying(false);
+    setIsLoadingAudio(false);
     setActiveLineIdx(null);
+    setActiveSpeakerRole(null);
   };
 
   useEffect(() => {
@@ -109,6 +126,27 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
 
   const renderText = (text: string) => (isAr ? formatArabicDisplay(text, showHarakat) : text);
 
+  // Prefetch next track in background for instant multi-speaker playback
+  useEffect(() => {
+    if (!activeTrack || !prefetchEnabled || voiceEngine === 'browser') return;
+    const idx = filteredTracks.findIndex((t) => t.id === activeTrack.id);
+    const next = idx >= 0 && idx + 1 < filteredTracks.length ? filteredTracks[idx + 1] : null;
+    if (!next) return;
+    const nextCues = next.lines.map((line, i) => ({
+      id: `${next.id}_${i}`,
+      role: line.role,
+      text: line.text,
+      lang: line.localeOverride || defaultTtsLocale,
+      pauseAfterMs: 420,
+    }));
+    prefetchHybridDialogue(nextCues, {
+      defaultLang: defaultTtsLocale,
+      rate,
+      engine: voiceEngine,
+      enabled: prefetchEnabled,
+    });
+  }, [activeTrack, defaultTtsLocale, filteredTracks, prefetchEnabled, rate, voiceEngine]);
+
   const openTrack = (track: LangListeningTrack) => {
     stopPlayback();
     setActiveTrackId(track.id);
@@ -116,17 +154,20 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
     setSelectedChoice(null);
     setSubmitted(false);
     setShowTranscript(false);
+    setAudioSource(null);
+    setFallbackReason(null);
     setStartedAt(Date.now());
   };
 
   const handlePlay = () => {
     if (!activeTrack) return;
-    if (isPlaying) {
+    if (isPlaying || isLoadingAudio) {
       stopPlayback();
       return;
     }
 
     setIsPlaying(true);
+    setFallbackReason(null);
     setListenCount((c) => c + 1);
     const cues = activeTrack.lines.map((line, idx) => ({
       id: `${activeTrack.id}_${idx}`,
@@ -136,19 +177,32 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
       pauseAfterMs: 420,
     }));
 
-    cancelPlaybackRef.current = playMultiLangDialogue(cues, {
+    playbackHandleRef.current = playHybridDialogue(cues, {
       defaultLang: defaultTtsLocale,
       rate,
-      onCueStart: (_cueId, idx) => setActiveLineIdx(idx),
+      engine: voiceEngine,
+      onLoadingChange: (ld) => setIsLoadingAudio(ld),
+      onSourceResolved: (src, reason) => {
+        setAudioSource(src);
+        setFallbackReason(reason ?? null);
+      },
+      onCueStart: (_cueId, idx, role) => {
+        setActiveLineIdx(idx);
+        setActiveSpeakerRole(role);
+      },
       onComplete: () => {
-        cancelPlaybackRef.current = null;
+        playbackHandleRef.current = null;
         setIsPlaying(false);
+        setIsLoadingAudio(false);
         setActiveLineIdx(null);
+        setActiveSpeakerRole(null);
       },
       onError: () => {
-        cancelPlaybackRef.current = null;
+        playbackHandleRef.current = null;
         setIsPlaying(false);
+        setIsLoadingAudio(false);
         setActiveLineIdx(null);
+        setActiveSpeakerRole(null);
       },
     });
   };
@@ -258,45 +312,67 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
             <p className="text-xs text-slate-600 dark:text-slate-400">{activeTrack.introText}</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={handlePlay}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold cursor-pointer ${accentBtnClass}`}
-              >
-                {isPlaying ? <Square className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                {isPlaying ? 'Hentikan Audio' : 'Putar Percakapan'}
-              </button>
-              <div className="text-xs text-slate-500 dark:text-slate-400">
-                {isPlaying && activeLineIdx !== null ? (
-                  <span className={`font-semibold ${accentTextClass}`}>
-                    Pembicara: {activeTrack.lines[activeLineIdx]?.speaker} ({activeLineIdx + 1}/
-                    {activeTrack.lines.length})
-                  </span>
-                ) : (
-                  <span className="font-mono-num">Diputar {listenCount}x</span>
-                )}
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-3.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handlePlay}
+                  className={`inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold cursor-pointer whitespace-nowrap ${accentBtnClass}`}
+                >
+                  {isLoadingAudio ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : isPlaying ? (
+                    <Square className="w-4 h-4" />
+                  ) : (
+                    <Play className="w-4 h-4" />
+                  )}
+                  {isLoadingAudio
+                    ? 'Menyiapkan Suara...'
+                    : isPlaying
+                    ? 'Hentikan Audio'
+                    : 'Putar Percakapan'}
+                </button>
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  {isPlaying && activeLineIdx !== null ? (
+                    <span className={`font-semibold ${accentTextClass}`}>
+                      Pembicara: {activeTrack.lines[activeLineIdx]?.speaker} ({activeLineIdx + 1}/
+                      {activeTrack.lines.length})
+                    </span>
+                  ) : (
+                    <span className="font-mono-num tabular-nums">Diputar {listenCount}x</span>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 text-xs font-semibold">
+                <span className="text-slate-500 mr-1">Kecepatan:</span>
+                {[0.8, 0.95, 1.1].map((spd) => (
+                  <button
+                    key={spd}
+                    type="button"
+                    onClick={() => setRate(spd)}
+                    className={`px-2.5 py-1.5 min-h-[34px] rounded-md border font-mono-num cursor-pointer ${
+                      rate === spd
+                        ? 'border-slate-900 dark:border-white bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    {spd}x
+                  </button>
+                ))}
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 text-xs font-semibold">
-              <span className="text-slate-500 mr-1">Kecepatan:</span>
-              {[0.8, 0.95, 1.1].map((spd) => (
-                <button
-                  key={spd}
-                  type="button"
-                  onClick={() => setRate(spd)}
-                  className={`px-2.5 py-1 rounded-md border font-mono-num cursor-pointer ${
-                    rate === spd
-                      ? 'border-slate-900 dark:border-white bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
-                  }`}
-                >
-                  {spd}x
-                </button>
-              ))}
-            </div>
+            <ActiveSpeakerStage
+              roles={activeTrack.lines.map((l) => l.role)}
+              activeRole={activeSpeakerRole}
+              isLoading={isLoadingAudio}
+              isPlaying={isPlaying}
+              audioSource={audioSource}
+              fallbackReason={fallbackReason}
+              metaDetail={isAr ? 'Arab Fusha (ar-SA)' : enAccent === 'en-GB' ? 'Aksen UK (en-GB)' : 'Aksen US (en-US)'}
+            />
           </div>
 
           {/* Question */}

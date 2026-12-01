@@ -2,6 +2,7 @@ import { getLevelMeta, type CurriculumDataset } from '../data/curriculum';
 import { supabase } from './supabase';
 import type {
   AdminAiUsageSummary,
+  AiAccountKeySummary,
   AiAccountStatus,
   AiCoachingStyle,
   AiDailyUsageSummary,
@@ -274,7 +275,11 @@ async function getAuthHeaders(extraApikey?: string): Promise<Record<string, stri
 
 async function requestJson<T>(
   url: string,
-  options: { method?: 'GET' | 'POST' | 'PUT'; body?: Record<string, unknown>; edgeAction?: string } = {}
+  options: {
+    method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+    body?: Record<string, unknown>;
+    edgeAction?: string;
+  } = {}
 ): Promise<T> {
   const edge = getEdgeGatewayConfig();
   const useEdge = edge.enabled && Boolean(options.edgeAction);
@@ -341,6 +346,55 @@ export async function fetchAdminAiUsageSummary(): Promise<AdminAiUsageSummary> {
   return requestJson<AdminAiUsageSummary>('/api/admin/ai-usage-summary', {
     method: 'GET',
     edgeAction: 'admin-usage-summary',
+  });
+}
+
+export interface AiKeyPoolMutationResponse {
+  ok: boolean;
+  isLinked: boolean;
+  keyLabel: string;
+  activeKeyCount: number;
+  keys: AiAccountKeySummary[];
+  encrypted?: boolean;
+}
+
+export async function addAiAccountKey(params: {
+  apiKey: string;
+  keyLabel?: string;
+  skipVerify?: boolean;
+}): Promise<AiKeyPoolMutationResponse> {
+  return requestJson<AiKeyPoolMutationResponse>('/api/ai/account-credential', {
+    method: 'PUT',
+    edgeAction: 'link-credential',
+    body: {
+      apiKey: params.apiKey,
+      keyLabel: params.keyLabel,
+      skipVerify: params.skipVerify === true,
+    },
+  });
+}
+
+export async function manageAiAccountKey(params: {
+  keyId: string;
+  operation: 'set-primary' | 'toggle-enabled' | 'remove' | 'rename';
+  label?: string;
+}): Promise<AiKeyPoolMutationResponse> {
+  return requestJson<AiKeyPoolMutationResponse>('/api/ai/account-credential', {
+    method: 'PATCH',
+    edgeAction: 'manage-credential',
+    body: {
+      keyId: params.keyId,
+      operation: params.operation,
+      label: params.label,
+    },
+  });
+}
+
+export async function unlinkAiAccountKeys(keyId?: string): Promise<AiKeyPoolMutationResponse> {
+  return requestJson<AiKeyPoolMutationResponse>('/api/ai/account-credential', {
+    method: 'DELETE',
+    edgeAction: 'unlink-credential',
+    body: keyId ? { keyId } : undefined,
   });
 }
 

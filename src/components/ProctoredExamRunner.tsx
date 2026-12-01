@@ -43,13 +43,22 @@ import type {
   FullExamAttemptRecord,
   FullExamPackage,
 } from '../types/examPackage';
+import type { SpeakerRole } from '../types/listening';
 import { formatArabicDisplay } from '../utils/arabic';
-import { playMultiLangDialogue, stopSpeech } from '../utils/audio';
+import { stopSpeech } from '../utils/audio';
 import {
   buildExamDialogueCues,
   formatAccentBadge,
   getExamListeningAudioProfile,
 } from '../utils/examAudioProfile';
+import {
+  type DialogueAudioSource,
+  type HybridDialoguePlaybackHandle,
+  playHybridDialogue,
+  prefetchHybridDialogue,
+  stopHybridDialogue,
+} from '../utils/hybridDialoguePlayer';
+import { ActiveSpeakerStage } from './ActiveSpeakerStage';
 import { AiExplainButton } from './AiExplainButton';
 import {
   AiRubricGradeCard,
@@ -144,8 +153,15 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
 
   // Audio playback state
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [isLoadingAudio, setIsLoadingAudio] = useState(false);
   const [activeAudioCueIdx, setActiveAudioCueIdx] = useState<number>(-1);
-  const cancelAudioRef = useRef<(() => void) | null>(null);
+  const [activeSpeakerRole, setActiveSpeakerRole] = useState<SpeakerRole | null>(null);
+  const [audioSource, setAudioSource] = useState<DialogueAudioSource | null>(null);
+  const [fallbackReason, setFallbackReason] = useState<string | null>(null);
+  const playbackHandleRef = useRef<HybridDialoguePlaybackHandle | null>(null);
+
+  const voiceEngine = state.settings.listeningVoiceEngine ?? 'neural-free';
+  const prefetchEnabled = state.settings.listeningPrefetchNext !== false;
 
   const currentSection: ExamSectionSpec | undefined = examPackage.sections[sectionIdx];
   const currentQuestion: ExamPackageQuestion | undefined = currentSection?.questions[questionIdx];
@@ -163,13 +179,16 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
     : undefined;
 
   const stopActiveAudio = useCallback(() => {
-    if (cancelAudioRef.current) {
-      cancelAudioRef.current();
-      cancelAudioRef.current = null;
+    if (playbackHandleRef.current) {
+      playbackHandleRef.current.cancel();
+      playbackHandleRef.current = null;
     }
+    stopHybridDialogue();
     stopSpeech();
     setIsPlayingAudio(false);
+    setIsLoadingAudio(false);
     setActiveAudioCueIdx(-1);
+    setActiveSpeakerRole(null);
   }, []);
 
   // Cleanup audio on unmount
@@ -178,6 +197,54 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
       stopActiveAudio();
     };
   }, [stopActiveAudio]);
+
+  // Reset source badge when stimulus changes & prefetch next distinct listening stimulus
+  useEffect(() => {
+    setAudioSource(null);
+    setFallbackReason(null);
+    if (phase !== 'active' || isPaused || !currentSection || !prefetchEnabled || voiceEngine === 'browser') {
+      return;
+    }
+    const currentStimId = currentQuestion?.stimulusId;
+    const fallbackLocale =
+      examPackage.language === 'ja'
+        ? 'ja-JP'
+        : examPackage.language === 'ar'
+        ? 'ar-SA'
+        : defaultEnLocale;
+
+    for (let i = questionIdx + 1; i < currentSection.questions.length; i++) {
+      const nextQ = currentSection.questions[i];
+      if (!nextQ.stimulusId || nextQ.stimulusId === currentStimId) continue;
+      const nextStim = stimulusMap.get(nextQ.stimulusId);
+      if (nextStim?.audioLines?.length) {
+        const { cues, resolvedLocale, effectiveRate } = buildExamDialogueCues(
+          nextStim,
+          examPackage.variantId,
+          nextQ.subTypeId,
+          fallbackLocale
+        );
+        prefetchHybridDialogue(cues, {
+          defaultLang: resolvedLocale,
+          rate: effectiveRate,
+          engine: voiceEngine,
+        });
+        break;
+      }
+    }
+  }, [
+    currentQuestion?.stimulusId,
+    currentSection,
+    defaultEnLocale,
+    examPackage.language,
+    examPackage.variantId,
+    isPaused,
+    phase,
+    prefetchEnabled,
+    questionIdx,
+    stimulusMap,
+    voiceEngine,
+  ]);
 
   // Persist draft helper
   const persistDraftNow = useCallback(
@@ -467,7 +534,11 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
 
   // Pause & Resume handlers
   const handlePause = () => {
-    stopActiveAudio();
+    if (playbackHandleRef.current && isPlayingAudio) {
+      playbackHandleRef.current.pause();
+    } else {
+      stopActiveAudio();
+    }
     const now = Date.now();
     const nextPauseCount = pauseCount + 1;
     setIsPaused(true);
@@ -483,6 +554,9 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
   const handleResume = () => {
     setIsPaused(false);
     setPausedAt(null);
+    if (playbackHandleRef.current && isPlayingAudio) {
+      playbackHandleRef.current.resume();
+    }
     persistDraftNow({
       isPaused: false,
       pausedAt: null,
@@ -574,7 +648,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
     if (isPaused) return;
     const used = audioPlayCounts[stimulus.id] ?? 0;
     if (maxPlays > 0 && used >= maxPlays) return;
-    if (isPlayingAudio) return;
+    if (isPlayingAudio || isLoadingAudio) return;
 
     const lines = stimulus.audioLines ?? [];
     if (lines.length === 0) return;
@@ -595,14 +669,26 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
 
     setIsPlayingAudio(true);
     setActiveAudioCueIdx(0);
-    const cancel = playMultiLangDialogue(cues, {
+    setFallbackReason(null);
+    playbackHandleRef.current = playHybridDialogue(cues, {
       defaultLang: resolvedLocale,
       rate: effectiveRate,
-      onCueStart: (_cueId, idx) => setActiveAudioCueIdx(idx),
+      engine: voiceEngine,
+      onLoadingChange: setIsLoadingAudio,
+      onSourceResolved: (source, reason) => {
+        setAudioSource(source);
+        setFallbackReason(reason ?? null);
+      },
+      onCueStart: (_cueId, idx, role) => {
+        setActiveAudioCueIdx(idx);
+        setActiveSpeakerRole(role);
+      },
       onComplete: () => {
         setIsPlayingAudio(false);
+        setIsLoadingAudio(false);
         setActiveAudioCueIdx(-1);
-        cancelAudioRef.current = null;
+        setActiveSpeakerRole(null);
+        playbackHandleRef.current = null;
         setAudioPlayCounts((prev) => {
           const next = { ...prev, [stimulus.id]: (prev[stimulus.id] ?? 0) + 1 };
           persistDraftNow({ audioPlayCounts: next });
@@ -611,11 +697,12 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
       },
       onError: () => {
         setIsPlayingAudio(false);
+        setIsLoadingAudio(false);
         setActiveAudioCueIdx(-1);
-        cancelAudioRef.current = null;
+        setActiveSpeakerRole(null);
+        playbackHandleRef.current = null;
       },
     });
-    cancelAudioRef.current = cancel;
   };
 
   const renderArabicSafe = (text: string) => {
@@ -1858,7 +1945,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
-                    disabled={isAudioLocked || isPlayingAudio}
+                    disabled={isAudioLocked || isPlayingAudio || isLoadingAudio}
                     onClick={() =>
                       handlePlayStrictAudio(
                         currentStimulus,
@@ -1866,10 +1953,10 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                         currentQuestion.subTypeId
                       )
                     }
-                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl text-xs font-bold transition-colors ${
+                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold transition-colors ${
                       isAudioLocked
                         ? 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed'
-                        : isPlayingAudio
+                        : isPlayingAudio || isLoadingAudio
                         ? 'bg-sky-700 text-white cursor-wait'
                         : 'bg-sky-600 hover:bg-sky-700 text-white cursor-pointer'
                     }`}
@@ -1879,10 +1966,15 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                         <Lock className="w-3.5 h-3.5" />
                         Audio Terkunci ({effectiveMaxAudioPlays}× Selesai)
                       </>
+                    ) : isLoadingAudio ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        Menyiapkan Audio Multi-Pembicara...
+                      </>
                     ) : isPlayingAudio ? (
                       <>
                         <Volume2 className="w-3.5 h-3.5" />
-                        Memutar Rekaman... ({activeAudioCueIdx + 1}/{currentStimulus.audioLines?.length ?? 1})
+                        Memutar Rekaman... ({Math.max(1, activeAudioCueIdx + 1)}/{currentStimulus.audioLines?.length ?? 1})
                       </>
                     ) : (
                       <>
@@ -1891,22 +1983,37 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                       </>
                     )}
                   </button>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-                    <span className="font-semibold text-slate-700 dark:text-slate-300">
-                      {currentStimulus.audioAccentLabel ??
-                        formatAccentBadge(
-                          currentStimulus.audioLocale ??
-                            getExamListeningAudioProfile(examPackage.variantId, currentQuestion.subTypeId).defaultLocale
-                        )}{' '}
-                      ·{' '}
-                      {currentStimulus.audioSpeedLabel ??
-                        getExamListeningAudioProfile(examPackage.variantId, currentQuestion.subTypeId).speedLabel}
-                    </span>
-                    <span className="block sm:inline sm:ml-2">
-                      Transkrip disembunyikan selama ujian proctored.
-                    </span>
-                  </div>
                 </div>
+
+                <ActiveSpeakerStage
+                  roles={
+                    buildExamDialogueCues(
+                      currentStimulus,
+                      examPackage.variantId,
+                      currentQuestion.subTypeId,
+                      examPackage.language === 'ja'
+                        ? 'ja-JP'
+                        : examPackage.language === 'ar'
+                        ? 'ar-SA'
+                        : defaultEnLocale
+                    ).cues.map((c) => c.role)
+                  }
+                  activeRole={activeSpeakerRole}
+                  isLoading={isLoadingAudio}
+                  isPlaying={isPlayingAudio && !isPaused}
+                  audioSource={audioSource}
+                  fallbackReason={fallbackReason}
+                  metaDetail={`${
+                    currentStimulus.audioAccentLabel ??
+                    formatAccentBadge(
+                      currentStimulus.audioLocale ??
+                        getExamListeningAudioProfile(examPackage.variantId, currentQuestion.subTypeId).defaultLocale
+                    )
+                  } · ${
+                    currentStimulus.audioSpeedLabel ??
+                    getExamListeningAudioProfile(examPackage.variantId, currentQuestion.subTypeId).speedLabel
+                  } · Transkrip disembunyikan selama ujian`}
+                />
               </div>
             )}
 

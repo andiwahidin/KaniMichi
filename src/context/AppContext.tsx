@@ -73,6 +73,8 @@ import {
   rescheduleStateForSrsMode,
   resolveSrsMode,
 } from '../utils/srs';
+import { setBrowserVoiceOverrides } from '../utils/audio';
+import { setHybridListeningPreferences } from '../utils/hybridDialoguePlayer';
 
 const STORAGE_KEY = 'kanimichi_srs_state_v2';
 
@@ -675,6 +677,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       root.classList.remove('dark');
     }
   }, [state?.settings.darkMode]);
+
+  // Sync listening multi-speaker preferences and manual browser voice overrides
+  useEffect(() => {
+    if (!state) return;
+    setHybridListeningPreferences({
+      engine: state.settings.listeningVoiceEngine ?? 'neural-free',
+      prefetchNext: state.settings.listeningPrefetchNext !== false,
+    });
+    setBrowserVoiceOverrides(state.settings.browserVoiceOverrides);
+  }, [
+    state?.settings.listeningVoiceEngine,
+    state?.settings.listeningPrefetchNext,
+    state?.settings.browserVoiceOverrides,
+  ]);
 
   // Refresh clock every 30s so scheduled reviews arrive automatically
   useEffect(() => {

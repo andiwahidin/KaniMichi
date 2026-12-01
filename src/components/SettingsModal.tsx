@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   X,
   Download,
@@ -14,10 +14,28 @@ import {
   ShieldCheck,
   User as UserIcon,
   Zap,
+  Headphones,
+  Volume2,
+  Square,
+  Loader2,
+  KeyRound,
+  Plus,
+  Trash2,
+  Star,
+  Power,
+  Database,
+  ChevronDown,
+  ChevronUp,
+  Sliders,
 } from 'lucide-react';
 import { getLevelMeta, LEVEL_TIERS, MAX_LEVEL } from '../data/curriculum';
 import { useApp } from '../context/AppContext';
-import { SrsMode } from '../types/curriculum';
+import {
+  AiAccountStatus,
+  BrowserVoiceOverrides,
+  ListeningVoiceEngine,
+  SrsMode,
+} from '../types/curriculum';
 import {
   formatIntervalShort,
   getSrsPolicy,
@@ -25,6 +43,27 @@ import {
   SRS_MODE_POLICIES,
   SRS_STAGE_NAMES,
 } from '../utils/srs';
+import {
+  buildTwoSpeakerSampleCues,
+  formatAudioSourceLabel,
+  playHybridDialogue,
+  stopHybridDialogue,
+  type DialogueAudioSource,
+  type HybridDialoguePlaybackHandle,
+} from '../utils/hybridDialoguePlayer';
+import {
+  addAiAccountKey,
+  fetchAiAccountStatus,
+  manageAiAccountKey,
+  unlinkAiAccountKeys,
+} from '../lib/aiTutor';
+import {
+  clearDialogueCache,
+  formatBytesShort,
+  getDialogueCacheStats,
+  type DialogueCacheStats,
+} from '../utils/dialogueAudioCache';
+import { getAvailableBrowserVoicesForLang } from '../utils/audio';
 import { OfflineDownloadManager } from './OfflineDownloadManager';
 
 export const SettingsModal: React.FC = () => {
@@ -58,7 +97,278 @@ export const SettingsModal: React.FC = () => {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState<'fresh' | 'starter' | null>(null);
 
+  // Listening Multi-Speaker Neural Audio Preview State
+  const [testLang, setTestLang] = useState<'ja' | 'en' | 'ar'>('en');
+  const [isTestingAudio, setIsTestingAudio] = useState(false);
+  const [isLoadingTestAudio, setIsLoadingTestAudio] = useState(false);
+  const [testAudioSource, setTestAudioSource] = useState<DialogueAudioSource | null>(null);
+  const [testAudioError, setTestAudioError] = useState<string | null>(null);
+  const [testActiveSpeaker, setTestActiveSpeaker] = useState<string | null>(null);
+  const testHandleRef = useRef<HybridDialoguePlaybackHandle | null>(null);
+
+  // Local IndexedDB Dialogue Audio Cache State
+  const [cacheStats, setCacheStats] = useState<DialogueCacheStats>({
+    count: 0,
+    totalBytes: 0,
+    geminiCount: 0,
+    neuralCount: 0,
+  });
+  const [clearingCache, setClearingCache] = useState(false);
+
+  // Manual Offline Browser Voice Overrides State
+  const [showVoiceOverrides, setShowVoiceOverrides] = useState(false);
+  const [overrideLangTab, setOverrideLangTab] = useState<'en' | 'ja' | 'ar'>('en');
+  const [browserVoices, setBrowserVoices] = useState<
+    Record<'en' | 'ja' | 'ar', SpeechSynthesisVoice[]>
+  >({
+    en: [],
+    ja: [],
+    ar: [],
+  });
+
+  // Multi-API-Key Gemini Pool State (Admin & Regular Users)
+  const [aiStatus, setAiStatus] = useState<AiAccountStatus | null>(null);
+  const [loadingAiStatus, setLoadingAiStatus] = useState(false);
+  const [showAddKeyForm, setShowAddKeyForm] = useState(false);
+  const [newKeyLabel, setNewKeyLabel] = useState('');
+  const [newKeyValue, setNewKeyValue] = useState('');
+  const [savingKey, setSavingKey] = useState(false);
+  const [busyKeyId, setBusyKeyId] = useState<string | null>(null);
+  const [keyError, setKeyError] = useState<string | null>(null);
+
+  const refreshCacheStats = useCallback(async () => {
+    const stats = await getDialogueCacheStats();
+    setCacheStats(stats);
+  }, []);
+
+  const refreshAiPoolStatus = useCallback(async () => {
+    if (!isSupabaseEnabled || !cloudUser) {
+      setAiStatus(null);
+      return;
+    }
+    setLoadingAiStatus(true);
+    try {
+      const status = await fetchAiAccountStatus();
+      setAiStatus(status);
+      setKeyError(null);
+    } catch {
+      // Keep quiet if backend/edge not configured yet
+    } finally {
+      setLoadingAiStatus(false);
+    }
+  }, [isSupabaseEnabled, cloudUser]);
+
+  useEffect(() => {
+    if (!settingsOpen) {
+      if (testHandleRef.current) {
+        testHandleRef.current.cancel();
+        testHandleRef.current = null;
+      }
+      setIsTestingAudio(false);
+      setIsLoadingTestAudio(false);
+      setTestActiveSpeaker(null);
+      setTestAudioError(null);
+      return;
+    }
+
+    void refreshCacheStats();
+    void refreshAiPoolStatus();
+
+    const loadVoices = () => {
+      setBrowserVoices({
+        en: getAvailableBrowserVoicesForLang('en'),
+        ja: getAvailableBrowserVoicesForLang('ja'),
+        ar: getAvailableBrowserVoicesForLang('ar'),
+      });
+    };
+    loadVoices();
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
+      return () => {
+        window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
+      };
+    }
+  }, [settingsOpen, refreshCacheStats, refreshAiPoolStatus]);
+
   if (!settingsOpen) return null;
+
+  const voiceEngine: ListeningVoiceEngine = state.settings.listeningVoiceEngine ?? 'neural-free';
+  const prefetchEnabled = state.settings.listeningPrefetchNext !== false;
+  const voiceOverrides: BrowserVoiceOverrides = state.settings.browserVoiceOverrides ?? {};
+  const keyPool = aiStatus?.keys ?? [];
+  const activeKeyCount = aiStatus?.activeKeyCount ?? 0;
+
+  const handleAddApiKey = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanedKey = newKeyValue.trim();
+    if (!cleanedKey) {
+      setKeyError('Masukkan Gemini API key yang valid (dimulai dengan AIza...).');
+      return;
+    }
+    setSavingKey(true);
+    setKeyError(null);
+    try {
+      const res = await addAiAccountKey({
+        apiKey: cleanedKey,
+        keyLabel: newKeyLabel.trim() || undefined,
+      });
+      setAiStatus((prev) =>
+        prev
+          ? {
+              ...prev,
+              isLinked: res.isLinked,
+              keyLabel: res.keyLabel,
+              activeKeyCount: res.activeKeyCount,
+              keys: res.keys,
+            }
+          : prev
+      );
+      setNewKeyLabel('');
+      setNewKeyValue('');
+      setShowAddKeyForm(false);
+      notify(`API key berhasil terverifikasi & ditambahkan (${res.activeKeyCount} kunci aktif).`);
+    } catch (err) {
+      setKeyError(err instanceof Error ? err.message : 'Gagal memverifikasi API key.');
+    } finally {
+      setSavingKey(false);
+    }
+  };
+
+  const handleManageApiKey = async (
+    keyId: string,
+    operation: 'set-primary' | 'toggle-enabled' | 'remove'
+  ) => {
+    setBusyKeyId(keyId);
+    setKeyError(null);
+    try {
+      const res = await manageAiAccountKey({ keyId, operation });
+      setAiStatus((prev) =>
+        prev
+          ? {
+              ...prev,
+              isLinked: res.isLinked,
+              keyLabel: res.keyLabel,
+              activeKeyCount: res.activeKeyCount,
+              keys: res.keys,
+            }
+          : prev
+      );
+      notify(
+        operation === 'set-primary'
+          ? 'Kunci utama Gemini diperbarui.'
+          : operation === 'toggle-enabled'
+          ? 'Status aktif kunci diperbarui.'
+          : 'API key berhasil dihapus dari pool.'
+      );
+    } catch (err) {
+      setKeyError(err instanceof Error ? err.message : 'Gagal memperbarui pool kunci.');
+    } finally {
+      setBusyKeyId(null);
+    }
+  };
+
+  const handleUnlinkAllKeys = async () => {
+    setBusyKeyId('__all__');
+    setKeyError(null);
+    try {
+      const res = await unlinkAiAccountKeys();
+      setAiStatus((prev) =>
+        prev
+          ? {
+              ...prev,
+              isLinked: res.isLinked,
+              keyLabel: res.keyLabel,
+              activeKeyCount: res.activeKeyCount,
+              keys: res.keys,
+            }
+          : prev
+      );
+      notify('Seluruh API key Gemini pada akun ini telah diputuskan.');
+    } catch (err) {
+      setKeyError(err instanceof Error ? err.message : 'Gagal memutus semua kunci.');
+    } finally {
+      setBusyKeyId(null);
+    }
+  };
+
+  const handleClearAudioCache = async () => {
+    setClearingCache(true);
+    try {
+      await clearDialogueCache();
+      await refreshCacheStats();
+      notify('Cache audio Listening lokal berhasil dibersihkan.');
+    } finally {
+      setClearingCache(false);
+    }
+  };
+
+  const handleVoiceOverrideChange = (
+    lang: 'en' | 'ja' | 'ar',
+    slot: 'female' | 'male' | 'narrator',
+    value: string
+  ) => {
+    const nextLangOverrides = { ...(voiceOverrides[lang] ?? {}) };
+    if (value) {
+      nextLangOverrides[slot] = value;
+    } else {
+      delete nextLangOverrides[slot];
+    }
+    updateSettings({
+      browserVoiceOverrides: {
+        ...voiceOverrides,
+        [lang]: nextLangOverrides,
+      },
+    });
+  };
+
+  const handleTestTwoSpeakers = () => {
+    if (isTestingAudio || isLoadingTestAudio) {
+      testHandleRef.current?.cancel();
+      testHandleRef.current = null;
+      stopHybridDialogue();
+      setIsTestingAudio(false);
+      setIsLoadingTestAudio(false);
+      setTestActiveSpeaker(null);
+      return;
+    }
+
+    const { cues, defaultLang } = buildTwoSpeakerSampleCues(
+      testLang,
+      state.settings.englishAccent ?? 'en-US'
+    );
+    setIsTestingAudio(true);
+    setTestAudioSource(null);
+    setTestAudioError(null);
+    setTestActiveSpeaker(null);
+
+    testHandleRef.current = playHybridDialogue(cues, {
+      defaultLang,
+      rate: 0.96,
+      engine: voiceEngine,
+      onLoadingChange: (loading) => setIsLoadingTestAudio(loading),
+      onSourceResolved: (src, errMsg) => {
+        setTestAudioSource(src);
+        setTestAudioError(errMsg ?? null);
+        void refreshCacheStats();
+      },
+      onCueStart: (_id, _idx, role) => {
+        setTestActiveSpeaker(role === 'female' ? 'Pembicara Wanita' : 'Pembicara Pria');
+      },
+      onComplete: () => {
+        testHandleRef.current = null;
+        setIsTestingAudio(false);
+        setIsLoadingTestAudio(false);
+        setTestActiveSpeaker(null);
+        void refreshCacheStats();
+      },
+      onError: () => {
+        testHandleRef.current = null;
+        setIsTestingAudio(false);
+        setIsLoadingTestAudio(false);
+        setTestActiveSpeaker(null);
+      },
+    });
+  };
 
   const notify = (msg: string) => {
     setFeedback(msg);
@@ -247,6 +557,218 @@ export const SettingsModal: React.FC = () => {
               </div>
             )}
           </section>
+
+          {/* Multi-API-Key Gemini Failover Pool (Admin & Regular Users) */}
+          {isSupabaseEnabled && cloudUser && (
+            <section className="border-t border-slate-200 dark:border-slate-800 pt-5 space-y-3.5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <KeyRound className="w-4 h-4 text-[#0284C7]" />
+                    <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                      Pool Multi-API-Key Gemini (Failover Otomatis)
+                    </h3>
+                  </div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                    Tambahkan hingga 10 Gemini API key terenkripsi (AES-256) pada akun {isAdmin ? 'Admin' : 'Anda'}. Jika satu kunci mencapai batas kuota (HTTP 429), sistem otomatis berpindah ke kunci aktif berikutnya di seluruh fitur AI &amp; Listening Studio.
+                  </p>
+                </div>
+                {loadingAiStatus && (
+                  <Loader2 className="w-4 h-4 animate-spin text-slate-400 shrink-0 mt-0.5" />
+                )}
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="text-slate-600 dark:text-slate-300 font-mono-num tabular-nums">
+                    <strong className="text-slate-900 dark:text-white">{activeKeyCount}</strong> kunci aktif ·{' '}
+                    {keyPool.length}/10 slot terisi
+                    {isAdmin && aiStatus && (
+                      <>
+                        {' '}· Drive:{' '}
+                        <span
+                          className={
+                            aiStatus.driveCacheConfigured
+                              ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                              : 'text-amber-600 dark:text-amber-400 font-semibold'
+                          }
+                        >
+                          {aiStatus.driveCacheConfigured ? 'Terhubung' : 'Belum diatur'}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {keyPool.length < 10 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowAddKeyForm((v) => !v);
+                          setKeyError(null);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] text-xs font-semibold rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        Tambah Kunci
+                      </button>
+                    )}
+                    {keyPool.length > 0 && (
+                      <button
+                        type="button"
+                        disabled={busyKeyId === '__all__'}
+                        onClick={() => void handleUnlinkAllKeys()}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] text-xs font-semibold rounded-lg border border-rose-300 dark:border-rose-900 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-50 cursor-pointer"
+                      >
+                        Putuskan Semua
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {keyError && (
+                  <div className="text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 rounded-lg px-3 py-2">
+                    {keyError}
+                  </div>
+                )}
+
+                {showAddKeyForm && (
+                  <form
+                    onSubmit={(e) => void handleAddApiKey(e)}
+                    className="p-3 rounded-lg bg-white dark:bg-[#161A22] border border-slate-200 dark:border-slate-700 space-y-2.5"
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <input
+                        type="text"
+                        value={newKeyLabel}
+                        onChange={(e) => setNewKeyLabel(e.target.value)}
+                        placeholder="Label kunci (mis. Pro Utama / Cadangan 1)"
+                        maxLength={40}
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0F1115] text-slate-900 dark:text-white"
+                      />
+                      <input
+                        type="password"
+                        value={newKeyValue}
+                        onChange={(e) => setNewKeyValue(e.target.value)}
+                        placeholder="Tempel Gemini API Key (AIza...)"
+                        autoComplete="off"
+                        className="w-full px-3 py-2 text-xs font-mono-num rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0F1115] text-slate-900 dark:text-white"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Kunci dienkripsi server-side sebelum disimpan.
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowAddKeyForm(false);
+                            setKeyError(null);
+                          }}
+                          className="px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                        >
+                          Batal
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={savingKey || !newKeyValue.trim()}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 disabled:opacity-50 cursor-pointer"
+                        >
+                          {savingKey && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                          {savingKey ? 'Memverifikasi...' : 'Simpan & Uji Kunci'}
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                )}
+
+                {keyPool.length === 0 ? (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Belum ada kunci pribadi tertaut. Tambahkan 1 atau lebih Gemini API key agar Tutor AI, Writing/Speaking, dan suara Gemini Studio tetap berjalan tanpa henti walau satu kuota habis.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-slate-200/80 dark:divide-slate-800 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A22]">
+                    {keyPool.map((k) => {
+                      const inCooldown =
+                        typeof k.coolingDownUntil === 'number' && k.coolingDownUntil > Date.now();
+                      const cooldownSecs = inCooldown
+                        ? Math.max(1, Math.ceil((k.coolingDownUntil! - Date.now()) / 1000))
+                        : 0;
+                      const isBusy = busyKeyId === k.id;
+                      return (
+                        <div
+                          key={k.id}
+                          className="px-3 py-2.5 flex flex-wrap items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-white">
+                              <span className="truncate">{k.label}</span>
+                              {k.isPrimary && (
+                                <span className="text-[11px] font-semibold text-[#0284C7] dark:text-sky-400">
+                                  · Utama
+                                </span>
+                              )}
+                              {!k.enabled && (
+                                <span className="text-[11px] font-medium text-slate-400">
+                                  · Jeda
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-[11px] font-mono-num tabular-nums text-slate-500 dark:text-slate-400">
+                              {k.maskedKey}
+                              {inCooldown && (
+                                <span className="text-amber-600 dark:text-amber-400">
+                                  {' '}· Cooldown 429 ({cooldownSecs} dtk)
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-1 shrink-0">
+                            {!k.isPrimary && k.enabled && (
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => void handleManageApiKey(k.id, 'set-primary')}
+                                title="Jadikan Kunci Utama"
+                                className="inline-flex items-center gap-1 px-2 py-1 min-h-[30px] text-[11px] font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
+                              >
+                                <Star className="w-3 h-3" />
+                                Utama
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => void handleManageApiKey(k.id, 'toggle-enabled')}
+                              title={k.enabled ? 'Jedakan kunci' : 'Aktifkan kembali'}
+                              className={`inline-flex items-center gap-1 px-2 py-1 min-h-[30px] text-[11px] font-medium rounded-md border disabled:opacity-50 cursor-pointer ${
+                                k.enabled
+                                  ? 'border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
+                                  : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
+                              }`}
+                            >
+                              <Power className="w-3 h-3" />
+                              {k.enabled ? 'Aktif' : 'Nonaktif'}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => void handleManageApiKey(k.id, 'remove')}
+                              aria-label={`Hapus kunci ${k.label}`}
+                              className="p-1.5 min-h-[30px] rounded-md text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-50 cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
 
           {/* SRS Pace & Unlock Policy */}
           <section className="border-t border-slate-200 dark:border-slate-800 pt-5 space-y-4">
@@ -478,6 +1000,259 @@ export const SettingsModal: React.FC = () => {
               >
                 {state.settings.arabicShowHarakat !== false ? 'Harakat Penuh' : 'Teks Gundul'}
               </button>
+            </div>
+
+            {/* Multi-Speaker Hybrid Listening Voice */}
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <Headphones className="w-4 h-4 text-[#0284C7] shrink-0" />
+                  <h4 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                    Suara Listening Multi-Pembicara (Hemat Token)
+                  </h4>
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Leksika otomatis memeriksa cache perangkat dan arsip Google Drive terlebih dahulu (0 token) sebelum menyintesis suara baru. Audio yang sudah diputar tersimpan lokal agar pemutaran ulang instan dan hemat kuota.
+                </p>
+              </div>
+
+              {/* 3-Way Listening Engine Selector */}
+              <div className="space-y-2">
+                <div className="grid grid-cols-3 gap-1 p-1 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg">
+                  {(
+                    [
+                      { id: 'neural-free', label: 'Neural (0 Token)' },
+                      { id: 'browser', label: 'Browser Offline' },
+                      { id: 'gemini-ai', label: 'Gemini AI Studio' },
+                    ] as const
+                  ).map((opt) => {
+                    const active = voiceEngine === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => updateSettings({ listeningVoiceEngine: opt.id })}
+                        className={`min-h-[36px] px-2 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                          active
+                            ? 'bg-[#0284C7] text-white shadow-sm'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  {voiceEngine === 'neural-free'
+                    ? 'Disarankan: memakai arsip Gemini Google Drive jika tersedia, atau suara Neural multi-pembicara gratis (0 token Gemini).'
+                    : voiceEngine === 'browser'
+                    ? 'Sepenuhnya offline memakai suara bawaan perangkat (0 kuota internet, 0 token Gemini).'
+                    : 'Memakai arsip lokal/Drive jika sudah ada, atau menyintesis dialog 2 pembicara kualitas studio via Pool Multi-API-Key Gemini Anda.'}
+                </p>
+              </div>
+
+              {/* Prefetch Next Question Toggle */}
+              <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                <div>
+                  <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                    Siapkan Audio Soal Berikutnya Otomatis
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Prefetch soal berikutnya di latar belakang dan simpan di cache lokal agar jeda minimal
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => updateSettings({ listeningPrefetchNext: !prefetchEnabled })}
+                  className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    prefetchEnabled
+                      ? 'bg-[#0284C7] text-white'
+                      : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                  }`}
+                >
+                  {prefetchEnabled ? 'Aktif' : 'Nonaktif'}
+                </button>
+              </div>
+
+              {/* Local IndexedDB Audio Cache Stats & Clear */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+                  <Database className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span className="font-mono-num tabular-nums">
+                    Cache Lokal: <strong className="text-slate-900 dark:text-white">{cacheStats.count}</strong> klip ·{' '}
+                    {formatBytesShort(cacheStats.totalBytes)}
+                    {cacheStats.geminiCount > 0 && ` (${cacheStats.geminiCount} Studio)`}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  disabled={clearingCache || cacheStats.count === 0}
+                  onClick={() => void handleClearAudioCache()}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] text-[11px] font-semibold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-45 cursor-pointer"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  {clearingCache ? 'Membersihkan...' : 'Bersihkan Cache'}
+                </button>
+              </div>
+
+              {/* Collapsible Manual Browser Voice Overrides (Offline Fallback) */}
+              <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowVoiceOverrides((v) => !v)}
+                  className="w-full flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <Sliders className="w-3.5 h-3.5 text-slate-400" />
+                    Pilihan Suara Perangkat (Fallback Offline)
+                  </span>
+                  {showVoiceOverrides ? (
+                    <ChevronUp className="w-4 h-4 text-slate-400" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-slate-400" />
+                  )}
+                </button>
+
+                {showVoiceOverrides && (
+                  <div className="p-3 rounded-lg bg-white dark:bg-[#161A22] border border-slate-200 dark:border-slate-800 space-y-3">
+                    <div className="flex items-center gap-1">
+                      {(
+                        [
+                          { id: 'en', label: 'Inggris' },
+                          { id: 'ja', label: 'Jepang' },
+                          { id: 'ar', label: 'Arab' },
+                        ] as const
+                      ).map((l) => (
+                        <button
+                          key={l.id}
+                          type="button"
+                          onClick={() => setOverrideLangTab(l.id)}
+                          className={`px-2.5 py-1 text-xs font-semibold rounded-md cursor-pointer ${
+                            overrideLangTab === l.id
+                              ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          }`}
+                        >
+                          {l.label} ({browserVoices[l.id].length})
+                        </button>
+                      ))}
+                    </div>
+
+                    {browserVoices[overrideLangTab].length === 0 ? (
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Browser ini belum mendeteksi paket suara lokal untuk bahasa tersebut. Anda tetap bisa memakai mode Neural (0 Token) atau Gemini Studio saat online.
+                      </p>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        {(
+                          [
+                            { slot: 'female', label: 'Suara Wanita' },
+                            { slot: 'male', label: 'Suara Pria' },
+                            { slot: 'narrator', label: 'Narator' },
+                          ] as const
+                        ).map((roleItem) => {
+                          const selectedVal = voiceOverrides[overrideLangTab]?.[roleItem.slot] ?? '';
+                          return (
+                            <label key={roleItem.slot} className="block space-y-1">
+                              <span className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                                {roleItem.label}
+                              </span>
+                              <select
+                                value={selectedVal}
+                                onChange={(e) =>
+                                  handleVoiceOverrideChange(
+                                    overrideLangTab,
+                                    roleItem.slot,
+                                    e.target.value
+                                  )
+                                }
+                                className="w-full px-2 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0F1115] text-slate-900 dark:text-white truncate"
+                              >
+                                <option value="">Otomatis (Disarankan)</option>
+                                {browserVoices[overrideLangTab].map((v) => (
+                                  <option key={v.voiceURI} value={v.voiceURI}>
+                                    {v.name} ({v.lang})
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* 2-Speaker Live Voice Preview */}
+              <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-1 p-0.5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg">
+                    {(
+                      [
+                        { id: 'en', label: 'Inggris' },
+                        { id: 'ja', label: 'Jepang' },
+                        { id: 'ar', label: 'Arab' },
+                      ] as const
+                    ).map((l) => (
+                      <button
+                        key={l.id}
+                        type="button"
+                        onClick={() => setTestLang(l.id)}
+                        className={`px-2.5 py-1 text-xs font-semibold rounded-md cursor-pointer transition-colors ${
+                          testLang === l.id
+                            ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                            : 'text-slate-600 dark:text-slate-400'
+                        }`}
+                      >
+                        {l.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleTestTwoSpeakers}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+                      isTestingAudio
+                        ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                        : 'bg-[#0284C7] hover:bg-[#0369A1] text-white'
+                    }`}
+                  >
+                    {isLoadingTestAudio ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : isTestingAudio ? (
+                      <Square className="w-3.5 h-3.5" />
+                    ) : (
+                      <Volume2 className="w-3.5 h-3.5" />
+                    )}
+                    {isLoadingTestAudio
+                      ? 'Menyiapkan...'
+                      : isTestingAudio
+                      ? 'Hentikan Uji'
+                      : 'Uji Dialog 2 Pembicara'}
+                  </button>
+                </div>
+
+                {(testActiveSpeaker || testAudioSource) && (
+                  <div className="text-[11px] text-slate-600 dark:text-slate-300 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    {testActiveSpeaker && (
+                      <span className="font-semibold text-[#0284C7] dark:text-sky-300">
+                        Aktif: {testActiveSpeaker}
+                      </span>
+                    )}
+                    {testActiveSpeaker && testAudioSource && <span aria-hidden="true">·</span>}
+                    {testAudioSource && <span>{formatAudioSourceLabel(testAudioSource)}</span>}
+                  </div>
+                )}
+
+                {testAudioError && (
+                  <p className="text-[11px] text-amber-700 dark:text-amber-300">
+                    {testAudioError}
+                  </p>
+                )}
+              </div>
             </div>
 
             <OfflineDownloadManager />

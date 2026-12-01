@@ -1,5 +1,5 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
-import type { CurriculumItem } from '../types/curriculum';
+import type { BrowserVoiceOverrides, CurriculumItem } from '../types/curriculum';
 import type { SpeakerRole } from '../types/listening';
 import { stripFuriganaMarkup } from '../data/reading';
 
@@ -438,17 +438,19 @@ export function speakVerifiedItem(
 }
 
 const FEMALE_VOICE_HINTS = [
-  'female', 'woman', 'kyoko', 'haruka', 'nanami', 'sayaka', 'ayumi', 'o-ren', 'mizuki', 'mayu', 'shiori',
-  'samantha', 'karen', 'moira', 'serena', 'martha', 'victoria', 'allison', 'ava', 'susan', 'tessa',
-  'aria', 'jenny', 'sonia', 'libby', 'natasha', 'clara', 'zira', 'hazel', 'catherine', 'linda',
-  'laila', 'zariyah', 'salma', 'mariam', 'rana', 'amira', 'fatima', 'hoda',
+  'female', 'woman', 'kyoko', 'haruka', 'nanami', 'sayaka', 'ayumi', 'o-ren', 'mizuki', 'mayu', 'shiori', 'aoi',
+  'samantha', 'karen', 'moira', 'serena', 'martha', 'victoria', 'allison', 'ava', 'susan', 'tessa', 'fiona',
+  'aria', 'jenny', 'sonia', 'libby', 'natasha', 'clara', 'zira', 'hazel', 'catherine', 'linda', 'emma', 'michelle',
+  'ana', 'steffan-f', 'maisie', 'freya', 'sara', 'chloe', 'emily',
+  'laila', 'zariyah', 'salma', 'mariam', 'rana', 'amira', 'fatima', 'hoda', 'amina', 'nour', 'layla',
 ];
 
 const MALE_VOICE_HINTS = [
-  'male', 'man', 'otoya', 'ichiro', 'keita', 'daichi', 'naoki', 'takumi', 'hattori',
-  'daniel', 'alex', 'arthur', 'oliver', 'gordon', 'fred', 'tom', 'lee', 'aaron', 'nicky',
-  'guy', 'ryan', 'william', 'liam', 'david', 'george', 'mark', 'james', 'richard',
-  'maged', 'tarik', 'hamed', 'shakir', 'naayf', 'bassel', 'hamdan',
+  'male', 'man', 'otoya', 'ichiro', 'keita', 'daichi', 'naoki', 'takumi', 'hattori', 'kenji',
+  'daniel', 'alex', 'arthur', 'oliver', 'gordon', 'fred', 'tom', 'lee', 'aaron', 'nicky', 'brian', 'andrew',
+  'guy', 'ryan', 'william', 'liam', 'david', 'george', 'mark', 'james', 'richard', 'christopher', 'thomas', 'eric',
+  'steffan', 'roger', 'davis', 'tony', 'jason', 'brandon', 'alfie', 'mitchell',
+  'maged', 'tarik', 'hamed', 'shakir', 'naayf', 'bassel', 'hamdan', 'omar', 'jamal', 'fahed', 'salman',
 ];
 
 function scoreVoiceQuality(v: SpeechSynthesisVoice, targetLocale?: string): number {
@@ -463,7 +465,7 @@ function scoreVoiceQuality(v: SpeechSynthesisVoice, targetLocale?: string): numb
   if (/natural|neural|online|premium|enhanced|siri/.test(name)) score += 35;
   else if (/google/.test(name)) score += 28;
   else if (/microsoft|apple|kyoko|otoya|samantha|daniel|karen|maged|laila/.test(name)) score += 20;
-  if (v.localService) score += 8;
+  if (v.localService) score += 4;
   if (/compact|espeak|festival|eloquence/.test(name)) score -= 25;
   return score;
 }
@@ -506,9 +508,51 @@ function pickJapaneseVoices(): SpeechSynthesisVoice[] {
   return jaVoices.sort((a, b) => scoreVoiceQuality(b, 'ja-JP') - scoreVoiceQuality(a, 'ja-JP'));
 }
 
+let activeBrowserVoiceOverrides: BrowserVoiceOverrides = {};
+
+export function setBrowserVoiceOverrides(overrides?: BrowserVoiceOverrides): void {
+  activeBrowserVoiceOverrides = overrides ? { ...overrides } : {};
+}
+
+export function getAvailableBrowserVoicesForLang(lang: 'ja' | 'en' | 'ar'): SpeechSynthesisVoice[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  const voices = window.speechSynthesis.getVoices();
+  const targetLocale = lang === 'ja' ? 'ja-JP' : lang === 'ar' ? 'ar-SA' : 'en-US';
+  return voices
+    .filter((v) => v.lang.toLowerCase().startsWith(lang))
+    .sort((a, b) => scoreVoiceQuality(b, targetLocale) - scoreVoiceQuality(a, targetLocale));
+}
+
+function getLangFamilyFromLocale(locale?: string): 'ja' | 'en' | 'ar' {
+  const norm = (locale || 'en-US').toLowerCase();
+  if (norm.startsWith('ja')) return 'ja';
+  if (norm.startsWith('ar')) return 'ar';
+  return 'en';
+}
+
+function resolveManualVoiceOverride(
+  role: SpeakerRole,
+  voices: SpeechSynthesisVoice[],
+  langFamily?: 'ja' | 'en' | 'ar'
+): SpeechSynthesisVoice | undefined {
+  if (!langFamily || voices.length === 0) return undefined;
+  const overrides = activeBrowserVoiceOverrides[langFamily];
+  if (!overrides) return undefined;
+  const slot: 'female' | 'male' | 'narrator' =
+    role === 'female' || role === 'female2'
+      ? 'female'
+      : role === 'male' || role === 'male2'
+      ? 'male'
+      : 'narrator';
+  const targetUri = overrides[slot];
+  if (!targetUri) return undefined;
+  return voices.find((v) => v.voiceURI === targetUri || v.name === targetUri);
+}
+
 function getVoiceAndPitch(
   role: SpeakerRole,
-  voices: SpeechSynthesisVoice[]
+  voices: SpeechSynthesisVoice[],
+  langFamily?: 'ja' | 'en' | 'ar'
 ): { voice?: SpeechSynthesisVoice; pitch: number } {
   if (voices.length === 0) {
     switch (role) {
@@ -526,11 +570,19 @@ function getVoiceAndPitch(
     }
   }
 
+  const manualVoice = resolveManualVoiceOverride(role, voices, langFamily);
+  if (manualVoice) {
+    if (role === 'female2') return { voice: manualVoice, pitch: 1.06 };
+    if (role === 'male2') return { voice: manualVoice, pitch: 0.92 };
+    return { voice: manualVoice, pitch: 1.0 };
+  }
+
   const females = voices.filter((v) => classifyVoiceGender(v) === 'female');
   const males = voices.filter((v) => classifyVoiceGender(v) === 'male');
   const primary = voices[0];
 
-  const pickFemale = (idx: number) => females[idx] ?? females[0] ?? voices[idx % voices.length] ?? primary;
+  const pickFemale = (idx: number) =>
+    females[idx] ?? females[0] ?? voices[idx % voices.length] ?? primary;
   const pickMale = (idx: number) =>
     males[idx] ??
     males[0] ??
@@ -541,22 +593,22 @@ function getVoiceAndPitch(
     case 'female': {
       const voice = pickFemale(0);
       const isNaturalMatch = females.includes(voice);
-      return { voice, pitch: isNaturalMatch ? 1.01 : 1.07 };
+      return { voice, pitch: isNaturalMatch ? 1.01 : 1.08 };
     }
     case 'male': {
       const voice = pickMale(0);
       const isNaturalMatch = males.includes(voice);
-      return { voice, pitch: isNaturalMatch ? 0.98 : 0.9 };
+      return { voice, pitch: isNaturalMatch ? 0.98 : 0.89 };
     }
     case 'female2': {
       const voice = pickFemale(1);
       const isDistinct = females.length > 1;
-      return { voice, pitch: isDistinct ? 1.03 : 1.1 };
+      return { voice, pitch: isDistinct ? 1.03 : 1.12 };
     }
     case 'male2': {
       const voice = pickMale(1);
       const isDistinct = males.length > 1;
-      return { voice, pitch: isDistinct ? 0.95 : 0.85 };
+      return { voice, pitch: isDistinct ? 0.95 : 0.84 };
     }
     case 'narrator':
     default:
@@ -776,7 +828,7 @@ export function speakJapanese(
         utterance.rate = safeRate;
 
         const jaVoices = pickJapaneseVoices();
-        const { voice, pitch } = getVoiceAndPitch(role, jaVoices);
+        const { voice, pitch } = getVoiceAndPitch(role, jaVoices, 'ja');
         utterance.pitch = pitch;
         if (voice) {
           utterance.voice = voice;
@@ -996,7 +1048,7 @@ export function playDialogueSequence(
       utterance.lang = 'ja-JP';
       utterance.rate = cueRate;
 
-      const { voice, pitch } = getVoiceAndPitch(cue.role, jaVoices);
+      const { voice, pitch } = getVoiceAndPitch(cue.role, jaVoices, 'ja');
       utterance.pitch = pitch;
       if (voice) {
         utterance.voice = voice;
@@ -1151,7 +1203,7 @@ export function speakText(
         utterance.rate = safeRate;
 
         const voices = pickVoicesForLang(lang);
-        const { voice, pitch } = getVoiceAndPitch(role, voices);
+        const { voice, pitch } = getVoiceAndPitch(role, voices, getLangFamilyFromLocale(lang));
         utterance.pitch = pitch;
         if (voice) {
           utterance.voice = voice;
