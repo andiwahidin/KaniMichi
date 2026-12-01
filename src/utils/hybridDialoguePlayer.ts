@@ -53,6 +53,7 @@ export interface StudioSynthesisResult {
   cacheKey: string;
   engine: 'neural-free' | 'gemini-ai';
   savedToDrive: boolean;
+  driveError?: string;
   totalBytes: number;
   usedKeyLabel?: string;
   switchedFrom?: string;
@@ -61,6 +62,7 @@ export interface StudioSynthesisResult {
 interface RemoteDialogueBundle extends CachedDialogueBundle {
   storageSource?: 'gdrive' | 'synthesized';
   savedToDrive?: boolean;
+  driveError?: string;
   usedKeyLabel?: string;
   switchedFrom?: string;
   error?: string;
@@ -872,7 +874,7 @@ export function playHybridDialogue(
  */
 export async function checkDriveAudioStatuses(
   keys: string[]
-): Promise<{ configured: boolean; statuses: Record<string, DriveKeyStatus> }> {
+): Promise<{ configured: boolean; statuses: Record<string, DriveKeyStatus>; error?: string }> {
   const cfg = getEndpointConfig();
   const headers = await buildRequestHeaders(cfg, false);
   const res = cfg.useEdgeGateway
@@ -890,6 +892,7 @@ export async function checkDriveAudioStatuses(
   let data = (await res.json().catch(() => ({}))) as {
     configured?: boolean;
     statuses?: Record<string, DriveKeyStatus>;
+    error?: string;
   };
 
   if (!cfg.useEdgeGateway && cfg.edgeUrl && !data.configured) {
@@ -904,6 +907,7 @@ export async function checkDriveAudioStatuses(
         const edgeData = (await edgeRes.json().catch(() => ({}))) as {
           configured?: boolean;
           statuses?: Record<string, DriveKeyStatus>;
+          error?: string;
         };
         if (edgeData.configured) data = edgeData;
       }
@@ -915,6 +919,7 @@ export async function checkDriveAudioStatuses(
   return {
     configured: Boolean(data.configured),
     statuses: data.statuses ?? {},
+    error: data.error,
   };
 }
 
@@ -1014,6 +1019,7 @@ export async function synthesizeDialogueForStudio(params: {
   const resolvedTotalBytes = Number(data.totalBytes) || 0;
 
   let savedToDrive = Boolean(data.savedToDrive);
+  let driveError: string | undefined = data.driveError;
 
   // If synthesis ran via local Express (e.g. neural-free) while Drive secrets live only in Supabase Edge Function,
   // upload the synthesized bundle to Google Drive via authenticated Admin `drive-put` action.
@@ -1036,14 +1042,22 @@ export async function synthesizeDialogueForStudio(params: {
           },
         }),
       });
-      if (putRes.ok) {
-        const putData = (await putRes.json().catch(() => ({}))) as { savedToDrive?: boolean };
-        if (putData.savedToDrive) {
-          savedToDrive = true;
-        }
+      const putData = (await putRes.json().catch(() => ({}))) as {
+        savedToDrive?: boolean;
+        driveError?: string;
+        error?: string;
+      };
+      if (putRes.ok && putData.savedToDrive) {
+        savedToDrive = true;
+        driveError = undefined;
+      } else {
+        driveError =
+          putData.driveError ||
+          putData.error ||
+          `Gagal mengunggah ke Drive via ai-gateway (HTTP ${putRes.status}).`;
       }
-    } catch {
-      // Non-fatal: audio still cached locally in IndexedDB
+    } catch (e) {
+      driveError = e instanceof Error ? e.message : 'Gagal menghubungi ai-gateway untuk menyimpan ke Drive.';
     }
   }
 
@@ -1060,6 +1074,7 @@ export async function synthesizeDialogueForStudio(params: {
     cacheKey,
     engine: resolvedEngine,
     savedToDrive,
+    driveError,
     totalBytes: resolvedTotalBytes,
     usedKeyLabel: data.usedKeyLabel,
     switchedFrom: data.switchedFrom,

@@ -159,7 +159,34 @@ async function driveGetAudioBundle(cacheKey: string): Promise<Record<string, unk
   }
 }
 
-async function driveCheckAudioKeys(keys: string[]): Promise<{ configured: boolean; statuses: Record<string, { exists: boolean; engine?: string; size?: number }> }> {
+function diagnoseDriveBridgeResponse(
+  url: string,
+  status: number,
+  contentType: string,
+  rawText: string
+): string {
+  const lowerUrl = url.toLowerCase();
+  if (!lowerUrl.includes('script.google.com') || !lowerUrl.includes('/exec')) {
+    return 'GDRIVE_AUDIO_BRIDGE_URL harus berupa Web App URL Google Apps Script yang berakhiran /exec (bukan link folder Google Drive atau /dev).';
+  }
+  const lowerText = rawText.toLowerCase();
+  if (
+    contentType.includes('text/html') ||
+    lowerText.includes('<!doctype html') ||
+    lowerText.includes('<html') ||
+    lowerText.includes('accounts.google.com') ||
+    lowerText.includes('servicelogin')
+  ) {
+    return 'Google Apps Script mengembalikan halaman HTML/Login. Di Apps Script, klik Deploy -> Manage deployments -> Edit -> pastikan "Execute as: Me" dan "Who has access: Anyone", lalu simpan.';
+  }
+  return `Google Drive Bridge gagal (HTTP ${status || 'error'}).`;
+}
+
+async function driveCheckAudioKeys(keys: string[]): Promise<{
+  configured: boolean;
+  statuses: Record<string, { exists: boolean; engine?: string; size?: number }>;
+  error?: string;
+}> {
   const cfg = getDriveBridgeConfig();
   if (!cfg) return { configured: false, statuses: {} };
   if (keys.length === 0) return { configured: true, statuses: {} };
@@ -170,17 +197,45 @@ async function driveCheckAudioKeys(keys: string[]): Promise<{ configured: boolea
       redirect: 'follow',
       body: JSON.stringify({ action: 'check', secret: cfg.secret, keys: keys.slice(0, 200) }),
     });
-    if (!res.ok) return { configured: true, statuses: {} };
-    const data = (await res.json().catch(() => null)) as { ok?: boolean; statuses?: Record<string, { exists: boolean; engine?: string; size?: number }> } | null;
-    return { configured: true, statuses: data?.ok && data.statuses ? data.statuses : {} };
-  } catch {
-    return { configured: true, statuses: {} };
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    const rawText = await res.text().catch(() => '');
+    let data: { ok?: boolean; statuses?: Record<string, { exists: boolean; engine?: string; size?: number }>; error?: string } | null = null;
+    try {
+      data = rawText.trim() ? JSON.parse(rawText) : null;
+    } catch {
+      data = null;
+    }
+    if (!res.ok || !data) {
+      return {
+        configured: true,
+        statuses: {},
+        error: diagnoseDriveBridgeResponse(cfg.url, res.status, contentType, rawText),
+      };
+    }
+    if (!data.ok) {
+      return {
+        configured: true,
+        statuses: {},
+        error: data.error || 'Google Apps Script menolak permintaan check.',
+      };
+    }
+    return { configured: true, statuses: data.statuses ?? {} };
+  } catch (err) {
+    return {
+      configured: true,
+      statuses: {},
+      error: err instanceof Error ? err.message : 'Gagal menghubungi Google Drive Bridge.',
+    };
   }
 }
 
-async function drivePutAudioBundle(cacheKey: string, bundle: Record<string, unknown>, overwrite = false): Promise<{ ok: boolean }> {
+async function drivePutAudioBundle(
+  cacheKey: string,
+  bundle: Record<string, unknown>,
+  overwrite = false
+): Promise<{ ok: boolean; error?: string }> {
   const cfg = getDriveBridgeConfig();
-  if (!cfg || !cacheKey) return { ok: false };
+  if (!cfg || !cacheKey) return { ok: false, error: 'GDRIVE_AUDIO_BRIDGE_URL belum diatur.' };
   try {
     const res = await fetch(cfg.url, {
       method: 'POST',
@@ -195,10 +250,26 @@ async function drivePutAudioBundle(cacheKey: string, bundle: Record<string, unkn
         payload: bundle,
       }),
     });
-    const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
-    return { ok: Boolean(res.ok && data?.ok) };
-  } catch {
-    return { ok: false };
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    const rawText = await res.text().catch(() => '');
+    let data: { ok?: boolean; error?: string } | null = null;
+    try {
+      data = rawText.trim() ? JSON.parse(rawText) : null;
+    } catch {
+      data = null;
+    }
+    if (!res.ok || !data) {
+      return { ok: false, error: diagnoseDriveBridgeResponse(cfg.url, res.status, contentType, rawText) };
+    }
+    if (!data.ok) {
+      return { ok: false, error: data.error || 'Google Apps Script gagal menyimpan file audio.' };
+    }
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Gagal menghubungi Google Drive Bridge saat menyimpan.',
+    };
   }
 }
 
@@ -1050,7 +1121,7 @@ Deno.serve(async (req: Request) => {
         return jsonResponse({ ok: false, savedToDrive: false, error: 'Google Drive Bridge belum dikonfigurasi di Supabase Secrets.' }, 200);
       }
       const putRes = await drivePutAudioBundle(cacheKey, bundle, body.overwrite === true);
-      return jsonResponse({ ok: putRes.ok, savedToDrive: putRes.ok });
+      return jsonResponse({ ok: putRes.ok, savedToDrive: putRes.ok, driveError: putRes.error });
     }
 
     // -----------------------------------------------------------------------
@@ -1128,15 +1199,18 @@ Deno.serve(async (req: Request) => {
         );
 
         let savedToDrive = false;
+        let driveError: string | undefined;
         if (cacheKey && getDriveBridgeConfig()) {
           const putRes = await drivePutAudioBundle(cacheKey, bundle as Record<string, unknown>, true);
           savedToDrive = putRes.ok;
+          driveError = putRes.error;
         }
 
         return jsonResponse({
           ...bundle,
           storageSource: 'synthesized',
           savedToDrive,
+          driveError,
           usedKeyLabel,
           switchedFrom,
         });
@@ -1417,14 +1491,17 @@ Deno.serve(async (req: Request) => {
         totalBytes,
       };
       let savedToDrive = false;
+      let driveError: string | undefined;
       if (cacheKey && getDriveBridgeConfig()) {
         const putRes = await drivePutAudioBundle(cacheKey, bundle, forceRegenerate ? overwriteDrive : false);
         savedToDrive = putRes.ok;
+        driveError = putRes.error;
       }
       return jsonResponse({
         ...bundle,
         storageSource: 'synthesized',
         savedToDrive,
+        driveError,
       });
     }
 

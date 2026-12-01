@@ -57,6 +57,7 @@ type ClipRunState =
       status: 'done';
       engine: 'neural-free' | 'gemini-ai';
       savedToDrive: boolean;
+      driveError?: string;
       totalBytes: number;
       usedKeyLabel?: string;
       switchedFrom?: string;
@@ -175,6 +176,7 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
   const [loadingClips, setLoadingClips] = useState(false);
   const [checkingDrive, setCheckingDrive] = useState(false);
   const [driveConfigured, setDriveConfigured] = useState<boolean>(false);
+  const [driveDiagnosticError, setDriveDiagnosticError] = useState<string | null>(null);
   const [clips, setClips] = useState<PreSynthClip[]>([]);
   const [driveStatuses, setDriveStatuses] = useState<Record<string, DriveKeyStatus>>({});
   const [runStates, setRunStates] = useState<Record<string, ClipRunState>>({});
@@ -252,6 +254,7 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
       const res = await checkDriveAudioStatuses(keys);
       setDriveConfigured(res.configured);
       setDriveStatuses(res.statuses ?? {});
+      setDriveDiagnosticError(res.error ?? null);
     } catch {
       // Keep previous statuses
     } finally {
@@ -576,11 +579,17 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
               status: 'done',
               engine: result.engine,
               savedToDrive: result.savedToDrive,
+              driveError: result.driveError,
               totalBytes: result.totalBytes,
               usedKeyLabel: result.usedKeyLabel,
               switchedFrom: result.switchedFrom,
             },
           }));
+          if (!result.savedToDrive && result.driveError) {
+            setDriveDiagnosticError(result.driveError);
+          } else if (result.savedToDrive) {
+            setDriveDiagnosticError(null);
+          }
 
           if (result.savedToDrive) {
             setDriveStatuses((prev) => ({
@@ -793,6 +802,11 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
               {showDriveGuide ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
             </button>
           </div>
+          {driveDiagnosticError && (
+            <div className="mt-1.5 px-2.5 py-2 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-[11px] text-rose-700 dark:text-rose-300 leading-snug">
+              <strong>Kendala Drive Bridge:</strong> {driveDiagnosticError}
+            </div>
+          )}
         </div>
 
         <div className="bg-white dark:bg-[#161A22] rounded-xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
@@ -1170,6 +1184,11 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
                         {formatBytesShort(rs.totalBytes)}
                         {rs.savedToDrive ? ' · Tersimpan ke Drive' : ' · Tersimpan Lokal'}
                         {rs.usedKeyLabel ? ` · Kunci: ${rs.usedKeyLabel}` : ''}
+                        {!rs.savedToDrive && rs.driveError && (
+                          <span className="block text-rose-600 dark:text-rose-400 font-sans mt-0.5">
+                            Drive gagal: {rs.driveError}
+                          </span>
+                        )}
                       </div>
                     )}
                   </div>
