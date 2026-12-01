@@ -193,6 +193,7 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
     lastKeyLabel?: string;
     lastFailoverNote?: string;
     pausedReason?: string;
+    cooldownSeconds?: number;
   }>({
     processed: 0,
     totalTarget: 0,
@@ -544,6 +545,8 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
     });
 
     try {
+      let consecutiveRpmWaits = 0;
+
       for (let i = 0; i < queue.length; i += 1) {
         if (controller.signal.aborted) break;
         const clip = queue[i];
@@ -559,6 +562,7 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
             signal: controller.signal,
           });
 
+          consecutiveRpmWaits = 0;
           synthesized += 1;
           processed += 1;
           if (result.usedKeyLabel) lastKeyLabel = result.usedKeyLabel;
@@ -597,11 +601,12 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
             failed,
             lastKeyLabel,
             lastFailoverNote,
+            cooldownSeconds: undefined,
           });
 
           // Safe pacing between requests to prevent rate spikes
           if (i < queue.length - 1 && !controller.signal.aborted) {
-            await sleepWithAbort(engine === 'gemini-ai' ? 1200 : 350, controller.signal);
+            await sleepWithAbort(engine === 'gemini-ai' ? 2200 : 350, controller.signal);
           }
         } catch (err) {
           if (controller.signal.aborted || (err instanceof DOMException && err.name === 'AbortError')) {
@@ -611,7 +616,83 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
           }
 
           const statusErr = err as Error & { status?: number; code?: string };
-          const msg = statusErr.message || 'Gagal menyintesis audio.';
+          const rawMsg = statusErr.message || 'Gagal menyintesis audio.';
+          const isOldGatewaySpeakerErr = rawMsg.includes('speech_metadata.speaker');
+          const msg = isOldGatewaySpeakerErr
+            ? `${rawMsg} — Edge Function "ai-gateway" di Supabase Anda masih memakai versi lama. Salin ulang supabase/functions/ai-gateway/index.ts lalu klik Deploy di Supabase Dashboard.`
+            : rawMsg;
+
+          if (isOldGatewaySpeakerErr) {
+            failed += 1;
+            processed += 1;
+            setRunStates((prev) => ({
+              ...prev,
+              [clip.id]: { status: 'error', message: msg },
+            }));
+            pausedReason = msg;
+            setRunProgress({
+              processed,
+              totalTarget: queue.length,
+              synthesized,
+              skipped,
+              failed,
+              lastKeyLabel,
+              lastFailoverNote,
+              pausedReason,
+              cooldownSeconds: undefined,
+            });
+            break;
+          }
+
+          const isRateLimit =
+            statusErr.status === 429 ||
+            statusErr.code === 'GEMINI_QUOTA_EXHAUSTED' ||
+            /429|resource_exhausted|rate-limit|per minute|kuota/i.test(rawMsg);
+          const isDailyLimit = /per[_\s-]?day|daily|rpd/i.test(rawMsg);
+          const retryMatch = rawMsg.match(/retry in\s+(\d+(?:\.\d+)?)s/i);
+          const isPerMinuteRpm =
+            isRateLimit && !isDailyLimit && (Boolean(retryMatch) || /per minute|rpm/i.test(rawMsg));
+
+          // Auto-wait & resume for Free Tier per-minute RPM cooldown (e.g. 3 RPM on gemini-3.8-flash-tts)
+          if (isPerMinuteRpm && consecutiveRpmWaits < 3) {
+            consecutiveRpmWaits += 1;
+            const waitSec = Math.min(72, Math.max(15, Math.ceil(retryMatch ? Number(retryMatch[1]) : 60) + 2));
+            try {
+              for (let rem = waitSec; rem > 0; rem -= 1) {
+                if (controller.signal.aborted) break;
+                setRunProgress({
+                  processed,
+                  totalTarget: queue.length,
+                  synthesized,
+                  skipped,
+                  failed,
+                  lastKeyLabel,
+                  lastFailoverNote,
+                  cooldownSeconds: rem,
+                });
+                await sleepWithAbort(1000, controller.signal);
+              }
+              setRunProgress({
+                processed,
+                totalTarget: queue.length,
+                synthesized,
+                skipped,
+                failed,
+                lastKeyLabel,
+                lastFailoverNote,
+                cooldownSeconds: undefined,
+              });
+              i -= 1; // Retry the exact same clip after cooldown finishes
+              continue;
+            } catch (waitErr) {
+              if (controller.signal.aborted || (waitErr instanceof DOMException && waitErr.name === 'AbortError')) {
+                setRunStates((prev) => ({ ...prev, [clip.id]: { status: 'idle' } }));
+                pausedReason = 'Dihentikan oleh Admin saat menunggu reset kuota per-menit. Progres yang sudah tersimpan di Drive tetap aman.';
+                break;
+              }
+            }
+          }
+
           failed += 1;
           processed += 1;
 
@@ -620,11 +701,11 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
             [clip.id]: { status: 'error', message: msg },
           }));
 
-          // Auto-pause cleanly when ALL Gemini API keys hit rate limit (HTTP 429) or no key is linked
+          // Auto-pause cleanly when daily quota is exhausted or no key is linked
           if (
-            statusErr.status === 429 ||
+            isRateLimit ||
             statusErr.code === 'AI_ACCOUNT_NOT_LINKED' ||
-            /429|limit|kuota|habis/i.test(msg)
+            /limit|kuota|habis/i.test(rawMsg)
           ) {
             pausedReason = `Jeda otomatis: ${msg} Tambahkan API key cadangan di Pengaturan atau lanjutkan nanti — klip yang sudah berhasil tidak akan diulang.`;
             setRunProgress({
@@ -636,6 +717,7 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
               lastKeyLabel,
               lastFailoverNote,
               pausedReason,
+              cooldownSeconds: undefined,
             });
             break;
           }
@@ -648,6 +730,7 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
             failed,
             lastKeyLabel,
             lastFailoverNote,
+            cooldownSeconds: undefined,
           });
         }
       }
@@ -972,7 +1055,11 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
               <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                 {isRunning && <Loader2 className="w-3.5 h-3.5 animate-spin text-[#7C3AED]" />}
                 <span>
-                  {isRunning ? 'Menyintesis Audio di Latar Belakang...' : 'Ringkasan Sesi Pra-Sintesis'}
+                  {isRunning
+                    ? runProgress.cooldownSeconds
+                      ? `Menunggu reset kuota per-menit (${runProgress.cooldownSeconds} dtk)...`
+                      : 'Menyintesis Audio di Latar Belakang...'
+                    : 'Ringkasan Sesi Pra-Sintesis'}
                 </span>
               </div>
               <div className="font-mono-num tabular-nums text-slate-600 dark:text-slate-300">

@@ -628,11 +628,18 @@ export async function synthesizeDialogueGeminiTts(params: {
 }): Promise<ServerDialogueBundleOutput> {
   const { ai, cues, defaultLang, baseRate } = params;
 
-  // Partition cues into maximal contiguous runs of at most 2 distinct roles
+  // Keep narrator cues in dedicated single-speaker blocks (gemini-3.8-flash-lite-tts)
+  // so 2-speaker conversations stay intact as a SINGLE gemini-3.8-flash-tts call.
   const blocks: { roles: ServerSpeakerRole[]; items: ServerDialogueCueInput[] }[] = [];
   for (const cue of cues) {
     const last = blocks[blocks.length - 1];
     if (!last) {
+      blocks.push({ roles: [cue.role], items: [cue] });
+      continue;
+    }
+    const isNarrator = cue.role === 'narrator';
+    const lastIsNarrator = last.roles.length === 1 && last.roles[0] === 'narrator';
+    if (isNarrator !== lastIsNarrator) {
       blocks.push({ roles: [cue.role], items: [cue] });
       continue;
     }

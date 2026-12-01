@@ -724,7 +724,8 @@ async function synthesizeGeminiDialogueViaRest(
       .replace(/\s+/g, ' ')
       .trim();
 
-  // Group consecutive cues into blocks of at most 2 distinct roles
+  // Keep narrator cues in dedicated single-speaker blocks (gemini-3.8-flash-lite-tts)
+  // so a 2-speaker dialogue (e.g. female + male) stays intact as a SINGLE gemini-3.8-flash-tts call!
   const groups: typeof cues[] = [];
   let cur: typeof cues = [];
   let roles = new Set<string>();
@@ -732,9 +733,12 @@ async function synthesizeGeminiDialogueViaRest(
   for (const cue of cues) {
     const cleaned = cleanText(cue.text);
     if (!cleaned) continue;
+    const isNarrator = cue.role === 'narrator';
+    const curIsNarrator = cur.length > 0 && roles.size === 1 && roles.has('narrator');
+    const crossesNarratorBoundary = cur.length > 0 && isNarrator !== curIsNarrator;
     const wouldExceedRoles = !roles.has(cue.role) && roles.size >= 2;
     const wouldExceedChars = cur.length > 0 && chars + cleaned.length > 1800;
-    if (wouldExceedRoles || wouldExceedChars) {
+    if (crossesNarratorBoundary || wouldExceedRoles || wouldExceedChars) {
       if (cur.length > 0) groups.push(cur);
       cur = [{ ...cue, text: cleaned }];
       roles = new Set([cue.role]);
