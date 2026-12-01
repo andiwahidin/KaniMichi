@@ -139,14 +139,21 @@ async function driveGetAudioBundle(cacheKey: string): Promise<Record<string, unk
   if (!cfg || !cacheKey) return null;
   try {
     const sep = cfg.url.includes('?') ? '&' : '?';
-    const target = `${cfg.url}${sep}action=get&key=${encodeURIComponent(cacheKey)}`;
+    const secretParam = cfg.secret ? `&secret=${encodeURIComponent(cfg.secret)}` : '';
+    const target = `${cfg.url}${sep}action=get&key=${encodeURIComponent(cacheKey)}${secretParam}`;
     const res = await fetch(target, { method: 'GET', redirect: 'follow' });
     if (!res.ok) return null;
-    const data = (await res.json().catch(() => null)) as { ok?: boolean; found?: boolean; bundle?: Record<string, unknown> } | null;
-    if (!data?.ok || !data.found || !data.bundle || !Array.isArray(data.bundle.segments)) {
+    const data = (await res.json().catch(() => null)) as {
+      ok?: boolean;
+      found?: boolean;
+      payload?: Record<string, unknown>;
+      bundle?: Record<string, unknown>;
+    } | null;
+    const resolved = data?.payload || data?.bundle;
+    if (!data?.found || !resolved || !Array.isArray(resolved.segments) || resolved.segments.length === 0) {
       return null;
     }
-    return data.bundle;
+    return resolved;
   } catch {
     return null;
   }
@@ -501,12 +508,20 @@ async function saveAccountKeyPool(
     { onConflict: 'user_id' }
   );
   if (error) {
+    const detail = error.message || '';
+    const isMissingColumn =
+      detail.toLowerCase().includes('encrypted_api_key') ||
+      detail.toLowerCase().includes('column') ||
+      error.code === 'PGRST204' ||
+      error.code === '42703';
     return {
       ok: false,
       status: 500,
       error: isMissingRelationError(error)
         ? 'Tabel user_ai_credentials belum dibuat di Supabase. Jalankan supabase/schema.sql terlebih dahulu.'
-        : 'Gagal menyimpan koneksi AI akun.',
+        : isMissingColumn
+        ? 'Kolom encrypted_api_key belum ada di tabel user_ai_credentials. Jalankan ulang supabase/schema.sql di SQL Editor Supabase.'
+        : `Gagal menyimpan koneksi AI akun: ${detail || 'kesalahan database'}.`,
     };
   }
 
@@ -758,15 +773,62 @@ async function synthesizeGeminiDialogueViaRest(
     cueTimeline?: { cueId: string; role: string; weight: number }[];
   }[] = [];
 
+  const wrapPcmBase64IfNeeded = (b64: string, rawMime: string): { audioBase64: string; mimeType: string } => {
+    const lowerMime = rawMime.toLowerCase();
+    const bytes = base64ToBytes(b64);
+    const isRiff =
+      bytes.length >= 4 &&
+      bytes[0] === 0x52 &&
+      bytes[1] === 0x49 &&
+      bytes[2] === 0x46 &&
+      bytes[3] === 0x46;
+    if (isRiff || (!lowerMime.includes('pcm') && !lowerMime.includes('l16'))) {
+      return { audioBase64: b64, mimeType: rawMime || 'audio/wav' };
+    }
+    const rateMatch = lowerMime.match(/rate=(\d+)/);
+    const sampleRate = rateMatch ? Number(rateMatch[1]) || 24000 : 24000;
+    const wav = new Uint8Array(44 + bytes.length);
+    const view = new DataView(wav.buffer);
+    const writeStr = (off: number, s: string) => {
+      for (let i = 0; i < s.length; i += 1) wav[off + i] = s.charCodeAt(i);
+    };
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + bytes.length, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, bytes.length, true);
+    wav.set(bytes, 44);
+    return { audioBase64: bytesToBase64(wav), mimeType: 'audio/wav' };
+  };
+
   for (const group of groups) {
     const uniqueRoles = Array.from(new Set(group.map((c) => c.role)));
     const isDual = uniqueRoles.length === 2;
     const model = isDual ? 'gemini-3.8-flash-tts' : 'gemini-3.8-flash-lite-tts';
-    const script = isDual
-      ? `${langGuide} ${paceHint} Read only the dialogue lines naturally:\n\n${group
-          .map((c) => `${LABEL_BY_ROLE[c.role] || 'Narrator'}: ${c.text}`)
-          .join('\n')}`
-      : `${langGuide} ${paceHint} Read the following aloud clearly:\n\n${group.map((c) => c.text).join(' ')}`;
+    const styleBase = `${langGuide} ${paceHint}`;
+
+    const parts = isDual
+      ? group.map((c) => {
+          const speaker = LABEL_BY_ROLE[c.role] || 'Narrator';
+          return {
+            text: `${speaker}: ${c.text}`,
+            speechMetadata: { speaker, style: styleBase },
+          };
+        })
+      : [
+          {
+            text: group.map((c) => c.text).join(' '),
+            speechMetadata: { style: styleBase },
+          },
+        ];
 
     const speechConfig = isDual
       ? {
@@ -791,7 +853,7 @@ async function synthesizeGeminiDialogueViaRest(
         'User-Agent': 'aistudio-build',
       },
       body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: script }] }],
+        contents: [{ role: 'user', parts }],
         generationConfig: {
           responseModalities: ['AUDIO'],
           speechConfig,
@@ -806,18 +868,19 @@ async function synthesizeGeminiDialogueViaRest(
     }
 
     const inline = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-    const audioBase64 = typeof inline?.data === 'string' ? inline.data : '';
-    const mimeType = typeof inline?.mimeType === 'string' && inline.mimeType ? inline.mimeType : 'audio/wav';
-    if (!audioBase64) {
+    const rawBase64 = typeof inline?.data === 'string' ? inline.data : '';
+    const rawMime = typeof inline?.mimeType === 'string' && inline.mimeType ? inline.mimeType : 'audio/wav';
+    if (!rawBase64) {
       throw Object.assign(new Error('Gemini TTS tidak mengembalikan data audio.'), { status: 502 });
     }
 
+    const normalized = wrapPcmBase64IfNeeded(rawBase64, rawMime);
     const totalChars = group.reduce((s, c) => s + Math.max(4, c.text.length), 0) || 1;
     segments.push({
       cueId: group[0].id,
       role: group[0].role,
-      audioBase64,
-      mimeType,
+      audioBase64: normalized.audioBase64,
+      mimeType: normalized.mimeType,
       pauseAfterMs: group[group.length - 1].pauseAfterMs,
       cueTimeline: group.map((c) => ({
         cueId: c.id,
@@ -825,6 +888,10 @@ async function synthesizeGeminiDialogueViaRest(
         weight: Math.max(4, c.text.length) / totalChars,
       })),
     });
+  }
+
+  if (segments.length === 0) {
+    throw Object.assign(new Error('Tidak ada segmen dialog yang dapat disintesis.'), { status: 400 });
   }
 
   const totalBytes = segments.reduce((sum, s) => sum + Math.floor((s.audioBase64.length * 3) / 4), 0);
@@ -954,6 +1021,32 @@ Deno.serve(async (req: Request) => {
         : [];
       const result = await driveCheckAudioKeys(keys);
       return jsonResponse(result);
+    }
+
+    // -----------------------------------------------------------------------
+    // 1A-2. drive-put (Simpan bundel audio hasil sintesis Admin ke Google Drive)
+    // -----------------------------------------------------------------------
+    if (action === 'drive-put') {
+      const auth = await verifyBearerUser(req, serviceClient);
+      if (!auth.ok) {
+        return jsonResponse({ error: auth.error, code: auth.code }, auth.status);
+      }
+      if (auth.user.role !== 'admin') {
+        return jsonResponse({ error: 'Hanya Admin yang dapat mengunggah arsip audio ke Google Drive.' }, 403);
+      }
+      const cacheKey =
+        typeof body.cacheKey === 'string' && /^[a-zA-Z0-9_-]{8,80}$/.test(body.cacheKey.trim())
+          ? body.cacheKey.trim()
+          : '';
+      const bundle = body.bundle && typeof body.bundle === 'object' ? (body.bundle as Record<string, unknown>) : null;
+      if (!cacheKey || !bundle || !Array.isArray(bundle.segments) || bundle.segments.length === 0) {
+        return jsonResponse({ error: 'Payload bundel audio tidak valid.' }, 400);
+      }
+      if (!getDriveBridgeConfig()) {
+        return jsonResponse({ ok: false, savedToDrive: false, error: 'Google Drive Bridge belum dikonfigurasi di Supabase Secrets.' }, 200);
+      }
+      const putRes = await drivePutAudioBundle(cacheKey, bundle, body.overwrite === true);
+      return jsonResponse({ ok: putRes.ok, savedToDrive: putRes.ok });
     }
 
     // -----------------------------------------------------------------------
@@ -1288,7 +1381,14 @@ Deno.serve(async (req: Request) => {
           };
           ws.onerror = () => {
             clearTimeout(timer);
-            reject(new Error('Edge Neural TTS WebSocket error'));
+            reject(
+              Object.assign(
+                new Error(
+                  'Supabase Edge Function tidak mendukung koneksi WebSocket Edge Neural. Gunakan mode "Gemini 3.8 Studio" di Pra-Sintesis Audio (berjalan langsung di Supabase + simpan ke Drive), atau jalankan mode Edge Neural dari server Node/Express.'
+                ),
+                { status: 502 }
+              )
+            );
           };
         });
 

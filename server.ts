@@ -1,4 +1,6 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+dotenv.config({ path: '.env.local' });
+dotenv.config();
 import crypto from 'crypto';
 import express, { type Request, type Response } from 'express';
 import fs from 'fs';
@@ -647,7 +649,16 @@ async function saveAccountKeyPool(
         error: 'Tabel user_ai_credentials belum dibuat di Supabase. Jalankan supabase/schema.sql terlebih dahulu.',
       };
     }
-    return { ok: false, status: 500, error: 'Gagal menyimpan koneksi AI akun ke database.' };
+    const detail = error.message || '';
+    if (detail.toLowerCase().includes('encrypted_api_key') || error.code === 'PGRST204' || error.code === '42703') {
+      return {
+        ok: false,
+        status: 503,
+        code: 'SCHEMA_COLUMN_MISSING',
+        error: 'Kolom encrypted_api_key belum ada di tabel user_ai_credentials. Jalankan ulang supabase/schema.sql di SQL Editor Supabase.',
+      };
+    }
+    return { ok: false, status: 500, error: `Gagal menyimpan koneksi AI akun ke database: ${detail || 'kesalahan tidak diketahui'}.` };
   }
 
   return { ok: true, keyLabel, activeKeyCount, summaries };

@@ -343,36 +343,53 @@ async function requestJson<T>(
     headers,
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
-  const data = (await res.json().catch(() => ({}))) as T & {
+  const rawText = await res.text().catch(() => '');
+  let isJson = false;
+  let data = {} as T & {
     error?: string;
+    message?: string;
     code?: string;
     serverReady?: boolean;
     usageToday?: AiDailyUsageSummary;
   };
+  try {
+    if (rawText.trim()) {
+      const parsed = JSON.parse(rawText);
+      if (parsed && typeof parsed === 'object') {
+        data = parsed as typeof data;
+        isJson = true;
+      }
+    }
+  } catch {
+    isJson = false;
+  }
 
-  // If local Express preview server has no SUPABASE_SERVICE_ROLE_KEY, automatically route to Supabase Edge Function `ai-gateway`
-  if (
-    canFallbackToEdge &&
-    options.edgeAction &&
-    ((res.status === 503 && data.code === 'SERVER_SUPABASE_NOT_READY') ||
-      (res.ok && options.edgeAction === 'account-status' && data.serverReady === false))
-  ) {
+  // If local Express preview/static host lacks Supabase service key or returned SPA HTML/404, automatically route to Supabase Edge Function `ai-gateway`
+  const shouldFallbackToEdge =
+    !isJson ||
+    res.status === 404 ||
+    res.status === 405 ||
+    (res.status === 503 &&
+      (data.code === 'SERVER_SUPABASE_NOT_READY' || data.code === 'SUPABASE_NOT_CONFIGURED')) ||
+    (res.ok && options.edgeAction === 'account-status' && data.serverReady === false);
+
+  if (canFallbackToEdge && options.edgeAction && shouldFallbackToEdge) {
     try {
       const edgeRes = await callEdgeGatewayJson<T>(edge, options.edgeAction, options.body);
       autoPreferEdgeGateway = true;
       return edgeRes;
     } catch (edgeErr) {
       // For read-only account-status, return local result if Edge Function isn't deployed yet
-      if (res.ok && options.edgeAction === 'account-status') {
+      if (res.ok && isJson && options.edgeAction === 'account-status') {
         return data;
       }
       throw edgeErr;
     }
   }
 
-  if (!res.ok) {
+  if (!res.ok || !isJson) {
     throw new AiApiError(
-      data.error || `Permintaan AI gagal (HTTP ${res.status}).`,
+      data.error || data.message || `Permintaan AI gagal (HTTP ${res.status}).`,
       res.status,
       data.code
     );

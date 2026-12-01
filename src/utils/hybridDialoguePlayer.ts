@@ -167,6 +167,58 @@ async function buildRequestHeaders(
   return headers;
 }
 
+interface ParsedJsonResponse<T> {
+  isJson: boolean;
+  contentType: string;
+  rawSnippet: string;
+  data: T;
+}
+
+async function parseJsonResponseSafe<T extends Record<string, unknown>>(
+  res: Response
+): Promise<ParsedJsonResponse<T>> {
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  const rawText = await res.text().catch(() => '');
+  const trimmed = rawText.trim();
+  if (trimmed) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (parsed && typeof parsed === 'object') {
+        return {
+          isJson: true,
+          contentType,
+          rawSnippet: '',
+          data: parsed as T,
+        };
+      }
+    } catch {
+      // Non-JSON payload (e.g. HTML SPA fallback)
+    }
+  }
+  return {
+    isJson: false,
+    contentType,
+    rawSnippet: trimmed.slice(0, 120),
+    data: {} as T,
+  };
+}
+
+function shouldFallbackLocalApiToEdge(
+  res: Response,
+  parsed: ParsedJsonResponse<{ code?: string }>
+): boolean {
+  if (!parsed.isJson) return true;
+  if (res.status === 404 || res.status === 405) return true;
+  if (
+    res.status === 503 &&
+    (parsed.data.code === 'SERVER_SUPABASE_NOT_READY' ||
+      parsed.data.code === 'SUPABASE_NOT_CONFIGURED')
+  ) {
+    return true;
+  }
+  return false;
+}
+
 async function tryFetchStaticCdn(
   cdnBaseUrl: string,
   cacheKey: string
@@ -307,16 +359,12 @@ async function resolveOnlineDialogueBundle(params: {
           body: JSON.stringify(payloadBody),
         });
 
-    let data = (await response.json().catch(() => ({}))) as Partial<RemoteDialogueBundle> & {
-      code?: string;
-    };
+    let parsed = await parseJsonResponseSafe<
+      Partial<RemoteDialogueBundle> & { code?: string; message?: string }
+    >(response);
+    let data = parsed.data;
 
-    if (
-      !cfg.useEdgeGateway &&
-      cfg.edgeUrl &&
-      response.status === 503 &&
-      data.code === 'SERVER_SUPABASE_NOT_READY'
-    ) {
+    if (!cfg.useEdgeGateway && cfg.edgeUrl && shouldFallbackLocalApiToEdge(response, parsed)) {
       const edgeHeaders = await buildRequestHeaders(
         { ...cfg, useEdgeGateway: true },
         params.engine === 'gemini-ai'
@@ -326,13 +374,17 @@ async function resolveOnlineDialogueBundle(params: {
         headers: edgeHeaders,
         body: JSON.stringify({ action: 'dialogue-tts', ...payloadBody }),
       });
-      data = (await response.json().catch(() => ({}))) as Partial<RemoteDialogueBundle> & {
-        code?: string;
-      };
+      parsed = await parseJsonResponseSafe<
+        Partial<RemoteDialogueBundle> & { code?: string; message?: string }
+      >(response);
+      data = parsed.data;
     }
 
-    if (!response.ok || !Array.isArray(data.segments) || data.segments.length === 0) {
-      throw new Error(data.error || `Gagal memuat suara (HTTP ${response.status}).`);
+    if (!response.ok || !parsed.isJson || !Array.isArray(data.segments) || data.segments.length === 0) {
+      const detail = !parsed.isJson
+        ? `Respons server bukan JSON (${parsed.contentType || 'kosong'}, HTTP ${response.status}).`
+        : data.error || data.message || `Gagal memuat suara (HTTP ${response.status}).`;
+      throw new Error(detail);
     }
 
     const bundleEngine: 'neural-free' | 'gemini-ai' =
@@ -374,13 +426,56 @@ async function resolveOnlineDialogueBundle(params: {
   return promise;
 }
 
+function wrapRawPcmInWavHeader(pcmBytes: Uint8Array, sampleRate = 24000): Uint8Array<ArrayBuffer> {
+  const numChannels = 1;
+  const bitsPerSample = 16;
+  const byteRate = (sampleRate * numChannels * bitsPerSample) / 8;
+  const blockAlign = (numChannels * bitsPerSample) / 8;
+  const wav = new Uint8Array(new ArrayBuffer(44 + pcmBytes.length));
+  const view = new DataView(wav.buffer);
+  const writeStr = (offset: number, str: string) => {
+    for (let i = 0; i < str.length; i += 1) {
+      wav[offset + i] = str.charCodeAt(i);
+    }
+  };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + pcmBytes.length, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, numChannels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, byteRate, true);
+  view.setUint16(32, blockAlign, true);
+  view.setUint16(34, bitsPerSample, true);
+  writeStr(36, 'data');
+  view.setUint32(40, pcmBytes.length, true);
+  wav.set(pcmBytes, 44);
+  return wav;
+}
+
 function base64ToBlobUrl(base64: string, mimeType: string): string {
   const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
+  let bytes: Uint8Array<ArrayBuffer> = new Uint8Array(new ArrayBuffer(binary.length));
   for (let i = 0; i < binary.length; i += 1) {
     bytes[i] = binary.charCodeAt(i);
   }
-  const blob = new Blob([bytes], { type: mimeType || 'audio/mpeg' });
+  let resolvedMime = mimeType || 'audio/mpeg';
+  const lowerMime = resolvedMime.toLowerCase();
+  const isRiff =
+    bytes.length >= 4 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46;
+  if (!isRiff && (lowerMime.includes('pcm') || lowerMime.includes('l16'))) {
+    const rateMatch = lowerMime.match(/rate=(\d+)/);
+    const sampleRate = rateMatch ? Number(rateMatch[1]) || 24000 : 24000;
+    bytes = wrapRawPcmInWavHeader(bytes, sampleRate);
+    resolvedMime = 'audio/wav';
+  }
+  const blob = new Blob([bytes], { type: resolvedMime });
   return URL.createObjectURL(blob);
 }
 
@@ -873,16 +968,13 @@ export async function synthesizeDialogueForStudio(params: {
         body: JSON.stringify(payloadBody),
       });
 
-  let data = (await response.json().catch(() => ({}))) as Partial<RemoteDialogueBundle> & {
-    code?: string;
-  };
+  let parsed = await parseJsonResponseSafe<
+    Partial<RemoteDialogueBundle> & { code?: string; message?: string }
+  >(response);
+  let data = parsed.data;
+  let usedEdge = cfg.useEdgeGateway;
 
-  if (
-    !cfg.useEdgeGateway &&
-    cfg.edgeUrl &&
-    response.status === 503 &&
-    data.code === 'SERVER_SUPABASE_NOT_READY'
-  ) {
+  if (!cfg.useEdgeGateway && cfg.edgeUrl && shouldFallbackLocalApiToEdge(response, parsed)) {
     const edgeHeaders = await buildRequestHeaders(
       { ...cfg, useEdgeGateway: true },
       params.engine === 'gemini-ai'
@@ -893,13 +985,20 @@ export async function synthesizeDialogueForStudio(params: {
       signal: params.signal,
       body: JSON.stringify({ action: 'dialogue-tts', ...payloadBody }),
     });
-    data = (await response.json().catch(() => ({}))) as Partial<RemoteDialogueBundle> & {
-      code?: string;
-    };
+    parsed = await parseJsonResponseSafe<
+      Partial<RemoteDialogueBundle> & { code?: string; message?: string }
+    >(response);
+    data = parsed.data;
+    usedEdge = true;
   }
 
-  if (!response.ok || !Array.isArray(data.segments) || data.segments.length === 0) {
-    const err = new Error(data.error || `Gagal menyintesis audio (HTTP ${response.status}).`) as Error & {
+  if (!response.ok || !parsed.isJson || !Array.isArray(data.segments) || data.segments.length === 0) {
+    const fallbackDetail = !parsed.isJson
+      ? `Endpoint audio mengembalikan respons non-JSON (${parsed.contentType || 'HTML/kosong'}, HTTP ${response.status}). Pastikan Supabase Edge Function "ai-gateway" versi terbaru sudah di-deploy.`
+      : data.error ||
+        data.message ||
+        `Gagal menyintesis audio (HTTP ${response.status}, segmen audio kosong).`;
+    const err = new Error(fallbackDetail) as Error & {
       status?: number;
       code?: string;
     };
@@ -910,21 +1009,58 @@ export async function synthesizeDialogueForStudio(params: {
 
   const resolvedEngine: 'neural-free' | 'gemini-ai' =
     data.engine === 'gemini-ai' ? 'gemini-ai' : 'neural-free';
+  const resolvedMime =
+    data.mimeType || (resolvedEngine === 'gemini-ai' ? 'audio/wav' : 'audio/mpeg');
+  const resolvedTotalBytes = Number(data.totalBytes) || 0;
+
+  let savedToDrive = Boolean(data.savedToDrive);
+
+  // If synthesis ran via local Express (e.g. neural-free) while Drive secrets live only in Supabase Edge Function,
+  // upload the synthesized bundle to Google Drive via authenticated Admin `drive-put` action.
+  if (!savedToDrive && !usedEdge && cfg.edgeUrl) {
+    try {
+      const edgeHeaders = await buildRequestHeaders({ ...cfg, useEdgeGateway: true }, true);
+      const putRes = await fetch(cfg.edgeUrl, {
+        method: 'POST',
+        headers: edgeHeaders,
+        signal: params.signal,
+        body: JSON.stringify({
+          action: 'drive-put',
+          cacheKey,
+          overwrite: params.overwriteDrive === true,
+          bundle: {
+            engine: resolvedEngine,
+            mimeType: resolvedMime,
+            segments: data.segments,
+            totalBytes: resolvedTotalBytes,
+          },
+        }),
+      });
+      if (putRes.ok) {
+        const putData = (await putRes.json().catch(() => ({}))) as { savedToDrive?: boolean };
+        if (putData.savedToDrive) {
+          savedToDrive = true;
+        }
+      }
+    } catch {
+      // Non-fatal: audio still cached locally in IndexedDB
+    }
+  }
 
   // Also cache locally in Admin's browser IndexedDB for instant preview
   void putCachedDialogue(cacheKey, {
     engine: resolvedEngine,
-    mimeType: data.mimeType || (resolvedEngine === 'gemini-ai' ? 'audio/wav' : 'audio/mpeg'),
+    mimeType: resolvedMime,
     segments: data.segments as CachedDialogueSegment[],
-    totalBytes: Number(data.totalBytes) || 0,
+    totalBytes: resolvedTotalBytes,
     baseRate: params.rate,
   });
 
   return {
     cacheKey,
     engine: resolvedEngine,
-    savedToDrive: Boolean(data.savedToDrive),
-    totalBytes: Number(data.totalBytes) || 0,
+    savedToDrive,
+    totalBytes: resolvedTotalBytes,
     usedKeyLabel: data.usedKeyLabel,
     switchedFrom: data.switchedFrom,
   };

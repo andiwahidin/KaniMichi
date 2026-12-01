@@ -278,6 +278,14 @@ create table if not exists public.user_ai_credentials (
   updated_at timestamptz not null default now()
 );
 
+-- Migrasi aman (idempotent) bila tabel user_ai_credentials sudah dibuat dari versi skema lama
+alter table public.user_ai_credentials add column if not exists gemini_api_key text;
+alter table public.user_ai_credentials add column if not exists encrypted_api_key text;
+alter table public.user_ai_credentials add column if not exists vault_secret_name text;
+alter table public.user_ai_credentials add column if not exists key_label text not null default '';
+alter table public.user_ai_credentials add column if not exists is_active boolean not null default true;
+alter table public.user_ai_credentials alter column gemini_api_key drop not null;
+
 drop trigger if exists set_user_ai_credentials_updated_at on public.user_ai_credentials;
 create trigger set_user_ai_credentials_updated_at
   before update on public.user_ai_credentials
@@ -287,6 +295,7 @@ create trigger set_user_ai_credentials_updated_at
 alter table public.user_ai_credentials enable row level security;
 -- Tidak ada policy untuk anon/authenticated -> akses browser ditolak 100%
 revoke all on public.user_ai_credentials from public, anon, authenticated;
+grant all on public.user_ai_credentials to service_role;
 
 -- Helper opsional khusus service_role untuk membaca rahasia dari Supabase Vault jika digunakan
 create or replace function public.get_user_vault_secret(p_secret_name text)
