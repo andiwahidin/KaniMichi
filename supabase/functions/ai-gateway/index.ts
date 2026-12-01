@@ -858,9 +858,9 @@ Deno.serve(async (req: Request) => {
 
       const scaleInfo =
         examTrack === 'ielts'
-          ? 'Gunakan skala IELTS Band 0.0–9.0 (maxScore: 9).'
-          : examTrack === 'toefl'
-          ? 'Gunakan skala TOEFL iBT Writing 0–30 (maxScore: 30).'
+          ? 'Gunakan skala IELTS Band 0.0–9.0 (maxScore: 9, kelipatan 0.5).'
+          : examTrack === 'toefl' || examTrack === 'toefl-ibt'
+          ? 'Gunakan skala TOEFL iBT Writing 0–30 (maxScore: 30, bilangan bulat).'
           : 'Gunakan skala 0–100 (maxScore: 100).';
 
       const rubricDesc = rubricCriteria
@@ -916,6 +916,13 @@ Deno.serve(async (req: Request) => {
         .map((c: { id?: string; name?: string; description?: string }) => `- ${c.id} (${c.name}): ${c.description}`)
         .join('\n');
 
+      const speakScaleInfo =
+        examTrack === 'ielts'
+          ? 'Gunakan skala IELTS Speaking Band 0.0–9.0 (maxScore: 9, kelipatan 0.5).'
+          : examTrack === 'toefl' || examTrack === 'toefl-ibt'
+          ? 'Gunakan skala TOEFL iBT Speaking 0–30 (maxScore: 30, bilangan bulat).'
+          : 'Gunakan skala 0–100 (maxScore: 100).';
+
       const parts: Record<string, unknown>[] = [];
       if (audioBase64) {
         const pureBase64 = audioBase64.includes(',') ? audioBase64.split(',')[1] : audioBase64;
@@ -929,6 +936,7 @@ Deno.serve(async (req: Request) => {
 
       const instruction = [
         `Evaluasi jawaban Speaking (${language.toUpperCase()} · ${examTrack.toUpperCase()}).`,
+        speakScaleInfo,
         `Judul Tugas: ${taskTitle}`,
         `Prompt: ${promptBody}`,
         rubricDesc ? `Rubrik:\n${rubricDesc}` : '',

@@ -195,6 +195,18 @@ interface AppContextValue {
       timeSec?: number;
     }[]
   ) => void;
+  updateFullExamAttempt: (
+    attempt: FullExamAttemptRecord,
+    additionalOutcomes?: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ) => void;
   recordExamDrillingSession: (
     session: DrillingSessionRecord,
     itemOutcomes: {
@@ -1957,6 +1969,50 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  const updateFullExamAttempt = (
+    attempt: FullExamAttemptRecord,
+    additionalOutcomes?: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ) => {
+    const ts = Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const existingList = prev.fullExamAttempts ?? [];
+      const found = existingList.some((a) => a.id === attempt.id);
+      const fullExamAttempts = found
+        ? existingList.map((a) => (a.id === attempt.id ? attempt : a))
+        : [attempt, ...existingList].slice(0, 60);
+
+      if (additionalOutcomes && additionalOutcomes.length > 0) {
+        const { examComponentStats, examWrongQuestionIds } = applyComponentOutcomes(
+          prev,
+          attempt.variantId,
+          attempt.language,
+          ts,
+          additionalOutcomes
+        );
+        return {
+          ...prev,
+          fullExamAttempts,
+          examComponentStats,
+          examWrongQuestionIds,
+        };
+      }
+      return {
+        ...prev,
+        fullExamAttempts,
+      };
+    });
+  };
+
   const recordExamDrillingSession = (
     session: DrillingSessionRecord,
     itemOutcomes: {
@@ -2575,6 +2631,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         recordStudioAttempt,
         recordMultiExamResult,
         recordFullExamAttempt,
+        updateFullExamAttempt,
         recordExamDrillingSession,
         updateAiTutorHistory,
         updateSettings,

@@ -437,31 +437,127 @@ export function speakVerifiedItem(
   return verification;
 }
 
+const FEMALE_VOICE_HINTS = [
+  'female', 'woman', 'kyoko', 'haruka', 'nanami', 'sayaka', 'ayumi', 'o-ren', 'mizuki', 'mayu', 'shiori',
+  'samantha', 'karen', 'moira', 'serena', 'martha', 'victoria', 'allison', 'ava', 'susan', 'tessa',
+  'aria', 'jenny', 'sonia', 'libby', 'natasha', 'clara', 'zira', 'hazel', 'catherine', 'linda',
+  'laila', 'zariyah', 'salma', 'mariam', 'rana', 'amira', 'fatima', 'hoda',
+];
+
+const MALE_VOICE_HINTS = [
+  'male', 'man', 'otoya', 'ichiro', 'keita', 'daichi', 'naoki', 'takumi', 'hattori',
+  'daniel', 'alex', 'arthur', 'oliver', 'gordon', 'fred', 'tom', 'lee', 'aaron', 'nicky',
+  'guy', 'ryan', 'william', 'liam', 'david', 'george', 'mark', 'james', 'richard',
+  'maged', 'tarik', 'hamed', 'shakir', 'naayf', 'bassel', 'hamdan',
+];
+
+function scoreVoiceQuality(v: SpeechSynthesisVoice, targetLocale?: string): number {
+  const name = v.name.toLowerCase();
+  const lang = v.lang.toLowerCase();
+  let score = 0;
+  if (targetLocale) {
+    const norm = targetLocale.toLowerCase();
+    if (lang === norm) score += 50;
+    else if (lang.startsWith(norm.split('-')[0])) score += 20;
+  }
+  if (/natural|neural|online|premium|enhanced|siri/.test(name)) score += 35;
+  else if (/google/.test(name)) score += 28;
+  else if (/microsoft|apple|kyoko|otoya|samantha|daniel|karen|maged|laila/.test(name)) score += 20;
+  if (v.localService) score += 8;
+  if (/compact|espeak|festival|eloquence/.test(name)) score -= 25;
+  return score;
+}
+
+function classifyVoiceGender(v: SpeechSynthesisVoice): 'female' | 'male' | 'unknown' {
+  const name = v.name.toLowerCase();
+  // Check explicit 'female' before 'male' because 'female' contains 'male'
+  if (FEMALE_VOICE_HINTS.some((h) => name.includes(h))) return 'female';
+  if (MALE_VOICE_HINTS.some((h) => name.includes(h))) return 'male';
+  return 'unknown';
+}
+
+function normalizeTtsText(text: string, lang: string): string {
+  const lower = lang.toLowerCase();
+  if (lower.startsWith('ja')) {
+    return stripFuriganaMarkup(text)
+      .replace(/[（(]\s*[　\s]+\s*[）)]/g, '、')
+      .replace(/_{2,}/g, '、')
+      .trim();
+  }
+  if (lower.startsWith('ar')) {
+    // Keep Arabic harakat (tashkil) intact so Fusha i'rab endings are pronounced accurately!
+    return text
+      .replace(/_{2,}/g, '، ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  // English: clean blanks and awkward written notation for natural speech
+  return text
+    .replace(/_{2,}/g, ' blank ')
+    .replace(/\b([A-D]):\s+/g, '$1. ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function pickJapaneseVoices(): SpeechSynthesisVoice[] {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
   const voices = window.speechSynthesis.getVoices();
   const jaVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('ja'));
-  // Prefer local service voices first for lower latency
-  return jaVoices.sort((a, b) => Number(b.localService) - Number(a.localService));
+  return jaVoices.sort((a, b) => scoreVoiceQuality(b, 'ja-JP') - scoreVoiceQuality(a, 'ja-JP'));
 }
 
 function getVoiceAndPitch(
   role: SpeakerRole,
-  jaVoices: SpeechSynthesisVoice[]
+  voices: SpeechSynthesisVoice[]
 ): { voice?: SpeechSynthesisVoice; pitch: number } {
-  const primary = jaVoices[0];
-  const secondary = jaVoices[1] ?? primary;
-  const tertiary = jaVoices[2] ?? primary;
+  if (voices.length === 0) {
+    switch (role) {
+      case 'female':
+        return { pitch: 1.06 };
+      case 'male':
+        return { pitch: 0.91 };
+      case 'female2':
+        return { pitch: 1.11 };
+      case 'male2':
+        return { pitch: 0.86 };
+      case 'narrator':
+      default:
+        return { pitch: 1.0 };
+    }
+  }
+
+  const females = voices.filter((v) => classifyVoiceGender(v) === 'female');
+  const males = voices.filter((v) => classifyVoiceGender(v) === 'male');
+  const primary = voices[0];
+
+  const pickFemale = (idx: number) => females[idx] ?? females[0] ?? voices[idx % voices.length] ?? primary;
+  const pickMale = (idx: number) =>
+    males[idx] ??
+    males[0] ??
+    voices.find((v) => v !== females[0]) ??
+    primary;
 
   switch (role) {
-    case 'female':
-      return { voice: primary, pitch: 1.12 };
-    case 'male':
-      return { voice: secondary, pitch: 0.84 };
-    case 'female2':
-      return { voice: tertiary, pitch: 1.24 };
-    case 'male2':
-      return { voice: secondary, pitch: 0.74 };
+    case 'female': {
+      const voice = pickFemale(0);
+      const isNaturalMatch = females.includes(voice);
+      return { voice, pitch: isNaturalMatch ? 1.01 : 1.07 };
+    }
+    case 'male': {
+      const voice = pickMale(0);
+      const isNaturalMatch = males.includes(voice);
+      return { voice, pitch: isNaturalMatch ? 0.98 : 0.9 };
+    }
+    case 'female2': {
+      const voice = pickFemale(1);
+      const isDistinct = females.length > 1;
+      return { voice, pitch: isDistinct ? 1.03 : 1.1 };
+    }
+    case 'male2': {
+      const voice = pickMale(1);
+      const isDistinct = males.length > 1;
+      return { voice, pitch: isDistinct ? 0.95 : 0.85 };
+    }
     case 'narrator':
     default:
       return { voice: primary, pitch: 1.0 };
@@ -765,11 +861,13 @@ export interface DialogueCue {
   id: string;
   role: SpeakerRole;
   text: string;
+  rate?: number;
   pauseAfterMs?: number;
 }
 
 /**
- * Sequentially play a multi-speaker Japanese dialogue with natural pauses and speaker pitch/voice differentiation.
+ * Sequentially play a multi-speaker Japanese dialogue with natural pauses, per-cue rate calibration,
+ * and speaker pitch/voice differentiation.
  * Returns a cancel function that immediately stops playback and prevents subsequent cues.
  */
 export function playDialogueSequence(
@@ -789,7 +887,7 @@ export function playDialogueSequence(
   if (isNativeAndroidTts()) {
     let cancelled = false;
     let timerId: number | null = null;
-    const rate = Math.max(0.5, Math.min(2, options.rate ?? 0.94));
+    const baseRate = Math.max(0.5, Math.min(2, options.rate ?? 0.94));
 
     const cancel = () => {
       cancelled = true;
@@ -814,7 +912,8 @@ export function playDialogueSequence(
 
       const cue = cues[idx];
       options.onCueStart?.(cue.id, idx);
-      const clean = stripFuriganaMarkup(cue.text).trim();
+      const clean = normalizeTtsText(cue.text, 'ja-JP');
+      const cueRate = Math.max(0.5, Math.min(2, cue.rate ?? baseRate));
       const mediaPitch = getMediaPitchForRole(cue.role);
       const { pitch: ttsPitch } = getVoiceAndPitch(cue.role, []);
 
@@ -832,20 +931,20 @@ export function playDialogueSequence(
         return;
       }
 
-      OfflineAudio.play({ text: clean, rate, pitch: mediaPitch, allowNetwork: true })
+      OfflineAudio.play({ text: clean, rate: cueRate, pitch: mediaPitch, allowNetwork: true })
         .then((res) => {
           if (cancelled) return;
           if (res.played || res.reason === 'interrupted') {
             nextStep();
             return;
           }
-          return NativeTts.speak({ text: clean, lang: 'ja-JP', rate, pitch: ttsPitch })
+          return NativeTts.speak({ text: clean, lang: 'ja-JP', rate: cueRate, pitch: ttsPitch })
             .then(() => nextStep())
             .catch(() => nextStep());
         })
         .catch(() => {
           if (cancelled) return;
-          void NativeTts.speak({ text: clean, lang: 'ja-JP', rate, pitch: ttsPitch })
+          void NativeTts.speak({ text: clean, lang: 'ja-JP', rate: cueRate, pitch: ttsPitch })
             .then(() => nextStep())
             .catch(() => nextStep());
         });
@@ -862,7 +961,7 @@ export function playDialogueSequence(
 
   let cancelled = false;
   let timerId: number | null = null;
-  const rate = options.rate ?? 0.94;
+  const baseRate = Math.max(0.5, Math.min(2, options.rate ?? 0.94));
   const jaVoices = pickJapaneseVoices();
 
   const cancel = () => {
@@ -891,10 +990,11 @@ export function playDialogueSequence(
     options.onCueStart?.(cue.id, idx);
 
     try {
-      const clean = stripFuriganaMarkup(cue.text);
+      const clean = normalizeTtsText(cue.text, 'ja-JP');
+      const cueRate = Math.max(0.5, Math.min(2, cue.rate ?? baseRate));
       const utterance = new SpeechSynthesisUtterance(clean);
       utterance.lang = 'ja-JP';
-      utterance.rate = rate;
+      utterance.rate = cueRate;
 
       const { voice, pitch } = getVoiceAndPitch(cue.role, jaVoices);
       utterance.pitch = pitch;
@@ -957,16 +1057,11 @@ function pickVoicesForLang(lang: string): SpeechSynthesisVoice[] {
     (v) => v.lang.toLowerCase().startsWith(base) && v.lang.toLowerCase() !== norm
   );
   const combined = [...exact, ...family];
-  return combined.sort((a, b) => {
-    const aExact = a.lang.toLowerCase() === norm ? 1 : 0;
-    const bExact = b.lang.toLowerCase() === norm ? 1 : 0;
-    if (aExact !== bExact) return bExact - aExact;
-    return Number(b.localService) - Number(a.localService);
-  });
+  return combined.sort((a, b) => scoreVoiceQuality(b, lang) - scoreVoiceQuality(a, lang));
 }
 
 /**
- * Speak text in any supported language locale (ja-JP, en-US, en-GB, ar-SA, etc.).
+ * Speak text in any supported language locale (ja-JP, en-US, en-GB, en-AU, en-CA, ar-SA, etc.).
  * Automatically routes Japanese through speakJapanese() so Android offline MP3 packs remain active.
  */
 export function speakText(
@@ -976,7 +1071,7 @@ export function speakText(
   role: SpeakerRole = 'narrator',
   onEnd?: () => void
 ): void {
-  const clean = text.trim();
+  const clean = normalizeTtsText(text, lang);
   if (!clean) {
     onEnd?.();
     return;
@@ -1060,6 +1155,7 @@ export function speakText(
         utterance.pitch = pitch;
         if (voice) {
           utterance.voice = voice;
+          utterance.lang = voice.lang || lang;
         }
 
         activeUtterance = utterance;
@@ -1130,12 +1226,14 @@ export interface MultiLangDialogueCue {
   role: SpeakerRole;
   text: string;
   lang?: string;
+  rate?: number;
   pauseAfterMs?: number;
 }
 
 /**
  * Sequentially play a multi-speaker dialogue in any supported language locale
- * (en-US, en-GB, ar-SA, etc.) with role pitch/voice variation and clean cancellation.
+ * (ja-JP, en-US, en-GB, en-AU, en-CA, ar-SA, etc.) with per-cue rate calibration,
+ * natural pauses, accent matching, and clean cancellation.
  */
 export function playMultiLangDialogue(
   cues: MultiLangDialogueCue[],
@@ -1158,7 +1256,7 @@ export function playMultiLangDialogue(
 
   let cancelled = false;
   let timerId: number | null = null;
-  const rate = Math.max(0.5, Math.min(2, options.rate ?? 0.94));
+  const baseRate = Math.max(0.5, Math.min(2, options.rate ?? 0.94));
 
   const cancel = () => {
     cancelled = true;
@@ -1183,8 +1281,9 @@ export function playMultiLangDialogue(
 
     const cue = cues[idx];
     options.onCueStart?.(cue.id, idx);
-    const clean = cue.text.trim();
     const cueLang = cue.lang || defaultLang;
+    const clean = normalizeTtsText(cue.text, cueLang);
+    const cueRate = Math.max(0.5, Math.min(2, cue.rate ?? baseRate));
 
     const nextStep = () => {
       if (cancelled) return;
@@ -1200,7 +1299,7 @@ export function playMultiLangDialogue(
       return;
     }
 
-    speakText(clean, cueLang, rate, cue.role, nextStep);
+    speakText(clean, cueLang, cueRate, cue.role, nextStep);
   };
 
   speakAt(0);

@@ -335,7 +335,9 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
                             Skor Terbaik
                           </div>
                           <div className="text-base font-extrabold font-mono-num text-emerald-700 dark:text-emerald-400">
-                            {bestAttempt.scaledLabel.split(' ')[0]}
+                            {bestAttempt.variantId === 'ielts'
+                              ? `Band ${bestAttempt.scaledTotal.toFixed(1)}`
+                              : bestAttempt.scaledTotal}
                           </div>
                         </div>
                       )}
@@ -345,7 +347,7 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-700 dark:text-slate-300 font-mono-num">
                       <span className="inline-flex items-center gap-1">
                         <Layers className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                        {item.totalQuestions} Soal
+                        {item.totalQuestions} Butir
                       </span>
                       <span className="text-slate-300 dark:text-slate-700">·</span>
                       <span className="inline-flex items-center gap-1">
@@ -367,19 +369,22 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
 
                     {/* Section Breakdown List */}
                     <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800 text-xs">
-                      {item.sections.map((sec) => (
-                        <div
-                          key={sec.id}
-                          className="px-3 sm:px-3.5 py-2 flex items-start sm:items-center justify-between gap-2 min-w-0"
-                        >
-                          <span className="font-medium text-slate-700 dark:text-slate-300 min-w-0 break-words leading-snug">
-                            {sec.title}
-                          </span>
-                          <span className="font-mono-num font-semibold text-slate-500 dark:text-slate-400 shrink-0 whitespace-nowrap">
-                            {sec.questionCount} soal · {sec.durationMin} mnt
-                          </span>
-                        </div>
-                      ))}
+                      {item.sections.map((sec) => {
+                        const isProdSec = sec.sectionKind === 'writing' || sec.sectionKind === 'speaking';
+                        return (
+                          <div
+                            key={sec.id}
+                            className="px-3 sm:px-3.5 py-2 flex items-start sm:items-center justify-between gap-2 min-w-0"
+                          >
+                            <span className="font-medium text-slate-700 dark:text-slate-300 min-w-0 break-words leading-snug">
+                              {sec.title}
+                            </span>
+                            <span className="font-mono-num font-semibold text-slate-500 dark:text-slate-400 shrink-0 whitespace-nowrap">
+                              {sec.questionCount} {isProdSec ? 'tugas' : 'soal'} · {sec.durationMin} mnt
+                            </span>
+                          </div>
+                        );
+                      })}
                     </div>
 
                     {/* Paused / Saved Draft Banner */}

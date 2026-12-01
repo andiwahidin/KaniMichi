@@ -20,7 +20,42 @@ export type ExamQuestionFormat =
   | 'tfng'
   | 'cloze'
   | 'matching'
-  | 'short-answer';
+  | 'short-answer'
+  | 'writing'
+  | 'speaking';
+
+export interface ExamRubricCriterion {
+  id: string;
+  name: string;
+  description: string;
+}
+
+export interface AiProductiveTaskGrade {
+  kind: 'writing' | 'speaking';
+  overallScore: number;
+  maxScore: number;
+  scoreLabel: string;
+  summaryId: string;
+  progressComparisonId?: string;
+  transcript?: string;
+  criteriaFeedback: {
+    criterionId: string;
+    criterionName: string;
+    score: number;
+    commentId: string;
+  }[];
+  strengthsId?: string[];
+  improvementsId?: string[];
+  pronunciationAndFluencyId?: string[];
+  corrections?: {
+    original: string;
+    corrected: string;
+    reasonId: string;
+  }[];
+  improvedSample?: string;
+  examTipsId?: string;
+  evaluatedAt: number;
+}
 
 export interface ExamDialogueLine {
   speaker: string;
@@ -28,6 +63,8 @@ export interface ExamDialogueLine {
   text: string;
   translationId?: string;
   localeOverride?: string;
+  pauseAfterMs?: number;
+  rateOverride?: number;
 }
 
 export interface ExamStimulus {
@@ -35,14 +72,20 @@ export interface ExamStimulus {
   kind: 'passage' | 'audio' | 'notice' | 'table';
   title: string;
   subtitle?: string;
-  /** Numbered paragraphs for reading / passage-grammar / TOEIC Part 6–7 */
+  /** Numbered paragraphs for reading / passage-grammar / TOEIC Part 6–7 / integrated prompts */
   paragraphs?: string[];
-  /** Listening dialogue cues (for Listening / Choukai / Istima') */
+  /** Listening dialogue cues (for Listening / Choukai / Istima' / Speaking & Integrated Writing audio) */
   audioLines?: ExamDialogueLine[];
-  /** Optional scene/visual context description (e.g. TOEIC Part 1 photograph description) */
+  /** Optional scene/visual context description (e.g. TOEIC Part 1 photograph description or IELTS chart summary) */
   sceneDescription?: string;
-  /** Optional default TTS locale (e.g. 'ja-JP', 'en-US', 'en-GB', 'ar-SA') */
+  /** Optional default TTS locale (e.g. 'ja-JP', 'en-US', 'en-GB', 'en-AU', 'en-CA', 'ar-SA') */
   audioLocale?: string;
+  /** Optional authentic exam-calibrated speech rate (e.g. 0.78 for JLPT N5 up to 1.10 for JLPT N1) */
+  audioRate?: number;
+  /** Optional display label for the recording accent (e.g. 'Aksen UK (en-GB)') */
+  audioAccentLabel?: string;
+  /** Optional display label for official exam tempo */
+  audioSpeedLabel?: string;
   /** Optional glossary shown only during post-exam review */
   glossary?: { term: string; meaningId: string }[];
 }
@@ -78,6 +121,20 @@ export interface ExamPackageQuestion {
   answerIndex: number;
   /** Optional accepted text answers for IELTS short-answer / completion */
   acceptedAnswers?: string[];
+  /** Minimum word target for Writing tasks (e.g. 150 or 250) */
+  minWords?: number;
+  /** Official recommended time per task in minutes (e.g. 20 min Task 1, 40 min Task 2) */
+  recommendedMin?: number;
+  /** Official Speaking preparation time in seconds (e.g. 15s, 30s, 60s) */
+  prepTimeSec?: number;
+  /** Official Speaking response time in seconds (e.g. 45s, 60s, 120s) */
+  speakTimeSec?: number;
+  /** Weight multiplier for composite section scoring (e.g. IELTS Writing Task 1 = 1, Task 2 = 2) */
+  taskWeight?: number;
+  /** Official rubric criteria sent to AI evaluator */
+  rubricCriteria?: ExamRubricCriterion[];
+  /** High-band structural outline / key points shown in Bahasa Indonesia during review */
+  sampleOutlineId?: string;
   explanationId: string;
 }
 
@@ -94,7 +151,9 @@ export interface ExamSectionSpec {
   nativeTitle?: string;
   timeLimitSec: number;
   isListening: boolean;
-  /** Official proctored rule: 1 play per listening stimulus */
+  /** Distinguishes objective MCQ/short-answer sections from AI-graded Writing & Speaking sections */
+  sectionKind?: 'objective' | 'writing' | 'speaking';
+  /** Official proctored rule: 1 play per listening/integrated audio stimulus */
   maxAudioPlays: number;
   instructionsId: string;
   subTypes: ExamSectionSubTypeMeta[];
@@ -124,6 +183,7 @@ export interface ExamPackageManifestSectionSummary {
   questionCount: number;
   durationMin: number;
   isListening: boolean;
+  sectionKind?: 'objective' | 'writing' | 'speaking';
 }
 
 export interface ExamPackageManifestItem {
@@ -163,7 +223,7 @@ export interface ActiveExamSessionDraft {
   isPaused: boolean;
   pausedAt: number | null;
   pauseCount: number;
-  /** Question ID -> chosen option index (or string for short-answer) */
+  /** Question ID -> chosen option index (or string for short-answer / writing essay / speaking transcript) */
   answers: Record<string, number | string>;
   flaggedIds: string[];
   /** Stimulus ID or Question ID -> completed audio play count */
@@ -172,6 +232,8 @@ export interface ActiveExamSessionDraft {
   lockedSectionIds: string[];
   /** Whether user is currently on the inter-section transition screen */
   awaitingNextSection: boolean;
+  /** Optional saved AI evaluations for productive tasks */
+  aiEvaluations?: Record<string, AiProductiveTaskGrade>;
 }
 
 export interface FullExamSectionScore {
@@ -183,6 +245,8 @@ export interface FullExamSectionScore {
   scaledMax: number;
   minPass?: number;
   passed?: boolean;
+  isAiGraded?: boolean;
+  pendingAiCount?: number;
 }
 
 export interface FullExamSubTypeBreakdown {
@@ -216,6 +280,10 @@ export interface FullExamAttemptRecord {
   /** Persisted answers for post-exam review reopening */
   answers: Record<string, number | string>;
   flaggedIds?: string[];
+  /** AI rubric grades for Writing and Speaking tasks keyed by question ID */
+  aiEvaluations?: Record<string, AiProductiveTaskGrade>;
+  /** Count of productive tasks that have not been AI-graded yet */
+  pendingAiGradingCount?: number;
 }
 
 export interface ComponentMasteryStat {

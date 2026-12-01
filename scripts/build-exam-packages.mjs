@@ -73,6 +73,50 @@ import {
   TOAFL_SET2_ERROR_ID,
   TOAFL_SET2_READING,
 } from './exam-banks/ar-bank-set2.mjs';
+import {
+  JLPT_STAR_ORDER_SET3,
+  JLPT_PASSAGE_GRAMMAR_SET3,
+  JLPT_INFO_RETRIEVAL_SET3,
+  JLPT_QUICK_RESPONSE_SET3,
+  JLPT_READING_SET3,
+} from './exam-banks/ja-bank-set3.mjs';
+import { JLPT_CHOUKAI_SET3 } from './exam-banks/ja-choukai-set3.mjs';
+import {
+  TOEFL_SET4_PART_A,
+  TOEFL_SET4_LONGER_CONVOS,
+  TOEFL_SET4_ACADEMIC_TALKS,
+  TOEFL_SET4_STRUCTURE,
+  TOEFL_SET4_ERROR_ID,
+} from './exam-banks/en-set4-listening-structure.mjs';
+import { ACADEMIC_READING_SET4 } from './exam-banks/en-set4-reading.mjs';
+import {
+  TOEIC_SET3_PART1,
+  TOEIC_SET3_PART2,
+  TOEIC_SET3_PART3,
+  TOEIC_SET3_PART4,
+} from './exam-banks/en-toeic-set3-listening.mjs';
+import {
+  TOEIC_SET3_PART5,
+  TOEIC_SET3_PART6,
+  TOEIC_SET3_PART7,
+} from './exam-banks/en-toeic-set3-reading.mjs';
+import {
+  TOAFL_SET3_HIWAR_QASHIR,
+  TOAFL_SET3_HIWAR_THAWIL,
+  TOAFL_SET3_MUHADHARAH,
+  TOAFL_SET3_IKMAL,
+  TOAFL_SET3_ERROR_ID,
+  TOAFL_SET3_READING,
+} from './exam-banks/ar-bank-set3.mjs';
+import {
+  TOEFL_IBT_SPEAKING_RUBRIC,
+  TOEFL_IBT_WRITING_RUBRIC,
+  IELTS_WRITING_TASK1_RUBRIC,
+  IELTS_WRITING_TASK2_RUBRIC,
+  IELTS_SPEAKING_RUBRIC,
+  TOEFL_IBT_PRODUCTIVE_SETS,
+  IELTS_PRODUCTIVE_SETS,
+} from './exam-banks/en-productive-bank.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -138,6 +182,311 @@ function finalizeSection(pkgId, sectionSpec) {
   };
 }
 
+const ACCENT_SHORT_NAME = {
+  'ja-JP': 'Tokyo (ja-JP)',
+  'en-US': 'US (en-US)',
+  'en-GB': 'UK (en-GB)',
+  'en-AU': 'Australia (en-AU)',
+  'en-CA': 'Kanada (en-CA)',
+  'ar-SA': 'Arab Fusha (ar-SA)',
+};
+
+function getCalibratedAudioSpec(variantId, subTypeId) {
+  switch (variantId) {
+    case 'jlpt-n5': {
+      const isQuick = subTypeId === 'choukai-quick';
+      const rate = isQuick ? 0.83 : 0.78;
+      return {
+        defaultLocale: 'ja-JP',
+        rate,
+        narratorRate: 0.76,
+        turnPauseMs: isQuick ? 480 : 580,
+        beforeQuestionPauseMs: 780,
+        optionPauseMs: 650,
+        speedLabel: isQuick ? `Tempo Resmi N5 · Respons Cepat (${rate.toFixed(2)}×)` : `Tempo Resmi JLPT N5 · Lambat & Jelas (${rate.toFixed(2)}×)`,
+      };
+    }
+    case 'jlpt-n4': {
+      const isQuick = subTypeId === 'choukai-quick';
+      const rate = isQuick ? 0.89 : 0.85;
+      return {
+        defaultLocale: 'ja-JP',
+        rate,
+        narratorRate: 0.83,
+        turnPauseMs: isQuick ? 440 : 500,
+        beforeQuestionPauseMs: 700,
+        optionPauseMs: 620,
+        speedLabel: isQuick ? `Tempo Resmi N4 · Respons Cepat (${rate.toFixed(2)}×)` : `Tempo Resmi JLPT N4 · Dasar-Menengah (${rate.toFixed(2)}×)`,
+      };
+    }
+    case 'jlpt-n3': {
+      const isQuick = subTypeId === 'choukai-quick';
+      const rate = isQuick ? 0.98 : 0.94;
+      return {
+        defaultLocale: 'ja-JP',
+        rate,
+        narratorRate: 0.91,
+        turnPauseMs: isQuick ? 380 : 420,
+        beforeQuestionPauseMs: 620,
+        optionPauseMs: 560,
+        speedLabel: isQuick ? `Tempo Resmi N3 · Respons Cepat (${rate.toFixed(2)}×)` : `Tempo Resmi JLPT N3 · Alami Menengah (${rate.toFixed(2)}×)`,
+      };
+    }
+    case 'jlpt-n2': {
+      const isQuick = subTypeId === 'choukai-quick';
+      const rate = isQuick ? 1.07 : 1.03;
+      return {
+        defaultLocale: 'ja-JP',
+        rate,
+        narratorRate: 0.98,
+        turnPauseMs: isQuick ? 320 : 350,
+        beforeQuestionPauseMs: 540,
+        optionPauseMs: 520,
+        speedLabel: isQuick ? `Tempo Resmi N2 · Respons Cepat (${rate.toFixed(2)}×)` : `Tempo Resmi JLPT N2 · Cepat Alami (${rate.toFixed(2)}×)`,
+      };
+    }
+    case 'jlpt-n1': {
+      const isQuick = subTypeId === 'choukai-quick';
+      const rate = isQuick ? 1.14 : 1.1;
+      return {
+        defaultLocale: 'ja-JP',
+        rate,
+        narratorRate: 1.04,
+        turnPauseMs: isQuick ? 280 : 300,
+        beforeQuestionPauseMs: 480,
+        optionPauseMs: 480,
+        speedLabel: isQuick ? `Tempo Resmi N1 · Respons Cepat (${rate.toFixed(2)}×)` : `Tempo Resmi JLPT N1 · Native Cepat (${rate.toFixed(2)}×)`,
+      };
+    }
+    case 'toefl-itp': {
+      const rate = subTypeId === 'listening-part-a' ? 0.95 : subTypeId === 'listening-part-b' ? 0.97 : 0.96;
+      return {
+        defaultLocale: 'en-US',
+        rate,
+        narratorRate: 0.93,
+        turnPauseMs: 430,
+        beforeQuestionPauseMs: 600,
+        optionPauseMs: 550,
+        speedLabel: `Tempo Resmi TOEFL ITP · Studio US (${rate.toFixed(2)}×)`,
+      };
+    }
+    case 'toefl-ibt': {
+      const rate = subTypeId === 'ibt-listen-convo' ? 1.04 : 1.01;
+      return {
+        defaultLocale: 'en-US',
+        rate,
+        narratorRate: 0.98,
+        turnPauseMs: 340,
+        beforeQuestionPauseMs: 540,
+        optionPauseMs: 500,
+        speedLabel: `Tempo Resmi TOEFL iBT · Alami Kampus (${rate.toFixed(2)}×)`,
+      };
+    }
+    case 'ielts': {
+      const rate =
+        subTypeId === 'ielts-listen-p1'
+          ? 0.96
+          : subTypeId === 'ielts-listen-p2'
+          ? 0.97
+          : subTypeId === 'ielts-listen-p3'
+          ? 1.01
+          : 1.0;
+      return {
+        defaultLocale: 'en-GB',
+        rate,
+        narratorRate: 0.95,
+        turnPauseMs: 400,
+        beforeQuestionPauseMs: 580,
+        optionPauseMs: 540,
+        speedLabel: `Tempo Resmi IELTS · Aksen Internasional (${rate.toFixed(2)}×)`,
+      };
+    }
+    case 'toeic': {
+      const rate =
+        subTypeId === 'toeic-part1'
+          ? 0.94
+          : subTypeId === 'toeic-part2'
+          ? 1.0
+          : subTypeId === 'toeic-part3'
+          ? 1.04
+          : 1.01;
+      return {
+        defaultLocale: 'en-US',
+        rate,
+        narratorRate: 0.95,
+        turnPauseMs: subTypeId === 'toeic-part1' ? 680 : 360,
+        beforeQuestionPauseMs: 560,
+        optionPauseMs: 680,
+        speedLabel: `Tempo Resmi TOEIC · Bisnis Global (${rate.toFixed(2)}×)`,
+      };
+    }
+    case 'toafl':
+    default: {
+      const rate = subTypeId === 'toafl-hiwar-qashir' ? 0.88 : subTypeId === 'toafl-hiwar-thawil' ? 0.91 : 0.93;
+      return {
+        defaultLocale: 'ar-SA',
+        rate,
+        narratorRate: 0.87,
+        turnPauseMs: 480,
+        beforeQuestionPauseMs: 680,
+        optionPauseMs: 600,
+        speedLabel: `Tempo Resmi TOAFL · Fusha Akademik (${rate.toFixed(2)}×)`,
+      };
+    }
+  }
+}
+
+function expandPackedToeicPart1Lines(lines, optionPauseMs) {
+  const expanded = [];
+  for (const ln of lines || []) {
+    const txt = String(ln.text || '');
+    if (/\bA:\s+/.test(txt) && /\bB:\s+/.test(txt) && /\bC:\s+/.test(txt) && /\bD:\s+/.test(txt)) {
+      const matches = txt.match(/[A-D]:\s*[\s\S]*?(?=\s+[A-D]:\s|$)/g);
+      if (matches && matches.length >= 4) {
+        matches.forEach((seg, sIdx) => {
+          const clean = seg.replace(/^([A-D]):\s*/, '$1. ').trim();
+          expanded.push({
+            ...ln,
+            text: clean,
+            pauseAfterMs: sIdx < matches.length - 1 ? optionPauseMs : 350,
+          });
+        });
+        continue;
+      }
+    }
+    const isStatement = /^[A-D]\.\s/.test(txt.trim());
+    expanded.push({
+      ...ln,
+      ...(isStatement ? { pauseAfterMs: optionPauseMs } : {}),
+    });
+  }
+  return expanded;
+}
+
+function calibratePackageListeningAudio(pkg) {
+  const ieltsP1Accents = ['en-GB', 'en-AU', 'en-GB', 'en-CA', 'en-GB', 'en-US', 'en-AU', 'en-GB', 'en-CA', 'en-GB'];
+  const ieltsP2Accents = ['en-GB', 'en-AU', 'en-CA', 'en-GB'];
+  const ieltsP3Pairs = [
+    ['en-GB', 'en-AU'],
+    ['en-CA', 'en-GB'],
+    ['en-AU', 'en-US'],
+  ];
+  const ieltsP4Accents = ['en-GB', 'en-AU', 'en-CA'];
+  const toeicFourAccents = ['en-US', 'en-GB', 'en-CA', 'en-AU'];
+  const toeicDualPairs = [
+    ['en-US', 'en-GB'],
+    ['en-CA', 'en-AU'],
+    ['en-GB', 'en-US'],
+    ['en-AU', 'en-CA'],
+  ];
+
+  const sections = pkg.sections.map((sec) => {
+    const hasAudioStimuli =
+      Array.isArray(sec.stimuli) &&
+      sec.stimuli.some((s) => s.kind === 'audio' || (Array.isArray(s.audioLines) && s.audioLines.length > 0));
+    if ((!sec.isListening && !hasAudioStimuli) || !Array.isArray(sec.stimuli) || sec.stimuli.length === 0) {
+      return sec;
+    }
+
+    // Map stimulusId -> subTypeId from questions
+    const stimSubType = new Map();
+    for (const q of sec.questions) {
+      if (q.stimulusId && !stimSubType.has(q.stimulusId)) {
+        stimSubType.set(q.stimulusId, q.subTypeId);
+      }
+    }
+
+    const subCounters = new Map();
+    const calibratedStimuli = sec.stimuli.map((stim) => {
+      const hasLines = Array.isArray(stim.audioLines) && stim.audioLines.length > 0;
+      if (stim.kind !== 'audio' && !hasLines) return stim;
+      const subTypeId = stimSubType.get(stim.id);
+      const trackIdx = subCounters.get(subTypeId) || 0;
+      subCounters.set(subTypeId, trackIdx + 1);
+
+      const spec = getCalibratedAudioSpec(pkg.variantId, subTypeId);
+      let audioLocale = stim.audioLocale || spec.defaultLocale;
+      let dualAccentPair = null;
+
+      if (pkg.variantId === 'ielts') {
+        if (subTypeId === 'ielts-listen-p1') {
+          audioLocale = ieltsP1Accents[trackIdx % ieltsP1Accents.length];
+        } else if (subTypeId === 'ielts-listen-p2') {
+          audioLocale = ieltsP2Accents[trackIdx % ieltsP2Accents.length];
+        } else if (subTypeId === 'ielts-listen-p3') {
+          dualAccentPair = ieltsP3Pairs[trackIdx % ieltsP3Pairs.length];
+          audioLocale = dualAccentPair[0];
+        } else if (subTypeId === 'ielts-listen-p4') {
+          audioLocale = ieltsP4Accents[trackIdx % ieltsP4Accents.length];
+        }
+      } else if (pkg.variantId === 'toeic') {
+        if (subTypeId === 'toeic-part1' || subTypeId === 'toeic-part2' || subTypeId === 'toeic-part4') {
+          audioLocale = toeicFourAccents[trackIdx % toeicFourAccents.length];
+        } else if (subTypeId === 'toeic-part3') {
+          dualAccentPair = toeicDualPairs[trackIdx % toeicDualPairs.length];
+          audioLocale = dualAccentPair[0];
+        }
+      }
+
+      let rawLines = Array.isArray(stim.audioLines) ? stim.audioLines : [];
+      if (pkg.variantId === 'toeic' && subTypeId === 'toeic-part1') {
+        rawLines = expandPackedToeicPart1Lines(rawLines, spec.optionPauseMs);
+      }
+
+      const calibratedLines = rawLines.map((ln, idx) => {
+        const isNarrator = ln.role === 'narrator' || ln.speaker === 'Narrator' || ln.speaker === 'Question';
+        const isQuestion = ln.speaker === 'Question';
+        const nextLine = rawLines[idx + 1];
+        const nextIsQuestion = nextLine?.speaker === 'Question';
+
+        const updated = { ...ln };
+        if (dualAccentPair && !updated.localeOverride) {
+          updated.localeOverride =
+            ln.role === 'female' ? dualAccentPair[1] : dualAccentPair[0];
+        }
+        if (isNarrator && updated.rateOverride == null && spec.narratorRate !== spec.rate) {
+          updated.rateOverride = spec.narratorRate;
+        }
+        if (updated.pauseAfterMs == null) {
+          if (nextIsQuestion) {
+            updated.pauseAfterMs = spec.beforeQuestionPauseMs;
+          } else if (isQuestion) {
+            updated.pauseAfterMs = 350;
+          } else if (isNarrator && idx === 0) {
+            updated.pauseAfterMs = Math.max(spec.turnPauseMs, 560);
+          } else {
+            updated.pauseAfterMs = spec.turnPauseMs;
+          }
+        }
+        return updated;
+      });
+
+      const audioAccentLabel = dualAccentPair
+        ? `Multi-Aksen ${ACCENT_SHORT_NAME[dualAccentPair[0]]} & ${ACCENT_SHORT_NAME[dualAccentPair[1]]}`
+        : `Aksen ${ACCENT_SHORT_NAME[audioLocale] || audioLocale}`;
+
+      return {
+        ...stim,
+        audioLocale,
+        audioRate: spec.rate,
+        audioAccentLabel,
+        audioSpeedLabel: spec.speedLabel,
+        audioLines: calibratedLines,
+      };
+    });
+
+    return {
+      ...sec,
+      stimuli: calibratedStimuli,
+    };
+  });
+
+  return {
+    ...pkg,
+    sections,
+  };
+}
+
 function finalizePackage(pkg) {
   let num = 1;
   const sections = pkg.sections.map((sec, sIdx) => {
@@ -153,12 +502,12 @@ function finalizePackage(pkg) {
   const totalQuestions = sections.reduce((sum, s) => sum + s.questions.length, 0);
   const totalDurationSec = sections.reduce((sum, s) => sum + s.timeLimitSec, 0);
 
-  return {
+  return calibratePackageListeningAudio({
     ...pkg,
     totalQuestions,
     totalDurationSec,
     sections,
-  };
+  });
 }
 
 // ============================================================================
@@ -234,7 +583,7 @@ for (const row of curriculumRaw) {
 }
 
 // ============================================================================
-// 1. JLPT Builder (N5 Paket 1–3, N4–N1 Paket 1–2)
+// 1. JLPT Builder (N5 Paket 1–4, N4–N1 Paket 1–3)
 // ============================================================================
 
 function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
@@ -243,6 +592,7 @@ function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
   const variantId = `jlpt-${levelLower}`;
   const pkgId = `${variantId}-0${pkgNum}`;
   const useExpBank = (levelNum === 5 && pkgNum === 3) || (levelNum < 5 && pkgNum === 2);
+  const useSet3Bank = (levelNum === 5 && pkgNum === 4) || (levelNum < 5 && pkgNum === 3);
 
   const allGrammar = loadAllJlptPacks('grammar', levelLower);
   const allKanaVocab = loadAllJlptPacks('kana-vocab', levelLower);
@@ -396,7 +746,9 @@ function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
 
   // 2b. Star-Order ★ (文の組み立て)
   const starBank = JLPT_STAR_ORDER[levelStr] || JLPT_STAR_ORDER.N5;
-  const starSlice = useExpBank
+  const starSlice = useSet3Bank
+    ? JLPT_STAR_ORDER_SET3[levelStr].slice(0, counts.star)
+    : useExpBank
     ? JLPT_STAR_ORDER_EXP[levelStr].slice(0, counts.star)
     : pkgNum === 2 && starBank.length >= 10
     ? starBank.slice(6, 6 + counts.star)
@@ -420,7 +772,9 @@ function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
 
   // 2c. Passage Grammar (文章の文法)
   const passGramBank = JLPT_PASSAGE_GRAMMAR[levelStr];
-  const passGramEntry = useExpBank
+  const passGramEntry = useSet3Bank
+    ? JLPT_PASSAGE_GRAMMAR_SET3[levelStr]
+    : useExpBank
     ? JLPT_PASSAGE_GRAMMAR_EXP[levelStr]
     : pkgNum === 2 && passGramBank.length > 1
     ? passGramBank[1]
@@ -446,13 +800,25 @@ function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
     });
   });
 
-  // 2d. Reading Comprehension (読解: Short, Mid, Long) from public/data/reading/
-  const readingPool =
-    levelNum === 5 && pkgNum === 3
-      ? [...allReading.slice(9, 12), ...allReading.slice(21), ...JLPT_READING_EXP_N5]
-      : pkgNum === 2
-      ? allReading.slice(Math.floor(allReading.length / 2))
-      : allReading;
+  // 2d. Reading Comprehension (読解: Short, Mid, Long) from public/data/reading/ + fresh Set 3 passages
+  let readingPool;
+  if (useSet3Bank) {
+    if (levelNum === 5) {
+      readingPool = JLPT_READING_SET3.N5;
+    } else if (levelNum === 4) {
+      readingPool = [...allReading.slice(9, 12), ...allReading.slice(21), ...JLPT_READING_SET3.N4];
+    } else if (levelNum === 3) {
+      readingPool = [...allReading.slice(9, 12), ...allReading.slice(20), ...JLPT_READING_SET3.N3];
+    } else {
+      readingPool = [...allReading.slice(7, 12), ...allReading.slice(19)];
+    }
+  } else if (levelNum === 5 && pkgNum === 3) {
+    readingPool = [...allReading.slice(9, 12), ...allReading.slice(21), ...JLPT_READING_EXP_N5];
+  } else if (pkgNum === 2) {
+    readingPool = allReading.slice(Math.floor(allReading.length / 2));
+  } else {
+    readingPool = allReading;
+  }
   let readQCount = 0;
   for (const rp of readingPool) {
     if (readQCount >= counts.readingTarget) break;
@@ -498,7 +864,9 @@ function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
 
   // 2e. Information Retrieval (情報検索)
   const infoBank = JLPT_INFO_RETRIEVAL[levelStr];
-  const infoEntry = useExpBank
+  const infoEntry = useSet3Bank
+    ? JLPT_INFO_RETRIEVAL_SET3[levelStr]
+    : useExpBank
     ? JLPT_INFO_RETRIEVAL_EXP[levelStr]
     : pkgNum === 2 && infoBank.length > 1
     ? infoBank[1]
@@ -527,12 +895,13 @@ function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
   // --- Choukai (Listening) ---
   const choukaiStimuli = [];
   const choukaiQuestions = [];
-  const listeningPool =
-    levelNum === 5 && pkgNum === 3
-      ? JLPT_CHOUKAI_EXP.N5.slice(0, counts.listenTracks)
-      : useExpBank
-      ? [...allListening.slice(counts.listenTracks), ...(JLPT_CHOUKAI_EXP[levelStr] || [])].slice(0, counts.listenTracks)
-      : sliceForPkg(allListening, counts.listenTracks);
+  const listeningPool = useSet3Bank
+    ? JLPT_CHOUKAI_SET3[levelStr].slice(0, counts.listenTracks)
+    : levelNum === 5 && pkgNum === 3
+    ? JLPT_CHOUKAI_EXP.N5.slice(0, counts.listenTracks)
+    : useExpBank
+    ? [...allListening.slice(counts.listenTracks), ...(JLPT_CHOUKAI_EXP[levelStr] || [])].slice(0, counts.listenTracks)
+    : sliceForPkg(allListening, counts.listenTracks);
 
   const taskLabelMap = {
     kadai: ['choukai-kadai', 'Pemahaman Tugas (課題理解)'],
@@ -596,7 +965,9 @@ function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
 
   // Quick Response (即時応答)
   const quickBank = JLPT_QUICK_RESPONSE[levelStr];
-  const quickSlice = useExpBank
+  const quickSlice = useSet3Bank
+    ? JLPT_QUICK_RESPONSE_SET3[levelStr].slice(0, counts.quick)
+    : useExpBank
     ? JLPT_QUICK_RESPONSE_EXP[levelStr].slice(0, counts.quick)
     : pkgNum === 2 && quickBank.length >= 12
     ? quickBank.slice(6, 6 + counts.quick)
@@ -696,7 +1067,14 @@ function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
         },
       ];
 
-  const setLetter = pkgNum === 1 ? 'Set A' : pkgNum === 2 ? 'Set B — Soal Berbeda' : 'Set C — Soal Baru';
+  const setLetter =
+    pkgNum === 1
+      ? 'Set A'
+      : pkgNum === 2
+      ? 'Set B — Soal Berbeda'
+      : pkgNum === 3
+      ? 'Set C — Soal Baru'
+      : 'Set D — Soal Terbaru';
   return finalizePackage({
     id: pkgId,
     variantId,
@@ -712,18 +1090,21 @@ function buildJlptPackage({ levelNum, pkgNum, seedBase }) {
 }
 
 // ============================================================================
-// 2. TOEFL ITP Builder (Paket 1, 2 & 3 — 140 Qs, 115 min each, zero overlap)
+// 2. TOEFL ITP Builder (Paket 1–4 — 140 Qs, 115 min each, zero overlap)
 // ============================================================================
 
 function buildToeflItpPackage(pkgNum) {
   const pkgId = `toefl-itp-0${pkgNum}`;
   const isSet2 = pkgNum === 2;
   const isSet3 = pkgNum === 3;
+  const isSet4 = pkgNum === 4;
 
   // Section 1: Listening Comprehension (50 Qs, 35 min)
   const lStimuli = [];
   const lQuestions = [];
-  const partADialogues = isSet3
+  const partADialogues = isSet4
+    ? TOEFL_SET4_PART_A.slice(0, 30)
+    : isSet3
     ? TOEFL_SET3_PART_A.slice(0, 30)
     : TOEFL_PART_A_DIALOGUES.slice(isSet2 ? 30 : 0, isSet2 ? 60 : 30);
   partADialogues.forEach((d, idx) => {
@@ -748,7 +1129,9 @@ function buildToeflItpPackage(pkgNum) {
     });
   });
 
-  const convos = isSet3
+  const convos = isSet4
+    ? TOEFL_SET4_LONGER_CONVOS.slice(0, 2)
+    : isSet3
     ? TOEFL_SET3_LONGER_CONVOS.slice(0, 2)
     : TOEFL_LONGER_CONVERSATIONS.slice(isSet2 ? 2 : 0, isSet2 ? 4 : 2);
   convos.forEach((c, idx) => {
@@ -775,7 +1158,9 @@ function buildToeflItpPackage(pkgNum) {
     });
   });
 
-  const talks = isSet3
+  const talks = isSet4
+    ? TOEFL_SET4_ACADEMIC_TALKS.slice(0, 3)
+    : isSet3
     ? TOEFL_SET3_ACADEMIC_TALKS.slice(0, 3)
     : TOEFL_ACADEMIC_TALKS.slice(isSet2 ? 3 : 0, isSet2 ? 6 : 3);
   talks.forEach((t, idx) => {
@@ -804,7 +1189,9 @@ function buildToeflItpPackage(pkgNum) {
 
   // Section 2: Structure & Written Expression (40 Qs, 25 min)
   const sQuestions = [];
-  const structSlice = isSet3
+  const structSlice = isSet4
+    ? TOEFL_SET4_STRUCTURE.slice(0, 15)
+    : isSet3
     ? TOEFL_SET3_STRUCTURE.slice(0, 15)
     : TOEFL_STRUCTURE_QUESTIONS.slice(isSet2 ? 15 : 0, isSet2 ? 30 : 15);
   structSlice.forEach((s) => {
@@ -819,7 +1206,9 @@ function buildToeflItpPackage(pkgNum) {
     });
   });
 
-  const errSlice = isSet3
+  const errSlice = isSet4
+    ? TOEFL_SET4_ERROR_ID.slice(0, 25)
+    : isSet3
     ? TOEFL_SET3_ERROR_ID.slice(0, 25)
     : TOEFL_ERROR_ID_QUESTIONS.slice(isSet2 ? 25 : 0, isSet2 ? 50 : 25);
   errSlice.forEach((e) => {
@@ -843,7 +1232,9 @@ function buildToeflItpPackage(pkgNum) {
   // Section 3: Reading Comprehension (50 Qs, 55 min — 5 passages × 10 Qs)
   const rStimuli = [];
   const rQuestions = [];
-  const passages = isSet3
+  const passages = isSet4
+    ? ACADEMIC_READING_SET4.slice(0, 5)
+    : isSet3
     ? ACADEMIC_READING_SET3.slice(0, 5)
     : ACADEMIC_READING_PASSAGES.slice(isSet2 ? 5 : 0, isSet2 ? 10 : 5);
   passages.forEach((p, idx) => {
@@ -887,7 +1278,14 @@ function buildToeflItpPackage(pkgNum) {
     });
   });
 
-  const formLabel = pkgNum === 1 ? 'Form A' : pkgNum === 2 ? 'Form B — Soal Berbeda' : 'Form C — Soal Baru';
+  const formLabel =
+    pkgNum === 1
+      ? 'Form A'
+      : pkgNum === 2
+      ? 'Form B — Soal Berbeda'
+      : pkgNum === 3
+      ? 'Form C — Soal Baru'
+      : 'Form D — Soal Terbaru';
   return finalizePackage({
     id: pkgId,
     variantId: 'toefl-itp',
@@ -934,16 +1332,19 @@ function buildToeflItpPackage(pkgNum) {
 }
 
 // ============================================================================
-// 3. TOEFL iBT Builder (Paket 1 & 2 — 48 objective Qs, 71 min + Productive Bridge)
+// 3. TOEFL iBT Builder (Paket 1–3 — 48 objective Qs, 71 min + Productive Bridge)
 // ============================================================================
 
 function buildToeflIbtPackage(pkgNum = 1) {
   const pkgId = `toefl-ibt-0${pkgNum}`;
   const isSet2 = pkgNum === 2;
+  const isSet3 = pkgNum === 3;
   // Reading: 2 Academic Passages × 10 Qs = 20 Qs (35 min)
   const rStimuli = [];
   const rQuestions = [];
-  const ibtPassages = isSet2
+  const ibtPassages = isSet3
+    ? [ACADEMIC_READING_SET4[0], ACADEMIC_READING_SET4[2]]
+    : isSet2
     ? [ACADEMIC_READING_SET3[0], ACADEMIC_READING_SET3[2]]
     : [ACADEMIC_READING_PASSAGES[0], ACADEMIC_READING_PASSAGES[5]];
   ibtPassages.forEach((p, idx) => {
@@ -982,7 +1383,11 @@ function buildToeflIbtPackage(pkgNum = 1) {
   // Listening: 2 Campus Convos × 4 (8 Qs) + 5 Academic Lectures × 4 (20 Qs) = 28 Qs (36 min)
   const lStimuli = [];
   const lQuestions = [];
-  const ibtConvos = isSet2 ? TOEFL_SET3_LONGER_CONVOS.slice(0, 2) : TOEFL_LONGER_CONVERSATIONS.slice(0, 2);
+  const ibtConvos = isSet3
+    ? TOEFL_SET4_LONGER_CONVOS.slice(0, 2)
+    : isSet2
+    ? TOEFL_SET3_LONGER_CONVOS.slice(0, 2)
+    : TOEFL_LONGER_CONVERSATIONS.slice(0, 2);
   ibtConvos.forEach((c, idx) => {
     const stimId = `${pkgId}-lc-${idx + 1}`;
     lStimuli.push({
@@ -1006,7 +1411,11 @@ function buildToeflIbtPackage(pkgNum = 1) {
       });
     });
   });
-  const ibtLectures = isSet2 ? TOEFL_SET3_ACADEMIC_TALKS.slice(0, 5) : TOEFL_ACADEMIC_TALKS.slice(0, 5);
+  const ibtLectures = isSet3
+    ? TOEFL_SET4_ACADEMIC_TALKS.slice(0, 5)
+    : isSet2
+    ? TOEFL_SET3_ACADEMIC_TALKS.slice(0, 5)
+    : TOEFL_ACADEMIC_TALKS.slice(0, 5);
   ibtLectures.forEach((t, idx) => {
     const stimId = `${pkgId}-ll-${idx + 1}`;
     lStimuli.push({
@@ -1031,25 +1440,80 @@ function buildToeflIbtPackage(pkgNum = 1) {
     });
   });
 
+  // Speaking: 4 Official Tasks (16 min — AI-graded 0–30)
+  const prodSet = TOEFL_IBT_PRODUCTIVE_SETS[(pkgNum - 1) % TOEFL_IBT_PRODUCTIVE_SETS.length];
+  const sStimuli = [];
+  const sQuestions = [];
+  prodSet.speaking.forEach((task, idx) => {
+    const stimId = `${pkgId}-sp-${idx + 1}`;
+    sStimuli.push({
+      id: stimId,
+      ...task.stimulus,
+    });
+    sQuestions.push({
+      subTypeId: task.subTypeId,
+      subTypeLabel: task.subTypeLabel,
+      format: 'speaking',
+      stimulusId: stimId,
+      prompt: task.prompt,
+      promptSub: task.promptSub,
+      prepTimeSec: task.prepTimeSec,
+      speakTimeSec: task.speakTimeSec,
+      rubricCriteria: TOEFL_IBT_SPEAKING_RUBRIC,
+      sampleOutlineId: task.sampleOutlineId,
+      choices: [],
+      answerIndex: -1,
+      explanationId: task.explanationId,
+    });
+  });
+
+  // Writing: 2 Official Tasks (29 min — AI-graded 0–30)
+  const wStimuli = [];
+  const wQuestions = [];
+  prodSet.writing.forEach((task, idx) => {
+    const stimId = `${pkgId}-wr-${idx + 1}`;
+    wStimuli.push({
+      id: stimId,
+      ...task.stimulus,
+    });
+    wQuestions.push({
+      subTypeId: task.subTypeId,
+      subTypeLabel: task.subTypeLabel,
+      format: 'writing',
+      stimulusId: stimId,
+      prompt: task.prompt,
+      promptSub: task.promptSub,
+      minWords: task.minWords,
+      recommendedMin: task.recommendedMin,
+      rubricCriteria: TOEFL_IBT_WRITING_RUBRIC,
+      sampleOutlineId: task.sampleOutlineId,
+      choices: [],
+      answerIndex: -1,
+      explanationId: task.explanationId,
+    });
+  });
+
   return finalizePackage({
     id: pkgId,
     variantId: 'toefl-ibt',
     language: 'en',
     packageNumber: pkgNum,
     title: `TOEFL iBT — Paket ${pkgNum}`,
-    subtitle: isSet2
-      ? 'Format Modern iBT (Set B — Soal Baru): Reading (20 Soal) + Listening (28 Soal) · 71 Menit'
-      : 'Format Modern iBT: Reading (20 Soal) + Listening (28 Soal) · 71 Menit',
+    subtitle: isSet3
+      ? 'Simulasi Lengkap 4 Seksi Resmi (Set C): Reading (20) · Listening (28) · Speaking (4) · Writing (2) · 116 Menit'
+      : isSet2
+      ? 'Simulasi Lengkap 4 Seksi Resmi (Set B): Reading (20) · Listening (28) · Speaking (4) · Writing (2) · 116 Menit'
+      : 'Simulasi Lengkap 4 Seksi Resmi: Reading (20) · Listening (28) · Speaking (4) · Writing (2) · 116 Menit',
     difficultyLabel: 'Akademik Pascasarjana (CEFR B2–C2)',
-    officialScaleLabel: 'Skala 0–120 (Proyeksi Objektif)',
+    officialScaleLabel: 'Skala 0–120 (4 Seksi Resmi)',
     passingBenchmarkLabel: 'Target ≥ 90 / 120',
-    productiveBridgeNote: 'Untuk melengkapi simulasi 4 keterampilan iBT, lanjutkan latihan Speaking (4 tugas) & Writing (Integrated + Academic Discussion) di modul Latihan Bahasa Inggris.',
     sections: [
       {
         id: 'ibt-reading',
         title: 'Section 1: Academic Reading',
         timeLimitSec: 35 * 60,
         isListening: false,
+        sectionKind: 'objective',
         maxAudioPlays: 0,
         instructionsId: '2 teks akademik panjang (20 soal) dalam 35 menit sesuai format iBT terbaru.',
         stimuli: rStimuli,
@@ -1060,28 +1524,56 @@ function buildToeflIbtPackage(pkgNum = 1) {
         title: 'Section 2: Campus & Lecture Listening',
         timeLimitSec: 36 * 60,
         isListening: true,
+        sectionKind: 'objective',
         maxAudioPlays: 1,
         instructionsId: '2 percakapan kampus dan 5 kuliah akademik (28 soal) dalam 36 menit. Setiap rekaman hanya dapat diputar 1 kali.',
         stimuli: lStimuli,
         questions: lQuestions,
+      },
+      {
+        id: 'ibt-speaking',
+        title: 'Section 3: Speaking (4 Tasks · AI Rubric)',
+        timeLimitSec: 16 * 60,
+        isListening: false,
+        sectionKind: 'speaking',
+        maxAudioPlays: 1,
+        instructionsId: '4 tugas resmi TOEFL iBT Speaking (1 Independent + 3 Integrated Campus/Academic) dalam 16 menit. Rekam suara via mikrofon atau ketik transkrip; dinilai oleh AI berdasarkan rubrik ETS (0–30).',
+        stimuli: sStimuli,
+        questions: sQuestions,
+      },
+      {
+        id: 'ibt-writing',
+        title: 'Section 4: Writing (2 Tasks · AI Rubric)',
+        timeLimitSec: 29 * 60,
+        isListening: false,
+        sectionKind: 'writing',
+        maxAudioPlays: 1,
+        instructionsId: '2 tugas resmi TOEFL iBT Writing (Task 1 Integrated Reading+Lecture ~20m & Task 2 Academic Discussion ~10m) dalam 29 menit. Dinilai oleh AI berdasarkan rubrik ETS (0–30).',
+        stimuli: wStimuli,
+        questions: wQuestions,
       },
     ],
   });
 }
 
 // ============================================================================
-// 4. IELTS Academic Builder (Paket 1 & 2 — 80 objective Qs, 90 min + TFNG/Completion)
+// 4. IELTS Academic Builder (Paket 1–3 — 80 objective Qs, 90 min + TFNG/Completion)
 // ============================================================================
 
 function buildIeltsPackage(pkgNum = 1) {
   const pkgId = `ielts-0${pkgNum}`;
   const isSet2 = pkgNum === 2;
+  const isSet3 = pkgNum === 3;
   // Listening: 40 Qs in 30 min (4 Official Parts × 10 Qs)
   const lStimuli = [];
   const lQuestions = [];
 
   // Part 1 (Everyday Social Transactional — 10 Qs from short dialogues)
-  const p1Dialogues = isSet2 ? TOEFL_SET3_PART_A.slice(0, 10) : TOEFL_PART_A_DIALOGUES.slice(0, 10);
+  const p1Dialogues = isSet3
+    ? TOEFL_SET4_PART_A.slice(0, 10)
+    : isSet2
+    ? TOEFL_SET3_PART_A.slice(0, 10)
+    : TOEFL_PART_A_DIALOGUES.slice(0, 10);
   p1Dialogues.forEach((d, i) => {
     const stimId = `${pkgId}-lp1-${i + 1}`;
     lStimuli.push({
@@ -1105,7 +1597,9 @@ function buildIeltsPackage(pkgNum = 1) {
   });
 
   // Part 2 (Everyday Monologue / Public Info — 10 Qs from public talks)
-  const ieltsP2Talks = isSet2
+  const ieltsP2Talks = isSet3
+    ? TOEIC_SET3_PART4.slice(0, 4)
+    : isSet2
     ? TOEIC_SET2_PART4.slice(0, 4)
     : [...TOEIC_PART4_TALKS.slice(0, 3), TOEIC_PART4_EXTRA[2]];
   let p2Count = 0;
@@ -1137,7 +1631,11 @@ function buildIeltsPackage(pkgNum = 1) {
 
   // Part 3 (Academic Discussion — 10 Qs from longer academic convos)
   let p3Count = 0;
-  const ieltsP3Convos = isSet2 ? TOEFL_SET3_LONGER_CONVOS.slice(0, 3) : TOEFL_LONGER_CONVERSATIONS.slice(0, 3);
+  const ieltsP3Convos = isSet3
+    ? TOEFL_SET4_LONGER_CONVOS.slice(0, 3)
+    : isSet2
+    ? TOEFL_SET3_LONGER_CONVOS.slice(0, 3)
+    : TOEFL_LONGER_CONVERSATIONS.slice(0, 3);
   ieltsP3Convos.forEach((c, idx) => {
     const stimId = `${pkgId}-lp3-${idx + 1}`;
     lStimuli.push({
@@ -1166,7 +1664,11 @@ function buildIeltsPackage(pkgNum = 1) {
 
   // Part 4 (Academic Lecture — 10 Qs from academic talks)
   let p4Count = 0;
-  const ieltsP4Talks = isSet2 ? TOEFL_SET3_ACADEMIC_TALKS.slice(0, 3) : TOEFL_ACADEMIC_TALKS.slice(0, 3);
+  const ieltsP4Talks = isSet3
+    ? TOEFL_SET4_ACADEMIC_TALKS.slice(0, 3)
+    : isSet2
+    ? TOEFL_SET3_ACADEMIC_TALKS.slice(0, 3)
+    : TOEFL_ACADEMIC_TALKS.slice(0, 3);
   ieltsP4Talks.forEach((t, idx) => {
     const stimId = `${pkgId}-lp4-${idx + 1}`;
     lStimuli.push({
@@ -1196,7 +1698,9 @@ function buildIeltsPackage(pkgNum = 1) {
   // Academic Reading: 4 Passages × 10 Qs = 40 Qs in 60 min (preserving TFNG & Short-Answer Completion!)
   const rStimuli = [];
   const rQuestions = [];
-  const ieltsPassages = isSet2
+  const ieltsPassages = isSet3
+    ? [ACADEMIC_READING_SET4[0], ACADEMIC_READING_SET4[1], ACADEMIC_READING_SET4[3], ACADEMIC_READING_SET4[4]]
+    : isSet2
     ? [ACADEMIC_READING_SET3[0], ACADEMIC_READING_SET3[1], ACADEMIC_READING_SET3[3], ACADEMIC_READING_SET3[4]]
     : [ACADEMIC_READING_PASSAGES[1], ACADEMIC_READING_PASSAGES[3], ACADEMIC_READING_PASSAGES[6], ACADEMIC_READING_PASSAGES[9]];
   ieltsPassages.forEach(
@@ -1225,25 +1729,81 @@ function buildIeltsPackage(pkgNum = 1) {
     }
   );
 
+  // Academic Writing: Task 1 (weight 1, 20m, >=150w) + Task 2 (weight 2, 40m, >=250w) = 60 min
+  const ieltsProd = IELTS_PRODUCTIVE_SETS[(pkgNum - 1) % IELTS_PRODUCTIVE_SETS.length];
+  const wStimuli = [];
+  const wQuestions = [];
+  ieltsProd.writing.forEach((task, idx) => {
+    const stimId = `${pkgId}-w-${idx + 1}`;
+    wStimuli.push({
+      id: stimId,
+      ...task.stimulus,
+    });
+    wQuestions.push({
+      subTypeId: task.subTypeId,
+      subTypeLabel: task.subTypeLabel,
+      format: 'writing',
+      stimulusId: stimId,
+      prompt: task.prompt,
+      promptSub: task.promptSub,
+      minWords: task.minWords,
+      recommendedMin: task.recommendedMin,
+      taskWeight: task.taskWeight,
+      rubricCriteria: idx === 0 ? IELTS_WRITING_TASK1_RUBRIC : IELTS_WRITING_TASK2_RUBRIC,
+      sampleOutlineId: task.sampleOutlineId,
+      choices: [],
+      answerIndex: -1,
+      explanationId: task.explanationId,
+    });
+  });
+
+  // Speaking: Part 1 Interview + Part 2 Cue Card + Part 3 Abstract Discussion = 15 min
+  const sStimuli = [];
+  const sQuestions = [];
+  ieltsProd.speaking.forEach((task, idx) => {
+    const stimId = `${pkgId}-s-${idx + 1}`;
+    sStimuli.push({
+      id: stimId,
+      ...task.stimulus,
+    });
+    sQuestions.push({
+      subTypeId: task.subTypeId,
+      subTypeLabel: task.subTypeLabel,
+      format: 'speaking',
+      stimulusId: stimId,
+      prompt: task.prompt,
+      promptSub: task.promptSub,
+      prepTimeSec: task.prepTimeSec,
+      speakTimeSec: task.speakTimeSec,
+      rubricCriteria: IELTS_SPEAKING_RUBRIC,
+      sampleOutlineId: task.sampleOutlineId,
+      choices: [],
+      answerIndex: -1,
+      explanationId: task.explanationId,
+    });
+  });
+
   return finalizePackage({
     id: pkgId,
     variantId: 'ielts',
     language: 'en',
     packageNumber: pkgNum,
     title: `IELTS Academic — Paket ${pkgNum}`,
-    subtitle: isSet2
-      ? 'Simulasi Penuh Objektif (Set B — Soal Baru): Listening (40 Soal · 30m) + Academic Reading (40 Soal · 60m)'
-      : 'Simulasi Penuh Objektif: Listening (40 Soal · 30m) + Academic Reading (40 Soal · 60m)',
+    subtitle: isSet3
+      ? 'Simulasi Lengkap 4 Keterampilan (Set C): Listening (40) · Reading (40) · Writing (2) · Speaking (3) · 165 Menit'
+      : isSet2
+      ? 'Simulasi Lengkap 4 Keterampilan (Set B): Listening (40) · Reading (40) · Writing (2) · Speaking (3) · 165 Menit'
+      : 'Simulasi Lengkap 4 Keterampilan: Listening (40) · Reading (40) · Writing (2) · Speaking (3) · 165 Menit',
     difficultyLabel: 'IELTS Academic (Band 4.0–9.0)',
-    officialScaleLabel: 'Band 0.0–9.0',
+    officialScaleLabel: 'Band 0.0–9.0 (4 Keterampilan Resmi)',
     passingBenchmarkLabel: 'Target Band ≥ 6.5',
-    productiveBridgeNote: 'Untuk latihan Writing Task 1 & Task 2 serta Speaking Part 1–3 dengan penilaian rubrik Band 0–9, lanjutkan ke modul Writing & Speaking Bahasa Inggris.',
     sections: [
       {
         id: 'ielts-listening',
         title: 'Section 1: IELTS Listening (Parts 1–4)',
         timeLimitSec: 30 * 60,
         isListening: true,
+        sectionKind: 'objective',
         maxAudioPlays: 1,
         instructionsId: '40 soal dalam 30 menit (4 bagian dari percakapan sosial hingga kuliah akademik). Audio hanya dapat diputar 1 kali sesuai standar IELTS.',
         stimuli: lStimuli,
@@ -1254,27 +1814,51 @@ function buildIeltsPackage(pkgNum = 1) {
         title: 'Section 2: IELTS Academic Reading',
         timeLimitSec: 60 * 60,
         isListening: false,
+        sectionKind: 'objective',
         maxAudioPlays: 0,
         instructionsId: '40 soal dalam 60 menit mencakup Pilihan Ganda, True / False / Not Given, dan Isian Singkat (One-Word Completion). Perhatikan batas kata pada soal isian.',
         stimuli: rStimuli,
         questions: rQuestions,
+      },
+      {
+        id: 'ielts-writing',
+        title: 'Section 3: IELTS Academic Writing (Tasks 1–2 · AI Rubric)',
+        timeLimitSec: 60 * 60,
+        isListening: false,
+        sectionKind: 'writing',
+        maxAudioPlays: 0,
+        instructionsId: '2 tugas menulis akademik dalam 60 menit: Task 1 Laporan Data (≥150 kata, bobot 1/3, ~20m) & Task 2 Esai Akademik (≥250 kata, bobot 2/3, ~40m). Dinilai oleh AI sesuai 4 kriteria Band IELTS (0.0–9.0).',
+        stimuli: wStimuli,
+        questions: wQuestions,
+      },
+      {
+        id: 'ielts-speaking',
+        title: 'Section 4: IELTS Speaking (Parts 1–3 · AI Rubric)',
+        timeLimitSec: 15 * 60,
+        isListening: false,
+        sectionKind: 'speaking',
+        maxAudioPlays: 2,
+        instructionsId: '3 bagian wawancara resmi dalam 15 menit: Part 1 Wawancara Harian, Part 2 Cue Card (1m persiapan + 2m bicara), dan Part 3 Diskusi Abstrak. Rekam suara via mikrofon atau ketik transkrip; dinilai AI sesuai 4 kriteria Band IELTS (0.0–9.0).',
+        stimuli: sStimuli,
+        questions: sQuestions,
       },
     ],
   });
 }
 
 // ============================================================================
-// 5. TOEIC L&R Builder (Paket 1 & 2 — Full 200 Qs, 120 min, Parts 1–7)
+// 5. TOEIC L&R Builder (Paket 1–3 — Full 200 Qs, 120 min, Parts 1–7)
 // ============================================================================
 
 function buildToeicPackage(pkgNum = 1) {
   const pkgId = `toeic-0${pkgNum}`;
   const isSet2 = pkgNum === 2;
+  const isSet3 = pkgNum === 3;
   const lStimuli = [];
   const lQuestions = [];
 
   // Part 1: Photographs / Scene Description (6 Qs)
-  const p1Scenes = isSet2 ? TOEIC_SET2_PART1 : TOEIC_PART1_SCENES;
+  const p1Scenes = isSet3 ? TOEIC_SET3_PART1 : isSet2 ? TOEIC_SET2_PART1 : TOEIC_PART1_SCENES;
   p1Scenes.forEach((sc, i) => {
     const stimId = `${pkgId}-p1-${i + 1}`;
     lStimuli.push({
@@ -1299,7 +1883,7 @@ function buildToeicPackage(pkgNum = 1) {
   });
 
   // Part 2: Question-Response (25 Qs)
-  const p2Items = isSet2 ? TOEIC_SET2_PART2 : TOEIC_PART2_QR;
+  const p2Items = isSet3 ? TOEIC_SET3_PART2 : isSet2 ? TOEIC_SET2_PART2 : TOEIC_PART2_QR;
   p2Items.forEach(([qText, choices, answerIndex, explanationId], i) => {
     const stimId = `${pkgId}-p2-${i + 1}`;
     lStimuli.push({
@@ -1325,7 +1909,11 @@ function buildToeicPackage(pkgNum = 1) {
   });
 
   // Part 3: Conversations (13 × 3 = 39 Qs)
-  const p3Convos = isSet2 ? TOEIC_SET2_PART3 : [...TOEIC_PART3_CONVERSATIONS, ...TOEIC_PART3_EXTRA];
+  const p3Convos = isSet3
+    ? TOEIC_SET3_PART3
+    : isSet2
+    ? TOEIC_SET2_PART3
+    : [...TOEIC_PART3_CONVERSATIONS, ...TOEIC_PART3_EXTRA];
   p3Convos.forEach((c, i) => {
     const stimId = `${pkgId}-p3-${i + 1}`;
     lStimuli.push({
@@ -1351,7 +1939,11 @@ function buildToeicPackage(pkgNum = 1) {
   });
 
   // Part 4: Talks (10 × 3 = 30 Qs)
-  const p4Talks = isSet2 ? TOEIC_SET2_PART4 : [...TOEIC_PART4_TALKS, ...TOEIC_PART4_EXTRA];
+  const p4Talks = isSet3
+    ? TOEIC_SET3_PART4
+    : isSet2
+    ? TOEIC_SET2_PART4
+    : [...TOEIC_PART4_TALKS, ...TOEIC_PART4_EXTRA];
   p4Talks.forEach((t, i) => {
     const stimId = `${pkgId}-p4-${i + 1}`;
     lStimuli.push({
@@ -1381,7 +1973,7 @@ function buildToeicPackage(pkgNum = 1) {
   const rQuestions = [];
 
   // Part 5: Incomplete Sentences (30 Qs)
-  const p5Items = isSet2 ? TOEIC_SET2_PART5 : TOEIC_PART5_SENTENCES;
+  const p5Items = isSet3 ? TOEIC_SET3_PART5 : isSet2 ? TOEIC_SET2_PART5 : TOEIC_PART5_SENTENCES;
   p5Items.forEach(([prompt, choices, answerIndex, explanationId]) => {
     rQuestions.push({
       subTypeId: 'toeic-part5',
@@ -1395,7 +1987,7 @@ function buildToeicPackage(pkgNum = 1) {
   });
 
   // Part 6: Text Completion (4 × 4 = 16 Qs)
-  const p6Passages = isSet2 ? TOEIC_SET2_PART6 : TOEIC_PART6_PASSAGES;
+  const p6Passages = isSet3 ? TOEIC_SET3_PART6 : isSet2 ? TOEIC_SET2_PART6 : TOEIC_PART6_PASSAGES;
   p6Passages.forEach((p, i) => {
     const stimId = `${pkgId}-p6-${i + 1}`;
     rStimuli.push({
@@ -1420,7 +2012,11 @@ function buildToeicPackage(pkgNum = 1) {
   });
 
   // Part 7: Reading Comprehension Single & Multi-Passage (54 Qs)
-  const p7Passages = isSet2 ? TOEIC_SET2_PART7 : [...TOEIC_PART7_PASSAGES, ...TOEIC_PART7_EXTRA];
+  const p7Passages = isSet3
+    ? TOEIC_SET3_PART7
+    : isSet2
+    ? TOEIC_SET2_PART7
+    : [...TOEIC_PART7_PASSAGES, ...TOEIC_PART7_EXTRA];
   p7Passages.forEach((p, i) => {
     const stimId = `${pkgId}-p7-${i + 1}`;
     const isMulti = p.title.toLowerCase().includes('double');
@@ -1451,7 +2047,9 @@ function buildToeicPackage(pkgNum = 1) {
     language: 'en',
     packageNumber: pkgNum,
     title: `TOEIC L&R — Paket ${pkgNum}`,
-    subtitle: isSet2
+    subtitle: isSet3
+      ? 'Simulasi Penuh 200 Soal (Parts 1–7 · Set C — Soal Terbaru) · 120 Menit Standar Korporasi'
+      : isSet2
       ? 'Simulasi Penuh 200 Soal (Parts 1–7 · Set B — Soal Baru) · 120 Menit Standar Korporasi'
       : 'Simulasi Penuh 200 Soal (Parts 1–7) · 120 Menit Standar Korporasi',
     difficultyLabel: 'Bahasa Inggris Profesional (Skor 10–990)',
@@ -1483,18 +2081,19 @@ function buildToeicPackage(pkgNum = 1) {
 }
 
 // ============================================================================
-// 6. TOAFL Builder (Paket 1 & 2 — Full 140 Qs, 115 min, Fusha)
+// 6. TOAFL Builder (Paket 1–3 — Full 140 Qs, 115 min, Fusha)
 // ============================================================================
 
 function buildToaflPackage(pkgNum = 1) {
   const pkgId = `toafl-0${pkgNum}`;
   const isSet2 = pkgNum === 2;
+  const isSet3 = pkgNum === 3;
 
   // Section 1: Fahm al-Masmu' (50 Qs, 35 min)
   const lStimuli = [];
   const lQuestions = [];
 
-  const hqBank = isSet2 ? TOAFL_SET2_HIWAR_QASHIR : TOAFL_HIWAR_QASHIR;
+  const hqBank = isSet3 ? TOAFL_SET3_HIWAR_QASHIR : isSet2 ? TOAFL_SET2_HIWAR_QASHIR : TOAFL_HIWAR_QASHIR;
   hqBank.forEach((d, idx) => {
     const stimId = `${pkgId}-ar-hq-${idx + 1}`;
     lStimuli.push({
@@ -1517,7 +2116,7 @@ function buildToaflPackage(pkgNum = 1) {
     });
   });
 
-  const htBank = isSet2 ? TOAFL_SET2_HIWAR_THAWIL : TOAFL_HIWAR_THAWIL;
+  const htBank = isSet3 ? TOAFL_SET3_HIWAR_THAWIL : isSet2 ? TOAFL_SET2_HIWAR_THAWIL : TOAFL_HIWAR_THAWIL;
   htBank.forEach((c, idx) => {
     const stimId = `${pkgId}-ar-ht-${idx + 1}`;
     lStimuli.push({
@@ -1542,7 +2141,7 @@ function buildToaflPackage(pkgNum = 1) {
     });
   });
 
-  const mhBank = isSet2 ? TOAFL_SET2_MUHADHARAH : TOAFL_MUHADHARAH;
+  const mhBank = isSet3 ? TOAFL_SET3_MUHADHARAH : isSet2 ? TOAFL_SET2_MUHADHARAH : TOAFL_MUHADHARAH;
   mhBank.forEach((m, idx) => {
     const stimId = `${pkgId}-ar-mh-${idx + 1}`;
     lStimuli.push({
@@ -1569,7 +2168,7 @@ function buildToaflPackage(pkgNum = 1) {
 
   // Section 2: Al-Tarakib wa al-Ta'birat (40 Qs, 25 min)
   const gQuestions = [];
-  const ikmalBank = isSet2 ? TOAFL_SET2_IKMAL : TOAFL_IKMAL_QUESTIONS;
+  const ikmalBank = isSet3 ? TOAFL_SET3_IKMAL : isSet2 ? TOAFL_SET2_IKMAL : TOAFL_IKMAL_QUESTIONS;
   ikmalBank.forEach(([prompt, choices, answerIndex, explanationId]) => {
     gQuestions.push({
       subTypeId: 'toafl-ikmal',
@@ -1582,7 +2181,7 @@ function buildToaflPackage(pkgNum = 1) {
     });
   });
 
-  const errBank = isSet2 ? TOAFL_SET2_ERROR_ID : TOAFL_ERROR_ID_QUESTIONS;
+  const errBank = isSet3 ? TOAFL_SET3_ERROR_ID : isSet2 ? TOAFL_SET2_ERROR_ID : TOAFL_ERROR_ID_QUESTIONS;
   errBank.forEach((e) => {
     const labels = ['A', 'B', 'C', 'D'].map((letter) => {
       const p = e.parts.find((x) => x.segment === letter);
@@ -1603,7 +2202,7 @@ function buildToaflPackage(pkgNum = 1) {
   // Section 3: Fahm al-Maqru' (50 Qs, 55 min — 5 Passages × 10 Qs)
   const rStimuli = [];
   const rQuestions = [];
-  const arReadBank = isSet2 ? TOAFL_SET2_READING : TOAFL_READING_PASSAGES;
+  const arReadBank = isSet3 ? TOAFL_SET3_READING : isSet2 ? TOAFL_SET2_READING : TOAFL_READING_PASSAGES;
   arReadBank.forEach((p, idx) => {
     const stimId = `${pkgId}-ar-rd-${idx + 1}`;
     rStimuli.push({
@@ -1640,7 +2239,9 @@ function buildToaflPackage(pkgNum = 1) {
     language: 'ar',
     packageNumber: pkgNum,
     title: `TOAFL — Paket ${pkgNum}`,
-    subtitle: isSet2
+    subtitle: isSet3
+      ? 'Simulasi Penuh 140 Soal Standar UIN/PTKIN (Set C — Soal Terbaru) · 115 Menit (Fusha)'
+      : isSet2
       ? 'Simulasi Penuh 140 Soal Standar UIN/PTKIN (Set B — Soal Baru) · 115 Menit (Fusha)'
       : 'Simulasi Penuh 140 Soal Standar UIN/PTKIN · 115 Menit (Fusha)',
     difficultyLabel: 'Bahasa Arab Akademik Fusha (Skor 310–677)',
@@ -1685,32 +2286,42 @@ function buildToaflPackage(pkgNum = 1) {
 }
 
 // ============================================================================
-// Assemble, Validate & Write All 22 Packages + manifest.json
+// Assemble, Validate & Write All 32 Packages + manifest.json
 // ============================================================================
 
 const packages = [
   buildJlptPackage({ levelNum: 5, pkgNum: 1, seedBase: 501 }),
   buildJlptPackage({ levelNum: 5, pkgNum: 2, seedBase: 502 }),
   buildJlptPackage({ levelNum: 5, pkgNum: 3, seedBase: 503 }),
+  buildJlptPackage({ levelNum: 5, pkgNum: 4, seedBase: 504 }),
   buildJlptPackage({ levelNum: 4, pkgNum: 1, seedBase: 401 }),
   buildJlptPackage({ levelNum: 4, pkgNum: 2, seedBase: 402 }),
+  buildJlptPackage({ levelNum: 4, pkgNum: 3, seedBase: 403 }),
   buildJlptPackage({ levelNum: 3, pkgNum: 1, seedBase: 301 }),
   buildJlptPackage({ levelNum: 3, pkgNum: 2, seedBase: 302 }),
+  buildJlptPackage({ levelNum: 3, pkgNum: 3, seedBase: 303 }),
   buildJlptPackage({ levelNum: 2, pkgNum: 1, seedBase: 201 }),
   buildJlptPackage({ levelNum: 2, pkgNum: 2, seedBase: 202 }),
+  buildJlptPackage({ levelNum: 2, pkgNum: 3, seedBase: 203 }),
   buildJlptPackage({ levelNum: 1, pkgNum: 1, seedBase: 101 }),
   buildJlptPackage({ levelNum: 1, pkgNum: 2, seedBase: 102 }),
+  buildJlptPackage({ levelNum: 1, pkgNum: 3, seedBase: 103 }),
   buildToeflItpPackage(1),
   buildToeflItpPackage(2),
   buildToeflItpPackage(3),
+  buildToeflItpPackage(4),
   buildToeflIbtPackage(1),
   buildToeflIbtPackage(2),
+  buildToeflIbtPackage(3),
   buildIeltsPackage(1),
   buildIeltsPackage(2),
+  buildIeltsPackage(3),
   buildToeicPackage(1),
   buildToeicPackage(2),
+  buildToeicPackage(3),
   buildToaflPackage(1),
   buildToaflPackage(2),
+  buildToaflPackage(3),
 ];
 
 // Strict validation
@@ -1729,11 +2340,21 @@ for (const pkg of packages) {
         throw new Error(`Duplicate question ID detected: ${q.id}`);
       }
       globalIds.add(q.id);
-      if (!q.prompt || !Array.isArray(q.choices) || q.choices.length < 3) {
-        throw new Error(`Invalid choices/prompt in ${q.id}`);
+      if (!q.prompt) {
+        throw new Error(`Missing prompt in ${q.id}`);
       }
-      if (q.answerIndex < 0 || q.answerIndex >= q.choices.length) {
-        throw new Error(`answerIndex out of bounds in ${q.id}: ${q.answerIndex} / ${q.choices.length}`);
+      const isProductive = q.format === 'writing' || q.format === 'speaking';
+      if (isProductive) {
+        if (!Array.isArray(q.rubricCriteria) || q.rubricCriteria.length < 2) {
+          throw new Error(`Missing rubricCriteria for productive task ${q.id}`);
+        }
+      } else {
+        if (!Array.isArray(q.choices) || q.choices.length < 3) {
+          throw new Error(`Invalid choices/prompt in ${q.id}`);
+        }
+        if (q.answerIndex < 0 || q.answerIndex >= q.choices.length) {
+          throw new Error(`answerIndex out of bounds in ${q.id}: ${q.answerIndex} / ${q.choices.length}`);
+        }
       }
       if (q.stimulusId && !stimIds.has(q.stimulusId)) {
         throw new Error(`Missing stimulusId ${q.stimulusId} referenced by ${q.id}`);
@@ -1775,6 +2396,7 @@ for (const pkg of packages) {
       questionCount: s.questions.length,
       durationMin: Math.round(s.timeLimitSec / 60),
       isListening: s.isListening,
+      ...(s.sectionKind ? { sectionKind: s.sectionKind } : {}),
     })),
     subTypes: subTypeEntries,
   });

@@ -11,12 +11,14 @@ import {
   Clock,
   Flag,
   Headphones,
+  Loader2,
   Lock,
   Pause,
   Play,
   RotateCcw,
   Save,
   ShieldAlert,
+  Sparkles,
   Square,
   Target,
   Volume2,
@@ -26,12 +28,15 @@ import { useApp } from '../context/AppContext';
 import {
   clearExamDraft,
   formatExamClock,
+  isProductiveQuestion,
   isQuestionAnswerCorrect,
   saveExamDraft,
   scoreFullExamPackage,
 } from '../data/examPackageLoader';
+import { buildLearnerContext } from '../lib/aiTutor';
 import type {
   ActiveExamSessionDraft,
+  AiProductiveTaskGrade,
   ExamPackageQuestion,
   ExamSectionSpec,
   ExamStimulus,
@@ -40,7 +45,18 @@ import type {
 } from '../types/examPackage';
 import { formatArabicDisplay } from '../utils/arabic';
 import { playMultiLangDialogue, stopSpeech } from '../utils/audio';
+import {
+  buildExamDialogueCues,
+  formatAccentBadge,
+  getExamListeningAudioProfile,
+} from '../utils/examAudioProfile';
 import { AiExplainButton } from './AiExplainButton';
+import {
+  AiRubricGradeCard,
+  ExamProductiveTaskStage,
+  gradeProductiveTaskWithAi,
+  type SpeakingAudioCapture,
+} from './ExamProductiveTaskStage';
 
 interface ProctoredExamRunnerProps {
   examPackage: FullExamPackage;
@@ -61,7 +77,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
   onExit,
   onLaunchWeaknessDrill,
 }) => {
-  const { state, recordFullExamAttempt } = useApp();
+  const { state, dataset, userProfile, recordFullExamAttempt, updateFullExamAttempt } = useApp();
   const isArabic = examPackage.language === 'ar';
   const defaultEnLocale = state.settings.englishAccent ?? 'en-US';
 
@@ -99,11 +115,30 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
     () => reviewAttempt ?? null
   );
 
+  // Speaking audio recordings (kept in memory during session & grading) + AI rubric evaluations
+  const [speakingAudioMap, setSpeakingAudioMap] = useState<Record<string, SpeakingAudioCapture>>({});
+  const [aiEvaluations, setAiEvaluations] = useState<Record<string, AiProductiveTaskGrade>>(
+    () => reviewAttempt?.aiEvaluations ?? existingDraft?.aiEvaluations ?? {}
+  );
+  const [aiBatchProgress, setAiBatchProgress] = useState<{
+    active: boolean;
+    current: number;
+    total: number;
+    currentLabel: string;
+  }>({ active: false, current: 0, total: 0, currentLabel: '' });
+  const [aiTaskErrors, setAiTaskErrors] = useState<Record<string, string>>({});
+  const [gradingTaskIds, setGradingTaskIds] = useState<Record<string, boolean>>({});
+
   // UI toggles
   const [showNavDrawer, setShowNavDrawer] = useState(false);
   const [confirmEndSection, setConfirmEndSection] = useState(false);
   const [showHarakat, setShowHarakat] = useState<boolean>(false);
-  const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'flagged'>('wrong');
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'flagged'>(() => {
+    const hasProd = examPackage.sections.some(
+      (s) => s.sectionKind === 'writing' || s.sectionKind === 'speaking'
+    );
+    return hasProd ? 'all' : 'wrong';
+  });
   const [reviewSectionFilter, setReviewSectionFilter] = useState<string>('all');
   const [expandedReviewIds, setExpandedReviewIds] = useState<Record<string, boolean>>({});
 
@@ -188,6 +223,123 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
     ]
   );
 
+  const isQuestionAnswered = useCallback(
+    (q: ExamPackageQuestion, ansMap: Record<string, number | string>) => {
+      if (q.format === 'speaking') {
+        const hasAudio = Boolean(speakingAudioMap[q.id]);
+        const txt = ansMap[q.id];
+        return hasAudio || (typeof txt === 'string' && txt.trim().length > 0);
+      }
+      const val = ansMap[q.id];
+      return val !== undefined && val !== '' && (typeof val !== 'string' || val.trim().length > 0);
+    },
+    [speakingAudioMap]
+  );
+
+  // Batch or single AI rubric evaluation for Speaking & Writing tasks
+  const evaluateProductiveTasks = useCallback(
+    async (
+      baseAttempt: FullExamAttemptRecord,
+      targetQuestions: { section: ExamSectionSpec; question: ExamPackageQuestion }[],
+      existingEvals: Record<string, AiProductiveTaskGrade>,
+      audioSnapshot: Record<string, SpeakingAudioCapture>
+    ) => {
+      if (targetQuestions.length === 0) return;
+      const learnerContext = buildLearnerContext(state, dataset, userProfile);
+      let workingEvals = { ...existingEvals };
+      const newOutcomes: {
+        questionId: string;
+        sectionId: string;
+        sectionTitle: string;
+        subTypeId: string;
+        subTypeLabel: string;
+        correct: boolean;
+        timeSec?: number;
+      }[] = [];
+
+      setAiBatchProgress({
+        active: true,
+        current: 0,
+        total: targetQuestions.length,
+        currentLabel: targetQuestions[0].question.subTypeLabel,
+      });
+
+      for (let i = 0; i < targetQuestions.length; i += 1) {
+        const { section, question } = targetQuestions[i];
+        setAiBatchProgress({
+          active: true,
+          current: i + 1,
+          total: targetQuestions.length,
+          currentLabel: question.subTypeLabel,
+        });
+        setGradingTaskIds((prev) => ({ ...prev, [question.id]: true }));
+        setAiTaskErrors((prev) => {
+          const copy = { ...prev };
+          delete copy[question.id];
+          return copy;
+        });
+
+        try {
+          const textResponse =
+            typeof baseAttempt.answers[question.id] === 'string'
+              ? String(baseAttempt.answers[question.id])
+              : '';
+          const audioCapture = audioSnapshot[question.id];
+          const grade = await gradeProductiveTaskWithAi({
+            question,
+            stimulus: question.stimulusId ? stimulusMap.get(question.stimulusId) : undefined,
+            variantId: examPackage.variantId,
+            language: examPackage.language,
+            textResponse,
+            audioCapture,
+            learnerContext,
+          });
+          workingEvals = { ...workingEvals, [question.id]: grade };
+          setAiEvaluations(workingEvals);
+
+          // Persist transcript into attempt answers if AI transcribed audio when text was empty
+          const updatedAnswers =
+            question.format === 'speaking' && grade.transcript && !textResponse.trim()
+              ? { ...baseAttempt.answers, [question.id]: grade.transcript }
+              : baseAttempt.answers;
+
+          const updatedRecord = scoreFullExamPackage(
+            examPackage,
+            updatedAnswers,
+            baseAttempt.elapsedSec,
+            baseAttempt.pauseCount,
+            baseAttempt.flaggedIds ?? [],
+            workingEvals,
+            baseAttempt.id
+          );
+          setCompletedAttempt(updatedRecord);
+
+          newOutcomes.push({
+            questionId: question.id,
+            sectionId: section.id,
+            sectionTitle: section.title,
+            subTypeId: question.subTypeId,
+            subTypeLabel: question.subTypeLabel,
+            correct: isQuestionAnswerCorrect(question, updatedAnswers[question.id], grade),
+            timeSec: 120,
+          });
+          updateFullExamAttempt(updatedRecord, [newOutcomes[newOutcomes.length - 1]]);
+        } catch (err) {
+          const msg =
+            err instanceof Error
+              ? err.message
+              : 'Gagal menilai tugas dengan AI. Pastikan Anda telah menautkan API key Gemini.';
+          setAiTaskErrors((prev) => ({ ...prev, [question.id]: msg }));
+        } finally {
+          setGradingTaskIds((prev) => ({ ...prev, [question.id]: false }));
+        }
+      }
+
+      setAiBatchProgress({ active: false, current: 0, total: 0, currentLabel: '' });
+    },
+    [dataset, examPackage, state, stimulusMap, updateFullExamAttempt, userProfile]
+  );
+
   // Finalize & score full exam
   const finalizeExam = useCallback(
     (finalAnswers: Record<string, number | string>, finalElapsed: number) => {
@@ -197,27 +349,54 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
         finalAnswers,
         finalElapsed,
         pauseCount,
-        flaggedIds
+        flaggedIds,
+        aiEvaluations
       );
       clearExamDraft(examPackage.id);
       setCompletedAttempt(record);
       setPhase('result');
 
-      // Gather granular item outcomes for weakness analytics
-      const outcomes = examPackage.sections.flatMap((sec) =>
-        sec.questions.map((q) => ({
-          questionId: q.id,
-          sectionId: sec.id,
-          sectionTitle: sec.title,
-          subTypeId: q.subTypeId,
-          subTypeLabel: q.subTypeLabel,
-          correct: isQuestionAnswerCorrect(q, finalAnswers[q.id]),
-          timeSec: Math.max(5, Math.round(finalElapsed / Math.max(1, examPackage.totalQuestions))),
-        }))
+      // Record objective item outcomes immediately; productive outcomes are recorded as AI finishes grading
+      const objectiveOutcomes = examPackage.sections.flatMap((sec) =>
+        sec.questions
+          .filter((q) => !isProductiveQuestion(q))
+          .map((q) => ({
+            questionId: q.id,
+            sectionId: sec.id,
+            sectionTitle: sec.title,
+            subTypeId: q.subTypeId,
+            subTypeLabel: q.subTypeLabel,
+            correct: isQuestionAnswerCorrect(q, finalAnswers[q.id]),
+            timeSec: Math.max(5, Math.round(finalElapsed / Math.max(1, examPackage.totalQuestions))),
+          }))
       );
-      recordFullExamAttempt(record, outcomes);
+      recordFullExamAttempt(record, objectiveOutcomes);
+
+      // Automatically evaluate all answered Speaking & Writing tasks via Gemini AI
+      const answeredProductive = examPackage.sections.flatMap((sec) =>
+        sec.questions
+          .filter((q) => {
+            if (!isProductiveQuestion(q) || aiEvaluations[q.id]) return false;
+            const txt = typeof finalAnswers[q.id] === 'string' ? String(finalAnswers[q.id]).trim() : '';
+            return Boolean(speakingAudioMap[q.id]) || txt.length >= 10;
+          })
+          .map((q) => ({ section: sec, question: q }))
+      );
+
+      if (answeredProductive.length > 0) {
+        void evaluateProductiveTasks(record, answeredProductive, aiEvaluations, speakingAudioMap);
+      }
     },
-    [examPackage, flaggedIds, pauseCount, recordFullExamAttempt, stopActiveAudio]
+    [
+      aiEvaluations,
+      evaluateProductiveTasks,
+      examPackage,
+      flaggedIds,
+      pauseCount,
+      recordFullExamAttempt,
+      speakingAudioMap,
+      stopActiveAudio,
+    ]
   );
 
   // Lock active section and advance to intermission or final score
@@ -337,6 +516,9 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
     setFlaggedIds([]);
     setAudioPlayCounts({});
     setLockedSectionIds([]);
+    setSpeakingAudioMap({});
+    setAiEvaluations({});
+    setAiTaskErrors({});
     setCompletedAttempt(null);
     setPhase('active');
   };
@@ -387,8 +569,8 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
     });
   };
 
-  // Strict 1x Audio Playback for Proctored Listening
-  const handlePlayStrictAudio = (stimulus: ExamStimulus, maxPlays: number) => {
+  // Strict 1x Audio Playback for Proctored Listening (calibrated to official exam pace & accents)
+  const handlePlayStrictAudio = (stimulus: ExamStimulus, maxPlays: number, subTypeId?: string) => {
     if (isPaused) return;
     const used = audioPlayCounts[stimulus.id] ?? 0;
     if (maxPlays > 0 && used >= maxPlays) return;
@@ -397,44 +579,42 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
     const lines = stimulus.audioLines ?? [];
     if (lines.length === 0) return;
 
-    const locale =
-      stimulus.audioLocale ??
-      (examPackage.language === 'ja'
+    const fallbackLocale =
+      examPackage.language === 'ja'
         ? 'ja-JP'
         : examPackage.language === 'ar'
         ? 'ar-SA'
-        : defaultEnLocale);
+        : defaultEnLocale;
+
+    const { cues, resolvedLocale, effectiveRate } = buildExamDialogueCues(
+      stimulus,
+      examPackage.variantId,
+      subTypeId,
+      fallbackLocale
+    );
 
     setIsPlayingAudio(true);
     setActiveAudioCueIdx(0);
-    const cancel = playMultiLangDialogue(
-      lines.map((l, idx) => ({
-        id: String(idx),
-        text: l.text,
-        role: l.role,
-        lang: l.localeOverride ?? locale,
-      })),
-      {
-        defaultLang: locale,
-        rate: examPackage.language === 'ja' ? 0.96 : 0.95,
-        onCueStart: (cueId) => setActiveAudioCueIdx(Number(cueId) || 0),
-        onComplete: () => {
-          setIsPlayingAudio(false);
-          setActiveAudioCueIdx(-1);
-          cancelAudioRef.current = null;
-          setAudioPlayCounts((prev) => {
-            const next = { ...prev, [stimulus.id]: (prev[stimulus.id] ?? 0) + 1 };
-            persistDraftNow({ audioPlayCounts: next });
-            return next;
-          });
-        },
-        onError: () => {
-          setIsPlayingAudio(false);
-          setActiveAudioCueIdx(-1);
-          cancelAudioRef.current = null;
-        },
-      }
-    );
+    const cancel = playMultiLangDialogue(cues, {
+      defaultLang: resolvedLocale,
+      rate: effectiveRate,
+      onCueStart: (_cueId, idx) => setActiveAudioCueIdx(idx),
+      onComplete: () => {
+        setIsPlayingAudio(false);
+        setActiveAudioCueIdx(-1);
+        cancelAudioRef.current = null;
+        setAudioPlayCounts((prev) => {
+          const next = { ...prev, [stimulus.id]: (prev[stimulus.id] ?? 0) + 1 };
+          persistDraftNow({ audioPlayCounts: next });
+          return next;
+        });
+      },
+      onError: () => {
+        setIsPlayingAudio(false);
+        setActiveAudioCueIdx(-1);
+        cancelAudioRef.current = null;
+      },
+    });
     cancelAudioRef.current = cancel;
   };
 
@@ -507,7 +687,13 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                     {sec.subTypes.map((st) => `${st.label} (${st.count})`).join(' · ')}
                   </div>
                   <div className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
-                    {sec.isListening ? 'Audio 1× putar · Kunci otomatis' : 'Timer ketat · Kunci per seksi'}
+                    {sec.sectionKind === 'writing'
+                      ? 'Esai / Laporan · Penilaian Rubrik AI'
+                      : sec.sectionKind === 'speaking'
+                      ? 'Rekam Suara / Transkrip · Penilaian Rubrik AI'
+                      : sec.isListening
+                      ? 'Audio 1× putar · Kunci otomatis'
+                      : 'Timer ketat · Kunci per seksi'}
                   </div>
                 </div>
               ))}
@@ -540,7 +726,13 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                         {Math.round(sec.timeLimitSec / 60)} mnt
                       </td>
                       <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">
-                        {sec.isListening ? 'Audio 1× putar · Kunci otomatis' : 'Timer ketat · Kunci per seksi'}
+                        {sec.sectionKind === 'writing'
+                          ? 'Esai / Laporan · Penilaian Rubrik AI'
+                          : sec.sectionKind === 'speaking'
+                          ? 'Rekam Suara / Transkrip · Penilaian Rubrik AI'
+                          : sec.isListening
+                          ? 'Audio 1× putar · Kunci otomatis'
+                          : 'Timer ketat · Kunci per seksi'}
                       </td>
                     </tr>
                   ))}
@@ -606,7 +798,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
     const prevSec = examPackage.sections[sectionIdx];
     const nextSec = examPackage.sections[sectionIdx + 1];
     const prevAnswered = prevSec
-      ? prevSec.questions.filter((q) => answers[q.id] !== undefined && answers[q.id] !== '').length
+      ? prevSec.questions.filter((q) => isQuestionAnswered(q, answers)).length
       : 0;
 
     return (
@@ -623,7 +815,8 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
               {prevSec?.title} Selesai
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 font-mono-num">
-              Terjawab {prevAnswered} dari {prevSec?.questions.length ?? 0} soal · Jawaban tersimpan &amp; terkunci.
+              Terjawab {prevAnswered} dari {prevSec?.questions.length ?? 0}{' '}
+              {prevSec?.sectionKind === 'writing' || prevSec?.sectionKind === 'speaking' ? 'tugas' : 'soal'} · Jawaban tersimpan &amp; terkunci.
             </p>
           </div>
 
@@ -636,8 +829,16 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                 {nextSec.title}
               </div>
               <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 font-mono-num">
-                {nextSec.questions.length} Soal · {Math.round(nextSec.timeLimitSec / 60)} Menit
-                {nextSec.isListening ? ' · Audio 1× Putar' : ''}
+                {nextSec.questions.length}{' '}
+                {nextSec.sectionKind === 'writing' || nextSec.sectionKind === 'speaking' ? 'Tugas' : 'Soal'} ·{' '}
+                {Math.round(nextSec.timeLimitSec / 60)} Menit
+                {nextSec.sectionKind === 'speaking'
+                  ? ' · Rekam Suara / AI Rubric'
+                  : nextSec.sectionKind === 'writing'
+                  ? ' · Esai / AI Rubric'
+                  : nextSec.isListening
+                  ? ' · Audio 1× Putar'
+                  : ''}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed pt-1">
                 {nextSec.instructionsId}
@@ -677,15 +878,25 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
     );
     const weakestSubType = sortedSubTypes[0];
 
+    const evalMap = completedAttempt.aiEvaluations ?? aiEvaluations;
+
     const allReviewItems = examPackage.sections.flatMap((sec) =>
-      sec.questions.map((q) => ({
-        section: sec,
-        question: q,
-        stimulus: q.stimulusId ? stimulusMap.get(q.stimulusId) : undefined,
-        userAnswer: completedAttempt.answers[q.id],
-        isCorrect: isQuestionAnswerCorrect(q, completedAttempt.answers[q.id]),
-        isFlagged: (completedAttempt.flaggedIds ?? []).includes(q.id),
-      }))
+      sec.questions.map((q) => {
+        const aiEval = evalMap[q.id];
+        return {
+          section: sec,
+          question: q,
+          stimulus: q.stimulusId ? stimulusMap.get(q.stimulusId) : undefined,
+          userAnswer: completedAttempt.answers[q.id],
+          aiEval,
+          isCorrect: isQuestionAnswerCorrect(q, completedAttempt.answers[q.id], aiEval),
+          isFlagged: (completedAttempt.flaggedIds ?? []).includes(q.id),
+        };
+      })
+    );
+
+    const pendingProductiveItems = allReviewItems.filter(
+      (item) => isProductiveQuestion(item.question) && !item.aiEval
     );
 
     const filteredReview = allReviewItems.filter((item) => {
@@ -698,6 +909,12 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
     const overallPct = Math.round(
       (completedAttempt.totalCorrect / Math.max(1, completedAttempt.totalQuestions)) * 100
     );
+    const sectionGridClass =
+      completedAttempt.sections.length >= 4
+        ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+        : completedAttempt.sections.length === 2
+        ? 'grid-cols-1 sm:grid-cols-2'
+        : 'grid-cols-1 md:grid-cols-3';
 
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 pb-16 min-w-0">
@@ -780,10 +997,60 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
             </div>
           </div>
 
+          {/* AI Grading Progress or Pending Action Banner */}
+          {aiBatchProgress.active && (
+            <div className="p-4 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/30 flex items-center gap-3 text-xs sm:text-sm text-indigo-900 dark:text-indigo-200">
+              <Loader2 className="w-5 h-5 animate-spin text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <div className="min-w-0">
+                <p className="font-bold">
+                  Menilai Speaking &amp; Writing dengan Rubrik AI ({aiBatchProgress.current}/{aiBatchProgress.total})...
+                </p>
+                <p className="text-xs text-indigo-700 dark:text-indigo-300 truncate">
+                  Sedang mengevaluasi: {aiBatchProgress.currentLabel}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {!aiBatchProgress.active && pendingProductiveItems.length > 0 && (
+            <div className="p-4 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-1 text-xs text-amber-900 dark:text-amber-200">
+                <p className="font-bold flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 shrink-0" />
+                  {pendingProductiveItems.length} Tugas Speaking/Writing Belum Dinilai AI
+                </p>
+                <p className="leading-relaxed">
+                  Pastikan Anda sudah masuk akun &amp; menautkan API key Gemini (di Pengaturan AI) lalu klik tombol di samping untuk menghitung skor Speaking &amp; Writing resmi.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  void evaluateProductiveTasks(
+                    completedAttempt,
+                    pendingProductiveItems.map((it) => ({ section: it.section, question: it.question })),
+                    evalMap,
+                    speakingAudioMap
+                  )
+                }
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                Nilai Semua dengan AI
+              </button>
+            </div>
+          )}
+
           {/* Section Breakdown Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div className={`grid ${sectionGridClass} gap-4 pt-2 border-t border-slate-100 dark:border-slate-800`}>
             {completedAttempt.sections.map((sec) => {
-              const secPct = Math.round((sec.correct / Math.max(1, sec.total)) * 100);
+              const secPct = sec.isAiGraded
+                ? sec.scaledMax > 0
+                  ? Math.round((sec.scaledScore / sec.scaledMax) * 100)
+                  : 0
+                : Math.round((sec.correct / Math.max(1, sec.total)) * 100);
+              const formattedSectionScore =
+                sec.scaledMax === 9 ? sec.scaledScore.toFixed(1) : String(sec.scaledScore);
               return (
                 <div
                   key={sec.sectionId}
@@ -794,11 +1061,15 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                   </div>
                   <div className="flex items-baseline justify-between gap-2 font-mono-num">
                     <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                      {sec.scaledScore}
+                      {sec.isAiGraded && (sec.pendingAiCount ?? 0) === sec.total ? '—' : formattedSectionScore}
                       <span className="text-sm font-semibold text-slate-400">/{sec.scaledMax}</span>
                     </span>
                     <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                      {sec.correct}/{sec.total} ({secPct}%)
+                      {sec.isAiGraded
+                        ? (sec.pendingAiCount ?? 0) > 0
+                          ? `Menunggu ${sec.pendingAiCount} AI`
+                          : 'Rubrik AI'
+                        : `${sec.correct}/${sec.total} (${secPct}%)`}
                     </span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
@@ -806,6 +1077,8 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                       className={`h-full rounded-full ${
                         sec.passed === false
                           ? 'bg-rose-500'
+                          : sec.isAiGraded && (sec.pendingAiCount ?? 0) === sec.total
+                          ? 'bg-slate-400'
                           : secPct >= 75
                           ? 'bg-emerald-500'
                           : secPct >= 55
@@ -984,15 +1257,21 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
             </div>
           ) : (
             <div className="space-y-4">
-              {filteredReview.map(({ section, question, stimulus, userAnswer, isCorrect }) => {
+              {filteredReview.map(({ section, question, stimulus, userAnswer, aiEval, isCorrect }) => {
                 const isExpanded = expandedReviewIds[question.id] ?? false;
-                const correctText =
-                  question.format === 'short-answer' && question.acceptedAnswers?.length
-                    ? question.acceptedAnswers[0]
-                    : question.choices[question.answerIndex];
+                const isProd = isProductiveQuestion(question);
+                const isGradingThis = Boolean(gradingTaskIds[question.id]);
+                const taskError = aiTaskErrors[question.id];
+                const correctText = isProd
+                  ? question.sampleOutlineId || 'Dinilai berdasarkan rubrik resmi oleh AI'
+                  : question.format === 'short-answer' && question.acceptedAnswers?.length
+                  ? question.acceptedAnswers[0]
+                  : question.choices[question.answerIndex];
                 const userText =
                   userAnswer === undefined || userAnswer === ''
-                    ? '(Tidak dijawab)'
+                    ? speakingAudioMap[question.id]
+                      ? `(Rekaman suara ${speakingAudioMap[question.id].durationSec} detik)`
+                      : '(Tidak dijawab)'
                     : typeof userAnswer === 'string'
                     ? userAnswer
                     : question.choices[Number(userAnswer)] ?? String(userAnswer);
@@ -1012,16 +1291,37 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                         <span className="text-slate-300 dark:text-slate-700">·</span>
                         <span className="text-slate-500 dark:text-slate-400">{question.subTypeLabel}</span>
                       </div>
-                      <span
-                        className={`inline-flex items-center gap-1 font-bold shrink-0 ${
-                          isCorrect
-                            ? 'text-emerald-700 dark:text-emerald-400'
-                            : 'text-rose-700 dark:text-rose-400'
-                        }`}
-                      >
-                        {isCorrect ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
-                        {isCorrect ? 'Benar' : 'Salah'}
-                      </span>
+                      {isProd ? (
+                        <span
+                          className={`inline-flex items-center gap-1 font-bold shrink-0 ${
+                            aiEval
+                              ? isCorrect
+                                ? 'text-emerald-700 dark:text-emerald-400'
+                                : 'text-amber-700 dark:text-amber-400'
+                              : 'text-indigo-700 dark:text-indigo-400'
+                          }`}
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                          {aiEval
+                            ? `${aiEval.scoreLabel} (${
+                                aiEval.maxScore === 9
+                                  ? aiEval.overallScore.toFixed(1)
+                                  : Math.round(aiEval.overallScore)
+                              }/${aiEval.maxScore})`
+                            : 'Menunggu Nilai AI'}
+                        </span>
+                      ) : (
+                        <span
+                          className={`inline-flex items-center gap-1 font-bold shrink-0 ${
+                            isCorrect
+                              ? 'text-emerald-700 dark:text-emerald-400'
+                              : 'text-rose-700 dark:text-rose-400'
+                          }`}
+                        >
+                          {isCorrect ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
+                          {isCorrect ? 'Benar' : 'Salah'}
+                        </span>
+                      )}
                     </div>
 
                     {/* Question Stem */}
@@ -1056,37 +1356,99 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                       )}
                     </div>
 
-                    {/* User vs Correct */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                      <div
-                        className={`p-3 rounded-lg border ${
-                          isCorrect
-                            ? 'border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/20'
-                            : 'border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/20'
-                        }`}
-                      >
-                        <div className="font-semibold text-slate-500 dark:text-slate-400 mb-0.5">
-                          Jawaban Anda
+                    {/* Productive Response + AI Rubric Evaluation OR Objective User vs Correct */}
+                    {isProd ? (
+                      <div className="space-y-3">
+                        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span className="font-bold text-slate-700 dark:text-slate-200">
+                              {question.format === 'writing' ? 'Esai / Laporan Anda' : 'Jawaban Speaking Anda'}
+                            </span>
+                            <button
+                              type="button"
+                              disabled={isGradingThis || aiBatchProgress.active}
+                              onClick={() =>
+                                void evaluateProductiveTasks(
+                                  completedAttempt,
+                                  [{ section, question }],
+                                  evalMap,
+                                  speakingAudioMap
+                                )
+                              }
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-[11px] font-bold cursor-pointer"
+                            >
+                              {isGradingThis ? (
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              ) : (
+                                <Sparkles className="w-3.5 h-3.5" />
+                              )}
+                              {isGradingThis
+                                ? 'Menilai...'
+                                : aiEval
+                                ? 'Nilai Ulang dengan AI'
+                                : 'Nilai dengan AI'}
+                            </button>
+                          </div>
+                          {speakingAudioMap[question.id] && (
+                            <audio controls src={speakingAudioMap[question.id].url} className="w-full h-9" />
+                          )}
+                          <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed">
+                            {userText}
+                          </p>
                         </div>
+
+                        {taskError && (
+                          <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 text-xs text-rose-700 dark:text-rose-300">
+                            {taskError}
+                          </div>
+                        )}
+
+                        {aiEval ? (
+                          <AiRubricGradeCard
+                            grade={aiEval}
+                            sampleOutlineId={question.sampleOutlineId}
+                          />
+                        ) : (
+                          question.sampleOutlineId && (
+                            <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                              <strong className="text-slate-900 dark:text-white">Kerangka Skor Tinggi: </strong>
+                              {question.sampleOutlineId}
+                            </div>
+                          )
+                        )}
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                         <div
-                          dir={isArabic ? 'rtl' : 'ltr'}
-                          className="font-bold text-slate-900 dark:text-white"
+                          className={`p-3 rounded-lg border ${
+                            isCorrect
+                              ? 'border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/20'
+                              : 'border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/20'
+                          }`}
                         >
-                          {renderArabicSafe(userText)}
+                          <div className="font-semibold text-slate-500 dark:text-slate-400 mb-0.5">
+                            Jawaban Anda
+                          </div>
+                          <div
+                            dir={isArabic ? 'rtl' : 'ltr'}
+                            className="font-bold text-slate-900 dark:text-white"
+                          >
+                            {renderArabicSafe(userText)}
+                          </div>
+                        </div>
+                        <div className="p-3 rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/20">
+                          <div className="font-semibold text-emerald-700 dark:text-emerald-400 mb-0.5">
+                            Kunci Jawaban
+                          </div>
+                          <div
+                            dir={isArabic ? 'rtl' : 'ltr'}
+                            className="font-bold text-slate-900 dark:text-white"
+                          >
+                            {renderArabicSafe(correctText)}
+                          </div>
                         </div>
                       </div>
-                      <div className="p-3 rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/20">
-                        <div className="font-semibold text-emerald-700 dark:text-emerald-400 mb-0.5">
-                          Kunci Jawaban
-                        </div>
-                        <div
-                          dir={isArabic ? 'rtl' : 'ltr'}
-                          className="font-bold text-slate-900 dark:text-white"
-                        >
-                          {renderArabicSafe(correctText)}
-                        </div>
-                      </div>
-                    </div>
+                    )}
 
                     {/* Explanation */}
                     <div className="text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/50 p-3.5 rounded-lg leading-relaxed">
@@ -1108,13 +1470,13 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
                         >
                           {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                          {stimulus.kind === 'audio'
+                          {stimulus.audioLines?.length
                             ? isExpanded
-                              ? 'Sembunyikan Transkrip & Audio'
-                              : 'Lihat Transkrip & Putar Ulang Audio'
+                              ? 'Sembunyikan Stimulus & Transkrip Audio'
+                              : 'Lihat Stimulus, Transkrip & Putar Ulang Audio'
                             : isExpanded
-                            ? 'Sembunyikan Teks Bacaan'
-                            : 'Lihat Teks Bacaan'}
+                            ? 'Sembunyikan Teks Bacaan / Data'
+                            : 'Lihat Teks Bacaan / Data'}
                         </button>
                         {isExpanded && (
                           <div className="mt-2.5 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
@@ -1122,13 +1484,13 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                               <span className="font-bold text-slate-900 dark:text-white">
                                 {renderArabicSafe(stimulus.title)}
                               </span>
-                              {stimulus.kind === 'audio' && (
+                              {stimulus.audioLines && stimulus.audioLines.length > 0 && (
                                 <button
                                   type="button"
                                   onClick={() =>
                                     isPlayingAudio
                                       ? stopActiveAudio()
-                                      : handlePlayStrictAudio(stimulus, 0)
+                                      : handlePlayStrictAudio(stimulus, 0, question.subTypeId)
                                   }
                                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-600 text-white font-semibold cursor-pointer"
                                 >
@@ -1137,6 +1499,15 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                                 </button>
                               )}
                             </div>
+                            {stimulus.paragraphs?.map((para, idx) => (
+                              <p
+                                key={idx}
+                                dir={isArabic ? 'rtl' : 'ltr'}
+                                className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line"
+                              >
+                                {renderArabicSafe(para)}
+                              </p>
+                            ))}
                             {stimulus.audioLines?.map((ln, idx) => (
                               <div key={idx} dir={isArabic ? 'rtl' : 'ltr'} className="leading-relaxed">
                                 <span className="font-bold text-sky-700 dark:text-sky-400">
@@ -1147,30 +1518,23 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                                 </span>
                               </div>
                             ))}
-                            {stimulus.paragraphs?.map((para, idx) => (
-                              <p
-                                key={idx}
-                                dir={isArabic ? 'rtl' : 'ltr'}
-                                className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line"
-                              >
-                                {renderArabicSafe(para)}
-                              </p>
-                            ))}
                           </div>
                         )}
                       </div>
                     )}
 
-                    <AiExplainButton
-                      language={examPackage.language}
-                      examContext={`${examPackage.title} · ${question.subTypeLabel}`}
-                      content={question.promptSub ? `${question.prompt}\n${question.promptSub}` : question.prompt}
-                      choices={question.choices}
-                      correctAnswer={correctText}
-                      userAnswer={userText}
-                      existingNote={question.explanationId}
-                      compact
-                    />
+                    {!isProd && (
+                      <AiExplainButton
+                        language={examPackage.language}
+                        examContext={`${examPackage.title} · ${question.subTypeLabel}`}
+                        content={question.promptSub ? `${question.prompt}\n${question.promptSub}` : question.prompt}
+                        choices={question.choices}
+                        correctAnswer={correctText}
+                        userAnswer={userText}
+                        existingNote={question.explanationId}
+                        compact
+                      />
+                    )}
                   </div>
                 );
               })}
@@ -1188,19 +1552,25 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
 
   const isLowTime = sectionRemainingSec <= 300 && sectionRemainingSec > 60;
   const isCriticalTime = sectionRemainingSec <= 60;
-  const sectionAnsweredCount = currentSection.questions.filter(
-    (q) => answers[q.id] !== undefined && answers[q.id] !== ''
+  const sectionAnsweredCount = currentSection.questions.filter((q) =>
+    isQuestionAnswered(q, answers)
   ).length;
   const hasSplitPassage = Boolean(
-    currentStimulus && (currentStimulus.kind === 'passage' || currentStimulus.kind === 'notice' || currentStimulus.kind === 'table')
+    currentStimulus &&
+      ((currentStimulus.paragraphs && currentStimulus.paragraphs.length > 0) ||
+        currentStimulus.kind === 'passage' ||
+        currentStimulus.kind === 'notice' ||
+        currentStimulus.kind === 'table')
+  );
+  const hasAudioStimulus = Boolean(
+    currentStimulus && currentStimulus.audioLines && currentStimulus.audioLines.length > 0
   );
   const currentAnswer = answers[currentQuestion.id];
   const isCurrentFlagged = flaggedIds.includes(currentQuestion.id);
   const audioPlaysUsed = currentStimulus ? audioPlayCounts[currentStimulus.id] ?? 0 : 0;
+  const effectiveMaxAudioPlays = currentSection.maxAudioPlays ?? 0;
   const isAudioLocked = Boolean(
-    currentSection.isListening &&
-      currentSection.maxAudioPlays > 0 &&
-      audioPlaysUsed >= currentSection.maxAudioPlays
+    hasAudioStimulus && effectiveMaxAudioPlays > 0 && audioPlaysUsed >= effectiveMaxAudioPlays
   );
 
   return (
@@ -1300,7 +1670,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
           </div>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))] gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
             {currentSection.questions.map((q, idx) => {
-              const answered = answers[q.id] !== undefined && answers[q.id] !== '';
+              const answered = isQuestionAnswered(q, answers);
               const flagged = flaggedIds.includes(q.id);
               const active = idx === questionIdx;
               return (
@@ -1456,8 +1826,8 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
               </button>
             </div>
 
-            {/* STRICT 1x LISTENING AUDIO STAGE */}
-            {currentSection.isListening && currentStimulus && (
+            {/* STRICT LISTENING / INTEGRATED AUDIO STAGE */}
+            {hasAudioStimulus && currentStimulus && (
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 sm:p-4 space-y-3 min-w-0">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="space-y-0.5 min-w-0">
@@ -1471,9 +1841,11 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                       </p>
                     )}
                   </div>
-                  <span className="text-xs font-mono-num font-bold text-slate-600 dark:text-slate-300 shrink-0">
-                    Pemutaran: {audioPlaysUsed}/{currentSection.maxAudioPlays}×
-                  </span>
+                  {effectiveMaxAudioPlays > 0 && (
+                    <span className="text-xs font-mono-num font-bold text-slate-600 dark:text-slate-300 shrink-0">
+                      Pemutaran: {audioPlaysUsed}/{effectiveMaxAudioPlays}×
+                    </span>
+                  )}
                 </div>
 
                 {currentStimulus.sceneDescription && (
@@ -1488,7 +1860,11 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                     type="button"
                     disabled={isAudioLocked || isPlayingAudio}
                     onClick={() =>
-                      handlePlayStrictAudio(currentStimulus, currentSection.maxAudioPlays)
+                      handlePlayStrictAudio(
+                        currentStimulus,
+                        effectiveMaxAudioPlays,
+                        currentQuestion.subTypeId
+                      )
                     }
                     className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl text-xs font-bold transition-colors ${
                       isAudioLocked
@@ -1501,7 +1877,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                     {isAudioLocked ? (
                       <>
                         <Lock className="w-3.5 h-3.5" />
-                        Audio Terkunci (1× Selesai)
+                        Audio Terkunci ({effectiveMaxAudioPlays}× Selesai)
                       </>
                     ) : isPlayingAudio ? (
                       <>
@@ -1511,13 +1887,25 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                     ) : (
                       <>
                         <Play className="w-3.5 h-3.5" />
-                        Putar Audio (1× Kesempatan)
+                        Putar Audio ({effectiveMaxAudioPlays > 0 ? `${effectiveMaxAudioPlays}× Kesempatan` : 'Bebas'})
                       </>
                     )}
                   </button>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Transkrip disembunyikan selama ujian proctored berlangsung.
-                  </span>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                    <span className="font-semibold text-slate-700 dark:text-slate-300">
+                      {currentStimulus.audioAccentLabel ??
+                        formatAccentBadge(
+                          currentStimulus.audioLocale ??
+                            getExamListeningAudioProfile(examPackage.variantId, currentQuestion.subTypeId).defaultLocale
+                        )}{' '}
+                      ·{' '}
+                      {currentStimulus.audioSpeedLabel ??
+                        getExamListeningAudioProfile(examPackage.variantId, currentQuestion.subTypeId).speedLabel}
+                    </span>
+                    <span className="block sm:inline sm:ml-2">
+                      Transkrip disembunyikan selama ujian proctored.
+                    </span>
+                  </div>
                 </div>
               </div>
             )}
@@ -1574,8 +1962,24 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
               )}
             </div>
 
-            {/* ANSWER INPUT: IELTS Short-Answer OR Multiple Choice */}
-            {currentQuestion.format === 'short-answer' ? (
+            {/* ANSWER INPUT: Productive Writing/Speaking, IELTS Short-Answer, OR Multiple Choice */}
+            {currentQuestion.format === 'writing' || currentQuestion.format === 'speaking' ? (
+              <ExamProductiveTaskStage
+                question={currentQuestion}
+                value={typeof currentAnswer === 'string' ? currentAnswer : ''}
+                onChange={(nextVal) => handleSelectAnswer(currentQuestion.id, nextVal)}
+                audioCapture={speakingAudioMap[currentQuestion.id]}
+                onAudioCaptureChange={(cap) =>
+                  setSpeakingAudioMap((prev) => {
+                    const next = { ...prev };
+                    if (cap) next[currentQuestion.id] = cap;
+                    else delete next[currentQuestion.id];
+                    return next;
+                  })
+                }
+                speechLocale={currentStimulus?.audioLocale ?? defaultEnLocale}
+              />
+            ) : currentQuestion.format === 'short-answer' ? (
               <div className="space-y-2">
                 <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
                   Ketik jawaban Anda (ONE WORD ONLY sesuai teks):

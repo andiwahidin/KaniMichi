@@ -10,6 +10,7 @@ import {
   Loader2,
   Play,
   RotateCcw,
+  Sparkles,
   Square,
   Target,
   Volume2,
@@ -21,10 +22,13 @@ import {
   type DrillingQuestionEntry,
   formatExamClock,
   getExamVariantMeta,
+  isProductiveQuestion,
   isQuestionAnswerCorrect,
   loadAllPackagesForVariant,
 } from '../data/examPackageLoader';
+import { buildLearnerContext } from '../lib/aiTutor';
 import type {
+  AiProductiveTaskGrade,
   DrillingSessionRecord,
   ExamPackageManifestItem,
   ExamVariantId,
@@ -32,7 +36,18 @@ import type {
 } from '../types/examPackage';
 import { formatArabicDisplay } from '../utils/arabic';
 import { playMultiLangDialogue, stopSpeech } from '../utils/audio';
+import {
+  buildExamDialogueCues,
+  formatAccentBadge,
+  getExamListeningAudioProfile,
+} from '../utils/examAudioProfile';
 import { AiExplainButton } from './AiExplainButton';
+import {
+  AiRubricGradeCard,
+  ExamProductiveTaskStage,
+  gradeProductiveTaskWithAi,
+  type SpeakingAudioCapture,
+} from './ExamProductiveTaskStage';
 
 interface ExamDrillingRunnerProps {
   variantId: ExamVariantId;
@@ -55,7 +70,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
   onConsumeAutoStart,
   onGoToWeakness,
 }) => {
-  const { state, recordExamDrillingSession } = useApp();
+  const { state, dataset, userProfile, recordExamDrillingSession } = useApp();
   const variantMeta = getExamVariantMeta(variantId);
   const isArabic = variantMeta.language === 'ar';
   const defaultEnLocale = state.settings.englishAccent ?? 'en-US';
@@ -75,6 +90,11 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
   const [currentIdx, setCurrentIdx] = useState(0);
   const [submittedAnswers, setSubmittedAnswers] = useState<Record<string, number | string>>({});
   const [draftShortAnswer, setDraftShortAnswer] = useState('');
+  const [productiveDrafts, setProductiveDrafts] = useState<Record<string, string>>({});
+  const [productiveAudioMap, setProductiveAudioMap] = useState<Record<string, SpeakingAudioCapture>>({});
+  const [aiEvaluations, setAiEvaluations] = useState<Record<string, AiProductiveTaskGrade>>({});
+  const [gradingAi, setGradingAi] = useState(false);
+  const [aiGradeError, setAiGradeError] = useState<string | null>(null);
   const [itemTimes, setItemTimes] = useState<Record<string, number>>({});
   const [questionStartedAt, setQuestionStartedAt] = useState<number>(Date.now());
   const [sessionStartedAt, setSessionStartedAt] = useState<number>(Date.now());
@@ -226,6 +246,10 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
       setCurrentIdx(0);
       setSubmittedAnswers({});
       setDraftShortAnswer('');
+      setProductiveDrafts({});
+      setProductiveAudioMap({});
+      setAiEvaluations({});
+      setAiGradeError(null);
       setItemTimes({});
       setShowTranscript(false);
       setCompletedRecord(null);
@@ -250,34 +274,31 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
       stopAudio();
       return;
     }
-    const locale =
-      entry.stimulus.audioLocale ??
-      (variantMeta.language === 'ja'
+    const fallbackLocale =
+      variantMeta.language === 'ja'
         ? 'ja-JP'
         : variantMeta.language === 'ar'
         ? 'ar-SA'
-        : defaultEnLocale);
-    setIsPlayingAudio(true);
-    const cancel = playMultiLangDialogue(
-      entry.stimulus.audioLines.map((l, idx) => ({
-        id: String(idx),
-        text: l.text,
-        role: l.role,
-        lang: l.localeOverride ?? locale,
-      })),
-      {
-        defaultLang: locale,
-        rate: variantMeta.language === 'ja' ? 0.94 : 0.95,
-        onComplete: () => {
-          setIsPlayingAudio(false);
-          cancelAudioRef.current = null;
-        },
-        onError: () => {
-          setIsPlayingAudio(false);
-          cancelAudioRef.current = null;
-        },
-      }
+        : defaultEnLocale;
+    const { cues, resolvedLocale, effectiveRate } = buildExamDialogueCues(
+      entry.stimulus,
+      variantId,
+      entry.question.subTypeId,
+      fallbackLocale
     );
+    setIsPlayingAudio(true);
+    const cancel = playMultiLangDialogue(cues, {
+      defaultLang: resolvedLocale,
+      rate: effectiveRate,
+      onComplete: () => {
+        setIsPlayingAudio(false);
+        cancelAudioRef.current = null;
+      },
+      onError: () => {
+        setIsPlayingAudio(false);
+        cancelAudioRef.current = null;
+      },
+    });
     cancelAudioRef.current = cancel;
   };
 
@@ -288,6 +309,41 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
     setItemTimes((prev) => ({ ...prev, [qId]: secSpent }));
   };
 
+  const handleEvaluateProductiveWithAi = async (entry: DrillingQuestionEntry) => {
+    const q = entry.question;
+    const textResponse = (productiveDrafts[q.id] ?? '').trim();
+    const audioCapture = productiveAudioMap[q.id];
+    setGradingAi(true);
+    setAiGradeError(null);
+    try {
+      const learnerContext = buildLearnerContext(state, dataset, userProfile);
+      const grade = await gradeProductiveTaskWithAi({
+        question: q,
+        stimulus: entry.stimulus,
+        variantId,
+        language: variantMeta.language,
+        textResponse,
+        audioCapture,
+        learnerContext,
+      });
+      const secSpent = Math.max(5, Math.round((Date.now() - questionStartedAt) / 1000));
+      setAiEvaluations((prev) => ({ ...prev, [q.id]: grade }));
+      setSubmittedAnswers((prev) => ({
+        ...prev,
+        [q.id]: textResponse || grade.transcript || '(Rekaman suara dinilai AI)',
+      }));
+      setItemTimes((prev) => ({ ...prev, [q.id]: secSpent }));
+    } catch (err) {
+      setAiGradeError(
+        err instanceof Error
+          ? err.message
+          : 'Gagal menilai jawaban dengan AI. Pastikan API key Gemini sudah tertaut.'
+      );
+    } finally {
+      setGradingAi(false);
+    }
+  };
+
   const handleFinishSession = () => {
     if (!sessionItems) return;
     stopAudio();
@@ -295,7 +351,11 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
     let correctCount = 0;
 
     const outcomes = sessionItems.map((entry) => {
-      const ok = isQuestionAnswerCorrect(entry.question, submittedAnswers[entry.question.id]);
+      const ok = isQuestionAnswerCorrect(
+        entry.question,
+        submittedAnswers[entry.question.id],
+        aiEvaluations[entry.question.id]
+      );
       if (ok) correctCount += 1;
       return {
         questionId: entry.question.id,
@@ -441,16 +501,24 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
     const entry = sessionItems[currentIdx];
     const q = entry.question;
     const stim = entry.stimulus;
+    const isProd = isProductiveQuestion(q);
     const userAnswer = submittedAnswers[q.id];
+    const currentAiEval = aiEvaluations[q.id];
     const isAnswered = userAnswer !== undefined;
-    const isCorrect = isAnswered && isQuestionAnswerCorrect(q, userAnswer);
+    const isCorrect = isAnswered && isQuestionAnswerCorrect(q, userAnswer, currentAiEval);
     const hasSplitPassage = Boolean(
-      stim && (stim.kind === 'passage' || stim.kind === 'notice' || stim.kind === 'table')
+      stim &&
+        ((stim.paragraphs && stim.paragraphs.length > 0) ||
+          stim.kind === 'passage' ||
+          stim.kind === 'notice' ||
+          stim.kind === 'table')
     );
-    const correctText =
-      q.format === 'short-answer' && q.acceptedAnswers?.length
-        ? q.acceptedAnswers[0]
-        : q.choices[q.answerIndex];
+    const hasAudioStim = Boolean(stim && stim.audioLines && stim.audioLines.length > 0);
+    const correctText = isProd
+      ? q.sampleOutlineId || ''
+      : q.format === 'short-answer' && q.acceptedAnswers?.length
+      ? q.acceptedAnswers[0]
+      : q.choices[q.answerIndex];
 
     return (
       <div className="space-y-4 pb-12">
@@ -492,7 +560,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
             <span className="text-emerald-700 dark:text-emerald-400 font-bold">
               {Object.entries(submittedAnswers).filter(([id, ans]) => {
                 const found = sessionItems.find((x) => x.question.id === id);
-                return found ? isQuestionAnswerCorrect(found.question, ans) : false;
+                return found ? isQuestionAnswerCorrect(found.question, ans, aiEvaluations[id]) : false;
               }).length}{' '}
               Benar
             </span>
@@ -545,8 +613,8 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
               {entry.packageTitle} · {entry.section.title}
             </div>
 
-            {/* Unlimited Audio Replay + Transcript Toggle for Listening */}
-            {stim?.kind === 'audio' && (
+            {/* Unlimited Audio Replay + Transcript Toggle for Listening & Integrated Prompts */}
+            {hasAudioStim && stim && (
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 sm:p-4 space-y-3 min-w-0">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 min-w-0">
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 dark:text-sky-400 min-w-0 break-words">
@@ -571,6 +639,17 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                       {showTranscript ? 'Tutup Transkrip' : 'Transkrip'}
                     </button>
                   </div>
+                </div>
+
+                <div className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                  {stim.audioAccentLabel ??
+                    formatAccentBadge(
+                      stim.audioLocale ??
+                        getExamListeningAudioProfile(variantId, q.subTypeId).defaultLocale
+                    )}{' '}
+                  ·{' '}
+                  {stim.audioSpeedLabel ??
+                    getExamListeningAudioProfile(variantId, q.subTypeId).speedLabel}
                 </div>
 
                 {stim.sceneDescription && (
@@ -646,7 +725,86 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
             </div>
 
             {/* Answer Controls */}
-            {q.format === 'short-answer' ? (
+            {isProd ? (
+              <div className="space-y-4">
+                <ExamProductiveTaskStage
+                  question={q}
+                  value={productiveDrafts[q.id] ?? ''}
+                  onChange={(val) =>
+                    setProductiveDrafts((prev) => ({ ...prev, [q.id]: val }))
+                  }
+                  audioCapture={productiveAudioMap[q.id]}
+                  onAudioCaptureChange={(cap) =>
+                    setProductiveAudioMap((prev) => {
+                      const next = { ...prev };
+                      if (cap) next[q.id] = cap;
+                      else delete next[q.id];
+                      return next;
+                    })
+                  }
+                  disabled={gradingAi}
+                  speechLocale={stim?.audioLocale ?? defaultEnLocale}
+                />
+
+                {aiGradeError && (
+                  <div className="p-3 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50/60 dark:bg-rose-950/30 text-xs text-rose-700 dark:text-rose-300">
+                    {aiGradeError}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    disabled={
+                      gradingAi ||
+                      (!productiveAudioMap[q.id] && (productiveDrafts[q.id] ?? '').trim().length < 10)
+                    }
+                    onClick={() => void handleEvaluateProductiveWithAi(entry)}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs sm:text-sm font-bold cursor-pointer"
+                  >
+                    {gradingAi ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Sparkles className="w-4 h-4" />
+                    )}
+                    {gradingAi
+                      ? 'Menilai dengan Rubrik AI...'
+                      : currentAiEval
+                      ? 'Nilai Ulang dengan AI'
+                      : 'Nilai Jawaban dengan AI'}
+                  </button>
+                  {!isAnswered && (
+                    <button
+                      type="button"
+                      disabled={gradingAi}
+                      onClick={() => handleSubmitChoice(q.id, '(Dilewati tanpa nilai AI)')}
+                      className="px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                    >
+                      Lewati Tugas Ini
+                    </button>
+                  )}
+                </div>
+
+                {currentAiEval && (
+                  <AiRubricGradeCard
+                    grade={currentAiEval}
+                    sampleOutlineId={q.sampleOutlineId}
+                  />
+                )}
+
+                {isAnswered && !currentAiEval && (
+                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 space-y-1.5">
+                    {q.sampleOutlineId && (
+                      <p>
+                        <strong className="text-slate-900 dark:text-white">Kerangka Skor Tinggi: </strong>
+                        {q.sampleOutlineId}
+                      </p>
+                    )}
+                    <p>{q.explanationId}</p>
+                  </div>
+                )}
+              </div>
+            ) : q.format === 'short-answer' ? (
               <div className="flex items-center gap-2">
                 <input
                   type="text"
@@ -720,8 +878,8 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
               </div>
             )}
 
-            {/* Instant Feedback & Explanation */}
-            {isAnswered && (
+            {/* Instant Feedback & Explanation (Objective Items) */}
+            {isAnswered && !isProd && (
               <div
                 className={`p-4 rounded-xl border space-y-3 ${
                   isCorrect
@@ -767,6 +925,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                     stopAudio();
                     setCurrentIdx((i) => i + 1);
                     setDraftShortAnswer('');
+                    setAiGradeError(null);
                     setShowTranscript(false);
                     setQuestionStartedAt(Date.now());
                   }}
@@ -782,7 +941,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                   onClick={handleFinishSession}
                   className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-xs font-bold cursor-pointer disabled:cursor-not-allowed"
                 >
-                  Selesai & Simpan Progres
+                  Selesai &amp; Simpan Progres
                   <CheckCircle2 className="w-4 h-4" />
                 </button>
               )}

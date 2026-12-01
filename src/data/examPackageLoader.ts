@@ -1,5 +1,6 @@
 import type {
   ActiveExamSessionDraft,
+  AiProductiveTaskGrade,
   ComponentMasteryStat,
   ExamPackageManifest,
   ExamPackageManifestItem,
@@ -222,10 +223,19 @@ export function loadAllExamDrafts(): Record<string, ActiveExamSessionDraft> {
 // Answer Evaluation & Official Score Conversion
 // ============================================================================
 
+export function isProductiveQuestion(q: ExamPackageQuestion): boolean {
+  return q.format === 'writing' || q.format === 'speaking';
+}
+
 export function isQuestionAnswerCorrect(
   q: ExamPackageQuestion,
-  userAnswer: number | string | undefined
+  userAnswer: number | string | undefined,
+  aiEval?: AiProductiveTaskGrade
 ): boolean {
+  if (isProductiveQuestion(q)) {
+    if (!aiEval || !aiEval.maxScore) return false;
+    return aiEval.overallScore / aiEval.maxScore >= 0.65;
+  }
   if (userAnswer === undefined || userAnswer === null || userAnswer === '') return false;
   if (q.format === 'short-answer' && q.acceptedAnswers && q.acceptedAnswers.length > 0) {
     if (typeof userAnswer === 'string') {
@@ -279,17 +289,32 @@ export function scoreFullExamPackage(
   answers: Record<string, number | string>,
   elapsedSec: number,
   pauseCount: number,
-  flaggedIds: string[]
+  flaggedIds: string[],
+  aiEvaluations?: Record<string, AiProductiveTaskGrade>,
+  existingAttemptId?: string
 ): FullExamAttemptRecord {
+  const evalMap = aiEvaluations ?? {};
   const subTypeMap = new Map<string, FullExamSubTypeBreakdown>();
   let totalCorrect = 0;
   let totalQuestions = 0;
+  let pendingAiGradingCount = 0;
 
   const rawSections = pkg.sections.map((sec) => {
     let secCorrect = 0;
+    let secPendingAi = 0;
+    const isProductiveSec =
+      sec.sectionKind === 'writing' ||
+      sec.sectionKind === 'speaking' ||
+      sec.questions.every((q) => isProductiveQuestion(q));
+
     for (const q of sec.questions) {
       totalQuestions += 1;
-      const correct = isQuestionAnswerCorrect(q, answers[q.id]);
+      const ev = evalMap[q.id];
+      if (isProductiveQuestion(q) && !ev) {
+        secPendingAi += 1;
+        pendingAiGradingCount += 1;
+      }
+      const correct = isQuestionAnswerCorrect(q, answers[q.id], ev);
       if (correct) {
         totalCorrect += 1;
         secCorrect += 1;
@@ -312,6 +337,8 @@ export function scoreFullExamPackage(
       correct: secCorrect,
       total: sec.questions.length,
       ratio: sec.questions.length > 0 ? secCorrect / sec.questions.length : 0,
+      isProductiveSec,
+      pendingAiCount: secPendingAi,
     };
   });
 
@@ -463,44 +490,122 @@ export function scoreFullExamPackage(
         ? 'Menengah (B1)'
         : 'Dasar (A2)';
   } else if (pkg.variantId === 'toefl-ibt') {
-    const readScore = Math.round((rawSections[0]?.ratio ?? 0) * 30);
-    const listenScore = Math.round((rawSections[1]?.ratio ?? 0) * 30);
-    sections = rawSections.map((r, i) => ({
-      sectionId: r.section.id,
-      title: r.section.title,
-      correct: r.correct,
-      total: r.total,
-      scaledScore: i === 0 ? readScore : listenScore,
-      scaledMax: 30,
-    }));
-    // Projected 0–120 total based on Reading + Listening (x2) with note for Speaking/Writing
-    scaledTotal = (readScore + listenScore) * 2;
+    const computeIbtProductiveScore = (sec: ExamSectionSpec): number => {
+      let weightedSum = 0;
+      let totalWeight = 0;
+      for (const q of sec.questions) {
+        const w = q.taskWeight ?? 1;
+        totalWeight += w;
+        const ev = evalMap[q.id];
+        if (ev && ev.maxScore > 0) {
+          const normalized30 = Math.max(0, Math.min(30, (ev.overallScore / ev.maxScore) * 30));
+          weightedSum += normalized30 * w;
+        }
+      }
+      return totalWeight > 0 ? Math.round(weightedSum / totalWeight) : 0;
+    };
+
+    sections = rawSections.map((r) => {
+      if (r.isProductiveSec) {
+        const aiScore = computeIbtProductiveScore(r.section);
+        return {
+          sectionId: r.section.id,
+          title: r.section.title,
+          correct: r.correct,
+          total: r.total,
+          scaledScore: aiScore,
+          scaledMax: 30,
+          isAiGraded: true,
+          pendingAiCount: r.pendingAiCount,
+        };
+      }
+      return {
+        sectionId: r.section.id,
+        title: r.section.title,
+        correct: r.correct,
+        total: r.total,
+        scaledScore: Math.round(r.ratio * 30),
+        scaledMax: 30,
+      };
+    });
+
+    const has4Sections = sections.length >= 4;
+    scaledTotal = has4Sections
+      ? sections.reduce((sum, s) => sum + s.scaledScore, 0)
+      : sections.reduce((sum, s) => sum + s.scaledScore, 0) * 2;
     scaledMax = 120;
-    scaledLabel = `${readScore + listenScore}/60 Objektif (Proyeksi ${scaledTotal}/120)`;
-    passed = scaledTotal >= 90;
+    scaledLabel =
+      pendingAiGradingCount > 0
+        ? `${scaledTotal} / 120 (${pendingAiGradingCount} tugas menunggu AI)`
+        : `${scaledTotal} / 120`;
+    passed = scaledTotal >= 90 && pendingAiGradingCount === 0;
     benchmarkLabel =
-      scaledTotal >= 100
+      pendingAiGradingCount > 0
+        ? 'Sebagian Speaking/Writing Belum Dinilai AI'
+        : scaledTotal >= 100
         ? 'Kompetitif Universitas Top (100+)'
         : scaledTotal >= 90
         ? 'Memenuhi Standar Pascasarjana (90+)'
         : 'Perlu Penguatan Menuju 90+';
   } else if (pkg.variantId === 'ielts') {
-    const listenBand = ratioToIeltsBand(rawSections[0]?.ratio ?? 0);
-    const readBand = ratioToIeltsBand(rawSections[1]?.ratio ?? 0);
-    sections = rawSections.map((r, i) => ({
-      sectionId: r.section.id,
-      title: r.section.title,
-      correct: r.correct,
-      total: r.total,
-      scaledScore: i === 0 ? listenBand : readBand,
-      scaledMax: 9,
-    }));
-    scaledTotal = roundHalfBand((listenBand + readBand) / 2);
+    const computeIeltsProductiveBand = (sec: ExamSectionSpec): number => {
+      let weightedSum = 0;
+      let totalWeight = 0;
+      let anyGraded = false;
+      for (const q of sec.questions) {
+        const w = q.taskWeight ?? 1;
+        totalWeight += w;
+        const ev = evalMap[q.id];
+        if (ev && ev.maxScore > 0) {
+          anyGraded = true;
+          const normalized9 = Math.max(0, Math.min(9, (ev.overallScore / ev.maxScore) * 9));
+          weightedSum += normalized9 * w;
+        }
+      }
+      if (!anyGraded || totalWeight <= 0) return 0;
+      return roundHalfBand(weightedSum / totalWeight);
+    };
+
+    sections = rawSections.map((r) => {
+      if (r.isProductiveSec) {
+        const band = computeIeltsProductiveBand(r.section);
+        return {
+          sectionId: r.section.id,
+          title: r.section.title,
+          correct: r.correct,
+          total: r.total,
+          scaledScore: band,
+          scaledMax: 9,
+          isAiGraded: true,
+          pendingAiCount: r.pendingAiCount,
+        };
+      }
+      return {
+        sectionId: r.section.id,
+        title: r.section.title,
+        correct: r.correct,
+        total: r.total,
+        scaledScore: ratioToIeltsBand(r.ratio),
+        scaledMax: 9,
+      };
+    });
+
+    const gradedSections = sections.filter((s) => !s.isAiGraded || (s.pendingAiCount ?? 0) < s.total);
+    const avgBand =
+      gradedSections.length > 0
+        ? gradedSections.reduce((sum, s) => sum + s.scaledScore, 0) / gradedSections.length
+        : 0;
+    scaledTotal = roundHalfBand(avgBand);
     scaledMax = 9;
-    scaledLabel = `Band ${scaledTotal.toFixed(1)} / 9.0`;
-    passed = scaledTotal >= 6.5;
+    scaledLabel =
+      pendingAiGradingCount > 0
+        ? `Band ${scaledTotal.toFixed(1)} / 9.0 (${pendingAiGradingCount} tugas menunggu AI)`
+        : `Band ${scaledTotal.toFixed(1)} / 9.0`;
+    passed = scaledTotal >= 6.5 && pendingAiGradingCount === 0;
     benchmarkLabel =
-      scaledTotal >= 7.5
+      pendingAiGradingCount > 0
+        ? 'Sebagian Writing/Speaking Belum Dinilai AI'
+        : scaledTotal >= 7.5
         ? 'Very Good User (Band 7.5+)'
         : scaledTotal >= 6.5
         ? 'Competent / Target S2 (Band 6.5+)'
@@ -529,7 +634,7 @@ export function scoreFullExamPackage(
   }
 
   return {
-    id: `attempt-${pkg.id}-${Date.now()}`,
+    id: existingAttemptId || `attempt-${pkg.id}-${Date.now()}`,
     packageId: pkg.id,
     packageTitle: pkg.title,
     variantId: pkg.variantId,
@@ -549,6 +654,8 @@ export function scoreFullExamPackage(
     subTypes: Array.from(subTypeMap.values()),
     answers,
     flaggedIds,
+    ...(Object.keys(evalMap).length > 0 ? { aiEvaluations: evalMap } : {}),
+    ...(pendingAiGradingCount > 0 ? { pendingAiGradingCount } : {}),
   };
 }
 
