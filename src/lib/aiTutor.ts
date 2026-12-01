@@ -273,6 +273,54 @@ async function getAuthHeaders(extraApikey?: string): Promise<Record<string, stri
   return headers;
 }
 
+let autoPreferEdgeGateway = false;
+
+async function callEdgeGatewayJson<T>(
+  edge: ReturnType<typeof getEdgeGatewayConfig>,
+  edgeAction: string,
+  body?: Record<string, unknown>
+): Promise<T> {
+  const headers = await getAuthHeaders(edge.publishableKey);
+  let res: Response;
+  try {
+    res = await fetch(edge.url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ action: edgeAction, ...(body ?? {}) }),
+    });
+  } catch {
+    throw new AiApiError(
+      'Edge Function "ai-gateway" di Supabase belum aktif atau belum di-deploy. Deploy supabase/functions/ai-gateway/index.ts di Supabase Dashboard terlebih dahulu.',
+      503,
+      'EDGE_GATEWAY_UNREACHABLE'
+    );
+  }
+  const data = (await res.json().catch(() => ({}))) as T & {
+    error?: string;
+    message?: string;
+    code?: string;
+    usageToday?: AiDailyUsageSummary;
+  };
+  if (!res.ok) {
+    if (res.status === 404) {
+      throw new AiApiError(
+        'Edge Function "ai-gateway" belum ditemukan di proyek Supabase Anda. Deploy fungsi bernama "ai-gateway" di Supabase Dashboard -> Edge Functions.',
+        404,
+        'EDGE_FUNCTION_NOT_FOUND'
+      );
+    }
+    throw new AiApiError(
+      data.error || data.message || `Permintaan ke Supabase ai-gateway gagal (HTTP ${res.status}).`,
+      res.status,
+      data.code
+    );
+  }
+  if (data.usageToday) {
+    emitAiUsageUpdated(data.usageToday);
+  }
+  return data;
+}
+
 async function requestJson<T>(
   url: string,
   options: {
@@ -282,27 +330,46 @@ async function requestJson<T>(
   } = {}
 ): Promise<T> {
   const edge = getEdgeGatewayConfig();
-  const useEdge = edge.enabled && Boolean(options.edgeAction);
-  const targetUrl = useEdge ? edge.url : url;
-  const headers = await getAuthHeaders(useEdge ? edge.publishableKey : undefined);
-  const fetchInit: RequestInit = useEdge
-    ? {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ action: options.edgeAction, ...(options.body ?? {}) }),
-      }
-    : {
-        method: options.method ?? 'POST',
-        headers,
-        body: options.body ? JSON.stringify(options.body) : undefined,
-      };
+  const canFallbackToEdge = Boolean(edge.url && options.edgeAction);
+  const useEdge = (edge.enabled || autoPreferEdgeGateway) && Boolean(options.edgeAction);
 
-  const res = await fetch(targetUrl, fetchInit);
+  if (useEdge && options.edgeAction) {
+    return callEdgeGatewayJson<T>(edge, options.edgeAction, options.body);
+  }
+
+  const headers = await getAuthHeaders(undefined);
+  const res = await fetch(url, {
+    method: options.method ?? 'POST',
+    headers,
+    body: options.body ? JSON.stringify(options.body) : undefined,
+  });
   const data = (await res.json().catch(() => ({}))) as T & {
     error?: string;
     code?: string;
+    serverReady?: boolean;
     usageToday?: AiDailyUsageSummary;
   };
+
+  // If local Express preview server has no SUPABASE_SERVICE_ROLE_KEY, automatically route to Supabase Edge Function `ai-gateway`
+  if (
+    canFallbackToEdge &&
+    options.edgeAction &&
+    ((res.status === 503 && data.code === 'SERVER_SUPABASE_NOT_READY') ||
+      (res.ok && options.edgeAction === 'account-status' && data.serverReady === false))
+  ) {
+    try {
+      const edgeRes = await callEdgeGatewayJson<T>(edge, options.edgeAction, options.body);
+      autoPreferEdgeGateway = true;
+      return edgeRes;
+    } catch (edgeErr) {
+      // For read-only account-status, return local result if Edge Function isn't deployed yet
+      if (res.ok && options.edgeAction === 'account-status') {
+        return data;
+      }
+      throw edgeErr;
+    }
+  }
+
   if (!res.ok) {
     throw new AiApiError(
       data.error || `Permintaan AI gagal (HTTP ${res.status}).`,

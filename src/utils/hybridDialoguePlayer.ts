@@ -295,7 +295,7 @@ async function resolveOnlineDialogueBundle(params: {
       })),
     };
 
-    const response = cfg.useEdgeGateway
+    let response = cfg.useEdgeGateway
       ? await fetch(cfg.edgeUrl, {
           method: 'POST',
           headers,
@@ -307,7 +307,30 @@ async function resolveOnlineDialogueBundle(params: {
           body: JSON.stringify(payloadBody),
         });
 
-    const data = (await response.json().catch(() => ({}))) as Partial<RemoteDialogueBundle>;
+    let data = (await response.json().catch(() => ({}))) as Partial<RemoteDialogueBundle> & {
+      code?: string;
+    };
+
+    if (
+      !cfg.useEdgeGateway &&
+      cfg.edgeUrl &&
+      response.status === 503 &&
+      data.code === 'SERVER_SUPABASE_NOT_READY'
+    ) {
+      const edgeHeaders = await buildRequestHeaders(
+        { ...cfg, useEdgeGateway: true },
+        params.engine === 'gemini-ai'
+      );
+      response = await fetch(cfg.edgeUrl, {
+        method: 'POST',
+        headers: edgeHeaders,
+        body: JSON.stringify({ action: 'dialogue-tts', ...payloadBody }),
+      });
+      data = (await response.json().catch(() => ({}))) as Partial<RemoteDialogueBundle> & {
+        code?: string;
+      };
+    }
+
     if (!response.ok || !Array.isArray(data.segments) || data.segments.length === 0) {
       throw new Error(data.error || `Gagal memuat suara (HTTP ${response.status}).`);
     }
@@ -769,10 +792,31 @@ export async function checkDriveAudioStatuses(
         body: JSON.stringify({ keys }),
       });
 
-  const data = (await res.json().catch(() => ({}))) as {
+  let data = (await res.json().catch(() => ({}))) as {
     configured?: boolean;
     statuses?: Record<string, DriveKeyStatus>;
   };
+
+  if (!cfg.useEdgeGateway && cfg.edgeUrl && !data.configured) {
+    try {
+      const edgeHeaders = await buildRequestHeaders({ ...cfg, useEdgeGateway: true }, false);
+      const edgeRes = await fetch(cfg.edgeUrl, {
+        method: 'POST',
+        headers: edgeHeaders,
+        body: JSON.stringify({ action: 'drive-check', keys }),
+      });
+      if (edgeRes.ok) {
+        const edgeData = (await edgeRes.json().catch(() => ({}))) as {
+          configured?: boolean;
+          statuses?: Record<string, DriveKeyStatus>;
+        };
+        if (edgeData.configured) data = edgeData;
+      }
+    } catch {
+      // Ignore if Edge Function not deployed yet
+    }
+  }
+
   return {
     configured: Boolean(data.configured),
     statuses: data.statuses ?? {},
@@ -815,7 +859,7 @@ export async function synthesizeDialogueForStudio(params: {
     })),
   };
 
-  const response = cfg.useEdgeGateway
+  let response = cfg.useEdgeGateway
     ? await fetch(cfg.edgeUrl, {
         method: 'POST',
         headers,
@@ -829,9 +873,31 @@ export async function synthesizeDialogueForStudio(params: {
         body: JSON.stringify(payloadBody),
       });
 
-  const data = (await response.json().catch(() => ({}))) as Partial<RemoteDialogueBundle> & {
+  let data = (await response.json().catch(() => ({}))) as Partial<RemoteDialogueBundle> & {
     code?: string;
   };
+
+  if (
+    !cfg.useEdgeGateway &&
+    cfg.edgeUrl &&
+    response.status === 503 &&
+    data.code === 'SERVER_SUPABASE_NOT_READY'
+  ) {
+    const edgeHeaders = await buildRequestHeaders(
+      { ...cfg, useEdgeGateway: true },
+      params.engine === 'gemini-ai'
+    );
+    response = await fetch(cfg.edgeUrl, {
+      method: 'POST',
+      headers: edgeHeaders,
+      signal: params.signal,
+      body: JSON.stringify({ action: 'dialogue-tts', ...payloadBody }),
+    });
+    data = (await response.json().catch(() => ({}))) as Partial<RemoteDialogueBundle> & {
+      code?: string;
+    };
+  }
+
   if (!response.ok || !Array.isArray(data.segments) || data.segments.length === 0) {
     const err = new Error(data.error || `Gagal menyintesis audio (HTTP ${response.status}).`) as Error & {
       status?: number;

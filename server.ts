@@ -403,25 +403,25 @@ function checkCredentialRateLimit(userId: string): boolean {
 
 async function verifyGeminiApiKeyLive(apiKey: string): Promise<{ ok: true } | { ok: false; error: string }> {
   try {
-    const testClient = createAiClientFromKey(apiKey);
-    await testClient.models.generateContent({
-      model: 'gemini-3.1-flash-lite',
-      contents: 'Balas dengan satu kata: OK',
-      config: { maxOutputTokens: 4 },
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', {
+      method: 'GET',
+      headers: {
+        'x-goog-api-key': apiKey,
+        'User-Agent': 'aistudio-build',
+      },
     });
-    return { ok: true };
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    const lower = msg.toLowerCase();
-    // 429 / quota limit proves the API key is valid and recognized by Google AI
-    if (lower.includes('429') || lower.includes('resource_exhausted') || lower.includes('quota')) {
+    if (res.ok || res.status === 429) {
       return { ok: true };
     }
+    const data = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+    const msg = String(data?.error?.message || `HTTP ${res.status}`);
+    const lower = msg.toLowerCase();
     if (
+      res.status === 400 ||
+      res.status === 401 ||
+      res.status === 403 ||
       lower.includes('api_key_invalid') ||
       lower.includes('api key not valid') ||
-      lower.includes('401') ||
-      lower.includes('403') ||
       lower.includes('permission_denied') ||
       lower.includes('unauthenticated')
     ) {
@@ -433,7 +433,12 @@ async function verifyGeminiApiKeyLive(apiKey: string): Promise<{ ok: true } | { 
     }
     return {
       ok: false,
-      error: 'Gagal menguji koneksi ke Google Gemini. Coba beberapa saat lagi.',
+      error: `Gagal menguji koneksi ke Google Gemini (${msg}). Coba beberapa saat lagi.`,
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Gagal menghubungi server Google Gemini untuk memverifikasi API key. Periksa koneksi internet.',
     };
   }
 }

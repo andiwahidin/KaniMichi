@@ -185,7 +185,7 @@ async function drivePutAudioBundle(cacheKey: string, bundle: Record<string, unkn
         key: cacheKey,
         engine: bundle.engine || 'neural-free',
         overwrite,
-        bundle,
+        payload: bundle,
       }),
     });
     const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
@@ -1404,31 +1404,38 @@ Deno.serve(async (req: Request) => {
         (typeof body.keyLabel === 'string' ? body.keyLabel.trim().slice(0, 60) : '') ||
         (currentKeys.length === 0 ? 'Kunci Utama' : `Kunci Cadangan #${currentKeys.length}`);
 
-      // Verifikasi langsung ke Google Gemini sebelum disimpan
+      // Verifikasi langsung ke Google Gemini (0 token) sebelum disimpan
       if (body.skipVerify !== true) {
         try {
-          await callGeminiWithFallback(
-            rawKey,
-            {
-              contents: [{ role: 'user', parts: [{ text: 'Balas: OK' }] }],
-              generationConfig: { maxOutputTokens: 4 },
+          const checkRes = await fetch(`${GEMINI_API_BASE}?pageSize=1`, {
+            method: 'GET',
+            headers: {
+              'x-goog-api-key': rawKey,
+              'User-Agent': 'aistudio-build',
             },
-            ['gemini-3.1-flash-lite', 'gemini-4-hydrogen']
-          );
-        } catch (err) {
-          const status = (err as { status?: number })?.status;
-          if (status !== 429) {
+          });
+          if (!checkRes.ok && checkRes.status !== 429) {
+            const errJson = (await checkRes.json().catch(() => ({}))) as { error?: { message?: string } };
+            const errMsg = errJson?.error?.message || `HTTP ${checkRes.status}`;
             return jsonResponse(
               {
                 code: 'KEY_VERIFICATION_FAILED',
                 error:
-                  err instanceof Error
-                    ? err.message
-                    : 'Gemini API Key tidak valid. Pastikan disalin penuh dari aistudio.google.com/apikey.',
+                  checkRes.status === 400 || checkRes.status === 401 || checkRes.status === 403
+                    ? 'Gemini API Key tidak valid atau belum aktif. Pastikan disalin penuh dari aistudio.google.com/apikey.'
+                    : `Gagal memverifikasi kunci ke Google Gemini (${errMsg}).`,
               },
               400
             );
           }
+        } catch {
+          return jsonResponse(
+            {
+              code: 'KEY_VERIFICATION_FAILED',
+              error: 'Gagal menghubungi Google Gemini untuk memverifikasi API key.',
+            },
+            400
+          );
         }
       }
 
