@@ -25,6 +25,7 @@ import type { ExamTrackId } from '../types/language';
 import { formatArabicDisplay } from '../utils/arabic';
 import { speakText } from '../utils/audio';
 import { openAiTutorWithPrompt } from './AiTutorDrawer';
+import { ReadinessSummaryStrip } from './ReadinessSummaryStrip';
 
 interface LanguageWorkspaceHomeProps {
   lang: 'en' | 'ar';
@@ -295,6 +296,9 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
           </button>
         </div>
       </section>
+
+      {/* Exam Pass-Readiness & Active Comprehension Strip */}
+      <ReadinessSummaryStrip scope={lang} />
 
       {/* Arabic Harakat Live Demo Bar (Arabic workspace only) */}
       {isAr && (

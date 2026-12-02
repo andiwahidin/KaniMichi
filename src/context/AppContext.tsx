@@ -57,7 +57,15 @@ import type {
   LangSrsProgress,
   MultiExamResult,
   StudioRubricAttempt,
+  SupportedLanguageId,
 } from '../types/language';
+import type {
+  ActiveLabSessionRecord,
+  DailyMissionRecord,
+  DiagnosticAttemptRecord,
+  ExamStudyPlan,
+  ReadinessLaunchIntent,
+} from '../types/readiness';
 import {
   advanceToNextLevelIfEligible,
   calculateNextReviewAt,
@@ -221,6 +229,35 @@ interface AppContextValue {
       timeSec?: number;
     }[]
   ) => void;
+  readinessLaunchIntent: ReadinessLaunchIntent | null;
+  openReadinessCenter: (intent?: ReadinessLaunchIntent, targetLang?: ActiveLanguageScope) => void;
+  clearReadinessLaunchIntent: () => void;
+  saveExamStudyPlan: (plan: ExamStudyPlan) => void;
+  recordDiagnosticAttempt: (
+    attempt: DiagnosticAttemptRecord,
+    itemOutcomes: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ) => void;
+  recordActiveLabSession: (
+    session: ActiveLabSessionRecord,
+    itemOutcomes?: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ) => void;
+  toggleDailyMissionDone: (date: string, missionId: string) => void;
   updateAiTutorHistory: (messages: AiSavedChatMessage[]) => void;
   updateSettings: (partial: Partial<UserSettings>) => void;
   changeSrsMode: (mode: SrsMode) => {
@@ -494,6 +531,54 @@ function mergeCloudAndLocalModules(
     }
   }
 
+  const examStudyPlans: Partial<Record<SupportedLanguageId, ExamStudyPlan>> = {
+    ...(remote.examStudyPlans ?? {}),
+  };
+  for (const langKey of ['ja', 'en', 'ar'] as SupportedLanguageId[]) {
+    const lp = local.examStudyPlans?.[langKey];
+    const rp = examStudyPlans[langKey];
+    if (lp && (!rp || lp.updatedAt > rp.updatedAt)) {
+      examStudyPlans[langKey] = lp;
+      needsCloudPush = true;
+    }
+  }
+
+  const diagMap = new Map<string, DiagnosticAttemptRecord>();
+  for (const item of remote.diagnosticHistory ?? []) diagMap.set(item.id, item);
+  for (const item of local.diagnosticHistory ?? []) {
+    if (!diagMap.has(item.id)) {
+      diagMap.set(item.id, item);
+      needsCloudPush = true;
+    }
+  }
+  const diagnosticHistory = Array.from(diagMap.values())
+    .sort((a, b) => b.completedAt - a.completedAt)
+    .slice(0, 60);
+
+  const activeLabMap = new Map<string, ActiveLabSessionRecord>();
+  for (const item of remote.activeLabHistory ?? []) activeLabMap.set(item.id, item);
+  for (const item of local.activeLabHistory ?? []) {
+    if (!activeLabMap.has(item.id)) {
+      activeLabMap.set(item.id, item);
+      needsCloudPush = true;
+    }
+  }
+  const activeLabHistory = Array.from(activeLabMap.values())
+    .sort((a, b) => b.completedAt - a.completedAt)
+    .slice(0, 100);
+
+  const dailyMissionProgress: Record<string, DailyMissionRecord> = {
+    ...(remote.dailyMissionProgress ?? {}),
+  };
+  for (const [dateKey, localRec] of Object.entries(local.dailyMissionProgress ?? {})) {
+    const existingIds = dailyMissionProgress[dateKey]?.completedIds ?? [];
+    const mergedIds = Array.from(new Set([...existingIds, ...(localRec.completedIds ?? [])]));
+    if (mergedIds.length > existingIds.length) {
+      dailyMissionProgress[dateKey] = { date: dateKey, completedIds: mergedIds };
+      needsCloudPush = true;
+    }
+  }
+
   return {
     merged: {
       ...remote,
@@ -513,6 +598,10 @@ function mergeCloudAndLocalModules(
       examComponentStats: examCompStats.merged,
       examDrillingHistory,
       examWrongQuestionIds,
+      examStudyPlans,
+      diagnosticHistory,
+      activeLabHistory,
+      dailyMissionProgress,
       aiTutorHistory,
     },
     needsCloudPush,
@@ -584,6 +673,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [writingTargetChar, setWritingTargetChar] = useState<string | null>(null);
   const [pronunciationTarget, setPronunciationTarget] =
     useState<PronunciationTargetWord | null>(null);
+  const [readinessLaunchIntent, setReadinessLaunchIntent] =
+    useState<ReadinessLaunchIntent | null>(null);
 
   const [cloudUser, setCloudUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
@@ -2072,6 +2163,158 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  const openReadinessCenter = (
+    intent?: ReadinessLaunchIntent,
+    targetLang?: ActiveLanguageScope
+  ) => {
+    setReadinessLaunchIntent(intent ?? null);
+    if (targetLang && targetLang !== activeLanguage) {
+      setActiveLanguage(targetLang, 'readiness');
+    } else {
+      setActiveView('readiness');
+    }
+  };
+
+  const clearReadinessLaunchIntent = () => {
+    setReadinessLaunchIntent(null);
+  };
+
+  const saveExamStudyPlan = (plan: ExamStudyPlan) => {
+    const ts = Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        examStudyPlans: {
+          ...(prev.examStudyPlans ?? {}),
+          [plan.language]: {
+            ...plan,
+            updatedAt: ts,
+            createdAt: prev.examStudyPlans?.[plan.language]?.createdAt ?? ts,
+          },
+        },
+      };
+    });
+  };
+
+  const recordDiagnosticAttempt = (
+    attempt: DiagnosticAttemptRecord,
+    itemOutcomes: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ) => {
+    const ts = Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const diagnosticHistory = [attempt, ...(prev.diagnosticHistory ?? [])].slice(0, 60);
+      const { examComponentStats, examWrongQuestionIds } = applyComponentOutcomes(
+        prev,
+        attempt.variantId,
+        attempt.language,
+        ts,
+        itemOutcomes
+      );
+      const activity = updateHistoryAndStreak(
+        prev,
+        attempt.totalQuestions,
+        attempt.totalCorrect,
+        0,
+        ts,
+        Math.max(1, Math.round(((attempt.avgTimePerQuestionSec * attempt.totalQuestions) / 60) * 10) / 10),
+        0
+      );
+      return {
+        ...prev,
+        ...activity,
+        diagnosticHistory,
+        examComponentStats,
+        examWrongQuestionIds,
+      };
+    });
+  };
+
+  const recordActiveLabSession = (
+    session: ActiveLabSessionRecord,
+    itemOutcomes?: {
+      questionId: string;
+      sectionId: string;
+      sectionTitle: string;
+      subTypeId: string;
+      subTypeLabel: string;
+      correct: boolean;
+      timeSec?: number;
+    }[]
+  ) => {
+    const ts = Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const activeLabHistory = [session, ...(prev.activeLabHistory ?? [])].slice(0, 100);
+      const activity = updateHistoryAndStreak(
+        prev,
+        session.total,
+        session.correct,
+        0,
+        ts,
+        Math.max(1, Math.round((session.elapsedSec / 60) * 10) / 10),
+        0
+      );
+      if (itemOutcomes && itemOutcomes.length > 0) {
+        const { examComponentStats, examWrongQuestionIds } = applyComponentOutcomes(
+          prev,
+          session.variantId,
+          session.language,
+          ts,
+          itemOutcomes
+        );
+        return {
+          ...prev,
+          ...activity,
+          activeLabHistory,
+          examComponentStats,
+          examWrongQuestionIds,
+        };
+      }
+      return {
+        ...prev,
+        ...activity,
+        activeLabHistory,
+      };
+    });
+  };
+
+  const toggleDailyMissionDone = (date: string, missionId: string) => {
+    setState((prev) => {
+      if (!prev) return prev;
+      const prevRec = prev.dailyMissionProgress?.[date];
+      const existing = prevRec?.completedIds ?? [];
+      const exists = existing.includes(missionId);
+      const nextIds = exists
+        ? existing.filter((id) => id !== missionId)
+        : [...existing, missionId];
+      // Keep only the most recent 21 days of mission records
+      const nextMap: Record<string, DailyMissionRecord> = {
+        ...(prev.dailyMissionProgress ?? {}),
+        [date]: { date, completedIds: nextIds },
+      };
+      const sortedDates = Object.keys(nextMap).sort().slice(-21);
+      const trimmed: Record<string, DailyMissionRecord> = {};
+      for (const d of sortedDates) trimmed[d] = nextMap[d];
+      return {
+        ...prev,
+        dailyMissionProgress: trimmed,
+      };
+    });
+  };
+
   const updateAiTutorHistory = (messages: AiSavedChatMessage[]) => {
     setState((prev) =>
       prev
@@ -2649,6 +2892,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         recordFullExamAttempt,
         updateFullExamAttempt,
         recordExamDrillingSession,
+        readinessLaunchIntent,
+        openReadinessCenter,
+        clearReadinessLaunchIntent,
+        saveExamStudyPlan,
+        recordDiagnosticAttempt,
+        recordActiveLabSession,
+        toggleDailyMissionDone,
         updateAiTutorHistory,
         updateSettings,
         changeSrsMode,

@@ -18,6 +18,13 @@ import type {
   DrillingSessionRecord,
   FullExamAttemptRecord,
 } from './examPackage';
+import type {
+  ActiveLabSessionRecord,
+  DailyMissionRecord,
+  DiagnosticAttemptRecord,
+  ExamStudyPlan,
+} from './readiness';
+import type { SupportedLanguageId } from './language';
 
 export type ItemType = 'radical' | 'kanji' | 'vocabulary';
 
@@ -230,6 +237,14 @@ export interface UserState {
   examDrillingHistory?: DrillingSessionRecord[];
   /** Question IDs answered incorrectly per exam variant (for targeted error drilling) */
   examWrongQuestionIds?: Record<string, string[]>;
+  /** Target exam study plans per language (JLPT, TOEFL/IELTS/TOEIC, TOAFL) */
+  examStudyPlans?: Partial<Record<SupportedLanguageId, ExamStudyPlan>>;
+  /** Historical quick diagnostic placement test results */
+  diagnosticHistory?: DiagnosticAttemptRecord[];
+  /** Active Comprehension Lab (Contextual Cloze & Exam Trap Lab) session records */
+  activeLabHistory?: ActiveLabSessionRecord[];
+  /** Daily roadmap mission manual/auto completion records keyed by YYYY-MM-DD */
+  dailyMissionProgress?: Record<string, DailyMissionRecord>;
   /** Per-account AI Tutor conversation memory synced to cloud */
   aiTutorHistory?: AiSavedChatMessage[];
   history: ReviewHistoryEntry[];
@@ -242,6 +257,7 @@ export interface UserState {
 
 export type ActiveView =
   | 'dashboard'
+  | 'readiness'
   | 'levels'
   | 'radicals'
   | 'kanji'

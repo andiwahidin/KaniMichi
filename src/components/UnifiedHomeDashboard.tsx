@@ -20,6 +20,7 @@ import {
 import type { ExamTrackId, SupportedLanguageId } from '../types/language';
 import { getSrsPolicy, resolveSrsMode } from '../utils/srs';
 import { openAiTutorWithPrompt } from './AiTutorDrawer';
+import { ReadinessSummaryStrip } from './ReadinessSummaryStrip';
 
 export const UnifiedHomeDashboard: React.FC = () => {
   const {
@@ -210,6 +211,9 @@ export const UnifiedHomeDashboard: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Exam Pass-Readiness & Active Comprehension Strip */}
+      <ReadinessSummaryStrip scope="all" />
 
       {/* Active Language Workspaces */}
       <section className="space-y-4">

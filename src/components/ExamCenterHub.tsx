@@ -46,7 +46,7 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
   language,
   initialVariantId,
 }) => {
-  const { state, activeExamTrack, setActiveExamTrack } = useApp();
+  const { state, activeExamTrack, setActiveExamTrack, openReadinessCenter } = useApp();
 
   const variantsForLanguage = useMemo(
     () => EXAM_VARIANT_CATALOG.filter((v) => v.language === language),
@@ -247,6 +247,45 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
                 <span className="sm:hidden leading-tight">{shortLabel}</span>
               </button>
             ))}
+          </div>
+        </div>
+
+        {/* Readiness & Active Lab Cross-Link Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+          <span className="text-slate-600 dark:text-slate-400">
+            Ingin ukur peluang lulus cepat (12 soal) atau latih jebakan soal {variantMeta.shortLabel}?
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                openReadinessCenter({ variantId: selectedVariant, tab: 'diagnostic' }, language)
+              }
+              className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold transition cursor-pointer"
+            >
+              Tes Diagnostik 12 Soal
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                openReadinessCenter(
+                  { variantId: selectedVariant, tab: 'active-lab', activeLabMode: 'trap' },
+                  language
+                )
+              }
+              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold transition cursor-pointer"
+            >
+              Lab Jebakan Soal
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                openReadinessCenter({ variantId: selectedVariant, tab: 'roadmap' }, language)
+              }
+              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold transition cursor-pointer"
+            >
+              Roadmap &amp; Prediksi
+            </button>
           </div>
         </div>
 

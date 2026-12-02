@@ -24,6 +24,7 @@ import { useApp } from '../context/AppContext';
 import { CurriculumItem } from '../types/curriculum';
 import { openAiTutorWithPrompt } from './AiTutorDrawer';
 import { LevelProgressBar } from './LevelProgressBar';
+import { ReadinessSummaryStrip } from './ReadinessSummaryStrip';
 import {
   buildReviewForecast,
   formatRelativeTime,
@@ -504,6 +505,9 @@ export const Dashboard: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Exam Pass-Readiness & Active Comprehension Strip */}
+      <ReadinessSummaryStrip scope="ja" />
 
       {/* Conditional Banners */}
       {latestAnnouncement && (
