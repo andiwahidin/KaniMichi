@@ -2110,6 +2110,171 @@ Deno.serve(async (req: Request) => {
       return jsonResponse({ ...parsed, usageToday });
     }
 
+    // -----------------------------------------------------------------------
+    // 11. translate-batch (Terjemahan Batch Bahasa Indonesia untuk Materi JLPT)
+    // -----------------------------------------------------------------------
+    if (action === 'translate-batch') {
+      const rawEntries = Array.isArray(body.entries) ? body.entries : [];
+      if (rawEntries.length === 0) {
+        return jsonResponse({ translations: {} });
+      }
+      const cleaned = rawEntries
+        .slice(0, 60)
+        .map((e: { text?: unknown; hint?: unknown }) => ({
+          text: String(e?.text || '').trim().slice(0, 600),
+          hint: e?.hint ? String(e.hint).trim().slice(0, 80) : '',
+        }))
+        .filter((e) => e.text.length > 0);
+
+      if (cleaned.length === 0) {
+        return jsonResponse({ translations: {} });
+      }
+
+      const lines = cleaned
+        .map((m, idx) => `[${idx}]${m.hint ? ` (${m.hint})` : ''}: ${m.text}`)
+        .join('\n');
+
+      const promptText = `Terjemahkan daftar arti kosakata, radikal, kanji, penjelasan tata bahasa, atau kalimat bahasa Inggris berikut ke dalam BAHASA INDONESIA yang alami, akurat, dan tepat konteks untuk pelajar Bahasa Jepang / JLPT di Indonesia.
+
+ATURAN:
+1. Jika input berupa arti singkat radikal/kanji/kosakata (1–5 kata), berikan padanan Bahasa Indonesia yang ringkas, tepat konteks, dan alami dalam Title Case (mis. "Mountain" -> "Gunung", "To Enter" -> "Masuk", "Rice Paddy" -> "Sawah", "Down-train" -> "Kereta Arah Luar Kota / Turunan"). Hindari terjemahan kaku atau terlalu literal.
+2. Jika input berupa kalimat lengkap atau penjelasan tata bahasa, terjemahkan utuh dengan Bahasa Indonesia yang luwes dan mudah dipahami.
+3. Pertahankan teks Jepang (kanji/kana) apa adanya bila ada di dalam kalimat.
+4. Kembalikan HANYA JSON valid: { "items": [{ "idx": number, "id": string }] } sebanyak jumlah input.
+
+DAFTAR INPUT:
+${lines}`;
+
+      const {
+        result: { text },
+      } = await executeWithKeyPoolFailover(cred.keys, (apiKey) =>
+        callGeminiWithFallback(
+          apiKey,
+          {
+            contents: [{ role: 'user', parts: [{ text: promptText }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+            },
+          },
+          ['gemini-3.1-flash-lite', 'gemini-4-hydrogen']
+        )
+      );
+
+      const parsed = parseJsonSafe<{ items?: { idx?: number; id?: string }[] }>(text);
+      const translations: Record<string, string> = {};
+      for (const row of parsed.items ?? []) {
+        const idx = typeof row.idx === 'number' ? row.idx : Number(row.idx);
+        const target = Number.isInteger(idx) ? cleaned[idx] : undefined;
+        const translated = String(row.id || '').trim();
+        if (target && translated) {
+          translations[target.text] = translated;
+        }
+      }
+      return jsonResponse({ translations });
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. enrich-vocab (Arti Bahasa Indonesia Akurat + 3 Contoh Kalimat Alami)
+    // -----------------------------------------------------------------------
+    if (action === 'enrich-vocab') {
+      const rawItems = Array.isArray(body.items) ? body.items : [];
+      if (rawItems.length === 0) {
+        return jsonResponse({ enriched: {} });
+      }
+
+      const cleaned = rawItems
+        .slice(0, 12)
+        .map((it: { id?: unknown; characters?: unknown; reading?: unknown; partOfSpeech?: unknown; rawMeaning?: unknown }) => ({
+          id: String(it?.id || '').trim().slice(0, 64),
+          characters: String(it?.characters || '').trim().slice(0, 40),
+          reading: String(it?.reading || '').trim().slice(0, 60),
+          partOfSpeech: String(it?.partOfSpeech || '').trim().slice(0, 50),
+          rawMeaning: String(it?.rawMeaning || '').trim().slice(0, 120),
+        }))
+        .filter((it) => it.id && it.characters);
+
+      if (cleaned.length === 0) {
+        return jsonResponse({ enriched: {} });
+      }
+
+      const inputLines = cleaned
+        .map(
+          (m) =>
+            `- id="${m.id}" | kata="${m.characters}" | bacaan="${m.reading || '-'}" | kelas="${m.partOfSpeech || '-'}" | referensi="${m.rawMeaning || '-'}"`
+        )
+        .join('\n');
+
+      const promptText = `Anda adalah leksikografer kamus Jepang–Indonesia profesional untuk pelajar JLPT di Indonesia.
+Untuk setiap kosakata Bahasa Jepang di bawah ini, berikan:
+1. "meaningId": Arti Bahasa Indonesia yang PALING TEPAT, alami, dan sesuai kata Jepang, bacaan, dan kelas katanya (singkat 1–4 kata, Title Case, mis. "Pintu Masuk", "Kereta Arah Luar Kota", "Mengerahkan Tenaga"). Jangan menerjemahkan secara literal atau kaku.
+2. "synonymsId": 1–4 sinonim Bahasa Indonesia yang alami dan sah untuk jawaban kuis (huruf kecil, tanpa bahasa Inggris).
+3. "sentences": TEPAT 3 contoh kalimat Bahasa Jepang yang beragam konteks (mis. sopan sehari-hari, percakapan alami, dan konteks praktis/kerja/sekolah):
+   - "jp": Kalimat Jepang alami yang WAJIB menggunakan kata tersebut (atau konjugasi alaminya) dengan makna yang 100% sesuai "meaningId" dan kelas katanya.
+   - "reading": Bacaan lengkap seluruh kalimat dalam hiragana/katakana (TANPA kanji sama sekali), konsisten dengan bacaan kosakata target.
+   - "id": Terjemahan Bahasa Indonesia yang akurat, luwes, dan jelas memperlihatkan makna "meaningId".
+
+Kembalikan HANYA JSON valid dengan struktur:
+{ "items": [{ "id": string, "meaningId": string, "synonymsId": string[], "sentences": [{ "jp": string, "reading": string, "id": string }] }] }
+
+DAFTAR KOSAKATA:
+${inputLines}`;
+
+      const {
+        result: { text },
+      } = await executeWithKeyPoolFailover(cred.keys, (apiKey) =>
+        callGeminiWithFallback(
+          apiKey,
+          {
+            contents: [{ role: 'user', parts: [{ text: promptText }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+            },
+          },
+          ['gemini-3.1-flash-lite', 'gemini-4-hydrogen']
+        )
+      );
+
+      const parsed = parseJsonSafe<{
+        items?: {
+          id?: string;
+          meaningId?: string;
+          synonymsId?: string[];
+          sentences?: { jp?: string; reading?: string; id?: string }[];
+        }[];
+      }>(text);
+
+      const validIds = new Set(cleaned.map((m) => m.id));
+      const enriched: Record<
+        string,
+        { meaningId: string; synonymsId: string[]; sentences: { jp: string; reading: string; id: string }[] }
+      > = {};
+
+      for (const row of parsed.items ?? []) {
+        const id = String(row.id || '').trim();
+        const meaningId = String(row.meaningId || '').trim();
+        if (!id || !validIds.has(id) || !meaningId) continue;
+
+        const synonymsId = Array.isArray(row.synonymsId)
+          ? row.synonymsId.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 4)
+          : [];
+        const sentences = Array.isArray(row.sentences)
+          ? row.sentences
+              .map((s) => ({
+                jp: String(s?.jp || '').trim(),
+                reading: String(s?.reading || '').trim(),
+                id: String(s?.id || '').trim(),
+              }))
+              .filter((s) => s.jp && s.reading && s.id)
+              .slice(0, 3)
+          : [];
+
+        if (sentences.length === 0) continue;
+        enriched[id] = { meaningId, synonymsId, sentences };
+      }
+
+      return jsonResponse({ enriched });
+    }
+
     return jsonResponse({ error: `Action tidak dikenali: ${action}` }, 400);
   } catch (err) {
     const status = typeof (err as { status?: number })?.status === 'number' ? (err as { status: number }).status : 500;

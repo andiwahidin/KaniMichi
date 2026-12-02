@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { CurriculumItem } from '../types/curriculum';
+import { JA_EXTENDED_ID_DICT } from '../data/jaIndonesianDict';
+import { supabase } from '../lib/supabase';
 
-const CACHE_KEY = 'leksika_id_translations_v1';
+const CACHE_KEY = 'leksika_id_translations_v2';
 
 /**
  * Kamus luring Bahasa Indonesia untuk kosakata, radikal, kanji inti JLPT N5–N4,
@@ -578,11 +580,67 @@ const OFFLINE_ID_DICT: Record<string, string> = {
   'oil': 'Minyak',
 };
 
+// Gabungkan kamus inti + kamus perluasan JLPT N5 & kelas kata (JA_EXTENDED_ID_DICT mengambil prioritas untuk perbaikan arti)
+const MERGED_OFFLINE_ID_DICT: Record<string, string> = {
+  ...OFFLINE_ID_DICT,
+  ...JA_EXTENDED_ID_DICT,
+};
+
 const runtimeCache = new Map<string, string>();
 const inFlight = new Set<string>();
-const failedTexts = new Set<string>();
+const retryAfterMap = new Map<string, number>();
 const listeners = new Set<() => void>();
 let cacheVersion = 0;
+let autoPreferEdgeTranslate = false;
+const TRANSLATE_RETRY_COOLDOWN_MS = 30_000;
+
+function isTranslateCoolingDown(text: string): boolean {
+  const until = retryAfterMap.get(text);
+  if (!until) return false;
+  if (Date.now() >= until) {
+    retryAfterMap.delete(text);
+    return false;
+  }
+  return true;
+}
+
+function getTranslateEdgeConfig(): { enabled: boolean; url: string; publishableKey: string } {
+  const env =
+    typeof import.meta !== 'undefined' && import.meta.env
+      ? (import.meta.env as Record<string, string | undefined>)
+      : {};
+  const supabaseUrl = (env.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const publishableKey = (
+    env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    env.VITE_SUPABASE_ANON_KEY ||
+    ''
+  ).trim();
+  const explicitUrl = (env.VITE_AI_GATEWAY_URL || '').trim();
+  const explicitMode = (env.VITE_AI_GATEWAY_MODE || '').trim().toLowerCase();
+  const isStaticHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname.endsWith('.github.io') ||
+      window.location.protocol === 'capacitor:' ||
+      window.location.protocol === 'file:');
+  const url = explicitUrl || (supabaseUrl ? `${supabaseUrl}/functions/v1/ai-gateway` : '');
+  const enabled = Boolean(url) && (explicitMode === 'edge' || Boolean(explicitUrl) || isStaticHost);
+  return { enabled, url, publishableKey };
+}
+
+async function getTranslateAuthHeaders(extraApikey?: string): Promise<Record<string, string>> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (extraApikey) headers.apikey = extraApikey;
+  if (supabase) {
+    try {
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+      if (token) headers.Authorization = `Bearer ${token}`;
+    } catch {
+      // Ignore session read error
+    }
+  }
+  return headers;
+}
 
 function loadLocalCache() {
   if (typeof window === 'undefined') return;
@@ -641,13 +699,13 @@ export function translateSync(text?: string | null): string {
   if (exact) return exact;
 
   const lower = trimmed.toLowerCase();
-  const offline = OFFLINE_ID_DICT[lower];
+  const offline = MERGED_OFFLINE_ID_DICT[lower];
   if (offline) return offline;
 
   // Handle semicolon-separated short glosses if all parts exist in offline dict
-  if (trimmed.includes(';') && trimmed.length < 120) {
+  if (trimmed.includes(';') && trimmed.length < 140) {
     const parts = trimmed.split(';').map((p) => p.trim()).filter(Boolean);
-    const translatedParts = parts.map((p) => runtimeCache.get(p) ?? OFFLINE_ID_DICT[p.toLowerCase()]);
+    const translatedParts = parts.map((p) => runtimeCache.get(p) ?? MERGED_OFFLINE_ID_DICT[p.toLowerCase()]);
     if (translatedParts.every(Boolean)) {
       return translatedParts.join('; ');
     }
@@ -662,7 +720,13 @@ export function hasIndonesianTranslation(text?: string | null): boolean {
   if (!trimmed) return true;
   if (runtimeCache.has(trimmed)) return true;
   const lower = trimmed.toLowerCase();
-  if (OFFLINE_ID_DICT[lower]) return true;
+  if (MERGED_OFFLINE_ID_DICT[lower]) return true;
+  if (trimmed.includes(';') && trimmed.length < 140) {
+    const parts = trimmed.split(';').map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 0 && parts.every((p) => Boolean(runtimeCache.get(p) ?? MERGED_OFFLINE_ID_DICT[p.toLowerCase()]))) {
+      return true;
+    }
+  }
   // Skip pure numbers or pure Japanese/Arabic/punctuation
   if (!/[a-zA-Z]{2,}/.test(trimmed)) return true;
   return false;
@@ -671,16 +735,22 @@ export function hasIndonesianTranslation(text?: string | null): boolean {
 export function translatePartOfSpeech(pos?: string | null): string {
   if (!pos) return '';
   const trimmed = pos.trim();
-  const direct = OFFLINE_ID_DICT[trimmed.toLowerCase()];
+  const direct = MERGED_OFFLINE_ID_DICT[trimmed.toLowerCase()];
   if (direct) return direct;
   if (trimmed.includes(',')) {
     return trimmed
       .split(',')
+      .map((part) => translatePartOfSpeech(part))
+      .join(', ');
+  }
+  if (trimmed.includes('/')) {
+    return trimmed
+      .split('/')
       .map((part) => {
         const clean = part.trim();
-        return OFFLINE_ID_DICT[clean.toLowerCase()] ?? clean;
+        return MERGED_OFFLINE_ID_DICT[clean.toLowerCase()] ?? clean;
       })
-      .join(', ');
+      .join(' / ');
   }
   return trimmed;
 }
@@ -695,6 +765,77 @@ let flushTimer: number | null = null;
 let activeBatchCount = 0;
 let globalRateLimitUntil = 0;
 
+async function fetchTranslateBatch(batch: TranslationEntry[]): Promise<{
+  status: number;
+  ok: boolean;
+  translations?: Record<string, string>;
+}> {
+  const edge = getTranslateEdgeConfig();
+  const canFallbackToEdge = Boolean(edge.url);
+  const useEdge = (edge.enabled || autoPreferEdgeTranslate) && canFallbackToEdge;
+
+  const callEdge = async () => {
+    const headers = await getTranslateAuthHeaders(edge.publishableKey);
+    const res = await fetch(edge.url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ action: 'translate-batch', entries: batch }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      translations?: Record<string, string>;
+    };
+    return { status: res.status, ok: res.ok, translations: data.translations };
+  };
+
+  if (useEdge) {
+    return callEdge();
+  }
+
+  const headers = await getTranslateAuthHeaders();
+  const res = await fetch('/api/ai/translate-batch', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ entries: batch }),
+  });
+  const rawText = await res.text().catch(() => '');
+  let isJson = false;
+  let data: { translations?: Record<string, string>; code?: string } = {};
+  try {
+    if (rawText.trim()) {
+      const parsed = JSON.parse(rawText);
+      if (parsed && typeof parsed === 'object') {
+        data = parsed as typeof data;
+        isJson = true;
+      }
+    }
+  } catch {
+    isJson = false;
+  }
+
+  const shouldFallbackToEdge =
+    !isJson ||
+    res.status === 404 ||
+    res.status === 405 ||
+    (res.status === 503 &&
+      (data.code === 'SERVER_SUPABASE_NOT_READY' ||
+        data.code === 'SUPABASE_NOT_CONFIGURED' ||
+        data.code === 'AI_KEY_REQUIRED'));
+
+  if (canFallbackToEdge && shouldFallbackToEdge) {
+    try {
+      const edgeRes = await callEdge();
+      if (edgeRes.ok) {
+        autoPreferEdgeTranslate = true;
+      }
+      return edgeRes;
+    } catch {
+      return { status: 503, ok: false };
+    }
+  }
+
+  return { status: res.status, ok: res.ok && isJson, translations: data.translations };
+}
+
 async function processQueue() {
   if (activeBatchCount >= 1 || pendingQueue.length === 0) return;
   if (Date.now() < globalRateLimitUntil) return;
@@ -704,7 +845,13 @@ async function processQueue() {
   while (pendingQueue.length > 0 && batch.length < 36) {
     const next = pendingQueue.shift()!;
     const clean = next.text.trim();
-    if (!clean || hasIndonesianTranslation(clean) || inFlight.has(clean) || failedTexts.has(clean) || seen.has(clean)) {
+    if (
+      !clean ||
+      hasIndonesianTranslation(clean) ||
+      inFlight.has(clean) ||
+      isTranslateCoolingDown(clean) ||
+      seen.has(clean)
+    ) {
       continue;
     }
     seen.add(clean);
@@ -716,29 +863,29 @@ async function processQueue() {
 
   activeBatchCount += 1;
   try {
-    const res = await fetch('/api/ai/translate-batch', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ entries: batch }),
-    });
+    const res = await fetchTranslateBatch(batch);
     if (res.status === 429 || res.status === 503) {
-      globalRateLimitUntil = Date.now() + 60000;
+      globalRateLimitUntil = Date.now() + 60_000;
+      const retryAt = Date.now() + 60_000;
+      for (const item of batch) retryAfterMap.set(item.text, retryAt);
       return;
     }
     if (!res.ok) {
-      for (const item of batch) failedTexts.add(item.text);
+      const retryAt = Date.now() + (res.status === 401 || res.status === 403 ? 60_000 : TRANSLATE_RETRY_COOLDOWN_MS);
+      for (const item of batch) retryAfterMap.set(item.text, retryAt);
       return;
     }
-    const data = (await res.json()) as { translations?: Record<string, string> };
-    const map = data.translations ?? {};
+    const map = res.translations ?? {};
     let updated = false;
+    const retryAt = Date.now() + TRANSLATE_RETRY_COOLDOWN_MS;
     for (const item of batch) {
       const idText = map[item.text];
       if (typeof idText === 'string' && idText.trim()) {
         runtimeCache.set(item.text, idText.trim());
+        retryAfterMap.delete(item.text);
         updated = true;
       } else {
-        failedTexts.add(item.text);
+        retryAfterMap.set(item.text, retryAt);
       }
     }
     if (updated) {
@@ -746,7 +893,8 @@ async function processQueue() {
       notifyListeners();
     }
   } catch {
-    for (const item of batch) failedTexts.add(item.text);
+    const retryAt = Date.now() + TRANSLATE_RETRY_COOLDOWN_MS;
+    for (const item of batch) retryAfterMap.set(item.text, retryAt);
   } finally {
     for (const item of batch) inFlight.delete(item.text);
     activeBatchCount -= 1;
@@ -764,7 +912,7 @@ export function queueTranslations(entries: TranslationEntry[]) {
   for (const entry of entries) {
     const clean = entry?.text?.trim();
     if (!clean) continue;
-    if (hasIndonesianTranslation(clean) || inFlight.has(clean) || failedTexts.has(clean)) {
+    if (hasIndonesianTranslation(clean) || inFlight.has(clean) || isTranslateCoolingDown(clean)) {
       continue;
     }
     pendingQueue.push({ text: clean, hint: entry.hint });

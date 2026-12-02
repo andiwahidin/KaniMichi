@@ -2234,7 +2234,6 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
         return;
       }
 
-      const ai = getAiClient();
       const lines = missing
         .map((m) => `[${m.idx}]${m.hint ? ` (${m.hint})` : ''}: ${m.text}`)
         .join('\n');
@@ -2242,7 +2241,7 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
       const prompt = `Terjemahkan daftar arti kosakata, frasa, penjelasan tata bahasa, atau kalimat terjemahan bahasa Inggris berikut ke dalam BAHASA INDONESIA yang alami, ringkas, dan akurat untuk pelajar bahasa Jepang/JLPT di Indonesia.
 
 ATURAN:
-1. Jika input berupa arti singkat kanji/radikal/kosakata (1–4 kata), berikan padanan Bahasa Indonesia yang ringkas & natural (Title Case jika input Title Case, mis. "Mountain" -> "Gunung", "To Enter" -> "Masuk", "Rice Paddy" -> "Sawah").
+1. Jika input berupa arti singkat kanji/radikal/kosakata (1–5 kata), berikan padanan Bahasa Indonesia yang ringkas & natural (Title Case jika input Title Case, mis. "Mountain" -> "Gunung", "To Enter" -> "Masuk", "Rice Paddy" -> "Sawah").
 2. Jika input berupa kalimat lengkap atau penjelasan tata bahasa, terjemahkan utuh dengan Bahasa Indonesia yang luwes dan mudah dipahami.
 3. Pertahankan istilah Jepang (kanji/kana/romaji seperti は, が, ～次第) apa adanya di dalam kalimat.
 4. Kembalikan JSON array sesuai indeks [idx] persis sebanyak input.
@@ -2250,31 +2249,64 @@ ATURAN:
 DAFTAR INPUT:
 ${lines}`;
 
-      const response = await generateWithFallback(ai, {
-        models: ['gemini-3.1-flash-lite', 'gemini-4-hydrogen'],
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              items: {
-                type: Type.ARRAY,
+      const runTranslate = async (aiClient: GoogleGenAI) =>
+        generateWithFallback(aiClient, {
+          models: ['gemini-3.1-flash-lite', 'gemini-4-hydrogen'],
+          contents: prompt,
+          config: {
+            responseMimeType: 'application/json',
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
                 items: {
-                  type: Type.OBJECT,
-                  properties: {
-                    idx: { type: Type.INTEGER },
-                    id: { type: Type.STRING },
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      idx: { type: Type.INTEGER },
+                      id: { type: Type.STRING },
+                    },
+                    required: ['idx', 'id'],
                   },
-                  required: ['idx', 'id'],
                 },
               },
+              required: ['items'],
             },
-            required: ['items'],
           },
-        },
-      });
+        });
+
+      let response: Awaited<ReturnType<typeof runTranslate>>;
+      const hasServerKey = Boolean((process.env.GEMINI_API_KEY || '').trim());
+      const authHeader = String(req.headers.authorization || '').trim();
+      if (authHeader.startsWith('Bearer ')) {
+        const auth = await verifySupabaseBearerUser(req);
+        if (auth.ok) {
+          const pool = await resolvePerAccountKeyPool(auth.user.id);
+          if (pool.ok) {
+            const out = await executeWithAccountKeyFailover(pool.keys, (aiClient) => runTranslate(aiClient));
+            response = out.result;
+          } else if (hasServerKey) {
+            response = await runTranslate(getAiClient());
+          } else {
+            res.status(pool.status).json({ error: pool.error, code: pool.code });
+            return;
+          }
+        } else if (hasServerKey) {
+          response = await runTranslate(getAiClient());
+        } else {
+          res.status(auth.status).json({ error: auth.error, code: auth.code });
+          return;
+        }
+      } else if (hasServerKey) {
+        response = await runTranslate(getAiClient());
+      } else {
+        res.status(503).json({
+          error: 'Kunci AI server belum tersedia. Mengalihkan ke Supabase ai-gateway.',
+          code: 'SERVER_SUPABASE_NOT_READY',
+        });
+        return;
+      }
 
       const parsed = JSON.parse((response.text ?? '{}').trim()) as {
         items?: { idx: number; id: string }[];
@@ -2421,7 +2453,6 @@ ${lines}`;
         return;
       }
 
-      const ai = getAiClient();
       const inputLines = missing
         .map(
           (m) =>
@@ -2432,8 +2463,8 @@ ${lines}`;
       const prompt = `Anda adalah leksikografer kamus Jepang–Indonesia profesional untuk pelajar JLPT.
 Untuk setiap kosakata Bahasa Jepang di bawah ini, berikan:
 1. "meaningId": Arti Bahasa Indonesia yang PALING TEPAT, alami, dan sesuai dengan kata Jepang, bacaan, dan kelas katanya (singkat, 1–4 kata, Title Case, mis. "Pintu Masuk", "Masuk", "Jumlah Penduduk", "Tenaga / Kekuatan"). Jangan menerjemahkan kaku atau salah konteks.
-2. "synonymsId": 1–3 sinonim Bahasa Indonesia yang alami dan sah untuk jawaban kuis (huruf kecil, tanpa bahasa Inggris).
-3. "sentences": TEPAT 2 contoh kalimat Bahasa Jepang yang alami, wajar, dan kontekstual:
+2. "synonymsId": 1–4 sinonim Bahasa Indonesia yang alami dan sah untuk jawaban kuis (huruf kecil, tanpa bahasa Inggris).
+3. "sentences": TEPAT 3 contoh kalimat Bahasa Jepang yang alami, wajar, dan beragam konteks (sopan sehari-hari, percakapan alami, dan konteks praktis):
    - "jp": Kalimat Jepang alami yang WAJIB menggunakan kata tersebut (atau konjugasi alaminya untuk kata kerja/kata sifat) dengan makna yang 100% sesuai "meaningId" dan kelas katanya.
    - "reading": Bacaan lengkap seluruh kalimat dalam hiragana/katakana (tanpa kanji sama sekali), konsisten dengan bacaan kosakata target.
    - "id": Terjemahan Bahasa Indonesia yang akurat, luwes, dan jelas memperlihatkan makna "meaningId" tersebut.
@@ -2441,47 +2472,80 @@ Untuk setiap kosakata Bahasa Jepang di bawah ini, berikan:
 DAFTAR KOSAKATA:
 ${inputLines}`;
 
-      const response = await generateWithFallback(ai, {
-        models: ['gemini-3.1-flash-lite', 'gemini-4-hydrogen'],
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              items: {
-                type: Type.ARRAY,
+      const runEnrich = async (aiClient: GoogleGenAI) =>
+        generateWithFallback(aiClient, {
+          models: ['gemini-3.1-flash-lite', 'gemini-4-hydrogen'],
+          contents: prompt,
+          config: {
+            responseMimeType: 'application/json',
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
                 items: {
-                  type: Type.OBJECT,
-                  properties: {
-                    id: { type: Type.STRING },
-                    meaningId: { type: Type.STRING },
-                    synonymsId: {
-                      type: Type.ARRAY,
-                      items: { type: Type.STRING },
-                    },
-                    sentences: {
-                      type: Type.ARRAY,
-                      items: {
-                        type: Type.OBJECT,
-                        properties: {
-                          jp: { type: Type.STRING },
-                          reading: { type: Type.STRING },
-                          id: { type: Type.STRING },
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      id: { type: Type.STRING },
+                      meaningId: { type: Type.STRING },
+                      synonymsId: {
+                        type: Type.ARRAY,
+                        items: { type: Type.STRING },
+                      },
+                      sentences: {
+                        type: Type.ARRAY,
+                        items: {
+                          type: Type.OBJECT,
+                          properties: {
+                            jp: { type: Type.STRING },
+                            reading: { type: Type.STRING },
+                            id: { type: Type.STRING },
+                          },
+                          required: ['jp', 'reading', 'id'],
                         },
-                        required: ['jp', 'reading', 'id'],
                       },
                     },
+                    required: ['id', 'meaningId', 'synonymsId', 'sentences'],
                   },
-                  required: ['id', 'meaningId', 'synonymsId', 'sentences'],
                 },
               },
+              required: ['items'],
             },
-            required: ['items'],
           },
-        },
-      });
+        });
+
+      let response: Awaited<ReturnType<typeof runEnrich>>;
+      const hasServerKey = Boolean((process.env.GEMINI_API_KEY || '').trim());
+      const authHeader = String(req.headers.authorization || '').trim();
+      if (authHeader.startsWith('Bearer ')) {
+        const auth = await verifySupabaseBearerUser(req);
+        if (auth.ok) {
+          const pool = await resolvePerAccountKeyPool(auth.user.id);
+          if (pool.ok) {
+            const out = await executeWithAccountKeyFailover(pool.keys, (aiClient) => runEnrich(aiClient));
+            response = out.result;
+          } else if (hasServerKey) {
+            response = await runEnrich(getAiClient());
+          } else {
+            res.status(pool.status).json({ error: pool.error, code: pool.code });
+            return;
+          }
+        } else if (hasServerKey) {
+          response = await runEnrich(getAiClient());
+        } else {
+          res.status(auth.status).json({ error: auth.error, code: auth.code });
+          return;
+        }
+      } else if (hasServerKey) {
+        response = await runEnrich(getAiClient());
+      } else {
+        res.status(503).json({
+          error: 'Kunci AI server belum tersedia. Mengalihkan ke Supabase ai-gateway.',
+          code: 'SERVER_SUPABASE_NOT_READY',
+        });
+        return;
+      }
 
       const parsed = JSON.parse((response.text ?? '{}').trim()) as {
         items?: {
@@ -2510,7 +2574,7 @@ ${inputLines}`;
                 id: String(s?.id || '').trim(),
               }))
               .filter((s) => s.jp && s.reading && s.id)
-              .slice(0, 2)
+              .slice(0, 3)
           : [];
 
         if (sentences.length === 0) continue;

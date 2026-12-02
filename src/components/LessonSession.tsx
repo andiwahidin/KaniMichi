@@ -37,7 +37,7 @@ import {
 import { translateSync, useAutoTranslateCurriculumItems } from '../utils/idTranslator';
 import {
   getDisplayIndonesianSynonyms,
-  isVocabEnrichmentPending,
+  getVocabEnrichmentStatus,
   useVocabEnrichment,
 } from '../utils/vocabEnricher';
 import { PronunciationCard } from './PronunciationCard';
@@ -1101,37 +1101,55 @@ export const LessonSession: React.FC = () => {
 
               {currentSlideItem.type === 'vocabulary' && (
                 <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
-                  <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    Contoh Penggunaan Sesuai Arti
-                  </h3>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      Contoh Penggunaan dalam Kalimat
+                    </h3>
+                    {currentSlideItem.contextSentences &&
+                      currentSlideItem.contextSentences.length > 0 && (
+                        <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 font-mono-num">
+                          {currentSlideItem.contextSentences.length} contoh
+                        </span>
+                      )}
+                  </div>
                   {currentSlideItem.contextSentences &&
                   currentSlideItem.contextSentences.length > 0 ? (
-                    <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
-                      <div className="space-y-1 min-w-0">
-                        <p className="font-jp text-base font-medium text-slate-900 dark:text-white">
-                          {currentSlideItem.contextSentences[0].jp}
-                        </p>
-                        <p className="font-jp text-xs text-slate-500 dark:text-slate-400">
-                          {currentSlideItem.contextSentences[0].reading}
-                        </p>
-                        <p className="text-sm text-slate-700 dark:text-slate-300">
-                          {translateSync(currentSlideItem.contextSentences[0].en)}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          speakJapanese(
-                            currentSlideItem.contextSentences![0].reading ||
-                              currentSlideItem.contextSentences![0].jp,
-                            0.88
-                          )
-                        }
-                        className="p-2 rounded-lg text-slate-500 hover:text-[#7C3AED] shrink-0 cursor-pointer"
-                        title="Putar kalimat contoh"
-                      >
-                        <Volume2 className="w-4 h-4" />
-                      </button>
+                    <div className="space-y-2">
+                      {currentSlideItem.contextSentences.map((sent, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3"
+                        >
+                          <div className="flex items-start gap-2.5 min-w-0">
+                            <span className="text-[11px] font-bold text-[#7C3AED] dark:text-[#A78BFA] font-mono-num pt-1 shrink-0">
+                              {idx + 1}.
+                            </span>
+                            <div className="space-y-1 min-w-0">
+                              <p className="font-jp text-base font-medium text-slate-900 dark:text-white">
+                                {sent.jp}
+                              </p>
+                              <p className="font-jp text-xs text-slate-500 dark:text-slate-400">
+                                {sent.reading}
+                              </p>
+                              <p className="text-sm text-slate-700 dark:text-slate-300">
+                                {translateSync(sent.en)}
+                              </p>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => speakJapanese(sent.reading || sent.jp, 0.88)}
+                            className="p-2 rounded-lg text-slate-500 hover:text-[#7C3AED] shrink-0 cursor-pointer"
+                            title="Putar kalimat contoh"
+                          >
+                            <Volume2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  ) : getVocabEnrichmentStatus(currentSlideItem.id) === 'unavailable' ? (
+                    <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                      Contoh kalimat otomatis untuk kosakata level ini memerlukan koneksi Gemini AI yang aktif di menu Pengaturan.
                     </div>
                   ) : (
                     <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -1244,21 +1262,26 @@ export const LessonSession: React.FC = () => {
                         key={idx}
                         className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4"
                       >
-                        <div className="space-y-1">
-                          <p className="font-jp text-lg font-medium text-slate-900 dark:text-white">
-                            {s.jp}
-                          </p>
-                          <p className="font-jp text-xs text-slate-500 dark:text-slate-400">
-                            {s.reading}
-                          </p>
-                          <p className="text-sm text-slate-700 dark:text-slate-300">
-                            {translateSync(s.en)}
-                          </p>
+                        <div className="flex items-start gap-2.5 min-w-0">
+                          <span className="text-xs font-bold text-[#7C3AED] dark:text-[#A78BFA] font-mono-num pt-1 shrink-0">
+                            {idx + 1}.
+                          </span>
+                          <div className="space-y-1 min-w-0">
+                            <p className="font-jp text-lg font-medium text-slate-900 dark:text-white">
+                              {s.jp}
+                            </p>
+                            <p className="font-jp text-xs text-slate-500 dark:text-slate-400">
+                              {s.reading}
+                            </p>
+                            <p className="text-sm text-slate-700 dark:text-slate-300">
+                              {translateSync(s.en)}
+                            </p>
+                          </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => speakJapanese(s.reading || s.jp, 0.88)}
-                          className="p-2 rounded-lg text-slate-500 hover:text-[#7C3AED] cursor-pointer"
+                          className="p-2 rounded-lg text-slate-500 hover:text-[#7C3AED] cursor-pointer shrink-0"
                           title="Putar kalimat"
                         >
                           <Volume2 className="w-4 h-4" />
@@ -1266,13 +1289,13 @@ export const LessonSession: React.FC = () => {
                       </div>
                     ))}
                   </div>
+                ) : getVocabEnrichmentStatus(currentSlideItem.id) === 'unavailable' ? (
+                  <div className="p-5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-sm text-slate-500 dark:text-slate-400">
+                    Contoh kalimat otomatis untuk &ldquo;{currentSlideItem.primaryMeaning}&rdquo; memerlukan koneksi Gemini AI yang aktif di menu Pengaturan.
+                  </div>
                 ) : (
                   <div className="p-5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex items-center gap-2.5 text-sm text-slate-500 dark:text-slate-400">
-                    <Loader2
-                      className={`w-4 h-4 text-[#7C3AED] ${
-                        isVocabEnrichmentPending(currentSlideItem.id) ? 'animate-spin' : ''
-                      }`}
-                    />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#7C3AED]" />
                     Menyiapkan contoh kalimat penggunaan yang sesuai dengan arti &ldquo;
                     {currentSlideItem.primaryMeaning}&rdquo;...
                   </div>

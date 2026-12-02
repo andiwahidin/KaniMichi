@@ -16,6 +16,7 @@ import {
 import { translateSync, useAutoTranslateCurriculumItems } from '../utils/idTranslator';
 import {
   getDisplayIndonesianSynonyms,
+  getVocabEnrichmentStatus,
   useVocabEnrichment,
 } from '../utils/vocabEnricher';
 
@@ -392,9 +393,16 @@ export const ItemDetailModal: React.FC = () => {
           {/* Context Sentences for Vocabulary (Always shown for every vocabulary word) */}
           {item.type === 'vocabulary' && (
             <section className="border-t border-slate-200 dark:border-slate-800 pt-5">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">
-                Kalimat Contoh &amp; Penggunaan
-              </h3>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  Kalimat Contoh &amp; Penggunaan
+                </h3>
+                {item.contextSentences && item.contextSentences.length > 0 && (
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-mono-num">
+                    {item.contextSentences.length} contoh kalimat
+                  </span>
+                )}
+              </div>
               {item.contextSentences && item.contextSentences.length > 0 ? (
                 <div className="space-y-3">
                   {item.contextSentences.map((sent, idx) => (
@@ -402,16 +410,21 @@ export const ItemDetailModal: React.FC = () => {
                       key={idx}
                       className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3"
                     >
-                      <div className="space-y-1">
-                        <p className="font-jp text-base font-medium text-slate-900 dark:text-white">
-                          {sent.jp}
-                        </p>
-                        <p className="font-jp text-xs text-slate-500 dark:text-slate-400">
-                          {sent.reading}
-                        </p>
-                        <p className="text-sm text-slate-700 dark:text-slate-300">
-                          {translateSync(sent.en)}
-                        </p>
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <span className="text-xs font-bold text-[#7C3AED] dark:text-[#A78BFA] font-mono-num pt-1 shrink-0">
+                          {idx + 1}.
+                        </span>
+                        <div className="space-y-1 min-w-0">
+                          <p className="font-jp text-base font-medium text-slate-900 dark:text-white">
+                            {sent.jp}
+                          </p>
+                          <p className="font-jp text-xs text-slate-500 dark:text-slate-400">
+                            {sent.reading}
+                          </p>
+                          <p className="text-sm text-slate-700 dark:text-slate-300">
+                            {translateSync(sent.en)}
+                          </p>
+                        </div>
                       </div>
                       <button
                         type="button"
@@ -423,6 +436,10 @@ export const ItemDetailModal: React.FC = () => {
                       </button>
                     </div>
                   ))}
+                </div>
+              ) : getVocabEnrichmentStatus(item.id) === 'unavailable' ? (
+                <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                  Contoh kalimat otomatis untuk kosakata level ini memerlukan koneksi Gemini AI yang aktif di menu Pengaturan.
                 </div>
               ) : (
                 <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">

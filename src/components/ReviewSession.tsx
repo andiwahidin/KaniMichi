@@ -37,7 +37,7 @@ import {
   SRS_STAGE_NAMES,
 } from '../utils/srs';
 import { translateSync, useAutoTranslateCurriculumItems } from '../utils/idTranslator';
-import { useVocabEnrichment } from '../utils/vocabEnricher';
+import { getVocabEnrichmentStatus, useVocabEnrichment } from '../utils/vocabEnricher';
 import { PronunciationCard } from './PronunciationCard';
 import { VocabPronunciationQuizPanel } from './VocabPronunciationQuizPanel';
 
@@ -1162,8 +1162,15 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({ mode, extraMode })
                   />
                 )}
                 <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    Kalimat Contoh &amp; Penggunaan
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      Kalimat Contoh &amp; Penggunaan
+                    </div>
+                    {item.contextSentences && item.contextSentences.length > 0 && (
+                      <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num">
+                        {item.contextSentences.length} contoh
+                      </span>
+                    )}
                   </div>
                   {item.contextSentences && item.contextSentences.length > 0 ? (
                     <div className="space-y-2">
@@ -1172,16 +1179,21 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({ mode, extraMode })
                           key={idx}
                           className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2.5"
                         >
-                          <div className="space-y-0.5 min-w-0">
-                            <p className="font-jp text-sm font-medium text-slate-900 dark:text-white">
-                              {sent.jp}
-                            </p>
-                            <p className="font-jp text-[11px] text-slate-500 dark:text-slate-400">
-                              {sent.reading}
-                            </p>
-                            <p className="text-xs text-slate-700 dark:text-slate-300">
-                              {translateSync(sent.en)}
-                            </p>
+                          <div className="flex items-start gap-2 min-w-0">
+                            <span className="text-[11px] font-bold text-[#7C3AED] dark:text-[#A78BFA] font-mono-num pt-0.5 shrink-0">
+                              {idx + 1}.
+                            </span>
+                            <div className="space-y-0.5 min-w-0">
+                              <p className="font-jp text-sm font-medium text-slate-900 dark:text-white">
+                                {sent.jp}
+                              </p>
+                              <p className="font-jp text-[11px] text-slate-500 dark:text-slate-400">
+                                {sent.reading}
+                              </p>
+                              <p className="text-xs text-slate-700 dark:text-slate-300">
+                                {translateSync(sent.en)}
+                              </p>
+                            </div>
                           </div>
                           <button
                             type="button"
@@ -1193,6 +1205,10 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({ mode, extraMode })
                           </button>
                         </div>
                       ))}
+                    </div>
+                  ) : getVocabEnrichmentStatus(item.id) === 'unavailable' ? (
+                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                      Contoh kalimat otomatis memerlukan koneksi Gemini AI yang aktif di Pengaturan.
                     </div>
                   ) : (
                     <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">

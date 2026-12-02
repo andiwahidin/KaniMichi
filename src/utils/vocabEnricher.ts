@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { CurriculumItem } from '../types/curriculum';
 import { buildIndonesianAcceptedMeanings } from './idTranslator';
+import { supabase } from '../lib/supabase';
 
 export interface VocabEnrichmentSentence {
   jp: string;
@@ -14,13 +15,15 @@ export interface VocabEnrichmentRecord {
   sentences: VocabEnrichmentSentence[];
 }
 
-const LOCAL_CACHE_KEY = 'leksika_vocab_enrichment_v1';
+const LOCAL_CACHE_KEY = 'leksika_vocab_enrichment_v2';
 
 const enrichmentCache = new Map<string, VocabEnrichmentRecord>();
 const inFlightIds = new Set<string>();
 const retryAfterMap = new Map<string, number>();
+const unavailableReasonMap = new Map<string, 'auth' | 'network'>();
 const listeners = new Set<() => void>();
 let enrichmentVersion = 0;
+let autoPreferEdgeEnrich = false;
 
 function loadLocalEnrichmentCache() {
   if (typeof window === 'undefined') return;
@@ -112,6 +115,13 @@ export function isVocabEnrichmentPending(id: string): boolean {
   return inFlightIds.has(id);
 }
 
+export function getVocabEnrichmentStatus(id: string): 'ready' | 'pending' | 'unavailable' {
+  if (enrichmentCache.has(id)) return 'ready';
+  if (inFlightIds.has(id)) return 'pending';
+  if (unavailableReasonMap.has(id) || isCoolingDown(id)) return 'unavailable';
+  return 'pending';
+}
+
 /**
  * Terapkan arti Bahasa Indonesia terverifikasi & contoh kalimat kontekstual ke objek CurriculumItem.
  */
@@ -189,13 +199,122 @@ function isCoolingDown(id: string): boolean {
   return true;
 }
 
+function getEnrichEdgeConfig(): { enabled: boolean; url: string; publishableKey: string } {
+  const env =
+    typeof import.meta !== 'undefined' && import.meta.env
+      ? (import.meta.env as Record<string, string | undefined>)
+      : {};
+  const supabaseUrl = (env.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const publishableKey = (
+    env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    env.VITE_SUPABASE_ANON_KEY ||
+    ''
+  ).trim();
+  const explicitUrl = (env.VITE_AI_GATEWAY_URL || '').trim();
+  const explicitMode = (env.VITE_AI_GATEWAY_MODE || '').trim().toLowerCase();
+  const isStaticHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname.endsWith('.github.io') ||
+      window.location.protocol === 'capacitor:' ||
+      window.location.protocol === 'file:');
+  const url = explicitUrl || (supabaseUrl ? `${supabaseUrl}/functions/v1/ai-gateway` : '');
+  const enabled = Boolean(url) && (explicitMode === 'edge' || Boolean(explicitUrl) || isStaticHost);
+  return { enabled, url, publishableKey };
+}
+
+async function getEnrichAuthHeaders(extraApikey?: string): Promise<Record<string, string>> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (extraApikey) headers.apikey = extraApikey;
+  if (supabase) {
+    try {
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+      if (token) headers.Authorization = `Bearer ${token}`;
+    } catch {
+      // Ignore session read error
+    }
+  }
+  return headers;
+}
+
+async function fetchVocabEnrichmentBatch(batch: EnrichmentQueueEntry[]): Promise<{
+  status: number;
+  ok: boolean;
+  enriched?: Record<string, VocabEnrichmentRecord>;
+}> {
+  const edge = getEnrichEdgeConfig();
+  const canFallbackToEdge = Boolean(edge.url);
+  const useEdge = (edge.enabled || autoPreferEdgeEnrich) && canFallbackToEdge;
+
+  const callEdge = async () => {
+    const headers = await getEnrichAuthHeaders(edge.publishableKey);
+    const res = await fetch(edge.url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ action: 'enrich-vocab', items: batch }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      enriched?: Record<string, VocabEnrichmentRecord>;
+    };
+    return { status: res.status, ok: res.ok, enriched: data.enriched };
+  };
+
+  if (useEdge) {
+    return callEdge();
+  }
+
+  const headers = await getEnrichAuthHeaders();
+  const res = await fetch('/api/ai/enrich-vocab', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ items: batch }),
+  });
+  const rawText = await res.text().catch(() => '');
+  let isJson = false;
+  let data: { enriched?: Record<string, VocabEnrichmentRecord>; code?: string } = {};
+  try {
+    if (rawText.trim()) {
+      const parsed = JSON.parse(rawText);
+      if (parsed && typeof parsed === 'object') {
+        data = parsed as typeof data;
+        isJson = true;
+      }
+    }
+  } catch {
+    isJson = false;
+  }
+
+  const shouldFallbackToEdge =
+    !isJson ||
+    res.status === 404 ||
+    res.status === 405 ||
+    (res.status === 503 &&
+      (data.code === 'SERVER_SUPABASE_NOT_READY' ||
+        data.code === 'SUPABASE_NOT_CONFIGURED' ||
+        data.code === 'AI_KEY_REQUIRED'));
+
+  if (canFallbackToEdge && shouldFallbackToEdge) {
+    try {
+      const edgeRes = await callEdge();
+      if (edgeRes.ok) {
+        autoPreferEdgeEnrich = true;
+      }
+      return edgeRes;
+    } catch {
+      return { status: 503, ok: false };
+    }
+  }
+
+  return { status: res.status, ok: res.ok && isJson, enriched: data.enriched };
+}
+
 async function processEnrichmentQueue() {
   if (activeRequests >= MAX_CONCURRENT || pendingQueue.length === 0) return;
   if (Date.now() < globalEnrichCooldownUntil) return;
 
   const batch: EnrichmentQueueEntry[] = [];
   const seen = new Set<string>();
-  while (pendingQueue.length > 0 && batch.length < 12) {
+  while (pendingQueue.length > 0 && batch.length < 10) {
     const next = pendingQueue.shift()!;
     if (
       !next.id ||
@@ -208,6 +327,7 @@ async function processEnrichmentQueue() {
     }
     seen.add(next.id);
     inFlightIds.add(next.id);
+    unavailableReasonMap.delete(next.id);
     batch.push(next);
   }
 
@@ -216,26 +336,26 @@ async function processEnrichmentQueue() {
   activeRequests += 1;
   notifyListeners();
   try {
-    const res = await fetch('/api/ai/enrich-vocab', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: batch }),
-    });
+    const res = await fetchVocabEnrichmentBatch(batch);
     if (res.status === 429 || res.status === 503) {
-      globalEnrichCooldownUntil = Date.now() + 60000;
-      const retryAt = Date.now() + 60000;
-      for (const b of batch) retryAfterMap.set(b.id, retryAt);
+      globalEnrichCooldownUntil = Date.now() + 60_000;
+      const retryAt = Date.now() + 60_000;
+      for (const b of batch) {
+        retryAfterMap.set(b.id, retryAt);
+        unavailableReasonMap.set(b.id, 'network');
+      }
       return;
     }
     if (!res.ok) {
-      const retryAt = Date.now() + RETRY_COOLDOWN_MS;
-      for (const b of batch) retryAfterMap.set(b.id, retryAt);
+      const isAuthOrKey = res.status === 401 || res.status === 403 || res.status === 400;
+      const retryAt = Date.now() + (isAuthOrKey ? 60_000 : RETRY_COOLDOWN_MS);
+      for (const b of batch) {
+        retryAfterMap.set(b.id, retryAt);
+        unavailableReasonMap.set(b.id, isAuthOrKey ? 'auth' : 'network');
+      }
       return;
     }
-    const data = (await res.json()) as {
-      enriched?: Record<string, VocabEnrichmentRecord>;
-    };
-    const map = data.enriched ?? {};
+    const map = res.enriched ?? {};
     let updated = false;
     const retryAt = Date.now() + RETRY_COOLDOWN_MS;
     for (const b of batch) {
@@ -243,9 +363,11 @@ async function processEnrichmentQueue() {
       if (rec && rec.meaningId && Array.isArray(rec.sentences) && rec.sentences.length > 0) {
         enrichmentCache.set(b.id, rec);
         retryAfterMap.delete(b.id);
+        unavailableReasonMap.delete(b.id);
         updated = true;
       } else {
         retryAfterMap.set(b.id, retryAt);
+        unavailableReasonMap.set(b.id, 'network');
       }
     }
     if (updated) {
@@ -253,7 +375,10 @@ async function processEnrichmentQueue() {
     }
   } catch {
     const retryAt = Date.now() + RETRY_COOLDOWN_MS;
-    for (const b of batch) retryAfterMap.set(b.id, retryAt);
+    for (const b of batch) {
+      retryAfterMap.set(b.id, retryAt);
+      unavailableReasonMap.set(b.id, 'network');
+    }
   } finally {
     for (const b of batch) inFlightIds.delete(b.id);
     activeRequests -= 1;
