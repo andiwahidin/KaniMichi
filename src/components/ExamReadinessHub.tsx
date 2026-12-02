@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Activity,
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
@@ -9,6 +10,7 @@ import {
   Circle,
   Compass,
   Flame,
+  Gauge,
   Play,
   ShieldAlert,
   ShieldCheck,
@@ -40,7 +42,9 @@ import {
 } from '../utils/readinessEngine';
 import { getTodayDateStr } from '../utils/srs';
 import { ActiveComprehensionLab } from './ActiveComprehensionLab';
+import { AdaptivePlacementRunner } from './AdaptivePlacementRunner';
 import { openAiTutorWithPrompt } from './AiTutorDrawer';
+import { ProficiencyTrendPanel } from './ProficiencyTrendPanel';
 import { QuickDiagnosticRunner } from './QuickDiagnosticRunner';
 
 const LANGUAGE_TABS: { id: SupportedLanguageId; label: string; sub: string }[] = [
@@ -137,6 +141,10 @@ export const ExamReadinessHub: React.FC = () => {
       const meta = getExamVariantMeta(readinessLaunchIntent.variantId);
       setSelectedLang(meta.language);
       setSelectedVariant(readinessLaunchIntent.variantId);
+    } else if (readinessLaunchIntent.language) {
+      setSelectedLang(readinessLaunchIntent.language);
+      const savedPlan = resolveStudyPlanForLanguage(state, readinessLaunchIntent.language);
+      setSelectedVariant(savedPlan.variantId);
     }
     if (readinessLaunchIntent.tab) {
       setActiveTab(readinessLaunchIntent.tab);
@@ -145,7 +153,7 @@ export const ExamReadinessHub: React.FC = () => {
       setActiveLabMode(readinessLaunchIntent.activeLabMode);
     }
     clearReadinessLaunchIntent();
-  }, [readinessLaunchIntent, clearReadinessLaunchIntent]);
+  }, [readinessLaunchIntent, clearReadinessLaunchIntent, state]);
 
   const variantsForLang = useMemo(
     () => EXAM_VARIANT_CATALOG.filter((v) => v.language === selectedLang),
@@ -235,13 +243,20 @@ export const ExamReadinessHub: React.FC = () => {
     });
   };
 
-  const handleOpenExamCenter = () => {
-    if (selectedLang === 'ja') {
+  const handleOpenExamCenterForVariant = (vId: ExamVariantId) => {
+    const meta = getExamVariantMeta(vId);
+    if (meta.language === 'ja') {
       setActiveLanguage('ja', 'mock-exam');
     } else {
-      setActiveExamTrack(selectedVariant === 'toafl' ? 'toafl' : (selectedVariant as 'toefl-itp' | 'toefl-ibt' | 'ielts' | 'toeic'));
-      setActiveLanguage(selectedLang, 'lang-exam');
+      setActiveExamTrack(
+        vId === 'toafl' ? 'toafl' : (vId as 'toefl-itp' | 'toefl-ibt' | 'ielts' | 'toeic')
+      );
+      setActiveLanguage(meta.language, 'lang-exam');
     }
+  };
+
+  const handleOpenExamCenter = () => {
+    handleOpenExamCenterForVariant(selectedVariant);
   };
 
   const handleMissionAction = (mission: AdaptiveDailyMission) => {
@@ -345,7 +360,7 @@ export const ExamReadinessHub: React.FC = () => {
               Pusat Kesiapan Ujian &amp; Pemahaman Aktif
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              Prediksi peluang lulus, diagnostik cepat 12 soal, dan latihan konteks aktif · 100% luring
+              Prediksi tingkatan &amp; skor real-time, kalibrasi adaptif, peluang lulus, dan latihan konteks aktif
             </p>
           </div>
 
@@ -396,11 +411,13 @@ export const ExamReadinessHub: React.FC = () => {
             })}
           </div>
 
-          <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70 self-start lg:self-auto">
+          <div className="flex flex-wrap p-1 gap-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70 self-start lg:self-auto">
             {(
               [
+                { id: 'proficiency', label: 'Prediksi & Tren Live', icon: Activity },
+                { id: 'placement', label: 'Kalibrasi Adaptif', icon: Gauge },
                 { id: 'roadmap', label: 'Peluang Lulus & Roadmap', icon: Target },
-                { id: 'diagnostic', label: 'Tes Diagnostik (12 Soal)', icon: Play },
+                { id: 'diagnostic', label: 'Diagnostik (12 Soal)', icon: Play },
                 { id: 'active-lab', label: 'Lab Pemahaman Aktif', icon: BookOpenCheck },
               ] as const
             ).map((tab) => {
@@ -411,7 +428,7 @@ export const ExamReadinessHub: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`px-3 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer ${
                     isActive
                       ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -960,6 +977,27 @@ export const ExamReadinessHub: React.FC = () => {
       {/* ═══════════════ TAB 3: ACTIVE COMPREHENSION LAB ═══════════════ */}
       {activeTab === 'active-lab' && (
         <ActiveComprehensionLab variantId={selectedVariant} initialMode={activeLabMode} />
+      )}
+
+      {/* ═══════════════ TAB 4: LIVE PROFICIENCY TREND & DECAY SIMULATOR ═══════════════ */}
+      {activeTab === 'proficiency' && (
+        <ProficiencyTrendPanel
+          language={selectedLang}
+          preferredVariantId={selectedVariant}
+          onLaunchPlacement={() => setActiveTab('placement')}
+        />
+      )}
+
+      {/* ═══════════════ TAB 5: ADAPTIVE PLACEMENT CALIBRATION ═══════════════ */}
+      {activeTab === 'placement' && (
+        <AdaptivePlacementRunner
+          language={selectedLang}
+          onFinishedViewTrend={() => setActiveTab('proficiency')}
+          onGoToDrilling={(vId) => {
+            setSelectedVariant(vId);
+            handleOpenExamCenterForVariant(vId);
+          }}
+        />
       )}
     </main>
   );

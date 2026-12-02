@@ -66,6 +66,16 @@ import type {
   ExamStudyPlan,
   ReadinessLaunchIntent,
 } from '../types/readiness';
+import type {
+  AdaptivePlacementRecord,
+  AiGeneratedQuestionItem,
+  ProficiencySnapshotSource,
+} from '../types/proficiency';
+import {
+  buildProficiencySnapshot,
+  computeLiveProficiencyReport,
+  upsertProficiencySnapshot,
+} from '../utils/proficiencyEngine';
 import {
   advanceToNextLevelIfEligible,
   calculateNextReviewAt,
@@ -258,6 +268,17 @@ interface AppContextValue {
     }[]
   ) => void;
   toggleDailyMissionDone: (date: string, missionId: string) => void;
+  recordAdaptivePlacement: (
+    record: AdaptivePlacementRecord,
+    newAiQuestions?: AiGeneratedQuestionItem[]
+  ) => void;
+  addAiQuestionsToBank: (items: AiGeneratedQuestionItem[]) => number;
+  removeAiQuestionFromBank: (questionId: string) => void;
+  clearAiQuestionBankForVariant: (variantId: ExamVariantId) => void;
+  recordProficiencySnapshotNow: (
+    language: SupportedLanguageId,
+    source?: ProficiencySnapshotSource
+  ) => void;
   updateAiTutorHistory: (messages: AiSavedChatMessage[]) => void;
   updateSettings: (partial: Partial<UserSettings>) => void;
   changeSrsMode: (mode: SrsMode) => {
@@ -1039,6 +1060,67 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     () => (state && dataset ? getAvailableReviews(state, dataset, now) : []),
     [state, dataset, now]
   );
+
+  const recordProficiencySnapshotNow = useCallback(
+    (language: SupportedLanguageId, source: ProficiencySnapshotSource = 'study-session') => {
+      const ts = Date.now();
+      setState((prev) => {
+        if (!prev || !dataset) return prev;
+        const report = computeLiveProficiencyReport({
+          state: prev,
+          dataset,
+          language,
+          nowTs: ts,
+        });
+        const snap = buildProficiencySnapshot(report, source, ts);
+        const nextLangHist = upsertProficiencySnapshot(prev.proficiencyHistory?.[language], snap);
+        return {
+          ...prev,
+          proficiencyHistory: {
+            ...(prev.proficiencyHistory ?? {}),
+            [language]: nextLangHist,
+          },
+        };
+      });
+    },
+    [dataset]
+  );
+
+  // Auto-record today's real-time proficiency snapshot once per calendar day per language
+  const snapshotAutoDateRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!state || !dataset) return;
+    const today = getTodayDateStr(now);
+    const langs: SupportedLanguageId[] = ['ja', 'en', 'ar'];
+    const missingAny = langs.some(
+      (l) => !(state.proficiencyHistory?.[l] ?? []).some((s) => s.date === today)
+    );
+    if (!missingAny && snapshotAutoDateRef.current === today) return;
+    snapshotAutoDateRef.current = today;
+
+    if (!missingAny) return;
+    setState((prev) => {
+      if (!prev) return prev;
+      const nextHist = { ...(prev.proficiencyHistory ?? {}) };
+      let changed = false;
+      for (const l of langs) {
+        const already = (nextHist[l] ?? []).some((s) => s.date === today);
+        if (already) continue;
+        const report = computeLiveProficiencyReport({
+          state: prev,
+          dataset,
+          language: l,
+          nowTs: now,
+        });
+        nextHist[l] = upsertProficiencySnapshot(
+          nextHist[l],
+          buildProficiencySnapshot(report, 'auto-daily', now)
+        );
+        changed = true;
+      }
+      return changed ? { ...prev, proficiencyHistory: nextHist } : prev;
+    });
+  }, [state, dataset, now]);
 
   if (loadError) {
     return (
@@ -2315,6 +2397,115 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  // Deduplicate & append AI-generated questions into the permanent user bank (max 300/lang)
+  const mergeAiQuestionsIntoBank = (
+    existing: AiGeneratedQuestionItem[] | undefined,
+    incoming: AiGeneratedQuestionItem[]
+  ): { merged: AiGeneratedQuestionItem[]; addedCount: number } => {
+    const prevList = existing ?? [];
+    const seenPrompts = new Set(
+      prevList.map((q) => `${q.language}:${q.prompt.trim().toLowerCase()}`)
+    );
+    const uniqueNew: AiGeneratedQuestionItem[] = [];
+    for (const q of incoming) {
+      const key = `${q.language}:${q.prompt.trim().toLowerCase()}`;
+      if (seenPrompts.has(key)) continue;
+      seenPrompts.add(key);
+      uniqueNew.push(q);
+    }
+    if (uniqueNew.length === 0) {
+      return { merged: prevList, addedCount: 0 };
+    }
+    const combined = [...uniqueNew, ...prevList];
+    // Cap per language to 300 most recent questions to keep localStorage & cloud sync lightweight
+    const countsByLang: Record<string, number> = {};
+    const capped = combined.filter((q) => {
+      countsByLang[q.language] = (countsByLang[q.language] ?? 0) + 1;
+      return countsByLang[q.language] <= 300;
+    });
+    return { merged: capped, addedCount: uniqueNew.length };
+  };
+
+  const addAiQuestionsToBank = (items: AiGeneratedQuestionItem[]): number => {
+    if (!items || items.length === 0) return 0;
+    let added = 0;
+    setState((prev) => {
+      if (!prev) return prev;
+      const { merged, addedCount } = mergeAiQuestionsIntoBank(prev.aiQuestionBank, items);
+      added = addedCount;
+      if (addedCount === 0) return prev;
+      return {
+        ...prev,
+        aiQuestionBank: merged,
+      };
+    });
+    return added || items.length;
+  };
+
+  const removeAiQuestionFromBank = (questionId: string) => {
+    setState((prev) => {
+      if (!prev || !prev.aiQuestionBank) return prev;
+      return {
+        ...prev,
+        aiQuestionBank: prev.aiQuestionBank.filter((q) => q.id !== questionId),
+      };
+    });
+  };
+
+  const clearAiQuestionBankForVariant = (variantId: ExamVariantId) => {
+    setState((prev) => {
+      if (!prev || !prev.aiQuestionBank) return prev;
+      return {
+        ...prev,
+        aiQuestionBank: prev.aiQuestionBank.filter((q) => q.variantId !== variantId),
+      };
+    });
+  };
+
+  const recordAdaptivePlacement = (
+    record: AdaptivePlacementRecord,
+    newAiQuestions: AiGeneratedQuestionItem[] = []
+  ) => {
+    const ts = record.completedAt || Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const { merged } =
+        newAiQuestions.length > 0
+          ? mergeAiQuestionsIntoBank(prev.aiQuestionBank, newAiQuestions)
+          : { merged: prev.aiQuestionBank ?? [] };
+
+      const nextPlacements = [record, ...(prev.adaptivePlacementHistory ?? [])].slice(0, 40);
+      const interimState: UserState = {
+        ...prev,
+        adaptivePlacementHistory: nextPlacements,
+        aiQuestionBank: merged,
+      };
+      const liveReport = dataset
+        ? computeLiveProficiencyReport({
+            state: interimState,
+            dataset,
+            language: record.language,
+            nowTs: ts,
+          })
+        : null;
+      const nextProficiencyHistory = liveReport
+        ? {
+            ...(prev.proficiencyHistory ?? {}),
+            [record.language]: upsertProficiencySnapshot(
+              prev.proficiencyHistory?.[record.language],
+              buildProficiencySnapshot(liveReport, 'adaptive-placement', ts)
+            ),
+          }
+        : prev.proficiencyHistory;
+
+      return {
+        ...interimState,
+        proficiencyHistory: nextProficiencyHistory,
+      };
+    });
+  };
+
   const updateAiTutorHistory = (messages: AiSavedChatMessage[]) => {
     setState((prev) =>
       prev
@@ -2899,6 +3090,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         recordDiagnosticAttempt,
         recordActiveLabSession,
         toggleDailyMissionDone,
+        recordAdaptivePlacement,
+        addAiQuestionsToBank,
+        removeAiQuestionFromBank,
+        clearAiQuestionBankForVariant,
+        recordProficiencySnapshotNow,
         updateAiTutorHistory,
         updateSettings,
         changeSrsMode,

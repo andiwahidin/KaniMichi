@@ -548,6 +548,31 @@ export async function explainWithAi(params: {
   });
 }
 
+export async function generateExamQuestionsWithUserAi(params: {
+  mode: 'adaptive-pack' | 'drilling-batch';
+  language: 'ja' | 'en' | 'ar';
+  variantId?: string;
+  sectionId?: string;
+  subTypeId?: string;
+  subTypeLabel?: string;
+  includeListening?: boolean;
+  count?: number;
+  avoidPrompts?: string[];
+}): Promise<{
+  questions: import('../types/proficiency').AiGeneratedQuestionItem[];
+  usedKeyLabel?: string;
+  usageToday?: AiDailyUsageSummary;
+}> {
+  return requestJson<{
+    questions: import('../types/proficiency').AiGeneratedQuestionItem[];
+    usedKeyLabel?: string;
+    usageToday?: AiDailyUsageSummary;
+  }>('/api/ai/generate-questions', {
+    method: 'POST',
+    body: params,
+  });
+}
+
 export function blobToBase64(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

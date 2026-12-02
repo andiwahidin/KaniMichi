@@ -24,6 +24,11 @@ import type {
   DiagnosticAttemptRecord,
   ExamStudyPlan,
 } from './readiness';
+import type {
+  AdaptivePlacementRecord,
+  AiGeneratedQuestionItem,
+  ProficiencySnapshot,
+} from './proficiency';
 import type { SupportedLanguageId } from './language';
 
 export type ItemType = 'radical' | 'kanji' | 'vocabulary';
@@ -245,6 +250,12 @@ export interface UserState {
   activeLabHistory?: ActiveLabSessionRecord[];
   /** Daily roadmap mission manual/auto completion records keyed by YYYY-MM-DD */
   dailyMissionProgress?: Record<string, DailyMissionRecord>;
+  /** Daily real-time proficiency snapshots per language (max 180 days/lang) */
+  proficiencyHistory?: Partial<Record<SupportedLanguageId, ProficiencySnapshot[]>>;
+  /** Adaptive placement calibration attempts across JA / EN / AR */
+  adaptivePlacementHistory?: AdaptivePlacementRecord[];
+  /** Permanent user-owned AI-generated exam-grade question bank for Drilling & Calibration */
+  aiQuestionBank?: AiGeneratedQuestionItem[];
   /** Per-account AI Tutor conversation memory synced to cloud */
   aiTutorHistory?: AiSavedChatMessage[];
   history: ReviewHistoryEntry[];

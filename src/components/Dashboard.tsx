@@ -24,6 +24,7 @@ import { useApp } from '../context/AppContext';
 import { CurriculumItem } from '../types/curriculum';
 import { openAiTutorWithPrompt } from './AiTutorDrawer';
 import { LevelProgressBar } from './LevelProgressBar';
+import { LiveProficiencyCard } from './LiveProficiencyCard';
 import { ReadinessSummaryStrip } from './ReadinessSummaryStrip';
 import {
   buildReviewForecast,
@@ -505,6 +506,9 @@ export const Dashboard: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Live Real-Time Proficiency & Time-Decay Tracker (JLPT) */}
+      <LiveProficiencyCard scope="ja" />
 
       {/* Exam Pass-Readiness & Active Comprehension Strip */}
       <ReadinessSummaryStrip scope="ja" />

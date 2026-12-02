@@ -7,12 +7,14 @@ import {
   Eye,
   EyeOff,
   Headphones,
+  KeyRound,
   Loader2,
   Play,
   RotateCcw,
   Sparkles,
   Square,
   Target,
+  Trash2,
   Volume2,
   XCircle,
 } from 'lucide-react';
@@ -26,7 +28,13 @@ import {
   isQuestionAnswerCorrect,
   loadAllPackagesForVariant,
 } from '../data/examPackageLoader';
-import { buildLearnerContext } from '../lib/aiTutor';
+import {
+  AiApiError,
+  buildLearnerContext,
+  fetchAiAccountStatus,
+  generateExamQuestionsWithUserAi,
+} from '../lib/aiTutor';
+import { buildVirtualAiBankPackage } from '../utils/proficiencyEngine';
 import type {
   AiProductiveTaskGrade,
   DrillingSessionRecord,
@@ -79,7 +87,15 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
   onConsumeAutoStart,
   onGoToWeakness,
 }) => {
-  const { state, dataset, userProfile, recordExamDrillingSession } = useApp();
+  const {
+    state,
+    dataset,
+    userProfile,
+    cloudUser,
+    recordExamDrillingSession,
+    addAiQuestionsToBank,
+    clearAiQuestionBankForVariant,
+  } = useApp();
   const variantMeta = getExamVariantMeta(variantId);
   const isArabic = variantMeta.language === 'ar';
   const defaultEnLocale = state.settings.englishAccent ?? 'en-US';
@@ -92,7 +108,15 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
   const [selectedSectionId, setSelectedSectionId] = useState<string>(initialSectionId ?? 'all');
   const [selectedSubTypeId, setSelectedSubTypeId] = useState<string>(initialSubTypeId ?? 'all');
   const [filterMode, setFilterMode] = useState<'all' | 'wrong' | 'unattempted'>('all');
+  const [sourceFilter, setSourceFilter] = useState<'all' | 'official' | 'ai-bank'>('all');
   const [sessionSize, setSessionSize] = useState<10 | 20 | 30>(10);
+
+  // Strict user-key AI Question Bank generator state
+  const [userHasAiKey, setUserHasAiKey] = useState<boolean | null>(null);
+  const [generatingAiBank, setGeneratingAiBank] = useState(false);
+  const [aiGenNotice, setAiGenNotice] = useState<string | null>(null);
+  const [aiGenError, setAiGenError] = useState<string | null>(null);
+  const [confirmClearAiBank, setConfirmClearAiBank] = useState(false);
 
   // Active drilling state
   const [sessionItems, setSessionItems] = useState<DrillingQuestionEntry[] | null>(null);
@@ -154,6 +178,49 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
       active = false;
     };
   }, [variantId, initialSectionId, initialSubTypeId]);
+
+  // Check whether the signed-in user has their own linked Gemini API key
+  useEffect(() => {
+    let active = true;
+    if (!cloudUser) {
+      setUserHasAiKey(false);
+      return;
+    }
+    fetchAiAccountStatus()
+      .then((res) => {
+        if (active) setUserHasAiKey(Boolean(res.isLinked));
+      })
+      .catch(() => {
+        if (active) setUserHasAiKey(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [cloudUser]);
+
+  // Reset AI bank feedback notices when variant changes
+  useEffect(() => {
+    setAiGenNotice(null);
+    setAiGenError(null);
+    setConfirmClearAiBank(false);
+  }, [variantId]);
+
+  // Permanent user-generated AI Question Bank for this variant
+  const aiBankItemsForVariant = useMemo(
+    () => (state.aiQuestionBank ?? []).filter((q) => q.variantId === variantId),
+    [state.aiQuestionBank, variantId]
+  );
+
+  const virtualAiPackage = useMemo(
+    () => buildVirtualAiBankPackage(variantId, state.aiQuestionBank ?? []),
+    [variantId, state.aiQuestionBank]
+  );
+
+  const activePackages = useMemo(() => {
+    if (sourceFilter === 'official') return packages;
+    if (sourceFilter === 'ai-bank') return virtualAiPackage ? [virtualAiPackage] : [];
+    return virtualAiPackage ? [...packages, virtualAiPackage] : packages;
+  }, [packages, sourceFilter, virtualAiPackage]);
 
   const stopAudio = useCallback(() => {
     if (playbackHandleRef.current) {
@@ -225,24 +292,49 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
       }
     >();
 
-    for (const m of manifestItems) {
-      if (m.variantId !== variantId) continue;
-      for (const st of m.subTypes) {
-        let sec = sectionsMap.get(st.sectionId);
-        if (!sec) {
-          sec = { id: st.sectionId, title: st.sectionTitle, subTypes: [] };
-          sectionsMap.set(st.sectionId, sec);
-        }
-        const existingSt = sec.subTypes.find((x) => x.id === st.id);
-        if (existingSt) {
-          existingSt.totalAvailable += st.count;
-        } else {
-          sec.subTypes.push({ id: st.id, label: st.label, totalAvailable: st.count });
+    if (sourceFilter !== 'ai-bank') {
+      for (const m of manifestItems) {
+        if (m.variantId !== variantId) continue;
+        for (const st of m.subTypes) {
+          let sec = sectionsMap.get(st.sectionId);
+          if (!sec) {
+            sec = { id: st.sectionId, title: st.sectionTitle, subTypes: [] };
+            sectionsMap.set(st.sectionId, sec);
+          }
+          const existingSt = sec.subTypes.find((x) => x.id === st.id);
+          if (existingSt) {
+            existingSt.totalAvailable += st.count;
+          } else {
+            sec.subTypes.push({ id: st.id, label: st.label, totalAvailable: st.count });
+          }
         }
       }
     }
+
+    if (sourceFilter !== 'official' && virtualAiPackage) {
+      for (const sec of virtualAiPackage.sections) {
+        let targetSec = sectionsMap.get(sec.id);
+        if (!targetSec) {
+          targetSec = { id: sec.id, title: sec.title, subTypes: [] };
+          sectionsMap.set(sec.id, targetSec);
+        }
+        for (const q of sec.questions) {
+          const existingSt = targetSec.subTypes.find((x) => x.id === q.subTypeId);
+          if (existingSt) {
+            existingSt.totalAvailable += 1;
+          } else {
+            targetSec.subTypes.push({
+              id: q.subTypeId,
+              label: q.subTypeLabel,
+              totalAvailable: 1,
+            });
+          }
+        }
+      }
+    }
+
     return Array.from(sectionsMap.values());
-  }, [manifestItems, variantId]);
+  }, [manifestItems, sourceFilter, variantId, virtualAiPackage]);
 
   const visibleSubTypes = useMemo(() => {
     if (selectedSectionId === 'all') {
@@ -256,14 +348,59 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
       : [];
   }, [catalogStructure, selectedSectionId]);
 
+  const handleGenerateFreshAiQuestions = async () => {
+    setGeneratingAiBank(true);
+    setAiGenError(null);
+    setAiGenNotice(null);
+    try {
+      const includeListening =
+        selectedSectionId === 'all' || /listen|chokai|istima/i.test(selectedSectionId);
+      const res = await generateExamQuestionsWithUserAi({
+        mode: 'drilling-batch',
+        language: variantMeta.language,
+        variantId,
+        sectionId: selectedSectionId === 'all' ? undefined : selectedSectionId,
+        subTypeId: selectedSubTypeId === 'all' ? undefined : selectedSubTypeId,
+        count: 8,
+        includeListening,
+      });
+      if (!res.questions || res.questions.length === 0) {
+        throw new Error('Model AI belum mengembalikan soal valid. Coba ulangi beberapa saat lagi.');
+      }
+      addAiQuestionsToBank(res.questions);
+      setAiGenNotice(
+        `+${res.questions.length} soal segar berhasil ditambahkan ke Bank Soal AI Anda (1 panggilan via kunci Anda${
+          res.usedKeyLabel ? `: ${res.usedKeyLabel}` : ''
+        }).`
+      );
+    } catch (err) {
+      const msg =
+        err instanceof AiApiError
+          ? err.message
+          : err instanceof Error
+            ? err.message
+            : 'Gagal membuat soal segar AI. Pastikan Anda login dan menautkan Gemini API Key pribadi di Pengaturan.';
+      setAiGenError(msg);
+    } finally {
+      setGeneratingAiBank(false);
+    }
+  };
+
   const startDrilling = useCallback(
     (overrideSection?: string, overrideSubType?: string, overrideFilter?: 'all' | 'wrong' | 'unattempted') => {
-      if (packages.length === 0) return;
+      if (activePackages.length === 0) {
+        if (sourceFilter === 'ai-bank') {
+          setAiGenError(
+            'Bank Soal AI untuk ujian ini masih kosong. Klik "Buat 8 Soal Segar AI" atau pilih sumber "Semua".'
+          );
+        }
+        return;
+      }
       const secId = overrideSection ?? selectedSectionId;
       const stId = overrideSubType ?? selectedSubTypeId;
       const filt = overrideFilter ?? filterMode;
 
-      let pool = buildDrillingQuestionPool(packages, {
+      let pool = buildDrillingQuestionPool(activePackages, {
         sectionId: secId,
         subTypeId: stId,
         filter: filt,
@@ -274,7 +411,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
 
       // Fallback to 'all' if 'wrong' or 'unattempted' returned empty
       if (pool.length === 0 && filt !== 'all') {
-        pool = buildDrillingQuestionPool(packages, {
+        pool = buildDrillingQuestionPool(activePackages, {
           sectionId: secId,
           subTypeId: stId,
           filter: 'all',
@@ -284,8 +421,12 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
         });
       }
 
-      if (pool.length === 0) return;
+      if (pool.length === 0) {
+        setAiGenError('Belum ada soal yang cocok dengan kombinasi seksi dan filter sumber ini.');
+        return;
+      }
 
+      setAiGenError(null);
       stopAudio();
       setSessionItems(pool);
       setCurrentIdx(0);
@@ -302,16 +443,35 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
       setSessionStartedAt(now);
       setQuestionStartedAt(now);
     },
-    [attemptedIds, filterMode, packages, selectedSectionId, selectedSubTypeId, sessionSize, stopAudio, wrongIds]
+    [
+      activePackages,
+      attemptedIds,
+      filterMode,
+      selectedSectionId,
+      selectedSubTypeId,
+      sessionSize,
+      sourceFilter,
+      stopAudio,
+      wrongIds,
+    ]
   );
 
   // Auto-start when redirected from Weakness Analytics "Latih Sekarang"
   useEffect(() => {
-    if (autoStart && !loading && packages.length > 0 && !sessionItems) {
+    if (autoStart && !loading && activePackages.length > 0 && !sessionItems) {
       startDrilling(initialSectionId, initialSubTypeId, 'all');
       onConsumeAutoStart?.();
     }
-  }, [autoStart, initialSectionId, initialSubTypeId, loading, onConsumeAutoStart, packages.length, sessionItems, startDrilling]);
+  }, [
+    activePackages.length,
+    autoStart,
+    initialSectionId,
+    initialSubTypeId,
+    loading,
+    onConsumeAutoStart,
+    sessionItems,
+    startDrilling,
+  ]);
 
   const handlePlayAudio = (entry: DrillingQuestionEntry) => {
     if (!entry.stimulus?.audioLines?.length) return;
@@ -1059,8 +1219,8 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
               Pilih satu seksi atau sub-tipe soal spesifik untuk berlatih dengan pembahasan instan dan audio bebas ulang.
             </p>
           </div>
-          <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono-num">
-            {packages.length} Paket Tersedia · {wrongIds.size} Soal Pernah Salah
+          <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono-num tabular-nums">
+            {packages.length} Paket Resmi · {aiBankItemsForVariant.length} Soal Bank AI · {wrongIds.size} Pernah Salah
           </div>
         </div>
 
@@ -1170,6 +1330,129 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
               );
             })}
           </div>
+        </div>
+
+        {/* Permanent AI Question Bank (Strict User-Owned Gemini API Key) */}
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 space-y-3">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="space-y-0.5 min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-bold text-slate-900 dark:text-white">
+                <Sparkles className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+                <span>Bank Soal Segar AI · 100% Kunci Gemini Pribadi Anda</span>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Buat 8 soal baru bergaya {variantMeta.label} hanya dalam 1 panggilan API milik Anda (tanpa kuota pengembang). Semua soal otomatis disimpan permanen ke bank drilling &amp; soal listening memakai suara neural gratis (0 token audio).
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={generatingAiBank}
+                onClick={() => void handleGenerateFreshAiQuestions()}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-xl bg-slate-900 dark:bg-white hover:opacity-90 disabled:opacity-50 text-white dark:text-slate-900 text-xs font-bold transition cursor-pointer"
+              >
+                {generatingAiBank ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    Membuat 8 Soal...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Buat 8 Soal Segar AI
+                  </>
+                )}
+              </button>
+
+              {aiBankItemsForVariant.length > 0 && !confirmClearAiBank && (
+                <button
+                  type="button"
+                  onClick={() => setConfirmClearAiBank(true)}
+                  className="inline-flex items-center gap-1 px-3 py-2 min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 transition cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Bersihkan ({aiBankItemsForVariant.length})
+                </button>
+              )}
+
+              {confirmClearAiBank && (
+                <div className="inline-flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearAiQuestionBankForVariant(variantId);
+                      setConfirmClearAiBank(false);
+                      setAiGenNotice('Bank Soal AI untuk ujian ini telah dibersihkan.');
+                      if (sourceFilter === 'ai-bank') setSourceFilter('all');
+                    }}
+                    className="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
+                  >
+                    Ya, Hapus
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClearAiBank(false)}
+                    className="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Source Filter & Key Status */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Sumber Soal:
+              </span>
+              <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-white dark:bg-slate-900 gap-0.5">
+                {(
+                  [
+                    ['all', 'Semua Sumber'],
+                    ['official', 'Paket Resmi'],
+                    ['ai-bank', `Bank AI (${aiBankItemsForVariant.length})`],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setSourceFilter(key)}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
+                      sourceFilter === key
+                        ? 'bg-sky-600 text-white'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+              <KeyRound className="w-3.5 h-3.5 shrink-0" />
+              {!cloudUser
+                ? 'Masuk akun & tautkan Gemini API Key pribadi di Pengaturan untuk membuat soal baru.'
+                : userHasAiKey
+                  ? 'Kunci Gemini pribadi Anda tertaut · siap buat soal segar.'
+                  : 'Tautkan Gemini API Key gratis Anda di Pengaturan → AI Pribadi.'}
+            </div>
+          </div>
+
+          {aiGenNotice && (
+            <div className="p-2.5 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
+              {aiGenNotice}
+            </div>
+          )}
+
+          {aiGenError && (
+            <div className="p-2.5 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 text-xs text-rose-700 dark:text-rose-300 font-medium">
+              {aiGenError}
+            </div>
+          )}
         </div>
 
         {/* Step 3: Filter & Session Length */}

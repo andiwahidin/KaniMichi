@@ -25,6 +25,7 @@ import type { ExamTrackId } from '../types/language';
 import { formatArabicDisplay } from '../utils/arabic';
 import { speakText } from '../utils/audio';
 import { openAiTutorWithPrompt } from './AiTutorDrawer';
+import { LiveProficiencyCard } from './LiveProficiencyCard';
 import { ReadinessSummaryStrip } from './ReadinessSummaryStrip';
 
 interface LanguageWorkspaceHomeProps {
@@ -296,6 +297,9 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
           </button>
         </div>
       </section>
+
+      {/* Live Real-Time Proficiency & Time-Decay Tracker */}
+      <LiveProficiencyCard scope={lang} />
 
       {/* Exam Pass-Readiness & Active Comprehension Strip */}
       <ReadinessSummaryStrip scope={lang} />

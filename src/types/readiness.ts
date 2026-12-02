@@ -1,7 +1,12 @@
 import type { ExamVariantId } from './examPackage';
 import type { SupportedLanguageId } from './language';
 
-export type ReadinessSubTab = 'roadmap' | 'diagnostic' | 'active-lab';
+export type ReadinessSubTab =
+  | 'proficiency'
+  | 'placement'
+  | 'roadmap'
+  | 'diagnostic'
+  | 'active-lab';
 
 export type ReadinessStatusTier = 'ready' | 'close' | 'cutoff-risk' | 'foundation';
 
@@ -149,7 +154,9 @@ export interface PassReadinessReport {
 
 export interface ReadinessLaunchIntent {
   tab?: ReadinessSubTab;
+  language?: SupportedLanguageId;
   variantId?: ExamVariantId;
   activeLabMode?: 'cloze' | 'trap';
   autoStartDiagnostic?: boolean;
+  autoStartPlacement?: boolean;
 }

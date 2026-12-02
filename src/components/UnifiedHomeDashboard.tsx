@@ -20,6 +20,7 @@ import {
 import type { ExamTrackId, SupportedLanguageId } from '../types/language';
 import { getSrsPolicy, resolveSrsMode } from '../utils/srs';
 import { openAiTutorWithPrompt } from './AiTutorDrawer';
+import { LiveProficiencyCard } from './LiveProficiencyCard';
 import { ReadinessSummaryStrip } from './ReadinessSummaryStrip';
 
 export const UnifiedHomeDashboard: React.FC = () => {
@@ -211,6 +212,9 @@ export const UnifiedHomeDashboard: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Live Real-Time Proficiency & Time-Decay Tracker */}
+      <LiveProficiencyCard scope="all" />
 
       {/* Exam Pass-Readiness & Active Comprehension Strip */}
       <ReadinessSummaryStrip scope="all" />
