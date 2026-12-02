@@ -3,40 +3,9 @@
   "pack": "n4-pack4",
   "items": [
     {
-      "id": "g-n4-41",
-      "jlpt": 4,
-      "order": 41,
-      "pattern": "～(ら)れる (Potensial / Bisa)",
-      "reading": "～(ら)れる",
-      "meaning": "can do ...; to be able to ...",
-      "structure": "Group 1 u→e+る / Group 2 stem+られる / する→できる / 来る→こられる",
-      "explanation": "Expresses personal ability or situational possibility. The direct object particle を usually changes to が with potential verbs (日本語が話せます).",
-      "confusableWith": "For Group 2 verbs, potential (食べられる) shares the same form as passive; context and particles clarify which is meant.",
-      "examples": [
-        {
-          "jp": "練習したので、自転車に乗れるようになりました。",
-          "reading": "れんしゅうしたので、じてんしゃにのれるようになりました。",
-          "en": "Because I practiced, I became able to ride a bicycle."
-        },
-        {
-          "jp": "この店はカードで払えますか。",
-          "reading": "このみせはかーどではらえますか。",
-          "en": "Can I pay by card at this shop?"
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "彼女は漢字が五百ぐらい",
-        "sentenceAfter": "。",
-        "en": "She can read about 500 kanji.",
-        "answer": "読めます",
-        "acceptedAnswers": ["読めます", "よめます"],
-        "choices": ["読めます", "読みます", "読まれます", "読ませます"]
-      }
-    },
-    {
       "id": "g-n4-42",
       "jlpt": 4,
-      "order": 42,
+      "order": 43,
       "pattern": "～んです / ～のです",
       "reading": "～んです / ～のです",
       "meaning": "it is that ... (explaining a reason, context, or asking why)",
@@ -60,14 +29,22 @@
         "sentenceAfter": "。",
         "en": "You look pale. Are you feeling unwell somewhere?",
         "answer": "んですか",
-        "acceptedAnswers": ["んですか", "のですか"],
-        "choices": ["んですか", "そうですか", "ようですか", "はずですか"]
+        "acceptedAnswers": [
+          "んですか",
+          "のですか"
+        ],
+        "choices": [
+          "んですか",
+          "そうですか",
+          "ようですか",
+          "はずですか"
+        ]
       }
     },
     {
       "id": "g-n4-43",
       "jlpt": 4,
-      "order": 43,
+      "order": 44,
       "pattern": "～までに (tenggat waktu)",
       "reading": "～までに",
       "meaning": "by (a deadline); no later than ...",
@@ -91,14 +68,21 @@
         "sentenceAfter": "出してください。",
         "en": "Please submit the application form by this Friday.",
         "answer": "までに",
-        "acceptedAnswers": ["までに"],
-        "choices": ["までに", "まで", "ごろ", "ながら"]
+        "acceptedAnswers": [
+          "までに"
+        ],
+        "choices": [
+          "までに",
+          "まで",
+          "ごろ",
+          "ながら"
+        ]
       }
     },
     {
       "id": "g-n4-44",
       "jlpt": 4,
-      "order": 44,
+      "order": 45,
       "pattern": "～がる / ～たがる",
       "reading": "～がる / ～たがる",
       "meaning": "to show signs of wanting / feeling ... (third person)",
@@ -122,14 +106,21 @@
         "sentenceAfter": "います。",
         "en": "The children are eager to play in the park.",
         "answer": "たがって",
-        "acceptedAnswers": ["たがって"],
-        "choices": ["たがって", "たいと", "たくて", "たそうで"]
+        "acceptedAnswers": [
+          "たがって"
+        ],
+        "choices": [
+          "たがって",
+          "たいと",
+          "たくて",
+          "たそうで"
+        ]
       }
     },
     {
       "id": "g-n4-45",
       "jlpt": 4,
-      "order": 45,
+      "order": 46,
       "pattern": "～という (yang disebut / bernama)",
       "reading": "～という",
       "meaning": "called ...; named ...; that says ...",
@@ -153,14 +144,22 @@
         "sentenceAfter": "おいしいパン屋があります。",
         "en": "Near the station there is a delicious bakery called 'Sakura'.",
         "answer": "という",
-        "acceptedAnswers": ["という", "と言う"],
-        "choices": ["という", "ように", "ために", "ながら"]
+        "acceptedAnswers": [
+          "という",
+          "と言う"
+        ],
+        "choices": [
+          "という",
+          "ように",
+          "ために",
+          "ながら"
+        ]
       }
     },
     {
       "id": "g-n4-46",
       "jlpt": 4,
-      "order": 46,
+      "order": 47,
       "pattern": "～ずつ (masing-masing / bertahap)",
       "reading": "～ずつ",
       "meaning": "each; at a time; bit by bit",
@@ -184,14 +183,21 @@
         "sentenceAfter": "飲んでください。",
         "en": "Please take one tablet of this medicine at a time after meals.",
         "answer": "ずつ",
-        "acceptedAnswers": ["ずつ"],
-        "choices": ["ずつ", "だけ", "しか", "ほど"]
+        "acceptedAnswers": [
+          "ずつ"
+        ],
+        "choices": [
+          "ずつ",
+          "だけ",
+          "しか",
+          "ほど"
+        ]
       }
     },
     {
       "id": "g-n4-47",
       "jlpt": 4,
-      "order": 47,
+      "order": 48,
       "pattern": "～ほど～ない",
       "reading": "～ほど～ない",
       "meaning": "not as ... as ...",
@@ -215,14 +221,21 @@
         "sentenceAfter": "人口が多くありません。",
         "en": "Osaka does not have as large a population as Tokyo.",
         "answer": "ほど",
-        "acceptedAnswers": ["ほど"],
-        "choices": ["ほど", "より", "だけ", "ばかり"]
+        "acceptedAnswers": [
+          "ほど"
+        ],
+        "choices": [
+          "ほど",
+          "より",
+          "だけ",
+          "ばかり"
+        ]
       }
     },
     {
       "id": "g-n4-48",
       "jlpt": 4,
-      "order": 48,
+      "order": 49,
       "pattern": "～(よ)うとする",
       "reading": "～(よ)うとする",
       "meaning": "to try to ...; to be about to ...",
@@ -246,39 +259,16 @@
         "sentenceAfter": "としたら、ドアが閉まってしまった。",
         "en": "Just as I tried to board the train, the doors closed.",
         "answer": "乗ろう",
-        "acceptedAnswers": ["乗ろう", "のろう"],
-        "choices": ["乗ろう", "乗る", "乗って", "乗った"]
-      }
-    },
-    {
-      "id": "g-n4-49",
-      "jlpt": 4,
-      "order": 49,
-      "pattern": "～ことにしている",
-      "reading": "～ことにしている",
-      "meaning": "make it a rule / habit to ...",
-      "structure": "Verb (Dictionary / ない-form) + ことにしている",
-      "explanation": "Describes a personal rule or regular habit that you consciously decided to maintain over time.",
-      "confusableWith": "ことにした is a one-time decision ('I decided to...'), while ことにしている expresses an ongoing personal habit.",
-      "examples": [
-        {
-          "jp": "健康のために、毎朝三十分歩くことにしています。",
-          "reading": "けんこうのために、まいあささんじゅっぷんあるくことにしています。",
-          "en": "For my health, I make it a habit to walk 30 minutes every morning."
-        },
-        {
-          "jp": "寝る前はスマートフォンを見ないことにしています。",
-          "reading": "ねるまえはすまーとふぉんをみないことにしています。",
-          "en": "I make it a rule not to look at my smartphone before bed."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "私は毎日、寝る前に日記を書く",
-        "sentenceAfter": "。",
-        "en": "I make it a habit to write in my diary every day before sleeping.",
-        "answer": "ことにしています",
-        "acceptedAnswers": ["ことにしています"],
-        "choices": ["ことにしています", "ことになっています", "ように見えます", "はずです"]
+        "acceptedAnswers": [
+          "乗ろう",
+          "のろう"
+        ],
+        "choices": [
+          "乗ろう",
+          "乗る",
+          "乗って",
+          "乗った"
+        ]
       }
     },
     {
@@ -308,8 +298,94 @@
         "sentenceAfter": "。",
         "en": "Professor, could you kindly write this letter of recommendation?",
         "answer": "いただけませんか",
-        "acceptedAnswers": ["いただけませんか", "いただけますか"],
-        "choices": ["いただけませんか", "あげませんか", "くれませんか", "やりませんか"]
+        "acceptedAnswers": [
+          "いただけませんか",
+          "いただけますか"
+        ],
+        "choices": [
+          "いただけませんか",
+          "あげませんか",
+          "くれませんか",
+          "やりませんか"
+        ]
+      }
+    },
+    {
+      "id": "g-n3-05",
+      "jlpt": 4,
+      "order": 51,
+      "pattern": "～ことにする / ～ことになる",
+      "reading": "～ことにする / ～ことになる",
+      "meaning": "decide to ~ / it has been decided that ~",
+      "structure": "Verb (dictionary form / ない-form) + ことにする / ことになる",
+      "explanation": "ことにする expresses a personal, deliberate decision ('I decided to ~'). ことになる expresses an external decision, rule, or natural outcome ('it has been decided that ~').",
+      "confusableWith": "In business Japanese, people often use ことになる even for their own decisions to sound humble and polite.",
+      "examples": [
+        {
+          "jp": "来月から大阪支店に転勤することになりました。",
+          "reading": "らいげつからおおさかしてんにてんきんすることになりました。",
+          "en": "It has been decided that I will transfer to the Osaka branch next month."
+        },
+        {
+          "jp": "ダイエットのため、夜はお菓子を食べないことにしました。",
+          "reading": "だいえっとのため、よるはおかしをたべないことにしました。",
+          "en": "For my diet, I decided not to eat snacks at night."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "会社の規則で、来週から制服を着る",
+        "sentenceAfter": "。",
+        "en": "By company rules, it has been decided that we will wear uniforms from next week.",
+        "answer": "ことになりました",
+        "acceptedAnswers": [
+          "ことになりました",
+          "ことになった"
+        ],
+        "choices": [
+          "ことにしました",
+          "ことになりました",
+          "ようにしました",
+          "ようになりました"
+        ]
+      }
+    },
+    {
+      "id": "g-n3-06",
+      "jlpt": 4,
+      "order": 52,
+      "pattern": "～はずだ",
+      "reading": "～はずだ",
+      "meaning": "should be ~; is expected to ~ (logical certainty)",
+      "structure": "Plain form (な-Adj+な / Noun+の) + はずだ",
+      "explanation": "Expresses strong logical expectation based on clear evidence, schedules, or reasoning. Negative はずがない means 'there is no way ~'.",
+      "confusableWith": "Never use はずだ for pure guesses without evidence (use かもしれない) or for moral obligations (use べきだ).",
+      "examples": [
+        {
+          "jp": "さっきメールを送ったので、もう届いているはずです。",
+          "reading": "さっきめーるをおくったので、もうとどいているはずです。",
+          "en": "I sent the email just now, so it should have arrived by now."
+        },
+        {
+          "jp": "あんなに真面目な彼が、嘘をつくはずがない。",
+          "reading": "あんなにまじめなかれが、うそをつくはずがない。",
+          "en": "There is no way someone as earnest as him would lie."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "鍵はさっきカバンに入れたから、中にある",
+        "sentenceAfter": "。",
+        "en": "I put the key in the bag earlier, so it ought to be inside.",
+        "answer": "はずです",
+        "acceptedAnswers": [
+          "はずです",
+          "はずだ"
+        ],
+        "choices": [
+          "はずです",
+          "そうです",
+          "みたいです",
+          "ばかりです"
+        ]
       }
     }
   ]

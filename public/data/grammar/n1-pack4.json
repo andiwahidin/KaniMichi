@@ -3,9 +3,48 @@
   "pack": "n1-pack4",
   "items": [
     {
-      "id": "g-n1-41",
+      "id": "g-n1-40",
       "jlpt": 1,
       "order": 41,
+      "pattern": "～を尻目に (mengabaikan / tak peduli sekitar)",
+      "reading": "～をしりめに",
+      "meaning": "ignoring ...; paying no heed to (others' worries/criticism) and forging ahead",
+      "structure": "Noun + を尻目に",
+      "explanation": "Literally 'watching out of the corner of one's eye': portrays someone boldly proceeding with their own actions while completely brushing off surrounding opposition, anxiety, or rivals.",
+      "confusableWith": "Similar to ～をよそに, but ～を尻目に adds a sharper nuance of confident dismissal or leaving rivals behind.",
+      "examples": [
+        {
+          "jp": "周囲の反対を尻目に、彼は新事業への投資を断行した。",
+          "reading": "しゅういのはんたいをしりめに、かれはしんじぎょうへのとうしをだんこうした。",
+          "en": "Brushing aside opposition from those around him, he pushed through investment in the new venture."
+        },
+        {
+          "jp": "ライバル校の追い上げを尻目に、彼女は圧倒的な差で優勝した。",
+          "reading": "らいばるこうのおいあげをしりめに、かのじょはあっとうてきなさでゆうしょうした。",
+          "en": "Leaving rival schools' rally behind, she won by an overwhelming margin."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "世間の厳しい批判",
+        "sentenceAfter": "、その企業は値上げに踏み切った。",
+        "en": "Ignoring harsh public criticism, the company went ahead with the price hike.",
+        "answer": "を尻目に",
+        "acceptedAnswers": [
+          "を尻目に",
+          "をしりめに"
+        ],
+        "choices": [
+          "を尻目に",
+          "をもって",
+          "を皮切りに",
+          "に引き換え"
+        ]
+      }
+    },
+    {
+      "id": "g-n1-41",
+      "jlpt": 1,
+      "order": 42,
       "pattern": "～あっての (hanya ada berkat...)",
       "reading": "～あっての",
       "meaning": "which exists only because of ...; owing everything to ...",
@@ -29,14 +68,21 @@
         "sentenceAfter": "取引であり、誠実さを欠いては成り立たない。",
         "en": "Business transactions exist only on the basis of trust, and cannot stand without integrity.",
         "answer": "あっての",
-        "acceptedAnswers": ["あっての"],
-        "choices": ["あっての", "とあって", "にあたって", "をめぐって"]
+        "acceptedAnswers": [
+          "あっての"
+        ],
+        "choices": [
+          "あっての",
+          "とあって",
+          "にあたって",
+          "をめぐって"
+        ]
       }
     },
     {
       "id": "g-n1-42",
       "jlpt": 1,
-      "order": 42,
+      "order": 43,
       "pattern": "～かぎりだ (sangat / luar biasa)",
       "reading": "～かぎりだ",
       "meaning": "exceedingly ...; beyond words (emotion/impression)",
@@ -60,14 +106,22 @@
         "sentenceAfter": "。",
         "en": "Having such a dependable junior join the team is reassuring beyond words.",
         "answer": "限りだ",
-        "acceptedAnswers": ["限りだ", "かぎりだ"],
-        "choices": ["限りだ", "次第だ", "ばかりだ", "わけだ"]
+        "acceptedAnswers": [
+          "限りだ",
+          "かぎりだ"
+        ],
+        "choices": [
+          "限りだ",
+          "次第だ",
+          "ばかりだ",
+          "わけだ"
+        ]
       }
     },
     {
       "id": "g-n1-43",
       "jlpt": 1,
-      "order": 43,
+      "order": 44,
       "pattern": "～がてら (sambil sekalian)",
       "reading": "～がてら",
       "meaning": "while also ...; taking the opportunity of ...",
@@ -91,14 +145,21 @@
         "sentenceAfter": "、海沿いの公園まで車を走らせた。",
         "en": "By way of a change of pace, I drove out to the seaside park.",
         "answer": "がてら",
-        "acceptedAnswers": ["がてら"],
-        "choices": ["がてら", "そばから", "なり", "べく"]
+        "acceptedAnswers": [
+          "がてら"
+        ],
+        "choices": [
+          "がてら",
+          "そばから",
+          "なり",
+          "べく"
+        ]
       }
     },
     {
       "id": "g-n1-44",
       "jlpt": 1,
-      "order": 44,
+      "order": 45,
       "pattern": "～きらいがある",
       "reading": "～きらいがある",
       "meaning": "to have an unfortunate tendency to ...; to lean toward ...",
@@ -122,14 +183,22 @@
         "sentenceAfter": "。",
         "en": "Our company's meetings tend to develop an atmosphere where it's hard to voice dissent.",
         "answer": "きらいがある",
-        "acceptedAnswers": ["きらいがある", "嫌いがある"],
-        "choices": ["きらいがある", "に難くない", "に足る", "てやまない"]
+        "acceptedAnswers": [
+          "きらいがある",
+          "嫌いがある"
+        ],
+        "choices": [
+          "きらいがある",
+          "に難くない",
+          "に足る",
+          "てやまない"
+        ]
       }
     },
     {
       "id": "g-n1-45",
       "jlpt": 1,
-      "order": 45,
+      "order": 46,
       "pattern": "～ずくめ (serba penuh dengan)",
       "reading": "～ずくめ",
       "meaning": "nothing but ...; entirely ... from top to bottom",
@@ -153,14 +222,22 @@
         "sentenceAfter": "の提案に見えるが、裏がないか確認すべきだ。",
         "en": "At first glance the proposal looks like nothing but advantages, yet we should verify there is no catch.",
         "answer": "ずくめ",
-        "acceptedAnswers": ["ずくめ", "尽くめ"],
-        "choices": ["ずくめ", "ごとき", "まじき", "ばかりか"]
+        "acceptedAnswers": [
+          "ずくめ",
+          "尽くめ"
+        ],
+        "choices": [
+          "ずくめ",
+          "ごとき",
+          "まじき",
+          "ばかりか"
+        ]
       }
     },
     {
       "id": "g-n1-46",
       "jlpt": 1,
-      "order": 46,
+      "order": 47,
       "pattern": "～だに (membayangkannya saja)",
       "reading": "～だに",
       "meaning": "even just (thinking / imagining / hearing) ...",
@@ -184,14 +261,21 @@
         "sentenceAfter": "しなかった。",
         "en": "A few years ago, I couldn't even imagine society changing this rapidly.",
         "answer": "だに",
-        "acceptedAnswers": ["だに"],
-        "choices": ["だに", "なり", "まで", "やら"]
+        "acceptedAnswers": [
+          "だに"
+        ],
+        "choices": [
+          "だに",
+          "なり",
+          "まで",
+          "やら"
+        ]
       }
     },
     {
       "id": "g-n1-47",
       "jlpt": 1,
-      "order": 47,
+      "order": 48,
       "pattern": "～とばかりに",
       "reading": "～とばかりに",
       "meaning": "as if to say ...; with an air declaring ...",
@@ -215,14 +299,21 @@
         "sentenceAfter": "、玄関で尻尾を振っている。",
         "en": "The dog is wagging its tail at the entrance as if to say, 'Let's go for a walk right now!'",
         "answer": "とばかりに",
-        "acceptedAnswers": ["とばかりに"],
-        "choices": ["とばかりに", "と相まって", "とはいえ", "とあって"]
+        "acceptedAnswers": [
+          "とばかりに"
+        ],
+        "choices": [
+          "とばかりに",
+          "と相まって",
+          "とはいえ",
+          "とあって"
+        ]
       }
     },
     {
       "id": "g-n1-48",
       "jlpt": 1,
-      "order": 48,
+      "order": 49,
       "pattern": "～なくして(は)",
       "reading": "～なくしては",
       "meaning": "without ... (something is impossible)",
@@ -246,39 +337,16 @@
         "sentenceAfter": "、深い相互理解を築くことはできない。",
         "en": "Without careful dialogue, it is impossible to build deep mutual understanding.",
         "answer": "なくしては",
-        "acceptedAnswers": ["なくしては", "なくして"],
-        "choices": ["なくしては", "をよそに", "を尻目に", "を皮切りに"]
-      }
-    },
-    {
-      "id": "g-n1-49",
-      "jlpt": 1,
-      "order": 49,
-      "pattern": "～を機に (をきに)",
-      "reading": "～をきに",
-      "meaning": "taking ... as a turning point / occasion",
-      "structure": "Noun + を機に / を契機に(して)",
-      "explanation": "Formal counterpart of をきっかけに, used for decisive institutional, career, or life turning points (retirement, merger, anniversary, crisis).",
-      "confusableWith": "Reserve を機に for notable milestones; for casual personal triggers like chatting with a friend, をきっかけに is more natural.",
-      "examples": [
-        {
-          "jp": "創立五十周年を機に、社名とロゴを一新することにした。",
-          "reading": "そうりつごじゅっしゅうねんをきに、しゃめいとろごをいっしんすることにした。",
-          "en": "Taking our 50th anniversary as an occasion, we decided to renew the company name and logo."
-        },
-        {
-          "jp": "定年退職を機に、長年の夢だった陶芸を本格的に始めた。",
-          "reading": "ていねんたいしょくをきに、ながねんのゆめだったとうげいをほんかくてきにはじめた。",
-          "en": "Taking mandatory retirement as a turning point, I earnestly began pottery, my longtime dream."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "今回のシステム障害",
-        "sentenceAfter": "、全社の危機管理体制を根本から見直した。",
-        "en": "Taking this system outage as a turning point, we fundamentally overhauled company-wide crisis management.",
-        "answer": "を機に",
-        "acceptedAnswers": ["を機に", "をきに"],
-        "choices": ["を機に", "を限りに", "をよそに", "をもって"]
+        "acceptedAnswers": [
+          "なくしては",
+          "なくして"
+        ],
+        "choices": [
+          "なくしては",
+          "をよそに",
+          "を尻目に",
+          "を皮切りに"
+        ]
       }
     },
     {
@@ -308,8 +376,15 @@
         "sentenceAfter": "注がれていた。",
         "en": "Water was poured into the glass to the point of nearly overflowing.",
         "answer": "んばかりに",
-        "acceptedAnswers": ["んばかりに"],
-        "choices": ["んばかりに", "ずにはおかない", "ないまでも", "たところで"]
+        "acceptedAnswers": [
+          "んばかりに"
+        ],
+        "choices": [
+          "んばかりに",
+          "ずにはおかない",
+          "ないまでも",
+          "たところで"
+        ]
       }
     }
   ]

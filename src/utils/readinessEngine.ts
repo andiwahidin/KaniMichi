@@ -181,10 +181,10 @@ export function getDefaultVariantForLanguage(
   currentLevel = 1
 ): ExamVariantId {
   if (language === 'ja') {
-    if (currentLevel <= 10) return 'jlpt-n5';
-    if (currentLevel <= 20) return 'jlpt-n4';
-    if (currentLevel <= 35) return 'jlpt-n3';
-    if (currentLevel <= 50) return 'jlpt-n2';
+    if (currentLevel <= 6) return 'jlpt-n5';
+    if (currentLevel <= 14) return 'jlpt-n4';
+    if (currentLevel <= 26) return 'jlpt-n3';
+    if (currentLevel <= 38) return 'jlpt-n2';
     return 'jlpt-n1';
   }
   if (language === 'ar') return 'toafl';
@@ -270,17 +270,17 @@ export function determineStudyPhase(daysUntilExam: number): {
 function getJlptLevelRange(variantId: ExamVariantId): [number, number] {
   switch (variantId) {
     case 'jlpt-n5':
-      return [1, 10];
+      return [1, 6];
     case 'jlpt-n4':
-      return [11, 20];
+      return [7, 14];
     case 'jlpt-n3':
-      return [21, 35];
+      return [15, 26];
     case 'jlpt-n2':
-      return [36, 50];
+      return [27, 38];
     case 'jlpt-n1':
-      return [51, 60];
+      return [39, 60];
     default:
-      return [1, 10];
+      return [1, 6];
   }
 }
 

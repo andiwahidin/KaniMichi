@@ -1,11 +1,77 @@
 {
   "level": 3,
-  "pack": "pack2",
+  "pack": "n3-pack2",
   "items": [
+    {
+      "id": "kv-n3-29",
+      "jlpt": 3,
+      "order": 31,
+      "word": "バランス",
+      "reading": "ばらんす",
+      "category": "katakana",
+      "partOfSpeech": "Noun",
+      "primaryMeaning": "balance; equilibrium",
+      "acceptedMeanings": [
+        "balance; equilibrium",
+        "balance",
+        "equilibrium",
+        "proportion"
+      ],
+      "usageNote": "Appears constantly in health (栄養バランス = nutritional balance) and work-life passages.",
+      "example": {
+        "jp": "仕事とプライベートのバランスを保つのは難しい。",
+        "reading": "しごととぷらいべーとのばらんすをたもつのはむずかしい。",
+        "en": "Maintaining a balance between work and private life is difficult."
+      },
+      "quiz": {
+        "sentenceBefore": "健康のため、栄養の",
+        "sentenceAfter": "が取れた食事を心がけている。",
+        "en": "For my health, I try to eat well-balanced meals.",
+        "choices": [
+          "コスト",
+          "クレーム",
+          "トラブル",
+          "バランス"
+        ]
+      }
+    },
+    {
+      "id": "kv-n3-30",
+      "jlpt": 3,
+      "order": 32,
+      "word": "ストレス",
+      "reading": "すとれす",
+      "category": "katakana",
+      "partOfSpeech": "Noun",
+      "primaryMeaning": "stress; mental strain",
+      "acceptedMeanings": [
+        "stress; mental strain",
+        "stress",
+        "strain",
+        "pressure"
+      ],
+      "usageNote": "Common collocations: ストレスがたまる (stress builds up), ストレスを発散する (relieve stress).",
+      "example": {
+        "jp": "週末に運動して、仕事のストレスを発散している。",
+        "reading": "しゅうまつにうんどうして、しごとのすとれすをはっさんしている。",
+        "en": "I exercise on weekends to relieve work stress."
+      },
+      "quiz": {
+        "sentenceBefore": "睡眠不足が続くと、",
+        "sentenceAfter": "がたまりやすくなる。",
+        "en": "When lack of sleep continues, stress tends to build up easily.",
+        "choices": [
+          "メリット",
+          "マナー",
+          "ストレス",
+          "バランス"
+        ]
+      }
+    },
     {
       "id": "kv-n3-31",
       "jlpt": 3,
-      "order": 31,
+      "order": 33,
       "word": "わりと",
       "reading": "わりと",
       "category": "adverb",
@@ -36,42 +102,9 @@
       }
     },
     {
-      "id": "kv-n3-32",
-      "jlpt": 3,
-      "order": 32,
-      "word": "たいてい",
-      "reading": "たいてい",
-      "category": "adverb",
-      "partOfSpeech": "Adverb",
-      "primaryMeaning": "usually; generally; mostly",
-      "acceptedMeanings": [
-        "usually",
-        "generally",
-        "mostly",
-        "ordinarily"
-      ],
-      "usageNote": "Indicates what normally happens most of the time (similar to ふだん or いつも, with room for occasional exceptions).",
-      "example": {
-        "jp": "日曜日はたいてい家でゆっくり過ごします。",
-        "reading": "にちようびはたいていいえでゆっくりすごします。",
-        "en": "On Sundays I usually spend time relaxing at home."
-      },
-      "quiz": {
-        "sentenceBefore": "昼ごはんは",
-        "sentenceAfter": "会社の食堂で食べています。",
-        "en": "I usually eat lunch at the company cafeteria.",
-        "choices": [
-          "たいてい",
-          "たまたま",
-          "せっかく",
-          "わざわざ"
-        ]
-      }
-    },
-    {
       "id": "kv-n3-33",
       "jlpt": 3,
-      "order": 33,
+      "order": 34,
       "word": "おもわず",
       "reading": "おもわず",
       "category": "adverb",
@@ -104,7 +137,7 @@
     {
       "id": "kv-n3-34",
       "jlpt": 3,
-      "order": 34,
+      "order": 35,
       "word": "やがて",
       "reading": "やがて",
       "category": "adverb",
@@ -137,7 +170,7 @@
     {
       "id": "kv-n3-35",
       "jlpt": 3,
-      "order": 35,
+      "order": 36,
       "word": "ちなみに",
       "reading": "ちなみに",
       "category": "connector",
@@ -169,7 +202,7 @@
     {
       "id": "kv-n3-36",
       "jlpt": 3,
-      "order": 36,
+      "order": 37,
       "word": "それにしても",
       "reading": "それにしても",
       "category": "connector",
@@ -202,7 +235,7 @@
     {
       "id": "kv-n3-37",
       "jlpt": 3,
-      "order": 37,
+      "order": 38,
       "word": "うろうろ",
       "reading": "うろうろ",
       "category": "onomatopoeia",
@@ -234,7 +267,7 @@
     {
       "id": "kv-n3-38",
       "jlpt": 3,
-      "order": 38,
+      "order": 39,
       "word": "ぺらぺら",
       "reading": "ぺらぺら",
       "category": "onomatopoeia",
@@ -266,7 +299,7 @@
     {
       "id": "kv-n3-39",
       "jlpt": 3,
-      "order": 39,
+      "order": 40,
       "word": "イメージ",
       "reading": "イメージ",
       "category": "katakana",
@@ -292,38 +325,6 @@
           "クレーム",
           "トラブル",
           "コスト"
-        ]
-      }
-    },
-    {
-      "id": "kv-n3-40",
-      "jlpt": 3,
-      "order": 40,
-      "word": "システム",
-      "reading": "システム",
-      "category": "katakana",
-      "partOfSpeech": "Noun",
-      "primaryMeaning": "system; mechanism; framework",
-      "acceptedMeanings": [
-        "system",
-        "mechanism",
-        "framework"
-      ],
-      "usageNote": "Refers both to IT software systems and organizational rules/procedures (予約システム).",
-      "example": {
-        "jp": "来月から新しいオンライン予約システムが導入されます。",
-        "reading": "らいげつからあたらしいオンラインよやくシステムがどうにゅうされます。",
-        "en": "A new online reservation system will be introduced next month."
-      },
-      "quiz": {
-        "sentenceBefore": "手続きを簡単にするために、社内の申請",
-        "sentenceAfter": "を見直した。",
-        "en": "To simplify procedures, we reviewed the internal application system.",
-        "choices": [
-          "システム",
-          "マナー",
-          "ストレス",
-          "メリット"
         ]
       }
     }

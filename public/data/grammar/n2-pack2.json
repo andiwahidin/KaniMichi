@@ -1,11 +1,91 @@
 {
   "level": 2,
-  "pack": "pack2",
+  "pack": "n2-pack2",
   "items": [
+    {
+      "id": "g-n2-19",
+      "jlpt": 2,
+      "order": 21,
+      "pattern": "～をもとに(して)",
+      "reading": "～をもとに",
+      "meaning": "based on ~ (source material / inspiration)",
+      "structure": "Noun + をもとに(して) / をもとにした + Noun",
+      "explanation": "Indicates the foundational data, true story, or source material used to create something (a movie, report, design, plan).",
+      "confusableWith": "Compare with ～にもとづいて (strictly adhering to rules, laws, or facts) vs. ～をもとに (using as creative/base material).",
+      "examples": [
+        {
+          "jp": "この映画は実際に起きた事件をもとに作られました。",
+          "reading": "このえいがはじっさいにおきたじけんをもとにつくられました。",
+          "en": "This movie was made based on an actual incident."
+        },
+        {
+          "jp": "アンケートの結果をもとに、改善案をまとめた。",
+          "reading": "あんけーとのけっかをもとに、かいぜんあんをまとめた。",
+          "en": "Based on the survey results, we compiled an improvement proposal."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "自分の体験",
+        "sentenceAfter": "、一冊の本を書いた。",
+        "en": "I wrote a book based on my own experiences.",
+        "answer": "をもとに",
+        "acceptedAnswers": [
+          "をもとに",
+          "をもとにして",
+          "を基に"
+        ],
+        "choices": [
+          "をめぐって",
+          "をもとに",
+          "を問わず",
+          "をはじめ"
+        ]
+      }
+    },
+    {
+      "id": "g-n2-20",
+      "jlpt": 2,
+      "order": 22,
+      "pattern": "～をはじめ(として)",
+      "reading": "～をはじめ",
+      "meaning": "starting with ~; including ~ (listing a prime example)",
+      "structure": "Noun + をはじめ(として) / をはじめとする + Noun",
+      "explanation": "Cites the most representative or prominent example first, indicating that many others belong to the same group.",
+      "confusableWith": "Formal equivalent of ～などを. Always pick the most notable/representative member before をはじめ.",
+      "examples": [
+        {
+          "jp": "東京をはじめ、日本の大都市は電車網が発達している。",
+          "reading": "とうきょうをはじめ、にほんのだいとしはでんしゃもうがはったつしている。",
+          "en": "Starting with Tokyo, major Japanese cities have well-developed rail networks."
+        },
+        {
+          "jp": "校長先生をはじめとする先生方に感謝します。",
+          "reading": "こうちょうせんせいをはじめとするせんせいがたにかんしゃします。",
+          "en": "I thank the teachers, starting with the principal."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "すしや天ぷら",
+        "sentenceAfter": "、日本料理は世界中で人気がある。",
+        "en": "Starting with sushi and tempura, Japanese cuisine is popular worldwide.",
+        "answer": "をはじめ",
+        "acceptedAnswers": [
+          "をはじめ",
+          "をはじめとして",
+          "を初め"
+        ],
+        "choices": [
+          "をはじめ",
+          "をもとに",
+          "を問わず",
+          "をめぐって"
+        ]
+      }
+    },
     {
       "id": "g-n2-21",
       "jlpt": 2,
-      "order": 21,
+      "order": 23,
       "pattern": "～恐れがある",
       "reading": "～おそれがある",
       "meaning": "there is a risk/danger that ...",
@@ -44,7 +124,7 @@
     {
       "id": "g-n2-22",
       "jlpt": 2,
-      "order": 22,
+      "order": 24,
       "pattern": "～次第 (しだい)",
       "reading": "～しだい",
       "meaning": "as soon as ... (formal) / depending on ...",
@@ -83,7 +163,7 @@
     {
       "id": "g-n2-23",
       "jlpt": 2,
-      "order": 23,
+      "order": 25,
       "pattern": "～にあたらない",
       "reading": "～にあたらない",
       "meaning": "not worth ...; no need to ...",
@@ -122,7 +202,7 @@
     {
       "id": "g-n2-24",
       "jlpt": 2,
-      "order": 24,
+      "order": 26,
       "pattern": "～に際して",
       "reading": "～にさいして",
       "meaning": "on the occasion of ...; when (formal milestone)",
@@ -161,7 +241,7 @@
     {
       "id": "g-n2-25",
       "jlpt": 2,
-      "order": 25,
+      "order": 27,
       "pattern": "～に反して",
       "reading": "～にはんして",
       "meaning": "contrary to ...; going against ...",
@@ -200,7 +280,7 @@
     {
       "id": "g-n2-26",
       "jlpt": 2,
-      "order": 26,
+      "order": 28,
       "pattern": "～を踏まえて",
       "reading": "～をふまえて",
       "meaning": "based on; taking ... into consideration",
@@ -239,7 +319,7 @@
     {
       "id": "g-n2-27",
       "jlpt": 2,
-      "order": 27,
+      "order": 29,
       "pattern": "～を問わず",
       "reading": "～をとわず",
       "meaning": "regardless of ...; irrespective of ...",
@@ -278,7 +358,7 @@
     {
       "id": "g-n2-28",
       "jlpt": 2,
-      "order": 28,
+      "order": 30,
       "pattern": "～ものだ (Umum / Nasihat / Nostalgia)",
       "reading": "～ものだ",
       "meaning": "naturally; should (general truth) / used to (nostalgia)",
@@ -310,85 +390,6 @@
           "わけだ",
           "ばかりだ",
           "ところだ"
-        ]
-      }
-    },
-    {
-      "id": "g-n2-29",
-      "jlpt": 2,
-      "order": 29,
-      "pattern": "～きり / ～っきり",
-      "reading": "～きり / ～っきり",
-      "meaning": "ever since ... (and nothing after) / only ...",
-      "structure": "Verb (た-form) + きり (+ negative) | Noun + きり",
-      "explanation": "After V-た, indicates that after one past action, an expected follow-up has never happened since. After a noun (二人きり), means \"only/just\".",
-      "confusableWith": "～っぱなし focuses on leaving something carelessly open/on; ～きり emphasizes that no subsequent contact or change occurred.",
-      "examples": [
-        {
-          "jp": "彼とは卒業式で会ったきり、一度も連絡を取っていない。",
-          "reading": "かれとはそつぎょうしきであったきり、いちどもれんらくをとっていない。",
-          "en": "Since seeing him at graduation, I haven't been in touch even once."
-        },
-        {
-          "jp": "本を貸したきり、まだ返してもらっていない。",
-          "reading": "ほんをかしたきり、まだかえしてもらっていない。",
-          "en": "Ever since I lent the book, I still haven't had it returned."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "息子は朝出かけた",
-        "sentenceAfter": "、夜になっても帰ってこない。",
-        "en": "Ever since my son went out this morning, he still hasn't come home even at night.",
-        "answer": "きり",
-        "acceptedAnswers": [
-          "きり",
-          "っきり"
-        ],
-        "choices": [
-          "きり",
-          "ながら",
-          "ばかり",
-          "つつ"
-        ]
-      }
-    },
-    {
-      "id": "g-n2-30",
-      "jlpt": 2,
-      "order": 30,
-      "pattern": "～てしょうがない / ～てたまらない",
-      "reading": "～てしょうがない / ～てたまらない",
-      "meaning": "unbearably ...; cannot help feeling ...",
-      "structure": "Verb/Adjective (て-form) + しょうがない / たまらない",
-      "explanation": "Expresses an intense, uncontrollable feeling or bodily sensation (\"so ... that I can't stand it\"). Used primarily for the speaker's own emotions or sensations.",
-      "confusableWith": "More emotional and visceral than とても; avoid using it for objective facts like \"this book is very cheap\".",
-      "examples": [
-        {
-          "jp": "来月の旅行が楽しみでたまらない。",
-          "reading": "らいげつのりょこうがたのしみでたまらない。",
-          "en": "I am unbearably excited for next month's trip."
-        },
-        {
-          "jp": "昨夜よく眠れなかったので、眠くてしょうがない。",
-          "reading": "さくやよくねむれなかったので、ねむくてしょうがない。",
-          "en": "Since I couldn't sleep well last night, I am unbearably sleepy."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "故郷を離れて三年、家族に会いたく",
-        "sentenceAfter": "。",
-        "en": "Three years away from my hometown, I miss my family unbearably.",
-        "answer": "てたまらない",
-        "acceptedAnswers": [
-          "てたまらない",
-          "てしょうがない",
-          "てしかたがない"
-        ],
-        "choices": [
-          "てたまらない",
-          "てならない",
-          "てばかりいる",
-          "てみせる"
         ]
       }
     }

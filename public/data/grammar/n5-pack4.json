@@ -3,133 +3,9 @@
   "pack": "n5-pack4",
   "items": [
     {
-      "id": "g-n5-41",
-      "jlpt": 5,
-      "order": 41,
-      "pattern": "～と (bersama / dan)",
-      "reading": "～と",
-      "meaning": "with (a person); and (complete list of nouns)",
-      "structure": "Person + と + Verb / Noun A + と + Noun B",
-      "explanation": "Connects nouns in an exhaustive list ('A and B') or marks the companion with whom you perform an action ('with someone').",
-      "confusableWith": "Use や (not と) when listing only representative examples from a larger set.",
-      "examples": [
-        {
-          "jp": "日曜日に友達と映画を見ました。",
-          "reading": "にちようびにともだちとえいがをみました。",
-          "en": "I watched a movie with my friend on Sunday."
-        },
-        {
-          "jp": "かばんの中に本とノートがあります。",
-          "reading": "かばんのなかにほんとのーとがあります。",
-          "en": "There are a book and a notebook inside the bag."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "きのう、家族",
-        "sentenceAfter": "レストランで晩ごはんを食べました。",
-        "en": "Yesterday I ate dinner at a restaurant with my family.",
-        "answer": "と",
-        "acceptedAnswers": ["と"],
-        "choices": ["と", "を", "へ", "が"]
-      }
-    },
-    {
-      "id": "g-n5-42",
-      "jlpt": 5,
-      "order": 42,
-      "pattern": "～も (juga / sama-sama)",
-      "reading": "～も",
-      "meaning": "also; too; both ... and ... / neither ... nor ...",
-      "structure": "Noun + も (replaces は / が / を)",
-      "explanation": "Adds a parallel item to something already stated ('also/too'). When used twice (AもBも), it expresses 'both A and B' or with a negative verb 'neither A nor B'.",
-      "confusableWith": "も completely replaces は, が, and を — never write はも or をも.",
-      "examples": [
-        {
-          "jp": "田中さんは学生です。私も学生です。",
-          "reading": "たなかさんはがくせいです。わたしもがくせいです。",
-          "en": "Tanaka-san is a student. I am also a student."
-        },
-        {
-          "jp": "犬も猫も好きです。",
-          "reading": "いぬもねこもすきです。",
-          "en": "I like both dogs and cats."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "コーヒーを飲みました。ケーキ",
-        "sentenceAfter": "食べました。",
-        "en": "I drank coffee. I ate cake too.",
-        "answer": "も",
-        "acceptedAnswers": ["も"],
-        "choices": ["も", "は", "へ", "の"]
-      }
-    },
-    {
-      "id": "g-n5-43",
-      "jlpt": 5,
-      "order": 43,
-      "pattern": "～くらい / ～ぐらい",
-      "reading": "～くらい / ～ぐらい",
-      "meaning": "about; approximately (amount or duration)",
-      "structure": "Quantity / Duration + くらい・ぐらい",
-      "explanation": "Placed after a number, quantity, or duration to indicate an approximate amount ('about 20 minutes', 'roughly 1,000 yen').",
-      "confusableWith": "Use ごろ for approximate points on a clock/calendar (三時ごろ), and ぐらい for lengths of time or amounts (三時間ぐらい).",
-      "examples": [
-        {
-          "jp": "駅から会社まで歩いて十五分ぐらいかかります。",
-          "reading": "えきからかいしゃまであるいてじゅうごふんぐらいかかります。",
-          "en": "It takes about 15 minutes on foot from the station to the office."
-        },
-        {
-          "jp": "毎日二時間くらい日本語を勉強します。",
-          "reading": "まいにちにじかんくらいにほんごをべんきょうします。",
-          "en": "I study Japanese for about two hours every day."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "パーティーには三十人",
-        "sentenceAfter": "来ました。",
-        "en": "About thirty people came to the party.",
-        "answer": "ぐらい",
-        "acceptedAnswers": ["ぐらい", "くらい"],
-        "choices": ["ぐらい", "ごろ", "しか", "より"]
-      }
-    },
-    {
-      "id": "g-n5-44",
-      "jlpt": 5,
-      "order": 44,
-      "pattern": "～ごろ (sekitar waktu)",
-      "reading": "～ごろ",
-      "meaning": "around; approximately (a specific point in time)",
-      "structure": "Specific Time (Hour / Date / Month) + ごろ",
-      "explanation": "Indicates an approximate point in time such as a clock hour, month, or season. Often followed optionally by に.",
-      "confusableWith": "Do not use ごろ after durations like 三時間 (use ぐらい instead).",
-      "examples": [
-        {
-          "jp": "毎晩十一時ごろ寝ます。",
-          "reading": "まいばんじゅういちじごろねます。",
-          "en": "I go to bed around 11 o'clock every night."
-        },
-        {
-          "jp": "来月の十日ごろ、京都へ行く予定です。",
-          "reading": "らいげつのとおかごろ、きょうとへいくよていです。",
-          "en": "I plan to go to Kyoto around the 10th of next month."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "明日の朝、七時半",
-        "sentenceAfter": "家を出ます。",
-        "en": "Tomorrow morning I will leave the house around 7:30.",
-        "answer": "ごろ",
-        "acceptedAnswers": ["ごろ"],
-        "choices": ["ごろ", "だけ", "まで", "から"]
-      }
-    },
-    {
       "id": "g-n5-45",
       "jlpt": 5,
-      "order": 45,
+      "order": 41,
       "pattern": "～だけ (hanya / saja)",
       "reading": "～だけ",
       "meaning": "only; just; merely",
@@ -153,14 +29,21 @@
         "sentenceAfter": "仕事が休みです。",
         "en": "Only Sunday is my day off from work.",
         "answer": "だけ",
-        "acceptedAnswers": ["だけ"],
-        "choices": ["だけ", "しか", "ほど", "より"]
+        "acceptedAnswers": [
+          "だけ"
+        ],
+        "choices": [
+          "だけ",
+          "しか",
+          "ほど",
+          "より"
+        ]
       }
     },
     {
       "id": "g-n5-46",
       "jlpt": 5,
-      "order": 46,
+      "order": 42,
       "pattern": "～のは～です (nominalisasi)",
       "reading": "～のは～です",
       "meaning": "doing ... is (adjective/noun)",
@@ -184,14 +67,21 @@
         "sentenceAfter": "は少し難しいですが、面白いです。",
         "en": "Writing kanji is a bit difficult, but interesting.",
         "answer": "の",
-        "acceptedAnswers": ["の"],
-        "choices": ["の", "に", "で", "を"]
+        "acceptedAnswers": [
+          "の"
+        ],
+        "choices": [
+          "の",
+          "に",
+          "で",
+          "を"
+        ]
       }
     },
     {
       "id": "g-n5-47",
       "jlpt": 5,
-      "order": 47,
+      "order": 43,
       "pattern": "まだ～ていません",
       "reading": "まだ～ていません",
       "meaning": "have not done ... yet",
@@ -215,14 +105,22 @@
         "sentenceAfter": "。",
         "en": "I haven't finished my homework yet.",
         "answer": "終わっていません",
-        "acceptedAnswers": ["終わっていません", "おわっていません"],
-        "choices": ["終わっていません", "終わりました", "終わります", "終わらないでした"]
+        "acceptedAnswers": [
+          "終わっていません",
+          "おわっていません"
+        ],
+        "choices": [
+          "終わっていません",
+          "終わりました",
+          "終わります",
+          "終わらないでした"
+        ]
       }
     },
     {
       "id": "g-n5-48",
       "jlpt": 5,
-      "order": 48,
+      "order": 44,
       "pattern": "～にする (memutuskan / memilih)",
       "reading": "～にする",
       "meaning": "to decide on ...; to choose ... (menu, item, date)",
@@ -246,14 +144,21 @@
         "sentenceAfter": "。",
         "en": "What will you have to drink? — I'll choose hot tea.",
         "answer": "にします",
-        "acceptedAnswers": ["にします"],
-        "choices": ["にします", "になります", "をします", "があります"]
+        "acceptedAnswers": [
+          "にします"
+        ],
+        "choices": [
+          "にします",
+          "になります",
+          "をします",
+          "があります"
+        ]
       }
     },
     {
       "id": "g-n5-49",
       "jlpt": 5,
-      "order": 49,
+      "order": 45,
       "pattern": "～ね / ～よ (partikel akhir kalimat)",
       "reading": "～ね / ～よ",
       "meaning": "isn't it? (seeking agreement) / you know! (new information)",
@@ -277,14 +182,21 @@
         "sentenceAfter": "。間違えないでください。",
         "en": "Oh, that umbrella is mine! Please don't mix it up.",
         "answer": "よ",
-        "acceptedAnswers": ["よ"],
-        "choices": ["よ", "か", "の", "を"]
+        "acceptedAnswers": [
+          "よ"
+        ],
+        "choices": [
+          "よ",
+          "か",
+          "の",
+          "を"
+        ]
       }
     },
     {
       "id": "g-n5-50",
       "jlpt": 5,
-      "order": 50,
+      "order": 46,
       "pattern": "～どうですか (menawarkan / menanya kesan)",
       "reading": "～どうですか",
       "meaning": "how about ...?; how is ...?",
@@ -308,8 +220,168 @@
         "sentenceAfter": "。もう慣れましたか。",
         "en": "How is your new job? Have you gotten used to it yet?",
         "answer": "はどうですか",
-        "acceptedAnswers": ["はどうですか", "はどう"],
-        "choices": ["はどうですか", "はどれですか", "はいつですか", "はどこですか"]
+        "acceptedAnswers": [
+          "はどうですか",
+          "はどう"
+        ],
+        "choices": [
+          "はどうですか",
+          "はどれですか",
+          "はいつですか",
+          "はどこですか"
+        ]
+      }
+    },
+    {
+      "id": "g-n5-51",
+      "jlpt": 5,
+      "order": 47,
+      "pattern": "～を (objek langsung)",
+      "reading": "～を",
+      "meaning": "Menandai objek langsung dari kata kerja transitif",
+      "structure": "Kata Benda + を + Kata Kerja Transitif",
+      "explanation": "Partikel を (dibaca \"o\") diletakkan setelah kata benda yang dikenai tindakan langsung oleh kata kerja seperti 食べます (makan), 飲みます (minum), 見ます (melihat), dan 買います (membeli).",
+      "confusableWith": "Partikel が menandai subjek/pelaku, sedangkan を menandai objek yang dikenai tindakan.",
+      "examples": [
+        {
+          "jp": "朝ごはんを食べます。",
+          "reading": "あさごはんをたべます。",
+          "en": "Saya makan sarapan."
+        },
+        {
+          "jp": "図書館で本を読みます。",
+          "reading": "としょかんでほんをよみます。",
+          "en": "Saya membaca buku di perpustakaan."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "毎朝コーヒー",
+        "sentenceAfter": "飲みます。",
+        "en": "Setiap pagi saya minum kopi.",
+        "answer": "を",
+        "acceptedAnswers": [
+          "を"
+        ],
+        "choices": [
+          "を",
+          "は",
+          "で",
+          "に"
+        ]
+      }
+    },
+    {
+      "id": "g-n5-52",
+      "jlpt": 5,
+      "order": 48,
+      "pattern": "～くて / ～で (sambung kata sifat)",
+      "reading": "～くて / ～で",
+      "meaning": "Dan (menyambung dua kata sifat dalam satu kalimat)",
+      "structure": "Kata Sifat-i (buang い) + くて / Kata Sifat-na + で",
+      "explanation": "Digunakan untuk menggabungkan dua atau lebih kata sifat yang bernuansa selaras. Kata sifat-i berubah akhiran い menjadi くて (安くて), sedangkan kata sifat-na dan kata benda memakai で (静かで).",
+      "confusableWith": "Untuk sifat yang berlawanan makna (mis. mahal tapi enak), gunakan が (高いですが、おいしいです), bukan くて.",
+      "examples": [
+        {
+          "jp": "この店は安くておいしいです。",
+          "reading": "このみせはやすくておいしいです。",
+          "en": "Toko ini murah dan enak."
+        },
+        {
+          "jp": "わたしの町は静かできれいです。",
+          "reading": "わたしのまちはしずかできれいです。",
+          "en": "Kota saya tenang dan indah."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "このかばんは軽",
+        "sentenceAfter": "、とても便利です。",
+        "en": "Tas ini ringan dan sangat praktis.",
+        "answer": "くて",
+        "acceptedAnswers": [
+          "くて"
+        ],
+        "choices": [
+          "くて",
+          "で",
+          "に",
+          "を"
+        ]
+      }
+    },
+    {
+      "id": "g-n5-53",
+      "jlpt": 5,
+      "order": 49,
+      "pattern": "～の上 / 下 / 中 / 前 / 後ろ (posisi)",
+      "reading": "～のうえ / した / なか / まえ / うしろ",
+      "meaning": "Di atas / bawah / dalam / depan / belakang suatu benda",
+      "structure": "Kata Benda + の + 上 / 下 / 中 / 前 / 後ろ + にあります・います",
+      "explanation": "Menunjukkan lokasi relatif suatu benda atau orang terhadap benda lain. Pola ini selalu dihubungkan dengan partikel の sebelum kata posisi dan diikuti にあります (benda mati) atau にいます (makhluk hidup).",
+      "confusableWith": "Gunakan あります untuk benda mati/tumbuhan dan います untuk manusia atau hewan.",
+      "examples": [
+        {
+          "jp": "つくえの上に本があります。",
+          "reading": "つくえのうえにほんがあります。",
+          "en": "Di atas meja ada buku."
+        },
+        {
+          "jp": "駅の前に銀行があります。",
+          "reading": "えきのまえにぎんこうがあります。",
+          "en": "Di depan stasiun ada bank."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "かばん",
+        "sentenceAfter": "中に財布があります。",
+        "en": "Di dalam tas ada dompet.",
+        "answer": "の",
+        "acceptedAnswers": [
+          "の"
+        ],
+        "choices": [
+          "の",
+          "を",
+          "へ",
+          "で"
+        ]
+      }
+    },
+    {
+      "id": "g-n5-54",
+      "jlpt": 5,
+      "order": 50,
+      "pattern": "～と言います (kutipan / menyebut)",
+      "reading": "～といいます",
+      "meaning": "Berkata bahwa... / Disebut... / Bernama...",
+      "structure": "Kalimat Biasa / Kutipan「…」 + と + 言います",
+      "explanation": "Partikel と menandai isi ucapan langsung maupun tidak langsung yang diikuti kata kerja 言います (berkata). Juga dipakai dalam perkenalan diri (～と言います = nama saya...).",
+      "confusableWith": "Berbeda dengan と yang berarti \"bersama\" setelah kata benda orang, と sebelum 言います/思います adalah partikel kutipan.",
+      "examples": [
+        {
+          "jp": "はじめまして、田中と言います。",
+          "reading": "はじめまして、たなかといいます。",
+          "en": "Perkenalkan, nama saya Tanaka."
+        },
+        {
+          "jp": "先生は「あした試験があります」と言いました。",
+          "reading": "せんせいは「あしたしけんがあります」といいました。",
+          "en": "Guru berkata, \"Besok ada ujian.\""
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "日本語で「ありがとう」",
+        "sentenceAfter": "言います。",
+        "en": "Dalam bahasa Jepang disebut \"arigatou\".",
+        "answer": "と",
+        "acceptedAnswers": [
+          "と"
+        ],
+        "choices": [
+          "と",
+          "を",
+          "に",
+          "で"
+        ]
       }
     }
   ]

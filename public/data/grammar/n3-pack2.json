@@ -1,11 +1,90 @@
 {
   "level": 3,
-  "pack": "pack2",
+  "pack": "n3-pack2",
   "items": [
+    {
+      "id": "g-n3-19",
+      "jlpt": 3,
+      "order": 21,
+      "pattern": "～わりに",
+      "reading": "～わりに",
+      "meaning": "for ~; considering ~; relatively ~",
+      "structure": "Plain form (な-Adj+な / Noun+の) + わりに(は)",
+      "explanation": "States that a result or quality differs surprisingly from what one would normally expect given a standard or baseline.",
+      "confusableWith": "Unlike ～にしては (which evaluates against a concrete category like 'for a beginner'), ～わりに compares against a proportional degree ('considering its price/age').",
+      "examples": [
+        {
+          "jp": "このレストランは値段のわりに、とてもおいしい。",
+          "reading": "このれすとらんはねだんのわりに、とてもおいしい。",
+          "en": "This restaurant is very delicious considering the price."
+        },
+        {
+          "jp": "よく食べるわりに、彼はあまり太らない。",
+          "reading": "よくたべるわりに、かれはあまりふとらない。",
+          "en": "Considering how much he eats, he doesn't gain much weight."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "ここは都会の",
+        "sentenceAfter": "、夜はとても静かだ。",
+        "en": "For a big city, it is very quiet at night here.",
+        "answer": "わりに",
+        "acceptedAnswers": [
+          "わりに",
+          "わりには",
+          "割に",
+          "割には"
+        ],
+        "choices": [
+          "せいで",
+          "おかげで",
+          "わりに",
+          "とおりに"
+        ]
+      }
+    },
+    {
+      "id": "g-n3-20",
+      "jlpt": 3,
+      "order": 22,
+      "pattern": "～っぱなし",
+      "reading": "～っぱなし",
+      "meaning": "to leave ~ in a state (usually neglectful)",
+      "structure": "Verb (ます-stem) + っぱなし(だ / にする)",
+      "explanation": "Indicates leaving something undone or in an unchanged state (lights left on, door left open, standing nonstop), typically with a nuance of carelessness or complaint.",
+      "confusableWith": "Contrast with ～ておく (intentional preparation) vs. ～っぱなし (careless neglect).",
+      "examples": [
+        {
+          "jp": "テレビをつけっぱなしで寝てしまった。",
+          "reading": "てれびをつけっぱなしでねてしまった。",
+          "en": "I fell asleep leaving the TV on."
+        },
+        {
+          "jp": "満員電車で一時間ずっと立ちっぱなしだった。",
+          "reading": "まんいんでんしゃでいちじかんずっとたちっぱなしだった。",
+          "en": "I was left standing nonstop for an hour on the packed train."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "水道の水を出し",
+        "sentenceAfter": "にしないでください。",
+        "en": "Please do not leave the tap water running.",
+        "answer": "っぱなし",
+        "acceptedAnswers": [
+          "っぱなし"
+        ],
+        "choices": [
+          "っぱなし",
+          "ばかり",
+          "ながら",
+          "かけ"
+        ]
+      }
+    },
     {
       "id": "g-n3-21",
       "jlpt": 3,
-      "order": 21,
+      "order": 23,
       "pattern": "～とは限らない",
       "reading": "～とはかぎらない",
       "meaning": "not necessarily; not always the case",
@@ -44,7 +123,7 @@
     {
       "id": "g-n3-22",
       "jlpt": 3,
-      "order": 22,
+      "order": 24,
       "pattern": "～に関して / ～に関する",
       "reading": "～にかんして / ～にかんする",
       "meaning": "regarding; concerning; related to",
@@ -83,7 +162,7 @@
     {
       "id": "g-n3-23",
       "jlpt": 3,
-      "order": 23,
+      "order": 25,
       "pattern": "～を中心に(して)",
       "reading": "～をちゅうしんに",
       "meaning": "centered on; focusing mainly on ...",
@@ -122,7 +201,7 @@
     {
       "id": "g-n3-24",
       "jlpt": 3,
-      "order": 24,
+      "order": 26,
       "pattern": "～に比べて",
       "reading": "～にくらべて",
       "meaning": "compared with ...",
@@ -161,7 +240,7 @@
     {
       "id": "g-n3-25",
       "jlpt": 3,
-      "order": 25,
+      "order": 27,
       "pattern": "～に加えて",
       "reading": "～にくわえて",
       "meaning": "in addition to ...",
@@ -200,7 +279,7 @@
     {
       "id": "g-n3-26",
       "jlpt": 3,
-      "order": 26,
+      "order": 28,
       "pattern": "～を通じて / ～を通して",
       "reading": "～をつうじて / ～をとおして",
       "meaning": "through (a medium/experience) / throughout (a period)",
@@ -241,7 +320,7 @@
     {
       "id": "g-n3-27",
       "jlpt": 3,
-      "order": 27,
+      "order": 29,
       "pattern": "～といえば",
       "reading": "～といえば",
       "meaning": "speaking of ...; when you mention ...",
@@ -280,7 +359,7 @@
     {
       "id": "g-n3-28",
       "jlpt": 3,
-      "order": 28,
+      "order": 30,
       "pattern": "～ほど～はない",
       "reading": "～ほど～はない",
       "meaning": "nothing is as ... as ... (strongest superlative)",
@@ -318,7 +397,7 @@
     {
       "id": "g-n3-29",
       "jlpt": 3,
-      "order": 29,
+      "order": 31,
       "pattern": "～ような気がする",
       "reading": "～ようなきがする",
       "meaning": "I have a feeling that ...; it somehow feels like ...",
@@ -351,44 +430,6 @@
           "にちがいない",
           "わけにはいかない",
           "ことにしている"
-        ]
-      }
-    },
-    {
-      "id": "g-n3-30",
-      "jlpt": 3,
-      "order": 30,
-      "pattern": "～てばかりいる",
-      "reading": "～てばかりいる",
-      "meaning": "do nothing but ...; always doing ... (critical nuance)",
-      "structure": "Verb (て-form) + ばかりいる",
-      "explanation": "Criticizes someone (or oneself) for repeatedly doing one unproductive thing to the exclusion of everything else.",
-      "confusableWith": "Noun + ばかり + Verb focuses on the object (お菓子ばかり食べる), whereas Verb-て + ばかりいる focuses on the repeated action.",
-      "examples": [
-        {
-          "jp": "弟は休みの日にゲームをしてばかりいる。",
-          "reading": "おとうとはやすみのひにゲームをしてばかりいる。",
-          "en": "My younger brother does nothing but play video games on his days off."
-        },
-        {
-          "jp": "文句を言ってばかりいないで、自分でやってみたらどう？",
-          "reading": "もんくをいってばかりいないで、じぶんでやってみたらどう？",
-          "en": "Instead of always complaining, why don't you try doing it yourself?"
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "テスト前なのに、スマホを見",
-        "sentenceAfter": "。",
-        "en": "Even though it's before the test, I keep doing nothing but looking at my smartphone.",
-        "answer": "てばかりいる",
-        "acceptedAnswers": [
-          "てばかりいる"
-        ],
-        "choices": [
-          "てばかりいる",
-          "ておいている",
-          "てみている",
-          "てある"
         ]
       }
     }

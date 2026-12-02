@@ -190,25 +190,25 @@ export function generateMockExamPaper(
   // -------------------------------------------------------------------------
   // PART 1: MOJI · GOI (Standard: 10 Qs | Full: 16 Qs)
   // -------------------------------------------------------------------------
+  const ARCHAIC_ATEJI_RE =
+    /亜細亜|安母尼亜|印度支那|印度尼西亜|厄瓜多|切支丹|混凝土|西比利亜|叙利亜|瑞西|瑞典|士篤恒|智利|尼羅|比律賓|馬来西亜|猶太|羅宇|利比利亜|亜米利加|羅馬|露西亜|ソ連/;
+
+  const isCleanExamVocab = (it: CurriculumDataset['items'][number]) =>
+    it.type === 'vocabulary' &&
+    it.readings &&
+    it.readings.length > 0 &&
+    /[\u4e00-\u9faf]/.test(it.characters) &&
+    !/[０-９0-9a-zA-Z]/.test(it.characters) &&
+    !ARCHAIC_ATEJI_RE.test(it.characters);
+
   const levelVocab = datasets.curriculum.items.filter(
-    (it) =>
-      it.type === 'vocabulary' &&
-      it.jlpt === jlpt &&
-      it.readings &&
-      it.readings.length > 0 &&
-      /[\u4e00-\u9faf]/.test(it.characters)
+    (it) => isCleanExamVocab(it) && it.jlpt === jlpt
   );
   const minVocabPool = cfg.readingVocab + cfg.meaningVocab + 8;
   const fallbackVocab =
     levelVocab.length >= minVocabPool
       ? levelVocab
-      : datasets.curriculum.items.filter(
-          (it) =>
-            it.type === 'vocabulary' &&
-            it.readings &&
-            it.readings.length > 0 &&
-            /[\u4e00-\u9faf]/.test(it.characters)
-        );
+      : datasets.curriculum.items.filter((it) => isCleanExamVocab(it));
 
   const pickedForReading = pickPreferUnseen(
     fallbackVocab,

@@ -11,7 +11,12 @@
       "category": "adverb",
       "partOfSpeech": "Adverb",
       "primaryMeaning": "considerably; fairly; quite",
-      "acceptedMeanings": ["considerably", "fairly", "quite", "pretty"],
+      "acceptedMeanings": [
+        "considerably",
+        "fairly",
+        "quite",
+        "pretty"
+      ],
       "usageNote": "Indicates a higher degree than expected (かなり難しい = quite difficult).",
       "example": {
         "jp": "この問題はかなり難しいですが、頑張ります。",
@@ -22,7 +27,12 @@
         "sentenceBefore": "駅前の工事は",
         "sentenceAfter": "進みましたね。",
         "en": "The construction in front of the station has progressed considerably, hasn't it?",
-        "choices": ["かなり", "めったに", "さっき", "たまに"]
+        "choices": [
+          "かなり",
+          "めったに",
+          "さっき",
+          "たまに"
+        ]
       }
     },
     {
@@ -34,7 +44,12 @@
       "category": "adverb",
       "partOfSpeech": "Adverb",
       "primaryMeaning": "properly; neatly; reliably",
-      "acceptedMeanings": ["properly", "neatly", "reliably", "correctly"],
+      "acceptedMeanings": [
+        "properly",
+        "neatly",
+        "reliably",
+        "correctly"
+      ],
       "usageNote": "Everyday adverb emphasizing doing something carefully and as expected.",
       "example": {
         "jp": "出かける前に、部屋の鍵をちゃんと閉めましたか。",
@@ -45,7 +60,12 @@
         "sentenceBefore": "毎日",
         "sentenceAfter": "朝ごはんを食べたほうがいいですよ。",
         "en": "You should eat breakfast properly every day.",
-        "choices": ["ちゃんと", "うっかり", "ばらばら", "そろそろ"]
+        "choices": [
+          "ちゃんと",
+          "うっかり",
+          "ばらばら",
+          "そろそろ"
+        ]
       }
     },
     {
@@ -57,7 +77,12 @@
       "category": "adverb",
       "partOfSpeech": "Adverb",
       "primaryMeaning": "certainly; surely; indeed",
-      "acceptedMeanings": ["certainly", "surely", "indeed", "undoubtedly"],
+      "acceptedMeanings": [
+        "certainly",
+        "surely",
+        "indeed",
+        "undoubtedly"
+      ],
       "usageNote": "Often used to agree with someone's point before adding a mild counterpoint (たしかに〜が).",
       "example": {
         "jp": "たしかに便利ですが、少し値段が高いですね。",
@@ -68,7 +93,12 @@
         "sentenceBefore": "あなたの言うとおり、",
         "sentenceAfter": "この方法が一番安全ですね。",
         "en": "Just as you say, this method is indeed the safest.",
-        "choices": ["たしかに", "なるほど", "めったに", "もうすぐ"]
+        "choices": [
+          "たしかに",
+          "なるほど",
+          "めったに",
+          "もうすぐ"
+        ]
       }
     },
     {
@@ -80,7 +110,11 @@
       "category": "adverb",
       "partOfSpeech": "Adverb / Interjection",
       "primaryMeaning": "I see; indeed; that makes sense",
-      "acceptedMeanings": ["I see", "indeed", "that makes sense"],
+      "acceptedMeanings": [
+        "I see",
+        "indeed",
+        "that makes sense"
+      ],
       "usageNote": "Shows genuine understanding after hearing someone's explanation. Avoid using directly toward a high superior.",
       "example": {
         "jp": "なるほど、それで昨日は道が込んでいたんですね。",
@@ -91,7 +125,12 @@
         "sentenceBefore": "「駅で祭りがあったんですよ。」「",
         "sentenceAfter": "、だから人が多かったんですね。」",
         "en": "'There was a festival at the station.' 'I see, that's why there were so many people.'",
-        "choices": ["なるほど", "なるべく", "ぜひ", "きっと"]
+        "choices": [
+          "なるほど",
+          "なるべく",
+          "ぜひ",
+          "きっと"
+        ]
       }
     },
     {
@@ -103,7 +142,11 @@
       "category": "connector",
       "partOfSpeech": "Conjunction",
       "primaryMeaning": "even so; nevertheless; still",
-      "acceptedMeanings": ["even so", "nevertheless", "still"],
+      "acceptedMeanings": [
+        "even so",
+        "nevertheless",
+        "still"
+      ],
       "usageNote": "Connects a difficult condition with a persistent action or result that happens anyway.",
       "example": {
         "jp": "雨が強く降っていました。それでも、試合は続きました。",
@@ -114,7 +157,12 @@
         "sentenceBefore": "昨日はあまり眠れませんでした。",
         "sentenceAfter": "、大事な試験なので頑張りました。",
         "en": "I couldn't sleep much yesterday. Even so, it was an important exam so I did my best.",
-        "choices": ["それでも", "それで", "たとえば", "ところで"]
+        "choices": [
+          "それでも",
+          "それで",
+          "たとえば",
+          "ところで"
+        ]
       }
     },
     {
@@ -126,7 +174,11 @@
       "category": "connector",
       "partOfSpeech": "Conjunction",
       "primaryMeaning": "in addition; furthermore; on top of that",
-      "acceptedMeanings": ["in addition", "furthermore", "on top of that"],
+      "acceptedMeanings": [
+        "in addition",
+        "furthermore",
+        "on top of that"
+      ],
       "usageNote": "Adds another positive or negative detail on top of the previous sentence.",
       "example": {
         "jp": "この部屋は広くて明るいです。そのうえ、駅からも近いです。",
@@ -137,7 +189,12 @@
         "sentenceBefore": "彼は英語が上手です。",
         "sentenceAfter": "、中国語も少し話せます。",
         "en": "He is good at English. Moreover, he can speak a little Chinese too.",
-        "choices": ["そのうえ", "ところで", "なぜなら", "それでは"]
+        "choices": [
+          "そのうえ",
+          "ところで",
+          "なぜなら",
+          "それでは"
+        ]
       }
     },
     {
@@ -149,7 +206,11 @@
       "category": "onomatopoeia",
       "partOfSpeech": "Onomatopoeia (な-Adj / Adverb)",
       "primaryMeaning": "starving; very hungry; bowing repeatedly",
-      "acceptedMeanings": ["starving", "very hungry", "famished"],
+      "acceptedMeanings": [
+        "starving",
+        "very hungry",
+        "famished"
+      ],
       "usageNote": "Most commonly used in お腹がぺこぺこだ (my stomach is completely empty / starving).",
       "example": {
         "jp": "朝から何も食べていないので、お腹がぺこぺこです。",
@@ -160,7 +221,12 @@
         "sentenceBefore": "たくさん泳いだので、お腹が",
         "sentenceAfter": "になりました。",
         "en": "I swam a lot, so I became starving.",
-        "choices": ["ぺこぺこ", "ぴかぴか", "にこにこ", "ぐっすり"]
+        "choices": [
+          "ぺこぺこ",
+          "ぴかぴか",
+          "にこにこ",
+          "ぐっすり"
+        ]
       }
     },
     {
@@ -172,7 +238,11 @@
       "category": "onomatopoeia",
       "partOfSpeech": "Onomatopoeia (Adverb)",
       "primaryMeaning": "pouring heavily (rain sound)",
-      "acceptedMeanings": ["pouring heavily", "raining heavily", "pouring"],
+      "acceptedMeanings": [
+        "pouring heavily",
+        "raining heavily",
+        "pouring"
+      ],
       "usageNote": "Sound-word for heavy pouring rain or rushing water; contrasts with しとしと (gentle drizzle).",
       "example": {
         "jp": "外では雨がざあざあ降っています。",
@@ -183,7 +253,12 @@
         "sentenceBefore": "さっきから雨が",
         "sentenceAfter": "降っているので、出かけられません。",
         "en": "It has been pouring heavily since a moment ago, so I can't go out.",
-        "choices": ["ざあざあ", "わくわく", "どきどき", "いらいら"]
+        "choices": [
+          "ざあざあ",
+          "わくわく",
+          "どきどき",
+          "いらいら"
+        ]
       }
     },
     {
@@ -195,7 +270,11 @@
       "category": "katakana",
       "partOfSpeech": "Noun (Katakana)",
       "primaryMeaning": "jewelry; fashion accessories",
-      "acceptedMeanings": ["jewelry", "accessories", "fashion accessories"],
+      "acceptedMeanings": [
+        "jewelry",
+        "accessories",
+        "fashion accessories"
+      ],
       "usageNote": "In Japanese, アクセサリー typically refers to earrings, necklaces, rings, and bracelets rather than phone parts.",
       "example": {
         "jp": "友達の誕生日に手作りのアクセサリーを贈りました。",
@@ -206,7 +285,12 @@
         "sentenceBefore": "仕事中は目立つ",
         "sentenceAfter": "を外すことになっています。",
         "en": "During work hours, we are supposed to remove flashy jewelry.",
-        "choices": ["アクセサリー", "コンセント", "アンケート", "スケジュール"]
+        "choices": [
+          "アクセサリー",
+          "コンセント",
+          "アンケート",
+          "スケジュール"
+        ]
       }
     },
     {
@@ -218,7 +302,10 @@
       "category": "katakana",
       "partOfSpeech": "Noun (Katakana)",
       "primaryMeaning": "message; text message",
-      "acceptedMeanings": ["message", "text message"],
+      "acceptedMeanings": [
+        "message",
+        "text message"
+      ],
       "usageNote": "Used for phone texts, voicemails, and written greetings.",
       "example": {
         "jp": "先生から届いたメッセージをすぐに確認しました。",
@@ -229,7 +316,12 @@
         "sentenceBefore": "電話に出られなかったので、後で",
         "sentenceAfter": "を送りました。",
         "en": "I couldn't answer the phone, so I sent a message later.",
-        "choices": ["メッセージ", "マンション", "ビニール", "サラリーマン"]
+        "choices": [
+          "メッセージ",
+          "マンション",
+          "ビニール",
+          "サラリーマン"
+        ]
       }
     }
   ]

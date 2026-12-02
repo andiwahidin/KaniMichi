@@ -3,9 +3,48 @@
   "pack": "n1",
   "items": [
     {
-      "id": "g-n1-01",
+      "id": "g-n2-49",
       "jlpt": 1,
       "order": 1,
+      "pattern": "～まい (tekad / dugaan negatif formal)",
+      "reading": "～まい",
+      "meaning": "will never ... (firm resolve); probably not ...",
+      "structure": "Group 1 Dict + まい / Group 2 Stem or Dict + まい / する→するまい・すまい",
+      "explanation": "A literary/formal negative volitional or conjecture expression: either strong determination ('I shall never make that mistake again') or negative inference ('He probably doesn't know').",
+      "confusableWith": "First person = firm negative resolve (二度と行くまい); third person = negative conjecture (そんなはずはあるまい).",
+      "examples": [
+        {
+          "jp": "あんな失敗は二度と繰り返すまいと心に誓った。",
+          "reading": "あんなしっぱいはにどとくりかえすまいとこころにちかった。",
+          "en": "I swore to myself that I would never repeat such a mistake."
+        },
+        {
+          "jp": "これほど詳しい事情は、誰も知るまい。",
+          "reading": "これほどくわしいじじょうは、だれもしるまい。",
+          "en": "Hardly anyone would know such detailed circumstances."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "もう二度とあんな無謀な賭けは",
+        "sentenceAfter": "と決意した。",
+        "en": "I resolved never again to make such a reckless gamble.",
+        "answer": "するまい",
+        "acceptedAnswers": [
+          "するまい",
+          "すまい"
+        ],
+        "choices": [
+          "するまい",
+          "しかねる",
+          "しかねない",
+          "ざるを得ない"
+        ]
+      }
+    },
+    {
+      "id": "g-n1-01",
+      "jlpt": 1,
+      "order": 2,
       "pattern": "～ないまでも",
       "reading": "～ないまでも",
       "meaning": "even if not quite ~ (at least a lower level)",
@@ -43,7 +82,7 @@
     {
       "id": "g-n1-02",
       "jlpt": 1,
-      "order": 2,
+      "order": 3,
       "pattern": "～を余儀なくされる",
       "reading": "～をよぎなくされる",
       "meaning": "to be forced to ~; to have no alternative but to ~",
@@ -82,7 +121,7 @@
     {
       "id": "g-n1-03",
       "jlpt": 1,
-      "order": 3,
+      "order": 4,
       "pattern": "～を禁じ得ない",
       "reading": "～をきんじえない",
       "meaning": "cannot suppress ~; cannot help feeling ~ (strong emotion)",
@@ -123,7 +162,7 @@
     {
       "id": "g-n1-04",
       "jlpt": 1,
-      "order": 4,
+      "order": 5,
       "pattern": "～に足る / ～に足りない",
       "reading": "～にたる / ～にたりない",
       "meaning": "worthy of ~ / not worth ~",
@@ -162,7 +201,7 @@
     {
       "id": "g-n1-05",
       "jlpt": 1,
-      "order": 5,
+      "order": 6,
       "pattern": "～に堪えない",
       "reading": "～にたえない",
       "meaning": "unbearable to ~; deeply ~ (filled with emotion)",
@@ -203,7 +242,7 @@
     {
       "id": "g-n1-06",
       "jlpt": 1,
-      "order": 6,
+      "order": 7,
       "pattern": "～であれ～であれ",
       "reading": "～であれ～であれ",
       "meaning": "whether A or B (it makes no difference)",
@@ -241,7 +280,7 @@
     {
       "id": "g-n1-07",
       "jlpt": 1,
-      "order": 7,
+      "order": 8,
       "pattern": "～とはいえ",
       "reading": "～とはいえ",
       "meaning": "although ~; be that as it may ~",
@@ -280,7 +319,7 @@
     {
       "id": "g-n1-08",
       "jlpt": 1,
-      "order": 8,
+      "order": 9,
       "pattern": "～とあって",
       "reading": "～とあって",
       "meaning": "precisely because of the special circumstance ~",
@@ -318,7 +357,7 @@
     {
       "id": "g-n1-09",
       "jlpt": 1,
-      "order": 9,
+      "order": 10,
       "pattern": "～と相まって",
       "reading": "～とあいまって",
       "meaning": "combined with ~; coupled with ~ (synergistic effect)",
@@ -357,7 +396,7 @@
     {
       "id": "g-n1-10",
       "jlpt": 1,
-      "order": 10,
+      "order": 11,
       "pattern": "～をものともせず",
       "reading": "～をものともせず",
       "meaning": "undaunted by ~; in defiance of ~",
@@ -396,7 +435,7 @@
     {
       "id": "g-n1-11",
       "jlpt": 1,
-      "order": 11,
+      "order": 12,
       "pattern": "～をよそに",
       "reading": "～をよそに",
       "meaning": "paying no heed to ~; ignoring (others' expectations/worries)",
@@ -434,7 +473,7 @@
     {
       "id": "g-n1-12",
       "jlpt": 1,
-      "order": 12,
+      "order": 13,
       "pattern": "～を皮切りに",
       "reading": "～をかわきりに",
       "meaning": "starting with ~ (triggering a rapid series of events)",
@@ -474,7 +513,7 @@
     {
       "id": "g-n1-13",
       "jlpt": 1,
-      "order": 13,
+      "order": 14,
       "pattern": "～を限りに",
       "reading": "～をかぎりに",
       "meaning": "with ~ as the final time/limit; effective at the end of ~",
@@ -513,7 +552,7 @@
     {
       "id": "g-n1-14",
       "jlpt": 1,
-      "order": 14,
+      "order": 15,
       "pattern": "～べく",
       "reading": "～べく",
       "meaning": "in order to ~ (formal / determined purpose)",
@@ -551,7 +590,7 @@
     {
       "id": "g-n1-15",
       "jlpt": 1,
-      "order": 15,
+      "order": 16,
       "pattern": "～ばこそ",
       "reading": "～ばこそ",
       "meaning": "precisely because ~ (emphatic unique reason)",
@@ -589,7 +628,7 @@
     {
       "id": "g-n1-16",
       "jlpt": 1,
-      "order": 16,
+      "order": 17,
       "pattern": "～ならまだしも",
       "reading": "～ならまだしも",
       "meaning": "if it were just A it might be tolerable, but B is unacceptable",
@@ -627,7 +666,7 @@
     {
       "id": "g-n1-17",
       "jlpt": 1,
-      "order": 17,
+      "order": 18,
       "pattern": "～ないものでもない",
       "reading": "～ないものでもない",
       "meaning": "it is not impossible that ~; might very well ~",
@@ -666,7 +705,7 @@
     {
       "id": "g-n1-18",
       "jlpt": 1,
-      "order": 18,
+      "order": 19,
       "pattern": "～に即して",
       "reading": "～にそくして",
       "meaning": "in accordance with ~; closely aligned with (facts/reality/law)",
@@ -705,7 +744,7 @@
     {
       "id": "g-n1-19",
       "jlpt": 1,
-      "order": 19,
+      "order": 20,
       "pattern": "～に引き換え",
       "reading": "～にひきかえ",
       "meaning": "in sharp contrast to ~; unlike ~",
@@ -738,45 +777,6 @@
           "に引き換え",
           "に先立って",
           "に足る"
-        ]
-      }
-    },
-    {
-      "id": "g-n1-20",
-      "jlpt": 1,
-      "order": 20,
-      "pattern": "～や否や",
-      "reading": "～やいなや",
-      "meaning": "the very instant ~; no sooner had ~ than ~",
-      "structure": "Verb (dictionary form) + や否や",
-      "explanation": "Literary/formal expression indicating that Event B happens instantaneously the moment Event A occurs — often unexpectedly or beyond the speaker's control.",
-      "confusableWith": "JLPT trap: Always attaches to the DICTIONARY form (NEVER た-form), and Clause B is usually past tense and never expresses speaker's intention/command.",
-      "examples": [
-        {
-          "jp": "ベルが鳴るや否や、生徒たちは一斉に教室を飛び出した。",
-          "reading": "べるがなるやいなや、せいとたちはいっせいにきょうしつをとびだした。",
-          "en": "The instant the bell rang, the students rushed out of the classroom all at once."
-        },
-        {
-          "jp": "家を出るや否や、大粒の雨が降り出した。",
-          "reading": "いえをでるやいなや、おおつぶのあめがふりだした。",
-          "en": "No sooner had I stepped out of the house than heavy raindrops began to fall."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "スタートの合図が鳴る",
-        "sentenceAfter": "、ランナーたちは勢いよく走り出した。",
-        "en": "The very instant the starting signal sounded, the runners sprinted off vigorously.",
-        "answer": "や否や",
-        "acceptedAnswers": [
-          "や否や",
-          "やいなや"
-        ],
-        "choices": [
-          "や否や",
-          "ものなら",
-          "とはいえ",
-          "どころか"
         ]
       }
     }

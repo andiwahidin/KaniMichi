@@ -1,11 +1,165 @@
 {
   "level": 4,
-  "pack": "pack2",
+  "pack": "n4-pack2",
   "items": [
+    {
+      "id": "g-n4-17",
+      "jlpt": 4,
+      "order": 21,
+      "pattern": "～し、～し",
+      "reading": "～し、～し",
+      "meaning": "not only ~ but also ~ (listing multiple reasons)",
+      "structure": "Plain form + し、Plain form + し",
+      "explanation": "Lists two or more qualities or reasons supporting an overall conclusion, implying 'and moreover, there are other reasons too'.",
+      "confusableWith": "Used when all listed items point in the same direction (all positive or all negative).",
+      "examples": [
+        {
+          "jp": "この店は安いし、おいしいし、よく来ます。",
+          "reading": "このみせはやすいし、おいしいし、よくきます。",
+          "en": "This shop is cheap and delicious, so I come here often."
+        },
+        {
+          "jp": "頭も痛いし、熱もあるし、今日は休みます。",
+          "reading": "あたまもいたいし、ねつもあるし、きょうはやすみます。",
+          "en": "My head hurts and I also have a fever, so I'll take today off."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "あのホテルは駅から近い",
+        "sentenceAfter": "、部屋もきれいです。",
+        "en": "That hotel is close to the station, and the rooms are clean too.",
+        "answer": "し",
+        "acceptedAnswers": [
+          "し"
+        ],
+        "choices": [
+          "のに",
+          "し",
+          "ば",
+          "ても"
+        ]
+      }
+    },
+    {
+      "id": "g-n4-18",
+      "jlpt": 4,
+      "order": 22,
+      "pattern": "～かもしれない",
+      "reading": "～かもしれない",
+      "meaning": "might ~; maybe ~; possibly ~",
+      "structure": "Plain form (drop だ for な-Adj/Noun) + かもしれない",
+      "explanation": "Indicates uncertainty or a possibility (roughly 30–50% certainty). Polite form is ～かもしれません.",
+      "confusableWith": "Do NOT insert だ after nouns or な-adjectives (雨かもしれない, NOT 雨だかもしれない).",
+      "examples": [
+        {
+          "jp": "午後は雨が降るかもしれません。",
+          "reading": "ごごはあめがふるかもしれません。",
+          "en": "It might rain in the afternoon."
+        },
+        {
+          "jp": "彼はまだそのニュースを知らないかもしれない。",
+          "reading": "かれはまだそのにゅーすをしらないかもしれない。",
+          "en": "He might not know that news yet."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "道が込んでいるから、会議に遅れる",
+        "sentenceAfter": "。",
+        "en": "The road is congested, so I might be late for the meeting.",
+        "answer": "かもしれません",
+        "acceptedAnswers": [
+          "かもしれません",
+          "かもしれない"
+        ],
+        "choices": [
+          "はずです",
+          "かもしれません",
+          "つもりです",
+          "そうです"
+        ]
+      }
+    },
+    {
+      "id": "g-n4-19",
+      "jlpt": 4,
+      "order": 23,
+      "pattern": "～やすい / ～にくい",
+      "reading": "～やすい / ～にくい",
+      "meaning": "easy to ~ / hard to ~",
+      "structure": "Verb (ます-stem) + やすい / にくい",
+      "explanation": "Attaches to a verb stem to turn it into an い-adjective describing ease or difficulty of performing an action, or tendency (e.g., 壊れやすい = fragile/breaks easily).",
+      "confusableWith": "Always uses the ます-stem (書きやすい = easy to write), never the dictionary form.",
+      "examples": [
+        {
+          "jp": "このペンはとても書きやすいです。",
+          "reading": "このぺんはとてもかきやすいです。",
+          "en": "This pen is very easy to write with."
+        },
+        {
+          "jp": "この道は暗くて歩きにくいです。",
+          "reading": "このみちはくらくてあるきにくいです。",
+          "en": "This road is dark and hard to walk on."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "先生の字は大きくて読み",
+        "sentenceAfter": "です。",
+        "en": "The teacher's handwriting is large and easy to read.",
+        "answer": "やすい",
+        "acceptedAnswers": [
+          "やすい"
+        ],
+        "choices": [
+          "やすい",
+          "にくい",
+          "すぎる",
+          "たい"
+        ]
+      }
+    },
+    {
+      "id": "g-n4-20",
+      "jlpt": 4,
+      "order": 24,
+      "pattern": "～すぎる",
+      "reading": "～すぎる",
+      "meaning": "too much ~; overly ~",
+      "structure": "Verb (ます-stem) / い-Adj (drop い) / な-Adj (stem) + すぎる",
+      "explanation": "Expresses excessiveness beyond an appropriate or desirable limit. Conjugates as a Group 2 (る) verb.",
+      "confusableWith": "For い-adjectives, drop the final い before attaching すぎる (高すぎる, NOT 高いすぎる). Exception: いい → よすぎる.",
+      "examples": [
+        {
+          "jp": "昨日お酒を飲みすぎました。",
+          "reading": "きのうおさけをのみすぎました。",
+          "en": "I drank too much alcohol yesterday."
+        },
+        {
+          "jp": "この部屋はちょっと狭すぎます。",
+          "reading": "このへやはちょっとせますぎます。",
+          "en": "This room is a bit too cramped."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "このスープは塩を入れ",
+        "sentenceAfter": "て、しょっぱいです。",
+        "en": "I put too much salt in this soup, so it's salty.",
+        "answer": "すぎ",
+        "acceptedAnswers": [
+          "すぎ",
+          "すぎる"
+        ],
+        "choices": [
+          "やす",
+          "にく",
+          "すぎ",
+          "かけ"
+        ]
+      }
+    },
     {
       "id": "g-n4-21",
       "jlpt": 4,
-      "order": 21,
+      "order": 25,
       "pattern": "～てくる / ～ていく",
       "reading": "～てくる / ～ていく",
       "meaning": "to change up to now / to continue changing from now on",
@@ -44,7 +198,7 @@
     {
       "id": "g-n4-22",
       "jlpt": 4,
-      "order": 22,
+      "order": 26,
       "pattern": "～ようだ / ～みたいだ",
       "reading": "～ようだ / ～みたいだ",
       "meaning": "it seems like ... / looks just like ...",
@@ -83,7 +237,7 @@
     {
       "id": "g-n4-23",
       "jlpt": 4,
-      "order": 23,
+      "order": 27,
       "pattern": "～らしい",
       "reading": "～らしい",
       "meaning": "apparently; I heard that ... / typical of ...",
@@ -119,85 +273,9 @@
       }
     },
     {
-      "id": "g-n4-24",
-      "jlpt": 4,
-      "order": 24,
-      "pattern": "～ところだ",
-      "reading": "～ところだ",
-      "meaning": "about to / right in the middle of / just finished",
-      "structure": "V-dict (about to) / V-ている (in the middle) / V-た (just did) + ところだ",
-      "explanation": "Highlights an exact point in time relative to an action: 食べるところ (about to eat), 食べているところ (eating right now), 食べたところ (just finished eating).",
-      "confusableWith": "～たばかり emphasizes psychological recency (even months ago), whereas ～たところ strictly refers to mere moments ago.",
-      "examples": [
-        {
-          "jp": "今ちょうど家を出るところです。",
-          "reading": "いまちょうどいえをでるところです。",
-          "en": "I am just about to leave the house right now."
-        },
-        {
-          "jp": "たった今、駅に着いたところです。",
-          "reading": "たったいま、えきについたところです。",
-          "en": "I just arrived at the station this very moment."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "すみません、今ちょうど会議を始めた",
-        "sentenceAfter": "なんです。",
-        "en": "Excuse me, we have literally just started the meeting.",
-        "answer": "ところ",
-        "acceptedAnswers": [
-          "ところ"
-        ],
-        "choices": [
-          "ところ",
-          "つもり",
-          "あいだ",
-          "とおり"
-        ]
-      }
-    },
-    {
-      "id": "g-n4-25",
-      "jlpt": 4,
-      "order": 25,
-      "pattern": "～たばかり",
-      "reading": "～たばかり",
-      "meaning": "just did ... (feels very recent)",
-      "structure": "Verb (た-form) + ばかりだ",
-      "explanation": "States that an action occurred recently from the speaker's subjective perspective—even if days, weeks, or months have passed.",
-      "confusableWith": "Can be used for \"I just moved to Japan last month\" (先月日本に来たばかり), where ～たところ would sound unnatural.",
-      "examples": [
-        {
-          "jp": "先月この会社に入ったばかりです。",
-          "reading": "せんげつこのかいしゃにはいったばかりです。",
-          "en": "I just joined this company last month."
-        },
-        {
-          "jp": "買ったばかりの傘を電車に忘れてしまいました。",
-          "reading": "かったばかりのかさをでんしゃにわすれてしまいました。",
-          "en": "I accidentally left the umbrella I had just bought on the train."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "日本に来た",
-        "sentenceAfter": "なので、まだ知らないことが多いです。",
-        "en": "Since I just came to Japan, there are still many things I do not know.",
-        "answer": "ばかり",
-        "acceptedAnswers": [
-          "ばかり"
-        ],
-        "choices": [
-          "ばかり",
-          "ながら",
-          "つもり",
-          "ために"
-        ]
-      }
-    },
-    {
       "id": "g-n4-26",
       "jlpt": 4,
-      "order": 26,
+      "order": 28,
       "pattern": "～(ら)れる (Pasif / Ukemi)",
       "reading": "～(ら)れる",
       "meaning": "passive voice (is done / was adversely affected by)",
@@ -236,7 +314,7 @@
     {
       "id": "g-n4-27",
       "jlpt": 4,
-      "order": 27,
+      "order": 29,
       "pattern": "～(さ)せる (Kausatif / Shieki)",
       "reading": "～(さ)せる",
       "meaning": "to make / let someone do ...",
@@ -274,7 +352,7 @@
     {
       "id": "g-n4-28",
       "jlpt": 4,
-      "order": 28,
+      "order": 30,
       "pattern": "～(さ)せられる (Kausatif-Pasif)",
       "reading": "～(さ)せられる",
       "meaning": "to be made to do ... (against one's will)",
@@ -315,7 +393,7 @@
     {
       "id": "g-n4-29",
       "jlpt": 4,
-      "order": 29,
+      "order": 31,
       "pattern": "～かどうか",
       "reading": "～かどうか",
       "meaning": "whether or not ...",
@@ -347,45 +425,6 @@
           "ように",
           "ために",
           "ばかり"
-        ]
-      }
-    },
-    {
-      "id": "g-n4-30",
-      "jlpt": 4,
-      "order": 30,
-      "pattern": "～てほしい",
-      "reading": "～てほしい",
-      "meaning": "I want someone to do ...",
-      "structure": "Person に + Verb (て-form) + ほしい / ないでほしい",
-      "explanation": "Expresses the speaker's wish for someone else to perform (or not perform) an action. Use ～ないでほしい for \"I want you not to...\".",
-      "confusableWith": "Use ～たい for your own actions, and ～てほしい when you want another person to do something.",
-      "examples": [
-        {
-          "jp": "困ったときは、いつでも相談してほしいです。",
-          "reading": "こまったときは、いつでもそうだんしてほしいです。",
-          "en": "Whenever you are in trouble, I want you to consult me."
-        },
-        {
-          "jp": "このことは他の人には言わないでほしい。",
-          "reading": "このことはほかのひとにはいわないでほしい。",
-          "en": "I want you not to tell anyone else about this."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "大事な会議なので、絶対に遅れないで",
-        "sentenceAfter": "です。",
-        "en": "Since it is an important meeting, I want you definitely not to be late.",
-        "answer": "ほしい",
-        "acceptedAnswers": [
-          "ほしい",
-          "欲しい"
-        ],
-        "choices": [
-          "ほしい",
-          "たい",
-          "やすい",
-          "らしい"
         ]
       }
     }

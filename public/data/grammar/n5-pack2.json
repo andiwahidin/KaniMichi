@@ -1,6 +1,6 @@
 {
   "level": 5,
-  "pack": "pack2",
+  "pack": "n5-pack2",
   "items": [
     {
       "id": "g-n5-21",
@@ -193,47 +193,9 @@
       }
     },
     {
-      "id": "g-n5-26",
-      "jlpt": 5,
-      "order": 26,
-      "pattern": "～ので",
-      "reading": "～ので",
-      "meaning": "because; since (soft, objective reason)",
-      "structure": "Plain Verb/i-adj + ので | Noun/na-adj + なので",
-      "explanation": "Expresses cause or reason in a softer, more polite and objective tone than ～から. Often used when making polite requests or giving excuses.",
-      "confusableWith": "Unlike ～から, nouns and na-adjectives require な before ので (静かなので, 雨なので).",
-      "examples": [
-        {
-          "jp": "雨が降っているので、傘を持っていきます。",
-          "reading": "あめがふっているので、かさをもっていきます。",
-          "en": "Because it is raining, I will take an umbrella."
-        },
-        {
-          "jp": "ここは静かなので、勉強しやすいです。",
-          "reading": "ここはしずかなので、べんきょうしやすいです。",
-          "en": "Since it is quiet here, it is easy to study."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "明日はテストがある",
-        "sentenceAfter": "、早く寝ます。",
-        "en": "Because I have a test tomorrow, I will go to bed early.",
-        "answer": "ので",
-        "acceptedAnswers": [
-          "ので"
-        ],
-        "choices": [
-          "ので",
-          "のに",
-          "まで",
-          "より"
-        ]
-      }
-    },
-    {
       "id": "g-n5-27",
       "jlpt": 5,
-      "order": 27,
+      "order": 26,
       "pattern": "～と思います",
       "reading": "～とおもいます",
       "meaning": "I think that ...",
@@ -269,86 +231,9 @@
       }
     },
     {
-      "id": "g-n5-28",
-      "jlpt": 5,
-      "order": 28,
-      "pattern": "～でしょう / ～だろう",
-      "reading": "～でしょう / ～だろう",
-      "meaning": "probably; I suppose / right? (seeking agreement)",
-      "structure": "Plain Verb/i-adj + でしょう | Noun/na-adj (drop だ) + でしょう",
-      "explanation": "Indicates probability (\"probably\") with falling intonation, or seeks confirmation (\"right?\") with rising intonation. だろう is the casual equivalent.",
-      "confusableWith": "Drop だ after nouns and na-adjectives before でしょう (雨でしょう, not 雨だでしょう).",
-      "examples": [
-        {
-          "jp": "午後から雪が降るでしょう。",
-          "reading": "ごごからゆきがふるでしょう。",
-          "en": "It will probably snow from the afternoon."
-        },
-        {
-          "jp": "このケーキ、おいしいでしょう？",
-          "reading": "このケーキ、おいしいでしょう？",
-          "en": "This cake is delicious, right?"
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "天気予報によると、明日は暖かくなる",
-        "sentenceAfter": "。",
-        "en": "According to the weather forecast, tomorrow will probably become warm.",
-        "answer": "でしょう",
-        "acceptedAnswers": [
-          "でしょう",
-          "だろう"
-        ],
-        "choices": [
-          "でしょう",
-          "ましょう",
-          "ください",
-          "たいです"
-        ]
-      }
-    },
-    {
-      "id": "g-n5-29",
-      "jlpt": 5,
-      "order": 29,
-      "pattern": "～しか～ない",
-      "reading": "～しか～ない",
-      "meaning": "only; nothing but (with negative nuance)",
-      "structure": "Noun / Counter + しか + Negative Verb",
-      "explanation": "Means \"only\" with a nuance that the amount is insufficient or smaller than expected. It MUST always be paired with a negative verb.",
-      "confusableWith": "だけ can be used with affirmative verbs and is neutral; しか always requires a negative verb and emphasizes scarcity.",
-      "examples": [
-        {
-          "jp": "財布に五百円しかありません。",
-          "reading": "さいふにごひゃくえんしかありません。",
-          "en": "I only have 500 yen in my wallet."
-        },
-        {
-          "jp": "時間がないので、パンを一つしか食べませんでした。",
-          "reading": "じかんがないので、パンをひとつしかたべませんでした。",
-          "en": "Because I had no time, I only ate one piece of bread."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "昨日は忙しくて、三時間",
-        "sentenceAfter": "寝られませんでした。",
-        "en": "Yesterday I was busy and could only sleep for three hours.",
-        "answer": "しか",
-        "acceptedAnswers": [
-          "しか"
-        ],
-        "choices": [
-          "しか",
-          "だけ",
-          "ほど",
-          "より"
-        ]
-      }
-    },
-    {
       "id": "g-n5-30",
       "jlpt": 5,
-      "order": 30,
+      "order": 27,
       "pattern": "～や～など",
       "reading": "～や～など",
       "meaning": "... and ..., and so on (non-exhaustive list)",
@@ -379,6 +264,120 @@
           "や",
           "に",
           "で",
+          "へ"
+        ]
+      }
+    },
+    {
+      "id": "g-n5-31",
+      "jlpt": 5,
+      "order": 28,
+      "pattern": "～の (kepemilikan & kata ganti)",
+      "reading": "～の",
+      "meaning": "of; 's; one (pronoun substitute)",
+      "structure": "Noun A + の + Noun B / Adj + の",
+      "explanation": "Connects two nouns to show possession, affiliation, or description. When placed after an adjective or noun phrase, の also replaces a previously mentioned noun like English 'one'.",
+      "confusableWith": "After a な-adjective, use な before の (e.g., きれいなの), not の directly.",
+      "examples": [
+        {
+          "jp": "これは姉の傘です。",
+          "reading": "これはあねのかさです。",
+          "en": "This is my older sister's umbrella."
+        },
+        {
+          "jp": "大きいりんごより、小さいのが好きです。",
+          "reading": "おおきいりんごより、ちいさいのがすきです。",
+          "en": "I prefer the small ones over the big apples."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "青いペンは私",
+        "sentenceAfter": "です。",
+        "en": "The blue pen is mine.",
+        "answer": "の",
+        "acceptedAnswers": [
+          "の"
+        ],
+        "choices": [
+          "の",
+          "に",
+          "で",
+          "を"
+        ]
+      }
+    },
+    {
+      "id": "g-n5-32",
+      "jlpt": 5,
+      "order": 29,
+      "pattern": "～で (tempat aksi & alat/cara)",
+      "reading": "～で",
+      "meaning": "at / in (place of action); by / with (means or tool)",
+      "structure": "Place / Tool / Language + で + Verb",
+      "explanation": "Marks the location where an active event takes place (such as eating, studying, or buying), as well as the tool, transport, or language used to perform an action.",
+      "confusableWith": "Use に (not で) for static existence (います/あります) or destination of movement (行きます).",
+      "examples": [
+        {
+          "jp": "毎日図書館で日本語を勉強します。",
+          "reading": "まいにちとしょかんでにほんごをべんきょうします。",
+          "en": "I study Japanese at the library every day."
+        },
+        {
+          "jp": "はしでラーメンを食べます。",
+          "reading": "はしでらーめんをたべます。",
+          "en": "I eat ramen with chopsticks."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "いつも電車",
+        "sentenceAfter": "学校へ行きます。",
+        "en": "I always go to school by train.",
+        "answer": "で",
+        "acceptedAnswers": [
+          "で"
+        ],
+        "choices": [
+          "で",
+          "を",
+          "が",
+          "の"
+        ]
+      }
+    },
+    {
+      "id": "g-n5-33",
+      "jlpt": 5,
+      "order": 30,
+      "pattern": "～に (waktu spesifik & tujuan)",
+      "reading": "～に",
+      "meaning": "at / on (specific time); to (destination / recipient)",
+      "structure": "Time / Place / Person + に + Verb",
+      "explanation": "Marks exact points in time (hours, dates, days of the week), the destination of movement, or the indirect recipient of an action.",
+      "confusableWith": "Do NOT attach に to relative time words like 今日 (today), 明日 (tomorrow), 毎日 (every day), or 今週 (this week).",
+      "examples": [
+        {
+          "jp": "毎朝七時に起きます。",
+          "reading": "まいあさしちじにおきます。",
+          "en": "I wake up at 7 o'clock every morning."
+        },
+        {
+          "jp": "母に手紙を書きました。",
+          "reading": "ははにてがみをかきました。",
+          "en": "I wrote a letter to my mother."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "土曜日の午後三時",
+        "sentenceAfter": "駅で会いましょう。",
+        "en": "Let's meet at the station at 3:00 PM on Saturday.",
+        "answer": "に",
+        "acceptedAnswers": [
+          "に"
+        ],
+        "choices": [
+          "に",
+          "で",
+          "を",
           "へ"
         ]
       }

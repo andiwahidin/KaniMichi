@@ -3,9 +3,48 @@
   "pack": "n1-pack3",
   "items": [
     {
-      "id": "g-n1-31",
+      "id": "g-n1-30",
       "jlpt": 1,
       "order": 31,
+      "pattern": "～極まりない / ～の極み",
+      "reading": "～きわまりない / ～のきわみ",
+      "meaning": "extremely ...; the height of ...",
+      "structure": "na-adj stem + 極まりない | Noun + の極み",
+      "explanation": "Literary intensifier expressing the absolute extreme of a quality or emotion (often negative with 極まりない such as 失礼極まりない, 危険極まりない, and either positive or negative with の極み such as 光栄の極み).",
+      "confusableWith": "Cannot attach directly to i-adjectives (use a Sino-Japanese noun/na-adj instead, e.g. 不愉快極まりない).",
+      "examples": [
+        {
+          "jp": "説明もなしに一方的に契約を打ち切るとは、失礼極まりない。",
+          "reading": "せつめいもなしにいっぽうてきにけいやくをうちきるとは、しつれいきわまりない。",
+          "en": "Terminating the contract unilaterally without explanation is the height of rudeness."
+        },
+        {
+          "jp": "このような権威ある賞をいただき、光栄の極みです。",
+          "reading": "このようなけんいあるしょうをいただき、こうえいのきわみです。",
+          "en": "Receiving such a prestigious award is the greatest honor."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "安全確認を怠って作業を進めるのは、危険",
+        "sentenceAfter": "。",
+        "en": "Proceeding with the work while neglecting safety checks is extraordinarily dangerous.",
+        "answer": "極まりない",
+        "acceptedAnswers": [
+          "極まりない",
+          "きわまりない"
+        ],
+        "choices": [
+          "極まりない",
+          "に足りない",
+          "を禁じ得ない",
+          "に堪えない"
+        ]
+      }
+    },
+    {
+      "id": "g-n1-31",
+      "jlpt": 1,
+      "order": 32,
       "pattern": "～いかんにかかわらず / ～いかんによらず",
       "reading": "～いかんにかかわらず / ～いかんによらず",
       "meaning": "regardless of ...; irrespective of what ... may be",
@@ -29,14 +68,22 @@
         "sentenceAfter": "、意欲ある人材を広く募集します。",
         "en": "Regardless of nationality or background, we broadly recruit motivated talent.",
         "answer": "いかんにかかわらず",
-        "acceptedAnswers": ["いかんにかかわらず", "いかんによらず"],
-        "choices": ["いかんにかかわらず", "いかんによっては", "に即して", "と相まって"]
+        "acceptedAnswers": [
+          "いかんにかかわらず",
+          "いかんによらず"
+        ],
+        "choices": [
+          "いかんにかかわらず",
+          "いかんによっては",
+          "に即して",
+          "と相まって"
+        ]
       }
     },
     {
       "id": "g-n1-32",
       "jlpt": 1,
-      "order": 32,
+      "order": 33,
       "pattern": "～が最後 (sekali saja terjadi, tamatlah)",
       "reading": "～がさいご",
       "meaning": "once ... happens, it's all over / there is no turning back",
@@ -60,14 +107,22 @@
         "sentenceAfter": "、信頼を回復するのは極めて難しい。",
         "en": "Once a secret leaks outside, restoring trust is extremely difficult.",
         "answer": "たが最後",
-        "acceptedAnswers": ["たが最後", "たがさいご"],
-        "choices": ["たが最後", "たところで", "てやまない", "ないまでも"]
+        "acceptedAnswers": [
+          "たが最後",
+          "たがさいご"
+        ],
+        "choices": [
+          "たが最後",
+          "たところで",
+          "てやまない",
+          "ないまでも"
+        ]
       }
     },
     {
       "id": "g-n1-33",
       "jlpt": 1,
-      "order": 33,
+      "order": 34,
       "pattern": "～かたがた (sambil sekaligus)",
       "reading": "～かたがた",
       "meaning": "for the dual purpose of ...; while also taking the occasion to ...",
@@ -91,14 +146,21 @@
         "sentenceAfter": "、近所の方へお菓子をお届けした。",
         "en": "Combined with a moving-in greeting, I delivered sweets to the neighbors.",
         "answer": "かたがた",
-        "acceptedAnswers": ["かたがた"],
-        "choices": ["かたがた", "ごとき", "そばから", "なり"]
+        "acceptedAnswers": [
+          "かたがた"
+        ],
+        "choices": [
+          "かたがた",
+          "ごとき",
+          "そばから",
+          "なり"
+        ]
       }
     },
     {
       "id": "g-n1-34",
       "jlpt": 1,
-      "order": 34,
+      "order": 35,
       "pattern": "～かと思いきや (dikira... ternyata malah)",
       "reading": "～かとおもいきや",
       "meaning": "just when I thought ... (contrary to expectation, ...)",
@@ -122,14 +184,22 @@
         "sentenceAfter": "、わずか三十分で合意に達した。",
         "en": "Just when we thought negotiations would stall, an agreement was reached in just 30 minutes.",
         "answer": "かと思いきや",
-        "acceptedAnswers": ["かと思いきや", "かとおもいきや"],
-        "choices": ["かと思いきや", "とあって", "が早いか", "べく"]
+        "acceptedAnswers": [
+          "かと思いきや",
+          "かとおもいきや"
+        ],
+        "choices": [
+          "かと思いきや",
+          "とあって",
+          "が早いか",
+          "べく"
+        ]
       }
     },
     {
       "id": "g-n1-35",
       "jlpt": 1,
-      "order": 35,
+      "order": 36,
       "pattern": "～ごとき / ～ごとく (seperti / semacam)",
       "reading": "～ごとき / ～ごとく",
       "meaning": "like ... (literary simile); the likes of ... (humble/dismissive)",
@@ -153,14 +223,22 @@
         "sentenceAfter": "、次回の会議は来週火曜日に変更となります。",
         "en": "As I mentioned a moment ago, the next meeting will be moved to Tuesday next week.",
         "answer": "ごとく",
-        "acceptedAnswers": ["ごとく", "如く"],
-        "choices": ["ごとく", "まじき", "極まりない", "とはいえ"]
+        "acceptedAnswers": [
+          "ごとく",
+          "如く"
+        ],
+        "choices": [
+          "ごとく",
+          "まじき",
+          "極まりない",
+          "とはいえ"
+        ]
       }
     },
     {
       "id": "g-n1-36",
       "jlpt": 1,
-      "order": 36,
+      "order": 37,
       "pattern": "～たところで (sekalipun dilakukan... percuma)",
       "reading": "～たところで",
       "meaning": "even if one does ... (it will be pointless / yield no good result)",
@@ -184,14 +262,21 @@
         "sentenceAfter": "、態度が変わる見込みはない。",
         "en": "No matter how many times you warn him, there is no prospect of his attitude changing.",
         "answer": "たところで",
-        "acceptedAnswers": ["たところで"],
-        "choices": ["たところで", "てからというもの", "ばこそ", "とあって"]
+        "acceptedAnswers": [
+          "たところで"
+        ],
+        "choices": [
+          "たところで",
+          "てからというもの",
+          "ばこそ",
+          "とあって"
+        ]
       }
     },
     {
       "id": "g-n1-37",
       "jlpt": 1,
-      "order": 37,
+      "order": 38,
       "pattern": "～てからというもの (sejak saat itu terus...)",
       "reading": "～てからというもの",
       "meaning": "ever since ... (a lasting change began and has continued)",
@@ -215,14 +300,21 @@
         "sentenceAfter": "、体調を崩すことがめっきり減った。",
         "en": "Ever since I built the habit of running every morning, getting sick has noticeably decreased.",
         "answer": "てからというもの",
-        "acceptedAnswers": ["てからというもの"],
-        "choices": ["てからというもの", "たが最後", "や否や", "を限りに"]
+        "acceptedAnswers": [
+          "てからというもの"
+        ],
+        "choices": [
+          "てからというもの",
+          "たが最後",
+          "や否や",
+          "を限りに"
+        ]
       }
     },
     {
       "id": "g-n1-38",
       "jlpt": 1,
-      "order": 38,
+      "order": 39,
       "pattern": "～ともなく / ～ともなしに (tanpa disengaja / sadar)",
       "reading": "～ともなく / ～ともなしに",
       "meaning": "without particularly intending to ...; absently; somehow",
@@ -246,14 +338,22 @@
         "sentenceAfter": "聞いていたら、知っている曲が流れてきた。",
         "en": "While half-listening to the radio without really paying attention, a song I knew came on.",
         "answer": "ともなく",
-        "acceptedAnswers": ["ともなく", "ともなしに"],
-        "choices": ["ともなく", "べく", "まじき", "なりに"]
+        "acceptedAnswers": [
+          "ともなく",
+          "ともなしに"
+        ],
+        "choices": [
+          "ともなく",
+          "べく",
+          "まじき",
+          "なりに"
+        ]
       }
     },
     {
       "id": "g-n1-39",
       "jlpt": 1,
-      "order": 39,
+      "order": 40,
       "pattern": "～に至る / ～に至っては (hingga sampai pada tahap...)",
       "reading": "～にいたる / ～にいたっては",
       "meaning": "to reach the point of ...; as for (an extreme example) ...",
@@ -277,39 +377,16 @@
         "sentenceAfter": "。",
         "en": "Negotiations between the two companies broke down and finally escalated to a lawsuit.",
         "answer": "に至った",
-        "acceptedAnswers": ["に至った", "にいたった"],
-        "choices": ["に至った", "に足る", "に堪えない", "に即した"]
-      }
-    },
-    {
-      "id": "g-n1-40",
-      "jlpt": 1,
-      "order": 40,
-      "pattern": "～を尻目に (mengabaikan / tak peduli sekitar)",
-      "reading": "～をしりめに",
-      "meaning": "ignoring ...; paying no heed to (others' worries/criticism) and forging ahead",
-      "structure": "Noun + を尻目に",
-      "explanation": "Literally 'watching out of the corner of one's eye': portrays someone boldly proceeding with their own actions while completely brushing off surrounding opposition, anxiety, or rivals.",
-      "confusableWith": "Similar to ～をよそに, but ～を尻目に adds a sharper nuance of confident dismissal or leaving rivals behind.",
-      "examples": [
-        {
-          "jp": "周囲の反対を尻目に、彼は新事業への投資を断行した。",
-          "reading": "しゅういのはんたいをしりめに、かれはしんじぎょうへのとうしをだんこうした。",
-          "en": "Brushing aside opposition from those around him, he pushed through investment in the new venture."
-        },
-        {
-          "jp": "ライバル校の追い上げを尻目に、彼女は圧倒的な差で優勝した。",
-          "reading": "らいばるこうのおいあげをしりめに、かのじょはあっとうてきなさでゆうしょうした。",
-          "en": "Leaving rival schools' rally behind, she won by an overwhelming margin."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "世間の厳しい批判",
-        "sentenceAfter": "、その企業は値上げに踏み切った。",
-        "en": "Ignoring harsh public criticism, the company went ahead with the price hike.",
-        "answer": "を尻目に",
-        "acceptedAnswers": ["を尻目に", "をしりめに"],
-        "choices": ["を尻目に", "をもって", "を皮切りに", "に引き換え"]
+        "acceptedAnswers": [
+          "に至った",
+          "にいたった"
+        ],
+        "choices": [
+          "に至った",
+          "に足る",
+          "に堪えない",
+          "に即した"
+        ]
       }
     }
   ]

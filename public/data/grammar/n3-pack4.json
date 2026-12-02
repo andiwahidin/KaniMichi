@@ -3,40 +3,9 @@
   "pack": "n3-pack4",
   "items": [
     {
-      "id": "g-n3-41",
-      "jlpt": 3,
-      "order": 41,
-      "pattern": "～ことはない (tidak perlu)",
-      "reading": "～ことはない",
-      "meaning": "there is no need to ...; you don't have to ...",
-      "structure": "Verb (Dictionary form) + ことはない",
-      "explanation": "Reassures someone or states that an action is unnecessary in the given situation ('There's no need to worry / hurry').",
-      "confusableWith": "Don't confuse with Verb(た-form)+ことがない ('have never experienced'). Dictionary form + ことはない means 'no need to'.",
-      "examples": [
-        {
-          "jp": "まだ時間はたっぷりあるから、急ぐことはないよ。",
-          "reading": "まだじかんはたっぷりあるから、いそぐことはないよ。",
-          "en": "We still have plenty of time, so there's no need to hurry."
-        },
-        {
-          "jp": "小さなミスなんだから、そんなに落ち込むことはない。",
-          "reading": "ちいさなみすなんだから、そんなにおちこむことはない。",
-          "en": "It's only a minor mistake, so there's no need to feel so down."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "私一人で運べるので、わざわざ手伝いに来る",
-        "sentenceAfter": "。",
-        "en": "I can carry it by myself, so there is no need to go out of your way to help.",
-        "answer": "ことはありません",
-        "acceptedAnswers": ["ことはありません", "ことはない"],
-        "choices": ["ことはありません", "わけにはいきません", "に違いありません", "はずです"]
-      }
-    },
-    {
       "id": "g-n3-42",
       "jlpt": 3,
-      "order": 42,
+      "order": 43,
       "pattern": "～最中に (さいちゅうに)",
       "reading": "～さいちゅうに",
       "meaning": "right in the middle of ... (often interrupted)",
@@ -60,39 +29,16 @@
         "sentenceAfter": "、急にマイクの音が出なくなった。",
         "en": "Right in the middle of giving my speech, the microphone suddenly cut out.",
         "answer": "最中に",
-        "acceptedAnswers": ["最中に", "さいちゅうに"],
-        "choices": ["最中に", "たびに", "かわりに", "せいで"]
-      }
-    },
-    {
-      "id": "g-n3-43",
-      "jlpt": 3,
-      "order": 43,
-      "pattern": "～ばかりでなく",
-      "reading": "～ばかりでなく",
-      "meaning": "not only ..., but also ...",
-      "structure": "Plain form / Noun (+ ばかりでなく) ～ も",
-      "explanation": "Adds a second, often more impressive or significant point on top of the first. Usually pairs with も in the following clause.",
-      "confusableWith": "Slightly more formal than だけでなく; interchangeable in most written N3 contexts.",
-      "examples": [
-        {
-          "jp": "彼女は英語ばかりでなく、フランス語も話せる。",
-          "reading": "かのじょはえいごばかりでなく、ふらんすごもはなせる。",
-          "en": "She can speak not only English, but also French."
-        },
-        {
-          "jp": "このアプリは便利なばかりでなく、デザインも美しい。",
-          "reading": "このあぷりはべんりなばかりでなく、でざいんもうつくしい。",
-          "en": "This app is not only convenient, but its design is also beautiful."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "この旅館は料理がおいしい",
-        "sentenceAfter": "、スタッフの対応も素晴らしい。",
-        "en": "At this inn, not only is the food delicious, the staff service is also wonderful.",
-        "answer": "ばかりでなく",
-        "acceptedAnswers": ["ばかりでなく", "だけでなく"],
-        "choices": ["ばかりでなく", "おかげで", "くせに", "わりに"]
+        "acceptedAnswers": [
+          "最中に",
+          "さいちゅうに"
+        ],
+        "choices": [
+          "最中に",
+          "たびに",
+          "かわりに",
+          "せいで"
+        ]
       }
     },
     {
@@ -122,8 +68,15 @@
         "sentenceAfter": "。",
         "en": "I was actually nervous, but I pretended to be calm in front of everyone.",
         "answer": "ふりをした",
-        "acceptedAnswers": ["ふりをした"],
-        "choices": ["ふりをした", "ことにした", "わけにした", "とおりにした"]
+        "acceptedAnswers": [
+          "ふりをした"
+        ],
+        "choices": [
+          "ふりをした",
+          "ことにした",
+          "わけにした",
+          "とおりにした"
+        ]
       }
     },
     {
@@ -153,8 +106,16 @@
         "sentenceAfter": "に設計されている。",
         "en": "This apartment building is designed for people living alone.",
         "answer": "向け",
-        "acceptedAnswers": ["向け", "むけ"],
-        "choices": ["向け", "だらけ", "気味", "がち"]
+        "acceptedAnswers": [
+          "向け",
+          "むけ"
+        ],
+        "choices": [
+          "向け",
+          "だらけ",
+          "気味",
+          "がち"
+        ]
       }
     },
     {
@@ -184,8 +145,16 @@
         "sentenceAfter": "だと思う。",
         "en": "Since the kanji aren't too hard, I think this novel is well-suited for middle schoolers.",
         "answer": "向き",
-        "acceptedAnswers": ["向き", "むき"],
-        "choices": ["向き", "かけ", "きり", "っぱなし"]
+        "acceptedAnswers": [
+          "向き",
+          "むき"
+        ],
+        "choices": [
+          "向き",
+          "かけ",
+          "きり",
+          "っぱなし"
+        ]
       }
     },
     {
@@ -215,8 +184,15 @@
         "sentenceAfter": "だ。",
         "en": "Because I hadn't cleaned for a long time, the room is covered in dust.",
         "answer": "だらけ",
-        "acceptedAnswers": ["だらけ"],
-        "choices": ["だらけ", "ばかり", "向け", "おき"]
+        "acceptedAnswers": [
+          "だらけ"
+        ],
+        "choices": [
+          "だらけ",
+          "ばかり",
+          "向け",
+          "おき"
+        ]
       }
     },
     {
@@ -246,8 +222,16 @@
         "sentenceAfter": "なので、急ぎましょう。",
         "en": "The train is running a bit behind schedule, so let's hurry.",
         "answer": "気味",
-        "acceptedAnswers": ["気味", "ぎみ"],
-        "choices": ["気味", "だらけ", "っぽい", "きり"]
+        "acceptedAnswers": [
+          "気味",
+          "ぎみ"
+        ],
+        "choices": [
+          "気味",
+          "だらけ",
+          "っぽい",
+          "きり"
+        ]
       }
     },
     {
@@ -277,8 +261,15 @@
         "sentenceAfter": "、お店のものみたいに美味しくできた。",
         "en": "For a cake I made for the first time, it turned out as delicious as a store-bought one.",
         "answer": "にしては",
-        "acceptedAnswers": ["にしては"],
-        "choices": ["にしては", "にとって", "について", "によって"]
+        "acceptedAnswers": [
+          "にしては"
+        ],
+        "choices": [
+          "にしては",
+          "にとって",
+          "について",
+          "によって"
+        ]
       }
     },
     {
@@ -308,8 +299,93 @@
         "sentenceAfter": "、落とし物はすでに届いていると言われた。",
         "en": "When I asked the station attendant, I was told the lost item had already been turned in.",
         "answer": "ところ",
-        "acceptedAnswers": ["ところ"],
-        "choices": ["ところ", "くせに", "わりに", "うちに"]
+        "acceptedAnswers": [
+          "ところ"
+        ],
+        "choices": [
+          "ところ",
+          "くせに",
+          "わりに",
+          "うちに"
+        ]
+      }
+    },
+    {
+      "id": "g-n2-36",
+      "jlpt": 3,
+      "order": 51,
+      "pattern": "～ことになっている (sudah menjadi aturan / jadwal)",
+      "reading": "～ことになっている",
+      "meaning": "it is scheduled/decided that ...; it is the rule that ...",
+      "structure": "Verb (Dictionary / ない-form) + ことになっている",
+      "explanation": "Describes an established rule, official schedule, or customary expectation decided by an organization or system rather than the speaker's personal whim.",
+      "confusableWith": "Compare with ～ことにしている (a personal habit or rule you set for yourself).",
+      "examples": [
+        {
+          "jp": "この施設では、室内で飲食してはいけないことになっている。",
+          "reading": "このしせつでは、しつないでいんしょくしてはいけないことになっている。",
+          "en": "At this facility, it is the rule that eating and drinking indoors is not allowed."
+        },
+        {
+          "jp": "来月から大阪支店へ転勤することになっています。",
+          "reading": "らいげつからおおさかしてんへてんきんすることになっています。",
+          "en": "It is scheduled that I will transfer to the Osaka branch starting next month."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "図書館の本は二週間以内に返す",
+        "sentenceAfter": "。",
+        "en": "Library books are supposed to be returned within two weeks.",
+        "answer": "ことになっている",
+        "acceptedAnswers": [
+          "ことになっている",
+          "ことになっています"
+        ],
+        "choices": [
+          "ことになっている",
+          "ことにしている",
+          "わけにはいかない",
+          "にすぎない"
+        ]
+      }
+    },
+    {
+      "id": "g-n2-38",
+      "jlpt": 3,
+      "order": 52,
+      "pattern": "～に決まっている (pasti / sudah jelas)",
+      "reading": "～にきまっている",
+      "meaning": "must surely be ...; is bound to be ... (strong subjective conviction)",
+      "structure": "Verb (Plain) / い-Adj / な-Adj stem / Noun + に決まっている",
+      "explanation": "Expresses the speaker's strong, often somewhat subjective or emotional certainty that something can only turn out one way.",
+      "confusableWith": "More emphatic and subjective than ～に違いない; attach directly to nouns and な-adjective stems without だ.",
+      "examples": [
+        {
+          "jp": "あんなに準備したのだから、発表は成功するに決まっている。",
+          "reading": "あんなにじゅんびしたのだから、はっぴょうはせいこうするにきまっている。",
+          "en": "Since we prepared so thoroughly, the presentation is bound to succeed."
+        },
+        {
+          "jp": "夜中にそんなに食べたら、太るに決まっているよ。",
+          "reading": "よなかにそんなにたべたら、ふとるにきまっているよ。",
+          "en": "If you eat that much in the middle of the night, of course you'll gain weight!"
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "説明書も読まずに組み立てたら、間違える",
+        "sentenceAfter": "。",
+        "en": "If you assemble it without even reading the manual, you're bound to make a mistake.",
+        "answer": "に決まっている",
+        "acceptedAnswers": [
+          "に決まっている",
+          "にきまっている"
+        ],
+        "choices": [
+          "に決まっている",
+          "にすぎない",
+          "かねる",
+          "にあたらない"
+        ]
       }
     }
   ]

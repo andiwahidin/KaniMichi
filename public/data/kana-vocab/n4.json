@@ -3,9 +3,140 @@
   "pack": "n4",
   "items": [
     {
-      "id": "kv-n4-01",
+      "id": "kv-n5-47",
       "jlpt": 4,
       "order": 1,
+      "word": "きらきら",
+      "reading": "きらきら",
+      "category": "onomatopoeia",
+      "partOfSpeech": "Onomatopoeia (Adverb / する-verb)",
+      "primaryMeaning": "sparkling; glittering; twinkling",
+      "acceptedMeanings": [
+        "sparkling",
+        "glittering",
+        "twinkling",
+        "shining"
+      ],
+      "usageNote": "Describes stars, sunlit water, jewelry, or excited eyes sparkling brightly.",
+      "example": {
+        "jp": "夜空の星がきらきら光っています。",
+        "reading": "よぞらのほしがきらきらひかっています。",
+        "en": "The stars in the night sky are twinkling brightly."
+      },
+      "quiz": {
+        "sentenceBefore": "太陽の光で海が",
+        "sentenceAfter": "輝いています。",
+        "en": "The sea is sparkling brilliantly in the sunlight.",
+        "choices": [
+          "きらきら",
+          "ふわふわ",
+          "ゆっくり",
+          "びっくり"
+        ]
+      }
+    },
+    {
+      "id": "kv-n5-48",
+      "jlpt": 4,
+      "order": 2,
+      "word": "ぽかぽか",
+      "reading": "ぽかぽか",
+      "category": "onomatopoeia",
+      "partOfSpeech": "Onomatopoeia (Adverb / する-verb)",
+      "primaryMeaning": "pleasantly warm; toasty",
+      "acceptedMeanings": [
+        "pleasantly warm",
+        "toasty",
+        "warm and cozy"
+      ],
+      "usageNote": "Describes gentle spring sunshine, a warm bath, or a cozy room.",
+      "example": {
+        "jp": "春の天気はぽかぽかして気持ちがいいです。",
+        "reading": "はるのてんきはぽかぽかしてきもちがいいです。",
+        "en": "Spring weather is pleasantly warm and feels great."
+      },
+      "quiz": {
+        "sentenceBefore": "温かいスープを飲んで、体が",
+        "sentenceAfter": "になりました。",
+        "en": "After drinking hot soup, my body became pleasantly warm.",
+        "choices": [
+          "ぽかぽか",
+          "ぴったり",
+          "はっきり",
+          "しっかり"
+        ]
+      }
+    },
+    {
+      "id": "kv-n5-57",
+      "jlpt": 4,
+      "order": 3,
+      "word": "さらさら",
+      "reading": "さらさら",
+      "category": "onomatopoeia",
+      "partOfSpeech": "Onomatopoeia (Adverb / する-verb)",
+      "primaryMeaning": "smooth; silky; flowing lightly (water, sand, hair)",
+      "acceptedMeanings": [
+        "smooth",
+        "silky",
+        "flowing lightly",
+        "dry and smooth"
+      ],
+      "usageNote": "Describes smooth hair, dry powdery snow/sand, a gently babbling stream, or writing/reading effortlessly.",
+      "example": {
+        "jp": "川の水がさらさら流れています。",
+        "reading": "かわのみずがさらさらながれています。",
+        "en": "The river water is flowing smoothly and lightly."
+      },
+      "quiz": {
+        "sentenceBefore": "シャンプーを変えたら、髪が",
+        "sentenceAfter": "になりました。",
+        "en": "After changing shampoos, my hair became silky smooth.",
+        "choices": [
+          "さらさら",
+          "ぽかぽか",
+          "きらきら",
+          "びっくり"
+        ]
+      }
+    },
+    {
+      "id": "kv-n5-58",
+      "jlpt": 4,
+      "order": 4,
+      "word": "ごろごろ",
+      "reading": "ごろごろ",
+      "category": "onomatopoeia",
+      "partOfSpeech": "Onomatopoeia (Adverb / する-verb)",
+      "primaryMeaning": "lounging around idly; rolling; rumbling (thunder)",
+      "acceptedMeanings": [
+        "lounging around",
+        "lazing around",
+        "rolling",
+        "rumbling"
+      ],
+      "usageNote": "In everyday JLPT N5 conversations, 家でごろごろする means 'relaxing/lounging lazily at home on a day off'.",
+      "example": {
+        "jp": "休みの日はどこにも行かず、家でごろごろしました。",
+        "reading": "やすみのひはどこにもいかず、いえでごろごろしました。",
+        "en": "On my day off I didn't go anywhere and lounged around at home."
+      },
+      "quiz": {
+        "sentenceBefore": "雨の日曜日は、ソファで一日中",
+        "sentenceAfter": "していました。",
+        "en": "On a rainy Sunday, I lounged around on the sofa all day.",
+        "choices": [
+          "ごろごろ",
+          "はっきり",
+          "ぴったり",
+          "しっかり"
+        ]
+      }
+    },
+    {
+      "id": "kv-n4-01",
+      "jlpt": 4,
+      "order": 5,
       "word": "きっと",
       "reading": "きっと",
       "category": "adverb",
@@ -39,7 +170,7 @@
     {
       "id": "kv-n4-02",
       "jlpt": 4,
-      "order": 2,
+      "order": 6,
       "word": "ぜひ",
       "reading": "ぜひ",
       "category": "adverb",
@@ -73,7 +204,7 @@
     {
       "id": "kv-n4-03",
       "jlpt": 4,
-      "order": 3,
+      "order": 7,
       "word": "ほとんど",
       "reading": "ほとんど",
       "category": "adverb",
@@ -107,7 +238,7 @@
     {
       "id": "kv-n4-04",
       "jlpt": 4,
-      "order": 4,
+      "order": 8,
       "word": "すっかり",
       "reading": "すっかり",
       "category": "adverb",
@@ -141,7 +272,7 @@
     {
       "id": "kv-n4-05",
       "jlpt": 4,
-      "order": 5,
+      "order": 9,
       "word": "そろそろ",
       "reading": "そろそろ",
       "category": "adverb",
@@ -175,7 +306,7 @@
     {
       "id": "kv-n4-06",
       "jlpt": 4,
-      "order": 6,
+      "order": 10,
       "word": "ようやく",
       "reading": "ようやく",
       "category": "adverb",
@@ -208,7 +339,7 @@
     {
       "id": "kv-n4-07",
       "jlpt": 4,
-      "order": 7,
+      "order": 11,
       "word": "たまに",
       "reading": "たまに",
       "category": "adverb",
@@ -242,7 +373,7 @@
     {
       "id": "kv-n4-08",
       "jlpt": 4,
-      "order": 8,
+      "order": 12,
       "word": "やっぱり",
       "reading": "やっぱり",
       "category": "adverb",
@@ -276,7 +407,7 @@
     {
       "id": "kv-n4-09",
       "jlpt": 4,
-      "order": 9,
+      "order": 13,
       "word": "なるべく",
       "reading": "なるべく",
       "category": "adverb",
@@ -307,42 +438,9 @@
       }
     },
     {
-      "id": "kv-n4-10",
-      "jlpt": 4,
-      "order": 10,
-      "word": "めったに",
-      "reading": "めったに",
-      "category": "adverb",
-      "partOfSpeech": "Adverb",
-      "primaryMeaning": "rarely; seldom",
-      "acceptedMeanings": [
-        "rarely; seldom",
-        "rarely",
-        "seldom",
-        "hardly ever"
-      ],
-      "usageNote": "JLPT grammar rule: MUST pair with a NEGATIVE verb (めったに～ない).",
-      "example": {
-        "jp": "この辺りでは雪はめったに降りません。",
-        "reading": "このあたりではゆきはめったにふりません。",
-        "en": "It rarely snows around this area."
-      },
-      "quiz": {
-        "sentenceBefore": "彼は真面目なので、授業を",
-        "sentenceAfter": "休みません。",
-        "en": "Because he is earnest, he rarely misses class.",
-        "choices": [
-          "きっと",
-          "すっかり",
-          "めったに",
-          "ぜひ"
-        ]
-      }
-    },
-    {
       "id": "kv-n4-11",
       "jlpt": 4,
-      "order": 11,
+      "order": 14,
       "word": "ところで",
       "reading": "ところで",
       "category": "connector",
@@ -373,7 +471,7 @@
     {
       "id": "kv-n4-12",
       "jlpt": 4,
-      "order": 12,
+      "order": 15,
       "word": "それで",
       "reading": "それで",
       "category": "connector",
@@ -407,7 +505,7 @@
     {
       "id": "kv-n4-13",
       "jlpt": 4,
-      "order": 13,
+      "order": 16,
       "word": "それに",
       "reading": "それに",
       "category": "connector",
@@ -439,42 +537,9 @@
       }
     },
     {
-      "id": "kv-n4-14",
-      "jlpt": 4,
-      "order": 14,
-      "word": "それでは",
-      "reading": "それでは",
-      "category": "connector",
-      "partOfSpeech": "Conjunction",
-      "primaryMeaning": "well then; in that case",
-      "acceptedMeanings": [
-        "well then; in that case",
-        "well then",
-        "in that case",
-        "then"
-      ],
-      "usageNote": "Used to conclude a discussion, transition to the next step, or politely wrap up a meeting (casual: じゃあ).",
-      "example": {
-        "jp": "準備ができましたね。それでは、会議を始めましょう。",
-        "reading": "じゅんびができましたね。それでは、かいぎをはじめましょう。",
-        "en": "Everyone is ready. Well then, let's start the meeting."
-      },
-      "quiz": {
-        "sentenceBefore": "時間になりました。",
-        "sentenceAfter": "、今日の授業を終わります。",
-        "en": "Time is up. Well then, let's conclude today's class.",
-        "choices": [
-          "ところで",
-          "ところが",
-          "それでは",
-          "それに"
-        ]
-      }
-    },
-    {
       "id": "kv-n4-15",
       "jlpt": 4,
-      "order": 15,
+      "order": 17,
       "word": "たとえば",
       "reading": "たとえば",
       "category": "connector",
@@ -507,7 +572,7 @@
     {
       "id": "kv-n4-16",
       "jlpt": 4,
-      "order": 16,
+      "order": 18,
       "word": "わくわく",
       "reading": "わくわく",
       "category": "onomatopoeia",
@@ -541,7 +606,7 @@
     {
       "id": "kv-n4-17",
       "jlpt": 4,
-      "order": 17,
+      "order": 19,
       "word": "どきどき",
       "reading": "どきどき",
       "category": "onomatopoeia",
@@ -575,7 +640,7 @@
     {
       "id": "kv-n4-18",
       "jlpt": 4,
-      "order": 18,
+      "order": 20,
       "word": "いらいら",
       "reading": "いらいら",
       "category": "onomatopoeia",
@@ -609,7 +674,7 @@
     {
       "id": "kv-n4-19",
       "jlpt": 4,
-      "order": 19,
+      "order": 21,
       "word": "ぐっすり",
       "reading": "ぐっすり",
       "category": "onomatopoeia",
@@ -642,7 +707,7 @@
     {
       "id": "kv-n4-20",
       "jlpt": 4,
-      "order": 20,
+      "order": 22,
       "word": "うっかり",
       "reading": "うっかり",
       "category": "onomatopoeia",
@@ -676,7 +741,7 @@
     {
       "id": "kv-n4-21",
       "jlpt": 4,
-      "order": 21,
+      "order": 23,
       "word": "にこにこ",
       "reading": "にこにこ",
       "category": "onomatopoeia",
@@ -710,7 +775,7 @@
     {
       "id": "kv-n4-22",
       "jlpt": 4,
-      "order": 22,
+      "order": 24,
       "word": "ぴかぴか",
       "reading": "ぴかぴか",
       "category": "onomatopoeia",
@@ -744,7 +809,7 @@
     {
       "id": "kv-n4-23",
       "jlpt": 4,
-      "order": 23,
+      "order": 25,
       "word": "マンション",
       "reading": "まんしょん",
       "category": "katakana",
@@ -778,7 +843,7 @@
     {
       "id": "kv-n4-24",
       "jlpt": 4,
-      "order": 24,
+      "order": 26,
       "word": "コンセント",
       "reading": "こんせんと",
       "category": "katakana",
@@ -812,7 +877,7 @@
     {
       "id": "kv-n4-25",
       "jlpt": 4,
-      "order": 25,
+      "order": 27,
       "word": "アンケート",
       "reading": "あんけーと",
       "category": "katakana",
@@ -845,7 +910,7 @@
     {
       "id": "kv-n4-26",
       "jlpt": 4,
-      "order": 26,
+      "order": 28,
       "word": "スケジュール",
       "reading": "すけじゅーる",
       "category": "katakana",
@@ -878,7 +943,7 @@
     {
       "id": "kv-n4-27",
       "jlpt": 4,
-      "order": 27,
+      "order": 29,
       "word": "ボランティア",
       "reading": "ぼらんてぃあ",
       "category": "katakana",
@@ -910,7 +975,7 @@
     {
       "id": "kv-n4-28",
       "jlpt": 4,
-      "order": 28,
+      "order": 30,
       "word": "サラリーマン",
       "reading": "さらりーまん",
       "category": "katakana",
@@ -937,73 +1002,6 @@
           "ボランティア",
           "アルバイト",
           "マンション"
-        ]
-      }
-    },
-    {
-      "id": "kv-n4-29",
-      "jlpt": 4,
-      "order": 29,
-      "word": "ビニール",
-      "reading": "びにーる",
-      "category": "katakana",
-      "partOfSpeech": "Noun",
-      "primaryMeaning": "plastic; vinyl (e.g., plastic bag)",
-      "acceptedMeanings": [
-        "plastic; vinyl (e.g., plastic bag)",
-        "plastic",
-        "vinyl",
-        "plastic bag"
-      ],
-      "usageNote": "In Japan, ビニール袋 means an everyday plastic shopping bag (not vinyl records).",
-      "example": {
-        "jp": "スーパーでビニール袋をもらいますか。",
-        "reading": "すーぱーでびにーるぶくろをもらいますか。",
-        "en": "Would you like a plastic bag at the supermarket?"
-      },
-      "quiz": {
-        "sentenceBefore": "濡れた傘を",
-        "sentenceAfter": "袋に入れてから店に入った。",
-        "en": "I put my wet umbrella into a plastic bag before entering the shop.",
-        "choices": [
-          "コンセント",
-          "アンケート",
-          "マンション",
-          "ビニール"
-        ]
-      }
-    },
-    {
-      "id": "kv-n4-30",
-      "jlpt": 4,
-      "order": 30,
-      "word": "レポート",
-      "reading": "れぽーと",
-      "category": "katakana",
-      "partOfSpeech": "Noun",
-      "primaryMeaning": "report; term paper",
-      "acceptedMeanings": [
-        "report; term paper",
-        "report",
-        "paper",
-        "essay",
-        "term paper"
-      ],
-      "usageNote": "Used heavily in university contexts (term paper / assignment) as well as business.",
-      "example": {
-        "jp": "金曜日までに歴史のレポートを出さなければなりません。",
-        "reading": "きんようびまでにれきしのれぽーとをださなければなりません。",
-        "en": "I have to submit my history term paper by Friday."
-      },
-      "quiz": {
-        "sentenceBefore": "図書館で資料を集めて、",
-        "sentenceAfter": "を書き上げた。",
-        "en": "I gathered materials at the library and finished writing my report.",
-        "choices": [
-          "ボランティア",
-          "コンセント",
-          "レポート",
-          "スケジュール"
         ]
       }
     }

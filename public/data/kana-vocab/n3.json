@@ -3,9 +3,74 @@
   "pack": "n3",
   "items": [
     {
-      "id": "kv-n3-01",
+      "id": "kv-n4-10",
       "jlpt": 3,
       "order": 1,
+      "word": "めったに",
+      "reading": "めったに",
+      "category": "adverb",
+      "partOfSpeech": "Adverb",
+      "primaryMeaning": "rarely; seldom",
+      "acceptedMeanings": [
+        "rarely; seldom",
+        "rarely",
+        "seldom",
+        "hardly ever"
+      ],
+      "usageNote": "JLPT grammar rule: MUST pair with a NEGATIVE verb (めったに～ない).",
+      "example": {
+        "jp": "この辺りでは雪はめったに降りません。",
+        "reading": "このあたりではゆきはめったにふりません。",
+        "en": "It rarely snows around this area."
+      },
+      "quiz": {
+        "sentenceBefore": "彼は真面目なので、授業を",
+        "sentenceAfter": "休みません。",
+        "en": "Because he is earnest, he rarely misses class.",
+        "choices": [
+          "きっと",
+          "すっかり",
+          "めったに",
+          "ぜひ"
+        ]
+      }
+    },
+    {
+      "id": "kv-n4-35",
+      "jlpt": 3,
+      "order": 2,
+      "word": "いよいよ",
+      "reading": "いよいよ",
+      "category": "adverb",
+      "partOfSpeech": "Adverb",
+      "primaryMeaning": "at last; finally (long-awaited moment)",
+      "acceptedMeanings": [
+        "at last",
+        "finally",
+        "more and more"
+      ],
+      "usageNote": "Builds anticipation right as a long-awaited event is about to begin (e.g. exam day, departure).",
+      "example": {
+        "jp": "いよいよ来週から日本留学が始まります。",
+        "reading": "いよいよらいしゅうからにほんりゅうがくがはじまります。",
+        "en": "My study abroad in Japan is finally starting next week."
+      },
+      "quiz": {
+        "sentenceBefore": "三か月準備してきた文化祭が、",
+        "sentenceAfter": "明日始まります。",
+        "en": "The school festival we prepared for three months is finally starting tomorrow.",
+        "choices": [
+          "いよいよ",
+          "たまに",
+          "やっぱり",
+          "ほとんど"
+        ]
+      }
+    },
+    {
+      "id": "kv-n3-01",
+      "jlpt": 3,
+      "order": 3,
       "word": "せっかく",
       "reading": "せっかく",
       "category": "adverb",
@@ -39,7 +104,7 @@
     {
       "id": "kv-n3-02",
       "jlpt": 3,
-      "order": 2,
+      "order": 4,
       "word": "わざわざ",
       "reading": "わざわざ",
       "category": "adverb",
@@ -73,7 +138,7 @@
     {
       "id": "kv-n3-03",
       "jlpt": 3,
-      "order": 3,
+      "order": 5,
       "word": "さすがに",
       "reading": "さすがに",
       "category": "adverb",
@@ -107,7 +172,7 @@
     {
       "id": "kv-n3-04",
       "jlpt": 3,
-      "order": 4,
+      "order": 6,
       "word": "まさか",
       "reading": "まさか",
       "category": "adverb",
@@ -141,7 +206,7 @@
     {
       "id": "kv-n3-05",
       "jlpt": 3,
-      "order": 5,
+      "order": 7,
       "word": "つい",
       "reading": "つい",
       "category": "adverb",
@@ -175,7 +240,7 @@
     {
       "id": "kv-n3-06",
       "jlpt": 3,
-      "order": 6,
+      "order": 8,
       "word": "ついでに",
       "reading": "ついでに",
       "category": "adverb",
@@ -209,7 +274,7 @@
     {
       "id": "kv-n3-07",
       "jlpt": 3,
-      "order": 7,
+      "order": 9,
       "word": "どうしても",
       "reading": "どうしても",
       "category": "adverb",
@@ -243,7 +308,7 @@
     {
       "id": "kv-n3-08",
       "jlpt": 3,
-      "order": 8,
+      "order": 10,
       "word": "たまたま",
       "reading": "たまたま",
       "category": "adverb",
@@ -277,7 +342,7 @@
     {
       "id": "kv-n3-09",
       "jlpt": 3,
-      "order": 9,
+      "order": 11,
       "word": "いきなり",
       "reading": "いきなり",
       "category": "adverb",
@@ -311,7 +376,7 @@
     {
       "id": "kv-n3-10",
       "jlpt": 3,
-      "order": 10,
+      "order": 12,
       "word": "わざと",
       "reading": "わざと",
       "category": "adverb",
@@ -344,7 +409,7 @@
     {
       "id": "kv-n3-11",
       "jlpt": 3,
-      "order": 11,
+      "order": 13,
       "word": "ところが",
       "reading": "ところが",
       "category": "connector",
@@ -378,7 +443,7 @@
     {
       "id": "kv-n3-12",
       "jlpt": 3,
-      "order": 12,
+      "order": 14,
       "word": "しかも",
       "reading": "しかも",
       "category": "connector",
@@ -412,7 +477,7 @@
     {
       "id": "kv-n3-13",
       "jlpt": 3,
-      "order": 13,
+      "order": 15,
       "word": "ただし",
       "reading": "ただし",
       "category": "connector",
@@ -446,7 +511,7 @@
     {
       "id": "kv-n3-14",
       "jlpt": 3,
-      "order": 14,
+      "order": 16,
       "word": "つまり",
       "reading": "つまり",
       "category": "connector",
@@ -480,7 +545,7 @@
     {
       "id": "kv-n3-15",
       "jlpt": 3,
-      "order": 15,
+      "order": 17,
       "word": "したがって",
       "reading": "したがって",
       "category": "connector",
@@ -514,7 +579,7 @@
     {
       "id": "kv-n3-16",
       "jlpt": 3,
-      "order": 16,
+      "order": 18,
       "word": "ぎりぎり",
       "reading": "ぎりぎり",
       "category": "onomatopoeia",
@@ -548,7 +613,7 @@
     {
       "id": "kv-n3-17",
       "jlpt": 3,
-      "order": 17,
+      "order": 19,
       "word": "のんびり",
       "reading": "のんびり",
       "category": "onomatopoeia",
@@ -582,7 +647,7 @@
     {
       "id": "kv-n3-18",
       "jlpt": 3,
-      "order": 18,
+      "order": 20,
       "word": "こっそり",
       "reading": "こっそり",
       "category": "onomatopoeia",
@@ -616,7 +681,7 @@
     {
       "id": "kv-n3-19",
       "jlpt": 3,
-      "order": 19,
+      "order": 21,
       "word": "がっかり",
       "reading": "がっかり",
       "category": "onomatopoeia",
@@ -650,7 +715,7 @@
     {
       "id": "kv-n3-20",
       "jlpt": 3,
-      "order": 20,
+      "order": 22,
       "word": "すっきり",
       "reading": "すっきり",
       "category": "onomatopoeia",
@@ -684,7 +749,7 @@
     {
       "id": "kv-n3-21",
       "jlpt": 3,
-      "order": 21,
+      "order": 23,
       "word": "ほっと",
       "reading": "ほっと",
       "category": "onomatopoeia",
@@ -717,7 +782,7 @@
     {
       "id": "kv-n3-22",
       "jlpt": 3,
-      "order": 22,
+      "order": 24,
       "word": "びっしょり",
       "reading": "びっしょり",
       "category": "onomatopoeia",
@@ -751,7 +816,7 @@
     {
       "id": "kv-n3-23",
       "jlpt": 3,
-      "order": 23,
+      "order": 25,
       "word": "すらすら",
       "reading": "すらすら",
       "category": "onomatopoeia",
@@ -784,7 +849,7 @@
     {
       "id": "kv-n3-24",
       "jlpt": 3,
-      "order": 24,
+      "order": 26,
       "word": "クレーム",
       "reading": "くれーむ",
       "category": "katakana",
@@ -815,7 +880,7 @@
     {
       "id": "kv-n3-25",
       "jlpt": 3,
-      "order": 25,
+      "order": 27,
       "word": "メリット",
       "reading": "めりっと",
       "category": "katakana",
@@ -849,7 +914,7 @@
     {
       "id": "kv-n3-26",
       "jlpt": 3,
-      "order": 26,
+      "order": 28,
       "word": "コスト",
       "reading": "こすと",
       "category": "katakana",
@@ -882,7 +947,7 @@
     {
       "id": "kv-n3-27",
       "jlpt": 3,
-      "order": 27,
+      "order": 29,
       "word": "トラブル",
       "reading": "とらぶる",
       "category": "katakana",
@@ -916,7 +981,7 @@
     {
       "id": "kv-n3-28",
       "jlpt": 3,
-      "order": 28,
+      "order": 30,
       "word": "マナー",
       "reading": "まなー",
       "category": "katakana",
@@ -943,72 +1008,6 @@
           "コスト",
           "トラブル",
           "ストレス"
-        ]
-      }
-    },
-    {
-      "id": "kv-n3-29",
-      "jlpt": 3,
-      "order": 29,
-      "word": "バランス",
-      "reading": "ばらんす",
-      "category": "katakana",
-      "partOfSpeech": "Noun",
-      "primaryMeaning": "balance; equilibrium",
-      "acceptedMeanings": [
-        "balance; equilibrium",
-        "balance",
-        "equilibrium",
-        "proportion"
-      ],
-      "usageNote": "Appears constantly in health (栄養バランス = nutritional balance) and work-life passages.",
-      "example": {
-        "jp": "仕事とプライベートのバランスを保つのは難しい。",
-        "reading": "しごととぷらいべーとのばらんすをたもつのはむずかしい。",
-        "en": "Maintaining a balance between work and private life is difficult."
-      },
-      "quiz": {
-        "sentenceBefore": "健康のため、栄養の",
-        "sentenceAfter": "が取れた食事を心がけている。",
-        "en": "For my health, I try to eat well-balanced meals.",
-        "choices": [
-          "コスト",
-          "クレーム",
-          "トラブル",
-          "バランス"
-        ]
-      }
-    },
-    {
-      "id": "kv-n3-30",
-      "jlpt": 3,
-      "order": 30,
-      "word": "ストレス",
-      "reading": "すとれす",
-      "category": "katakana",
-      "partOfSpeech": "Noun",
-      "primaryMeaning": "stress; mental strain",
-      "acceptedMeanings": [
-        "stress; mental strain",
-        "stress",
-        "strain",
-        "pressure"
-      ],
-      "usageNote": "Common collocations: ストレスがたまる (stress builds up), ストレスを発散する (relieve stress).",
-      "example": {
-        "jp": "週末に運動して、仕事のストレスを発散している。",
-        "reading": "しゅうまつにうんどうして、しごとのすとれすをはっさんしている。",
-        "en": "I exercise on weekends to relieve work stress."
-      },
-      "quiz": {
-        "sentenceBefore": "睡眠不足が続くと、",
-        "sentenceAfter": "がたまりやすくなる。",
-        "en": "When lack of sleep continues, stress tends to build up easily.",
-        "choices": [
-          "メリット",
-          "マナー",
-          "ストレス",
-          "バランス"
         ]
       }
     }

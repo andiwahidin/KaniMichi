@@ -3,9 +3,87 @@
   "pack": "n2",
   "items": [
     {
-      "id": "g-n2-01",
+      "id": "g-n3-39",
       "jlpt": 2,
       "order": 1,
+      "pattern": "～ずにはいられない (tidak tahan untuk tidak...)",
+      "reading": "～ずにはいられない",
+      "meaning": "cannot help doing ...; cannot resist ...",
+      "structure": "Verb (ない-stem) + ずにはいられない (する → せずにはいられない)",
+      "explanation": "Expresses an uncontrollable emotional impulse or natural reaction where the speaker simply cannot stop themselves from doing something.",
+      "confusableWith": "Remember the irregular verb する becomes せずにはいられない (not しずにはいられない).",
+      "examples": [
+        {
+          "jp": "その映画を見て、泣かずにはいられなかった。",
+          "reading": "そのえいがをみて、なかずにはいられなかった。",
+          "en": "Watching that movie, I couldn't help crying."
+        },
+        {
+          "jp": "彼の冗談がおもしろすぎて、笑わずにはいられない。",
+          "reading": "かれのじょうだんがおもしろすぎて、わらわずにはいられない。",
+          "en": "His joke is so funny that I can't help laughing."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "困っている人を見たら、助け",
+        "sentenceAfter": "。",
+        "en": "Whenever I see someone in trouble, I can't help helping them.",
+        "answer": "ずにはいられない",
+        "acceptedAnswers": [
+          "ずにはいられない",
+          "ないではいられない"
+        ],
+        "choices": [
+          "ずにはいられない",
+          "わけにはいかない",
+          "とは限らない",
+          "べきではない"
+        ]
+      }
+    },
+    {
+      "id": "g-n3-43",
+      "jlpt": 2,
+      "order": 2,
+      "pattern": "～ばかりでなく",
+      "reading": "～ばかりでなく",
+      "meaning": "not only ..., but also ...",
+      "structure": "Plain form / Noun (+ ばかりでなく) ～ も",
+      "explanation": "Adds a second, often more impressive or significant point on top of the first. Usually pairs with も in the following clause.",
+      "confusableWith": "Slightly more formal than だけでなく; interchangeable in most written N3 contexts.",
+      "examples": [
+        {
+          "jp": "彼女は英語ばかりでなく、フランス語も話せる。",
+          "reading": "かのじょはえいごばかりでなく、ふらんすごもはなせる。",
+          "en": "She can speak not only English, but also French."
+        },
+        {
+          "jp": "このアプリは便利なばかりでなく、デザインも美しい。",
+          "reading": "このあぷりはべんりなばかりでなく、でざいんもうつくしい。",
+          "en": "This app is not only convenient, but its design is also beautiful."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "この旅館は料理がおいしい",
+        "sentenceAfter": "、スタッフの対応も素晴らしい。",
+        "en": "At this inn, not only is the food delicious, the staff service is also wonderful.",
+        "answer": "ばかりでなく",
+        "acceptedAnswers": [
+          "ばかりでなく",
+          "だけでなく"
+        ],
+        "choices": [
+          "ばかりでなく",
+          "おかげで",
+          "くせに",
+          "わりに"
+        ]
+      }
+    },
+    {
+      "id": "g-n2-01",
+      "jlpt": 2,
+      "order": 3,
       "pattern": "～わけにはいかない",
       "reading": "～わけにはいかない",
       "meaning": "cannot afford to ~; cannot possibly ~ (due to social/moral reasons)",
@@ -44,7 +122,7 @@
     {
       "id": "g-n2-02",
       "jlpt": 2,
-      "order": 2,
+      "order": 4,
       "pattern": "～ざるを得ない",
       "reading": "～ざるをえない",
       "meaning": "have no choice but to ~; cannot help but ~",
@@ -85,7 +163,7 @@
     {
       "id": "g-n2-03",
       "jlpt": 2,
-      "order": 3,
+      "order": 5,
       "pattern": "～かねない",
       "reading": "～かねない",
       "meaning": "might ~; there is a risk of ~ (undesirable outcome)",
@@ -124,7 +202,7 @@
     {
       "id": "g-n2-04",
       "jlpt": 2,
-      "order": 4,
+      "order": 6,
       "pattern": "～かねる",
       "reading": "～かねる",
       "meaning": "cannot easily ~; hesitate to ~ (polite refusal / difficulty)",
@@ -163,7 +241,7 @@
     {
       "id": "g-n2-05",
       "jlpt": 2,
-      "order": 5,
+      "order": 7,
       "pattern": "～にすぎない",
       "reading": "～にすぎない",
       "meaning": "is nothing more than ~; is merely ~",
@@ -204,7 +282,7 @@
     {
       "id": "g-n2-06",
       "jlpt": 2,
-      "order": 6,
+      "order": 8,
       "pattern": "～にほかならない",
       "reading": "～にほかならない",
       "meaning": "is none other than ~; is precisely because of ~",
@@ -243,7 +321,7 @@
     {
       "id": "g-n2-07",
       "jlpt": 2,
-      "order": 7,
+      "order": 9,
       "pattern": "～にあたって",
       "reading": "～にあたって",
       "meaning": "on the occasion of ~; when embarking on ~",
@@ -283,7 +361,7 @@
     {
       "id": "g-n2-08",
       "jlpt": 2,
-      "order": 8,
+      "order": 10,
       "pattern": "～にわたって",
       "reading": "～にわたって",
       "meaning": "over / throughout / spanning (time, distance, or fields)",
@@ -322,7 +400,7 @@
     {
       "id": "g-n2-09",
       "jlpt": 2,
-      "order": 9,
+      "order": 11,
       "pattern": "～をめぐって",
       "reading": "～をめぐって",
       "meaning": "concerning ~; surrounding ~ (dispute, debate, or competition)",
@@ -361,7 +439,7 @@
     {
       "id": "g-n2-10",
       "jlpt": 2,
-      "order": 10,
+      "order": 12,
       "pattern": "～にもかかわらず",
       "reading": "～にもかかわらず",
       "meaning": "in spite of ~; despite ~ (formal)",
@@ -400,7 +478,7 @@
     {
       "id": "g-n2-11",
       "jlpt": 2,
-      "order": 11,
+      "order": 13,
       "pattern": "～にかかわらず",
       "reading": "～にかかわらず",
       "meaning": "regardless of ~; irrespective of ~",
@@ -439,7 +517,7 @@
     {
       "id": "g-n2-12",
       "jlpt": 2,
-      "order": 12,
+      "order": 14,
       "pattern": "～にしたがって / ～につれて",
       "reading": "～にしたがって",
       "meaning": "as ~; in proportion to ~ (parallel change)",
@@ -479,7 +557,7 @@
     {
       "id": "g-n2-13",
       "jlpt": 2,
-      "order": 13,
+      "order": 15,
       "pattern": "～にともなって",
       "reading": "～にともなって",
       "meaning": "along with ~; accompanied by ~",
@@ -520,7 +598,7 @@
     {
       "id": "g-n2-14",
       "jlpt": 2,
-      "order": 14,
+      "order": 16,
       "pattern": "～一方で",
       "reading": "～いっぽうで",
       "meaning": "on the other hand ~; while also ~",
@@ -561,7 +639,7 @@
     {
       "id": "g-n2-15",
       "jlpt": 2,
-      "order": 15,
+      "order": 17,
       "pattern": "～ばかりか",
       "reading": "～ばかりか",
       "meaning": "not only ~ but also ~ (strong emphasis)",
@@ -599,7 +677,7 @@
     {
       "id": "g-n2-16",
       "jlpt": 2,
-      "order": 16,
+      "order": 18,
       "pattern": "～どころか",
       "reading": "～どころか",
       "meaning": "far from ~; let alone ~",
@@ -637,7 +715,7 @@
     {
       "id": "g-n2-17",
       "jlpt": 2,
-      "order": 17,
+      "order": 19,
       "pattern": "～ものの",
       "reading": "～ものの",
       "meaning": "although ~; even though ~ (acknowledging a fact before a caveat)",
@@ -675,7 +753,7 @@
     {
       "id": "g-n2-18",
       "jlpt": 2,
-      "order": 18,
+      "order": 20,
       "pattern": "～ことから",
       "reading": "～ことから",
       "meaning": "from the fact that ~; because ~ (origin of a name, inference, or cause)",
@@ -707,86 +785,6 @@
           "ことに",
           "ことには",
           "ことだから"
-        ]
-      }
-    },
-    {
-      "id": "g-n2-19",
-      "jlpt": 2,
-      "order": 19,
-      "pattern": "～をもとに(して)",
-      "reading": "～をもとに",
-      "meaning": "based on ~ (source material / inspiration)",
-      "structure": "Noun + をもとに(して) / をもとにした + Noun",
-      "explanation": "Indicates the foundational data, true story, or source material used to create something (a movie, report, design, plan).",
-      "confusableWith": "Compare with ～にもとづいて (strictly adhering to rules, laws, or facts) vs. ～をもとに (using as creative/base material).",
-      "examples": [
-        {
-          "jp": "この映画は実際に起きた事件をもとに作られました。",
-          "reading": "このえいがはじっさいにおきたじけんをもとにつくられました。",
-          "en": "This movie was made based on an actual incident."
-        },
-        {
-          "jp": "アンケートの結果をもとに、改善案をまとめた。",
-          "reading": "あんけーとのけっかをもとに、かいぜんあんをまとめた。",
-          "en": "Based on the survey results, we compiled an improvement proposal."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "自分の体験",
-        "sentenceAfter": "、一冊の本を書いた。",
-        "en": "I wrote a book based on my own experiences.",
-        "answer": "をもとに",
-        "acceptedAnswers": [
-          "をもとに",
-          "をもとにして",
-          "を基に"
-        ],
-        "choices": [
-          "をめぐって",
-          "をもとに",
-          "を問わず",
-          "をはじめ"
-        ]
-      }
-    },
-    {
-      "id": "g-n2-20",
-      "jlpt": 2,
-      "order": 20,
-      "pattern": "～をはじめ(として)",
-      "reading": "～をはじめ",
-      "meaning": "starting with ~; including ~ (listing a prime example)",
-      "structure": "Noun + をはじめ(として) / をはじめとする + Noun",
-      "explanation": "Cites the most representative or prominent example first, indicating that many others belong to the same group.",
-      "confusableWith": "Formal equivalent of ～などを. Always pick the most notable/representative member before をはじめ.",
-      "examples": [
-        {
-          "jp": "東京をはじめ、日本の大都市は電車網が発達している。",
-          "reading": "とうきょうをはじめ、にほんのだいとしはでんしゃもうがはったつしている。",
-          "en": "Starting with Tokyo, major Japanese cities have well-developed rail networks."
-        },
-        {
-          "jp": "校長先生をはじめとする先生方に感謝します。",
-          "reading": "こうちょうせんせいをはじめとするせんせいがたにかんしゃします。",
-          "en": "I thank the teachers, starting with the principal."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "すしや天ぷら",
-        "sentenceAfter": "、日本料理は世界中で人気がある。",
-        "en": "Starting with sushi and tempura, Japanese cuisine is popular worldwide.",
-        "answer": "をはじめ",
-        "acceptedAnswers": [
-          "をはじめ",
-          "をはじめとして",
-          "を初め"
-        ],
-        "choices": [
-          "をはじめ",
-          "をもとに",
-          "を問わず",
-          "をめぐって"
         ]
       }
     }

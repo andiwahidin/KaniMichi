@@ -3,9 +3,162 @@
   "pack": "n3",
   "items": [
     {
-      "id": "g-n3-01",
+      "id": "g-n4-24",
       "jlpt": 3,
       "order": 1,
+      "pattern": "～ところだ",
+      "reading": "～ところだ",
+      "meaning": "about to / right in the middle of / just finished",
+      "structure": "V-dict (about to) / V-ている (in the middle) / V-た (just did) + ところだ",
+      "explanation": "Highlights an exact point in time relative to an action: 食べるところ (about to eat), 食べているところ (eating right now), 食べたところ (just finished eating).",
+      "confusableWith": "～たばかり emphasizes psychological recency (even months ago), whereas ～たところ strictly refers to mere moments ago.",
+      "examples": [
+        {
+          "jp": "今ちょうど家を出るところです。",
+          "reading": "いまちょうどいえをでるところです。",
+          "en": "I am just about to leave the house right now."
+        },
+        {
+          "jp": "たった今、駅に着いたところです。",
+          "reading": "たったいま、えきについたところです。",
+          "en": "I just arrived at the station this very moment."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "すみません、今ちょうど会議を始めた",
+        "sentenceAfter": "なんです。",
+        "en": "Excuse me, we have literally just started the meeting.",
+        "answer": "ところ",
+        "acceptedAnswers": [
+          "ところ"
+        ],
+        "choices": [
+          "ところ",
+          "つもり",
+          "あいだ",
+          "とおり"
+        ]
+      }
+    },
+    {
+      "id": "g-n4-25",
+      "jlpt": 3,
+      "order": 2,
+      "pattern": "～たばかり",
+      "reading": "～たばかり",
+      "meaning": "just did ... (feels very recent)",
+      "structure": "Verb (た-form) + ばかりだ",
+      "explanation": "States that an action occurred recently from the speaker's subjective perspective—even if days, weeks, or months have passed.",
+      "confusableWith": "Can be used for \"I just moved to Japan last month\" (先月日本に来たばかり), where ～たところ would sound unnatural.",
+      "examples": [
+        {
+          "jp": "先月この会社に入ったばかりです。",
+          "reading": "せんげつこのかいしゃにはいったばかりです。",
+          "en": "I just joined this company last month."
+        },
+        {
+          "jp": "買ったばかりの傘を電車に忘れてしまいました。",
+          "reading": "かったばかりのかさをでんしゃにわすれてしまいました。",
+          "en": "I accidentally left the umbrella I had just bought on the train."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "日本に来た",
+        "sentenceAfter": "なので、まだ知らないことが多いです。",
+        "en": "Since I just came to Japan, there are still many things I do not know.",
+        "answer": "ばかり",
+        "acceptedAnswers": [
+          "ばかり"
+        ],
+        "choices": [
+          "ばかり",
+          "ながら",
+          "つもり",
+          "ために"
+        ]
+      }
+    },
+    {
+      "id": "g-n4-36",
+      "jlpt": 3,
+      "order": 3,
+      "pattern": "～はずがない (tidak mungkin)",
+      "reading": "～はずがない",
+      "meaning": "cannot possibly be ...; there is no way that ...",
+      "structure": "Verb (Plain) / い-Adj / な-Adj+な / Noun+の + はずがない",
+      "explanation": "Expresses strong logical certainty that something is impossible based on what the speaker already knows.",
+      "confusableWith": "Direct opposite of ～はずだ ('should be / is expected to be').",
+      "examples": [
+        {
+          "jp": "田中さんは毎日真面目に勉強しているから、試験に落ちるはずがない。",
+          "reading": "たなかさんはまいにちまじめにべんきょうしているから、しけんにおちるはずがない。",
+          "en": "Tanaka studies diligently every day, so there's no way he'll fail the exam."
+        },
+        {
+          "jp": "鍵をちゃんと閉めたから、ドアが開いているはずがありません。",
+          "reading": "かぎをちゃんとしめたから、どあがあいているはずがありません。",
+          "en": "I locked it properly, so the door couldn't possibly be open."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "彼は辛い食べ物が嫌いだから、そのカレーを食べられる",
+        "sentenceAfter": "。",
+        "en": "He hates spicy food, so there's no way he can eat that curry.",
+        "answer": "はずがない",
+        "acceptedAnswers": [
+          "はずがない",
+          "はずがありません"
+        ],
+        "choices": [
+          "はずがない",
+          "かもしれない",
+          "そうだ",
+          "つもりだ"
+        ]
+      }
+    },
+    {
+      "id": "g-n4-49",
+      "jlpt": 3,
+      "order": 4,
+      "pattern": "～ことにしている",
+      "reading": "～ことにしている",
+      "meaning": "make it a rule / habit to ...",
+      "structure": "Verb (Dictionary / ない-form) + ことにしている",
+      "explanation": "Describes a personal rule or regular habit that you consciously decided to maintain over time.",
+      "confusableWith": "ことにした is a one-time decision ('I decided to...'), while ことにしている expresses an ongoing personal habit.",
+      "examples": [
+        {
+          "jp": "健康のために、毎朝三十分歩くことにしています。",
+          "reading": "けんこうのために、まいあささんじゅっぷんあるくことにしています。",
+          "en": "For my health, I make it a habit to walk 30 minutes every morning."
+        },
+        {
+          "jp": "寝る前はスマートフォンを見ないことにしています。",
+          "reading": "ねるまえはすまーとふぉんをみないことにしています。",
+          "en": "I make it a rule not to look at my smartphone before bed."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "私は毎日、寝る前に日記を書く",
+        "sentenceAfter": "。",
+        "en": "I make it a habit to write in my diary every day before sleeping.",
+        "answer": "ことにしています",
+        "acceptedAnswers": [
+          "ことにしています"
+        ],
+        "choices": [
+          "ことにしています",
+          "ことになっています",
+          "ように見えます",
+          "はずです"
+        ]
+      }
+    },
+    {
+      "id": "g-n3-01",
+      "jlpt": 3,
+      "order": 5,
       "pattern": "～おかげで",
       "reading": "～おかげで",
       "meaning": "thanks to ~ (positive cause)",
@@ -44,7 +197,7 @@
     {
       "id": "g-n3-02",
       "jlpt": 3,
-      "order": 2,
+      "order": 6,
       "pattern": "～せいで",
       "reading": "～せいで",
       "meaning": "because of ~; due to ~ (negative cause / blame)",
@@ -82,7 +235,7 @@
     {
       "id": "g-n3-03",
       "jlpt": 3,
-      "order": 3,
+      "order": 7,
       "pattern": "～うちに",
       "reading": "～うちに",
       "meaning": "while ~ (before a state changes)",
@@ -120,7 +273,7 @@
     {
       "id": "g-n3-04",
       "jlpt": 3,
-      "order": 4,
+      "order": 8,
       "pattern": "～たびに",
       "reading": "～たびに",
       "meaning": "every time ~; whenever ~",
@@ -157,87 +310,9 @@
       }
     },
     {
-      "id": "g-n3-05",
-      "jlpt": 3,
-      "order": 5,
-      "pattern": "～ことにする / ～ことになる",
-      "reading": "～ことにする / ～ことになる",
-      "meaning": "decide to ~ / it has been decided that ~",
-      "structure": "Verb (dictionary form / ない-form) + ことにする / ことになる",
-      "explanation": "ことにする expresses a personal, deliberate decision ('I decided to ~'). ことになる expresses an external decision, rule, or natural outcome ('it has been decided that ~').",
-      "confusableWith": "In business Japanese, people often use ことになる even for their own decisions to sound humble and polite.",
-      "examples": [
-        {
-          "jp": "来月から大阪支店に転勤することになりました。",
-          "reading": "らいげつからおおさかしてんにてんきんすることになりました。",
-          "en": "It has been decided that I will transfer to the Osaka branch next month."
-        },
-        {
-          "jp": "ダイエットのため、夜はお菓子を食べないことにしました。",
-          "reading": "だいえっとのため、よるはおかしをたべないことにしました。",
-          "en": "For my diet, I decided not to eat snacks at night."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "会社の規則で、来週から制服を着る",
-        "sentenceAfter": "。",
-        "en": "By company rules, it has been decided that we will wear uniforms from next week.",
-        "answer": "ことになりました",
-        "acceptedAnswers": [
-          "ことになりました",
-          "ことになった"
-        ],
-        "choices": [
-          "ことにしました",
-          "ことになりました",
-          "ようにしました",
-          "ようになりました"
-        ]
-      }
-    },
-    {
-      "id": "g-n3-06",
-      "jlpt": 3,
-      "order": 6,
-      "pattern": "～はずだ",
-      "reading": "～はずだ",
-      "meaning": "should be ~; is expected to ~ (logical certainty)",
-      "structure": "Plain form (な-Adj+な / Noun+の) + はずだ",
-      "explanation": "Expresses strong logical expectation based on clear evidence, schedules, or reasoning. Negative はずがない means 'there is no way ~'.",
-      "confusableWith": "Never use はずだ for pure guesses without evidence (use かもしれない) or for moral obligations (use べきだ).",
-      "examples": [
-        {
-          "jp": "さっきメールを送ったので、もう届いているはずです。",
-          "reading": "さっきめーるをおくったので、もうとどいているはずです。",
-          "en": "I sent the email just now, so it should have arrived by now."
-        },
-        {
-          "jp": "あんなに真面目な彼が、嘘をつくはずがない。",
-          "reading": "あんなにまじめなかれが、うそをつくはずがない。",
-          "en": "There is no way someone as earnest as him would lie."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "鍵はさっきカバンに入れたから、中にある",
-        "sentenceAfter": "。",
-        "en": "I put the key in the bag earlier, so it ought to be inside.",
-        "answer": "はずです",
-        "acceptedAnswers": [
-          "はずです",
-          "はずだ"
-        ],
-        "choices": [
-          "はずです",
-          "そうです",
-          "みたいです",
-          "ばかりです"
-        ]
-      }
-    },
-    {
       "id": "g-n3-07",
       "jlpt": 3,
-      "order": 7,
+      "order": 9,
       "pattern": "～わけだ",
       "reading": "～わけだ",
       "meaning": "that explains why ~; no wonder ~; it means that ~",
@@ -278,7 +353,7 @@
     {
       "id": "g-n3-08",
       "jlpt": 3,
-      "order": 8,
+      "order": 10,
       "pattern": "～わけではない",
       "reading": "～わけではない",
       "meaning": "it does not mean that ~; not necessarily ~",
@@ -317,7 +392,7 @@
     {
       "id": "g-n3-09",
       "jlpt": 3,
-      "order": 9,
+      "order": 11,
       "pattern": "～ばかり",
       "reading": "～ばかり",
       "meaning": "only ~; nothing but ~; just did ~ (～たばかり)",
@@ -355,7 +430,7 @@
     {
       "id": "g-n3-10",
       "jlpt": 3,
-      "order": 10,
+      "order": 12,
       "pattern": "～とおりに",
       "reading": "～とおりに",
       "meaning": "just as ~; in the exact way ~",
@@ -394,7 +469,7 @@
     {
       "id": "g-n3-11",
       "jlpt": 3,
-      "order": 11,
+      "order": 13,
       "pattern": "～かわりに",
       "reading": "～かわりに",
       "meaning": "instead of ~; in exchange for ~; on behalf of ~",
@@ -433,7 +508,7 @@
     {
       "id": "g-n3-12",
       "jlpt": 3,
-      "order": 12,
+      "order": 14,
       "pattern": "～によって",
       "reading": "～によって",
       "meaning": "depending on ~; by means of ~; due to ~",
@@ -471,7 +546,7 @@
     {
       "id": "g-n3-13",
       "jlpt": 3,
-      "order": 13,
+      "order": 15,
       "pattern": "～にとって",
       "reading": "～にとって",
       "meaning": "for ~; from the standpoint of ~",
@@ -509,7 +584,7 @@
     {
       "id": "g-n3-14",
       "jlpt": 3,
-      "order": 14,
+      "order": 16,
       "pattern": "～について",
       "reading": "～について",
       "meaning": "about ~; concerning ~",
@@ -547,7 +622,7 @@
     {
       "id": "g-n3-15",
       "jlpt": 3,
-      "order": 15,
+      "order": 17,
       "pattern": "～に対して",
       "reading": "～に対して",
       "meaning": "toward ~; in contrast to ~; per ~",
@@ -586,7 +661,7 @@
     {
       "id": "g-n3-16",
       "jlpt": 3,
-      "order": 16,
+      "order": 18,
       "pattern": "～べきだ",
       "reading": "～べきだ",
       "meaning": "should ~; ought to ~ (moral/social duty)",
@@ -625,7 +700,7 @@
     {
       "id": "g-n3-17",
       "jlpt": 3,
-      "order": 17,
+      "order": 19,
       "pattern": "～にちがいない",
       "reading": "～にちがいない",
       "meaning": "must be ~; without a doubt ~ (strong conviction)",
@@ -666,7 +741,7 @@
     {
       "id": "g-n3-18",
       "jlpt": 3,
-      "order": 18,
+      "order": 20,
       "pattern": "～くせに",
       "reading": "～くせに",
       "meaning": "even though ~; despite ~ (critical / blaming tone)",
@@ -698,85 +773,6 @@
           "くせに",
           "おかげで",
           "ために"
-        ]
-      }
-    },
-    {
-      "id": "g-n3-19",
-      "jlpt": 3,
-      "order": 19,
-      "pattern": "～わりに",
-      "reading": "～わりに",
-      "meaning": "for ~; considering ~; relatively ~",
-      "structure": "Plain form (な-Adj+な / Noun+の) + わりに(は)",
-      "explanation": "States that a result or quality differs surprisingly from what one would normally expect given a standard or baseline.",
-      "confusableWith": "Unlike ～にしては (which evaluates against a concrete category like 'for a beginner'), ～わりに compares against a proportional degree ('considering its price/age').",
-      "examples": [
-        {
-          "jp": "このレストランは値段のわりに、とてもおいしい。",
-          "reading": "このれすとらんはねだんのわりに、とてもおいしい。",
-          "en": "This restaurant is very delicious considering the price."
-        },
-        {
-          "jp": "よく食べるわりに、彼はあまり太らない。",
-          "reading": "よくたべるわりに、かれはあまりふとらない。",
-          "en": "Considering how much he eats, he doesn't gain much weight."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "ここは都会の",
-        "sentenceAfter": "、夜はとても静かだ。",
-        "en": "For a big city, it is very quiet at night here.",
-        "answer": "わりに",
-        "acceptedAnswers": [
-          "わりに",
-          "わりには",
-          "割に",
-          "割には"
-        ],
-        "choices": [
-          "せいで",
-          "おかげで",
-          "わりに",
-          "とおりに"
-        ]
-      }
-    },
-    {
-      "id": "g-n3-20",
-      "jlpt": 3,
-      "order": 20,
-      "pattern": "～っぱなし",
-      "reading": "～っぱなし",
-      "meaning": "to leave ~ in a state (usually neglectful)",
-      "structure": "Verb (ます-stem) + っぱなし(だ / にする)",
-      "explanation": "Indicates leaving something undone or in an unchanged state (lights left on, door left open, standing nonstop), typically with a nuance of carelessness or complaint.",
-      "confusableWith": "Contrast with ～ておく (intentional preparation) vs. ～っぱなし (careless neglect).",
-      "examples": [
-        {
-          "jp": "テレビをつけっぱなしで寝てしまった。",
-          "reading": "てれびをつけっぱなしでねてしまった。",
-          "en": "I fell asleep leaving the TV on."
-        },
-        {
-          "jp": "満員電車で一時間ずっと立ちっぱなしだった。",
-          "reading": "まんいんでんしゃでいちじかんずっとたちっぱなしだった。",
-          "en": "I was left standing nonstop for an hour on the packed train."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "水道の水を出し",
-        "sentenceAfter": "にしないでください。",
-        "en": "Please do not leave the tap water running.",
-        "answer": "っぱなし",
-        "acceptedAnswers": [
-          "っぱなし"
-        ],
-        "choices": [
-          "っぱなし",
-          "ばかり",
-          "ながら",
-          "かけ"
         ]
       }
     }

@@ -3,9 +3,48 @@
   "pack": "n4-pack3",
   "items": [
     {
+      "id": "g-n4-30",
+      "jlpt": 4,
+      "order": 32,
+      "pattern": "～てほしい",
+      "reading": "～てほしい",
+      "meaning": "I want someone to do ...",
+      "structure": "Person に + Verb (て-form) + ほしい / ないでほしい",
+      "explanation": "Expresses the speaker's wish for someone else to perform (or not perform) an action. Use ～ないでほしい for \"I want you not to...\".",
+      "confusableWith": "Use ～たい for your own actions, and ～てほしい when you want another person to do something.",
+      "examples": [
+        {
+          "jp": "困ったときは、いつでも相談してほしいです。",
+          "reading": "こまったときは、いつでもそうだんしてほしいです。",
+          "en": "Whenever you are in trouble, I want you to consult me."
+        },
+        {
+          "jp": "このことは他の人には言わないでほしい。",
+          "reading": "このことはほかのひとにはいわないでほしい。",
+          "en": "I want you not to tell anyone else about this."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "大事な会議なので、絶対に遅れないで",
+        "sentenceAfter": "です。",
+        "en": "Since it is an important meeting, I want you definitely not to be late.",
+        "answer": "ほしい",
+        "acceptedAnswers": [
+          "ほしい",
+          "欲しい"
+        ],
+        "choices": [
+          "ほしい",
+          "たい",
+          "やすい",
+          "らしい"
+        ]
+      }
+    },
+    {
       "id": "g-n4-31",
       "jlpt": 4,
-      "order": 31,
+      "order": 33,
       "pattern": "～ように (agar / supaya)",
       "reading": "～ように",
       "meaning": "so that ...; in order that ...",
@@ -29,14 +68,21 @@
         "sentenceAfter": "、暖かい服を着てください。",
         "en": "Please wear warm clothes so that you don't catch a cold.",
         "answer": "ように",
-        "acceptedAnswers": ["ように"],
-        "choices": ["ように", "ために", "そうに", "みたいに"]
+        "acceptedAnswers": [
+          "ように"
+        ],
+        "choices": [
+          "ように",
+          "ために",
+          "そうに",
+          "みたいに"
+        ]
       }
     },
     {
       "id": "g-n4-32",
       "jlpt": 4,
-      "order": 32,
+      "order": 34,
       "pattern": "～ないで (tanpa melakukan)",
       "reading": "～ないで",
       "meaning": "without doing ...; instead of doing ...",
@@ -60,14 +106,21 @@
         "sentenceAfter": "出かけたら、雨が降ってきました。",
         "en": "When I went out without taking an umbrella, it started raining.",
         "answer": "ないで",
-        "acceptedAnswers": ["ないで"],
-        "choices": ["ないで", "なくて", "ないのに", "ないから"]
+        "acceptedAnswers": [
+          "ないで"
+        ],
+        "choices": [
+          "ないで",
+          "なくて",
+          "ないのに",
+          "ないから"
+        ]
       }
     },
     {
       "id": "g-n4-33",
       "jlpt": 4,
-      "order": 33,
+      "order": 35,
       "pattern": "～と (kondisional alami / setiap kali)",
       "reading": "～と",
       "meaning": "whenever ...; if ... (natural/automatic result)",
@@ -91,14 +144,21 @@
         "sentenceAfter": "、右側に郵便局があります。",
         "en": "If you go straight along this road, there is a post office on the right.",
         "answer": "と",
-        "acceptedAnswers": ["と"],
-        "choices": ["と", "のに", "ても", "ながら"]
+        "acceptedAnswers": [
+          "と"
+        ],
+        "choices": [
+          "と",
+          "のに",
+          "ても",
+          "ながら"
+        ]
       }
     },
     {
       "id": "g-n4-34",
       "jlpt": 4,
-      "order": 34,
+      "order": 36,
       "pattern": "～間 / ～間に (あいだ / あいだに)",
       "reading": "～あいだ / ～あいだに",
       "meaning": "while / during the whole time (間) vs. while / at some point during (間に)",
@@ -122,14 +182,22 @@
         "sentenceAfter": "、財布を落としてしまいました。",
         "en": "While I was on the train, I accidentally dropped my wallet.",
         "answer": "間に",
-        "acceptedAnswers": ["間に", "あいだに"],
-        "choices": ["間に", "間", "後で", "前に"]
+        "acceptedAnswers": [
+          "間に",
+          "あいだに"
+        ],
+        "choices": [
+          "間に",
+          "間",
+          "後で",
+          "前に"
+        ]
       }
     },
     {
       "id": "g-n4-35",
       "jlpt": 4,
-      "order": 35,
+      "order": 37,
       "pattern": "～まま (tetap dalam keadaan)",
       "reading": "～まま",
       "meaning": "leaving ... as it is; remaining in the state of ...",
@@ -153,45 +221,22 @@
         "sentenceAfter": "まま出かけたので、部屋が雨で濡れました。",
         "en": "Because I went out leaving the window open, the room got wet from the rain.",
         "answer": "開けた",
-        "acceptedAnswers": ["開けた", "あけた"],
-        "choices": ["開けた", "開ける", "開けて", "開けない"]
-      }
-    },
-    {
-      "id": "g-n4-36",
-      "jlpt": 4,
-      "order": 36,
-      "pattern": "～はずがない (tidak mungkin)",
-      "reading": "～はずがない",
-      "meaning": "cannot possibly be ...; there is no way that ...",
-      "structure": "Verb (Plain) / い-Adj / な-Adj+な / Noun+の + はずがない",
-      "explanation": "Expresses strong logical certainty that something is impossible based on what the speaker already knows.",
-      "confusableWith": "Direct opposite of ～はずだ ('should be / is expected to be').",
-      "examples": [
-        {
-          "jp": "田中さんは毎日真面目に勉強しているから、試験に落ちるはずがない。",
-          "reading": "たなかさんはまいにちまじめにべんきょうしているから、しけんにおちるはずがない。",
-          "en": "Tanaka studies diligently every day, so there's no way he'll fail the exam."
-        },
-        {
-          "jp": "鍵をちゃんと閉めたから、ドアが開いているはずがありません。",
-          "reading": "かぎをちゃんとしめたから、どあがあいているはずがありません。",
-          "en": "I locked it properly, so the door couldn't possibly be open."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "彼は辛い食べ物が嫌いだから、そのカレーを食べられる",
-        "sentenceAfter": "。",
-        "en": "He hates spicy food, so there's no way he can eat that curry.",
-        "answer": "はずがない",
-        "acceptedAnswers": ["はずがない", "はずがありません"],
-        "choices": ["はずがない", "かもしれない", "そうだ", "つもりだ"]
+        "acceptedAnswers": [
+          "開けた",
+          "あけた"
+        ],
+        "choices": [
+          "開けた",
+          "開ける",
+          "開けて",
+          "開けない"
+        ]
       }
     },
     {
       "id": "g-n4-37",
       "jlpt": 4,
-      "order": 37,
+      "order": 38,
       "pattern": "～てよかった (syukurlah telah...)",
       "reading": "～てよかった",
       "meaning": "I'm glad that ...; it was a good thing that ...",
@@ -215,14 +260,22 @@
         "sentenceAfter": "よかったです。すぐ元気になりました。",
         "en": "I'm glad I went to the hospital early. I recovered quickly.",
         "answer": "行って",
-        "acceptedAnswers": ["行って", "いって"],
-        "choices": ["行って", "行く", "行った", "行けば"]
+        "acceptedAnswers": [
+          "行って",
+          "いって"
+        ],
+        "choices": [
+          "行って",
+          "行く",
+          "行った",
+          "行けば"
+        ]
       }
     },
     {
       "id": "g-n4-38",
       "jlpt": 4,
-      "order": 38,
+      "order": 39,
       "pattern": "～(よ)うと思う (bermaksud / berencana)",
       "reading": "～おうとおもう / ～ようとおもう",
       "meaning": "I think I will ...; I intend to ...",
@@ -246,14 +299,22 @@
         "sentenceAfter": "と思っています。",
         "en": "I'm thinking of buying new shoes this weekend.",
         "answer": "買おう",
-        "acceptedAnswers": ["買おう", "かおう"],
-        "choices": ["買おう", "買う", "買って", "買いたい"]
+        "acceptedAnswers": [
+          "買おう",
+          "かおう"
+        ],
+        "choices": [
+          "買おう",
+          "買う",
+          "買って",
+          "買いたい"
+        ]
       }
     },
     {
       "id": "g-n4-39",
       "jlpt": 4,
-      "order": 39,
+      "order": 40,
       "pattern": "～なさい (perintah halus / instruksi)",
       "reading": "～なさい",
       "meaning": "please do ... (firm polite command / exam instruction)",
@@ -277,14 +338,22 @@
         "sentenceAfter": "なさい。",
         "en": "When you come home from outside, wash your hands first.",
         "answer": "洗い",
-        "acceptedAnswers": ["洗い", "あらい"],
-        "choices": ["洗い", "洗う", "洗って", "洗った"]
+        "acceptedAnswers": [
+          "洗い",
+          "あらい"
+        ],
+        "choices": [
+          "洗い",
+          "洗う",
+          "洗って",
+          "洗った"
+        ]
       }
     },
     {
       "id": "g-n4-40",
       "jlpt": 4,
-      "order": 40,
+      "order": 41,
       "pattern": "お～になる / お～する (Keigo dasar)",
       "reading": "お～になる / お～する",
       "meaning": "respectful (Sonkeigo: お～になる) vs. humble (Kenjōgo: お～する)",
@@ -308,8 +377,54 @@
         "sentenceAfter": "か。",
         "en": "Professor, have you already read this book?",
         "answer": "になりました",
-        "acceptedAnswers": ["になりました"],
-        "choices": ["になりました", "しました", "いたしました", "になります"]
+        "acceptedAnswers": [
+          "になりました"
+        ],
+        "choices": [
+          "になりました",
+          "しました",
+          "いたしました",
+          "になります"
+        ]
+      }
+    },
+    {
+      "id": "g-n4-41",
+      "jlpt": 4,
+      "order": 42,
+      "pattern": "～(ら)れる (Potensial / Bisa)",
+      "reading": "～(ら)れる",
+      "meaning": "can do ...; to be able to ...",
+      "structure": "Group 1 u→e+る / Group 2 stem+られる / する→できる / 来る→こられる",
+      "explanation": "Expresses personal ability or situational possibility. The direct object particle を usually changes to が with potential verbs (日本語が話せます).",
+      "confusableWith": "For Group 2 verbs, potential (食べられる) shares the same form as passive; context and particles clarify which is meant.",
+      "examples": [
+        {
+          "jp": "練習したので、自転車に乗れるようになりました。",
+          "reading": "れんしゅうしたので、じてんしゃにのれるようになりました。",
+          "en": "Because I practiced, I became able to ride a bicycle."
+        },
+        {
+          "jp": "この店はカードで払えますか。",
+          "reading": "このみせはかーどではらえますか。",
+          "en": "Can I pay by card at this shop?"
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "彼女は漢字が五百ぐらい",
+        "sentenceAfter": "。",
+        "en": "She can read about 500 kanji.",
+        "answer": "読めます",
+        "acceptedAnswers": [
+          "読めます",
+          "よめます"
+        ],
+        "choices": [
+          "読めます",
+          "読みます",
+          "読まれます",
+          "読ませます"
+        ]
       }
     }
   ]

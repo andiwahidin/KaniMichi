@@ -276,13 +276,45 @@ export function buildContextualClozeItems(params: {
   const built: ContextualClozeItem[] = [];
 
   if (language === 'ja') {
-    const vocabItems = dataset.items.filter(
+    const targetJlptNum =
+      variantId === 'jlpt-n5'
+        ? 5
+        : variantId === 'jlpt-n4'
+          ? 4
+          : variantId === 'jlpt-n3'
+            ? 3
+            : variantId === 'jlpt-n2'
+              ? 2
+              : variantId === 'jlpt-n1'
+                ? 1
+                : 5;
+
+    const allWithSentences = dataset.items.filter(
       (it) => it.type === 'vocabulary' && Array.isArray(it.contextSentences) && it.contextSentences.length > 0
     );
-    const allVocabPool = dataset.items.filter((it) => it.type === 'vocabulary' && it.characters.trim().length > 0);
-    const shuffled = shuffleArray(vocabItems);
+    const exactLevelItems = allWithSentences.filter((it) => it.jlpt === targetJlptNum);
+    const nearbyLevelItems = allWithSentences.filter(
+      (it) => it.jlpt !== targetJlptNum && it.jlpt !== undefined && Math.abs(it.jlpt - targetJlptNum) <= 1
+    );
+    const otherLevelItems = allWithSentences.filter(
+      (it) => it.jlpt === undefined || Math.abs(it.jlpt - targetJlptNum) > 1
+    );
 
-    for (const item of shuffled) {
+    const vocabItems = [
+      ...shuffleArray(exactLevelItems),
+      ...shuffleArray(nearbyLevelItems),
+      ...shuffleArray(otherLevelItems),
+    ];
+
+    const sameJlptVocabPool = dataset.items.filter(
+      (it) => it.type === 'vocabulary' && it.jlpt === targetJlptNum && it.characters.trim().length > 0
+    );
+    const allVocabPool =
+      sameJlptVocabPool.length >= 20
+        ? sameJlptVocabPool
+        : dataset.items.filter((it) => it.type === 'vocabulary' && it.characters.trim().length > 0);
+
+    for (const item of vocabItems) {
       if (built.length >= count) break;
       const term = item.characters.trim();
       if (!term) continue;
@@ -295,13 +327,13 @@ export function buildContextualClozeItems(params: {
       const posLabel = translatePartOfSpeech(item.partOfSpeech ?? 'noun');
       const promptWithBlank = matchingSentence.jp.replace(term, '（　　　）');
 
-      // Choose 3 smart distractors from same part of speech or nearby level
+      // Choose 3 smart distractors from same JLPT level and part of speech
       const samePosPool = allVocabPool.filter(
         (cand) =>
           cand.id !== item.id &&
           cand.characters.trim() !== term &&
           Math.abs(cand.characters.length - term.length) <= 2 &&
-          (cand.partOfSpeech === item.partOfSpeech || cand.level === item.level)
+          (cand.partOfSpeech === item.partOfSpeech || cand.jlpt === item.jlpt)
       );
       const fallbackPool = allVocabPool.filter(
         (cand) => cand.id !== item.id && cand.characters.trim() !== term
@@ -317,11 +349,12 @@ export function buildContextualClozeItems(params: {
       const rawChoices = shuffleArray([term, ...distractors]);
       const correctIndex = rawChoices.indexOf(term);
       const primaryReading = item.readings?.[0] ?? '';
+      const jlptTag = item.jlpt ? `JLPT N${item.jlpt}` : `Level ${item.level}`;
 
       built.push({
         id: `cloze-ja-${item.id}`,
         language: 'ja',
-        sourceLabel: `Kosakata Level ${item.level} · ${posLabel}`,
+        sourceLabel: `${jlptTag} · Level ${item.level} · ${posLabel}`,
         targetTerm: term,
         readingOrPhonetic: primaryReading,
         partOfSpeechLabel: posLabel,

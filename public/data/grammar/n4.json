@@ -3,9 +3,163 @@
   "pack": "n4",
   "items": [
     {
-      "id": "g-n4-01",
+      "id": "g-n5-26",
       "jlpt": 4,
       "order": 1,
+      "pattern": "～ので",
+      "reading": "～ので",
+      "meaning": "because; since (soft, objective reason)",
+      "structure": "Plain Verb/i-adj + ので | Noun/na-adj + なので",
+      "explanation": "Expresses cause or reason in a softer, more polite and objective tone than ～から. Often used when making polite requests or giving excuses.",
+      "confusableWith": "Unlike ～から, nouns and na-adjectives require な before ので (静かなので, 雨なので).",
+      "examples": [
+        {
+          "jp": "雨が降っているので、傘を持っていきます。",
+          "reading": "あめがふっているので、かさをもっていきます。",
+          "en": "Because it is raining, I will take an umbrella."
+        },
+        {
+          "jp": "ここは静かなので、勉強しやすいです。",
+          "reading": "ここはしずかなので、べんきょうしやすいです。",
+          "en": "Since it is quiet here, it is easy to study."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "明日はテストがある",
+        "sentenceAfter": "、早く寝ます。",
+        "en": "Because I have a test tomorrow, I will go to bed early.",
+        "answer": "ので",
+        "acceptedAnswers": [
+          "ので"
+        ],
+        "choices": [
+          "ので",
+          "のに",
+          "まで",
+          "より"
+        ]
+      }
+    },
+    {
+      "id": "g-n5-28",
+      "jlpt": 4,
+      "order": 2,
+      "pattern": "～でしょう / ～だろう",
+      "reading": "～でしょう / ～だろう",
+      "meaning": "probably; I suppose / right? (seeking agreement)",
+      "structure": "Plain Verb/i-adj + でしょう | Noun/na-adj (drop だ) + でしょう",
+      "explanation": "Indicates probability (\"probably\") with falling intonation, or seeks confirmation (\"right?\") with rising intonation. だろう is the casual equivalent.",
+      "confusableWith": "Drop だ after nouns and na-adjectives before でしょう (雨でしょう, not 雨だでしょう).",
+      "examples": [
+        {
+          "jp": "午後から雪が降るでしょう。",
+          "reading": "ごごからゆきがふるでしょう。",
+          "en": "It will probably snow from the afternoon."
+        },
+        {
+          "jp": "このケーキ、おいしいでしょう？",
+          "reading": "このケーキ、おいしいでしょう？",
+          "en": "This cake is delicious, right?"
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "天気予報によると、明日は暖かくなる",
+        "sentenceAfter": "。",
+        "en": "According to the weather forecast, tomorrow will probably become warm.",
+        "answer": "でしょう",
+        "acceptedAnswers": [
+          "でしょう",
+          "だろう"
+        ],
+        "choices": [
+          "でしょう",
+          "ましょう",
+          "ください",
+          "たいです"
+        ]
+      }
+    },
+    {
+      "id": "g-n5-29",
+      "jlpt": 4,
+      "order": 3,
+      "pattern": "～しか～ない",
+      "reading": "～しか～ない",
+      "meaning": "only; nothing but (with negative nuance)",
+      "structure": "Noun / Counter + しか + Negative Verb",
+      "explanation": "Means \"only\" with a nuance that the amount is insufficient or smaller than expected. It MUST always be paired with a negative verb.",
+      "confusableWith": "だけ can be used with affirmative verbs and is neutral; しか always requires a negative verb and emphasizes scarcity.",
+      "examples": [
+        {
+          "jp": "財布に五百円しかありません。",
+          "reading": "さいふにごひゃくえんしかありません。",
+          "en": "I only have 500 yen in my wallet."
+        },
+        {
+          "jp": "時間がないので、パンを一つしか食べませんでした。",
+          "reading": "じかんがないので、パンをひとつしかたべませんでした。",
+          "en": "Because I had no time, I only ate one piece of bread."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "昨日は忙しくて、三時間",
+        "sentenceAfter": "寝られませんでした。",
+        "en": "Yesterday I was busy and could only sleep for three hours.",
+        "answer": "しか",
+        "acceptedAnswers": [
+          "しか"
+        ],
+        "choices": [
+          "しか",
+          "だけ",
+          "ほど",
+          "より"
+        ]
+      }
+    },
+    {
+      "id": "g-n5-37",
+      "jlpt": 4,
+      "order": 4,
+      "pattern": "～方 (かた)",
+      "reading": "～かた",
+      "meaning": "how to do ...; way of doing ...",
+      "structure": "Verb (ます-stem) + 方",
+      "explanation": "Turns a verb into a noun meaning 'the way/method of doing [verb]'. Frequently used with 教えて (teach me), わかりません (don't know), or 難しい (difficult).",
+      "confusableWith": "Attach 方 directly to the ます-stem (e.g., 読みます → 読み方, not 読む方).",
+      "examples": [
+        {
+          "jp": "この漢字の読み方を教えてください。",
+          "reading": "このかんじのよみかたをおしえてください。",
+          "en": "Please teach me how to read this kanji."
+        },
+        {
+          "jp": "新幹線の切符の買い方がわかりません。",
+          "reading": "しんかんせんのきっぷのかいかたがわかりません。",
+          "en": "I don't know how to buy a Shinkansen ticket."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "このカメラの使い",
+        "sentenceAfter": "はとても簡単です。",
+        "en": "How to use this camera is very simple.",
+        "answer": "方",
+        "acceptedAnswers": [
+          "方",
+          "かた"
+        ],
+        "choices": [
+          "方",
+          "こと",
+          "もの",
+          "とき"
+        ]
+      }
+    },
+    {
+      "id": "g-n4-01",
+      "jlpt": 4,
+      "order": 5,
       "pattern": "～てしまう",
       "reading": "～てしまう",
       "meaning": "to finish completely; to do accidentally / regrettably",
@@ -44,7 +198,7 @@
     {
       "id": "g-n4-02",
       "jlpt": 4,
-      "order": 2,
+      "order": 6,
       "pattern": "～てみる",
       "reading": "～てみる",
       "meaning": "to try doing ~ (to see how it turns out)",
@@ -83,7 +237,7 @@
     {
       "id": "g-n4-03",
       "jlpt": 4,
-      "order": 3,
+      "order": 7,
       "pattern": "～ておく",
       "reading": "～ておく",
       "meaning": "to do ~ in advance / as preparation; to leave as is",
@@ -122,7 +276,7 @@
     {
       "id": "g-n4-04",
       "jlpt": 4,
-      "order": 4,
+      "order": 8,
       "pattern": "～てある",
       "reading": "～てある",
       "meaning": "has been done (and remains in that state)",
@@ -161,7 +315,7 @@
     {
       "id": "g-n4-05",
       "jlpt": 4,
-      "order": 5,
+      "order": 9,
       "pattern": "～ながら",
       "reading": "～ながら",
       "meaning": "while doing ~ (simultaneous actions)",
@@ -199,7 +353,7 @@
     {
       "id": "g-n4-06",
       "jlpt": 4,
-      "order": 6,
+      "order": 10,
       "pattern": "～ば (pengandaian)",
       "reading": "～ば",
       "meaning": "if ~ (general / necessary condition)",
@@ -237,7 +391,7 @@
     {
       "id": "g-n4-07",
       "jlpt": 4,
-      "order": 7,
+      "order": 11,
       "pattern": "～たら",
       "reading": "～たら",
       "meaning": "if ~; when ~ (after A happens)",
@@ -275,7 +429,7 @@
     {
       "id": "g-n4-08",
       "jlpt": 4,
-      "order": 8,
+      "order": 12,
       "pattern": "～なら",
       "reading": "～なら",
       "meaning": "if it is the case that ~; speaking of ~",
@@ -313,7 +467,7 @@
     {
       "id": "g-n4-09",
       "jlpt": 4,
-      "order": 9,
+      "order": 13,
       "pattern": "～ても",
       "reading": "～ても",
       "meaning": "even if ~; even though ~",
@@ -351,7 +505,7 @@
     {
       "id": "g-n4-10",
       "jlpt": 4,
-      "order": 10,
+      "order": 14,
       "pattern": "～のに",
       "reading": "～のに",
       "meaning": "even though ~; despite ~ (with surprise or frustration)",
@@ -389,7 +543,7 @@
     {
       "id": "g-n4-11",
       "jlpt": 4,
-      "order": 11,
+      "order": 15,
       "pattern": "～ようにする",
       "reading": "～ようにする",
       "meaning": "to make an effort to ~; to make sure to ~",
@@ -428,7 +582,7 @@
     {
       "id": "g-n4-12",
       "jlpt": 4,
-      "order": 12,
+      "order": 16,
       "pattern": "～ようになる",
       "reading": "～ようになる",
       "meaning": "to come to ~; to become able to ~",
@@ -467,7 +621,7 @@
     {
       "id": "g-n4-13",
       "jlpt": 4,
-      "order": 13,
+      "order": 17,
       "pattern": "～そうだ (tampak / kelihatannya)",
       "reading": "～そうだ",
       "meaning": "looks like ~; seems about to ~ (visual appearance)",
@@ -506,7 +660,7 @@
     {
       "id": "g-n4-14",
       "jlpt": 4,
-      "order": 14,
+      "order": 18,
       "pattern": "～そうだ (kabar / katanya)",
       "reading": "～そうだ",
       "meaning": "I heard that ~; reportedly ~ (hearsay)",
@@ -545,7 +699,7 @@
     {
       "id": "g-n4-15",
       "jlpt": 4,
-      "order": 15,
+      "order": 19,
       "pattern": "～ために",
       "reading": "～ために",
       "meaning": "in order to ~; for the sake of ~",
@@ -584,7 +738,7 @@
     {
       "id": "g-n4-16",
       "jlpt": 4,
-      "order": 16,
+      "order": 20,
       "pattern": "～てあげる / ～てくれる / ～てもらう",
       "reading": "～てあげる / ～てくれる / ～てもらう",
       "meaning": "do a favor for / receive a favor from",
@@ -617,160 +771,6 @@
           "てくれました",
           "てもらいました",
           "てしまいました"
-        ]
-      }
-    },
-    {
-      "id": "g-n4-17",
-      "jlpt": 4,
-      "order": 17,
-      "pattern": "～し、～し",
-      "reading": "～し、～し",
-      "meaning": "not only ~ but also ~ (listing multiple reasons)",
-      "structure": "Plain form + し、Plain form + し",
-      "explanation": "Lists two or more qualities or reasons supporting an overall conclusion, implying 'and moreover, there are other reasons too'.",
-      "confusableWith": "Used when all listed items point in the same direction (all positive or all negative).",
-      "examples": [
-        {
-          "jp": "この店は安いし、おいしいし、よく来ます。",
-          "reading": "このみせはやすいし、おいしいし、よくきます。",
-          "en": "This shop is cheap and delicious, so I come here often."
-        },
-        {
-          "jp": "頭も痛いし、熱もあるし、今日は休みます。",
-          "reading": "あたまもいたいし、ねつもあるし、きょうはやすみます。",
-          "en": "My head hurts and I also have a fever, so I'll take today off."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "あのホテルは駅から近い",
-        "sentenceAfter": "、部屋もきれいです。",
-        "en": "That hotel is close to the station, and the rooms are clean too.",
-        "answer": "し",
-        "acceptedAnswers": [
-          "し"
-        ],
-        "choices": [
-          "のに",
-          "し",
-          "ば",
-          "ても"
-        ]
-      }
-    },
-    {
-      "id": "g-n4-18",
-      "jlpt": 4,
-      "order": 18,
-      "pattern": "～かもしれない",
-      "reading": "～かもしれない",
-      "meaning": "might ~; maybe ~; possibly ~",
-      "structure": "Plain form (drop だ for な-Adj/Noun) + かもしれない",
-      "explanation": "Indicates uncertainty or a possibility (roughly 30–50% certainty). Polite form is ～かもしれません.",
-      "confusableWith": "Do NOT insert だ after nouns or な-adjectives (雨かもしれない, NOT 雨だかもしれない).",
-      "examples": [
-        {
-          "jp": "午後は雨が降るかもしれません。",
-          "reading": "ごごはあめがふるかもしれません。",
-          "en": "It might rain in the afternoon."
-        },
-        {
-          "jp": "彼はまだそのニュースを知らないかもしれない。",
-          "reading": "かれはまだそのにゅーすをしらないかもしれない。",
-          "en": "He might not know that news yet."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "道が込んでいるから、会議に遅れる",
-        "sentenceAfter": "。",
-        "en": "The road is congested, so I might be late for the meeting.",
-        "answer": "かもしれません",
-        "acceptedAnswers": [
-          "かもしれません",
-          "かもしれない"
-        ],
-        "choices": [
-          "はずです",
-          "かもしれません",
-          "つもりです",
-          "そうです"
-        ]
-      }
-    },
-    {
-      "id": "g-n4-19",
-      "jlpt": 4,
-      "order": 19,
-      "pattern": "～やすい / ～にくい",
-      "reading": "～やすい / ～にくい",
-      "meaning": "easy to ~ / hard to ~",
-      "structure": "Verb (ます-stem) + やすい / にくい",
-      "explanation": "Attaches to a verb stem to turn it into an い-adjective describing ease or difficulty of performing an action, or tendency (e.g., 壊れやすい = fragile/breaks easily).",
-      "confusableWith": "Always uses the ます-stem (書きやすい = easy to write), never the dictionary form.",
-      "examples": [
-        {
-          "jp": "このペンはとても書きやすいです。",
-          "reading": "このぺんはとてもかきやすいです。",
-          "en": "This pen is very easy to write with."
-        },
-        {
-          "jp": "この道は暗くて歩きにくいです。",
-          "reading": "このみちはくらくてあるきにくいです。",
-          "en": "This road is dark and hard to walk on."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "先生の字は大きくて読み",
-        "sentenceAfter": "です。",
-        "en": "The teacher's handwriting is large and easy to read.",
-        "answer": "やすい",
-        "acceptedAnswers": [
-          "やすい"
-        ],
-        "choices": [
-          "やすい",
-          "にくい",
-          "すぎる",
-          "たい"
-        ]
-      }
-    },
-    {
-      "id": "g-n4-20",
-      "jlpt": 4,
-      "order": 20,
-      "pattern": "～すぎる",
-      "reading": "～すぎる",
-      "meaning": "too much ~; overly ~",
-      "structure": "Verb (ます-stem) / い-Adj (drop い) / な-Adj (stem) + すぎる",
-      "explanation": "Expresses excessiveness beyond an appropriate or desirable limit. Conjugates as a Group 2 (る) verb.",
-      "confusableWith": "For い-adjectives, drop the final い before attaching すぎる (高すぎる, NOT 高いすぎる). Exception: いい → よすぎる.",
-      "examples": [
-        {
-          "jp": "昨日お酒を飲みすぎました。",
-          "reading": "きのうおさけをのみすぎました。",
-          "en": "I drank too much alcohol yesterday."
-        },
-        {
-          "jp": "この部屋はちょっと狭すぎます。",
-          "reading": "このへやはちょっとせますぎます。",
-          "en": "This room is a bit too cramped."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "このスープは塩を入れ",
-        "sentenceAfter": "て、しょっぱいです。",
-        "en": "I put too much salt in this soup, so it's salty.",
-        "answer": "すぎ",
-        "acceptedAnswers": [
-          "すぎ",
-          "すぎる"
-        ],
-        "choices": [
-          "やす",
-          "にく",
-          "すぎ",
-          "かけ"
         ]
       }
     }

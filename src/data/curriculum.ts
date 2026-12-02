@@ -21,11 +21,11 @@ export interface LevelTier {
 }
 
 export const LEVEL_TIERS: LevelTier[] = [
-  { id: 'n5', name: 'JLPT N5', labelId: 'Pemula', startLevel: 1, endLevel: 10 },
-  { id: 'n4', name: 'JLPT N4', labelId: 'Dasar', startLevel: 11, endLevel: 20 },
-  { id: 'n3', name: 'JLPT N3', labelId: 'Menengah', startLevel: 21, endLevel: 35 },
-  { id: 'n2', name: 'JLPT N2', labelId: 'Menengah Atas', startLevel: 36, endLevel: 50 },
-  { id: 'n1', name: 'JLPT N1', labelId: 'Mahir', startLevel: 51, endLevel: 60 },
+  { id: 'n5', name: 'JLPT N5', labelId: 'Pemula', startLevel: 1, endLevel: 6 },
+  { id: 'n4', name: 'JLPT N4', labelId: 'Dasar', startLevel: 7, endLevel: 14 },
+  { id: 'n3', name: 'JLPT N3', labelId: 'Menengah', startLevel: 15, endLevel: 26 },
+  { id: 'n2', name: 'JLPT N2', labelId: 'Menengah Atas', startLevel: 27, endLevel: 38 },
+  { id: 'n1', name: 'JLPT N1', labelId: 'Mahir', startLevel: 39, endLevel: 60 },
 ];
 
 export interface LevelMeta {
@@ -290,6 +290,7 @@ function buildDataset(raw: RawPayload): CurriculumDataset {
       };
     } else {
       const [, , , , , , readings, partOfSpeech, componentIds] = tuple;
+      const vocabJlpt = Number(jlptMeta.jlpt.slice(1)) || 5;
       item = {
         id,
         type: 'vocabulary',
@@ -300,6 +301,7 @@ function buildDataset(raw: RawPayload): CurriculumDataset {
         readings: sanitizeReadings(readings),
         partOfSpeech: translatePartOfSpeech(partOfSpeech),
         componentIds,
+        jlpt: vocabJlpt,
         meaningMnemonic: overlay?.meaningMnemonic ?? '',
         readingMnemonic: overlay?.readingMnemonic ?? '',
         contextSentences: overlay?.contextSentences,

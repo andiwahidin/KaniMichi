@@ -3,9 +3,88 @@
   "pack": "n2-pack3",
   "items": [
     {
-      "id": "g-n2-31",
+      "id": "g-n2-29",
       "jlpt": 2,
       "order": 31,
+      "pattern": "～きり / ～っきり",
+      "reading": "～きり / ～っきり",
+      "meaning": "ever since ... (and nothing after) / only ...",
+      "structure": "Verb (た-form) + きり (+ negative) | Noun + きり",
+      "explanation": "After V-た, indicates that after one past action, an expected follow-up has never happened since. After a noun (二人きり), means \"only/just\".",
+      "confusableWith": "～っぱなし focuses on leaving something carelessly open/on; ～きり emphasizes that no subsequent contact or change occurred.",
+      "examples": [
+        {
+          "jp": "彼とは卒業式で会ったきり、一度も連絡を取っていない。",
+          "reading": "かれとはそつぎょうしきであったきり、いちどもれんらくをとっていない。",
+          "en": "Since seeing him at graduation, I haven't been in touch even once."
+        },
+        {
+          "jp": "本を貸したきり、まだ返してもらっていない。",
+          "reading": "ほんをかしたきり、まだかえしてもらっていない。",
+          "en": "Ever since I lent the book, I still haven't had it returned."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "息子は朝出かけた",
+        "sentenceAfter": "、夜になっても帰ってこない。",
+        "en": "Ever since my son went out this morning, he still hasn't come home even at night.",
+        "answer": "きり",
+        "acceptedAnswers": [
+          "きり",
+          "っきり"
+        ],
+        "choices": [
+          "きり",
+          "ながら",
+          "ばかり",
+          "つつ"
+        ]
+      }
+    },
+    {
+      "id": "g-n2-30",
+      "jlpt": 2,
+      "order": 32,
+      "pattern": "～てしょうがない / ～てたまらない",
+      "reading": "～てしょうがない / ～てたまらない",
+      "meaning": "unbearably ...; cannot help feeling ...",
+      "structure": "Verb/Adjective (て-form) + しょうがない / たまらない",
+      "explanation": "Expresses an intense, uncontrollable feeling or bodily sensation (\"so ... that I can't stand it\"). Used primarily for the speaker's own emotions or sensations.",
+      "confusableWith": "More emotional and visceral than とても; avoid using it for objective facts like \"this book is very cheap\".",
+      "examples": [
+        {
+          "jp": "来月の旅行が楽しみでたまらない。",
+          "reading": "らいげつのりょこうがたのしみでたまらない。",
+          "en": "I am unbearably excited for next month's trip."
+        },
+        {
+          "jp": "昨夜よく眠れなかったので、眠くてしょうがない。",
+          "reading": "さくやよくねむれなかったので、ねむくてしょうがない。",
+          "en": "Since I couldn't sleep well last night, I am unbearably sleepy."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "故郷を離れて三年、家族に会いたく",
+        "sentenceAfter": "。",
+        "en": "Three years away from my hometown, I miss my family unbearably.",
+        "answer": "てたまらない",
+        "acceptedAnswers": [
+          "てたまらない",
+          "てしょうがない",
+          "てしかたがない"
+        ],
+        "choices": [
+          "てたまらない",
+          "てならない",
+          "てばかりいる",
+          "てみせる"
+        ]
+      }
+    },
+    {
+      "id": "g-n2-31",
+      "jlpt": 2,
+      "order": 33,
       "pattern": "～以上(は) (karena sudah / selama)",
       "reading": "～いじょう(は)",
       "meaning": "now that ...; since ... (it is only natural/necessary to ...)",
@@ -29,14 +108,24 @@
         "sentenceAfter": "、手を抜くわけにはいかない。",
         "en": "Since we get paid as professionals, we cannot afford to cut corners.",
         "answer": "以上は",
-        "acceptedAnswers": ["以上は", "以上", "いじょうは", "いじょう"],
-        "choices": ["以上は", "一方で", "どころか", "ものの"]
+        "acceptedAnswers": [
+          "以上は",
+          "以上",
+          "いじょうは",
+          "いじょう"
+        ],
+        "choices": [
+          "以上は",
+          "一方で",
+          "どころか",
+          "ものの"
+        ]
       }
     },
     {
       "id": "g-n2-32",
       "jlpt": 2,
-      "order": 32,
+      "order": 34,
       "pattern": "～上(に) (ditambah lagi / selain itu)",
       "reading": "～うえ(に)",
       "meaning": "moreover; on top of that; in addition to ...",
@@ -60,14 +149,22 @@
         "sentenceAfter": "、とても丁寧なので信頼されている。",
         "en": "He works fast, and moreover he is very thorough, so he is trusted.",
         "answer": "上に",
-        "acceptedAnswers": ["上に", "うえに"],
-        "choices": ["上に", "上で", "わりに", "くせに"]
+        "acceptedAnswers": [
+          "上に",
+          "うえに"
+        ],
+        "choices": [
+          "上に",
+          "上で",
+          "わりに",
+          "くせに"
+        ]
       }
     },
     {
       "id": "g-n2-33",
       "jlpt": 2,
-      "order": 33,
+      "order": 35,
       "pattern": "～上で (setelah / dalam hal)",
       "reading": "～うえで",
       "meaning": "after doing ... (as preparation); in terms of / when doing ...",
@@ -91,14 +188,22 @@
         "sentenceAfter": "、サインしてください。",
         "en": "Please sign only after carefully reviewing the contents of the contract.",
         "answer": "上で",
-        "acceptedAnswers": ["上で", "うえで"],
-        "choices": ["上で", "上に", "うちに", "ながら"]
+        "acceptedAnswers": [
+          "上で",
+          "うえで"
+        ],
+        "choices": [
+          "上で",
+          "上に",
+          "うちに",
+          "ながら"
+        ]
       }
     },
     {
       "id": "g-n2-34",
       "jlpt": 2,
-      "order": 34,
+      "order": 36,
       "pattern": "～甲斐がある (がいがある)",
       "reading": "～がいがある",
       "meaning": "worth doing; rewarding; effort paid off",
@@ -122,14 +227,22 @@
         "sentenceAfter": "があって、とてもおいしかった。",
         "en": "It was worth lining up early in the morning to buy it—it was delicious.",
         "answer": "甲斐",
-        "acceptedAnswers": ["甲斐", "かい"],
-        "choices": ["甲斐", "わけ", "はず", "せい"]
+        "acceptedAnswers": [
+          "甲斐",
+          "かい"
+        ],
+        "choices": [
+          "甲斐",
+          "わけ",
+          "はず",
+          "せい"
+        ]
       }
     },
     {
       "id": "g-n2-35",
       "jlpt": 2,
-      "order": 35,
+      "order": 37,
       "pattern": "～からといって (meskipun beralasan... bukan berarti)",
       "reading": "～からといって",
       "meaning": "just because ... (doesn't mean that ...)",
@@ -153,45 +266,21 @@
         "sentenceAfter": "、すべてが終わるわけではない。",
         "en": "Just because you failed once doesn't mean everything is over.",
         "answer": "からといって",
-        "acceptedAnswers": ["からといって"],
-        "choices": ["からといって", "からこそ", "ばかりか", "にしたがって"]
-      }
-    },
-    {
-      "id": "g-n2-36",
-      "jlpt": 2,
-      "order": 36,
-      "pattern": "～ことになっている (sudah menjadi aturan / jadwal)",
-      "reading": "～ことになっている",
-      "meaning": "it is scheduled/decided that ...; it is the rule that ...",
-      "structure": "Verb (Dictionary / ない-form) + ことになっている",
-      "explanation": "Describes an established rule, official schedule, or customary expectation decided by an organization or system rather than the speaker's personal whim.",
-      "confusableWith": "Compare with ～ことにしている (a personal habit or rule you set for yourself).",
-      "examples": [
-        {
-          "jp": "この施設では、室内で飲食してはいけないことになっている。",
-          "reading": "このしせつでは、しつないでいんしょくしてはいけないことになっている。",
-          "en": "At this facility, it is the rule that eating and drinking indoors is not allowed."
-        },
-        {
-          "jp": "来月から大阪支店へ転勤することになっています。",
-          "reading": "らいげつからおおさかしてんへてんきんすることになっています。",
-          "en": "It is scheduled that I will transfer to the Osaka branch starting next month."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "図書館の本は二週間以内に返す",
-        "sentenceAfter": "。",
-        "en": "Library books are supposed to be returned within two weeks.",
-        "answer": "ことになっている",
-        "acceptedAnswers": ["ことになっている", "ことになっています"],
-        "choices": ["ことになっている", "ことにしている", "わけにはいかない", "にすぎない"]
+        "acceptedAnswers": [
+          "からといって"
+        ],
+        "choices": [
+          "からといって",
+          "からこそ",
+          "ばかりか",
+          "にしたがって"
+        ]
       }
     },
     {
       "id": "g-n2-37",
       "jlpt": 2,
-      "order": 37,
+      "order": 38,
       "pattern": "～てはじめて (baru setelah... menyadari)",
       "reading": "～てはじめて",
       "meaning": "not until ...; only after doing ... did I realize ...",
@@ -215,39 +304,16 @@
         "sentenceAfter": "、親の苦労が身にしみてわかった。",
         "en": "Only after starting to live alone did I deeply understand my parents' hardships.",
         "answer": "てはじめて",
-        "acceptedAnswers": ["てはじめて", "て初めて"],
-        "choices": ["てはじめて", "てばかり", "てしょうがない", "たきり"]
-      }
-    },
-    {
-      "id": "g-n2-38",
-      "jlpt": 2,
-      "order": 38,
-      "pattern": "～に決まっている (pasti / sudah jelas)",
-      "reading": "～にきまっている",
-      "meaning": "must surely be ...; is bound to be ... (strong subjective conviction)",
-      "structure": "Verb (Plain) / い-Adj / な-Adj stem / Noun + に決まっている",
-      "explanation": "Expresses the speaker's strong, often somewhat subjective or emotional certainty that something can only turn out one way.",
-      "confusableWith": "More emphatic and subjective than ～に違いない; attach directly to nouns and な-adjective stems without だ.",
-      "examples": [
-        {
-          "jp": "あんなに準備したのだから、発表は成功するに決まっている。",
-          "reading": "あんなにじゅんびしたのだから、はっぴょうはせいこうするにきまっている。",
-          "en": "Since we prepared so thoroughly, the presentation is bound to succeed."
-        },
-        {
-          "jp": "夜中にそんなに食べたら、太るに決まっているよ。",
-          "reading": "よなかにそんなにたべたら、ふとるにきまっているよ。",
-          "en": "If you eat that much in the middle of the night, of course you'll gain weight!"
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "説明書も読まずに組み立てたら、間違える",
-        "sentenceAfter": "。",
-        "en": "If you assemble it without even reading the manual, you're bound to make a mistake.",
-        "answer": "に決まっている",
-        "acceptedAnswers": ["に決まっている", "にきまっている"],
-        "choices": ["に決まっている", "にすぎない", "かねる", "にあたらない"]
+        "acceptedAnswers": [
+          "てはじめて",
+          "て初めて"
+        ],
+        "choices": [
+          "てはじめて",
+          "てばかり",
+          "てしょうがない",
+          "たきり"
+        ]
       }
     },
     {
@@ -277,8 +343,16 @@
         "sentenceAfter": "。",
         "en": "The local population only keeps decreasing year after year.",
         "answer": "ばかりだ",
-        "acceptedAnswers": ["ばかりだ", "一方だ"],
-        "choices": ["ばかりだ", "わけだ", "ものだ", "次第だ"]
+        "acceptedAnswers": [
+          "ばかりだ",
+          "一方だ"
+        ],
+        "choices": [
+          "ばかりだ",
+          "わけだ",
+          "ものだ",
+          "次第だ"
+        ]
       }
     },
     {
@@ -308,8 +382,16 @@
         "sentenceAfter": "本題に入りましょう。",
         "en": "Since we don't have time, let's skip the preamble and get straight to the main topic.",
         "answer": "抜きにして",
-        "acceptedAnswers": ["抜きにして", "ぬきにして"],
-        "choices": ["抜きにして", "を踏まえて", "をはじめとして", "をもとに"]
+        "acceptedAnswers": [
+          "抜きにして",
+          "ぬきにして"
+        ],
+        "choices": [
+          "抜きにして",
+          "を踏まえて",
+          "をはじめとして",
+          "をもとに"
+        ]
       }
     }
   ]

@@ -1,11 +1,50 @@
 {
   "level": 1,
-  "pack": "pack2",
+  "pack": "n1-pack2",
   "items": [
+    {
+      "id": "g-n1-20",
+      "jlpt": 1,
+      "order": 21,
+      "pattern": "～や否や",
+      "reading": "～やいなや",
+      "meaning": "the very instant ~; no sooner had ~ than ~",
+      "structure": "Verb (dictionary form) + や否や",
+      "explanation": "Literary/formal expression indicating that Event B happens instantaneously the moment Event A occurs — often unexpectedly or beyond the speaker's control.",
+      "confusableWith": "JLPT trap: Always attaches to the DICTIONARY form (NEVER た-form), and Clause B is usually past tense and never expresses speaker's intention/command.",
+      "examples": [
+        {
+          "jp": "ベルが鳴るや否や、生徒たちは一斉に教室を飛び出した。",
+          "reading": "べるがなるやいなや、せいとたちはいっせいにきょうしつをとびだした。",
+          "en": "The instant the bell rang, the students rushed out of the classroom all at once."
+        },
+        {
+          "jp": "家を出るや否や、大粒の雨が降り出した。",
+          "reading": "いえをでるやいなや、おおつぶのあめがふりだした。",
+          "en": "No sooner had I stepped out of the house than heavy raindrops began to fall."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "スタートの合図が鳴る",
+        "sentenceAfter": "、ランナーたちは勢いよく走り出した。",
+        "en": "The very instant the starting signal sounded, the runners sprinted off vigorously.",
+        "answer": "や否や",
+        "acceptedAnswers": [
+          "や否や",
+          "やいなや"
+        ],
+        "choices": [
+          "や否や",
+          "ものなら",
+          "とはいえ",
+          "どころか"
+        ]
+      }
+    },
     {
       "id": "g-n1-21",
       "jlpt": 1,
-      "order": 21,
+      "order": 22,
       "pattern": "～いかんだ / ～いかんによっては",
       "reading": "～いかんだ / ～いかんによっては",
       "meaning": "depends entirely on ... / depending on ...",
@@ -46,7 +85,7 @@
     {
       "id": "g-n1-22",
       "jlpt": 1,
-      "order": 22,
+      "order": 23,
       "pattern": "～が早いか",
       "reading": "～がはやいか",
       "meaning": "the instant ...; no sooner than ...",
@@ -85,7 +124,7 @@
     {
       "id": "g-n1-23",
       "jlpt": 1,
-      "order": 23,
+      "order": 24,
       "pattern": "～なり",
       "reading": "～なり",
       "meaning": "as soon as ... (surprising immediate action)",
@@ -123,7 +162,7 @@
     {
       "id": "g-n1-24",
       "jlpt": 1,
-      "order": 24,
+      "order": 25,
       "pattern": "～そばから",
       "reading": "～そばから",
       "meaning": "no sooner than ... (frustratingly undone right away)",
@@ -161,7 +200,7 @@
     {
       "id": "g-n1-25",
       "jlpt": 1,
-      "order": 25,
+      "order": 26,
       "pattern": "～てやまない",
       "reading": "～てやまない",
       "meaning": "cannot stop ...; earnestly wish / deeply respect",
@@ -200,7 +239,7 @@
     {
       "id": "g-n1-26",
       "jlpt": 1,
-      "order": 26,
+      "order": 27,
       "pattern": "～に難くない (にかたくない)",
       "reading": "～にかたくない",
       "meaning": "it is not hard to ... (imagine / guess)",
@@ -239,7 +278,7 @@
     {
       "id": "g-n1-27",
       "jlpt": 1,
-      "order": 27,
+      "order": 28,
       "pattern": "～をもって",
       "reading": "～をもって",
       "meaning": "with / by means of (formal) / as of (cutoff time)",
@@ -278,7 +317,7 @@
     {
       "id": "g-n1-28",
       "jlpt": 1,
-      "order": 28,
+      "order": 29,
       "pattern": "～ずにはおかない",
       "reading": "～ずにはおかない",
       "meaning": "cannot fail to ...; inevitably makes one ...",
@@ -316,7 +355,7 @@
     {
       "id": "g-n1-29",
       "jlpt": 1,
-      "order": 29,
+      "order": 30,
       "pattern": "～まじき",
       "reading": "～まじき",
       "meaning": "unbefitting of ...; unforgivable for ...",
@@ -348,45 +387,6 @@
           "べく",
           "ごとき",
           "たりとも"
-        ]
-      }
-    },
-    {
-      "id": "g-n1-30",
-      "jlpt": 1,
-      "order": 30,
-      "pattern": "～極まりない / ～の極み",
-      "reading": "～きわまりない / ～のきわみ",
-      "meaning": "extremely ...; the height of ...",
-      "structure": "na-adj stem + 極まりない | Noun + の極み",
-      "explanation": "Literary intensifier expressing the absolute extreme of a quality or emotion (often negative with 極まりない such as 失礼極まりない, 危険極まりない, and either positive or negative with の極み such as 光栄の極み).",
-      "confusableWith": "Cannot attach directly to i-adjectives (use a Sino-Japanese noun/na-adj instead, e.g. 不愉快極まりない).",
-      "examples": [
-        {
-          "jp": "説明もなしに一方的に契約を打ち切るとは、失礼極まりない。",
-          "reading": "せつめいもなしにいっぽうてきにけいやくをうちきるとは、しつれいきわまりない。",
-          "en": "Terminating the contract unilaterally without explanation is the height of rudeness."
-        },
-        {
-          "jp": "このような権威ある賞をいただき、光栄の極みです。",
-          "reading": "このようなけんいあるしょうをいただき、こうえいのきわみです。",
-          "en": "Receiving such a prestigious award is the greatest honor."
-        }
-      ],
-      "quiz": {
-        "sentenceBefore": "安全確認を怠って作業を進めるのは、危険",
-        "sentenceAfter": "。",
-        "en": "Proceeding with the work while neglecting safety checks is extraordinarily dangerous.",
-        "answer": "極まりない",
-        "acceptedAnswers": [
-          "極まりない",
-          "きわまりない"
-        ],
-        "choices": [
-          "極まりない",
-          "に足りない",
-          "を禁じ得ない",
-          "に堪えない"
         ]
       }
     }

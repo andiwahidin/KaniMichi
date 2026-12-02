@@ -1,11 +1,78 @@
 {
   "level": 4,
-  "pack": "pack2",
+  "pack": "n4-pack2",
   "items": [
+    {
+      "id": "kv-n4-29",
+      "jlpt": 4,
+      "order": 31,
+      "word": "ビニール",
+      "reading": "びにーる",
+      "category": "katakana",
+      "partOfSpeech": "Noun",
+      "primaryMeaning": "plastic; vinyl (e.g., plastic bag)",
+      "acceptedMeanings": [
+        "plastic; vinyl (e.g., plastic bag)",
+        "plastic",
+        "vinyl",
+        "plastic bag"
+      ],
+      "usageNote": "In Japan, ビニール袋 means an everyday plastic shopping bag (not vinyl records).",
+      "example": {
+        "jp": "スーパーでビニール袋をもらいますか。",
+        "reading": "すーぱーでびにーるぶくろをもらいますか。",
+        "en": "Would you like a plastic bag at the supermarket?"
+      },
+      "quiz": {
+        "sentenceBefore": "濡れた傘を",
+        "sentenceAfter": "袋に入れてから店に入った。",
+        "en": "I put my wet umbrella into a plastic bag before entering the shop.",
+        "choices": [
+          "コンセント",
+          "アンケート",
+          "マンション",
+          "ビニール"
+        ]
+      }
+    },
+    {
+      "id": "kv-n4-30",
+      "jlpt": 4,
+      "order": 32,
+      "word": "レポート",
+      "reading": "れぽーと",
+      "category": "katakana",
+      "partOfSpeech": "Noun",
+      "primaryMeaning": "report; term paper",
+      "acceptedMeanings": [
+        "report; term paper",
+        "report",
+        "paper",
+        "essay",
+        "term paper"
+      ],
+      "usageNote": "Used heavily in university contexts (term paper / assignment) as well as business.",
+      "example": {
+        "jp": "金曜日までに歴史のレポートを出さなければなりません。",
+        "reading": "きんようびまでにれきしのれぽーとをださなければなりません。",
+        "en": "I have to submit my history term paper by Friday."
+      },
+      "quiz": {
+        "sentenceBefore": "図書館で資料を集めて、",
+        "sentenceAfter": "を書き上げた。",
+        "en": "I gathered materials at the library and finished writing my report.",
+        "choices": [
+          "ボランティア",
+          "コンセント",
+          "レポート",
+          "スケジュール"
+        ]
+      }
+    },
     {
       "id": "kv-n4-31",
       "jlpt": 4,
-      "order": 31,
+      "order": 33,
       "word": "ずいぶん",
       "reading": "ずいぶん",
       "category": "adverb",
@@ -38,7 +105,7 @@
     {
       "id": "kv-n4-32",
       "jlpt": 4,
-      "order": 32,
+      "order": 34,
       "word": "けっこう",
       "reading": "けっこう",
       "category": "adverb",
@@ -71,7 +138,7 @@
     {
       "id": "kv-n4-33",
       "jlpt": 4,
-      "order": 33,
+      "order": 35,
       "word": "しばらく",
       "reading": "しばらく",
       "category": "adverb",
@@ -97,70 +164,6 @@
           "ようやく",
           "すっかり",
           "なるべく"
-        ]
-      }
-    },
-    {
-      "id": "kv-n4-34",
-      "jlpt": 4,
-      "order": 34,
-      "word": "さっき",
-      "reading": "さっき",
-      "category": "adverb",
-      "partOfSpeech": "Adverb / Noun",
-      "primaryMeaning": "a little while ago; just now",
-      "acceptedMeanings": [
-        "a little while ago",
-        "just now",
-        "earlier"
-      ],
-      "usageNote": "Conversational word for a short time ago within the same day (formal equivalent: 先ほど).",
-      "example": {
-        "jp": "さっき田中さんから電話がありましたよ。",
-        "reading": "さっき たなかさんからでんわがありましたよ。",
-        "en": "There was a phone call from Tanaka-san a little while ago."
-      },
-      "quiz": {
-        "sentenceBefore": "あれ、",
-        "sentenceAfter": "までここに置いてあった鍵がない。",
-        "en": "Huh, the key that was sitting right here just a moment ago is gone.",
-        "choices": [
-          "さっき",
-          "そろそろ",
-          "ようやく",
-          "めったに"
-        ]
-      }
-    },
-    {
-      "id": "kv-n4-35",
-      "jlpt": 4,
-      "order": 35,
-      "word": "いよいよ",
-      "reading": "いよいよ",
-      "category": "adverb",
-      "partOfSpeech": "Adverb",
-      "primaryMeaning": "at last; finally (long-awaited moment)",
-      "acceptedMeanings": [
-        "at last",
-        "finally",
-        "more and more"
-      ],
-      "usageNote": "Builds anticipation right as a long-awaited event is about to begin (e.g. exam day, departure).",
-      "example": {
-        "jp": "いよいよ来週から日本留学が始まります。",
-        "reading": "いよいよらいしゅうからにほんりゅうがくがはじまります。",
-        "en": "My study abroad in Japan is finally starting next week."
-      },
-      "quiz": {
-        "sentenceBefore": "三か月準備してきた文化祭が、",
-        "sentenceAfter": "明日始まります。",
-        "en": "The school festival we prepared for three months is finally starting tomorrow.",
-        "choices": [
-          "いよいよ",
-          "たまに",
-          "やっぱり",
-          "ほとんど"
         ]
       }
     },
