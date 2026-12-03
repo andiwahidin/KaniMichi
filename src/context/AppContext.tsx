@@ -71,6 +71,13 @@ import type {
   AiGeneratedQuestionItem,
   ProficiencySnapshotSource,
 } from '../types/proficiency';
+import type {
+  DailyPlanUserProgress,
+  ExamGuideSubTab,
+  ExamGuideUserProgress,
+  ExamHubLaunchIntent,
+} from '../types/examGuide';
+import { getDailyStudyPlan } from '../data/dailyCurriculumEngine';
 import {
   buildProficiencySnapshot,
   computeLiveProficiencyReport,
@@ -242,6 +249,33 @@ interface AppContextValue {
   readinessLaunchIntent: ReadinessLaunchIntent | null;
   openReadinessCenter: (intent?: ReadinessLaunchIntent, targetLang?: ActiveLanguageScope) => void;
   clearReadinessLaunchIntent: () => void;
+  examHubLaunchIntent: ExamHubLaunchIntent | null;
+  openExamHubWithIntent: (
+    intent: ExamHubLaunchIntent,
+    targetLang?: SupportedLanguageId
+  ) => void;
+  openExamGuide: (
+    variantId?: ExamVariantId,
+    subTab?: ExamGuideSubTab,
+    sectionId?: string,
+    targetLang?: SupportedLanguageId
+  ) => void;
+  clearExamHubLaunchIntent: () => void;
+  toggleGuideQuestionTypeReviewed: (variantId: ExamVariantId, qTypeId: string) => void;
+  recordGuideStrategyQuizScore: (variantId: ExamVariantId, pct: number) => void;
+  toggleGuideChecklistItem: (variantId: ExamVariantId, itemId: string) => void;
+  toggleDailyTaskDone: (variantId: ExamVariantId, taskId: string) => void;
+  markDailyTaskVisited: (variantId: ExamVariantId, taskId: string) => void;
+  setDailyActiveDay: (variantId: ExamVariantId, dayNumber: number) => void;
+  completeDailyDayAndAdvance: (
+    variantId: ExamVariantId,
+    dayNumber: number,
+    taskIdsToMarkDone?: string[]
+  ) => void;
+  updateDailyPlanPrefs: (
+    variantId: ExamVariantId,
+    prefs: Partial<Pick<DailyPlanUserProgress, 'paceMode' | 'targetExamDate'>>
+  ) => void;
   saveExamStudyPlan: (plan: ExamStudyPlan) => void;
   recordDiagnosticAttempt: (
     attempt: DiagnosticAttemptRecord,
@@ -600,6 +634,109 @@ function mergeCloudAndLocalModules(
     }
   }
 
+  const examGuideProgress: Partial<Record<ExamVariantId, ExamGuideUserProgress>> = {
+    ...(remote.examGuideProgress ?? {}),
+  };
+  for (const [variantKey, localGuide] of Object.entries(local.examGuideProgress ?? {}) as [
+    ExamVariantId,
+    ExamGuideUserProgress | undefined,
+  ][]) {
+    if (!localGuide) continue;
+    const remoteGuide = examGuideProgress[variantKey];
+    if (!remoteGuide) {
+      examGuideProgress[variantKey] = localGuide;
+      needsCloudPush = true;
+    } else {
+      const reviewed = Array.from(
+        new Set([...remoteGuide.reviewedQuestionTypeIds, ...localGuide.reviewedQuestionTypeIds])
+      );
+      const checked = Array.from(
+        new Set([...remoteGuide.checkedChecklistIds, ...localGuide.checkedChecklistIds])
+      );
+      const bestQuiz =
+        remoteGuide.strategyQuizBestPct === null && localGuide.strategyQuizBestPct === null
+          ? null
+          : Math.max(
+              remoteGuide.strategyQuizBestPct ?? 0,
+              localGuide.strategyQuizBestPct ?? 0
+            );
+      if (
+        reviewed.length > remoteGuide.reviewedQuestionTypeIds.length ||
+        checked.length > remoteGuide.checkedChecklistIds.length ||
+        (bestQuiz ?? -1) > (remoteGuide.strategyQuizBestPct ?? -1)
+      ) {
+        examGuideProgress[variantKey] = {
+          reviewedQuestionTypeIds: reviewed,
+          checkedChecklistIds: checked,
+          strategyQuizBestPct: bestQuiz,
+          lastStudiedAt: Math.max(remoteGuide.lastStudiedAt ?? 0, localGuide.lastStudiedAt ?? 0) || null,
+        };
+        needsCloudPush = true;
+      }
+    }
+  }
+
+  const dailyPlanProgress: Partial<Record<ExamVariantId, DailyPlanUserProgress>> = {
+    ...(remote.dailyPlanProgress ?? {}),
+  };
+  for (const [variantKey, localPlan] of Object.entries(local.dailyPlanProgress ?? {}) as [
+    ExamVariantId,
+    DailyPlanUserProgress | undefined,
+  ][]) {
+    if (!localPlan) continue;
+    const remotePlan = dailyPlanProgress[variantKey];
+    if (!remotePlan) {
+      dailyPlanProgress[variantKey] = localPlan;
+      needsCloudPush = true;
+    } else {
+      const completedDays = Array.from(
+        new Set([...remotePlan.completedDays, ...localPlan.completedDays])
+      ).sort((a, b) => a - b);
+      const completedTaskIds = Array.from(
+        new Set([...remotePlan.completedTaskIds, ...localPlan.completedTaskIds])
+      );
+      const visitedTaskIds = Array.from(
+        new Set([...(remotePlan.visitedTaskIds ?? []), ...(localPlan.visitedTaskIds ?? [])])
+      );
+      const completedDayDates: Record<number, string> = {
+        ...(remotePlan.completedDayDates ?? {}),
+        ...(localPlan.completedDayDates ?? {}),
+      };
+      const dayUnlockedAt: Record<number, number> = {
+        ...(remotePlan.dayUnlockedAt ?? {}),
+        ...(localPlan.dayUnlockedAt ?? {}),
+      };
+      const lastCompletedDayDate =
+        [remotePlan.lastCompletedDayDate, localPlan.lastCompletedDayDate]
+          .filter((d): d is string => Boolean(d))
+          .sort()
+          .pop() ?? null;
+      const localNewer = (localPlan.lastUpdatedAt ?? 0) > (remotePlan.lastUpdatedAt ?? 0);
+      if (
+        completedDays.length > remotePlan.completedDays.length ||
+        completedTaskIds.length > remotePlan.completedTaskIds.length ||
+        visitedTaskIds.length > (remotePlan.visitedTaskIds?.length ?? 0) ||
+        localNewer
+      ) {
+        dailyPlanProgress[variantKey] = {
+          activeDay: localNewer ? localPlan.activeDay : Math.max(remotePlan.activeDay, localPlan.activeDay),
+          completedDays,
+          completedTaskIds,
+          visitedTaskIds,
+          completedDayDates,
+          lastCompletedDayDate,
+          dayUnlockedAt,
+          paceMode: localNewer ? localPlan.paceMode : remotePlan.paceMode,
+          targetExamDate: localNewer
+            ? localPlan.targetExamDate ?? remotePlan.targetExamDate
+            : remotePlan.targetExamDate ?? localPlan.targetExamDate,
+          lastUpdatedAt: Math.max(remotePlan.lastUpdatedAt ?? 0, localPlan.lastUpdatedAt ?? 0) || null,
+        };
+        needsCloudPush = true;
+      }
+    }
+  }
+
   return {
     merged: {
       ...remote,
@@ -623,6 +760,8 @@ function mergeCloudAndLocalModules(
       diagnosticHistory,
       activeLabHistory,
       dailyMissionProgress,
+      examGuideProgress,
+      dailyPlanProgress,
       aiTutorHistory,
     },
     needsCloudPush,
@@ -696,6 +835,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     useState<PronunciationTargetWord | null>(null);
   const [readinessLaunchIntent, setReadinessLaunchIntent] =
     useState<ReadinessLaunchIntent | null>(null);
+  const [examHubLaunchIntent, setExamHubLaunchIntent] =
+    useState<ExamHubLaunchIntent | null>(null);
 
   const [cloudUser, setCloudUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
@@ -2261,6 +2402,337 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setReadinessLaunchIntent(null);
   };
 
+  const openExamHubWithIntent = (
+    intent: ExamHubLaunchIntent,
+    targetLang?: SupportedLanguageId
+  ) => {
+    setExamHubLaunchIntent(intent);
+    const resolvedLang: SupportedLanguageId =
+      targetLang ??
+      (intent.variantId?.startsWith('jlpt-')
+        ? 'ja'
+        : intent.variantId === 'toafl'
+        ? 'ar'
+        : intent.variantId
+        ? 'en'
+        : activeLanguage === 'all'
+        ? 'ja'
+        : activeLanguage);
+    const examView: ActiveView = resolvedLang === 'ja' ? 'mock-exam' : 'lang-exam';
+    if (resolvedLang !== activeLanguage) {
+      setActiveLanguage(resolvedLang, examView);
+    } else {
+      setActiveView(examView);
+    }
+  };
+
+  const openExamGuide = (
+    variantId?: ExamVariantId,
+    subTab?: ExamGuideSubTab,
+    sectionId?: string,
+    targetLang?: SupportedLanguageId
+  ) => {
+    setExamHubLaunchIntent({
+      variantId,
+      tab: 'guide',
+      guideSubTab: subTab,
+      guideSectionId: sectionId,
+    });
+    const resolvedLang: SupportedLanguageId | undefined =
+      targetLang ??
+      (variantId?.startsWith('jlpt-')
+        ? 'ja'
+        : variantId === 'toafl'
+        ? 'ar'
+        : variantId
+        ? 'en'
+        : undefined);
+    if (resolvedLang && resolvedLang !== activeLanguage) {
+      setActiveLanguage(resolvedLang, 'exam-guide');
+    } else {
+      setActiveView('exam-guide');
+    }
+  };
+
+  const clearExamHubLaunchIntent = () => {
+    setExamHubLaunchIntent(null);
+  };
+
+  const toggleGuideQuestionTypeReviewed = (variantId: ExamVariantId, qTypeId: string) => {
+    const ts = Date.now();
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: ExamGuideUserProgress = prev.examGuideProgress?.[variantId] ?? {
+        reviewedQuestionTypeIds: [],
+        strategyQuizBestPct: null,
+        checkedChecklistIds: [],
+        lastStudiedAt: null,
+      };
+      const has = existing.reviewedQuestionTypeIds.includes(qTypeId);
+      const nextReviewed = has
+        ? existing.reviewedQuestionTypeIds.filter((id) => id !== qTypeId)
+        : [...existing.reviewedQuestionTypeIds, qTypeId];
+      return {
+        ...prev,
+        examGuideProgress: {
+          ...(prev.examGuideProgress ?? {}),
+          [variantId]: {
+            ...existing,
+            reviewedQuestionTypeIds: nextReviewed,
+            lastStudiedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const recordGuideStrategyQuizScore = (variantId: ExamVariantId, pct: number) => {
+    const ts = Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: ExamGuideUserProgress = prev.examGuideProgress?.[variantId] ?? {
+        reviewedQuestionTypeIds: [],
+        strategyQuizBestPct: null,
+        checkedChecklistIds: [],
+        lastStudiedAt: null,
+      };
+      const best =
+        existing.strategyQuizBestPct === null
+          ? pct
+          : Math.max(existing.strategyQuizBestPct, pct);
+      return {
+        ...prev,
+        examGuideProgress: {
+          ...(prev.examGuideProgress ?? {}),
+          [variantId]: {
+            ...existing,
+            strategyQuizBestPct: best,
+            lastStudiedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const toggleGuideChecklistItem = (variantId: ExamVariantId, itemId: string) => {
+    const ts = Date.now();
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: ExamGuideUserProgress = prev.examGuideProgress?.[variantId] ?? {
+        reviewedQuestionTypeIds: [],
+        strategyQuizBestPct: null,
+        checkedChecklistIds: [],
+        lastStudiedAt: null,
+      };
+      const has = existing.checkedChecklistIds.includes(itemId);
+      const nextChecked = has
+        ? existing.checkedChecklistIds.filter((id) => id !== itemId)
+        : [...existing.checkedChecklistIds, itemId];
+      return {
+        ...prev,
+        examGuideProgress: {
+          ...(prev.examGuideProgress ?? {}),
+          [variantId]: {
+            ...existing,
+            checkedChecklistIds: nextChecked,
+            lastStudiedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const toggleDailyTaskDone = (variantId: ExamVariantId, taskId: string) => {
+    const ts = Date.now();
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: DailyPlanUserProgress = prev.dailyPlanProgress?.[variantId] ?? {
+        activeDay: 1,
+        completedDays: [],
+        completedTaskIds: [],
+        paceMode: 'normal',
+        targetExamDate: null,
+        lastUpdatedAt: null,
+      };
+      const has = existing.completedTaskIds.includes(taskId);
+      const nextTasks = has
+        ? existing.completedTaskIds.filter((id) => id !== taskId)
+        : [...existing.completedTaskIds, taskId];
+      return {
+        ...prev,
+        dailyPlanProgress: {
+          ...(prev.dailyPlanProgress ?? {}),
+          [variantId]: {
+            ...existing,
+            completedTaskIds: nextTasks,
+            lastUpdatedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const markDailyTaskVisited = (variantId: ExamVariantId, taskId: string) => {
+    const ts = Date.now();
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: DailyPlanUserProgress = prev.dailyPlanProgress?.[variantId] ?? {
+        activeDay: 1,
+        completedDays: [],
+        completedTaskIds: [],
+        visitedTaskIds: [],
+        completedDayDates: {},
+        lastCompletedDayDate: null,
+        dayUnlockedAt: { 1: ts },
+        paceMode: 'normal',
+        targetExamDate: null,
+        lastUpdatedAt: null,
+      };
+      const prevVisited = existing.visitedTaskIds ?? [];
+      if (prevVisited.includes(taskId)) return prev;
+      return {
+        ...prev,
+        dailyPlanProgress: {
+          ...(prev.dailyPlanProgress ?? {}),
+          [variantId]: {
+            ...existing,
+            visitedTaskIds: [...prevVisited, taskId],
+            lastUpdatedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const setDailyActiveDay = (variantId: ExamVariantId, dayNumber: number) => {
+    const plan = getDailyStudyPlan(variantId);
+    const clamped = Math.min(plan.totalDays, Math.max(1, Math.round(dayNumber)));
+    const ts = Date.now();
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: DailyPlanUserProgress = prev.dailyPlanProgress?.[variantId] ?? {
+        activeDay: 1,
+        completedDays: [],
+        completedTaskIds: [],
+        visitedTaskIds: [],
+        completedDayDates: {},
+        lastCompletedDayDate: null,
+        dayUnlockedAt: { 1: ts },
+        paceMode: 'normal',
+        targetExamDate: null,
+        lastUpdatedAt: null,
+      };
+      // Prevent jumping past the highest unlocked sequential day
+      const maxUnlockedDay = Math.min(plan.totalDays, Math.max(1, existing.activeDay));
+      const safeDay = Math.min(clamped, maxUnlockedDay);
+      return {
+        ...prev,
+        dailyPlanProgress: {
+          ...(prev.dailyPlanProgress ?? {}),
+          [variantId]: {
+            ...existing,
+            activeDay: safeDay,
+            lastUpdatedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const completeDailyDayAndAdvance = (
+    variantId: ExamVariantId,
+    dayNumber: number,
+    taskIdsToMarkDone: string[] = []
+  ) => {
+    const plan = getDailyStudyPlan(variantId);
+    const clampedDay = Math.min(plan.totalDays, Math.max(1, Math.round(dayNumber)));
+    const nextDay = Math.min(plan.totalDays, clampedDay + 1);
+    const ts = Date.now();
+    const todayStr = getTodayDateStr(ts);
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: DailyPlanUserProgress = prev.dailyPlanProgress?.[variantId] ?? {
+        activeDay: 1,
+        completedDays: [],
+        completedTaskIds: [],
+        visitedTaskIds: [],
+        completedDayDates: {},
+        lastCompletedDayDate: null,
+        dayUnlockedAt: { 1: ts },
+        paceMode: 'normal',
+        targetExamDate: null,
+        lastUpdatedAt: null,
+      };
+      const completedDays = Array.from(new Set([...existing.completedDays, clampedDay])).sort(
+        (a, b) => a - b
+      );
+      const completedTaskIds = Array.from(
+        new Set([...existing.completedTaskIds, ...taskIdsToMarkDone])
+      );
+      const visitedTaskIds = Array.from(
+        new Set([...(existing.visitedTaskIds ?? []), ...taskIdsToMarkDone])
+      );
+      const completedDayDates: Record<number, string> = {
+        ...(existing.completedDayDates ?? {}),
+        [clampedDay]: todayStr,
+      };
+      const dayUnlockedAt: Record<number, number> = {
+        ...(existing.dayUnlockedAt ?? { 1: ts }),
+        [nextDay]: existing.dayUnlockedAt?.[nextDay] ?? ts,
+      };
+      const activity = updateHistoryAndStreak(prev, 1, 1, 0, ts, 0, 15);
+      return {
+        ...prev,
+        ...activity,
+        dailyPlanProgress: {
+          ...(prev.dailyPlanProgress ?? {}),
+          [variantId]: {
+            ...existing,
+            activeDay: Math.max(existing.activeDay, nextDay),
+            completedDays,
+            completedTaskIds,
+            visitedTaskIds,
+            completedDayDates,
+            lastCompletedDayDate: todayStr,
+            dayUnlockedAt,
+            lastUpdatedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const updateDailyPlanPrefs = (
+    variantId: ExamVariantId,
+    prefs: Partial<Pick<DailyPlanUserProgress, 'paceMode' | 'targetExamDate'>>
+  ) => {
+    const ts = Date.now();
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: DailyPlanUserProgress = prev.dailyPlanProgress?.[variantId] ?? {
+        activeDay: 1,
+        completedDays: [],
+        completedTaskIds: [],
+        paceMode: 'normal',
+        targetExamDate: null,
+        lastUpdatedAt: null,
+      };
+      return {
+        ...prev,
+        dailyPlanProgress: {
+          ...(prev.dailyPlanProgress ?? {}),
+          [variantId]: {
+            ...existing,
+            ...prefs,
+            lastUpdatedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
   const saveExamStudyPlan = (plan: ExamStudyPlan) => {
     const ts = Date.now();
     setNow(ts);
@@ -3086,6 +3558,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         readinessLaunchIntent,
         openReadinessCenter,
         clearReadinessLaunchIntent,
+        examHubLaunchIntent,
+        openExamHubWithIntent,
+        openExamGuide,
+        clearExamHubLaunchIntent,
+        toggleGuideQuestionTypeReviewed,
+        recordGuideStrategyQuizScore,
+        toggleGuideChecklistItem,
+        toggleDailyTaskDone,
+        markDailyTaskVisited,
+        setDailyActiveDay,
+        completeDailyDayAndAdvance,
+        updateDailyPlanPrefs,
         saveExamStudyPlan,
         recordDiagnosticAttempt,
         recordActiveLabSession,

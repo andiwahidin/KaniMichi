@@ -30,6 +30,11 @@ import type {
   ProficiencySnapshot,
 } from './proficiency';
 import type { SupportedLanguageId } from './language';
+import type { ExamVariantId } from './examPackage';
+import type {
+  DailyPlanUserProgress,
+  ExamGuideUserProgress,
+} from './examGuide';
 
 export type ItemType = 'radical' | 'kanji' | 'vocabulary';
 
@@ -258,6 +263,10 @@ export interface UserState {
   aiQuestionBank?: AiGeneratedQuestionItem[];
   /** Per-account AI Tutor conversation memory synced to cloud */
   aiTutorHistory?: AiSavedChatMessage[];
+  /** Per-exam variant blueprint mastery, strategy quiz score, and test-day checklist progress */
+  examGuideProgress?: Partial<Record<ExamVariantId, ExamGuideUserProgress>>;
+  /** Per-exam variant Day 1..N daily study plan progress */
+  dailyPlanProgress?: Partial<Record<ExamVariantId, DailyPlanUserProgress>>;
   history: ReviewHistoryEntry[];
   settings: UserSettings;
   streakDays: number;
@@ -290,6 +299,8 @@ export type ActiveView =
   | 'lang-listening'
   | 'lang-studio'
   | 'lang-exam'
+  | 'exam-guide'
+  | 'material-bank'
   | 'profile'
   | 'admin';
 

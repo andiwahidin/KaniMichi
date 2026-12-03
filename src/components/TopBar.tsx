@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Globe, Menu, Sparkles, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { getDefaultVariantForLanguage } from '../data/dailyCurriculumEngine';
 import { ActiveView } from '../types/curriculum';
-import type { ActiveLanguageScope } from '../types/language';
+import type { ActiveLanguageScope, SupportedLanguageId } from '../types/language';
 import { PWAInstallButton } from './PWAInstallButton';
 import { openAiTutorWithPrompt } from './AiTutorDrawer';
 
@@ -24,14 +25,14 @@ const LANGUAGE_OPTIONS: {
     id: 'all',
     label: 'Semua Bahasa',
     shortLabel: 'Semua',
-    subtitle: 'Beranda Gabungan',
+    subtitle: 'Ringkasan Harian Gabungan',
     accentDot: 'bg-[#0284C7]',
   },
   {
     id: 'ja',
     label: 'Bahasa Jepang',
     shortLabel: 'Jepang',
-    subtitle: 'JLPT N5–N1 · Kurikulum Resmi',
+    subtitle: 'JLPT N5–N1 · 30–60 Hari',
     accentDot: 'bg-[#E11D48]',
   },
   {
@@ -45,50 +46,69 @@ const LANGUAGE_OPTIONS: {
     id: 'ar',
     label: 'Bahasa Arab',
     shortLabel: 'Arab',
-    subtitle: 'TOAFL · Fusha RTL',
+    subtitle: 'TOAFL · 30 Hari Fusha',
     accentDot: 'bg-[#059669]',
   },
+];
+
+const JA_MATERIAL_VIEWS: ActiveView[] = [
+  'material-bank',
+  'levels',
+  'radicals',
+  'kanji',
+  'vocabulary',
+  'kana-vocab',
+  'grammar',
+  'reading',
+  'listening',
+  'writing',
+  'pronunciation',
+  'lang-studio',
+];
+
+const LANG_MATERIAL_VIEWS: ActiveView[] = [
+  'material-bank',
+  'lang-vocab',
+  'lang-grammar',
+  'lang-reading',
+  'lang-listening',
+  'lang-studio',
 ];
 
 function getNavItemsForScope(scope: ActiveLanguageScope): NavLinkItem[] {
   switch (scope) {
     case 'ja':
       return [
-        { id: 'dashboard', label: 'Beranda' },
-        { id: 'levels', label: 'Materi N5–N1', matchViews: ['levels', 'radicals', 'kanji', 'vocabulary', 'kana-vocab'] },
-        { id: 'grammar', label: 'Tata Bahasa' },
-        { id: 'reading', label: 'Membaca' },
-        { id: 'listening', label: 'Mendengar' },
-        { id: 'lang-studio', label: 'Studio AI' },
-        { id: 'mock-exam', label: 'Simulasi JLPT' },
+        { id: 'dashboard', label: 'Program Harian' },
+        { id: 'exam-guide', label: 'Panduan Ujian' },
+        { id: 'material-bank', label: 'Bank Materi', matchViews: JA_MATERIAL_VIEWS },
+        { id: 'mock-exam', label: 'Pusat Ujian', matchViews: ['mock-exam', 'readiness'] },
       ];
     case 'en':
       return [
-        { id: 'lang-home', label: 'Beranda' },
-        { id: 'lang-vocab', label: 'Kosakata' },
-        { id: 'lang-grammar', label: 'Tata Bahasa' },
-        { id: 'lang-reading', label: 'Membaca' },
-        { id: 'lang-listening', label: 'Mendengar' },
-        { id: 'lang-studio', label: 'Studio AI' },
-        { id: 'lang-exam', label: 'Simulasi' },
+        { id: 'lang-home', label: 'Program Harian', matchViews: ['lang-home', 'dashboard'] },
+        { id: 'exam-guide', label: 'Panduan Ujian' },
+        { id: 'material-bank', label: 'Bank Materi', matchViews: LANG_MATERIAL_VIEWS },
+        { id: 'lang-exam', label: 'Pusat Ujian', matchViews: ['lang-exam', 'readiness'] },
       ];
     case 'ar':
       return [
-        { id: 'lang-home', label: 'Beranda' },
-        { id: 'lang-vocab', label: 'Mufradat' },
-        { id: 'lang-grammar', label: 'Qawaid' },
-        { id: 'lang-reading', label: "Qira'ah" },
-        { id: 'lang-listening', label: "Istima'" },
-        { id: 'lang-studio', label: 'Studio AI' },
-        { id: 'lang-exam', label: 'Simulasi TOAFL' },
+        { id: 'lang-home', label: 'Program Harian', matchViews: ['lang-home', 'dashboard'] },
+        { id: 'exam-guide', label: 'Panduan Ujian' },
+        { id: 'material-bank', label: 'Bank Materi', matchViews: LANG_MATERIAL_VIEWS },
+        { id: 'lang-exam', label: 'Pusat Ujian', matchViews: ['lang-exam', 'readiness'] },
       ];
     case 'all':
     default:
       return [
-        { id: 'dashboard', label: 'Beranda', targetLang: 'all' },
-        { id: 'dashboard', label: 'Jepang · JLPT', targetLang: 'ja' },
-        { id: 'lang-home', label: 'Inggris · TOEFL/IELTS', targetLang: 'en' },
-        { id: 'lang-home', label: 'Arab · TOAFL', targetLang: 'ar' },
+        { id: 'dashboard', label: 'Program Harian', targetLang: 'all' },
+        { id: 'exam-guide', label: 'Panduan Ujian' },
+        {
+          id: 'material-bank',
+          label: 'Bank Materi',
+          matchViews: [...JA_MATERIAL_VIEWS, ...LANG_MATERIAL_VIEWS],
+        },
+        { id: 'mock-exam', label: 'Pusat Ujian', targetLang: 'ja', matchViews: ['mock-exam', 'lang-exam', 'readiness'] },
       ];
   }
 }
@@ -98,11 +118,11 @@ export const TopBar: React.FC = () => {
     state,
     now,
     activeLanguage,
+    activeExamTrack,
     setActiveLanguage,
     activeView,
     setActiveView,
     availableReviews,
-    lessonQueue,
     cloudUser,
     isAdmin,
     openAuthModal,
@@ -148,6 +168,16 @@ export const TopBar: React.FC = () => {
   const jaDue = availableReviews.length;
   const totalDueAll = jaDue + langDueCounts.enDue + langDueCounts.arDue;
 
+  const activeDayNumber = React.useMemo(() => {
+    const lang: SupportedLanguageId = activeLanguage === 'all' ? 'ja' : activeLanguage;
+    const variant = getDefaultVariantForLanguage(
+      lang,
+      activeExamTrack ?? undefined,
+      state.currentLevel
+    );
+    return state.dailyPlanProgress?.[variant]?.activeDay ?? 1;
+  }, [activeExamTrack, activeLanguage, state.currentLevel, state.dailyPlanProgress]);
+
   const currentLangMeta =
     LANGUAGE_OPTIONS.find((opt) => opt.id === activeLanguage) ?? LANGUAGE_OPTIONS[0];
   const navItems = getNavItemsForScope(activeLanguage);
@@ -170,11 +200,16 @@ export const TopBar: React.FC = () => {
       ? 'bg-[#059669]'
       : 'bg-[#0284C7]';
 
+  const isOnDailyHome = activeView === 'dashboard' || activeView === 'lang-home';
+
   const handlePrimaryAction = () => {
     setMobileMenuOpen(false);
+    if (!isOnDailyHome) {
+      setActiveView(activeLanguage === 'ja' || activeLanguage === 'all' ? 'dashboard' : 'lang-home');
+      return;
+    }
     if (activeLanguage === 'ja') {
       if (jaDue > 0) setActiveView('review');
-      else if (lessonQueue.length > 0) setActiveView('lesson');
       else setActiveView('mock-exam');
       return;
     }
@@ -188,7 +223,6 @@ export const TopBar: React.FC = () => {
       else setActiveView('lang-exam');
       return;
     }
-    // Unified mode
     if (jaDue > 0) {
       setActiveLanguage('ja', 'review');
     } else if (langDueCounts.enDue > 0) {
@@ -196,28 +230,27 @@ export const TopBar: React.FC = () => {
     } else if (langDueCounts.arDue > 0) {
       setActiveLanguage('ar', 'lang-vocab');
     } else {
-      setActiveLanguage('en', 'lang-exam');
+      setActiveLanguage('ja', 'dashboard');
     }
   };
 
-  const primaryLabel =
-    activeLanguage === 'ja'
-      ? jaDue > 0
-        ? `Review (${jaDue})`
-        : lessonQueue.length > 0
-        ? `Pelajaran (${lessonQueue.length})`
-        : 'Mogi Shiken'
-      : activeLanguage === 'en'
-      ? langDueCounts.enDue > 0
-        ? `Review EN (${langDueCounts.enDue})`
-        : 'Simulasi Tes'
-      : activeLanguage === 'ar'
-      ? langDueCounts.arDue > 0
-        ? `Review AR (${langDueCounts.arDue})`
-        : 'Simulasi TOAFL'
-      : totalDueAll > 0
-      ? `Review (${totalDueAll})`
-      : 'Mulai Simulasi';
+  const primaryLabel = !isOnDailyHome
+    ? `Hari ke-${activeDayNumber}`
+    : activeLanguage === 'ja'
+    ? jaDue > 0
+      ? `Review (${jaDue})`
+      : `Hari ke-${activeDayNumber}`
+    : activeLanguage === 'en'
+    ? langDueCounts.enDue > 0
+      ? `Review EN (${langDueCounts.enDue})`
+      : `Hari ke-${activeDayNumber}`
+    : activeLanguage === 'ar'
+    ? langDueCounts.arDue > 0
+      ? `Review AR (${langDueCounts.arDue})`
+      : `Hari ke-${activeDayNumber}`
+    : totalDueAll > 0
+    ? `Review (${totalDueAll})`
+    : `Hari ke-${activeDayNumber}`;
 
   return (
     <header className="sticky top-0 z-30 safe-top bg-white/95 dark:bg-[#161A22]/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">

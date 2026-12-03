@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   Award,
+  BookOpen,
   BookOpenCheck,
   Clock,
   Layers,
@@ -30,8 +31,10 @@ import type {
   FullExamAttemptRecord,
   FullExamPackage,
 } from '../types/examPackage';
+import type { ExamCenterTab, ExamGuideSubTab } from '../types/examGuide';
 import type { SupportedLanguageId } from '../types/language';
 import { ExamDrillingRunner } from './ExamDrillingRunner';
+import { ExamGuideView } from './ExamGuideView';
 import { ExamWeaknessAnalytics } from './ExamWeaknessAnalytics';
 import { ProctoredExamRunner } from './ProctoredExamRunner';
 
@@ -40,13 +43,20 @@ interface ExamCenterHubProps {
   initialVariantId?: ExamVariantId;
 }
 
-type HubTab = 'packages' | 'drilling' | 'analytics';
+type HubTab = ExamCenterTab;
 
 export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
   language,
   initialVariantId,
 }) => {
-  const { state, activeExamTrack, setActiveExamTrack, openReadinessCenter } = useApp();
+  const {
+    state,
+    activeExamTrack,
+    setActiveExamTrack,
+    openReadinessCenter,
+    examHubLaunchIntent,
+    clearExamHubLaunchIntent,
+  } = useApp();
 
   const variantsForLanguage = useMemo(
     () => EXAM_VARIANT_CATALOG.filter((v) => v.language === language),
@@ -72,6 +82,8 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
 
   const [selectedVariant, setSelectedVariant] = useState<ExamVariantId>(resolveInitialVariant);
   const [activeTab, setActiveTab] = useState<HubTab>('packages');
+  const [guideSubTab, setGuideSubTab] = useState<ExamGuideSubTab | undefined>(undefined);
+  const [guideSectionId, setGuideSectionId] = useState<string | undefined>(undefined);
 
   const [manifest, setManifest] = useState<ExamPackageManifest | null>(null);
   const [loadingManifest, setLoadingManifest] = useState(true);
@@ -89,7 +101,7 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
     reviewAttempt: FullExamAttemptRecord | null;
   } | null>(null);
 
-  // Drilling handoff state (from Weakness Analytics or Post-Exam Report)
+  // Drilling handoff state (from Weakness Analytics, Exam Guide, or Post-Exam Report)
   const [drillTarget, setDrillTarget] = useState<{
     sectionId: string;
     subTypeId: string;
@@ -102,6 +114,35 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
     setActiveRunner(null);
     setDrillTarget(null);
   }, [language, resolveInitialVariant]);
+
+  // Consume deep-link launch intent (from Program Harian, Panduan Ujian, etc.)
+  useEffect(() => {
+    if (!examHubLaunchIntent) return;
+    if (
+      examHubLaunchIntent.variantId &&
+      variantsForLanguage.some((v) => v.id === examHubLaunchIntent.variantId)
+    ) {
+      setSelectedVariant(examHubLaunchIntent.variantId);
+    }
+    if (examHubLaunchIntent.tab) {
+      setActiveTab(examHubLaunchIntent.tab);
+    }
+    if (examHubLaunchIntent.guideSubTab) {
+      setGuideSubTab(examHubLaunchIntent.guideSubTab);
+    }
+    if (examHubLaunchIntent.guideSectionId) {
+      setGuideSectionId(examHubLaunchIntent.guideSectionId);
+    }
+    if (examHubLaunchIntent.drillSectionId || examHubLaunchIntent.drillSubTypeId) {
+      setDrillTarget({
+        sectionId: examHubLaunchIntent.drillSectionId ?? 'all',
+        subTypeId: examHubLaunchIntent.drillSubTypeId ?? 'all',
+        autoStart: false,
+      });
+    }
+    clearExamHubLaunchIntent();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [examHubLaunchIntent, variantsForLanguage]);
 
   // Load manifest.json once
   useEffect(() => {
@@ -223,10 +264,11 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
             </p>
           </div>
 
-          {/* 3-Tab Segmented Navigation (Full-width grid on mobile so zero horizontal clipping) */}
-          <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-50 dark:bg-slate-950 gap-1 shrink-0">
+          {/* 4-Tab Segmented Navigation (2x2 on small screens, single row on sm+) */}
+          <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-50 dark:bg-slate-950 gap-1 shrink-0">
             {(
               [
+                ['guide', 'Panduan & Materi', 'Panduan', BookOpen],
                 ['packages', 'Paket Ujian Utuh', 'Paket Ujian', BookOpenCheck],
                 ['drilling', 'Latihan Komponen', 'Drilling', Target],
                 ['analytics', 'Analisis Kelemahan', 'Analisis', Activity],
@@ -236,7 +278,7 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
                 key={tabId}
                 type="button"
                 onClick={() => setActiveTab(tabId)}
-                className={`inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-[11px] sm:text-xs font-bold transition-colors cursor-pointer text-center ${
+                className={`inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-[11px] sm:text-xs font-bold transition-colors cursor-pointer text-center ${
                   activeTab === tabId
                     ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -322,8 +364,16 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
         )}
       </div>
 
-      {/* Loading / Error State */}
-      {loadingManifest ? (
+      {/* Tab Content */}
+      {activeTab === 'guide' ? (
+        <ExamGuideView
+          mode="embedded"
+          variantId={selectedVariant}
+          initialSubTab={guideSubTab}
+          initialSectionId={guideSectionId}
+          onLaunchDrill={(secId, stId) => handleLaunchDrill(secId ?? 'all', stId ?? 'all')}
+        />
+      ) : loadingManifest ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3 text-slate-500 dark:text-slate-400">
           <Loader2 className="w-6 h-6 animate-spin text-sky-600" />
           <p className="text-sm font-medium">Memuat katalog paket ujian resmi...</p>
@@ -333,7 +383,7 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
           {manifestError}
         </div>
       ) : activeTab === 'packages' ? (
-        /* TAB 1: FULL-LENGTH OFFICIAL EXAM PACKAGES */
+        /* TAB 2: FULL-LENGTH OFFICIAL EXAM PACKAGES */
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {variantPackages.map((item) => {

@@ -3,7 +3,6 @@ import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { AppProvider, useApp } from './context/AppContext';
 import { TopBar } from './components/TopBar';
-import { Dashboard } from './components/Dashboard';
 import { ItemDetailModal } from './components/ItemDetailModal';
 import { SettingsModal } from './components/SettingsModal';
 import { AuthModal } from './components/AuthModal';
@@ -71,16 +70,6 @@ const PronunciationHub = lazy(() =>
   }))
 );
 
-const UnifiedHomeDashboard = lazy(() =>
-  import('./components/UnifiedHomeDashboard').then((m) => ({
-    default: m.UnifiedHomeDashboard,
-  }))
-);
-const LanguageWorkspaceHome = lazy(() =>
-  import('./components/LanguageWorkspaceHome').then((m) => ({
-    default: m.LanguageWorkspaceHome,
-  }))
-);
 const LanguageVocabSrsHub = lazy(() =>
   import('./components/LanguageVocabSrsHub').then((m) => ({
     default: m.LanguageVocabSrsHub,
@@ -114,6 +103,21 @@ const MultiExamSimulatorHub = lazy(() =>
 const ExamReadinessHub = lazy(() =>
   import('./components/ExamReadinessHub').then((m) => ({
     default: m.ExamReadinessHub,
+  }))
+);
+const DailyProgramHub = lazy(() =>
+  import('./components/DailyProgramHub').then((m) => ({
+    default: m.DailyProgramHub,
+  }))
+);
+const ExamGuideView = lazy(() =>
+  import('./components/ExamGuideView').then((m) => ({
+    default: m.ExamGuideView,
+  }))
+);
+const MaterialBankHub = lazy(() =>
+  import('./components/MaterialBankHub').then((m) => ({
+    default: m.MaterialBankHub,
   }))
 );
 
@@ -206,16 +210,14 @@ const AppShell: React.FC = () => {
       <TopBar />
 
       <div className="flex-1 min-w-0 w-full">
-        {activeView === 'dashboard' && activeLanguage === 'ja' && <Dashboard />}
         <Suspense fallback={<ModuleLoadingFallback />}>
-          {activeView === 'dashboard' && activeLanguage === 'all' && <UnifiedHomeDashboard />}
-          {activeView === 'dashboard' &&
-            (activeLanguage === 'en' || activeLanguage === 'ar') && (
-              <LanguageWorkspaceHome lang={activeLanguage} />
-            )}
+          {/* Primary Daily-First Architecture (4 Pillars) */}
+          {activeView === 'dashboard' && <DailyProgramHub scope={activeLanguage} />}
+          {activeView === 'lang-home' && <DailyProgramHub scope={workspaceLang} />}
+          {activeView === 'exam-guide' && <ExamGuideView mode="standalone" />}
+          {activeView === 'material-bank' && <MaterialBankHub />}
 
           {/* Multi-language workspace views (English & Arabic) */}
-          {activeView === 'lang-home' && <LanguageWorkspaceHome lang={workspaceLang} />}
           {activeView === 'lang-vocab' && <LanguageVocabSrsHub lang={workspaceLang} />}
           {activeView === 'lang-grammar' && <LanguageGrammarHub lang={workspaceLang} />}
           {activeView === 'lang-reading' && <LanguageReadingHub lang={workspaceLang} />}
