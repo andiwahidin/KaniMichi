@@ -1,0 +1,473 @@
+{
+  "pack": "pack3",
+  "items": [
+    {
+      "id": "en-r-014",
+      "lang": "en",
+      "order": 14,
+      "title": "Public Notice & Email: Harborview Ferry Terminal Schedule Revision",
+      "tracks": ["toeic"],
+      "genre": "TOEIC Part 7 · Double Passage (Notice + Email)",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "[PUBLIC NOTICE — HARBORVIEW MARINE AUTHORITY]\nEffective May 12 through May 26, Pier 3 at Harborview Terminal will undergo hydraulic ramp replacement. During this two-week window, all East Bay commuter ferries will depart from Pier 5, located 200 meters south of the main ticketing hall. Express departures at 07:15 and 08:00 will operate as usual, while the 10:30 mid-morning sailing is temporarily suspended. Passengers holding monthly commuter passes will receive an automatic 10% credit on June renewals.",
+        "[EMAIL — TO: All Field Sales Staff | FROM: Clara Lim, Operations Coordinator | DATE: May 10]\nHi everyone, please note the Pier 3 closure announced by Harborview Marine Authority before visiting our East Bay showroom next week. Because the 10:30 ferry will not run, anyone scheduled for late-morning client demos should take either the 08:00 express ferry or reserve a company electric van through the Fleet Desk at least 24 hours in advance. Also allow an extra five minutes to walk to Pier 5."
+      ],
+      "vocabularyGlossary": [
+        { "term": "hydraulic ramp", "meaningId": "jembatan naik-turun hidrolik" },
+        { "term": "suspended", "meaningId": "dihentikan sementara" },
+        { "term": "Fleet Desk", "meaningId": "bagian pemesanan kendaraan operasional" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-014-q1",
+          "questionType": "detail",
+          "prompt": "Why are East Bay ferries departing from Pier 5 between May 12 and May 26?",
+          "choices": [
+            "Pier 3 is having its hydraulic ramp replaced.",
+            "The main ticketing hall is being relocated permanently.",
+            "East Bay showroom requested a private dock.",
+            "Ticket prices at Pier 3 have increased."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Pengumuman menyatakan Pier 3 menjalani penggantian ramp hidrolik dari 12 hingga 26 Mei."
+        },
+        {
+          "id": "en-r-014-q2",
+          "questionType": "detail",
+          "prompt": "What compensation will monthly pass holders receive?",
+          "choices": [
+            "A free company van voucher",
+            "An automatic 10% credit toward June renewal",
+            "Complimentary breakfast on express ferries",
+            "A full cash refund for May"
+          ],
+          "correctIndex": 1,
+          "explanationId": "Pemegang kartu bulanan otomatis menerima kredit potongan 10% untuk perpanjangan bulan Juni."
+        },
+        {
+          "id": "en-r-014-q3",
+          "questionType": "inference",
+          "prompt": "What must a sales representative do to visit the East Bay showroom at 11:00 AM on May 15 by van?",
+          "choices": [
+            "Book a company electric van through the Fleet Desk by May 14.",
+            "Wait at Pier 3 for the 10:30 sailing.",
+            "Buy a monthly pass at Pier 5.",
+            "Reschedule all client demos until June."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Email Clara mensyaratkan pemesanan van melalui Fleet Desk minimal 24 jam sebelumnya (berarti paling lambat 14 Mei untuk perjalanan 15 Mei)."
+        },
+        {
+          "id": "en-r-014-q4",
+          "questionType": "mcq",
+          "prompt": "Why does Clara advise staff to allow an extra five minutes?",
+          "choices": [
+            "Pier 5 is 200 meters farther south from the main ticketing hall.",
+            "Security inspections now check laptops manually.",
+            "The 08:00 express ferry leaves five minutes earlier.",
+            "Traffic around the Fleet Desk is congested."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Menggabungkan info kedua dokumen: Pier 5 berada 200 meter di selatan aula tiket utama sehingga butuh tambahan 5 menit berjalan kaki."
+        }
+      ]
+    },
+    {
+      "id": "en-r-015",
+      "lang": "en",
+      "order": 15,
+      "title": "Invoice & Customer Support Thread: Apex Office Ergonomics Order #8842",
+      "tracks": ["toeic"],
+      "genre": "TOEIC Part 7 · Business Order & Support",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "[ORDER SUMMARY — APEX OFFICE ERGONOMICS | ORDER #8842 | DELIVERED: OCT 4]\nBuyer: Meridian Design Studio (Attn: Daniel Park)\nItems: 12x ErgoMesh Pro Chairs ($280 each) — Subtotal $3,360 | 4x Adjustable Standing Desks ($450 each) — Subtotal $1,800 | White-Glove Assembly Fee: $150 (WAIVED on orders over $5,000).\nTotal Paid: $5,160. Standard 5-year structural warranty applies.",
+        "[EMAIL — FROM: Daniel Park | TO: support@apexergo.com | DATE: OCT 5]\nHello, our furniture arrived yesterday morning and the assembly crew did a wonderful job setting up all four desks. However, two of the twelve ErgoMesh chairs arrived with cracked caster wheels, and our printed receipt still shows a $150 assembly charge even though our order exceeded $5,000. Could you dispatch replacement wheels and issue a $150 refund to our corporate card?",
+        "[REPLY — FROM: Nadia Hassan, Apex Support | DATE: OCT 5]\nDear Mr. Park, I apologize for both oversights. Express replacement caster sets are shipping today under tracking #AX-902 and will arrive by Tuesday noon at no cost. Regarding the billing error, we have already processed a $150 credit back to your corporate card; please allow 3–5 business days for it to appear on your statement."
+      ],
+      "vocabularyGlossary": [
+        { "term": "caster wheels", "meaningId": "roda kursi kantor" },
+        { "term": "oversights", "meaningId": "kelalaian / kekeliruan yang terlewat" },
+        { "term": "corporate card", "meaningId": "kartu kredit/debit perusahaan" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-015-q1",
+          "questionType": "detail",
+          "prompt": "Why should the $150 assembly fee have been waived?",
+          "choices": [
+            "Because the studio ordered more than ten desks",
+            "Because the total order value exceeded $5,000",
+            "Because Meridian Design Studio assembled the furniture themselves",
+            "Because two chairs arrived with damaged wheels"
+          ],
+          "correctIndex": 1,
+          "explanationId": "Ringkasan pesanan menyatakan biaya perakitan $150 digratiskan ('WAIVED') untuk pesanan di atas $5.000 (pesanan ini $5.160)."
+        },
+        {
+          "id": "en-r-015-q2",
+          "questionType": "detail",
+          "prompt": "Which items arrived in satisfactory condition?",
+          "choices": [
+            "All four adjustable standing desks and ten of the twelve chairs",
+            "All twelve chairs and two of the four desks",
+            "Only the replacement caster sets",
+            "None of the furniture items"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Daniel memuji pemasangan keempat meja dan hanya dua dari dua belas kursi yang rodanya retak (berarti 10 kursi lainnya baik)."
+        },
+        {
+          "id": "en-r-015-q3",
+          "questionType": "detail",
+          "prompt": "How will Apex Office Ergonomics resolve the billing mistake?",
+          "choices": [
+            "By mailing a paper check next month",
+            "By crediting $150 back to Meridian's corporate card within 3–5 business days",
+            "By shipping an extra chair free of charge",
+            "By extending the warranty to ten years"
+          ],
+          "correctIndex": 1,
+          "explanationId": "Nadia mengonfirmasi kredit $150 sudah diproses kembali ke kartu perusahaan (masuk dalam 3–5 hari kerja)."
+        },
+        {
+          "id": "en-r-015-q4",
+          "questionType": "vocab",
+          "prompt": "The word 'oversights' in Nadia's reply is closest in meaning to ___.",
+          "choices": ["unintentional mistakes", "executive inspections", "shipping delays", "warranty extensions"],
+          "correctIndex": 0,
+          "explanationId": "'Oversight' dalam korespondensi layanan pelanggan berarti kelalaian/kesalahan yang tidak disengaja."
+        }
+      ]
+    },
+    {
+      "id": "en-r-016",
+      "lang": "en",
+      "order": 16,
+      "title": "Job Posting & Internal Memo: Regional Supply-Chain Analyst Opening",
+      "tracks": ["toeic"],
+      "genre": "TOEIC Part 7 · Recruitment & HR",
+      "recommendedMinutes": 5,
+      "paragraphs": [
+        "[CAREER OPPORTUNITY — KESTREL COLD-CHAIN LOGISTICS]\nPosition: Regional Supply-Chain Analyst (Surabaya Hub)\nResponsibilities: Monitor temperature-controlled freight routes across Java and Bali; audit carrier punctuality; build quarterly demand forecasts using SQL and Tableau.\nRequirements: Bachelor's degree in Logistics, Industrial Engineering, or Economics; minimum 3 years of operations analytics experience; fluency in Indonesian and professional English (TOEIC 750+ preferred).\nApplication Deadline: July 18. Submit CV and a one-page portfolio sample to careers@kestrelcold.co.id.",
+        "[INTERNAL HR MEMO — EMPLOYEE REFERRAL BONUS]\nStaff members who refer a qualified external candidate for the Surabaya Regional Supply-Chain Analyst role will receive a Rp 4,000,000 referral bonus once the hired candidate completes the 90-day probation period. Please ensure your employee ID is listed in the subject line of the applicant's email before July 18."
+      ],
+      "vocabularyGlossary": [
+        { "term": "cold-chain", "meaningId": "rantai pasok berpendingin" },
+        { "term": "referral bonus", "meaningId": "bonus rekomendasi pelamar" },
+        { "term": "probation period", "meaningId": "masa percobaan kerja" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-016-q1",
+          "questionType": "detail",
+          "prompt": "Which technical tools are specifically required for the analyst role?",
+          "choices": [
+            "SQL and Tableau",
+            "AutoCAD and Photoshop",
+            "Java and Swift",
+            "SAP Payroll and QuickBooks"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Lowongan secara eksplisit menyebut pembuatan proyeksi permintaan menggunakan SQL dan Tableau."
+        },
+        {
+          "id": "en-r-016-q2",
+          "questionType": "detail",
+          "prompt": "When is an employee eligible to receive the Rp 4,000,000 referral bonus?",
+          "choices": [
+            "Immediately after submitting the applicant's CV",
+            "After the referred hire finishes a 90-day probation period",
+            "On July 18 regardless of hiring outcome",
+            "After the referred hire completes one full year"
+          ],
+          "correctIndex": 1,
+          "explanationId": "Memo HR menyatakan bonus dibayarkan setelah kandidat yang direkrut menuntaskan masa percobaan 90 hari."
+        },
+        {
+          "id": "en-r-016-q3",
+          "questionType": "detail",
+          "prompt": "What must be included in the application email to qualify for the referral program?",
+          "choices": [
+            "The referring employee's ID in the subject line",
+            "A signed letter from the regional director",
+            "The applicant's university transcript",
+            "A cold-storage safety certificate"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Memo HR mewajibkan pencantuman ID karyawan perekomendasi di baris subjek email pelamar sebelum 18 Juli."
+        },
+        {
+          "id": "en-r-016-q4",
+          "questionType": "mcq",
+          "prompt": "Which document must ALL applicants submit along with their CV?",
+          "choices": [
+            "A one-page portfolio sample",
+            "Three letters of reference",
+            "A driver's license for refrigerated trucks",
+            "An original paper TOEIC certificate"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Lowongan meminta pelamar mengirim CV dan 'a one-page portfolio sample'."
+        }
+      ]
+    },
+    {
+      "id": "en-r-017",
+      "lang": "en",
+      "order": 17,
+      "title": "Press Release: GreenGrid Batteries Opens Southeast Asia Recycling Plant",
+      "tracks": ["toeic", "ielts"],
+      "genre": "TOEIC & IELTS · Industry Press Release",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "SINGAPORE — GreenGrid Energy Systems announced Tuesday that its new lithium-ion battery recycling facility in Jurong Industrial Park has begun commercial operations ahead of schedule. The $45 million plant can process up to 12,000 metric tons of retired electric-vehicle and stationary-storage packs annually, recovering over ninety-two percent of cobalt, nickel, and lithium for reuse in new battery cells.",
+        "Unlike conventional smelting plants that burn battery modules at extreme temperatures and release toxic fumes, GreenGrid's hydrometallurgical process operates at low temperatures inside a closed water-recycling loop. Independent auditors verified that the method cuts greenhouse-gas emissions by nearly seventy percent compared with primary ore mining.",
+        "Chief Executive Officer Evelyn Tan stated that the company has already signed multi-year supply agreements with three regional electric-bus manufacturers. A second phase planned for 2027 will double annual processing capacity and add an on-site diagnostic lab to refurbish partially degraded batteries for rural solar microgrids."
+      ],
+      "vocabularyGlossary": [
+        { "term": "smelting", "meaningId": "peleburan logam bersuhu sangat tinggi" },
+        { "term": "hydrometallurgical", "meaningId": "ekstraksi logam berbasis larutan cair" },
+        { "term": "refurbish", "meaningId": "memperbarui agar layak pakai kembali" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-017-q1",
+          "questionType": "detail",
+          "prompt": "What is a key environmental advantage of GreenGrid's hydrometallurgical process?",
+          "choices": [
+            "It avoids high-temperature smelting fumes and lowers emissions by nearly 70%.",
+            "It eliminates the need for electric buses in Singapore.",
+            "It requires zero electricity to operate.",
+            "It relies on open-pit ore mining."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 2 menyatakan proses hidrometalurgi bekerja di suhu rendah dalam siklus air tertutup dan memangkas emisi hampir 70%."
+        },
+        {
+          "id": "en-r-017-q2",
+          "questionType": "detail",
+          "prompt": "What is planned for the 2027 Phase Two expansion?",
+          "choices": [
+            "Doubling processing capacity and adding a battery refurbishment lab",
+            "Relocating the headquarters out of Singapore",
+            "Closing the closed water-recycling loop",
+            "Manufacturing passenger sedans directly"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 3 menyebut fase kedua pada 2027 akan menggandakan kapasitas dan menambah lab diagnostik untuk rekondisi baterai bagi mikrogrid surya pedesaan."
+        },
+        {
+          "id": "en-r-017-q3",
+          "questionType": "tfng",
+          "prompt": "TRUE, FALSE, or NOT GIVEN: The Jurong facility opened later than its original target schedule.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "correctIndex": 1,
+          "explanationId": "FALSE — Kalimat pertama menyebut pabrik mulai beroperasi komersial 'ahead of schedule' (lebih cepat dari jadwal)."
+        },
+        {
+          "id": "en-r-017-q4",
+          "questionType": "vocab",
+          "prompt": "The word 'retired' in paragraph 1 means ___.",
+          "choices": ["no longer in active service", "recently invented", "temporarily rented", "manually assembled"],
+          "correctIndex": 0,
+          "explanationId": "'Retired battery packs' berarti paket baterai bekas yang sudah selesai masa pakainya di kendaraan listrik."
+        }
+      ]
+    },
+    {
+      "id": "en-r-018",
+      "lang": "en",
+      "order": 18,
+      "title": "Vertical Farming: Promise, Energy Realities, and Hybrid Solutions",
+      "tracks": ["ielts", "toefl-ibt"],
+      "genre": "IELTS Academic · Agriculture & Sustainability",
+      "recommendedMinutes": 7,
+      "paragraphs": [
+        "Indoor vertical farms—stacked hydroponic towers illuminated by tunable LED arrays—have captured public imagination as a remedy for shrinking arable land and unpredictable weather. By recirculating nutrient mist in sealed climate-controlled rooms, vertical farms consume up to ninety-five percent less freshwater than open fields and require virtually zero chemical pesticides.",
+        "Nevertheless, several high-profile vertical farming startups declared bankruptcy between 2023 and 2025 after confronting stubborn energy economics. Artificial lighting and dehumidification demand continuous electricity; while leafy greens and culinary herbs grow quickly enough to justify high kilowatt-hour expenses, calorie-dense staple crops such as wheat, rice, and maize remain economically unviable indoors.",
+        "Agronomists now envision a pragmatic hybrid food system rather than an either-or rivalry. High-value perishable greens can be cultivated year-round in urban vertical facilities powered by off-peak renewable electricity, whereas staple grains continue to benefit from precision outdoor agriculture and drought-tolerant breeding."
+      ],
+      "vocabularyGlossary": [
+        { "term": "arable land", "meaningId": "lahan subur siap tanam" },
+        { "term": "perishable", "meaningId": "mudah rusak / cepat layu" },
+        { "term": "off-peak", "meaningId": "di luar jam beban puncak listrik" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-018-q1",
+          "questionType": "tfng",
+          "prompt": "TRUE, FALSE, or NOT GIVEN: Vertical farms can grow rice and wheat at lower cost than open-field farms.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "correctIndex": 1,
+          "explanationId": "FALSE — Paragraf 2 menegaskan tanaman pangan pokok seperti gandum, beras, dan jagung masih 'economically unviable indoors'."
+        },
+        {
+          "id": "en-r-018-q2",
+          "questionType": "detail",
+          "prompt": "What was the primary financial obstacle faced by several vertical farming startups?",
+          "choices": [
+            "Heavy electricity costs for continuous LED lighting and climate control",
+            "Shortages of plastic hydroponic pipes",
+            "Lack of consumer interest in fresh herbs",
+            "Excessive pesticide regulations"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 2 menyoroti tingginya konsumsi listrik terus-menerus untuk lampu LED dan pengendali kelembapan."
+        },
+        {
+          "id": "en-r-018-q3",
+          "questionType": "mcq",
+          "prompt": "Which future model do agronomists recommend in paragraph 3?",
+          "choices": [
+            "Combining urban vertical farms for leafy greens with precision outdoor farming for staples",
+            "Replacing all outdoor farms with indoor towers by 2030",
+            "Banning hydroponics in favor of traditional irrigation",
+            "Growing only maize inside underground warehouses"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 3 merekomendasikan sistem pangan hibrida pragmatis sesuai keunggulan masing-masing metode."
+        },
+        {
+          "id": "en-r-018-q4",
+          "questionType": "vocab",
+          "prompt": "The word 'stubborn' in paragraph 2 is closest in meaning to ___.",
+          "choices": ["persistent and difficult to overcome", "rapidly disappearing", "government-funded", "scientifically unproven"],
+          "correctIndex": 0,
+          "explanationId": "'Stubborn energy economics' berarti realitas biaya energi yang membandel/sulit diatasi."
+        }
+      ]
+    },
+    {
+      "id": "en-r-019",
+      "lang": "en",
+      "order": 19,
+      "title": "Why Deep-Sea Hydrothermal Vents Reshaped Theories of Early Life",
+      "tracks": ["toefl-itp", "toefl-ibt"],
+      "genre": "TOEFL Academic · Earth & Life Sciences",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "Until 1977, biologists universally held that every complex ecosystem on Earth depended ultimately on sunlight captured through photosynthesis. That consensus shattered when geologists piloting the submersible Alvin along the Galápagos Rift discovered towering mineral chimneys venting superheated, mineral-laden fluid on the pitch-black ocean floor two and a half kilometers below the surface.",
+        "Surrounding these hydrothermal vents thrived dense colonies of giant tube worms, blind shrimp, and white crabs—all sustained not by sunlight, but by chemosynthetic bacteria. These microbes oxidize hydrogen sulfide emerging from Earth's crust to convert dissolved carbon dioxide into organic nutrients, forming the base of a sunlit-free food chain.",
+        "Beyond rewriting marine ecology, the discovery energized astrobiology. Because hydrothermal vents demonstrate that life can flourish wherever liquid water interacts with warm rocky interiors, planetary scientists now view subsurface oceans on Jupiter's moon Europa and Saturn's moon Enceladus as prime candidates in the search for extraterrestrial microbes."
+      ],
+      "vocabularyGlossary": [
+        { "term": "submersible", "meaningId": "kapal selam riset laut dalam" },
+        { "term": "chemosynthetic", "meaningId": "kemosintesis (energi dari reaksi kimia)" },
+        { "term": "subsurface", "meaningId": "di bawah lapisan permukaan" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-019-q1",
+          "questionType": "detail",
+          "prompt": "What long-standing biological assumption was overturned in 1977?",
+          "choices": [
+            "That all complex ecosystems ultimately rely on sunlight",
+            "That volcanic chimneys only exist on land",
+            "That tube worms live exclusively in coral reefs",
+            "That ocean water freezes at 2.5 kilometers depth"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Penemuan ekosistem ventilasi hidrotermal mematahkan anggapan bahwa semua ekosistem kompleks bergantung pada fotosintesis cahaya matahari."
+        },
+        {
+          "id": "en-r-019-q2",
+          "questionType": "detail",
+          "prompt": "How do chemosynthetic bacteria produce organic nutrients near vents?",
+          "choices": [
+            "By absorbing faint moonlight filtering down from the surface",
+            "By oxidizing hydrogen sulfide to convert carbon dioxide into nutrients",
+            "By feeding on sunken wood from passing ships",
+            "By extracting salt crystals from cold polar currents"
+          ],
+          "correctIndex": 1,
+          "explanationId": "Paragraf 2 menjelaskan bakteri kemosintesis mengoksidasi hidrogen sulfida untuk mengubah karbon dioksida terlarut menjadi nutrien organik."
+        },
+        {
+          "id": "en-r-019-q3",
+          "questionType": "inference",
+          "prompt": "Why are Europa and Enceladus of interest to astrobiologists?",
+          "choices": [
+            "They may harbor warm rocky seafloors beneath subsurface oceans capable of supporting chemosynthesis.",
+            "They receive more direct sunlight than Earth.",
+            "They already contain confirmed colonies of tube worms.",
+            "They have thick oxygen-rich atmospheres."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Karena kehidupan bisa berkembang dari interaksi air cair dan interior batuan hangat tanpa sinar matahari, samudra bawah permukaan bulan-bulan tersebut menjadi kandidat kuat."
+        },
+        {
+          "id": "en-r-019-q4",
+          "questionType": "vocab",
+          "prompt": "The word 'energized' in paragraph 3 is closest in meaning to ___.",
+          "choices": ["stimulated", "restricted", "disproved", "postponed"],
+          "correctIndex": 0,
+          "explanationId": "'Energized astrobiology' berarti membangkitkan/mendorong pesat bidang astrobiologi ('stimulated')."
+        }
+      ]
+    },
+    {
+      "id": "en-r-020",
+      "lang": "en",
+      "order": 20,
+      "title": "Internal Policy Update & FAQ: Hybrid Work & Cybersecurity Protocol",
+      "tracks": ["toeic"],
+      "genre": "TOEIC Part 7 · Corporate IT Policy",
+      "recommendedMinutes": 5,
+      "paragraphs": [
+        "[MEMO — INFORMATION SECURITY DEPARTMENT | EFFECTIVE: MARCH 1]\nAs Northstar Consulting transitions to a permanent 3-day-office / 2-day-remote hybrid model, all staff must complete two security updates before February 28: (1) install the AuraVPN v4.2 client on company-issued laptops, and (2) enable hardware passkey verification on your email account. Accessing client folders over public café Wi-Fi without AuraVPN active is strictly prohibited.",
+        "[FREQUENTLY ASKED QUESTIONS]\nQ: May I use my personal tablet to edit client spreadsheets while traveling?\nA: No. Client spreadsheets may only be opened on encrypted company-issued laptops. Personal devices may view calendar invites and HR announcements only.\nQ: What if I lose my hardware passkey?\nA: Contact the IT Helpdesk on extension 4400 immediately to revoke the lost token and pick up a temporary replacement at the 3rd-floor security desk."
+      ],
+      "vocabularyGlossary": [
+        { "term": "hardware passkey", "meaningId": "kunci keamanan fisik autentikasi" },
+        { "term": "encrypted", "meaningId": "terenkripsi / diamankan secara kriptografis" },
+        { "term": "revoke", "meaningId": "mencabut / menonaktifkan akses" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-020-q1",
+          "questionType": "detail",
+          "prompt": "By what date must employees finish installing AuraVPN v4.2?",
+          "choices": ["March 1", "February 28", "Within 90 days", "Only before international travel"],
+          "correctIndex": 1,
+          "explanationId": "Memo menyatakan seluruh staf wajib menyelesaikan kedua pembaruan keamanan sebelum 28 Februari."
+        },
+        {
+          "id": "en-r-020-q2",
+          "questionType": "detail",
+          "prompt": "What are employees permitted to view on personal devices?",
+          "choices": [
+            "Calendar invitations and HR announcements",
+            "Client financial spreadsheets",
+            "Confidential client contract folders",
+            "Unencrypted server backups"
+          ],
+          "correctIndex": 0,
+          "explanationId": "FAQ menjelaskan perangkat pribadi hanya boleh melihat undangan kalender dan pengumuman HR."
+        },
+        {
+          "id": "en-r-020-q3",
+          "questionType": "detail",
+          "prompt": "What should an employee do first if their hardware passkey is misplaced?",
+          "choices": [
+            "Call IT Helpdesk at extension 4400 to revoke the lost token",
+            "Connect to public café Wi-Fi to reset the password",
+            "Borrow a colleague's passkey for the day",
+            "Uninstall AuraVPN v4.2 immediately"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Langkah pertama yang diinstruksikan adalah menghubungi IT Helpdesk di ekstensi 4400 untuk mencabut token yang hilang."
+        },
+        {
+          "id": "en-r-020-q4",
+          "questionType": "vocab",
+          "prompt": "The word 'revoke' in the FAQ is closest in meaning to ___.",
+          "choices": ["cancel officially", "repair quickly", "upgrade automatically", "share securely"],
+          "correctIndex": 0,
+          "explanationId": "'Revoke' berarti mencabut atau menonaktifkan izin/token secara resmi."
+        }
+      ]
+    }
+  ]
+}

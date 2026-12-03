@@ -385,7 +385,7 @@ export const WritingSpeakingStudio: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [examFilter, setExamFilter] = useState<'all' | 'ielts' | 'toefl-ibt'>('all');
+  const [examFilter, setExamFilter] = useState<'all' | 'ielts' | 'toefl-ibt' | 'jlpt' | 'toafl'>('all');
   const [skillFilter, setSkillFilter] = useState<'all' | 'writing' | 'speaking'>('all');
   const [activePrompt, setActivePrompt] = useState<StudioPromptItem | null>(null);
 
@@ -2073,27 +2073,31 @@ export const WritingSpeakingStudio: React.FC = () => {
         </div>
       </section>
 
-      {/* OFFICIAL IELTS & TOEFL iBT BANK */}
+      {/* OFFICIAL EXAM BANK (IELTS, TOEFL iBT, JLPT, TOAFL) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
         <div>
           <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-            Bank Tugas Resmi IELTS &amp; TOEFL iBT
+            Bank Tugas Resmi IELTS, TOEFL iBT, JLPT &amp; TOAFL
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Dilengkapi kutipan bacaan, audio tugas, model jawaban Band 8.0 / 28+, dan pemeriksaan AI
-            Agent.
+            Dilengkapi kutipan bacaan, audio tugas, model jawaban referensi tinggi, dan pemeriksaan AI
+            Agent lintas bahasa.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <select
             value={examFilter}
-            onChange={(e) => setExamFilter(e.target.value as 'all' | 'ielts' | 'toefl-ibt')}
+            onChange={(e) =>
+              setExamFilter(e.target.value as 'all' | 'ielts' | 'toefl-ibt' | 'jlpt' | 'toafl')
+            }
             className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#161A22] text-xs font-semibold"
           >
             <option value="all">Semua Ujian</option>
             <option value="ielts">IELTS Academic</option>
             <option value="toefl-ibt">TOEFL iBT</option>
+            <option value="jlpt">JLPT (Jepang)</option>
+            <option value="toafl">TOAFL (Arab)</option>
           </select>
 
           <select

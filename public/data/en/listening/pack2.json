@@ -1,0 +1,429 @@
+{
+  "pack": "pack2",
+  "items": [
+    {
+      "id": "en-l-013",
+      "lang": "en",
+      "order": 13,
+      "title": "TOEFL Part A: Missed Chemistry Lab Session",
+      "tracks": ["toefl-itp", "toefl-ibt"],
+      "formatLabel": "TOEFL Part A · Short Campus Dialogue",
+      "introText": "Listen to a short conversation between two students outside the science hall.",
+      "lines": [
+        {
+          "speaker": "Woman",
+          "role": "female",
+          "text": "I can't believe my commuter train broke down right before Dr. Patel's titration lab. Now I'm going to lose ten percent of my grade.",
+          "translationId": "Tak percaya kereta komuterku mogok tepat sebelum praktikum titrasi Dr. Patel. Sekarang aku bakal kehilangan sepuluh persen nilaiku.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Man",
+          "role": "male",
+          "text": "Don't panic yet—she announced last week that anyone with a documented delay can join Friday afternoon's makeup section.",
+          "translationId": "Jangan panik dulu—beliau mengumumkan minggu lalu bahwa siapa pun dengan bukti keterlambatan bisa ikut sesi susulan Jumat sore.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "What does the man suggest the woman can do?",
+      "choices": [
+        "Drop the chemistry course before Friday",
+        "Attend a makeup lab session on Friday afternoon",
+        "Ask another student to copy the lab report",
+        "Take a different commuter train next semester"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Pria tersebut memberi tahu bahwa Dr. Patel menyediakan sesi praktikum susulan pada Jumat sore bagi mahasiswa yang memiliki bukti keterlambatan."
+    },
+    {
+      "id": "en-l-014",
+      "lang": "en",
+      "order": 14,
+      "title": "TOEFL Part A: Idiomatic Suggestion About a Research Paper",
+      "tracks": ["toefl-itp"],
+      "formatLabel": "TOEFL Part A · Idiom & Implication",
+      "introText": "Listen to a brief conversation between a graduate student and her classmate.",
+      "lines": [
+        {
+          "speaker": "Man",
+          "role": "male",
+          "text": "Are you really going to rewrite your entire literature review tonight? It's already nine o'clock!",
+          "translationId": "Apakah kamu benar-benar mau menulis ulang seluruh tinjauan pustakamu malam ini? Sudah pukul sembilan lho!",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Woman",
+          "role": "female",
+          "text": "I'd better call it a night and tackle the revisions with a fresh pair of eyes tomorrow morning.",
+          "translationId": "Sebaiknya aku akhiri dulu malam ini dan mengerjakan revisinya dengan pikiran segar besok pagi.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "What will the woman probably do next?",
+      "choices": [
+        "Stop working for the night and revise the paper in the morning",
+        "Stay awake until dawn to finish the review",
+        "Call her advisor to cancel the paper",
+        "Ask the man to rewrite the bibliography for her"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Idiom 'call it a night' berarti berhenti bekerja untuk malam ini dan beristirahat; 'with a fresh pair of eyes' berarti melihat ulang dengan pikiran segar."
+    },
+    {
+      "id": "en-l-015",
+      "lang": "en",
+      "order": 15,
+      "title": "TOEFL Part B: Campus Housing Meal Plan Upgrade",
+      "tracks": ["toefl-itp", "toefl-ibt"],
+      "formatLabel": "TOEFL Part B · Campus Service Conversation",
+      "introText": "Listen to a conversation between a student and a campus housing coordinator.",
+      "lines": [
+        {
+          "speaker": "Student",
+          "role": "male",
+          "text": "Hi, I signed up for the ten-meal-a-week dining plan in August, but with evening studio classes I barely have time to cook. Is it too late to switch to the fifteen-meal plan?",
+          "translationId": "Halo, saya mendaftar paket makan sepuluh kali seminggu pada Agustus, tetapi karena kelas studio malam saya hampir tak sempat memasak. Apakah sudah terlambat pindah ke paket lima belas kali?",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Coordinator",
+          "role": "female",
+          "text": "You're right in time—upgrades are accepted through the third week of the semester with no administrative fee. You just pay the prorated difference.",
+          "translationId": "Anda tepat waktu—peningkatan paket diterima hingga minggu ketiga semester tanpa biaya administrasi. Anda cukup membayar selisih proporsionalnya.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Student",
+          "role": "male",
+          "text": "Great! Will the extra swipes activate immediately on my student ID?",
+          "translationId": "Bagus! Apakah tambahan jatah makannya langsung aktif di kartu mahasiswa saya?",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Coordinator",
+          "role": "female",
+          "text": "They'll appear starting Monday morning once the bursar processes the balance online.",
+          "translationId": "Itu akan aktif mulai Senin pagi begitu bagian keuangan memproses selisih pembayaran secara daring.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "What does the coordinator tell the student about upgrading his meal plan?",
+      "choices": [
+        "He must wait until next semester to change plans.",
+        "He can upgrade now without an extra administrative fee and pay only the prorated difference.",
+        "He needs a written signature from his studio professor.",
+        "The extra meals will activate within five minutes."
+      ],
+      "correctIndex": 1,
+      "explanationId": "Koordinator mengonfirmasi peningkatan paket masih buka sampai minggu ketiga tanpa biaya admin, cukup membayar selisih prorata dan aktif Senin pagi."
+    },
+    {
+      "id": "en-l-016",
+      "lang": "en",
+      "order": 16,
+      "title": "TOEFL iBT Lecture: How Desert Beetles Harvest Morning Fog",
+      "tracks": ["toefl-itp", "toefl-ibt"],
+      "formatLabel": "TOEFL iBT · Biology Mini-Lecture",
+      "introText": "Listen to part of a lecture in a desert ecology class.",
+      "lines": [
+        {
+          "speaker": "Professor",
+          "role": "male",
+          "text": "The Namib Desert receives less than two centimeters of rain a year, yet the Namib desert beetle thrives there without ever finding a pond. How?",
+          "translationId": "Gurun Namib menerima kurang dari dua sentimeter hujan setahun, namun kumbang gurun Namib bertahan hidup di sana tanpa pernah menemukan kolam. Bagaimana caranya?",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Professor",
+          "role": "male",
+          "text": "Every dawn, coastal fog rolls inland. The beetle climbs a sand dune, faces the breeze, and tilts its body forward at a forty-five-degree angle.",
+          "translationId": "Setiap fajar, kabut pesisir bergulung ke daratan. Kumbang itu memanjat bukit pasir, menghadap angin, dan memiringkan tubuhnya 45 derajat ke depan.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Professor",
+          "role": "male",
+          "text": "Its wing covers combine two microscopic textures: water-attracting bumps that trap fog droplets, surrounded by waxy water-repelling troughs that channel heavy drops straight down into its mouth.",
+          "translationId": "Pelindung sayapnya memadukan dua tekstur mikroskopis: tonjolan penarik air yang menangkap tetes kabut, dikelilingi saluran berlilin penolak air yang mengalirkan tetes berat langsung ke mulutnya.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "What is the role of the waxy troughs on the beetle's wing covers?",
+      "choices": [
+        "To repel predators during daytime heat",
+        "To guide collected water droplets smoothly toward the beetle's mouth",
+        "To absorb sunlight for body warmth",
+        "To anchor the beetle into loose dune sand"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Tonjolan hidrofilik menangkap tetes kabut, sedangkan saluran berlilin hidrofobik ('waxy water-repelling troughs') mengalirkan tetesan air ke mulut kumbang."
+    },
+    {
+      "id": "en-l-017",
+      "lang": "en",
+      "order": 17,
+      "title": "TOEFL iBT Lecture: Impressionism and Portable Paint Tubes",
+      "tracks": ["toefl-itp", "toefl-ibt"],
+      "formatLabel": "TOEFL iBT · Art History Lecture",
+      "introText": "Listen to an excerpt from an art history lecture on nineteenth-century painting.",
+      "lines": [
+        {
+          "speaker": "Professor",
+          "role": "female",
+          "text": "We often credit French Impressionists like Monet with revolutionary brushwork, yet a humble 1841 invention quietly made their outdoor style possible: the collapsible tin paint tube.",
+          "translationId": "Kita sering memuji kaum Impresionis Prancis seperti Monet atas sapuan kuas revolusioner mereka, namun sebuah penemuan sederhana tahun 1841 diam-diam memungkinkan gaya luar ruangan mereka: tabung cat timah yang dapat dipencet.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Professor",
+          "role": "female",
+          "text": "Previously, artists had to grind pigments by hand and store wet oil paint in fragile animal bladders that dried out quickly once punctured, tying painters to indoor studios.",
+          "translationId": "Sebelumnya, seniman harus menggiling pigmen secara manual dan menyimpan cat minyak basah dalam kantung kulit hewan rapuh yang cepat mengering begitu dilubangi, mengikat pelukis di studio dalam ruangan.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Professor",
+          "role": "female",
+          "text": "Resealable metal tubes let painters pack vivid synthetic pigments into a satchel, board newly built commuter trains, and capture shifting afternoon light directly beside rivers and gardens.",
+          "translationId": "Tabung logam yang dapat ditutup kembali memungkinkan pelukis membawa pigmen sintetis cerah dalam tas, naik kereta komuter baru, dan menangkap perubahan cahaya sore langsung di tepi sungai dan taman.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "According to the professor, how did collapsible tin paint tubes transform nineteenth-century painting?",
+      "choices": [
+        "They allowed artists to paint easily outdoors instead of staying inside studios.",
+        "They replaced oil paint entirely with watercolors.",
+        "They made canvas frames significantly cheaper.",
+        "They prevented paintings from fading in museums."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Tabung cat yang bisa ditutup kembali membebaskan pelukis membawa cat keluar studio ('en plein air') untuk melukis cahaya alami secara langsung."
+    },
+    {
+      "id": "en-l-018",
+      "lang": "en",
+      "order": 18,
+      "title": "TOEFL iBT Campus Consultation: Internship Credit Requirement",
+      "tracks": ["toefl-ibt"],
+      "formatLabel": "TOEFL iBT · Advisor Office Hours",
+      "introText": "Listen to a conversation between an undergraduate student and her academic advisor.",
+      "lines": [
+        {
+          "speaker": "Student",
+          "role": "female",
+          "text": "Professor Morales, I was offered a summer data internship at a municipal transit agency. Could that count toward my three-credit capstone requirement?",
+          "translationId": "Profesor Morales, saya ditawari magang data musim panas di dinas transportasi kota. Bisakah itu dihitung untuk syarat tugas akhir tiga SKS saya?",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Advisor",
+          "role": "male",
+          "text": "Potentially yes, provided the internship runs at least 150 hours and you submit an analytical reflection paper linking your work to urban policy coursework.",
+          "translationId": "Berpotensi bisa, asalkan magangnya berjalan minimal 150 jam dan Anda menyerahkan makalah refleksi analitis yang menghubungkan pekerjaan Anda dengan mata kuliah kebijakan kota.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Student",
+          "role": "female",
+          "text": "It's twenty hours a week for ten weeks, so that's 200 hours. Should I get my supervisor's approval first?",
+          "translationId": "Durasi kerjanya dua puluh jam per minggu selama sepuluh minggu, jadi 200 jam. Apakah saya harus meminta persetujuan supervisor saya dulu?",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Advisor",
+          "role": "male",
+          "text": "Yes—bring the signed internship charter to the department office before May 10 so we can register the credit code.",
+          "translationId": "Ya—bawa piagam magang yang ditandatangani ke kantor jurusan sebelum 10 Mei agar kami bisa mendaftarkan kode SKS-nya.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "What must the student do in addition to completing the internship hours to earn capstone credit?",
+      "choices": [
+        "Take an extra summer exam in August",
+        "Submit a signed charter before May 10 and write an analytical reflection paper",
+        "Work at least 400 hours unpaid",
+        "Present her transit data at an international conference"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Dosen pembimbing mensyaratkan minimal 150 jam (sudah terpenuhi 200 jam), piagam magang bertanda tangan sebelum 10 Mei, serta makalah refleksi analitis."
+    },
+    {
+      "id": "en-l-019",
+      "lang": "en",
+      "order": 19,
+      "title": "IELTS Section 1: Community Pottery Workshop Booking (UK)",
+      "tracks": ["ielts"],
+      "formatLabel": "IELTS Section 1 · Everyday Transactional Dialogue",
+      "introText": "You will hear a woman telephoning an arts centre in Bristol to register for a pottery class.",
+      "lines": [
+        {
+          "speaker": "Receptionist",
+          "role": "male",
+          "text": "Good morning, Clifton Community Arts Centre. How can I help?",
+          "translationId": "Selamat pagi, Pusat Seni Komunitas Clifton. Ada yang bisa saya bantu?",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Caller",
+          "role": "female",
+          "text": "Hello, I'd like to book a place on the beginner wheel-throwing pottery course starting next month.",
+          "translationId": "Halo, saya ingin mendaftar kelas keramik putar tingkat pemula yang mulai bulan depan.",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Receptionist",
+          "role": "male",
+          "text": "The Tuesday evening group is actually full, I'm afraid, but we still have three spots left on Thursday mornings from ten until twelve-thirty. It's £145 for six weeks, including clay and kiln firing.",
+          "translationId": "Kelompok Selasa malam sudah penuh, namun kami masih punya tiga kursi untuk Kamis pagi pukul 10.00 sampai 12.30. Biayanya £145 untuk enam minggu, sudah termasuk tanah liat dan pembakaran tungku.",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Caller",
+          "role": "female",
+          "text": "Thursday morning works brilliantly. Do I need to bring my own apron or tools?",
+          "translationId": "Kamis pagi sangat cocok. Apakah saya perlu membawa celemek atau peralatan sendiri?",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Receptionist",
+          "role": "male",
+          "text": "We lend all shaping tools, though we do ask learners to bring an old apron and a hand towel.",
+          "translationId": "Kami meminjamkan semua alat pembentuk, tetapi kami meminta peserta membawa celemek lama dan handuk tangan.",
+          "localeOverride": "en-GB"
+        }
+      ],
+      "questionPrompt": "Which items must the caller bring herself to the pottery workshop?",
+      "choices": [
+        "Clay and shaping tools",
+        "An old apron and a hand towel",
+        "A kiln voucher and gloves",
+        "Nothing, as all supplies and clothing are provided"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Jebakan khas IELTS Section 1: tanah liat, pembakaran, dan alat sudah termasuk/dipinjamkan, tetapi peserta diminta membawa celemek lama dan handuk tangan."
+    },
+    {
+      "id": "en-l-020",
+      "lang": "en",
+      "order": 20,
+      "title": "IELTS Section 2: Coastal Heritage Trail Orientation (AU)",
+      "tracks": ["ielts"],
+      "formatLabel": "IELTS Section 2 · Public Tour Briefing",
+      "introText": "Listen to a park ranger briefing visitors before a guided coastal walk.",
+      "lines": [
+        {
+          "speaker": "Ranger",
+          "role": "male",
+          "text": "Welcome to Cape Otway Coastal Reserve. Before we set off along the six-kilometre cliff trail, let me share two quick updates.",
+          "translationId": "Selamat datang di Cagar Pesisir Cape Otway. Sebelum kita berangkat menyusuri jalur tebing enam kilometer, izinkan saya menyampaikan dua pembaruan singkat.",
+          "localeOverride": "en-AU"
+        },
+        {
+          "speaker": "Ranger",
+          "role": "male",
+          "text": "First, the historic lighthouse cafe is closed today for roof repairs, so please refill your water bottles here at the visitor centre—the next drinking tap is four kilometres ahead at Seal Lookout.",
+          "translationId": "Pertama, kafe mercusuar bersejarah tutup hari ini karena perbaikan atap, jadi mohon isi ulang botol air Anda di pusat pengunjung ini—keran air minum berikutnya berjarak empat kilometer di depan di Seal Lookout.",
+          "localeOverride": "en-AU"
+        },
+        {
+          "speaker": "Ranger",
+          "role": "male",
+          "text": "Second, keep to the timber boardwalk around the headland because hooded plovers are nesting on the lower beach.",
+          "translationId": "Kedua, tetaplah di jalur papan kayu di sekitar tanjung karena burung cerek bertudung sedang bersarang di pantai bawah.",
+          "localeOverride": "en-AU"
+        }
+      ],
+      "questionPrompt": "Why should visitors stay on the timber boardwalk near the headland?",
+      "choices": [
+        "The lower beach is closed for roof repairs.",
+        "Seabirds are currently nesting on the lower beach.",
+        "The boardwalk leads directly to the open lighthouse cafe.",
+        "Drinking water taps are only installed on the boardwalk."
+      ],
+      "correctIndex": 1,
+      "explanationId": "Ranger meminta pengunjung tetap di papan kayu karena burung 'hooded plovers' sedang bersarang di area pantai bawah."
+    },
+    {
+      "id": "en-l-021",
+      "lang": "en",
+      "order": 21,
+      "title": "IELTS Section 3: Comparing Renewable Energy Case Studies (UK)",
+      "tracks": ["ielts", "toefl-ibt"],
+      "formatLabel": "IELTS Section 3 · Academic Group Discussion",
+      "introText": "Listen to two environmental science students planning their seminar presentation.",
+      "lines": [
+        {
+          "speaker": "Priya",
+          "role": "female",
+          "text": "For our seminar on island microgrids, I originally wanted to profile four different islands, but Dr. Evans warned us fifteen minutes is far too short.",
+          "translationId": "Untuk seminar kita soal mikrogrid pulau, awalnya aku ingin membahas empat pulau berbeda, tetapi Dr. Evans mengingatkan lima belas menit terlalu singkat.",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Liam",
+          "role": "male",
+          "text": "He's right. If we compare just two—say, Samsø in Denmark for wind power and El Hierro in Spain for pumped-hydro storage—we can actually dig into their financing models.",
+          "translationId": "Dia benar. Kalau kita bandingkan dua saja—misalnya Samsø di Denmark untuk tenaga angin dan El Hierro di Spanyol untuk penyimpanan pompa air—kita bisa benar-benar membedah model pembiayaannya.",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Priya",
+          "role": "female",
+          "text": "Good point. Let's drop the extra islands and build a clear cost-per-megawatt comparison chart instead.",
+          "translationId": "Poin bagus. Mari kita hapus pulau tambahan dan buat grafik perbandingan biaya per megawatt yang jelas sebagai gantinya.",
+          "localeOverride": "en-GB"
+        }
+      ],
+      "questionPrompt": "What do the two students agree to change about their presentation?",
+      "choices": [
+        "Ask Dr. Evans for thirty extra minutes",
+        "Narrow their focus to two islands in greater financial depth",
+        "Replace renewable microgrids with urban solar rooftops",
+        "Remove all cost charts from their slides"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Keduanya sepakat memangkas dari empat pulau menjadi dua pulau saja (Samsø & El Hierro) agar bisa membahas model pembiayaan secara lebih mendalam."
+    },
+    {
+      "id": "en-l-022",
+      "lang": "en",
+      "order": 22,
+      "title": "IELTS Section 4: Urban Acoustic Ecology & Birdsong Pitch (UK)",
+      "tracks": ["ielts", "toefl-ibt"],
+      "formatLabel": "IELTS Section 4 · University Lecture",
+      "introText": "Listen to part of a university lecture on how city traffic affects urban wildlife communication.",
+      "lines": [
+        {
+          "speaker": "Lecturer",
+          "role": "female",
+          "text": "Heavy traffic engines generate a constant curtain of low-frequency rumble across metropolitan parks, overlapping directly with the natural vocal range of many songbirds.",
+          "translationId": "Mesin lalu lintas padat menghasilkan tirai dengung berfrekuensi rendah secara konstan di taman-taman kota, yang tumpang tindih langsung dengan rentang vokal alami banyak burung penyanyi.",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Lecturer",
+          "role": "female",
+          "text": "Field recordings across European cities revealed that urban great tits have adapted remarkably: they sing at measurably higher pitches and shorter phrases than rural birds of the exact same species.",
+          "translationId": "Rekaman lapangan di berbagai kota Eropa mengungkap bahwa burung gelatik batu perkotaan beradaptasi secara mengagumkan: mereka berkicau dengan nada lebih tinggi dan frasa lebih pendek dibanding burung pedesaan dari spesies yang sama persis.",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Lecturer",
+          "role": "female",
+          "text": "However, this adaptation carries a hidden trade-off: lower-pitched songs normally signal larger male body size to mates, so shifting upward can reduce mating attractiveness even as audibility improves.",
+          "translationId": "Namun, adaptasi ini membawa kompromi tersembunyi: kicauan bernada rendah biasanya menandakan ukuran tubuh pejantan lebih besar bagi pasangan, sehingga menaikkan nada dapat mengurangi daya tarik kawin meski suaranya lebih terdengar.",
+          "localeOverride": "en-GB"
+        }
+      ],
+      "questionPrompt": "What disadvantage of singing at a higher pitch does the lecturer mention?",
+      "choices": [
+        "Higher-pitched songs attract traffic noise.",
+        "Males may seem less attractive to potential mates.",
+        "Urban birds forget their migration routes.",
+        "Rural birds cannot hear higher frequencies."
+      ],
+      "correctIndex": 1,
+      "explanationId": "Dosen menjelaskan kompromi tersembunyi ('hidden trade-off'): nada lebih tinggi mengurangi daya tarik kawin karena nada rendah biasanya menjadi sinyal ukuran tubuh pejantan."
+    }
+  ]
+}

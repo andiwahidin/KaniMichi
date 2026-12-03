@@ -1,0 +1,273 @@
+{
+  "pack": "pack2",
+  "items": [
+    {
+      "id": "ar-l-011",
+      "lang": "ar",
+      "order": 11,
+      "title": "تَغْيِيرُ قَاعَةِ الِامْتِحَانِ (Perubahan Ruang Ujian)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 1 (Dialog Pendek)",
+      "introText": "اِسْتَمِعْ إِلَى الْحِوَارِ بَيْنَ طَالِبَيْنِ أَمَامَ مَبْنَى الْكُلِّيَّةِ.",
+      "lines": [
+        {
+          "speaker": "حَسَنٌ",
+          "role": "male",
+          "text": "أَيْنَ أَنْتِ ذَاهِبَةٌ يَا مَرْيَمُ؟ قَاعَةُ الِامْتِحَانِ فِي الدَّوْرِ الْأَوَّلِ.",
+          "translationId": "Ke mana kamu pergi, Maryam? Ruang ujiannya di lantai satu."
+        },
+        {
+          "speaker": "مَرْيَمُ",
+          "role": "female",
+          "text": "لَقَدْ نُقِلَ امْتِحَانُ الصَّرْفِ إِلَى الْقَاعَةِ الثَّالِثَةِ فِي الدَّوْرِ الثَّالِثِ بِسَبَبِ أَعْمَالِ الصِّيَانَةِ فِي الدَّوْرِ الْأَوَّلِ.",
+          "translationId": "Ujian Sharaf telah dipindahkan ke ruang tiga di lantai tiga karena ada perbaikan di lantai satu."
+        }
+      ],
+      "questionPrompt": "أَيْنَ سَيُعْقَدُ امْتِحَانُ الصَّرْفِ؟",
+      "choices": [
+        "فِي الدَّوْرِ الْأَوَّلِ",
+        "فِي الْقَاعَةِ الثَّالِثَةِ بِالدَّوْرِ الثَّالِثِ",
+        "فِي الْمَكْتَبَةِ الْمَرْكَزِيَّةِ",
+        "فِي قَاعَةِ الْمُؤْتَمَرَاتِ بِالدَّوْرِ الثَّانِي"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Maryam menjelaskan ujian Sharaf dipindah ke ruang 3 lantai 3 («الْقَاعَةِ الثَّالِثَةِ فِي الدَّوْرِ الثَّالِثِ») karena lantai 1 sedang diperbaiki."
+    },
+    {
+      "id": "ar-l-012",
+      "lang": "ar",
+      "order": 12,
+      "title": "فِي مَكْتَبِ شُؤُونِ الطُّلَّابِ (Di Bagian Administrasi Mahasiswa)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 1 (Dialog Layanan Kampus)",
+      "introText": "اِسْتَمِعْ إِلَى الْحِوَارِ بَيْنَ الطَّالِبَةِ وَمُوَظَّفِ شُؤُونِ الطُّلَّابِ.",
+      "lines": [
+        {
+          "speaker": "الطَّالِبَةُ",
+          "role": "female",
+          "text": "السَّلَامُ عَلَيْكُمْ، أُرِيدُ اسْتِخْرَاجَ كَشْفِ الدَّرَجَاتِ الرَّسْمِيِّ الْمُتَرْجَمِ إِلَى اللُّغَةِ الْعَرَبِيَّةِ.",
+          "translationId": "Assalamu'alaikum, saya ingin mengurus transkrip nilai resmi yang diterjemahkan ke bahasa Arab."
+        },
+        {
+          "speaker": "الْمُوَظَّفُ",
+          "role": "male",
+          "text": "وَعَلَيْكُمُ السَّلَامُ. اِمْلَئِي هٰذِهِ الِاسْتِمَارَةَ وَأَرْفِقِي صُورَةً مِنْ بِطَاقَةِ الطَّالِبِ، وَسَيَكُونُ الْكَشْفُ جَاهِزًا بَعْدَ ثَلَاثَةِ أَيَّامِ عَمَلٍ.",
+          "translationId": "Wa'alaikumussalam. Isi formulir ini dan lampirkan salinan kartu mahasiswa, transkripnya akan siap setelah tiga hari kerja."
+        }
+      ],
+      "questionPrompt": "مَتَى تَسْتَطِيعُ الطَّالِبَةُ اسْتِلَامَ كَشْفِ الدَّرَجَاتِ؟",
+      "choices": [
+        "فِي نَفْسِ الْيَوْمِ مَسَاءً",
+        "بَعْدَ ثَلَاثَةِ أَيَّامِ عَمَلٍ",
+        "بَعْدَ أُسْبُوعَيْنِ",
+        "فِي بِدَايَةِ الْفَصْلِ الْقَادِمِ"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Petugas mengatakan «وَسَيَكُونُ الْكَشْفُ جَاهِزًا بَعْدَ ثَلَاثَةِ أَيَّامِ عَمَلٍ» (siap setelah tiga hari kerja)."
+    },
+    {
+      "id": "ar-l-013",
+      "lang": "ar",
+      "order": 13,
+      "title": "شِرَاءُ كِتَابٍ مَرْجِعِيٍّ (Membeli Buku Referensi di Toko Buku)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 1 (Dialog Sehari-hari)",
+      "introText": "اِسْتَمِعْ إِلَى الْحِوَارِ فِي الْمَكْتَبَةِ التِّجَارِيَّةِ.",
+      "lines": [
+        {
+          "speaker": "الْمُشْتَرِي",
+          "role": "male",
+          "text": "هَلْ يَتَوَفَّرُ لَدَيْكُمْ كِتَابُ «النَّحْوِ الْوَافِي» بِطَبْعَتِهِ الْجَدِيدَةِ؟",
+          "translationId": "Apakah Anda memiliki kitab 'An-Nahwu al-Wafi' edisi terbaru?"
+        },
+        {
+          "speaker": "الْبَائِعَةُ",
+          "role": "female",
+          "text": "نَفِدَتِ النُّسَخُ الْوَرَقِيَّةُ صَبَاحَ الْيَوْمِ، وَلٰكِنْ يُمْكِنُكَ حَجْزُ نُسْخَةٍ لِتَسْتَلِمَهَا يَوْمَ السَّبْتِ الْقَادِمِ مَعَ خَصْمٍ عِشْرِينَ فِي الْمِائَةِ لِلطُّلَّابِ.",
+          "translationId": "Eksemplar cetaknya habis pagi ini, tetapi Anda dapat memesan satu eksemplar untuk diambil hari Sabtu depan dengan diskon dua puluh persen bagi mahasiswa."
+        }
+      ],
+      "questionPrompt": "مَاذَا عَرَضَتِ الْبَائِعَةُ عَلَى الْمُشْتَرِي؟",
+      "choices": [
+        "شِرَاءَ نُسْخَةٍ مُسْتَعْمَلَةٍ فَوْرًا",
+        "حَجْزَ نُسْخَةٍ لِاسْتِلَامِهَا يَوْمَ السَّبْتِ مَعَ خَصْمٍ لِلطُّلَّابِ",
+        "اِسْتِعَارَةَ الْكِتَابِ مَجَّانًا لِمُدَّةِ أُسْبُوعٍ",
+        "الذَّهَابَ إِلَى مَدِينَةٍ أُخْرَى"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Penjual menawarkan pemesanan («حَجْزُ نُسْخَةٍ») yang bisa diambil Sabtu depan dengan diskon mahasiswa 20%."
+    },
+    {
+      "id": "ar-l-014",
+      "lang": "ar",
+      "order": 14,
+      "title": "مُنَاقَشَةُ مَوْضُوعِ الْبَحْثِ (Diskusi Topik Makalah Seminar)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 2 (Dialog Akademik Panjang)",
+      "introText": "اِسْتَمِعْ إِلَى الْحِوَارِ بَيْنَ زَيْنَبَ وَأُسْتَاذِ الْأَدَبِ الْعَرَبِيِّ.",
+      "lines": [
+        {
+          "speaker": "زَيْنَبُ",
+          "role": "female",
+          "text": "يَا دُكْتُورُ، أَرْغَبُ فِي كِتَابَةِ بَحْثٍ حَوْلَ تَارِيخِ الشِّعْرِ الْعَرَبِيِّ كُلِّهِ مُنْذُ الْعَصْرِ الْجَاهِلِيِّ حَتَّى الْيَوْمِ.",
+          "translationId": "Doktor, saya ingin menulis makalah tentang seluruh sejarah puisi Arab sejak zaman Jahiliyah hingga hari ini."
+        },
+        {
+          "speaker": "الْأُسْتَاذُ",
+          "role": "male",
+          "text": "هٰذَا الْمَوْضُوعُ وَاسِعٌ جِدًّا لِبَحْثٍ فَصْلِيٍّ مِنْ خَمْسَ عَشْرَةَ صَفْحَةً. أَنْصَحُكِ بِتَحْدِيدِ النِّطَاقِ، كَأَنْ تَدْرُسِي شَاعِرًا وَاحِدًا أَوْ ظَاهِرَةً أَدَبِيَّةً فِي عَصْرٍ مُعَيَّنٍ.",
+          "translationId": "Topik ini terlalu luas untuk makalah semester sepanjang lima belas halaman. Saya sarankan mempersempit cakupan, seperti meneliti satu penyair atau satu fenomena sastra pada satu era tertentu."
+        },
+        {
+          "speaker": "زَيْنَبُ",
+          "role": "female",
+          "text": "صَحِيحٌ يَا أُسْتَاذُ، سَأُرَكِّزُ إِذَنْ عَلَى صُورَةِ الطَّبِيعَةِ فِي الشِّعْرِ الْأَنْدَلُسِيِّ.",
+          "translationId": "Benar, Ustaz. Kalau begitu saya akan berfokus pada citra alam dalam puisi Andalusia."
+        }
+      ],
+      "questionPrompt": "لِمَاذَا نَصَحَ الْأُسْتَاذُ زَيْنَبَ بِتَعْدِيلِ مَوْضُوعِ بَحْثِهَا؟",
+      "choices": [
+        "لِأَنَّ الشِّعْرَ الْعَرَبِيَّ لَا يَتَوَفَّرُ حَوْلَهُ مَرَاجِعُ",
+        "لِأَنَّ الْمَوْضُوعَ الْأَصْلِيَّ وَاسِعٌ جِدًّا بِالنِّسْبَةِ لِحَجْمِ الْبَحْثِ الْفَصْلِيِّ",
+        "لِأَنَّ زَيْنَبَ لَا تَعْرِفُ الشِّعْرَ الْأَنْدَلُسِيَّ",
+        "لِأَنَّ الْمَطْلُوبَ كِتَابَةُ قِصَّةٍ قَصِيرَةٍ وَلَيْسَ بَحْثًا"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Dosen menilai topik awal terlalu luas («وَاسِعٌ جِدًّا») untuk makalah 15 halaman sehingga menyarankan pembatasan ruang lingkup."
+    },
+    {
+      "id": "ar-l-015",
+      "lang": "ar",
+      "order": 15,
+      "title": "مُشْكِلَةُ الْإِنْتَرْنِتِ فِي السَّكَنِ الْجَامِعِيِّ (Gangguan Wi-Fi Asrama)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 2 (Dialog Kampus)",
+      "introText": "اِسْتَمِعْ إِلَى الْحِوَارِ بَيْنَ طَالِبٍ وَمُشْرِفِ السَّكَنِ الْجَامِعِيِّ.",
+      "lines": [
+        {
+          "speaker": "الطَّالِبُ",
+          "role": "male",
+          "text": "عَفْوًا يَا أُسْتَاذُ، شَبَكَةُ الْإِنْتَرْنِتِ فِي الْجَنَاحِ الشَّرْقِيِّ مُنْقَطِعَةٌ مُنْذُ السَّابِعَةِ صَبَاحًا، وَلَدَيَّ مُحَاضَرَةٌ افْتِرَاضِيَّةٌ بَعْدَ سَاعَةٍ.",
+          "translationId": "Permisi Ustaz, jaringan internet di sayap timur terputus sejak pukul tujuh pagi, padahal saya ada kuliah daring satu jam lagi."
+        },
+        {
+          "speaker": "الْمُشْرِفُ",
+          "role": "narrator",
+          "text": "نَعْتَذِرُ عَنْ ذٰلِكَ؛ فَرِيقُ الدَّعْمِ الْفَنِّيِّ يَعْمَلُ حَالِيًّا عَلَى إِصْلَاحِ الْمُوَجِّهِ، وَسَتَعُودُ الشَّبَكَةُ قَبْلَ الظُّهْرِ. وَفِي هٰذِهِ الْأَثْنَاءِ يُمْكِنُكَ اسْتِخْدَامُ قَاعَةِ الْمُطَالَعَةِ فِي الْجَنَاحِ الْغَرْبِيِّ فَالشَّبَكَةُ فِيهَا سَرِيعَةٌ.",
+          "translationId": "Kami mohon maaf atas hal itu; tim teknis sedang memperbaiki router, dan jaringan akan pulih sebelum Zuhur. Sementara itu, Anda bisa memakai ruang baca di sayap barat karena jaringannya cepat."
+        }
+      ],
+      "questionPrompt": "مَا الْحَلُّ الْمُؤَقَّتُ الَّذِي اقْتَرَحَهُ مُشْرِفُ السَّكَنِ لِلطَّالِبِ؟",
+      "choices": [
+        "إِلْغَاءُ الْمُحَاضَرَةِ الِافْتِرَاضِيَّةِ",
+        "اِسْتِخْدَامُ قَاعَةِ الْمُطَالَعَةِ فِي الْجَنَاحِ الْغَرْبِيِّ",
+        "الِانْتِظَارُ فِي غُرْفَتِهِ حَتَّى الْمَسَاءِ",
+        "شِرَاءُ جِهَازِ مُوَجِّهٍ جَدِيدٍ"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Pengelola asrama menyarankan solusi sementara menggunakan ruang baca di sayap barat («قَاعَةِ الْمُطَالَعَةِ فِي الْجَنَاحِ الْغَرْبِيِّ»)."
+    },
+    {
+      "id": "ar-l-016",
+      "lang": "ar",
+      "order": 16,
+      "title": "فَقْرَةٌ عِلْمِيَّةٌ: الْعَرَبُ وَعِلْمُ الْفَلَكِ (Narasi Astronomi Islam)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 3 (Kuliah Singkat Fusha)",
+      "introText": "اِسْتَمِعْ إِلَى الْمُقْتَطَفِ الْعِلْمِيِّ التَّالِي حَوْلَ تَارِيخِ الْفَلَكِ.",
+      "lines": [
+        {
+          "speaker": "الْمُحَاضِرُ",
+          "role": "narrator",
+          "text": "اِهْتَمَّ الْعُلَمَاءُ الْمُسْلِمُونَ بِعِلْمِ الْفَلَكِ اهْتِمَامًا بَالِغًا لِارْتِبَاطِهِ بِتَحْدِيدِ أَوْقَاتِ الصَّلَاةِ وَاتِّجَاهِ الْقِبْلَةِ وَبِدَايَةِ الشُّهُورِ الْقَمَرِيَّةِ.",
+          "translationId": "Para ilmuwan Muslim menaruh perhatian besar pada ilmu astronomi karena keterkaitannya dengan penentuan waktu salat, arah kiblat, dan awal bulan Qamariyah."
+        },
+        {
+          "speaker": "الْمُحَاضِرُ",
+          "role": "narrator",
+          "text": "وَقَدْ طَوَّرُوا آلَةَ «الْأَسْطُرْلَابِ» وَبَنَوْا مَرَاصِدَ فَلَكِيَّةً مُتَقَدِّمَةً فِي بَغْدَادَ وَدِمَشْقَ وَسَمَرْقَنْدَ، وَلَا تَزَالُ عَشَرَاتُ النُّجُومِ تَحْمِلُ أَسْمَاءً عَرَبِيَّةً فِي الْفَلَكِ الْحَدِيثِ حَتَّى الْيَوْمِ.",
+          "translationId": "Mereka mengembangkan alat astrolab serta membangun observatorium maju di Baghdad, Damaskus, dan Samarkand, dan puluhan bintang masih menyandang nama Arab dalam astronomi modern hingga hari ini."
+        }
+      ],
+      "questionPrompt": "مَا أَحَدُ الدَّوَافِعِ الْعَمَلِيَّةِ لِاهْتِمَامِ الْعُلَمَاءِ الْمُسْلِمِينَ بِعِلْمِ الْفَلَكِ؟",
+      "choices": [
+        "تَحْدِيدُ أَوْقَاتِ الصَّلَاةِ وَاتِّجَاهِ الْقِبْلَةِ وَالشُّهُورِ الْقَمَرِيَّةِ",
+        "تَعْلِيمُ اللُّغَةِ الْيُونَانِيَّةِ فِي الْمَدَارِسِ",
+        "تَصْمِيمُ السَّيَّارَاتِ الْحَدِيثَةِ",
+        "اِكْتِشَافُ قَارَّةِ أُسْتُرَالْيَا"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Dosen menjelaskan motivasi praktis utamanya terkait penentuan waktu salat, arah kiblat, dan awal bulan hijriah."
+    },
+    {
+      "id": "ar-l-017",
+      "lang": "ar",
+      "order": 17,
+      "title": "نَشْرَةٌ إِخْبَارِيَّةٌ: مَشْرُوعُ التَّشْجِيرِ الْحَضَرِيِّ (Berita Penghijauan Kota)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 3 (Berita Fusha)",
+      "introText": "اِسْتَمِعْ إِلَى النَّشْرَةِ الْإِخْبَارِيَّةِ الْقَصِيرَةِ التَّالِيَةِ.",
+      "lines": [
+        {
+          "speaker": "الْمُذِيعُ",
+          "role": "male",
+          "text": "أَطْلَقَتْ بَلَدِيَّةُ الْمَدِينَةِ مُبَادَرَةً بِيئِيَّةً لِزِرَاعَةِ مِائَةِ أَلْفِ شَجَرَةٍ عَلَى امْتِدَادِ الشَّوَارِعِ الرَّئِيسِيَّةِ وَالْحَدَائِقِ الْعَامَّةِ خِلَالَ عَامَيْنِ.",
+          "translationId": "Pemerintah kota meluncurkan inisiatif lingkungan untuk menanam seratus ribu pohon di sepanjang jalan utama dan taman umum selama dua tahun."
+        },
+        {
+          "speaker": "الْمُذِيعُ",
+          "role": "male",
+          "text": "وَتَهْدِفُ الْمُبَادَرَةُ إِلَى خَفْضِ دَرَجَاتِ الْحَرَارَةِ الصَّيْفِيَّةِ فِي وَسَطِ الْمَدِينَةِ وَتَحْسِينِ جَوْدَةِ الْهَوَاءِ بِمُشَارَكَةِ طُلَّابِ الْجَامِعَاتِ وَالْمُتَطَوِّعِينَ.",
+          "translationId": "Inisiatif ini bertujuan menurunkan suhu musim panas di pusat kota serta meningkatkan kualitas udara dengan partisipasi mahasiswa dan relawan."
+        }
+      ],
+      "questionPrompt": "مَا الْهَدَفُ الرَّئِيسِيُّ مِنْ مُبَادَرَةِ التَّشْجِيرِ الَّتِي أَطْلَقَتْهَا الْبَلَدِيَّةُ؟",
+      "choices": [
+        "تَوْسِيعُ مَوَاقِفِ السَّيَّارَاتِ فِي وَسَطِ الْمَدِينَةِ",
+        "خَفْضُ دَرَجَاتِ الْحَرَارَةِ الصَّيْفِيَّةِ وَتَحْسِينُ جَوْدَةِ الْهَوَاءِ",
+        "بَيْعُ الْأَخْشَابِ لِلشَّرِكَاتِ الصِّنَاعِيَّةِ",
+        "إِغْلَاقُ الْحَدَائِقِ الْعَامَّةِ لِمُدَّةِ عَامَيْنِ"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Kalimat kedua menyatakan tujuan program ini adalah menurunkan suhu musim panas dan memperbaiki kualitas udara."
+    },
+    {
+      "id": "ar-l-018",
+      "lang": "ar",
+      "order": 18,
+      "title": "تَسْجِيلُ دَوْرَةِ اللُّغَةِ الْعَرَبِيَّةِ الْمُكَثَّفَةِ (Pendaftaran Kursus Intensif)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 2 (Dialog Panjang)",
+      "introText": "اِسْتَمِعْ إِلَى الْحِوَارِ بَيْنَ عُمَرَ وَمُنَسِّقَةِ مَرْكَزِ اللُّغَاتِ.",
+      "lines": [
+        {
+          "speaker": "عُمَرُ",
+          "role": "male",
+          "text": "هَلْ يُوجَدُ فَصْلٌ مَسَائِيٌّ لِدَوْرَةِ الْإِعْدَادِ لِاخْتِبَارِ TOAFL؟ لِأَنَّنِي أَعْمَلُ فِي الصَّبَاحِ حَتَّى السَّاعَةِ الرَّابِعَةِ.",
+          "translationId": "Apakah ada kelas sore/malam untuk kursus persiapan TOAFL? Karena saya bekerja di pagi hari hingga pukul empat."
+        },
+        {
+          "speaker": "الْمُنَسِّقَةُ",
+          "role": "female",
+          "text": "نَعَمْ، لَدَيْنَا شُعْبَةٌ مَسَائِيَّةٌ تَبْدَأُ السَّاعَةَ السَّابِعَةَ مَسَاءً أَيَّامَ الْإِثْنَيْنِ وَالْأَرْبِعَاءِ وَالْجُمُعَةِ، وَتَسْتَمِرُّ لِمُدَّةِ سِتَّةِ أَسَابِيعَ.",
+          "translationId": "Ya, kami memiliki kelas malam yang dimulai pukul tujuh malam setiap Senin, Rabu, dan Jumat, dan berlangsung selama enam minggu."
+        },
+        {
+          "speaker": "عُمَرُ",
+          "role": "male",
+          "text": "هٰذَا مُنَاسِبٌ جِدًّا لِجَدْوَلِي، أُرِيدُ التَّسْجِيلَ فِي هٰذِهِ الشُّعْبَةِ الْآنَ.",
+          "translationId": "Itu sangat cocok dengan jadwal saya, saya ingin mendaftar di kelas tersebut sekarang."
+        }
+      ],
+      "questionPrompt": "لِمَاذَا طَلَبَ عُمَرُ الِالْتِحَاقَ بِالشُّعْبَةِ الْمَسَائِيَّةِ؟",
+      "choices": [
+        "لِأَنَّ رُسُومَ الشُّعْبَةِ الْمَسَائِيَّةِ مَجَّانِيَّةٌ",
+        "لِأَنَّهُ يَعْمَلُ فِي الصَّبَاحِ حَتَّى السَّاعَةِ الرَّابِعَةِ",
+        "لِأَنَّ الشُّعْبَةَ الصَّبَاحِيَّةَ أُلْغِيَتْ",
+        "لِأَنَّهَا تَسْتَمِرُّ أُسْبُوعًا وَاحِدًا فَقَطْ"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Umar menjelaskan alasannya: «لِأَنَّنِي أَعْمَلُ فِي الصَّبَاحِ حَتَّى السَّاعَةِ الرَّابِعَةِ» (karena bekerja pagi hingga pukul 16.00)."
+    }
+  ]
+}

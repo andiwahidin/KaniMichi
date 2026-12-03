@@ -1,0 +1,466 @@
+{
+  "pack": "pack2",
+  "items": [
+    {
+      "id": "en-r-007",
+      "lang": "en",
+      "order": 7,
+      "title": "Roman Concrete: Why Ancient Sea Walls Outlast Modern Steel",
+      "tracks": ["toefl-itp", "toefl-ibt"],
+      "genre": "TOEFL Academic · Materials & Archaeology",
+      "recommendedMinutes": 7,
+      "paragraphs": [
+        "Modern Portland cement structures exposed to saltwater typically begin corroding within fifty years as chloride ions penetrate microscopic pores and rust internal steel reinforcement bars. Yet Roman maritime piers built along the Mediterranean coast two millennia ago remain remarkably intact despite constant battering by waves.",
+        "Mineralogical scans published in recent years revealed that Roman engineers blended volcanic ash from Pozzuoli with quicklime and seawater. When seawater infiltrates tiny cracks in the cured mortar, it reacts with surviving lime clasts and volcanic ash to grow interlocking crystals of aluminum tobermorite, effectively sealing fractures from within.",
+        "Rather than viewing quicklime lumps as a mixing defect, materials scientists now recognize them as a deliberate self-healing mechanism produced by hot-mixing. Contemporary green-construction labs are adapting similar volcanic-mineral formulas not only to extend coastal seawall longevity, but also to cut the massive carbon emissions associated with conventional cement kilns."
+      ],
+      "vocabularyGlossary": [
+        { "term": "corroding", "meaningId": "mengalami korosi / berkarat" },
+        { "term": "infiltrates", "meaningId": "merembes masuk" },
+        { "term": "longevity", "meaningId": "umur pakai yang panjang" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-007-q1",
+          "questionType": "mcq",
+          "prompt": "What is the main topic of the passage?",
+          "choices": [
+            "Why Roman trade ships avoided stormy Mediterranean ports",
+            "How the chemistry of ancient Roman concrete enables remarkable marine durability",
+            "Why steel reinforcement bars were invented in ancient Rome",
+            "How modern cement kilns generate electricity for coastal cities"
+          ],
+          "correctIndex": 1,
+          "explanationId": "Seluruh teks menjelaskan komposisi kimia beton Romawi (abu vulkanik + kapur tohor) yang mampu menyembuhkan retakan secara mandiri di air laut."
+        },
+        {
+          "id": "en-r-007-q2",
+          "questionType": "detail",
+          "prompt": "According to paragraph 2, what happens when seawater enters tiny cracks in Roman mortar?",
+          "choices": [
+            "It dissolves the volcanic ash and weakens the foundation.",
+            "It triggers crystal growth that seals the fractures.",
+            "It rusts the iron rods inside the pier.",
+            "It prevents lime clasts from hardening."
+          ],
+          "correctIndex": 1,
+          "explanationId": "Paragraf 2 menyatakan air laut bereaksi dengan gumpalan kapur dan abu vulkanik sehingga menumbuhkan kristal aluminum tobermorite yang menutup retakan."
+        },
+        {
+          "id": "en-r-007-q3",
+          "questionType": "vocab",
+          "prompt": "The word 'deliberate' in paragraph 3 is closest in meaning to ___.",
+          "choices": ["accidental", "intentional", "fragile", "temporary"],
+          "correctIndex": 1,
+          "explanationId": "'Deliberate' berarti disengaja/terencana ('intentional'), kontras dengan frasa sebelumnya 'mixing defect' (cacat pencampuran)."
+        },
+        {
+          "id": "en-r-007-q4",
+          "questionType": "inference",
+          "prompt": "What can be inferred about conventional Portland cement production?",
+          "choices": [
+            "It releases substantial greenhouse gas emissions.",
+            "It requires volcanic ash imported exclusively from Italy.",
+            "It lasts longer in seawater than Roman concrete.",
+            "It is banned in all coastal engineering projects."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Kalimat terakhir menyebut adaptasi formula Romawi dapat 'cut the massive carbon emissions associated with conventional cement kilns'."
+        }
+      ]
+    },
+    {
+      "id": "en-r-008",
+      "lang": "en",
+      "order": 8,
+      "title": "Biomimicry in High-Speed Rail Engineering",
+      "tracks": ["toefl-itp", "toefl-ibt"],
+      "genre": "TOEFL Academic · Engineering & Biology",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "When Japan's 500-Series Shinkansen bullet trains first approached speeds of 300 kilometers per hour in the 1990s, engineers encountered an unexpected acoustic problem known as tunnel boom. As a blunt-nosed train entered a narrow tunnel, it pushed a wall of compressed air ahead of it that exited the far portal with a thunderous shockwave audible hundreds of meters away.",
+        "Eiji Nakatsu, a chief engineer and avid birdwatcher, sought inspiration from nature's specialists in sudden medium transitions. The kingfisher dives from low-density air into high-density water at high speed while creating barely a splash, thanks to its long, wedge-shaped beak that widens gradually from tip to base.",
+        "By modeling the train's fifteen-meter nose cone after the kingfisher's bill, the design team reduced aerodynamic pressure waves dramatically. Not only did the redesign eliminate noise violations near residential tunnel exits, it also lowered electrical consumption by fifteen percent while allowing the train to travel ten percent faster."
+      ],
+      "vocabularyGlossary": [
+        { "term": "blunt-nosed", "meaningId": "berujung tumpul" },
+        { "term": "medium transitions", "meaningId": "perpindahan antar medium (udara ke air)" },
+        { "term": "aerodynamic", "meaningId": "aerodinamis (aliran udara)" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-008-q1",
+          "questionType": "detail",
+          "prompt": "What caused the 'tunnel boom' described in paragraph 1?",
+          "choices": [
+            "Friction between steel wheels and wet rail tracks",
+            "Compressed air pushed ahead of a fast train entering a narrow tunnel",
+            "Wind turbines installed near residential stations",
+            "Electrical surges inside overhead power lines"
+          ],
+          "correctIndex": 1,
+          "explanationId": "Paragraf 1 menjelaskan kereta berhidung tumpul mendorong dinding udara terkompresi yang keluar di ujung terowongan sebagai gelombang kejut suara."
+        },
+        {
+          "id": "en-r-008-q2",
+          "questionType": "mcq",
+          "prompt": "Why did Nakatsu study the kingfisher specifically?",
+          "choices": [
+            "It migrates farther than any other Japanese bird.",
+            "Its beak moves cleanly between air and water without creating major disturbance.",
+            "Its feathers absorb loud urban noise.",
+            "It flies faster than 300 kilometers per hour."
+          ],
+          "correctIndex": 1,
+          "explanationId": "Burung cekakak (kingfisher) menukik dari udara ke air hampir tanpa cipratan berkat paruhnya yang berbentuk baji meruncing bertahap."
+        },
+        {
+          "id": "en-r-008-q3",
+          "questionType": "detail",
+          "prompt": "Which additional benefit did the redesigned nose provide besides quieter tunnels?",
+          "choices": [
+            "Lower electricity usage and higher operating speed",
+            "Doubled passenger seating capacity",
+            "Complete elimination of track maintenance",
+            "Shorter tunnel construction times"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 3 mencatat penurunan konsumsi listrik sebesar 15% dan peningkatan kecepatan 10%."
+        },
+        {
+          "id": "en-r-008-q4",
+          "questionType": "vocab",
+          "prompt": "The word 'avid' in paragraph 2 is closest in meaning to ___.",
+          "choices": ["reluctant", "enthusiastic", "wealthy", "retired"],
+          "correctIndex": 1,
+          "explanationId": "'Avid birdwatcher' berarti pengamat burung yang sangat antusias ('enthusiastic')."
+        }
+      ]
+    },
+    {
+      "id": "en-r-009",
+      "lang": "en",
+      "order": 9,
+      "title": "The Psychology of Choice Overload in Digital Marketplaces",
+      "tracks": ["ielts", "toefl-ibt"],
+      "genre": "IELTS Academic · Behavioral Economics",
+      "recommendedMinutes": 7,
+      "paragraphs": [
+        "Classical economic theory assumes that expanding consumer choice inevitably boosts satisfaction, because every buyer gains a higher probability of finding an exact match. In a landmark 2000 field experiment, however, psychologists Sheena Iyengar and Mark Lepper challenged that assumption by setting up tasting booths in an upscale grocery store.",
+        "When the booth displayed twenty-four varieties of gourmet jam, sixty percent of passing shoppers stopped to sample, compared with only forty percent when just six varieties were shown. Yet purchasing behavior reversed dramatically: thirty percent of shoppers exposed to the smaller selection bought a jar, whereas barely three percent of those facing twenty-four options made a purchase.",
+        "Subsequent neuroeconomic studies suggest that excessive options trigger decision fatigue and heightened fear of post-purchase regret. E-commerce platforms now mitigate choice overload not by shrinking warehouse inventories, but by deploying curated filters, side-by-side comparison tables, and clear 'best-value' labels that simplify cognitive effort."
+      ],
+      "vocabularyGlossary": [
+        { "term": "landmark", "meaningId": "bersejarah / menjadi tonggak acuan" },
+        { "term": "decision fatigue", "meaningId": "kelelahan mental akibat terlalu banyak memilih" },
+        { "term": "curated", "meaningId": "dikurasi / dipilih secara terarah" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-009-q1",
+          "questionType": "tfng",
+          "prompt": "TRUE, FALSE, or NOT GIVEN: In the grocery experiment, more shoppers stopped to taste jam when 24 varieties were displayed than when 6 were displayed.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "correctIndex": 0,
+          "explanationId": "TRUE — 60% pengunjung berhenti mencicipi saat 24 variasi dipajang, dibanding hanya 40% pada tampilan 6 variasi."
+        },
+        {
+          "id": "en-r-009-q2",
+          "questionType": "tfng",
+          "prompt": "TRUE, FALSE, or NOT GIVEN: Shoppers who faced 24 varieties spent more money per jar than those who faced 6 varieties.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "correctIndex": 2,
+          "explanationId": "NOT GIVEN — Teks hanya membandingkan persentase pembeli (30% vs 3%), tidak menyebutkan harga atau nominal belanja per toples."
+        },
+        {
+          "id": "en-r-009-q3",
+          "questionType": "detail",
+          "prompt": "How do modern e-commerce platforms address choice overload according to paragraph 3?",
+          "choices": [
+            "By permanently reducing the number of products they stock",
+            "By organizing products with filters and comparison tools",
+            "By prohibiting customer reviews on product pages",
+            "By charging fees to view additional product categories"
+          ],
+          "correctIndex": 1,
+          "explanationId": "Paragraf 3 menyatakan platform tidak memangkas inventaris, melainkan memakai filter terkurasi, tabel perbandingan, dan label nilai terbaik."
+        },
+        {
+          "id": "en-r-009-q4",
+          "questionType": "inference",
+          "prompt": "What does the experiment imply about attracting attention versus closing a sale?",
+          "choices": [
+            "Higher initial interest does not automatically translate into higher sales.",
+            "Free food samples always guarantee immediate purchases.",
+            "Shoppers ignore booths with fewer than ten items.",
+            "Classical economic theory accurately predicted the jam sales."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Tampilan 24 selai menarik lebih banyak pengunjung berhenti (60%), namun tingkat pembeliannya justru anjlok (3%)."
+        }
+      ]
+    },
+    {
+      "id": "en-r-010",
+      "lang": "en",
+      "order": 10,
+      "title": "Vertical Ocean Mixing and the Role of Migrating Krill",
+      "tracks": ["toefl-itp", "toefl-ibt"],
+      "genre": "TOEFL Academic · Marine Biology",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "For decades, oceanographers attributed vertical mixing between cold, nutrient-rich deep water and sunlit surface layers almost entirely to windstorms and lunar tides. Because phytoplankton at the surface depend on upward-moving nitrogen and phosphorus to photosynthesize, vertical mixing underpins marine food webs and global carbon absorption.",
+        "Recent acoustic tracking in coastal fjords, however, revealed a surprising biological contributor: every dusk, billions of tiny shrimp-like krill ascend hundreds of meters to feed under cover of darkness before swimming back down at dawn. Although an individual krill generates minuscule turbulence, synchronized swarms moving together create upward jets strong enough to stir stratified water columns.",
+        "While biological mixing cannot rival hurricane-scale storms in open ocean basins, climate modelers emphasize that swarms operate reliably every single day in sheltered coastal shelves where winds are weak. Factoring this biogenic turbulence into ocean simulations could refine projections of how much carbon dioxide oceans sequester each year."
+      ],
+      "vocabularyGlossary": [
+        { "term": "stratified", "meaningId": "berlapis-lapis (berdasarkan suhu/kepadatan)" },
+        { "term": "biogenic", "meaningId": "dihasilkan oleh organisme hidup" },
+        { "term": "sequester", "meaningId": "menyerap dan menyimpan (karbon)" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-010-q1",
+          "questionType": "detail",
+          "prompt": "Why is vertical ocean mixing vital to phytoplankton?",
+          "choices": [
+            "It carries essential nutrients from deep water up to the sunlit surface.",
+            "It shields phytoplankton from coastal windstorms.",
+            "It cools surface layers to freezing temperatures.",
+            "It prevents krill from reaching shallow waters."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 1 menjelaskan fitoplankton di permukaan bergantung pada nitrogen dan fosfor yang terbawa naik dari perairan dalam."
+        },
+        {
+          "id": "en-r-010-q2",
+          "questionType": "mcq",
+          "prompt": "How can tiny organisms like krill meaningfully mix layered water?",
+          "choices": [
+            "By releasing heated gases from the seafloor",
+            "By migrating upward and downward together in massive synchronized swarms",
+            "By anchoring themselves to coastal rock reefs",
+            "By consuming surface waves during storms"
+          ],
+          "correctIndex": 1,
+          "explanationId": "Meski satu ekor krill hanya menimbulkan turbulensi sangat kecil, migrasi serentak miliaran ekor menghasilkan arus vertikal yang nyata."
+        },
+        {
+          "id": "en-r-010-q3",
+          "questionType": "inference",
+          "prompt": "Where is biological mixing by krill likely to have its greatest relative impact?",
+          "choices": [
+            "In calm, sheltered coastal waters with light winds",
+            "In the center of active tropical hurricanes",
+            "In freshwater desert lakes",
+            "In polar glaciers above sea level"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 3 menyebut kawanan krill beroperasi konsisten setiap hari di paparan pesisir terlindung yang anginnya lemah."
+        },
+        {
+          "id": "en-r-010-q4",
+          "questionType": "vocab",
+          "prompt": "The word 'minuscule' in paragraph 2 is closest in meaning to ___.",
+          "choices": ["tiny", "violent", "seasonal", "permanent"],
+          "correctIndex": 0,
+          "explanationId": "'Minuscule' berarti amat sangat kecil ('tiny')."
+        }
+      ]
+    },
+    {
+      "id": "en-r-011",
+      "lang": "en",
+      "order": 11,
+      "title": "Rewilding Urban Rivers: Flood Defense Through Ecological Restoration",
+      "tracks": ["ielts", "toefl-ibt"],
+      "genre": "IELTS Academic · Urban Planning & Ecology",
+      "recommendedMinutes": 7,
+      "paragraphs": [
+        "Throughout the twentieth century, municipal engineers routinely encased urban rivers in concrete channels to accelerate drainage and reclaim riverside land for roads. Yet as extreme rainfall intensifies, straight concrete conduits often funnel storm runoff so rapidly downstream that lower districts suffer catastrophic flash flooding.",
+        "Cities from Seoul to Zurich have increasingly reversed this strategy through 'daylighting' and rewilding—demolishing concrete culverts, restoring meandering riverbeds, and planting absorbent floodplains. Meanders slow water velocity naturally, while wetland soils act as living sponges that hold peak storm volumes before releasing them gradually.",
+        "Critics initially worried that removing riverside highways would paralyze downtown traffic and inflate municipal budgets. Post-restoration audits, however, documented unexpected dividends: surrounding property values climbed, local air temperatures dropped by up to three degrees Celsius, and avoided flood-damage claims offset maintenance expenses within a decade."
+      ],
+      "vocabularyGlossary": [
+        { "term": "culverts", "meaningId": "gorong-gorong beton tertutup" },
+        { "term": "meandering", "meaningId": "berkelok-kelok alami" },
+        { "term": "offset", "meaningId": "mengimbangi / menutupi biaya" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-011-q1",
+          "questionType": "tfng",
+          "prompt": "TRUE, FALSE, or NOT GIVEN: Straight concrete channels can unintentionally worsen flash flooding in downstream neighborhoods.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "correctIndex": 0,
+          "explanationId": "TRUE — Paragraf 1 menjelaskan saluran beton lurus mempercepat aliran air hujan sehingga memicu banjir bandang di wilayah hilir."
+        },
+        {
+          "id": "en-r-011-q2",
+          "questionType": "tfng",
+          "prompt": "TRUE, FALSE, or NOT GIVEN: Zurich spent more money on river restoration than Seoul did.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "correctIndex": 2,
+          "explanationId": "NOT GIVEN — Kedua kota disebut sebagai contoh penerapan, tetapi perbandingan anggaran keduanya tidak dibahas."
+        },
+        {
+          "id": "en-r-011-q3",
+          "questionType": "detail",
+          "prompt": "How do restored floodplains reduce flood severity?",
+          "choices": [
+            "They pump water directly into underground metro tunnels.",
+            "They slow river flow and absorb excess storm water like sponges.",
+            "They raise concrete walls along both banks.",
+            "They divert all rainwater into industrial reservoirs."
+          ],
+          "correctIndex": 1,
+          "explanationId": "Kelokan sungai memperlambat laju air dan lahan basah menyerap volume puncak badai sebelum dilepas perlahan."
+        },
+        {
+          "id": "en-r-011-q4",
+          "questionType": "vocab",
+          "prompt": "In paragraph 3, 'dividends' refers to ___.",
+          "choices": ["unforeseen benefits", "traffic penalties", "engineering errors", "river pollutants"],
+          "correctIndex": 0,
+          "explanationId": "'Unexpected dividends' secara figuratif berarti manfaat atau keuntungan tak terduga (nilai properti naik, suhu turun, klaim banjir berkurang)."
+        }
+      ]
+    },
+    {
+      "id": "en-r-012",
+      "lang": "en",
+      "order": 12,
+      "title": "The Silk Road and the Transmission of Papermaking",
+      "tracks": ["toefl-itp", "ielts"],
+      "genre": "TOEFL & IELTS · World History",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "Before paper became widely available across Eurasia, scribes depended on costly parchment prepared from animal skins or brittle Egyptian papyrus reeds that deteriorated rapidly in damp climates. After Han-dynasty artisans refined plant-fiber papermaking around the second century CE, the lightweight material gradually traveled westward along caravan corridors.",
+        "By the eighth century, water-powered paper mills flourished in Samarkand and Baghdad, where craftsmen introduced linen rags and starch sizing that produced smooth, ink-resistant sheets. Affordable paper transformed scholarly life across the Islamic world, enabling libraries to copy astronomy, medicine, and legal treatises on an unprecedented scale.",
+        "From Andalusia and Sicily, papermaking techniques entered mainland Europe in the twelfth and thirteenth centuries. Although European guilds initially distrusted paper as less durable than vellum, its low cost proved indispensable once Johannes Gutenberg combined movable metal type with oil-based inks in the mid-fifteenth century."
+      ],
+      "vocabularyGlossary": [
+        { "term": "parchment", "meaningId": "perkamen (kulit hewan untuk menulis)" },
+        { "term": "treatises", "meaningId": "risalah / karya tulis ilmiah sistematis" },
+        { "term": "indispensable", "meaningId": "sangat diperlukan / tak tergantikan" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-012-q1",
+          "questionType": "detail",
+          "prompt": "What limitation of papyrus is mentioned in paragraph 1?",
+          "choices": [
+            "It decayed quickly in humid environments.",
+            "It could only be inscribed with metal chisels.",
+            "It was heavier than clay tablets.",
+            "It was banned along Silk Road caravans."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 1 menyebut papirus rapuh dan 'deteriorated rapidly in damp climates'."
+        },
+        {
+          "id": "en-r-012-q2",
+          "questionType": "detail",
+          "prompt": "What innovation did mills in Samarkand and Baghdad contribute to papermaking?",
+          "choices": [
+            "Using linen rags and starch sizing for smoother, ink-resistant sheets",
+            "Inventing movable metal printing type",
+            "Importing vellum directly from Sicily",
+            "Replacing water mills with steam engines"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 2 menyebut pengrajin di Samarkand dan Baghdad memakai kain linen dan pelapis pati untuk menghasilkan lembaran halus tahan tinta."
+        },
+        {
+          "id": "en-r-012-q3",
+          "questionType": "inference",
+          "prompt": "Why does the author mention Johannes Gutenberg in paragraph 3?",
+          "choices": [
+            "To illustrate how affordable paper enabled the expansion of printing",
+            "To show that Gutenberg invented papermaking in Germany",
+            "To argue that vellum remained cheaper than paper in 1500",
+            "To prove European guilds banned printed books"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Biaya kertas yang terjangkau menjadi faktor 'indispensable' bagi keberhasilan mesin cetak Gutenberg."
+        },
+        {
+          "id": "en-r-012-q4",
+          "questionType": "vocab",
+          "prompt": "The word 'flourished' in paragraph 2 is closest in meaning to ___.",
+          "choices": ["thrived", "collapsed", "migrated", "paused"],
+          "correctIndex": 0,
+          "explanationId": "'Flourished' berarti berkembang pesat / berjaya ('thrived')."
+        }
+      ]
+    },
+    {
+      "id": "en-r-013",
+      "lang": "en",
+      "order": 13,
+      "title": "Bilingualism and Executive Function Across the Lifespan",
+      "tracks": ["ielts", "toefl-ibt", "toefl-itp"],
+      "genre": "IELTS & TOEFL · Cognitive Science",
+      "recommendedMinutes": 7,
+      "paragraphs": [
+        "Early twentieth-century educators frequently discouraged immigrant families from raising children with two languages, fearing that managing dual vocabularies would cause linguistic confusion. Contemporary neuroimaging, however, demonstrates that both languages remain simultaneously active in a bilingual brain even when only one is being spoken.",
+        "To prevent unintended language switching, bilingual speakers continuously exercise neural networks in the prefrontal cortex responsible for selective attention and task switching—skills collectively termed executive function. Longitudinal clinical records from memory clinics in Toronto and Hyderabad indicate that lifelong bilinguals tend to show symptoms of age-related cognitive decline four to five years later than monolinguals with comparable education.",
+        "Researchers caution that bilingualism does not physically halt brain aging; rather, it builds 'cognitive reserve' that helps the brain compensate for wear and tear. Equally encouraging, recent trials with adults who began learning a second language in midlife reveal measurable gains in attentional flexibility after just six months of intensive study."
+      ],
+      "vocabularyGlossary": [
+        { "term": "executive function", "meaningId": "fungsi eksekutif otak (fokus & alih tugas)" },
+        { "term": "longitudinal", "meaningId": "penelitian jangka panjang bertahun-tahun" },
+        { "term": "cognitive reserve", "meaningId": "cadangan kognitif otak" }
+      ],
+      "questions": [
+        {
+          "id": "en-r-013-q1",
+          "questionType": "tfng",
+          "prompt": "TRUE, FALSE, or NOT GIVEN: When a bilingual person speaks one language, the other language completely shuts down in the brain.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "correctIndex": 1,
+          "explanationId": "FALSE — Paragraf 1 menyatakan kedua bahasa tetap aktif secara bersamaan ('remain simultaneously active')."
+        },
+        {
+          "id": "en-r-013-q2",
+          "questionType": "detail",
+          "prompt": "According to paragraph 3, how does bilingualism affect brain aging?",
+          "choices": [
+            "It completely stops all physical aging of brain tissue.",
+            "It builds cognitive reserve that helps compensate for aging.",
+            "It only benefits people who speak at least four languages.",
+            "It reduces vocabulary size in older adults."
+          ],
+          "correctIndex": 1,
+          "explanationId": "Paragraf 3 menegaskan bilingualisme tidak menghentikan penuaan fisik otak, tetapi membangun 'cognitive reserve' sebagai kompensasi."
+        },
+        {
+          "id": "en-r-013-q3",
+          "questionType": "detail",
+          "prompt": "What encouraging finding is reported for adults who start learning a second language later in life?",
+          "choices": [
+            "They gain measurable improvements in attentional flexibility within six months.",
+            "They achieve native accents faster than young children.",
+            "They no longer require sleep for memory consolidation.",
+            "They outperform computers in simultaneous translation."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Kalimat terakhir mencatat uji coba pada orang dewasa paruh baya menunjukkan peningkatan fleksibilitas perhatian setelah 6 bulan belajar intensif."
+        },
+        {
+          "id": "en-r-013-q4",
+          "questionType": "mcq",
+          "prompt": "What is the author's tone throughout the passage?",
+          "choices": [
+            "Objective and evidence-based",
+            "Sarcastic and dismissive",
+            "Alarmist and emotional",
+            "Promotional and commercial"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Penulis memaparkan temuan neuroimaging, data klinis, dan batasan ilmiahnya secara objektif dan berimbang."
+        }
+      ]
+    }
+  ]
+}

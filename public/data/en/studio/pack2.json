@@ -1,0 +1,1002 @@
+{
+  "pack": "pack2",
+  "items": [
+    {
+      "id": "en-s-009",
+      "lang": "en",
+      "order": 9,
+      "examTrack": "ielts",
+      "skill": "writing",
+      "taskLabel": "IELTS Writing Task 1 · Process Diagram Report",
+      "title": "How Recycled Plastic Bottles Become Polyester Fabric",
+      "prepSec": 90,
+      "durationSec": 1200,
+      "minWords": 150,
+      "promptBody": "The process summary below illustrates how discarded plastic bottles are recycled into polyester fabric for clothing. Summarize the main stages clearly using appropriate passive voice and sequencing markers (at least 150 words).",
+      "readingExcerpt": "PROCESS STAGES (8 Steps):\n1. Collection: Used PET bottles are gathered from municipal recycling bins.\n2. Sorting & Cleaning: Bottles are sorted by color, labels/caps removed, and washed thoroughly.\n3. Shredding: Clean bottles are chopped into small plastic flakes.\n4. Drying & Melting: Flakes are dried in hot air ovens and melted into liquid resin.\n5. Extrusion: Molten plastic is forced through tiny spinneret nozzles to form thin threads.\n6. Drawing & Stretching: Threads are cooled, stretched, and twisted into durable yarn.\n7. Weaving / Knitting: Yarn spools are woven on industrial looms into rolls of polyester fabric.\n8. Garment Production: Finished fabric is dyed and stitched into jackets, sportswear, and bags.",
+      "bulletHints": [
+        "Paragraf 1: Parafrase deskripsi proses (8 tahap dari botol PET bekas hingga kain poliester).",
+        "Paragraf 2 (Overview): Sebutkan bahwa proses ini bersifat linear terdiri dari tahap persiapan mekanis (pengumpulan–pencacahan) dan tahap transformasi termal/tekstil (peleburan–penjahitan).",
+        "Paragraf 3–4: Gunakan Present Simple Passive ('are gathered', 'are shredded', 'is forced through') dan penanda urutan ('Initially', 'Subsequently', 'Once dried')."
+      ],
+      "modelScoreLabel": "Referensi Band 8.0",
+      "modelAnswer": "The diagram outlines the eight-stage industrial process by which discarded polyethylene terephthalate (PET) bottles are transformed into finished polyester fabric for apparel.\n\nOverall, the recycling sequence is a linear procedure that begins with the collection and mechanical cleaning of plastic waste and culminates in the thermal extrusion, weaving, and stitching of wearable garments.\n\nIn the initial phase, used plastic bottles are gathered from municipal recycling bins and transported to a sorting facility. There, they are separated by color, stripped of caps and labels, and thoroughly washed to remove residue. Once cleaned, the bottles are fed into shredders that chop them into uniform plastic flakes, which are subsequently dried inside hot-air ovens.\n\nDuring the manufacturing phase, the dried flakes are melted into liquid resin and forced through microscopic spinneret nozzles to produce fine continuous filaments. These threads are then cooled, stretched, and twisted together to create strong polyester yarn. Finally, spools of yarn are woven on industrial looms into large fabric rolls, which are dyed and stitched into consumer items such as jackets, sportswear, and backpacks.",
+      "keyExpressions": [
+        { "phrase": "linear procedure that begins with ... and culminates in ...", "noteId": "struktur Overview Band 8 untuk Process Diagram" },
+        { "phrase": "stripped of caps and labels", "noteId": "dilepaskan tutup dan labelnya (bentuk pasif ringkas)" },
+        { "phrase": "forced through microscopic spinneret nozzles", "noteId": "didorong melewati lubang nozel mikroskopis" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "task_achievement",
+          "name": "Task Achievement",
+          "description": "Menyajikan overview menyeluruh dan mencakup seluruh 8 tahap secara akurat tanpa opini.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Melewatkan beberapa tahap penting atau tidak ada overview." },
+            { "score": 6, "label": "Band 6", "descriptor": "Semua tahap disebut namun overview masih tipis." },
+            { "score": 7, "label": "Band 7", "descriptor": "Overview jelas dan seluruh 8 tahap tersaji runtut dan akurat." },
+            { "score": 8, "label": "Band 8", "descriptor": "Sintesis tahap sangat efisien, objektif, dan profesional." }
+          ]
+        },
+        {
+          "id": "coherence",
+          "name": "Coherence & Cohesion",
+          "description": "Pengelompokan fase logis dengan penanda urutan waktu yang bervariasi.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Mengulang 'then ... then ...' secara mekanis." },
+            { "score": 6, "label": "Band 6", "descriptor": "Urutan jelas meski transisi masih standar." },
+            { "score": 7, "label": "Band 7", "descriptor": "Transisi variatif ('Initially', 'Once cleaned', 'Subsequently')." },
+            { "score": 8, "label": "Band 8", "descriptor": "Alur sangat mulus dengan pengelompokan fase alami." }
+          ]
+        },
+        {
+          "id": "lexical",
+          "name": "Lexical Resource",
+          "description": "Parafrase kata kerja proses dan kosakata manufaktur yang presisi.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Menyalin persis semua kata dari prompt tanpa parafrase." },
+            { "score": 6, "label": "Band 6", "descriptor": "Ada sebagian parafrase dengan kosakata cukup tepat." },
+            { "score": 7, "label": "Band 7", "descriptor": "Kosakata teknis & parafrase akurat ('discarded', 'filaments', 'apparel')." },
+            { "score": 8, "label": "Band 8", "descriptor": "Diksi sangat akurat, presisi, dan alami." }
+          ]
+        },
+        {
+          "id": "grammar",
+          "name": "Grammatical Range & Accuracy",
+          "description": "Penguasaan Present Simple Passive dan klausa partisipel ('Once cleaned, ...').",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Sering lupa auxiliary 'is/are' atau V3 pada kalimat pasif." },
+            { "score": 6, "label": "Band 6", "descriptor": "Kalimat pasif mayoritas benar dengan sedikit kesalahan kecil." },
+            { "score": 7, "label": "Band 7", "descriptor": "Kombinasi kalimat pasif, klausa relatif, dan partisipel sangat baik." },
+            { "score": 8, "label": "Band 8", "descriptor": "Kendali penuh atas struktur kompleks tanpa kesalahan berarti." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-010",
+      "lang": "en",
+      "order": 10,
+      "examTrack": "ielts",
+      "skill": "writing",
+      "taskLabel": "IELTS Writing Task 2 · Problem & Solution Essay",
+      "title": "Declining Deep-Reading Habits Among Young Adults",
+      "prepSec": 120,
+      "durationSec": 2400,
+      "minWords": 250,
+      "promptBody": "In many countries, young adults are spending far less time reading books and long-form articles than previous generations. What are the main causes of this decline, and what practical measures can schools, families, and communities take to encourage reading?",
+      "bulletHints": [
+        "Paragraf 1: Parafrase fenomena + thesis yang secara singkat merangkum penyebab dan solusi utama.",
+        "Paragraf 2 (Causes): Fokus pada 2 penyebab tajam (algoritma video pendek yang memecah rentang perhatian + keterbatasan akses/waktu luang).",
+        "Paragraf 3 (Solutions): Berikan 2 solusi konkret (jam baca tanpa layar di sekolah/kampus + perpustakaan digital & klub baca komunitas).",
+        "Paragraf 4: Kesimpulan ringkas yang menghubungkan kembali penyebab dan solusi."
+      ],
+      "modelScoreLabel": "Referensi Band 8.0",
+      "modelAnswer": "Across much of the world, long-form reading among young adults has declined noticeably compared with earlier generations. While the ubiquity of short-form digital entertainment and busy academic schedules largely explain this shift, coordinated efforts by educational institutions and local communities can effectively revive sustained reading habits.\n\nTwo interrelated factors account for the erosion of deep reading. First, social media platforms and short-video algorithms are engineered to deliver rapid bursts of visual stimulation, which gradually shorten attention spans and make the slower pace of a book feel less immediately rewarding. Second, many university students and young professionals face heavy workloads and long commutes, leaving them mentally fatigued at the end of the day; under such conditions, passive scrolling feels far easier than engaging with dense chapters.\n\nNevertheless, practical interventions can reverse this trend. Schools and universities should reintroduce dedicated screen-free reading blocks and allow students greater autonomy to select contemporary non-fiction or literature aligned with their interests, rather than restricting assignments solely to exam-driven excerpts. At the community level, municipalities can modernize public libraries by expanding free audiobook and e-book lending apps alongside informal youth book clubs, transforming reading from a solitary chore into an accessible social experience.\n\nIn summary, the retreat from book reading stems primarily from algorithmic distraction and daily mental fatigue. By redesigning academic reading routines and making library collections both digital and socially engaging, societies can help young adults rediscover the cognitive benefits of deep reading.",
+      "keyExpressions": [
+        { "phrase": "account for the erosion of deep reading", "noteId": "menjelaskan terkikisnya kebiasaan membaca mendalam" },
+        { "phrase": "engineered to deliver rapid bursts of stimulation", "noteId": "dirancang untuk memberi rangsangan cepat berulang" },
+        { "phrase": "transforming reading from a solitary chore into...", "noteId": "mengubah kegiatan membaca dari beban sendirian menjadi..." }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "task_response",
+          "name": "Task Response",
+          "description": "Menjawab KEDUA bagian pertanyaan (causes + solutions) secara seimbang minimal 250 kata.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Hanya kuat di penyebab tetapi solusi sangat singkat atau umum." },
+            { "score": 6, "label": "Band 6", "descriptor": "Kedua bagian terjawab namun pengembangan contoh masih tipis." },
+            { "score": 7, "label": "Band 7", "descriptor": "Penyebab dan solusi sama-sama tajam, logis, dan realistis." },
+            { "score": 8, "label": "Band 8", "descriptor": "Analisis mendalam, solusi spesifik, dan sangat koheren dari awal sampai akhir." }
+          ]
+        },
+        {
+          "id": "coherence",
+          "name": "Coherence & Cohesion",
+          "description": "Pemisahan jelas antara paragraf penyebab dan paragraf solusi dengan transisi halus.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Ide penyebab dan solusi tercampur dalam satu paragraf." },
+            { "score": 6, "label": "Band 6", "descriptor": "Struktur 4 paragraf jelas dengan penghubung dasar." },
+            { "score": 7, "label": "Band 7", "descriptor": "Topic sentence kuat dan alur penalaran sangat mudah diikuti." },
+            { "score": 8, "label": "Band 8", "descriptor": "Kohesi alami dengan referensi pronomina dan variasi penghubung elegan." }
+          ]
+        },
+        {
+          "id": "lexical",
+          "name": "Lexical Resource",
+          "description": "Kolokasi akademik ('attention span', 'mentally fatigued', 'practical interventions').",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Kosakata terbatas dan banyak pengulangan 'young people' / 'read books'." },
+            { "score": 6, "label": "Band 6", "descriptor": "Cukup variatif dengan beberapa parafrase yang tepat." },
+            { "score": 7, "label": "Band 7", "descriptor": "Kolokasi akademik akurat dan nuansa makna terjaga." },
+            { "score": 8, "label": "Band 8", "descriptor": "Diksi presisi tinggi, kaya variasi, dan nyaris tanpa kesalahan ejaan." }
+          ]
+        },
+        {
+          "id": "grammar",
+          "name": "Grammatical Range & Accuracy",
+          "description": "Kalimat kompleks, klausa sebab-akibat, dan tanda baca akademik akurat.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Dominan kalimat sederhana dan terdapat kesalahan subject-verb." },
+            { "score": 6, "label": "Band 6", "descriptor": "Campuran kalimat sederhana & kompleks dengan beberapa kesalahan minor." },
+            { "score": 7, "label": "Band 7", "descriptor": "Mayoritas kalimat akurat dengan ragam struktur kompleks." },
+            { "score": 8, "label": "Band 8", "descriptor": "Kendali tata bahasa sangat fleksibel dan bersih." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-011",
+      "lang": "en",
+      "order": 11,
+      "examTrack": "ielts",
+      "skill": "speaking",
+      "taskLabel": "IELTS Speaking Part 1 · Quick-Fire Interview (3 Questions)",
+      "title": "Daily Routines, Morning Productivity & Study Environment",
+      "prepSec": 20,
+      "durationSec": 90,
+      "promptBody": "Answer ALL three IELTS Part 1 examiner questions naturally (about 25–30 seconds each):\n1. Are you more productive in the morning or late at night? Why?\n2. What kind of environment helps you concentrate best when studying or working?\n3. Has your daily routine changed much over the past two years?",
+      "bulletHints": [
+        "Jangan hanya menjawab 'Yes' atau 'Morning' — gunakan rumus P-R-E (Direct Answer + Reason + Mini Example).",
+        "Jawab ketiga pertanyaan secara berurutan dengan nada santai namun artikulasi jelas.",
+        "Gunakan variasi tenses: Present Simple (Q1–Q2) dan Present Perfect / Past vs Present (Q3)."
+      ],
+      "modelScoreLabel": "Referensi Band 8.0",
+      "modelAnswer": "For the first question, I'm definitely a morning person. Right after breakfast my mind feels freshest, so I always tackle demanding tasks like writing reports or practicing mock exams before noon, whereas by ten at night my concentration drops sharply.\n\nAs for my ideal environment, I focus best in a quiet, tidy room with plenty of natural light—either my desk at home or a corner seat in a library. Background chatter usually distracts me, though soft instrumental music can help when I'm doing routine review.\n\nYes, my routine has changed quite a bit over the past two years. Previously, I used to stay up late and skip morning exercise, which left me sluggish during the day. These days I stick to a regular sleep schedule and set aside thirty minutes every morning for language review before checking any messages.",
+      "keyExpressions": [
+        { "phrase": "I'm definitely a morning person", "noteId": "jawaban pembuka sangat alami untuk Part 1" },
+        { "phrase": "tackle demanding tasks", "noteId": "mengerjakan tugas berat/menantang" },
+        { "phrase": "stick to a regular sleep schedule", "noteId": "menjaga jadwal tidur yang teratur" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "fluency",
+          "name": "Fluency & Coherence",
+          "description": "Menjawab ketiga pertanyaan dengan durasi ideal (2–4 kalimat per soal) tanpa jeda canggung.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Jawaban terlalu pendek (1 kalimat) atau terputus-putus." },
+            { "score": 6, "label": "Band 6", "descriptor": "Cukup lancar menjawab 3 pertanyaan dengan sedikit ragu." },
+            { "score": 7, "label": "Band 7", "descriptor": "Mengalir natural dan langsung memberi alasan serta contoh singkat." },
+            { "score": 8, "label": "Band 8", "descriptor": "Sangat spontan, luwes, dan ritme percakapan alami." }
+          ]
+        },
+        {
+          "id": "lexical",
+          "name": "Lexical Resource",
+          "description": "Ungkapan sehari-hari natural tanpa terdengar seperti hafalan buku.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Kosakata terbatas dan berulang ('good', 'nice', 'very')." },
+            { "score": 6, "label": "Band 6", "descriptor": "Cukup variatif untuk topik keseharian." },
+            { "score": 7, "label": "Band 7", "descriptor": "Kolokasi alami ('natural light', 'background chatter', 'sluggish')." },
+            { "score": 8, "label": "Band 8", "descriptor": "Pilihan kata idiomatik dan sangat presisi." }
+          ]
+        },
+        {
+          "id": "grammar",
+          "name": "Grammatical Range & Accuracy",
+          "description": "Akurasi Present Simple, 'used to' untuk kebiasaan lama, dan Present Perfect.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Tenses sering keliru saat membandingkan masa lalu dan sekarang." },
+            { "score": 6, "label": "Band 6", "descriptor": "Tata bahasa dasar umumnya tepat." },
+            { "score": 7, "label": "Band 7", "descriptor": "Perpindahan tense (Present / Used to / Present Perfect) mulus." },
+            { "score": 8, "label": "Band 8", "descriptor": "Struktur alami dan hampir tanpa kesalahan lisan." }
+          ]
+        },
+        {
+          "id": "pronunciation",
+          "name": "Pronunciation & Intonation",
+          "description": "Intonasi ramah, penekanan kata kunci tepat, artikulasi konsonan bersih.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Nada monoton atau beberapa bunyi akhir hilang." },
+            { "score": 6, "label": "Band 6", "descriptor": "Mudah dipahami dengan ritme cukup stabil." },
+            { "score": 7, "label": "Band 7", "descriptor": "Intonasi ekspresif dan penekanan kata akurat." },
+            { "score": 8, "label": "Band 8", "descriptor": "Sangat jernih, alami, dan enak didengar." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-012",
+      "lang": "en",
+      "order": 12,
+      "examTrack": "ielts",
+      "skill": "speaking",
+      "taskLabel": "IELTS Speaking Part 2 · Cue Card (1 Min Prep / 2 Min Speak)",
+      "title": "Describe a Quiet Place You Like to Visit",
+      "prepSec": 60,
+      "durationSec": 120,
+      "promptBody": "Describe a quiet place you like to visit when you want to relax or focus.\nYou should say:\n• where this place is\n• how often you go there\n• what you usually do while you are there\n• and explain why this place is special to you.",
+      "bulletHints": [
+        "Gunakan detail sensorik (cahaya, suara lembut, aroma kopi/buku, pemandangan) agar jawaban hidup.",
+        "Jawab semua 4 poin cue card dan tambahkan 1 perbandingan dengan suasana kota yang ramai."
+      ],
+      "modelScoreLabel": "Referensi Band 8.0",
+      "modelAnswer": "A quiet spot I genuinely love visiting is a small botanical park located about twenty minutes from the center of my city. Although it sits fairly close to a main avenue, tall bamboo groves and shade trees buffer almost all the traffic noise, so stepping inside immediately feels like entering a different world.\n\nI try to go there at least once every two weeks, usually early on Saturday mornings before the midday heat builds up and before families arrive for picnics. Whenever I visit, I bring a notebook and a thermos of tea, find a wooden bench overlooking the lotus pond, and spend an hour either reading non-fiction or planning my priorities for the upcoming week. Occasionally I just walk slowly along the gravel paths without wearing headphones.\n\nWhat makes this park truly special to me is the sense of mental clarity it restores. During busy workweeks, my days are dominated by notifications and tight deadlines. Sitting beneath the trees for even an hour lowers my stress levels far more effectively than staying indoors on my phone, and I almost always leave feeling refreshed and ready to focus again.",
+      "keyExpressions": [
+        { "phrase": "buffer almost all the traffic noise", "noteId": "meredam hampir seluruh kebisingan lalu lintas" },
+        { "phrase": "a sense of mental clarity", "noteId": "kejernihan pikiran" },
+        { "phrase": "dominated by notifications and tight deadlines", "noteId": "dipenuhi notifikasi dan tenggat ketat" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "fluency",
+          "name": "Fluency & Coherence",
+          "description": "Menjaga kelancaran 1,5–2 menit penuh dengan transisi natural antar 4 poin cue card.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Berhenti sebelum 1 menit atau sering mengulang kalimat." },
+            { "score": 6, "label": "Band 6", "descriptor": "Cukup lancar mencakup seluruh poin dasar." },
+            { "score": 7, "label": "Band 7", "descriptor": "Lancar penuh 2 menit dengan alur deskripsi yang enak diikuti." },
+            { "score": 8, "label": "Band 8", "descriptor": "Sangat mengalir, ekspresif, dan kohesif seperti penutur mahir." }
+          ]
+        },
+        {
+          "id": "lexical",
+          "name": "Lexical Resource",
+          "description": "Kosakata deskriptif tempat & suasana yang kaya.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Mengulang kata umum seperti 'quiet', 'nice', 'good'." },
+            { "score": 6, "label": "Band 6", "descriptor": "Memakai beberapa kata sifat tempat yang cukup sesuai." },
+            { "score": 7, "label": "Band 7", "descriptor": "Kaya kolokasi deskriptif ('shade trees', 'lotus pond', 'mental clarity')." },
+            { "score": 8, "label": "Band 8", "descriptor": "Pilihan kata hidup, idiomatik, dan presisi tinggi." }
+          ]
+        },
+        {
+          "id": "grammar",
+          "name": "Grammatical Range & Accuracy",
+          "description": "Klausa relatif, konsesif ('Although...'), dan konsistensi Present Simple untuk kebiasaan.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Kalimat pendek berulang dengan kesalahan preposisi/artikel." },
+            { "score": 6, "label": "Band 6", "descriptor": "Struktur cukup variatif dengan beberapa kekeliruan kecil." },
+            { "score": 7, "label": "Band 7", "descriptor": "Kalimat kompleks lisan akurat dan bervariasi." },
+            { "score": 8, "label": "Band 8", "descriptor": "Sangat fleksibel dan akurat hampir seluruh durasi bicara." }
+          ]
+        },
+        {
+          "id": "pronunciation",
+          "name": "Pronunciation & Intonation",
+          "description": "Jeda napas alami, intonasi hidup saat mendeskripsikan suasana.",
+          "levels": [
+            { "score": 5, "label": "Band 5", "descriptor": "Datar dan beberapa kata kunci sulit dikenali." },
+            { "score": 6, "label": "Band 6", "descriptor": "Jelas dipahami dengan tempo stabil." },
+            { "score": 7, "label": "Band 7", "descriptor": "Ritme natural dengan penekanan deskriptif tepat." },
+            { "score": 8, "label": "Band 8", "descriptor": "Artikulasi bersih dan intonasi sangat meyakinkan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-013",
+      "lang": "en",
+      "order": 13,
+      "examTrack": "toefl-ibt",
+      "skill": "writing",
+      "taskLabel": "TOEFL iBT Writing · Integrated Task (20 Min)",
+      "title": "Reintroducing Gray Wolves to Restore Forest Ecosystems",
+      "prepSec": 90,
+      "durationSec": 1200,
+      "minWords": 150,
+      "promptBody": "Summarize the points made in the lecture, being sure to explain how they challenge the specific arguments presented in the reading passage (150–225 words).",
+      "readingExcerpt": "READING CLAIMS:\n1. Reintroducing gray wolves quickly reduces overgrazing by elk, allowing riverside willow trees to regrow across entire national parks.\n2. Wolf presence increases overall biodiversity by keeping deer populations in check.\n3. Wildlife tourism centered on wolf watching generates substantial income that offsets losses to local ranches.",
+      "audioBriefText": "Professor's Lecture: While the wolf reintroduction narrative sounds inspiring, field ecologists have found a much more complicated picture. First, willow regrowth in many valleys has remained patchy even decades after wolves returned, because long-term drought and lower water tables—not just elk grazing—prevent young trees from thriving. Second, although wolves do reduce elk numbers, their presence can also force deer into suburban fringes and reduce populations of smaller native predators like foxes, so biodiversity does not automatically rise everywhere. Finally, tourism dollars flow primarily to hotels and tour operators near park entrances, whereas ranchers miles away absorb the direct cost of livestock losses without sharing in that revenue.",
+      "bulletHints": [
+        "Jangan tambahkan opini pribadi — fokus memetakan 3 poin Reading vs. 3 bantahan Lecture.",
+        "Pastikan setiap paragraf menyebut detail spesifik dosen (kekeringan/muka air tanah; rubah/pinggiran kota; distribusi uang wisata vs peternak)."
+      ],
+      "modelScoreLabel": "Referensi Skor 28–30 / 30",
+      "modelAnswer": "The reading passage argues that reintroducing gray wolves yields clear ecological and economic benefits, whereas the professor disputes each of these claims by pointing to field evidence that complicates the picture.\n\nFirst, while the passage maintains that wolves rapidly curb elk overgrazing and enable riverside willows to recover, the lecturer notes that willow regrowth has actually remained uneven even decades later. She explains that persistent drought and declining water tables also prevent young trees from establishing, meaning elk reduction alone cannot restore riparian vegetation.\n\nSecond, the reading claims that wolf presence boosts overall biodiversity by controlling deer populations. The professor challenges this view by pointing out that wolves can push deer toward suburban areas while suppressing smaller native predators such as foxes, resulting in mixed rather than uniformly positive effects on local wildlife.\n\nFinally, although the text asserts that wolf-watching tourism offsets financial damage to local ranches, the lecturer highlights an unequal distribution of income. Tourism profits primarily benefit hotels and guide companies near park entrances, while ranchers located farther away bear livestock losses directly without receiving that tourism revenue.",
+      "keyExpressions": [
+        { "phrase": "disputes each of these claims by pointing to", "noteId": "membantah tiap klaim dengan merujuk pada" },
+        { "phrase": "results in mixed rather than uniformly positive effects", "noteId": "menghasilkan dampak beragam, bukan seragam positif" },
+        { "phrase": "bear livestock losses directly", "noteId": "menanggung langsung kerugian ternak" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "accuracy",
+          "name": "Source Synthesis & Accuracy",
+          "description": "Menangkap seluruh 3 poin bantahan dosen dan mengaitkannya persis ke 3 klaim bacaan.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Hanya merangkum bacaan atau melewatkan sebagian besar poin kuliah." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Memuat 2 poin secara tepat namun detail bukti dosen kurang lengkap." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Ketiga pasangan klaim vs. bantahan lengkap dan akurat." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Sintesis presisi, objektif, dan proporsional di semua poin." }
+          ]
+        },
+        {
+          "id": "organization",
+          "name": "Organization & Contrast Signals",
+          "description": "Alur 4 paragraf rapi dengan penanda kontras tegas.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Batas antara klaim teks dan kuliah membingungkan." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Cukup rapi namun pengait antarkalimat terbatas." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Sangat jelas dan sistematis dari awal sampai akhir." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Struktur kontras sangat halus dan mudah dipindai." }
+          ]
+        },
+        {
+          "id": "language",
+          "name": "Paraphrasing & Language Control",
+          "description": "Parafrase mandiri yang natural dan bebas dari kesalahan tata bahasa berat.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Banyak menyalin teks mentah dan sering salah grammar." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Parafrase cukup baik meski variasi kalimat masih terbatas." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Parafrase solid dengan variasi kata kerja pelaporan akurat." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Bahasa akademik matang, alami, dan nyaris tanpa kesalahan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-014",
+      "lang": "en",
+      "order": 14,
+      "examTrack": "toefl-ibt",
+      "skill": "writing",
+      "taskLabel": "TOEFL iBT Writing · Academic Discussion (10 Min)",
+      "title": "Adopting a Four-Day Workweek Without Pay Cuts",
+      "prepSec": 60,
+      "durationSec": 600,
+      "minWords": 110,
+      "promptBody": "Professor Lin asks: 'Several companies have piloted a four-day workweek with the same weekly salary. Do you think most industries should transition to a four-day schedule, or does a five-day week remain more practical? Support your position.' (Minimum 110 words).",
+      "readingExcerpt": "CLASSMATE POSTS:\n• Nadia: I support a four-day week. Pilot studies show that rested employees cut out unnecessary meetings and finish the same workload with lower burnout.\n• Kevin: That works for software teams, perhaps, but hospitals, retail stores, and logistics firms require continuous coverage—cutting days would force them to hire extra staff and raise prices.",
+      "bulletHints": [
+        "Tanggapi argumen Nadia dan Kevin secara spesifik di kalimat pembuka.",
+        "Ajukan sudut pandang bernuansa (misalnya implementasi sektoral / jadwal bergilir) dengan contoh konkret."
+      ],
+      "modelScoreLabel": "Referensi Skor 28–30 / 30",
+      "modelAnswer": "While Nadia highlights compelling evidence that shorter schedules reduce burnout in knowledge-based offices, I align more closely with Kevin's caution that a universal four-day workweek is impractical across every sector. The key distinction lies in whether an organization measures output by completed projects or by hours of live service coverage.\n\nIn design studios or consulting firms, teams can indeed eliminate low-value meetings and deliver identical results in thirty-two hours. By contrast, emergency clinics, elementary schools, and public transit agencies must operate continuously to serve citizens. If these institutions switched to four days without reducing salaries, they would either leave vital services understaffed or pass higher payroll costs onto taxpayers and consumers. A more realistic policy is encouraging flexible four-day trials in project-driven industries while improving shift rotation and paid leave for essential service workers.",
+      "keyExpressions": [
+        { "phrase": "align more closely with X's caution", "noteId": "lebih sependapat dengan catatan kehati-hatian X" },
+        { "phrase": "The key distinction lies in whether...", "noteId": "Perbedaan kuncinya terletak pada apakah..." },
+        { "phrase": "pass higher payroll costs onto consumers", "noteId": "membebankan kenaikan biaya gaji kepada konsumen" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "contribution",
+          "name": "Relevance & Contribution",
+          "description": "Menjawab pertanyaan dosen, merespons teman kelas, dan membawa argumen bernilai tambah.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Hanya mengulang pendapat Nadia atau Kevin tanpa ide baru." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Relevan namun elaborasi contoh masih umum." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Kontribusi kuat dengan contoh lintas industri yang konkret." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Analisis tajam, bernuansa, dan sangat meyakinkan." }
+          ]
+        },
+        {
+          "id": "organization",
+          "name": "Coherence & Flow",
+          "description": "Ide mengalir padat dan runtut dalam format diskusi kelas 10 menit.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Transisi antar kalimat terputus-putus." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Cukup terstruktur dengan pengait sederhana." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Rapi, seimbang antara kontras sektor dan rekomendasi." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Sangat kohesif dan ringkas seperti kontribusi seminar terbaik." }
+          ]
+        },
+        {
+          "id": "language",
+          "name": "Language Use & Precision",
+          "description": "Kosakata ekonomi/manajemen presisi dan kalimat kompleks akurat.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Banyak kesalahan grammar yang mengganggu makna." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Makna jelas namun pilihan kata masih dasar." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Variasi kalimat dan diksi akademik baik sekali." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Sangat akurat, idiomatik akademik, dan bebas kesalahan berarti." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-015",
+      "lang": "en",
+      "order": 15,
+      "examTrack": "toefl-ibt",
+      "skill": "speaking",
+      "taskLabel": "TOEFL iBT Speaking Task 3 · Academic Concept (30s Prep / 60s Speak)",
+      "title": "Confirmation Bias in Consumer Decisions",
+      "prepSec": 30,
+      "durationSec": 60,
+      "promptBody": "Using the example from the psychology lecture, explain the concept of confirmation bias and how it influences everyday decision-making (60 seconds).",
+      "readingExcerpt": "TEXTBOOK EXCERPT — Confirmation Bias:\nConfirmation bias is the cognitive tendency to search for, interpret, and remember information in a way that supports one's pre-existing beliefs while overlooking or discounting contradictory evidence.",
+      "audioBriefText": "Professor's Example: Let me illustrate this with a simple purchase I almost made last year. I had already decided in my head that a particular brand of hybrid car was the most reliable option on the market. When I went online to research it, I clicked on glowing five-star owner reviews and nodded along with articles praising its fuel economy. Meanwhile, whenever I saw consumer reports warning about expensive battery repairs after five years, I immediately dismissed them as rare exceptions caused by careless drivers. I wasn't evaluating the car objectively—I was only collecting proof that my initial hunch was right.",
+      "bulletHints": [
+        "Detik 0–15: Definisikan Confirmation Bias secara ringkas dari teks bacaan.",
+        "Detik 15–45: Jelaskan contoh mobil hibrida profesor (fokus pada review positif vs. mengabaikan laporan kerusakan baterai).",
+        "Detik 45–60: Simpulkan bagaimana contoh itu menggambarkan konsep (mencari pembenaran bukan evaluasi objektif)."
+      ],
+      "modelScoreLabel": "Referensi Skor 28–30 / 30",
+      "modelAnswer": "Confirmation bias refers to the psychological tendency to favor information that supports our existing beliefs while ignoring or downplaying evidence that contradicts them. In the lecture, the professor illustrates this concept through his experience shopping for a hybrid car. Because he already believed a certain brand was the most reliable, he spent his research time reading glowing five-star reviews and articles praising its fuel efficiency. Conversely, when he encountered consumer reports warning about costly battery repairs after five years, he brushed them off as rare cases caused by careless owners. This example clearly demonstrates confirmation bias because instead of weighing the pros and cons objectively, he selectively gathered evidence to validate his initial assumption.",
+      "keyExpressions": [
+        { "phrase": "refers to the psychological tendency to", "noteId": "pembuka definisi cepat dan jelas untuk Task 3" },
+        { "phrase": "brushed them off as rare cases", "noteId": "mengabaikan/menepisnya sebagai kasus langka" },
+        { "phrase": "validate his initial assumption", "noteId": "membenarkan asumsi awalnya" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "delivery",
+          "name": "Delivery & Pacing",
+          "description": "Pengucapan bersih, tempo stabil, selesai utuh dalam 60 detik.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Banyak jeda ragu atau kehabisan waktu sebelum kesimpulan." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Cukup jelas dengan sedikit hambatan ritme." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Lancar, intonasi baik, mudah diikuti." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Sangat mulus, percaya diri, dan presisi waktu 60 detik." }
+          ]
+        },
+        {
+          "id": "language_use",
+          "name": "Language Use",
+          "description": "Ketepatan tenses (Present untuk konsep, Past untuk kisah dosen) & kata hubung kontras.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Sering keliru tenses atau mengulang struktur dasar." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Makna tersampaikan dengan beberapa kesalahan kecil." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Struktur bervariasi dan kosakata psikologi tepat." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Sangat akurat, natural, dan efektif." }
+          ]
+        },
+        {
+          "id": "topic_dev",
+          "name": "Topic Development",
+          "description": "Definisi akurat + dua sisi contoh dosen (menerima pujian & menepis kritik).",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Hanya menyebut definisi atau melupakan contoh kontradiktif." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Definisi dan contoh ada namun keterkaitannya kurang eksplisit." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Lengkap, akurat, dan terhubung jelas ke konsep." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Sintesis contoh dan konsep sangat tajam dan menyeluruh." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-016",
+      "lang": "en",
+      "order": 16,
+      "examTrack": "toefl-ibt",
+      "skill": "speaking",
+      "taskLabel": "TOEFL iBT Speaking Task 4 · Academic Lecture (20s Prep / 60s Speak)",
+      "title": "Two Behavioral Adaptations of Desert Animals",
+      "prepSec": 20,
+      "durationSec": 60,
+      "promptBody": "Using points and examples from the biology lecture, explain two behavioral strategies desert animals use to survive extreme daytime heat (60 seconds).",
+      "audioBriefText": "Professor's Lecture: Desert temperatures can soar above forty-five degrees Celsius, so animals rely heavily on behavioral adaptations—not just physical traits—to avoid overheating. One major strategy is nocturnal activity. For instance, the kangaroo rat avoids the scorching midday sun by remaining sealed inside cool underground burrows throughout the day, emerging only after sunset when desert air cools dramatically to forage for seeds. A second behavioral strategy is seasonal dormancy, known as estivation. During the hottest, driest summer months, the desert spadefoot toad buries itself nearly a meter underground, coats its skin in a moisture-trapping layer, and slows its heart rate drastically until summer monsoon rains finally trigger it to resurface.",
+      "bulletHints": [
+        "Detik 0–10: Nyatakan topik kuliah (dua strategi perilaku hewan gurun menghadapi panas ekstrem).",
+        "Detik 10–35: Strategi 1 — Aktivitas nokturnal + contoh kangaroo rat.",
+        "Detik 35–60: Strategi 2 — Dormansi musim panas (estivation) + contoh desert spadefoot toad."
+      ],
+      "modelScoreLabel": "Referensi Skor 28–30 / 30",
+      "modelAnswer": "In the biology lecture, the professor explains two behavioral adaptations that enable desert animals to survive extreme daytime heat. The first strategy is adopting a nocturnal schedule. For example, the kangaroo rat stays hidden inside cool underground burrows throughout the scorching afternoon and only comes out after sunset, when temperatures drop, to search for seeds. The second adaptation is seasonal dormancy, or estivation. The professor illustrates this with the desert spadefoot toad, which digs nearly a meter underground during the driest summer months, wraps itself in a moisture-retaining layer, and lowers its heart rate until monsoon rains arrive and signal it to resurface.",
+      "keyExpressions": [
+        { "phrase": "adopting a nocturnal schedule", "noteId": "menerapkan pola hidup aktif di malam hari" },
+        { "phrase": "seasonal dormancy, or estivation", "noteId": "dormansi musiman / estivasi pada musim panas" },
+        { "phrase": "signal it to resurface", "noteId": "memberi sinyal untuk muncul kembali ke permukaan" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "delivery",
+          "name": "Delivery & Clarity",
+          "description": "Artikulasi istilah biologi jelas dan ritme merangkum tepat 60 detik.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Tersendat atau gagal menyelesaikan strategi kedua." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Cukup jelas dengan tempo agak terburu-buru di akhir." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Lancar, pengucapan bersih, pembagian waktu seimbang." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Sangat jelas, tenang, dan proporsional sepanjang 60 detik." }
+          ]
+        },
+        {
+          "id": "language_use",
+          "name": "Language Use",
+          "description": "Present Simple akurat untuk fakta ilmiah serta transisi 'The first strategy / The second adaptation'.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Kesalahan verb agreement dan pilihan kata kurang tepat." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Struktur dasar cukup akurat dan dapat dipahami." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Kosakata ilmiah akurat dan kalimat kompleks mulus." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Sangat presisi, variatif, dan alami." }
+          ]
+        },
+        {
+          "id": "topic_dev",
+          "name": "Topic Development",
+          "description": "Menyebut kedua strategi (nocturnal + estivation) beserta detail spesies contohnya.",
+          "levels": [
+            { "score": 2, "label": "2 / 5", "descriptor": "Hanya menjelaskan satu hewan atau keliru detail kuliah." },
+            { "score": 3, "label": "3 / 5", "descriptor": "Kedua strategi disebut namun detail contoh kurang spesifik." },
+            { "score": 4, "label": "4 / 5", "descriptor": "Kedua strategi dan contoh lengkap serta akurat." },
+            { "score": 5, "label": "5 / 5", "descriptor": "Ringkasan kuliah sangat lengkap, presisi, dan terstruktur." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-017",
+      "lang": "ja",
+      "order": 17,
+      "examTrack": "jlpt",
+      "skill": "writing",
+      "taskLabel": "JLPT N3 Sakubun · Esai Pendek (作文)",
+      "title": "日本語を勉強する理由と将来の目標",
+      "prepSec": 90,
+      "durationSec": 1200,
+      "minWords": 120,
+      "promptBody": "「日本語を勉強する理由と将来の目標」というテーマで、300〜400字程度の短い作文を書いてください。\n次のポイントを必ず入れてください：\n• 日本語を始めたきっかけ\n• 普段どんな方法で勉強しているか\n• 将来、日本語を使ってやってみたいこと",
+      "bulletHints": [
+        "Gunakan gaya sopan konsisten (です・ます) di seluruh paragraf — jangan campur dengan だ・である.",
+        "Masukkan pola tata bahasa N3 seperti ～をきっかけに, ～ようにしている, ～ために, ～と思う.",
+        "Bagi menjadi 3 paragraf singkat: Awal mula → Kebiasaan belajar saat ini → Target masa depan."
+      ],
+      "modelScoreLabel": "Referensi JLPT N3 · 95 / 100",
+      "modelAnswer": "私が日本語の勉強を始めたのは、大学一年生のときに日本の技術や文化に関するドキュメンタリーを見たことがきっかけです。画面に映る街の清潔さや、人々の丁寧なコミュニケーションに強く興味を持ち、自分でも日本語で直接情報を集めたいと思うようになりました。\n\n現在は、毎日三十分以上、単語と文法の復習をするようにしています。特に聴解が苦手なので、通学中に日本語のニュースやポッドキャストを聞き、分からない表現はノートにまとめています。少しずつですが、自然な会話のスピードにも慣れてきました。\n\n将来の目標は、今年中にJLPTのN3に合格し、次はN2を目指すことです。そして、将来は日本の企業や国際プロジェクトで働き、日本とインドネシアの架け橋になるような仕事をしたいと考えています。",
+      "keyExpressions": [
+        { "phrase": "～ことがきっかけです", "noteId": "berawal dari / menjadi pemicu (pola favorit N3)" },
+        { "phrase": "～ようにしている", "noteId": "berusaha membiasakan melakukan..." },
+        { "phrase": "日本とインドネシアの架け橋になる", "noteId": "menjadi jembatan penghubung Jepang dan Indonesia" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "content",
+          "name": "Kelengkapan Isi (内容)",
+          "description": "Mencakup ketiga poin: awal belajar, metode harian, dan target masa depan.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Satu atau lebih poin belum terjawab jelas." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Ketiga poin ada namun penjelasan masih singkat." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Ketiga poin berkembang baik dengan contoh kebiasaan nyata." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Isi sangat padu, autentik, dan alur paragraf rapi." }
+          ]
+        },
+        {
+          "id": "grammar_n3",
+          "name": "Ketepatan Partikel & Pola N3 (文法)",
+          "description": "Akurasi partikel (は/が/を/に/で), konsistensi です・ます, dan pola N3.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Gaya sopan/biasa tercampur atau banyak salah partikel." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Tata bahasa dasar benar dengan beberapa kekeliruan kecil." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Konsisten です・ます dan memakai 2–3 pola N3 dengan tepat." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Alami, akurat, dan bebas kesalahan partikel mendasar." }
+          ]
+        },
+        {
+          "id": "kanji_vocab",
+          "name": "Kosakata & Kanji N3 (語彙・漢字)",
+          "description": "Penggunaan kosakata dan kanji tingkat N3 secara natural dan tepat konteks.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Terlalu bergantung pada kosakata N5 dan hiragana saja." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Kosakata cukup tepat untuk menyampaikan maksud." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Penggunaan kanji & kolokasi N3 tepat ('復習する', '目標', '慣れる')." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Kaya ekspresi alami dengan pemilihan kanji yang bersih." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-018",
+      "lang": "ja",
+      "order": 18,
+      "examTrack": "jlpt",
+      "skill": "writing",
+      "taskLabel": "JLPT N2 Sakubun · Esai Opini (意見文)",
+      "title": "リモートワークのメリットと課題",
+      "prepSec": 120,
+      "durationSec": 1800,
+      "minWords": 180,
+      "promptBody": "近年、在宅勤務（リモートワーク）を導入する企業が増えています。リモートワークの利点と問題点の両方に触れた上で、今後の理想的な働き方についてあなたの意見を450〜600字程度で述べてください。",
+      "bulletHints": [
+        "Gunakan gaya tulisan formal konsisten (だ・である atau です・ます — pilih salah satu dari awal hingga akhir).",
+        "Sisipkan tata bahasa N2 seperti ～一方で, ～に伴い, ～にくらべて, ～に限らず, ～べきだ.",
+        "Struktur ideal: Latar belakang → Kelebihan → Tantangan → Solusi hibrida."
+      ],
+      "modelScoreLabel": "Referensi JLPT N2 · 96 / 100",
+      "modelAnswer": "情報技術の発展に伴い、日本に限らず世界中でリモートワークを導入する企業が増加している。この新しい働き方には大きな利点がある一方で、見過ごせない課題も存在する。\n\n最大のメリットは、通勤時間が削減されることである。満員電車による疲労が減るため、社員は浮いた時間を自己啓発や家族との時間に充てることができ、仕事と生活の調和が取りやすくなる。また、企業にとってもオフィス維持費の削減や、地方在住の優秀な人材を採用しやすくなるという利点がある。\n\n一方で、対面での雑談が減ることに伴い、同僚間のコミュニケーション不足や新入社員の孤立が生じやすいという問題点が指摘されている。画面越しの会議だけでは微妙なニュアンスが伝わりにくく、チームの一体感を維持することが難しくなる場合もある。\n\n以上の点から、私は出社と在宅勤務を組み合わせたハイブリッド型の働き方が最も望ましいと考える。週に数日は対面で議論や協力を行い、集中作業が必要な日は在宅を選ぶことで、生産性と人間関係の両方を高めることができるはずだ。",
+      "keyExpressions": [
+        { "phrase": "～に伴い", "noteId": "seiring dengan berkembangnya... (pola N2 formal)" },
+        { "phrase": "～一方で", "noteId": "di sisi lain (menghubungkan pro dan kontra)" },
+        { "phrase": "仕事と生活の調和", "noteId": "keseimbangan kerja dan kehidupan (work-life balance)" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "argument",
+          "name": "Kedalaman Argumen (論理構成)",
+          "description": "Membahas keunggulan, tantangan, dan kesimpulan posisi pribadi secara seimbang.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Hanya membahas satu sisi tanpa kesimpulan yang jelas." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Kedua sisi dibahas namun argumen masih agak umum." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Struktur 4 paragraf logis, tajam, dan konklusif." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat matang, analitis, dan gaya esai N2/N1 profesional." }
+          ]
+        },
+        {
+          "id": "grammar_n2",
+          "name": "Tata Bahasa & Register N2 (文法・文体)",
+          "description": "Konsistensi register (だ・である / です・ます) dan pemakaian penghubung N2.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Register tidak konsisten dan struktur masih setara N4/N3." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Register konsisten dengan beberapa pola N2." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Pola N2 ('～に伴い', '～一方で', '～から') dipakai sangat tepat." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat akurat, padat, dan natural secara tertulis." }
+          ]
+        },
+        {
+          "id": "lexical_n2",
+          "name": "Kosakata Formal & Kanji (語彙力)",
+          "description": "Penggunaan Kango formal (導入, 削減, 生産性, 維持) secara presisi.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Terlalu banyak ungkapan percakapan santai." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Cukup formal meski kosakata masih terbatas." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Kaya kosakata Kango akademik/bisnis yang akurat." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Diksi tingkat lanjut yang bersih dan meyakinkan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-019",
+      "lang": "ja",
+      "order": 19,
+      "examTrack": "jlpt",
+      "skill": "speaking",
+      "taskLabel": "JLPT N3 Kaiwa · Simulasi Wawancara (面接練習)",
+      "title": "自己紹介と日本での目標 (Perkenalan Diri & Rencana)",
+      "prepSec": 30,
+      "durationSec": 90,
+      "promptBody": "大学の留学面接や就職面接を想定して、1分〜1分半で自己紹介をしてください。\n次の内容を含めてください：\n1. 名前・出身・現在の専門や仕事\n2. 自分の強み（長所）と具体的なエピソード\n3. これから日本語を活かして挑戦したいこと",
+      "bulletHints": [
+        "Mulai dengan salam sopan: 「本日はお時間をいただき、ありがとうございます。」",
+        "Gunakan bentuk sopan (です・ます) dan satu dua ungkapan santun (～と申します, よろしくお願いいたします).",
+        "Sertakan contoh konkret agar klaim kelebihan diri (長所) terdengar meyakinkan."
+      ],
+      "modelScoreLabel": "Referensi JLPT N3 · 95 / 100",
+      "modelAnswer": "本日はお時間をいただき、ありがとうございます。インドネシアから参りました、リナと申します。現在は大学で情報工学を専攻しており、三年生になります。\n\n私の強みは、計画を立てて粘り強く取り組む力です。去年、学内のアプリ開発チームでリーダーを務めた際、締め切り前に大きなエラーが発生しましたが、メンバーと毎日進捗を確認し合い、無事に期日までに完成させることができました。\n\nこれまで二年間日本語を勉強してまいりましたので、今後は日本の大学での交換留学に挑戦し、専門知識だけでなく日本のチームワークや開発現場の文化も学びたいと考えております。本日はどうぞよろしくお願いいたします。",
+      "keyExpressions": [
+        { "phrase": "本日はお時間をいただき、ありがとうございます", "noteId": "salam pembuka wawancara profesional Jepang" },
+        { "phrase": "私の強みは～です", "noteId": "kelebihan saya adalah..." },
+        { "phrase": "粘り強く取り組む", "noteId": "mengerjakan dengan tekun dan pantang menyerah" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "fluency_ja",
+          "name": "Kelancaran & Intonasi (流暢さ・発音)",
+          "description": "Bicara stabil 60–90 detik, vokal panjang (長音) & konsonan ganda (促音) jelas.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Banyak berhenti lama atau sulit membedakan bunyi panjang." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Cukup lancar dan pesan utama mudah dipahami." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Lancar, sopan, tempo mantap dan artikulasi bersih." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat natural, intonasi meyakinkan layaknya kandidat siap wawancara." }
+          ]
+        },
+        {
+          "id": "keigo_grammar",
+          "name": "Kesopanan & Tata Bahasa (敬語・文法)",
+          "description": "Konsistensi です・ます serta pemakaian frasa wawancara dasar yang tepat.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Bentuk biasa tercampur dalam konteks wawancara." },
+            { "score": 75, "label": "75 / 100", "descriptor": "です・ます konsisten dengan sedikit kesalahan partikel." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Sopan rapi dan menyisipkan ungkapan kerendahan hati ('～と申します')." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Tata bahasa dan register kesopanan sangat tepat sasaran." }
+          ]
+        },
+        {
+          "id": "content_ja",
+          "name": "Struktur & Daya Yakinkan (構成・説得力)",
+          "description": "Ketiga poin terjawab runtut disertai contoh konkret.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Hanya menyebut nama dan hobi tanpa contoh konkret." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Semua poin ada namun masih agak ringkas." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Alur sangat rapi dari profil, kelebihan + bukti, hingga tujuan." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat persuasif, autentik, dan berkesan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-020",
+      "lang": "ja",
+      "order": 20,
+      "examTrack": "jlpt",
+      "skill": "speaking",
+      "taskLabel": "JLPT N2 Kaiwa · Diskusi Dunia Kerja (ビジネス会話)",
+      "title": "職場のコミュニケーションと「報連相」",
+      "prepSec": 45,
+      "durationSec": 120,
+      "promptBody": "日本の職場で重視される「報連相（報告・連絡・相談）」について、なぜ大切だと思うか、またミスや遅れが起きたときにどう対応すべきか、1分半〜2分で自分の意見を述べてください。",
+      "bulletHints": [
+        "Jelaskan singkat arti 報連相 (報告 = laporan, 連絡 = info/koordinasi, 相談 = konsultasi).",
+        "Tekankan bahwa melaporkan masalah lebih awal (早めの相談) mencegah kerugian besar dan membangun kepercayaan tim.",
+        "Gunakan ekspresi bisnis N2 seperti 信頼関係, 早期に対応, 共有する."
+      ],
+      "modelScoreLabel": "Referensi JLPT N2 · 96 / 100",
+      "modelAnswer": "日本の職場でよく言われる「報連相」、つまり報告・連絡・相談は、チーム全体で仕事を進める上で欠かせない基本だと考えています。特に、業務の進み具合をこまめに共有することで、上司や同僚が状況を正確に把握でき、お互いに助け合いやすくなるからです。\n\nもし仕事でミスやスケジュールの遅れが発生してしまった場合、一番避けるべきなのは、怒られるのを恐れて一人で抱え込んでしまうことだと思います。小さな問題でも早めに上司へ報告し、原因と改善案を添えて相談すれば、被害が大きくなる前に対策を取ることができます。\n\n私自身も、問題が起きたときほど冷静に事実を伝え、次の行動を相談することを心がけています。そうした誠実な報連相の積み重ねこそが、職場での強い信頼関係につながるのではないでしょうか。",
+      "keyExpressions": [
+        { "phrase": "一人で抱え込んでしまう", "noteId": "memendam/menanggung masalah sendirian" },
+        { "phrase": "原因と改善案を添えて相談する", "noteId": "berkonsultasi sambil membawa penyebab dan usulan perbaikan" },
+        { "phrase": "信頼関係につながる", "noteId": "bermuara pada terbangunnya rasa saling percaya" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "fluency_n2",
+          "name": "Kelancaran & Delivery (流暢さ)",
+          "description": "Berbicara runtut 90–120 detik tanpa jeda panjang yang mengganggu.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Sering berhenti mencari kosakata atau kurang dari 60 detik." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Cukup lancar menyampaikan ide utama." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Lancar, tempo stabil, intonasi profesional." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat mengalir, terstruktur, dan berwibawa." }
+          ]
+        },
+        {
+          "id": "vocab_business",
+          "name": "Kosakata Kerja & Tata Bahasa N2 (語彙・文法)",
+          "description": "Ketepatan istilah kerja (進捗, 共有, 対策, 信頼関係) dan pola N2.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Terbatas pada kosakata kasual dengan beberapa salah grammar." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Cukup akurat untuk diskusi semi-formal." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Memakai kosakata kerja & pola N2 ('～上で', '～ほど') tepat." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat presisi, alami, dan siap pakai di lingkungan kerja Jepang." }
+          ]
+        },
+        {
+          "id": "logic_n2",
+          "name": "Ketajaman Analisis (論理性と具体性)",
+          "description": "Menjawab alasan pentingnya 報連相 sekaligus cara konkret menangani kesalahan.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Hanya mengulang bahwa 報連相 penting tanpa contoh sikap." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Kedua sisi dibahas secara umum." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Solusi nyata (lapor dini + usulan perbaikan) tersaji kuat." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat reflektif, praktis, dan meyakinkan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-021",
+      "lang": "ar",
+      "order": 21,
+      "examTrack": "toafl",
+      "skill": "writing",
+      "taskLabel": "TOAFL Insya' · Esai Akademik Fusha (الإنشاء الأكاديمي)",
+      "title": "أَهَمِّيَّةُ تَعَلُّمِ اللُّغَةِ الْعَرَبِيَّةِ فِي الْعَصْرِ الرَّقْمِيِّ",
+      "prepSec": 90,
+      "durationSec": 1500,
+      "minWords": 120,
+      "promptBody": "اُكْتُبْ مَقَالًا أَكَادِيمِيًّا بِاللُّغَةِ الْعَرَبِيَّةِ الْفُصْحَى (لَا يَقِلُّ عَنْ ١٢٠ كَلِمَةً) حَوْلَ «أَهَمِّيَّةِ تَعَلُّمِ اللُّغَةِ الْعَرَبِيَّةِ فِي الْعَصْرِ الرَّقْمِيِّ»، مُبَيِّنًا مَكَانَتَهَا الْعَالَمِيَّةَ وَفَوَائِدَهَا الْأَكَادِيمِيَّةَ وَالْمِهْنِيَّةَ وَطُرُقَ تَعَلُّمِهَا بِالتِّقْنِيَةِ الْحَدِيثَةِ.",
+      "bulletHints": [
+        "Gunakan struktur 3 paragraf Fusha: Muqaddimah (status global bahasa Arab) → Isi (manfaat akademik & profesi + peran aplikasi digital) → Khatimah.",
+        "Pastikan kesesuaian Mudzakkar-Muannats, Na'at-Man'ut, dan penggunaan kata hubung Fusha baku (عَلَاوَةً عَلَى ذٰلِكَ, لِذٰلِكَ, خِتَامًا)."
+      ],
+      "modelScoreLabel": "Referensi TOAFL · 95 / 100",
+      "modelAnswer": "تَحْتَلُّ اللُّغَةُ الْعَرَبِيَّةُ مَكَانَةً بَارِزَةً بَيْنَ لُغَاتِ الْعَالَمِ، فَهِيَ إِحْدَى اللُّغَاتِ الرَّسْمِيَّةِ السِّتِّ فِي الْأُمَمِ الْمُتَّحِدَةِ وَلُغَةُ التُّرَاثِ الْإِسْلَامِيِّ وَالْحَضَارَةِ الْعِلْمِيَّةِ الْعَرِيقَةِ. وَفِي الْعَصْرِ الرَّقْمِيِّ الْحَالِيِّ، لَمْ تَعُدْ أَهَمِّيَّتُهَا مَحْصُورَةً فِي الدِّرَاسَاتِ الدِّينِيَّةِ فَحَسْبُ، بَلِ اتَّسَعَتْ لِتَشْمَلَ الدِّبْلُومَاسِيَّةَ وَالتِّجَارَةَ الدَّوْلِيَّةَ وَالْإِعْلَامَ.\n\nعَلَاوَةً عَلَى ذٰلِكَ، يُتِيحُ إِتْقَانُ الْعَرَبِيَّةِ الْفُصْحَى لِلطَّالِبِ فُرْصَةَ الْوُصُولِ الْمُبَاشِرِ إِلَى الْمَصَادِرِ الْأَصْلِيَّةِ وَالْمَجَلَّاتِ الْعِلْمِيَّةِ وَالْمِنَحِ الدِّرَاسِيَّةِ فِي الْجَامِعَاتِ الْعَرَبِيَّةِ. وَقَدْ سَهَّلَتِ التِّقْنِيَةُ الْحَدِيثَةُ رِحْلَةَ التَّعَلُّمِ عَبْرَ الْمَعَاجِمِ الْإِلِكْتُرُونِيَّةِ وَالْمُحَاضَرَاتِ الْمَسْمُوعَةِ وَمِنَصَّاتِ التَّدْرِيبِ التَّفَاعُلِيِّ الَّتِي تُعَوِّدُ الْمُتَعَلِّمَ عَلَى الِاسْتِمَاعِ وَالْقِرَاءَةِ الْيَوْمِيَّةِ.\n\nخِتَامًا، إِنَّ الْجَمْعَ بَيْنَ الْعَزِيمَةِ الشَّخْصِيَّةِ وَتَوْظِيفِ الْأَدَوَاتِ الرَّقْمِيَّةِ يُمَكِّنُ الشَّبَابَ مِنْ إِتْقَانِ اللُّغَةِ الْعَرَبِيَّةِ بِكُفَاءَةٍ عَالِيَةٍ لِخِدْمَةِ الْعِلْمِ وَالتَّوَاصُلِ الْحَضَارِيِّ.",
+      "keyExpressions": [
+        { "phrase": "تَحْتَلُّ مَكَانَةً بَارِزَةً", "noteId": "menempati kedudukan yang menonjol" },
+        { "phrase": "عَلَاوَةً عَلَى ذٰلِكَ", "noteId": "selain itu / lebih dari itu (transisi Fusha akademik)" },
+        { "phrase": "تَوْظِيفُ الْأَدَوَاتِ الرَّقْمِيَّةِ", "noteId": "pemanfaatan perangkat digital" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "content_ar",
+          "name": "Kelengkapan Ide & Koherensi (الْمَضْمُونُ وَالتَّرَابُطُ)",
+          "description": "Mencakup kedudukan global, manfaat akademik/profesi, dan peran teknologi secara runtut.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Ide masih pendek atau belum membahas peran teknologi." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Ketiga aspek tersentuh dengan alur cukup jelas." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Struktur 3 paragraf rapi, transisi Fusha kuat." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat kohesif, bernas, dan mengalir seperti esai universitas Arab." }
+          ]
+        },
+        {
+          "id": "nahwu_sharf",
+          "name": "Ketepatan Nahwu & Sharaf (النَّحْوُ وَالصَّرْفُ)",
+          "description": "Kesesuaian Mudzakkar-Muannats, Idhafah, Inna/Kana, dan tashrif kata kerja.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Beberapa kesalahan muthabaqah (gender/jumlah) dan struktur kalimat." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Struktur dasar benar dengan sedikit kekeliruan I'rab/huruf jar." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Kaedah Nahwu-Sharaf kokoh dan konsisten di seluruh teks." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat akurat, bersih dari kesalahan I'rab maupun imla'." }
+          ]
+        },
+        {
+          "id": "uslub_fusha",
+          "name": "Kosakata & Gaya Fusha (الْمُفْرَدَاتُ وَالْأُسْلُوبُ)",
+          "description": "Pemilihan ungkapan Fusha baku (uslub) dan ketepatan ejaan (imla'/hamzah).",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Banyak terjemahan harfiah dari bahasa Indonesia." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Kosakata cukup tepat dan mudah dipahami." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Kaya kolokasi Fusha ('مَكَانَةٌ بَارِزَةٌ', 'الْوُصُولُ الْمُبَاشِرُ')." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Uslub sangat fasih, elegan, dan tepat ejaan hamzah/ta' marbuthah." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-022",
+      "lang": "ar",
+      "order": 22,
+      "examTrack": "toafl",
+      "skill": "writing",
+      "taskLabel": "TOAFL Insya' · Esai Argumentatif (الْمَقَالُ الْحِجَاجِيُّ)",
+      "title": "تَنْظِيمُ الْوَقْتِ بَيْنَ الدِّرَاسَةِ وَالْأَنْشِطَةِ الطُّلَّابِيَّةِ",
+      "prepSec": 120,
+      "durationSec": 1800,
+      "minWords": 150,
+      "promptBody": "يَرَى بَعْضُ الطُّلَّابِ أَنَّ الْمُشَارَكَةَ فِي الْأَنْشِطَةِ الطُّلَّابِيَّةِ تُضَيِّعُ وَقْتَ الْمُذَاكَرَةِ، بَيْنَمَا يَرَى آخَرُونَ أَنَّهَا تُنَمِّي مَهَارَاتِ الْقِيَادَةِ وَالتَّوَاصُلِ. نَاقِشِ الرَّأْيَيْنِ بِالْعَرَبِيَّةِ الْفُصْحَى وَبَيِّنْ رَأْيَكَ الشَّخْصِيَّ مَعَ اقْتِرَاحِ طُرُقٍ لِتَنْظِيمِ الْوَقْتِ (١٥٠ كَلِمَةً عَلَى الْأَقَلِّ).",
+      "bulletHints": [
+        "Bahas dua pandangan secara adil memakai ungkapan kontras: «مِنْ جِهَةٍ... وَمِنْ جِهَةٍ أُخْرَى...».",
+        "Sertakan pendapat pribadi yang tegas («وَأَرَى أَنَّ الْحَلَّ الْأَمْثَلَ هُوَ التَّوَازُنُ...») dan 2 tips manajemen waktu."
+      ],
+      "modelScoreLabel": "Referensi TOAFL · 96 / 100",
+      "modelAnswer": "تَخْتَلِفُ آرَاءُ الطُّلَّابِ الْجَامِعِيِّينَ حَوْلَ جَدْوَى الْمُشَارَكَةِ فِي الْأَنْشِطَةِ وَالْمُنَظَّمَاتِ الطُّلَّابِيَّةِ أَثْنَاءَ سَنَوَاتِ الدِّرَاسَةِ. فَمِنْ جِهَةٍ، يُحَذِّرُ بَعْضُهُمْ مِنْ أَنَّ الِانْشِغَالَ الْمُفْرِطَ بِالِاجْتِمَاعَاتِ وَالْفَعَالِيَّاتِ قَدْ يَسْتَنْزِفُ طَاقَةَ الطَّالِبِ وَيُؤَدِّي إِلَى تَرَاجُعِ تَحْصِيلِهِ الْأَكَادِيمِيِّ.\n\nوَمِنْ جِهَةٍ أُخْرَى، يُؤَكِّدُ الْمُؤَيِّدُونَ أَنَّ الْأَنْشِطَةَ الطُّلَّابِيَّةَ تُمَثِّلُ مَدْرَسَةً عَمَلِيَّةً لَا تُعَوَّضُ؛ إِذْ يَكْتَسِبُ فِيهَا الطَّالِبُ مَهَارَاتِ الْقِيَادَةِ وَالْعَمَلِ الْجَمَاعِيِّ وَحَلِّ الْمُشْكِلَاتِ، وَهِيَ مَهَارَاتٌ تَطْلُبُهَا سُوقُ الْعَمَلِ بِشِدَّةٍ إِلَى جَانِبِ الشَّهَادَةِ الْجَامِعِيَّةِ.\n\nوَأَرَى أَنَّ الْحَلَّ الْأَمْثَلَ لَا يَكْمُنُ فِي هَجْرِ الْأَنْشِطَةِ وَلَا فِي إِهْمَالِ الدِّرَاسَةِ، بَلْ فِي تَنْظِيمِ الْوَقْتِ بِحِكْمَةٍ. وَيُمْكِنُ تَحْقِيقُ ذٰلِكَ بِوَضْعِ جَدْوَلٍ أُسْبُوعِيٍّ وَاضِحٍ يُعْطِي الْأَوْلَوِيَّةَ لِلْمُحَاضَرَاتِ وَالْوَاجِبَاتِ، وَاخْتِيَارِ نَشَاطٍ وَاحِدٍ أَوْ نَشَاطَيْنِ فَقَطْ يَتَنَاسَبَانِ مَعَ اهْتِمَامَاتِ الطَّالِبِ. وَبِهٰذَا التَّوَازُنِ يَجْمَعُ الطَّالِبُ بَيْنَ التَّفَوُّقِ الْعِلْمِيِّ وَالنُّضْجِ الشَّخْصِيِّ.",
+      "keyExpressions": [
+        { "phrase": "مِنْ جِهَةٍ ... وَمِنْ جِهَةٍ أُخْرَى", "noteId": "di satu sisi ... dan di sisi lain (struktur diskusi baku)" },
+        { "phrase": "تَرَاجُعُ التَّحْصِيلِ الْأَكَادِيمِيِّ", "noteId": "penurunan capaian akademik" },
+        { "phrase": "يُعْطِي الْأَوْلَوِيَّةَ لِـ", "noteId": "memberikan prioritas kepada" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "argument_ar",
+          "name": "Keseimbangan Argumen (قُوَّةُ الْحُجَّةِ وَالتَّوَازُنُ)",
+          "description": "Membahas pro, kontra, opini pribadi, dan solusi manajemen waktu secara tuntas.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Hanya membahas satu sisi atau tanpa saran pengaturan waktu." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Kedua sisi ada namun argumentasi masih sederhana." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Seimbang, logis, dan solusi manajemen waktunya konkret." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat matang, persuasif, dan kohesif." }
+          ]
+        },
+        {
+          "id": "nahwu_ar",
+          "name": "Akurasi Nahwu & Imla' (النَّحْوُ وَالْإِمْلَاءُ)",
+          "description": "Ketepatan struktur jumlah ismiyyah/fi'liyyah, huruf jar, dan kaidah penulisan.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Beberapa kekeliruan struktur dan preposisi yang mengganggu." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Struktur mayoritas benar dengan kesalahan minor." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Kaedah tata bahasa sangat kuat dan rapi." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Bersih, presisi tinggi, dan natural dalam Fusha akademik." }
+          ]
+        },
+        {
+          "id": "lexical_ar",
+          "name": "Kekayaan Kosakata (الثَّرْوَةُ اللُّغَوِيَّةُ)",
+          "description": "Variasi diksi akademik dan kata penghubung wacana.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Sering mengulang kata dasar yang sama." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Cukup variatif untuk esai mahasiswa." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Kolokasi akademik tepat ('سُوقُ الْعَمَلِ', 'التَّفَوُّقُ الْعِلْمِيُّ')." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Uslub berkelas dan sangat efektif." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-023",
+      "lang": "ar",
+      "order": 23,
+      "examTrack": "toafl",
+      "skill": "speaking",
+      "taskLabel": "TOAFL Muhadatsah · Wawancara Beasiswa (الْمُقَابَلَةُ الشَّفَهِيَّةُ)",
+      "title": "التَّعْرِيفُ بِالذَّاتِ وَخُطَّةُ الدِّرَاسَةِ الْعُلْيَا",
+      "prepSec": 30,
+      "durationSec": 90,
+      "promptBody": "تَخَيَّلْ أَنَّكَ فِي مُقَابَلَةٍ لِمِنْحَةِ الدِّرَاسَاتِ الْعُلْيَا بِإِحْدَى الْجَامِعَاتِ الْعَرَبِيَّةِ. قَدِّمْ نَفْسَكَ بِالْفُصْحَى خِلَالَ دَقِيقَةٍ وَنِصْفٍ مُتَضَمِّنًا:\n١. اِسْمَكَ وَبَلَدَكَ وَتَخَصُّصَكَ الْجَامِعِيَّ\n٢. سَبَبَ اخْتِيَارِكَ لِهٰذَا التَّخَصُّصِ\n٣. خُطَّتَكَ الْمُسْتَقْبَلِيَّةَ بَعْدَ التَّخَرُّجِ",
+      "bulletHints": [
+        "Buka dengan salam dan ucapan terima kasih yang fasih: «السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، أَشْكُرُ لَجْنَةَ الْمُقَابَلَةِ عَلَى هٰذِهِ الْفُرْصَةِ...».",
+        "Jaga makharijul huruf dan harakat akhir pada kata kunci (خاصةً فاعل/مفعول به/مجرور)."
+      ],
+      "modelScoreLabel": "Referensi TOAFL · 95 / 100",
+      "modelAnswer": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ. أَشْكُرُ لَجْنَةَ الْمُقَابَلَةِ الْكَرِيمَةَ عَلَى إِتَاحَةِ هٰذِهِ الْفُرْصَةِ. اِسْمِي أَحْمَدُ فَوْزَانُ مِنْ إِنْدُونِيسِيَا، تَخَرَّجْتُ فِي قِسْمِ تَعْلِيمِ اللُّغَةِ الْعَرَبِيَّةِ بِتَقْدِيرِ امْتِيَازٍ، وَأَعْمَلُ حَالِيًّا مُدَرِّسًا لِلُّغَةِ الْعَرَبِيَّةِ فِي إِحْدَى الْمَدَارِسِ الثَّانَوِيَّةِ.\n\nاِخْتَرْتُ التَّقْدِيمَ لِبَرْنَامَجِ الْمَاجِسْتِيرِ فِي اللِّسَانِيَّاتِ التَّطْبِيقِيَّةِ لِأَنَّنِي لَاحَظْتُ حَاجَةَ الطُّلَّابِ غَيْرِ النَّاطِقِينَ بِالْعَرَبِيَّةِ إِلَى مَنَاهِجَ تَفَاعُلِيَّةٍ تُرَكِّزُ عَلَى مَهَارَتَيِ الِاسْتِمَاعِ وَالْكَلَامِ.\n\nوَبَعْدَ التَّخَرُّجِ بِإِذْنِ اللهِ، أَطْمَحُ إِلَى تَطْوِيرِ مَوَادَّ تَعْلِيمِيَّةٍ رَقْمِيَّةٍ مُعَاصِرَةٍ وَتَدْرِيبِ مُعَلِّمِي الْعَرَبِيَّةِ فِي بَلَدِي. شُكْرًا جَزِيلًا لِحُسْنِ اسْتِمَاعِكُمْ.",
+      "keyExpressions": [
+        { "phrase": "أَشْكُرُ لَجْنَةَ الْمُقَابَلَةِ عَلَى إِتَاحَةِ هٰذِهِ الْفُرْصَةِ", "noteId": "saya berterima kasih kepada panel wawancara atas kesempatan ini" },
+        { "phrase": "اللِّسَانِيَّاتُ التَّطْبِيقِيَّةُ", "noteId": "linguistik terapan" },
+        { "phrase": "أَطْمَحُ إِلَى", "noteId": "saya bercita-cita / beraspirasi untuk" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "fluency_ar",
+          "name": "Kefasihan & Pelafalan (الطَّلَاقَةُ وَالنُّطْقُ)",
+          "description": "Kelancaran Fusha 60–90 detik dengan kejelasan makhraj dan mad.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Banyak jeda panjang atau tercampur kata non-Arab." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Cukup lancar dan mudah dipahami pewawancara." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Lancar, tenang, makhraj jelas dan intonasi meyakinkan." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat fasih, percaya diri, dan artikulasi Fusha jernih." }
+          ]
+        },
+        {
+          "id": "grammar_spoken_ar",
+          "name": "Ketepatan Struktur Lisan (سَلَامَةُ التَّرَاكِيبِ)",
+          "description": "Ketepatan dhamir, fi'il madhi/mudhari', dan kesesuaian gender saat berbicara.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Sering salah bentuk kata kerja atau dhamir." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Mayoritas kalimat benar secara makna dan struktur." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Struktur Fusha akurat dan konsisten sepanjang jawaban." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat akurat dan elegan dalam percakapan akademik." }
+          ]
+        },
+        {
+          "id": "content_spoken_ar",
+          "name": "Kelengkapan Jawaban (تَكْمِلَةُ الْعَنَاصِرِ)",
+          "description": "Menjawab profil, alasan jurusan, dan rencana kontribusi pasca-lulus.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Hanya memperkenalkan nama tanpa rencana studi." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Tiga poin ada namun rencana kontribusi singkat." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Lengkap, runtut, dan relevan untuk wawancara beasiswa." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat kuat, visioner, dan berkesan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-s-024",
+      "lang": "ar",
+      "order": 24,
+      "examTrack": "toafl",
+      "skill": "speaking",
+      "taskLabel": "TOAFL Muhadatsah · Presentasi Fusha (الْعَرْضُ الشَّفَهِيُّ)",
+      "title": "دَوْرُ الشَّبَابِ فِي حِمَايَةِ الْبِيئَةِ",
+      "prepSec": 45,
+      "durationSec": 120,
+      "promptBody": "قَدِّمْ كَلِمَةً قَصِيرَةً بِالْعَرَبِيَّةِ الْفُصْحَى (دَقِيقَةٌ وَنِصْفٌ إِلَى دَقِيقَتَيْنِ) حَوْلَ «دَوْرِ الشَّبَابِ فِي حِمَايَةِ الْبِيئَةِ»، تَذْكُرُ فِيهَا أَبْرَزَ التَّحَدِّيَاتِ الْبِيئِيَّةِ الْيَوْمَ وَثَلَاثَ خُطُوَاتٍ عَمَلِيَّةٍ يَسْتَطِيعُ الطُّلَّابُ تَطْبِيقَهَا يَوْمِيًّا.",
+      "bulletHints": [
+        "Gunakan struktur pidato/presentasi ringkas: Pembuka → 1 tantangan besar (sampah plastik / polusi) → 3 langkah konkret (أَوَّلًا، ثَانِيًا، ثَالِثًا) → Ajakan penutup.",
+        "Tekankan kata penanda urutan agar pendengar mudah mengikuti alur presentasi."
+      ],
+      "modelScoreLabel": "Referensi TOAFL · 96 / 100",
+      "modelAnswer": "أَيُّهَا الْحُضُورُ الْكِرَامُ، يُوَاجِهُ كَوْكَبُنَا الْيَوْمَ تَحَدِّيَاتٍ بِيئِيَّةً مُتَزَايِدَةً، أَبْرَزُهَا تَرَاكُمُ النُّفَايَاتِ الْبِلَاسْتِيكِيَّةِ وَتَلَوُّثُ الْهَوَاءِ وَارْتِفَاعُ دَرَجَاتِ الْحَرَارَةِ. وَلَا تَقَعُ مَسْؤُولِيَّةُ حِمَايَةِ الْبِيئَةِ عَلَى الْحُكُومَاتِ وَحْدَهَا، بَلْ يَمْلِكُ الشَّبَابُ وَالطُّلَّابُ قُدْرَةً كَبِيرَةً عَلَى إِحْدَاثِ التَّغْيِيرِ مِنْ خِلَالِ ثَلَاثِ خُطُوَاتٍ عَمَلِيَّةٍ.\n\nأَوَّلًا، تَقْلِيلُ اسْتِخْدَامِ الْبِلَاسْتِيكِ أُحَادِيِّ الِاسْتِعْمَالِ بِحَمْلِ قَارُورَةِ مَاءٍ وَحَقِيبَةٍ قُمَاشِيَّةٍ عِنْدَ الذَّهَابِ إِلَى الْجَامِعَةِ. ثَانِيًا، تَرْشِيدُ اسْتِهْلَاكِ الْكَهْرَبَاءِ وَالْمَاءِ فِي السَّكَنِ وَالْقَاعَاتِ الدِّرَاسِيَّةِ وَاسْتِخْدَامُ وَسَائِلِ النَّقْلِ الْعَامِّ كُلَّمَا أَمْكَنَ. ثَالِثًا، نَشْرُ الْوَعْيِ الْبِيئِيِّ عَبْرَ وَسَائِلِ التَّوَاصُلِ وَالْمُشَارَكَةِ فِي حَمَلَاتِ التَّشْجِيرِ الْمَحَلِّيَّةِ.\n\nإِنَّ الْخُطُوَاتِ الصَّغِيرَةَ إِذَا اجْتَمَعَتْ تَصْنَعُ أَثَرًا عَظِيمًا، فَلْنَبْدَأْ بِأَنْفُسِنَا مُنْذُ الْيَوْمِ لِنَحْفَظَ بِيئَةً نَظِيفَةً لِلْأَجْيَالِ الْقَادِمَةِ.",
+      "keyExpressions": [
+        { "phrase": "تَرَاكُمُ النُّفَايَاتِ الْبِلَاسْتِيكِيَّةِ", "noteId": "penumpukan sampah plastik" },
+        { "phrase": "تَرْشِيدُ اسْتِهْلَاكِ الْكَهْرَبَاءِ وَالْمَاءِ", "noteId": "penghematan konsumsi listrik dan air" },
+        { "phrase": "نَشْرُ الْوَعْيِ الْبِيئِيِّ", "noteId": "menyebarkan kesadaran lingkungan" }
+      ],
+      "rubricCriteria": [
+        {
+          "id": "delivery_ar",
+          "name": "Retorika & Kelancaran (الْإِلْقَاءُ وَالطَّلَاقَةُ)",
+          "description": "Intonasi presentasi tegas, penanda urutan (أَوَّلًا/ثَانِيًا/ثَالِثًا) jelas, durasi 90–120 detik.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Datar, ragu-ragu, atau jauh di bawah durasi." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Jelas dipahami dengan struktur dasar yang runtut." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Tegas, berirama, dan sangat mudah diikuti audiens." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Retorika Fusha meyakinkan, fasih, dan penuh semangat." }
+          ]
+        },
+        {
+          "id": "language_ar",
+          "name": "Bahasa Fusha & Kosakata Lingkungan (اللُّغَةُ وَالْمُفْرَدَاتُ)",
+          "description": "Istilah lingkungan tepat dan tata bahasa lisan akurat.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Kosakata terbatas dan beberapa kesalahan tata bahasa." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Kosakata cukup tepat dengan sedikit kekeliruan kecil." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Kaya istilah lingkungan ('تَرْشِيد', 'نُفَايَات', 'وَعْي بِيئِي') akurat." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat akurat, variatif, dan alami." }
+          ]
+        },
+        {
+          "id": "content_env_ar",
+          "name": "Kelengkapan 3 Solusi (اكْتِمَالُ الْأَفْكَارِ)",
+          "description": "Menyebut tantangan lingkungan dan 3 langkah nyata mahasiswa.",
+          "levels": [
+            { "score": 60, "label": "60 / 100", "descriptor": "Kurang dari 3 langkah atau terlalu abstrak." },
+            { "score": 75, "label": "75 / 100", "descriptor": "Tiga langkah disebutkan namun kurang dielaborasi." },
+            { "score": 88, "label": "88 / 100", "descriptor": "Ketiga langkah realistis, jelas, dan ditutup ajakan kuat." },
+            { "score": 96, "label": "96 / 100", "descriptor": "Sangat terstruktur, inspiratif, dan tepat sasaran." }
+          ]
+        }
+      ]
+    }
+  ]
+}

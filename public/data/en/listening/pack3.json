@@ -1,0 +1,387 @@
+{
+  "pack": "pack3",
+  "items": [
+    {
+      "id": "en-l-023",
+      "lang": "en",
+      "order": 23,
+      "title": "TOEIC Part 2: Indirect Response to Budget Review",
+      "tracks": ["toeic"],
+      "formatLabel": "TOEIC Part 2 · Question-Response Trap",
+      "introText": "Listen to a short office exchange about a quarterly report.",
+      "lines": [
+        {
+          "speaker": "Manager",
+          "role": "female",
+          "text": "Did you have a chance to forward the revised marketing budget to Mr. Sato?",
+          "translationId": "Apakah Anda sempat meneruskan anggaran pemasaran yang direvisi kepada Pak Sato?",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Assistant",
+          "role": "male",
+          "text": "Actually, he stopped by my desk ten minutes ago and picked up a printed copy himself.",
+          "translationId": "Sebenarnya, beliau mampir ke meja saya sepuluh menit lalu dan mengambil sendiri salinan cetaknya.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "What does the assistant imply?",
+      "choices": [
+        "Mr. Sato already has the revised budget.",
+        "The revised budget has not been printed yet.",
+        "He forgot to email Mr. Sato before the deadline.",
+        "Mr. Sato rejected the marketing proposal."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Tipe jawaban tidak langsung khas TOEIC Part 2: meski tidak dikirim email, Pak Sato sudah mengambil langsung versi cetaknya."
+    },
+    {
+      "id": "en-l-024",
+      "lang": "en",
+      "order": 24,
+      "title": "TOEIC Part 3: Trade Show Booth Lighting Issue",
+      "tracks": ["toeic"],
+      "formatLabel": "TOEIC Part 3 · Workplace Conversation",
+      "introText": "Listen to two colleagues setting up a company exhibition booth.",
+      "lines": [
+        {
+          "speaker": "Woman",
+          "role": "female",
+          "text": "Kenji, the overhead spotlights at our booth keep flickering, and doors open to buyers in ninety minutes.",
+          "translationId": "Kenji, lampu sorot atas di stan kita terus berkedip, padahal pintu dibuka untuk pembeli dalam sembilan puluh menit.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Man",
+          "role": "male",
+          "text": "I already logged an urgent ticket with the convention hall electricians, and they promised to inspect the breaker panel by eight-thirty.",
+          "translationId": "Saya sudah mengajukan tiket darurat ke teknisi listrik gedung konvensi, dan mereka berjanji memeriksa panel sekring paling lambat pukul 08.30.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Woman",
+          "role": "female",
+          "text": "Great. In the meantime, I'll unpack the product brochures and test the tablet demo screens.",
+          "translationId": "Bagus. Sementara itu, saya akan membongkar brosur produk dan menguji layar demo tablet.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "What will the woman do next?",
+      "choices": [
+        "Inspect the hall's electrical breaker panel",
+        "Unpack brochures and check the demo tablets",
+        "Move the exhibition booth to another hall",
+        "Delay the trade show opening by ninety minutes"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Wanita tersebut secara eksplisit mengatakan 'I'll unpack the product brochures and test the tablet demo screens'."
+    },
+    {
+      "id": "en-l-025",
+      "lang": "en",
+      "order": 25,
+      "title": "TOEIC Part 3: Client Catering Menu Adjustment (UK)",
+      "tracks": ["toeic"],
+      "formatLabel": "TOEIC Part 3 · Office Logistics",
+      "introText": "Listen to an event coordinator speaking with a catering manager.",
+      "lines": [
+        {
+          "speaker": "Coordinator",
+          "role": "female",
+          "text": "Hello Martin, I'm ringing about Thursday's board luncheon at Regency Tower. Two additional guests confirmed this morning, bringing our headcount to twenty-four.",
+          "translationId": "Halo Martin, saya menelepon terkait makan siang dewan direksi hari Kamis di Regency Tower. Dua tamu tambahan mengonfirmasi pagi ini, menjadikan total peserta dua puluh empat orang.",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Caterer",
+          "role": "male",
+          "text": "No problem at all—twenty-four is well within our prep margin. Are there any dietary restrictions for the two new attendees?",
+          "translationId": "Tidak masalah sama sekali—dua puluh empat masih sangat aman dalam batas persiapan kami. Apakah ada pantangan makanan untuk dua peserta baru itu?",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Coordinator",
+          "role": "female",
+          "text": "Yes, one prefers a nut-free vegan option. Could you also deliver fifteen minutes earlier, at eleven-forty-five, so we have time to arrange name cards?",
+          "translationId": "Ya, satu orang memilih menu vegan bebas kacang. Bisakah Anda juga mengantar lima belas menit lebih awal, pukul 11.45, agar kami sempat menata kartu nama?",
+          "localeOverride": "en-GB"
+        }
+      ],
+      "questionPrompt": "Why does the coordinator ask for delivery at 11:45?",
+      "choices": [
+        "So staff can set up place cards before guests arrive",
+        "Because the catering truck cannot park after noon",
+        "Because the board meeting was moved an hour earlier",
+        "To prepare vegan dishes on site"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Koordinator meminta pengiriman pukul 11.45 agar tim memiliki waktu untuk menata kartu nama ('arrange name cards')."
+    },
+    {
+      "id": "en-l-026",
+      "lang": "en",
+      "order": 26,
+      "title": "TOEIC Part 4: Retail Store Closing & Loyalty App Announcement",
+      "tracks": ["toeic"],
+      "formatLabel": "TOEIC Part 4 · Public Store Announcement",
+      "introText": "Listen to an announcement made inside a department store.",
+      "lines": [
+        {
+          "speaker": "Announcer",
+          "role": "female",
+          "text": "Attention shoppers: Evergreen Home Goods will be closing in fifteen minutes at nine o'clock. Please bring your final selections to registers one through four near the north exit.",
+          "translationId": "Perhatian para pengunjung: Evergreen Home Goods akan tutup dalam lima belas menit pada pukul sembilan. Mohon bawa belanjaan terakhir Anda ke kasir satu sampai empat dekat pintu keluar utara.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Announcer",
+          "role": "female",
+          "text": "As a reminder, our weekend kitchenware sale begins tomorrow at eight-thirty, and members who scan the Evergreen mobile app receive an extra ten percent off clearance items.",
+          "translationId": "Sebagai pengingat, obral peralatan dapur akhir pekan kami dimulai besok pukul 08.30, dan anggota yang memindai aplikasi ponsel Evergreen memperoleh tambahan diskon sepuluh persen untuk barang cuci gudang.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "How can shoppers get an additional ten percent discount tomorrow?",
+      "choices": [
+        "By arriving after nine o'clock",
+        "By scanning the store's mobile application at checkout",
+        "By paying in cash at the south exit",
+        "By registering for a kitchenware workshop"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Pengumuman menyatakan anggota yang memindai aplikasi mobile Evergreen mendapat tambahan diskon 10% untuk barang obral."
+    },
+    {
+      "id": "en-l-027",
+      "lang": "en",
+      "order": 27,
+      "title": "TOEIC Part 4: Recorded Message from Dental Clinic",
+      "tracks": ["toeic"],
+      "formatLabel": "TOEIC Part 4 · Voicemail Message",
+      "introText": "Listen to a recorded telephone message left for a patient.",
+      "lines": [
+        {
+          "speaker": "Receptionist",
+          "role": "male",
+          "text": "Hello Ms. Alvarez, this is Owen calling from Bayside Dental Care regarding your routine cleaning scheduled for Wednesday at two p.m.",
+          "translationId": "Halo Ibu Alvarez, ini Owen dari Bayside Dental Care terkait pembersihan gigi rutin Anda yang dijadwalkan hari Rabu pukul 14.00.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Receptionist",
+          "role": "male",
+          "text": "Dr. Chen was called to an urgent oral surgery conference, so we need to move your appointment either to Thursday at ten a.m. or Friday at three-thirty p.m.",
+          "translationId": "Dr. Chen dipanggil menghadiri konferensi bedah mulut mendesak, jadi kami perlu memindahkan jadwal Anda ke Kamis pukul 10.00 atau Jumat pukul 15.30.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Receptionist",
+          "role": "male",
+          "text": "Please return our call before five today so we can hold your preferred slot. No cancellation fee applies, of course.",
+          "translationId": "Mohon hubungi kami kembali sebelum pukul lima sore ini agar kami bisa mengunci jadwal pilihan Anda. Tentu saja tidak ada biaya pembatalan.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "Why is Owen calling Ms. Alvarez?",
+      "choices": [
+        "To reschedule her Wednesday dental appointment",
+        "To collect an overdue cancellation fee",
+        "To confirm her insurance policy number",
+        "To invite her to a dental conference"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Owen menelepon untuk menjadwalkan ulang janji hari Rabu karena Dr. Chen harus menghadiri konferensi mendesak."
+    },
+    {
+      "id": "en-l-028",
+      "lang": "en",
+      "order": 28,
+      "title": "TOEIC Part 4: Factory Safety Tour Briefing",
+      "tracks": ["toeic"],
+      "formatLabel": "TOEIC Part 4 · Guided Tour Talk",
+      "introText": "Listen to a plant supervisor welcoming visitors to a solar-panel factory.",
+      "lines": [
+        {
+          "speaker": "Supervisor",
+          "role": "female",
+          "text": "Welcome to Solaris Manufacturing's Bandung assembly plant. Our guided walk through the automated testing line will take about forty minutes.",
+          "translationId": "Selamat datang di pabrik perakitan Solaris Manufacturing Bandung. Tur terpandu melintasi jalur pengujian otomatis akan memakan waktu sekitar empat puluh menit.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Supervisor",
+          "role": "female",
+          "text": "Before stepping past the yellow floor line, please put on the protective goggles from the blue bin and store smartphones in your pockets—photography is restricted in the clean-room zone to protect client designs.",
+          "translationId": "Sebelum melangkah melewati garis lantai kuning, mohon kenakan kacamata pelindung dari kotak biru dan simpan ponsel di saku Anda—fotografi dibatasi di zona ruang bersih untuk melindungi desain klien.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Supervisor",
+          "role": "female",
+          "text": "Afterward, we'll meet in the atrium for refreshments and an open Q&A with our lead engineer.",
+          "translationId": "Setelahnya, kita akan berkumpul di atrium untuk menikmati hidangan ringan dan sesi tanya jawab terbuka bersama insinyur utama kami.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "Why is taking photographs prohibited in the clean-room zone?",
+      "choices": [
+        "To safeguard confidential client product designs",
+        "Because camera flashes interfere with protective goggles",
+        "To shorten the tour to forty minutes",
+        "Because visitors must take photos in the atrium only"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Supervisor menjelaskan larangan berfoto bertujuan 'to protect client designs'."
+    },
+    {
+      "id": "en-l-029",
+      "lang": "en",
+      "order": 29,
+      "title": "TOEIC Part 3: Three-Speaker Product Launch Delay",
+      "tracks": ["toeic"],
+      "formatLabel": "TOEIC Part 3 · Three-Person Meeting",
+      "introText": "Listen to a discussion among three colleagues in a software company.",
+      "lines": [
+        {
+          "speaker": "Elena",
+          "role": "female",
+          "text": "Thanks for jumping on this call, David and Rina. Our QA team flagged a sync bug on older Android tablets just three days before the app release.",
+          "translationId": "Terima kasih sudah bergabung di panggilan ini, David dan Rina. Tim QA kita menemukan bug sinkronisasi di tablet Android lama hanya tiga hari sebelum rilis aplikasi.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "David",
+          "role": "male",
+          "text": "I can patch the sync handler by tomorrow afternoon, though we'll need at least twenty-four hours of regression testing afterward.",
+          "translationId": "Saya bisa menambal pengelola sinkronisasi besok sore, tetapi kita butuh minimal 24 jam pengujian regresi setelahnya.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Rina",
+          "role": "female",
+          "text": "Then let's push the public launch from Friday to next Tuesday. I'll draft an update for our press contacts this afternoon so nobody publishes early.",
+          "translationId": "Kalau begitu mari kita geser peluncuran publik dari Jumat ke Selasa depan. Saya akan menyusun pembaruan bagi kontak pers sore ini supaya tidak ada yang menerbitkan terlalu awal.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "What does Rina offer to do this afternoon?",
+      "choices": [
+        "Patch the Android sync bug herself",
+        "Notify press contacts about the revised Tuesday launch date",
+        "Cancel the regression testing phase",
+        "Purchase new Android tablets for QA"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Rina menyatakan 'I'll draft an update for our press contacts this afternoon' terkait penggeseran rilis ke hari Selasa."
+    },
+    {
+      "id": "en-l-030",
+      "lang": "en",
+      "order": 30,
+      "title": "IELTS Section 1: Library Study Room Reservation (UK)",
+      "tracks": ["ielts"],
+      "formatLabel": "IELTS Section 1 · Campus Booking",
+      "introText": "Listen to a student reserving a group study room at a university library.",
+      "lines": [
+        {
+          "speaker": "Librarian",
+          "role": "female",
+          "text": "Main Library Information Desk—how can I assist you?",
+          "translationId": "Meja Informasi Perpustakaan Utama—ada yang bisa saya bantu?",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Student",
+          "role": "male",
+          "text": "Hi, my study group needs a room with a projector for two hours this Wednesday afternoon, ideally from two to four.",
+          "translationId": "Halo, kelompok belajar saya butuh ruangan berproyektor selama dua jam Rabu sore ini, idealnya pukul 14.00 sampai 16.00.",
+          "localeOverride": "en-GB"
+        },
+        {
+          "speaker": "Librarian",
+          "role": "female",
+          "text": "Room 3B has a projector, though it's booked until two-thirty. Would two-thirty to four-thirty work? Just remember at least three students must tap in within fifteen minutes or the booking cancels automatically.",
+          "translationId": "Ruang 3B punya proyektor, tapi sudah dipesan sampai 14.30. Apakah pukul 14.30 sampai 16.30 cocok? Ingat minimal tiga mahasiswa harus memindai kartu dalam lima belas menit atau pemesanan otomatis batal.",
+          "localeOverride": "en-GB"
+        }
+      ],
+      "questionPrompt": "What condition must the group satisfy so their room booking is not canceled?",
+      "choices": [
+        "Pay a £10 deposit for the projector",
+        "Have at least three students tap their IDs within 15 minutes of the start time",
+        "Leave the room by four o'clock sharp",
+        "Bring their own HDMI cables from home"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Pustakawan menegaskan minimal tiga mahasiswa harus melakukan tap kartu dalam 15 menit agar reservasi tidak otomatis dibatalkan."
+    },
+    {
+      "id": "en-l-031",
+      "lang": "en",
+      "order": 31,
+      "title": "TOEFL iBT Lecture: Behavioral Economics & The Sunk Cost Fallacy",
+      "tracks": ["toefl-ibt", "ielts"],
+      "formatLabel": "TOEFL iBT · Economics Mini-Lecture",
+      "introText": "Listen to an excerpt from a psychology and economics lecture.",
+      "lines": [
+        {
+          "speaker": "Professor",
+          "role": "male",
+          "text": "Imagine you paid sixty dollars for a non-refundable concert ticket, then woke up on concert night with a bad fever during a freezing storm. Rational economics says the sixty dollars is already gone—a sunk cost—so only your future comfort should guide your choice.",
+          "translationId": "Bayangkan Anda membayar enam puluh dolar untuk tiket konser tak dapat dikembalikan, lalu bangun di malam konser dalam keadaan demam berat di tengah badai dingin. Ekonomi rasional mengatakan enam puluh dolar itu sudah hilang—biaya hangus—jadi hanya kenyamanan masa depan Anda yang seharusnya memandu keputusan.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Professor",
+          "role": "male",
+          "text": "Yet countless people still drag themselves to the venue simply because they hate feeling they wasted the money. In corporate settings, the same sunk cost fallacy leads boards to keep pouring millions into failing software projects rather than cutting losses early.",
+          "translationId": "Namun banyak sekali orang tetap memaksakan diri datang hanya karena benci merasa membuang uang. Di dunia korporasi, sesat pikir biaya hangus yang sama mendorong dewan direksi terus mengucurkan jutaan dolar ke proyek perangkat lunak gagal alih-alih menghentikan kerugian sejak dini.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "Why does the professor mention the sixty-dollar concert ticket?",
+      "choices": [
+        "To illustrate how past irrecoverable spending irrationally distorts present decisions",
+        "To advise students to buy refundable insurance on event tickets",
+        "To prove that live concerts are overpriced",
+        "To explain why software engineers attend concerts"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Contoh tiket konser digunakan dosen untuk mengilustrasikan 'sunk cost fallacy'—ketika biaya masa lalu yang tak bisa kembali memengaruhi keputusan rasional saat ini."
+    },
+    {
+      "id": "en-l-032",
+      "lang": "en",
+      "order": 32,
+      "title": "TOEIC Part 4: Quarterly Sales Award & Team Briefing",
+      "tracks": ["toeic"],
+      "formatLabel": "TOEIC Part 4 · Internal Business Talk",
+      "introText": "Listen to a regional director speaking at an all-hands staff meeting.",
+      "lines": [
+        {
+          "speaker": "Director",
+          "role": "male",
+          "text": "Before we wrap up today's town hall, I'd like to congratulate our Jakarta Enterprise Team for surpassing their Q3 renewal target by eighteen percent—the highest retention rate across all seven regional branches.",
+          "translationId": "Sebelum kita menutup pertemuan umum hari ini, saya ingin mengucapkan selamat kepada Tim Enterprise Jakarta karena melampaui target perpanjangan Q3 sebesar delapan belas persen—tingkat retensi tertinggi di antara ketujuh cabang regional.",
+          "localeOverride": "en-US"
+        },
+        {
+          "speaker": "Director",
+          "role": "male",
+          "text": "Next Thursday, team lead Farah Wijaya will host a thirty-minute lunch-and-learn session sharing the onboarding checklist that helped reduce client churn. Sign-up links are already in your inbox.",
+          "translationId": "Kamis depan, pimpinan tim Farah Wijaya akan membawakan sesi belajar siang selama tiga puluh menit untuk membagikan daftar periksa orientasi yang membantu mengurangi pelanggan berhenti berlangganan. Tautan pendaftaran sudah ada di kotak masuk Anda.",
+          "localeOverride": "en-US"
+        }
+      ],
+      "questionPrompt": "What will Farah Wijaya share during next Thursday's session?",
+      "choices": [
+        "The onboarding checklist that improved client retention",
+        "Salary revisions for all seven regional branches",
+        "A new travel expense reimbursement form",
+        "Plans to merge two regional offices"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Direktur menyebut Farah Wijaya akan membagikan 'the onboarding checklist that helped reduce client churn'."
+    }
+  ]
+}

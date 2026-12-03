@@ -1,0 +1,261 @@
+{
+  "pack": "pack3",
+  "items": [
+    {
+      "id": "ar-l-019",
+      "lang": "ar",
+      "order": 19,
+      "title": "الِاعْتِذَارُ عَنْ مَوْعِدِ الِاجْتِمَاعِ (Menjadwal Ulang Rapat Panitia)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 1 (Dialog Pendek)",
+      "introText": "اِسْتَمِعْ إِلَى الْمُكَالَمَةِ الْهَاتِفِيَّةِ التَّالِيَةِ.",
+      "lines": [
+        {
+          "speaker": "رَامِي",
+          "role": "male",
+          "text": "أَهْلًا يَا لَيْلَى، أَعْتَذِرُ لِأَنَّنِي لَنْ أَتَمَكَّنَ مِنْ حُضُورِ اجْتِمَاعِ اللَّجْنَةِ الثَّقَافِيَّةِ السَّاعَةَ الثَّانِيَةَ بَعْدَ الظُّهْرِ بِسَبَبِ الِازْدِحَامِ الْمُرُورِيِّ.",
+          "translationId": "Halo Layla, maaf saya tidak bisa menghadiri rapat panitia budaya pukul dua siang karena kemacetan lalu lintas."
+        },
+        {
+          "speaker": "لَيْلَى",
+          "role": "female",
+          "text": "لَا بَأْسَ يَا رَامِي، سَأُرْسِلُ لَكَ مُلَخَّصَ الْقَرَارَاتِ، وَيُمْكِنُكَ الِانْضِمَامُ إِلَيْنَا عَبْرَ مَكالَمَةِ الْفِيدْيُو إِذَا وَصَلْتَ إِلَى الْمَكْتَبِ.",
+          "translationId": "Tidak apa-apa Rami, saya akan kirim ringkasan keputusannya, dan kamu bisa bergabung via panggilan video jika sudah sampai di kantor."
+        }
+      ],
+      "questionPrompt": "مَا سَبَبُ تَغَيُّبِ رَامِي عَنْ بِدَايَةِ الِاجْتِمَاعِ؟",
+      "choices": [
+        "نِسْيَانُ مَوْعِدِ الِاجْتِمَاعِ",
+        "الِازْدِحَامُ الْمُرُورِيُّ فِي الطَّرِيقِ",
+        "إِصَابَتُهُ بِالزُّكَامِ الشَّدِيدِ",
+        "سَفَرُهُ خَارِجَ الْبِلَادِ"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Rami menyebut secara langsung alasannya: «بِسَبَبِ الِازْدِحَامِ الْمُرُورِيِّ» (karena kemacetan lalu lintas)."
+    },
+    {
+      "id": "ar-l-020",
+      "lang": "ar",
+      "order": 20,
+      "title": "فِي مَطَارِ جَاكَرْتَا الدَّوْلِيِّ (Pengumuman Penerbangan di Bandara)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 3 (Pengumuman Publik)",
+      "introText": "اِسْتَمِعْ إِلَى الْإِعْلَانِ الصَّوْتِيِّ فِي صَالَةِ الْمُغَادَرَةِ.",
+      "lines": [
+        {
+          "speaker": "الْمُذِيعَةُ",
+          "role": "female",
+          "text": "السَّادَةُ الْمُسَافِرُونَ عَلَى الرِّحْلَةِ رَقْمِ سَبْعِمِائَةٍ وَعِشْرِينَ الْمُتَّجِهَةِ إِلَى الْقَاهِرَةِ، نُعْلِمُكُمْ بِتَغْيِيرِ بَوَّابَةِ الصُّعُودِ مِنَ الْبَوَّابَةِ الرَّابِعَةِ إِلَى الْبَوَّابَةِ التَّاسِعَةِ.",
+          "translationId": "Para penumpang penerbangan nomor 720 tujuan Kairo, kami informasikan perubahan gerbang keberangkatan dari gerbang empat ke gerbang sembilan."
+        },
+        {
+          "speaker": "الْمُذِيعَةُ",
+          "role": "female",
+          "text": "وَسَيَبْدَأُ الصُّعُودُ إِلَى الطَّائِرَةِ بَعْدَ عِشْرِينَ دَقِيقَةً، فَنَرْجُو تَجْهِيزَ جَوَازِ السَّفَرِ وَبِطَاقَةِ الصُّعُودِ.",
+          "translationId": "Proses naik pesawat akan dimulai dua puluh menit lagi, mohon siapkan paspor dan boarding pass."
+        }
+      ],
+      "questionPrompt": "إِلَى أَيِّ بَوَّابَةٍ يَجِبُ عَلَى الْمُسَافِرِينَ التَّوَجُّهُ الْآنَ؟",
+      "choices": [
+        "الْبَوَّابَةُ الرَّابِعَةُ",
+        "الْبَوَّابَةُ السَّابِعَةُ",
+        "الْبَوَّابَةُ التَّاسِعَةُ",
+        "الْبَوَّابَةُ الْعِشْرُونَ"
+      ],
+      "correctIndex": 2,
+      "explanationId": "Gerbang diubah dari gerbang 4 ke gerbang 9 («مِنَ الْبَوَّابَةِ الرَّابِعَةِ إِلَى الْبَوَّابَةِ التَّاسِعَةِ»)."
+    },
+    {
+      "id": "ar-l-021",
+      "lang": "ar",
+      "order": 21,
+      "title": "تَبَادُلُ الْخِبْرَاتِ فِي حِفْظِ الْمُفْرَدَاتِ (Tips Menghafal Kosakata Arab)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 2 (Dialog Pendidikan)",
+      "introText": "اِسْتَمِعْ إِلَى الْحِوَارِ بَيْنَ سَارَةَ وَأَحْمَدَ فِي الْمَقْهَى الْجَامِعِيِّ.",
+      "lines": [
+        {
+          "speaker": "أَحْمَدُ",
+          "role": "male",
+          "text": "أَحْفَظُ قَوَائِمَ طَوِيلَةً مِنَ الْمُفْرَدَاتِ كُلَّ أُسْبُوعٍ، وَلٰكِنَّنِي أَنْسَى نِصْفَهَا بَعْدَ أَيَّامٍ قَلِيلَةٍ.",
+          "translationId": "Saya menghafal daftar kosakata yang panjang setiap minggu, tetapi lupa separuhnya setelah beberapa hari."
+        },
+        {
+          "speaker": "سَارَةُ",
+          "role": "female",
+          "text": "كُنْتُ أُوَاجِهُ نَفْسَ الْمُشْكِلَةِ حَتَّى تَوَقَّفْتُ عَنْ حِفْظِ الْكَلِمَاتِ الْمُفْرَدَةِ، وَبَدَأْتُ أَكْتُبُ كُلَّ كَلِمَةٍ جَدِيدَةٍ فِي جُمْلَةٍ كَامِلَةٍ مَعَ مُرَاجَعَتِهَا بَعْدَ يَوْمٍ وَثَلَاثَةِ أَيَّامٍ وَأُسْبُوعٍ.",
+          "translationId": "Saya dulu menghadapi masalah yang sama sampai saya berhenti menghafal kata secara lepas, dan mulai menulis tiap kata baru dalam kalimat utuh serta mengulangnya setelah sehari, tiga hari, dan seminggu."
+        }
+      ],
+      "questionPrompt": "مَا الطَّرِيقَةُ الَّتِي نَجَحَتْ مَعَ سَارَةَ فِي تَثْبِيتِ الْمُفْرَدَاتِ؟",
+      "choices": [
+        "حِفْظُ مِائَةِ كَلِمَةٍ مُفْرَدَةٍ فِي يَوْمٍ وَاحِدٍ",
+        "كِتَابَةُ كُلِّ كَلِمَةٍ فِي جُمْلَةٍ كَامِلَةٍ وَمُرَاجَعَتُهَا عَلَى فَتَرَاتٍ مُتَبَاعِدَةٍ",
+        "قِرَاءَةُ الْقَامُوسِ مَرَّةً وَاحِدَةً قَبْلَ النَّوْمِ",
+        "تَرْكُ الْمُرَاجَعَةِ حَتَّى لَيْلَةِ الِامْتِحَانِ"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Sarah mengatasi lupa kosakata dengan menempatkan kata dalam kalimat utuh dan menerapkan pengulangan berkala (1 hari, 3 hari, 1 minggu)."
+    },
+    {
+      "id": "ar-l-022",
+      "lang": "ar",
+      "order": 22,
+      "title": "مُحَاضَرَةٌ قَصِيرَةٌ: ابْنُ بَطُّوطَةَ الرَّحَّالَةُ (Narasi Sejarah Perjalanan)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 3 (Kuliah Singkat Fusha)",
+      "introText": "اِسْتَمِعْ إِلَى النُّبْذَةِ التَّارِيخِيَّةِ التَّالِيَةِ عَنِ ابْنِ بَطُّوطَةَ.",
+      "lines": [
+        {
+          "speaker": "الرَّاوِي",
+          "role": "narrator",
+          "text": "اِنْطَلَقَ الرَّحَّالَةُ الْمَغْرِبِيُّ مُحَمَّدُ بْنُ بَطُّوطَةَ مِنْ مَدِينَةِ طَنْجَةَ عَامَ ١٣٢٥م فِي رِحْلَةٍ اسْتَمَرَّتْ قُرَابَةَ ثَلَاثِينَ عَامًا، قَطَعَ خِلَالَهَا أَكْثَرَ مِنْ مِائَةٍ وَعِشْرِينَ أَلْفَ كِيلُومِتْرٍ.",
+          "translationId": "Penjelajah Maroko Muhammad bin Battutah berangkat dari kota Tangier pada 1325 M dalam perjalanan selama hampir tiga puluh tahun, menempuh lebih dari 120.000 kilometer."
+        },
+        {
+          "speaker": "الرَّاوِي",
+          "role": "narrator",
+          "text": "وَقَدْ وَصَفَ فِي كِتَابِهِ «تُحْفَةُ النُّظَّارِ» عَادَاتِ الشُّعُوبِ وَالْأَسْوَاقِ وَالْمَمَالِكِ الَّتِي زَارَهَا، بِمَا فِيهَا سَلْطَنَةُ سُومَطْرَةَ بَاسَاي فِي إِنْدُونِيسِيَا، مِمَّا جَعَلَ كِتَابَهُ مَصْدَرًا تَارِيخِيًّا وَجُغْرَافِيًّا فَرِيدًا.",
+          "translationId": "Dalam kitabnya 'Tuhfat an-Nuzzar', ia melukiskan adat bangsa-bangsa, pasar, dan kerajaan yang dikunjunginya, termasuk Kesultanan Samudera Pasai di Indonesia, menjadikan karyanya sumber sejarah dan geografi yang tak ternilai."
+        }
+      ],
+      "questionPrompt": "مَا اسْمُ السَّلْطَنَةِ الْإِنْدُونِيسِيَّةِ الَّتِي زَارَهَا ابْنُ بَطُّوطَةَ وَفْقًا لِلنَّصِّ؟",
+      "choices": [
+        "سَلْطَنَةُ سُومَطْرَةَ بَاسَاي",
+        "مَمْلَكَةُ الْأَنْدَلُسِ",
+        "سَلْطَنَةُ طَنْجَةَ",
+        "إِمَارَةُ بَغْدَادَ"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Narasi menyebutkan Ibnu Battutah mencatat kunjungannya ke Kesultanan Samudera Pasai di Indonesia («سَلْطَنَةُ سُومَطْرَةَ بَاسَاي»)."
+    },
+    {
+      "id": "ar-l-023",
+      "lang": "ar",
+      "order": 23,
+      "title": "مُسَابَقَةُ الْخَطَابَةِ الْعَرَبِيَّةِ (Pengumuman Lomba Pidato Arab)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 3 (Pengumuman Kampus)",
+      "introText": "اِسْتَمِعْ إِلَى الْإِعْلَانِ الصَّادِرِ عَنِ اتِّحَادِ طُلَّابِ اللُّغَةِ الْعَرَبِيَّةِ.",
+      "lines": [
+        {
+          "speaker": "الْمُعْلِنُ",
+          "role": "male",
+          "text": "يُعْلِنُ اتِّحَادُ طُلَّابِ اللُّغَةِ الْعَرَبِيَّةِ عَنْ فَتْحِ بَابِ الْمُشَارَكَةِ فِي مُسَابَقَةِ الْخَطَابَةِ وَالْمُنَاظَرَةِ الْعَرَبِيَّةِ عَلَى مُسْتَوَى الْجَامِعَاتِ.",
+          "translationId": "Himpunan Mahasiswa Bahasa Arab mengumumkan pembukaan pendaftaran lomba pidato dan debat bahasa Arab tingkat universitas."
+        },
+        {
+          "speaker": "الْمُعْلِنُ",
+          "role": "male",
+          "text": "آخِرُ مَوْعِدٍ لِإِرْسَالِ مَقْطَعِ الْفِيدْيُو التَّأْهِيلِيِّ هُوَ الْخَامِسَ عَشَرَ مِنْ نُوفَمْبِرَ، وَيَجِبُ أَلَّا تَتَجَاوَزَ مُدَّةُ الْمَقْطَعِ خَمْسَ دَقَائِقَ.",
+          "translationId": "Batas akhir pengiriman video seleksi adalah 15 November, dan durasi video tidak boleh melebihi lima menit."
+        }
+      ],
+      "questionPrompt": "مَا الْحَدُّ الْأَقْصَى لِمُدَّةِ مَقْطَعِ الْفِيدْيُو التَّأْهِيلِيِّ؟",
+      "choices": [
+        "ثَلَاثُ دَقَائِقَ",
+        "خَمْسُ دَقَائِقَ",
+        "عَشْرُ دَقَائِقَ",
+        "خَمْسَ عَشْرَةَ دَقِيقَةً"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Hati-hati distraktor angka 15! Tanggal 15 November adalah batas pendaftaran, sedangkan durasi maksimal video adalah 5 menit («خَمْسَ دَقَائِقَ»)."
+    },
+    {
+      "id": "ar-l-024",
+      "lang": "ar",
+      "order": 24,
+      "title": "مُقَابَلَةُ تَوْظِيفٍ لِمُتَرْجِمٍ (Wawancara Kerja Penerjemah Arab)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 2 (Dialog Profesional)",
+      "introText": "اِسْتَمِعْ إِلَى جُزْءٍ مِنْ مُقَابَلَةِ تَوْظِيفٍ فِي دَارٍ لِلنَّشْرِ وَالتَّرْجَمَةِ.",
+      "lines": [
+        {
+          "speaker": "الْمُدِيرَةُ",
+          "role": "female",
+          "text": "حَدِّثْنِي عَنْ خِبْرَتِكَ السَّابِقَةِ فِي تَرْجَمَةِ النُّصُوصِ الْأَكَادِيمِيَّةِ مِنَ الْعَرَبِيَّةِ إِلَى الْإِنْدُونِيسِيَّةِ.",
+          "translationId": "Ceritakan kepada saya tentang pengalaman Anda sebelumnya dalam menerjemahkan teks akademik dari bahasa Arab ke bahasa Indonesia."
+        },
+        {
+          "speaker": "الْمُتَقَدِّمُ",
+          "role": "male",
+          "text": "عَمِلْتُ لِمُدَّةِ عَامَيْنِ مُتَرْجِمًا مُسْتَقِلًّا، وَتَرْجَمْتُ أَكْثَرَ مِنْ ثَلَاثِينَ مَقَالَةً فِي الِاقْتِصَادِ الْإِسْلَامِيِّ وَالتَّرْبِيَةِ، كَمَا أُجِيدُ اسْتِخْدَامَ بَرَامِجِ ذَاكِرَةِ التَّرْجَمَةِ.",
+          "translationId": "Saya bekerja selama dua tahun sebagai penerjemah lepas, menerjemahkan lebih dari tiga puluh artikel di bidang ekonomi Islam dan pendidikan, serta mahir menggunakan perangkat lunak memori terjemahan."
+        }
+      ],
+      "questionPrompt": "فِي أَيِّ مَجَالَيْنِ تَرْجَمَ الْمُتَقَدِّمُ أَكْثَرَ مِنْ ثَلَاثِينَ مَقَالَةً؟",
+      "choices": [
+        "الطِّبِّ وَالْهَنْدَسَةِ الْمِعْمَارِيَّةِ",
+        "الِاقْتِصَادِ الْإِسْلَامِيِّ وَالتَّرْبِيَةِ",
+        "الرِّيَاضَةِ وَالسِّيَاحَةِ",
+        "الْفِيزْيَاءِ وَالْكِيمِيَاءِ"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Pelamar menyebutkan bidang terjemahannya adalah ekonomi Islam dan pendidikan («الِاقْتِصَادِ الْإِسْلَامِيِّ وَالتَّرْبِيَةِ»)."
+    },
+    {
+      "id": "ar-l-025",
+      "lang": "ar",
+      "order": 25,
+      "title": "خَبَرٌ اقْتِصَادِيٌّ: نُمُوُّ السِّيَاحَةِ الْحَلَالِ (Berita Ekonomi Pariwisata Halal)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 3 (Berita Fusha)",
+      "introText": "اِسْتَمِعْ إِلَى التَّقْرِيرِ الِاقْتِصَادِيِّ التَّالِي.",
+      "lines": [
+        {
+          "speaker": "الْمُذِيعَةُ",
+          "role": "female",
+          "text": "أَظْهَرَ تَقْرِيرٌ اقْتِصَادِيٌّ دَوْلِيٌّ أَنَّ قِطَاعَ السِّيَاحَةِ الصَّدِيقَةِ لِلْمُسْلِمِينَ حَقَّقَ نُمُوًّا بِنِسْبَةِ ثَمَانِيَةَ عَشَرَ فِي الْمِائَةِ خِلَالَ الْعَامِ الْمَاضِي.",
+          "translationId": "Laporan ekonomi internasional menunjukkan bahwa sektor pariwisata ramah Muslim mencapai pertumbuhan sebesar delapan belas persen selama tahun lalu."
+        },
+        {
+          "speaker": "الْمُذِيعَةُ",
+          "role": "female",
+          "text": "وَعَزَا الْخُبَرَاءُ هٰذَا النُّمُوَّ إِلَى تَوَفُّرِ الْأَطْعِمَةِ الْحَلَالِ وَالْمَرَافِقِ الْعَائِلِيَّةِ الْمُرِيحَةِ وَالتَّسْهِيلَاتِ الرَّقْمِيَّةِ لِلْحَجْزِ فِي دُوَلٍ عَدِيدَةٍ.",
+          "translationId": "Para pakar mengaitkan pertumbuhan ini dengan ketersediaan makanan halal, fasilitas keluarga yang nyaman, serta kemudahan pemesanan digital di banyak negara."
+        }
+      ],
+      "questionPrompt": "مَا نِسْبَةُ نُمُوِّ السِّيَاحَةِ الصَّدِيقَةِ لِلْمُسْلِمِينَ فِي الْعَامِ الْمَاضِي؟",
+      "choices": [
+        "ثَمَانِيَةٌ فِي الْمِائَةِ",
+        "عَشَرَةٌ فِي الْمِائَةِ",
+        "ثَمَانِيَةَ عَشَرَ فِي الْمِائَةِ",
+        "ثَمَانُونَ فِي الْمِائَةِ"
+      ],
+      "correctIndex": 2,
+      "explanationId": "Penyiar menyebutkan pertumbuhan sebesar 18% («ثَمَانِيَةَ عَشَرَ فِي الْمِائَةِ»). Hati-hati perbedaan bunyi 8 (ثَمَانِيَة), 18 (ثَمَانِيَةَ عَشَرَ), dan 80 (ثَمَانُونَ)."
+    },
+    {
+      "id": "ar-l-026",
+      "lang": "ar",
+      "order": 26,
+      "title": "مُحَاضَرَةٌ لُغَوِيَّةٌ: الْفَرْقُ بَيْنَ الْفُصْحَى وَالْعَامِّيَّةِ (Kuliah Linguistik Arab)",
+      "tracks": ["toafl"],
+      "formatLabel": "TOAFL Istima' · Bagian 3 (Kuliah Akademik Fusha)",
+      "introText": "اِسْتَمِعْ إِلَى مُقْتَطَفٍ مِنْ مُحَاضَرَةٍ فِي عِلْمِ اللُّغَةِ الِاجْتِمَاعِيِّ.",
+      "lines": [
+        {
+          "speaker": "الْأُسْتَاذُ",
+          "role": "narrator",
+          "text": "تَتَّسِمُ اللُّغَةُ الْعَرَبِيَّةُ بِظَاهِرَةِ «الِازْدِوَاجِيَّةِ اللُّغَوِيَّةِ»، حَيْثُ تُسْتَخْدَمُ الْعَرَبِيَّةُ الْفُصْحَى فِي التَّعْلِيمِ وَالْإِعْلَامِ وَالْكُتُبِ وَالْمُؤْتَمَرَاتِ الرَّسْمِيَّةِ.",
+          "translationId": "Bahasa Arab bercirikan fenomena 'diglosia kebahasaan', di mana bahasa Arab Fusha digunakan dalam pendidikan, media, buku, dan konferensi resmi."
+        },
+        {
+          "speaker": "الْأُسْتَاذُ",
+          "role": "narrator",
+          "text": "أَمَّا اللَّهَجَاتُ الْعَامِّيَّةُ فَتُستَعْمَلُ فِي الْمُحَادَثَاتِ الْيَوْمِيَّةِ غَيْرِ الرَّسْمِيَّةِ وَتَخْتَلِفُ مِنْ بَلَدٍ إِلَى آخَرَ. وَلِذٰلِكَ تُشَكِّلُ الْفُصْحَى الْجِسْرَ الْمُشْتَرَكَ الَّذِي يَجْمَعُ جَمِيعَ الْعَرَبِ وَدَارِسِي الْعَرَبِيَّةِ حَوْلَ الْعَالَمِ.",
+          "translationId": "Adapun dialek Ammiyah digunakan dalam percakapan sehari-hari nonformal dan berbeda antarnegara. Oleh sebab itu, Fusha menjadi jembatan bersama yang menyatukan seluruh bangsa Arab dan pembelajar bahasa Arab di seluruh dunia."
+        }
+      ],
+      "questionPrompt": "مَا الدَّوْرُ الَّذِي تَقُومُ بِهِ الْعَرَبِيَّةُ الْفُصْحَى حَسَبَ الْمُحَاضَرَةِ؟",
+      "choices": [
+        "تُقْتَصَرُ عَلَى بَلَدٍ عَرَبِيٍّ وَاحِدٍ فَقَطْ",
+        "تُشَكِّلُ الْجِسْرَ الْمُشْتَرَكَ فِي التَّعْلِيمِ وَالْإِعْلَامِ وَالتَّوَاصُلِ الرَّسْمِيِّ",
+        "تُستَخْدَمُ فِي الْمُحَادَثَاتِ غَيْرِ الرَّسْمِيَّةِ دُونَ الْكُتُبِ",
+        "تَمْنَعُ وُجُودَ أَيِّ لَهَجَاتٍ مَحَلِّيَّةٍ"
+      ],
+      "correctIndex": 1,
+      "explanationId": "Dosen menjelaskan Fusha dipakai di ranah pendidikan, media, buku, dan forum resmi sehingga menjadi jembatan pemersatu seluruh penutur dan pembelajar Arab."
+    }
+  ]
+}

@@ -1,0 +1,788 @@
+{
+  "pack": "pack2",
+  "items": [
+    {
+      "id": "en-g-025",
+      "lang": "en",
+      "order": 25,
+      "title": "Passive Reporting Structures (Academic Distancing)",
+      "nativeTitle": "It is widely believed that... / X is estimated to have...",
+      "tracks": ["ielts", "toefl-ibt", "toefl-itp"],
+      "category": "IELTS & TOEFL Academic",
+      "formula": "It + be + V3 (believed/estimated/argued) + that S + V  |  S + be + V3 + to V / to have V3",
+      "explanationId": "Struktur pelaporan pasif digunakan dalam tulisan akademik untuk menyajikan konsensus ilmiah atau estimasi tanpa memakai 'I think' atau 'people say'. Gunakan 'to have + V3' bila peristiwa yang dilaporkan terjadi di masa lampau.",
+      "keyTip": "Sangat ampuh menaikkan Grammatical Range di IELTS Writing Task 2 dan sering muncul di TOEFL Reading & iBT Integrated Writing.",
+      "examples": [
+        {
+          "sentence": "Early Polynesian navigators are believed to have crossed thousands of kilometers of open ocean without compasses.",
+          "translationId": "Para navigator Polinesia awal diyakini telah melintasi ribuan kilometer samudra terbuka tanpa kompas."
+        },
+        {
+          "sentence": "It is widely acknowledged that early childhood nutrition shapes cognitive development.",
+          "translationId": "Secara luas diakui bahwa gizi anak usia dini membentuk perkembangan kognitif."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the grammatically accurate academic reporting sentence:",
+        "sentence": "The ancient harbor ___ constructed during the third century BCE.",
+        "choices": [
+          "is estimated to have been",
+          "is estimating to be",
+          "estimated to have been",
+          "is estimated that it was"
+        ],
+        "correctIndex": 0,
+        "explanationId": "Pola personal passive untuk peristiwa lampau pasif: S + is estimated + to have been + V3."
+      }
+    },
+    {
+      "id": "en-g-026",
+      "lang": "en",
+      "order": 26,
+      "title": "Reduced Adverbial Clauses (Time & Cause)",
+      "nativeTitle": "While analyzing... / Once completed... / Having finished...",
+      "tracks": ["toefl-itp", "toefl-ibt", "ielts", "toeic"],
+      "category": "Complex Clauses",
+      "formula": "Conjunction (While/When/Once/Although) + V-ing (aktif) / V3 (pasif) + , S + V",
+      "explanationId": "Klausa keterangan waktu, sebab, atau pertentangan dapat diringkas menjadi frasa partisip bila subjek kedua klausa sama. Bentuk V-ing menunjukkan makna aktif, sedangkan V3 menunjukkan makna pasif.",
+      "keyTip": "Periksa subjek setelah koma! Jika subjek itu menerima tindakan (pasif), wajib pakai V3 (mis. 'Once approved, the budget...'), bukan V-ing.",
+      "examples": [
+        {
+          "sentence": "Once verified by the lab, the water samples are logged into the municipal database.",
+          "translationId": "Begitu diverifikasi oleh laboratorium, sampel air dicatat ke dalam basis data kota."
+        },
+        {
+          "sentence": "While reviewing the quarterly ledger, the auditor noticed two duplicate entries.",
+          "translationId": "Saat meninjau buku besar kuartalan, auditor melihat dua entri ganda."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Select the correct reduced clause:",
+        "sentence": "___ under high pressure, carbon atoms bond into a rigid diamond lattice.",
+        "choices": ["Subjecting", "Subjected", "To subjecting", "Having subject"],
+        "correctIndex": 1,
+        "explanationId": "Subjek 'carbon atoms' dikenai tekanan (pasif), sehingga bentuk ringkas yang benar adalah past participle 'Subjected'."
+      }
+    },
+    {
+      "id": "en-g-027",
+      "lang": "en",
+      "order": 27,
+      "title": "Unreal Conditionals & Mixed Conditionals",
+      "nativeTitle": "If S + had V3, S + would + V1 (now)",
+      "tracks": ["ielts", "toefl-ibt", "toefl-itp", "toeic"],
+      "category": "Conditionals",
+      "formula": "Type 2: If + V2, would + V1 | Type 3: If + had V3, would have V3 | Mixed: If + had V3, would + V1 (now)",
+      "explanationId": "Mixed conditional menghubungkan kondisi berlawanan fakta di masa lalu ('had + V3') dengan dampaknya yang masih terasa sekarang ('would + V1 + now/today').",
+      "keyTip": "Hati-hati: kata keterangan waktu 'now' atau 'today' di klausa utama sering menjadi petunjuk Mixed Conditional (would + V1, bukan would have V3).",
+      "examples": [
+        {
+          "sentence": "If the municipality had expanded its metro network in the 1990s, commuters would face far less congestion today.",
+          "translationId": "Seandainya pemerintah kota memperluas jaringan metro pada tahun 1990-an, para komuter akan menghadapi jauh lebih sedikit kemacetan hari ini."
+        },
+        {
+          "sentence": "If the supplier had notified us earlier, we would have arranged an alternative carrier.",
+          "translationId": "Seandainya pemasok memberi tahu kami lebih awal, kami pasti sudah mengatur kurir alternatif."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Complete the mixed conditional sentence:",
+        "sentence": "If the company had invested in solar storage five years ago, its energy bills ___ much lower today.",
+        "choices": ["will be", "would be", "would have been", "had been"],
+        "correctIndex": 1,
+        "explanationId": "Kondisi lampau ('had invested') yang berdampak pada masa kini ('today') memakai 'would + V1' -> 'would be'."
+      }
+    },
+    {
+      "id": "en-g-028",
+      "lang": "en",
+      "order": 28,
+      "title": "Subject-Verb Agreement: Collective, Percentage & 'The Number Of'",
+      "nativeTitle": "The number of (Singular) vs. A number of (Plural)",
+      "tracks": ["toefl-itp", "toeic", "ielts"],
+      "category": "TOEFL ITP & TOEIC Traps",
+      "formula": "The number of + Plural N + Singular V | A number of + Plural N + Plural V | % of + N (ikuti N)",
+      "explanationId": "'The number of' merujuk pada angka/jumlahnya sehingga wajib kata kerja tunggal ('is/has'). Sebaliknya, 'A number of' berarti 'sejumlah/banyak' sehingga memakai kata kerja jamak ('are/have'). Untuk persentase/fraksi ('half of', '40% of'), lihat kata benda setelah 'of'.",
+      "keyTip": "Soal paling legendaris di TOEFL ITP Written Expression dan TOEIC Part 5!",
+      "examples": [
+        {
+          "sentence": "The number of remote job postings has risen steadily since 2021.",
+          "translationId": "Jumlah lowongan kerja jarak jauh telah meningkat stabil sejak 2021."
+        },
+        {
+          "sentence": "A number of senior researchers have questioned the sample size.",
+          "translationId": "Sejumlah peneliti senior telah mempertanyakan ukuran sampel tersebut."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the verb that agrees with the subject:",
+        "sentence": "The number of electric buses operating in the metropolitan corridor ___ doubled in two years.",
+        "choices": ["have", "has", "are", "were"],
+        "correctIndex": 1,
+        "explanationId": "Subjek inti adalah 'The number' (tunggal), sehingga verb yang tepat adalah 'has'."
+      }
+    },
+    {
+      "id": "en-g-029",
+      "lang": "en",
+      "order": 29,
+      "title": "Nominalization for High-Band Academic Writing",
+      "nativeTitle": "Verb/Adj -> Noun Phrase (decide -> decision, expand -> expansion)",
+      "tracks": ["ielts", "toefl-ibt"],
+      "category": "IELTS Band 8 Cohesion",
+      "formula": "Rapid urbanization (Noun Phrase) + Verb + Noun Phrase (bukan klausa lisan bertele-tele)",
+      "explanationId": "Nominalisasi mengubah kata kerja atau kata sifat menjadi frasa kata benda agar kalimat akademik lebih padat, objektif, dan bervariasi secara struktur.",
+      "keyTip": "Gunakan nominalisasi untuk merangkum ide kalimat sebelumnya (mis. 'This rapid expansion has strained...'), yang langsung menaikkan skor Coherence & Lexical Resource di IELTS.",
+      "examples": [
+        {
+          "sentence": "The rapid expansion of short-term rentals has driven up urban housing costs.",
+          "translationId": "Ekspansi cepat sewa jangka pendek telah mendorong kenaikan biaya perumahan perkotaan."
+        },
+        {
+          "sentence": "Strict enforcement of air-quality rules led to a measurable decline in smog.",
+          "translationId": "Penegakan ketat aturan kualitas udara menghasilkan penurunan kabut asap yang terukur."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Which option best completes the nominalized academic subject?",
+        "sentence": "The prolonged ___ of coastal mangroves has heightened flood vulnerability.",
+        "choices": ["degrade", "degrading", "degradation", "degraded"],
+        "correctIndex": 2,
+        "explanationId": "Setelah 'The prolonged ... of', diperlukan bentuk kata benda (nominalization) yaitu 'degradation'."
+      }
+    },
+    {
+      "id": "en-g-030",
+      "lang": "en",
+      "order": 30,
+      "title": "Correlative & Paired Connectors: Neither...Nor / Either...Or",
+      "nativeTitle": "Proximity Rule for Subject-Verb Agreement",
+      "tracks": ["toefl-itp", "toeic", "ielts"],
+      "category": "TOEFL ITP Structure",
+      "formula": "Neither A nor B + V (ikuti subjek terdekat B) | Both A and B + Plural V",
+      "explanationId": "Pada struktur 'neither...nor', 'either...or', dan 'not only...but also', kata kerja mengikuti subjek yang paling dekat dengannya (B). Selain itu, bentuk gramatikal A dan B wajib sejajar (paralel).",
+      "keyTip": "Selalu cek dua hal: pasangan konjungsinya benar (neither + nor, BUKAN neither + or) dan verb mengikuti subjek setelah 'nor/or'.",
+      "examples": [
+        {
+          "sentence": "Neither the regional manager nor the branch supervisors were informed of the schedule change.",
+          "translationId": "Baik manajer regional maupun para pengawas cabang tidak diberi tahu mengenai perubahan jadwal."
+        },
+        {
+          "sentence": "Neither the laboratory technicians nor the lead chemist has signed the release form.",
+          "translationId": "Baik para teknisi laboratorium maupun kepala ahli kimia belum menandatangani formulir rilis."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Select the grammatically correct verb:",
+        "sentence": "Neither the overseas vendors nor the procurement officer ___ approved the revised invoice.",
+        "choices": ["have", "has", "are", "were"],
+        "correctIndex": 1,
+        "explanationId": "Subjek terdekat dari verb adalah 'the procurement officer' (tunggal), sehingga verb harus tunggal ('has')."
+      }
+    },
+    {
+      "id": "en-g-031",
+      "lang": "en",
+      "order": 31,
+      "title": "Pronoun Agreement & Reflexive Pronouns in TOEIC",
+      "nativeTitle": "its vs. their · himself / themselves · one another",
+      "tracks": ["toeic", "toefl-itp"],
+      "category": "TOEIC Part 5 Essentials",
+      "formula": "Singular Company/Department -> it / its / itself | Reflexive when Subject = Object",
+      "explanationId": "Dalam TOEIC Part 5, kata benda institusi tunggal seperti 'the company', 'the committee', dan 'each applicant' dipadankan dengan pronomina tunggal ('its', 'itself'). Kata ganti refleksif ('by itself', 'herself') dipakai bila subjek dan objek adalah orang/benda yang sama atau untuk penekanan.",
+      "keyTip": "Hafalkan pasangan: 'by oneself' (sendirian/tanpa bantuan) dan cek apakah titik-titik berada sebelum noun (possessive adjective: 'its/their') atau menggantikan noun (pronoun: 'theirs').",
+      "examples": [
+        {
+          "sentence": "The logistics firm updated its tracking portal to notify customers automatically.",
+          "translationId": "Perusahaan logistik itu memperbarui portal pelacakannya untuk memberi tahu pelanggan secara otomatis."
+        },
+        {
+          "sentence": "Ms. Takahashi prepared the entire financial forecast by herself.",
+          "translationId": "Ibu Takahashi menyiapkan seluruh proyeksi keuangan itu seorang diri."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the correct pronoun for TOEIC Part 5:",
+        "sentence": "Every department must submit ___ annual equipment request before November 15.",
+        "choices": ["their", "its", "itself", "them"],
+        "correctIndex": 1,
+        "explanationId": "'Every department' dihitung tunggal dalam bahasa Inggris formal TOEIC, dan posisi sebelum noun membutuhkan possessive adjective 'its'."
+      }
+    },
+    {
+      "id": "en-g-032",
+      "lang": "en",
+      "order": 32,
+      "title": "Another vs. Other vs. The Other vs. Others",
+      "nativeTitle": "Singular Indefinite vs. Plural vs. Remaining Item",
+      "tracks": ["toefl-itp", "toeic", "ielts"],
+      "category": "TOEFL ITP Written Expression",
+      "formula": "another + Singular N | other + Plural/Uncountable N | others (pronoun tanpa N) | the other (sisa terakhir)",
+      "explanationId": "Kesalahan memakai 'another' dengan benda jamak atau 'others' sebelum kata benda adalah jebakan sangat umum di TOEFL ITP. 'Other' berfungsi sebagai determiner (diikuti noun), sedangkan 'others' adalah pronoun (berdiri sendiri tanpa noun).",
+      "keyTip": "Trik cepat: 'others' TIDAK PERNAH langsung diikuti kata benda ('others students' SALAH -> 'other students').",
+      "examples": [
+        {
+          "sentence": "Two prototypes passed the thermal test, while the other models required redesign.",
+          "translationId": "Dua prototipe lulus uji termal, sedangkan model lainnya memerlukan perancangan ulang."
+        },
+        {
+          "sentence": "Some commuters prefer rail passes, whereas others rely on ride-sharing apps.",
+          "translationId": "Sebagian komuter memilih kartu kereta, sementara yang lain mengandalkan aplikasi berbagi tumpangan."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the correct form:",
+        "sentence": "Unlike ___ coastal mammals, sea otters rely on dense fur rather than blubber for insulation.",
+        "choices": ["another", "others", "other", "the others"],
+        "correctIndex": 2,
+        "explanationId": "Diikuti kata benda jamak 'coastal mammals', sehingga bentuk determiner yang tepat adalah 'other'."
+      }
+    },
+    {
+      "id": "en-g-033",
+      "lang": "en",
+      "order": 33,
+      "title": "Non-Finite Purpose Clauses: In Order To / So As Not To / So That",
+      "nativeTitle": "so as not to + V1 vs. so that + S + Modal + V1",
+      "tracks": ["toeic", "ielts", "toefl-ibt", "toefl-itp"],
+      "category": "Clause Connectors",
+      "formula": "in order (not) to / so as (not) to + V1  |  so that + S + can/could/will/would + V1",
+      "explanationId": "Untuk menyatakan tujuan, gunakan 'in order to / so as to' bila langsung diikuti kata kerja dasar (V1). Gunakan 'so that' bila diikuti klausa lengkap (subjek + modal + verb), terutama saat subjek tujuan berbeda.",
+      "keyTip": "Untuk bentuk negatif sebelum infinitive, pakai 'in order not to' atau 'so as not to' (BUKAN 'to not' dalam tulisan formal).",
+      "examples": [
+        {
+          "sentence": "The briefing was recorded so that overseas teammates could review the announcements later.",
+          "translationId": "Pengarahan tersebut direkam agar rekan tim di luar negeri dapat meninjau pengumuman nanti."
+        },
+        {
+          "sentence": "Engineers installed redundant sensors so as not to miss minor pressure drops.",
+          "translationId": "Para insinyur memasang sensor cadangan agar tidak melewatkan penurunan tekanan kecil."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the best connector:",
+        "sentence": "The museum dimmed the gallery lights ___ the medieval tapestries would not fade.",
+        "choices": ["in order to", "so that", "so as to", "due to"],
+        "correctIndex": 1,
+        "explanationId": "Setelah titik-titik terdapat klausa lengkap ('the medieval tapestries would not fade'), sehingga harus menggunakan 'so that'."
+      }
+    },
+    {
+      "id": "en-g-034",
+      "lang": "en",
+      "order": 34,
+      "title": "Because vs. Because Of / Due To / Owing To",
+      "nativeTitle": "Clause Connector vs. Prepositional Phrase of Cause",
+      "tracks": ["toeic", "toefl-itp", "ielts"],
+      "category": "TOEIC & TOEFL Core",
+      "formula": "because / since / as + S + V  |  because of / due to / owing to + Noun Phrase / V-ing",
+      "explanationId": "'Because', 'since', dan 'as' adalah konjungsi yang wajib diikuti klausa lengkap (Subjek + Verb). Sebaliknya, 'because of', 'due to', dan 'owing to' adalah frasa preposisi yang hanya diikuti kata benda atau frasa benda.",
+      "keyTip": "Cek cepat di TOEIC Part 5: ada kata kerja utama setelah titik-titik? Pakai 'because/since'. Hanya frasa benda tanpa verb? Pakai 'due to/because of'.",
+      "examples": [
+        {
+          "sentence": "Ferry departures were suspended owing to severe coastal fog.",
+          "translationId": "Keberangkatan kapal feri ditangguhkan akibat kabut pesisir yang tebal."
+        },
+        {
+          "sentence": "Ferry departures were suspended because coastal fog reduced visibility below fifty meters.",
+          "translationId": "Keberangkatan kapal feri ditangguhkan karena kabut pesisir menurunkan jarak pandang di bawah lima puluh meter."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Complete the TOEIC notice:",
+        "sentence": "___ ongoing elevator maintenance, guests on floors 4 to 8 should use the east stairwell.",
+        "choices": ["Because", "Since", "Due to", "Although"],
+        "correctIndex": 2,
+        "explanationId": "'Ongoing elevator maintenance' adalah frasa benda (tanpa verb), sehingga wajib memakai preposisi 'Due to'."
+      }
+    },
+    {
+      "id": "en-g-035",
+      "lang": "en",
+      "order": 35,
+      "title": "Future Perfect & Future Continuous for Deadlines",
+      "nativeTitle": "By next Friday, we will have completed...",
+      "tracks": ["toeic", "ielts", "toefl-ibt"],
+      "category": "Tenses & Timeframes",
+      "formula": "By + Future Time + , S + will have + V3 (tuntas sebelum batas waktu)",
+      "explanationId": "Future Perfect ('will have + V3') menyatakan aksi yang sudah selesai sebelum titik waktu tertentu di masa depan, biasanya ditandai frasa 'by next month', 'by 2030', atau 'by the time + Present Simple'.",
+      "keyTip": "Sangat sering diujikan di TOEIC Part 5/6 (tenggat proyek) dan IELTS Writing Task 1 (grafik proyeksi masa depan, mis. 'By 2040, solar share will have exceeded...').",
+      "examples": [
+        {
+          "sentence": "By the end of this fiscal quarter, the team will have migrated all client records to the new server.",
+          "translationId": "Menjelang akhir kuartal fiskal ini, tim akan telah memigrasikan seluruh catatan klien ke server baru."
+        },
+        {
+          "sentence": "By 2035, renewable sources will have surpassed coal in total electricity generation.",
+          "translationId": "Pada tahun 2035, sumber energi terbarukan akan telah melampaui batu bara dalam total pembangkitan listrik."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the accurate tense:",
+        "sentence": "By the time the trade show opens on Monday, our crew ___ all exhibition booths.",
+        "choices": ["assembles", "will have assembled", "assembled", "has assembled"],
+        "correctIndex": 1,
+        "explanationId": "Penanda 'By the time + Present Simple (opens)' berpasangan dengan Future Perfect 'will have assembled'."
+      }
+    },
+    {
+      "id": "en-g-036",
+      "lang": "en",
+      "order": 36,
+      "title": "Subordinate Time Clauses: No 'Will' After When/Until/Once",
+      "nativeTitle": "Once the contract is signed (NOT will be signed)",
+      "tracks": ["toeic", "toefl-itp", "ielts"],
+      "category": "TOEIC Part 5 Traps",
+      "formula": "When / As soon as / Once / Until / Before + Present Simple (or Present Perfect), S + will + V1",
+      "explanationId": "Dalam klausa keterangan waktu yang merujuk masa depan, bahasa Inggris tidak memakai 'will'. Gunakan Present Simple (atau Present Perfect untuk penekanan selesai) di dalam klausa waktu, sementara 'will' diletakkan di klausa utama.",
+      "keyTip": "Jebakan klasik TOEIC: jika ada 'once / as soon as / until' di awal kalimat, coret semua pilihan yang mengandung 'will'!",
+      "examples": [
+        {
+          "sentence": "As soon as the shipment clears customs, we will send you the tracking link.",
+          "translationId": "Begitu pengiriman lolos bea cukai, kami akan mengirimkan tautan pelacakan kepada Anda."
+        },
+        {
+          "sentence": "Please retain your boarding pass until you have collected your checked luggage.",
+          "translationId": "Mohon simpan kartu naik pesawat Anda hingga Anda selesai mengambil bagasi terdaftar."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Select the grammatically correct option:",
+        "sentence": "Once the safety inspector ___ the facility, production will resume immediately.",
+        "choices": ["will approve", "approves", "would approve", "approving"],
+        "correctIndex": 1,
+        "explanationId": "Setelah konjungsi waktu 'Once' untuk makna masa depan, gunakan Present Simple 'approves', bukan 'will approve'."
+      }
+    },
+    {
+      "id": "en-g-037",
+      "lang": "en",
+      "order": 37,
+      "title": "Participial Adjectives (-ing vs. -ed)",
+      "nativeTitle": "encouraging results vs. encouraged investors",
+      "tracks": ["toeic", "toefl-itp", "ielts"],
+      "category": "Word Form & Modifiers",
+      "formula": "V-ing = penyebab sifat/efek (meng-...) | V-ed = pihak yang merasakan/menerima efek (ter-/di-...)",
+      "explanationId": "Kata sifat berakhiran '-ing' menjelaskan sumber penyebab perasaan atau efek (mis. 'a confusing manual' = manual yang membingungkan), sedangkan '-ed' menjelaskan pihak yang mengalami perasaan itu (mis. 'confused users' = pengguna yang bingung).",
+      "keyTip": "Uji makna aktif-pasif: apakah kata bendanya 'membuat...' (-ing) atau 'merasa/menjadi...' (-ed)?",
+      "examples": [
+        {
+          "sentence": "Initial consumer feedback on the redesigned interface was remarkably encouraging.",
+          "translationId": "Umpan balik konsumen awal terhadap antarmuka yang dirancang ulang sangat menggembirakan."
+        },
+        {
+          "sentence": "Passengers stranded by the snowstorm grew increasingly frustrated with the lack of updates.",
+          "translationId": "Para penumpang yang tertahan badai salju menjadi semakin frustrasi karena minimnya pembaruan."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the accurate participial adjective:",
+        "sentence": "The keynote speaker presented a ___ analysis of global supply-chain shifts.",
+        "choices": ["compelled", "compelling", "compel", "compellingly"],
+        "correctIndex": 1,
+        "explanationId": "Analisis tersebut bersifat 'meyakinkan/memikat' (penyebab efek), sehingga bentuk yang tepat adalah '-ing': 'compelling'."
+      }
+    },
+    {
+      "id": "en-g-038",
+      "lang": "en",
+      "order": 38,
+      "title": "Relative Pronouns: Whose, Whom, Where & Non-Defining 'Which'",
+      "nativeTitle": "Sentence-Modifier ', which...' & Possessive 'whose'",
+      "tracks": ["ielts", "toefl-ibt", "toefl-itp", "toeic"],
+      "category": "Complex Clauses",
+      "formula": "S + V, which + Singular V (merujuk seluruh klausa sebelumnya) | Noun + whose + Noun",
+      "explanationId": "Koma + 'which' di akhir kalimat dapat merujuk pada seluruh klausa sebelumnya dan selalu memakai kata kerja tunggal. Sementara 'whose' menyatakan kepemilikan baik untuk orang maupun benda/perusahaan.",
+      "keyTip": "Dalam klausa non-defining (diapit koma), DILARANG memakai 'that' — selalu gunakan 'which' atau 'who'!",
+      "examples": [
+        {
+          "sentence": "Public libraries extended evening hours, which enabled working adults to attend literacy classes.",
+          "translationId": "Perpustakaan umum memperpanjang jam malam, yang memungkinkan pekerja dewasa mengikuti kelas literasi."
+        },
+        {
+          "sentence": "We partnered with a laboratory whose testing protocols meet ISO standards.",
+          "translationId": "Kami bermitra dengan laboratorium yang protokol pengujiannya memenuhi standar ISO."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Select the correct relative pronoun:",
+        "sentence": "The seminar featured three startups ___ renewable batteries can recharge in ten minutes.",
+        "choices": ["which", "whom", "whose", "where"],
+        "correctIndex": 2,
+        "explanationId": "Hubungan kepemilikan ('baterai milik startup tersebut') memerlukan possessive relative pronoun 'whose'."
+      }
+    },
+    {
+      "id": "en-g-039",
+      "lang": "en",
+      "order": 39,
+      "title": "Comparison & Contrast Discourse Markers (IELTS & iBT)",
+      "nativeTitle": "Whereas / While / By contrast / Conversely",
+      "tracks": ["ielts", "toefl-ibt"],
+      "category": "Cohesion & Discourse",
+      "formula": "Clause A, whereas/while Clause B  |  Sentence A. Conversely / By contrast, Sentence B.",
+      "explanationId": "'Whereas' dan 'while' menggabungkan dua klausa kontras dalam satu kalimat, sedangkan 'By contrast', 'In contrast', dan 'Conversely' adalah adverbia transisi yang membuka kalimat baru setelah titik.",
+      "keyTip": "Kesalahan paling sering di IELTS Writing: memakai 'However' atau 'By contrast' hanya dengan koma untuk menyambung dua kalimat (comma splice). Gunakan titik atau titik koma sebelum 'By contrast,'!",
+      "examples": [
+        {
+          "sentence": "Wind generation doubled in northern provinces, whereas hydropower remained the primary source in the south.",
+          "translationId": "Pembangkitan angin berlipat ganda di provinsi utara, sedangkan tenaga air tetap menjadi sumber utama di selatan."
+        },
+        {
+          "sentence": "Print newspaper circulation fell sharply. Conversely, digital subscriptions rose by 42 percent.",
+          "translationId": "Sirkulasi surat kabar cetak turun tajam. Sebaliknya, langganan digital naik sebesar 42 persen."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the punctuationally and grammatically correct option:",
+        "sentence": "Solar panel costs declined steeply over the decade___ traditional coal plants grew more expensive to maintain.",
+        "choices": [", whereas", ", however,", ", conversely", "despite"],
+        "correctIndex": 0,
+        "explanationId": "Hanya konjungsi subordinatif 'whereas' yang sah menyambung dua klausa langsung dengan satu koma."
+      }
+    },
+    {
+      "id": "en-g-040",
+      "lang": "en",
+      "order": 40,
+      "title": "Inversion After 'Only' Expressions & 'Little'",
+      "nativeTitle": "Only after / Only by / Not until + Clause + Aux + S + V",
+      "tracks": ["toefl-itp", "toefl-ibt", "ielts"],
+      "category": "Advanced Inversion",
+      "formula": "Only after / Not until [Time Clause/Phrase] + Aux + S + V (inversi di klausa UTAMA)",
+      "explanationId": "Bila kalimat dibuka dengan 'Only after', 'Only when', 'Only by', atau 'Not until', inversi (Aux + S + V) TIDAK terjadi di klausa keterangan pertama, melainkan di KLAUSA UTAMA tepat setelah koma.",
+      "keyTip": "Jebakan tingkat tinggi TOEFL ITP & IELTS Band 8: 'Not until the data was audited DID the board realize...' (inversi di 'did the board realize').",
+      "examples": [
+        {
+          "sentence": "Not until the soil samples were analyzed did scientists discover the trace mercury.",
+          "translationId": "Baru setelah sampel tanah dianalisis para ilmuwan menemukan jejak merkuri tersebut."
+        },
+        {
+          "sentence": "Only by modernizing regional grids can nations integrate large-scale wind power reliably.",
+          "translationId": "Hanya dengan memodernisasi jaringan regional negara-negara dapat mengintegrasikan tenaga angin skala besar secara andal."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Complete the inverted main clause:",
+        "sentence": "Only after the museum digitized its archives ___ accessible to international scholars.",
+        "choices": ["the manuscripts became", "did the manuscripts become", "became the manuscripts", "have the manuscripts"],
+        "correctIndex": 1,
+        "explanationId": "Setelah klausa 'Only after...', klausa utama wajib diinversi: auxiliary 'did' + subjek + verb dasar ('become')."
+      }
+    },
+    {
+      "id": "en-g-041",
+      "lang": "en",
+      "order": 41,
+      "title": "Concession with 'No Matter' & '-ever' Clauses",
+      "nativeTitle": "No matter how / However + Adj/Adv + S + V",
+      "tracks": ["toefl-itp", "ielts", "toeic"],
+      "category": "Complex Clauses",
+      "formula": "However / No matter how + Adj/Adv + S + V, Main Clause",
+      "explanationId": "'However + adjective/adverb' di awal kalimat bermakna 'betapapun ...-nya' (sinonim 'no matter how'). Ingat bahwa kata sifat atau keterangan wajib langsung mengikuti 'however', bukan setelah verb.",
+      "keyTip": "Contoh tepat: 'However complex the software may seem...' (BUKAN 'However the software may seem complex').",
+      "examples": [
+        {
+          "sentence": "However ambitious a climate pledge may sound, it fails without measurable enforcement.",
+          "translationId": "Betapapun ambisiusnya suatu janji iklim terdengar, janji itu gagal tanpa penegakan yang terukur."
+        },
+        {
+          "sentence": "No matter how urgent the request is, all wire transfers require dual authorization.",
+          "translationId": "Betapapun mendesaknya permintaan tersebut, semua transfer bank memerlukan otorisasi ganda."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the accurate concessive clause:",
+        "sentence": "___ the initial startup costs may be, geothermal heating saves money over twenty years.",
+        "choices": ["However high", "How high", "Whatever high", "High however"],
+        "correctIndex": 0,
+        "explanationId": "Pola konsesif sebelum kata sifat 'high' adalah 'However + Adj + S + V'."
+      }
+    },
+    {
+      "id": "en-g-042",
+      "lang": "en",
+      "order": 42,
+      "title": "Absolute Phrases (Participial Nominative Absolutes)",
+      "nativeTitle": "With temperatures rising / All factors considered, S + V",
+      "tracks": ["toefl-itp", "toefl-ibt", "ielts"],
+      "category": "Advanced Academic Syntax",
+      "formula": "(With +) Noun + V-ing / V3 / Adj Phrase, S + V (dua subjek berbeda dalam satu kalimat)",
+      "explanationId": "Frasa absolut memungkinkan kita menambahkan latar belakang keadaan dengan subjek yang BERBEDA dari subjek klausa utama tanpa perlu kata sambung tambahan.",
+      "keyTip": "Ciri khas TOEFL ITP Structure: tidak ada konjungsi dan tidak ada finite verb di bagian pertama — hanya Noun + Participle.",
+      "examples": [
+        {
+          "sentence": "With urban populations expanding rapidly, municipal water systems face unprecedented strain.",
+          "translationId": "Dengan populasi perkotaan yang berkembang pesat, sistem air kota menghadapi tekanan yang belum pernah terjadi sebelumnya."
+        },
+        {
+          "sentence": "All technical inspections completed, the new terminal opened to international flights.",
+          "translationId": "Setelah seluruh inspeksi teknis selesai, terminal baru dibuka untuk penerbangan internasional."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Complete the absolute phrase:",
+        "sentence": "With fuel prices ___ sharply this quarter, regional airlines adjusted their cargo surcharges.",
+        "choices": ["rise", "risen", "rising", "to rose"],
+        "correctIndex": 2,
+        "explanationId": "Makna aktif dalam frasa absolut 'With + Noun + Participle' menggunakan present participle 'rising'."
+      }
+    },
+    {
+      "id": "en-g-043",
+      "lang": "en",
+      "order": 43,
+      "title": "Make vs. Do & High-Frequency Verb-Preposition Collocations",
+      "nativeTitle": "account for · attribute X to Y · result in vs. result from",
+      "tracks": ["ielts", "toefl-ibt", "toeic", "toefl-itp"],
+      "category": "Academic Collocations",
+      "formula": "result IN (akibat) vs. result FROM (sebab) | attribute [Effect] TO [Cause] | account FOR (%)",
+      "explanationId": "Preposisi setelah kata kerja akademik mengubah arah sebab-akibat secara total: 'A results in B' berarti A menyebabkan B, sedangkan 'B results from A' berarti B disebabkan oleh A. 'Account for' wajib untuk melaporkan persentase grafik IELTS.",
+      "keyTip": "Hafalkan: 'consist of' (BUKAN 'is consisted of'), 'comprise' (tanpa 'of' dalam bentuk aktif), dan 'contribute to + V-ing/Noun'.",
+      "examples": [
+        {
+          "sentence": "Manufacturing accounted for 34 percent of total export earnings in 2023.",
+          "translationId": "Manufaktur menyumbang 34 persen dari total pendapatan ekspor pada tahun 2023."
+        },
+        {
+          "sentence": "Geologists attribute the coastal subsidence to excessive groundwater extraction.",
+          "translationId": "Para ahli geologi mengaitkan penurunan tanah pesisir dengan pengambilan air tanah yang berlebihan."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Select the accurate verb-preposition pair:",
+        "sentence": "The prolonged port congestion resulted ___ widespread delays across electronics retailers.",
+        "choices": ["from", "in", "by", "of"],
+        "correctIndex": 1,
+        "explanationId": "Karena 'widespread delays' adalah AKIBAT dari kemacetan pelabuhan, gunakan 'resulted in'."
+      }
+    },
+    {
+      "id": "en-g-044",
+      "lang": "en",
+      "order": 44,
+      "title": "Reported Speech & Backshifting in Academic Summaries",
+      "nativeTitle": "The lecturer contends that... / The director confirmed that...",
+      "tracks": ["toefl-ibt", "toeic", "ielts"],
+      "category": "Reporting & Summaries",
+      "formula": "Present reporting verb (argues/maintains) -> keep tense | Past reporting verb (stated) -> backshift tense",
+      "explanationId": "Dalam ringkasan kuliah TOEFL iBT, gunakan reporting verb Present Simple ('points out', 'contends', 'challenges') agar gagasan kuliah terasa hidup dan tidak perlu mengubah tense. Dalam berita/memo TOEIC dengan verb lampau ('announced'), lakukan backshifting (will -> would, has -> had).",
+      "keyTip": "Hindari kalimat tanya langsung di dalam reported speech: pakai urutan pernyataan ('asked where the lab WAS', BUKAN 'where was the lab').",
+      "examples": [
+        {
+          "sentence": "The professor contends that early trade routes spread mathematical concepts faster than previously thought.",
+          "translationId": "Profesor berpendapat bahwa jalur perdagangan awal menyebarkan konsep matematika lebih cepat dari perkiraan sebelumnya."
+        },
+        {
+          "sentence": "The operations director confirmed that the warehouse upgrade would conclude by Friday.",
+          "translationId": "Direktur operasional mengonfirmasi bahwa pembaruan gudang akan selesai pada hari Jumat."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the accurate indirect question:",
+        "sentence": "Could you let us know when ___ to arrive at the regional depot?",
+        "choices": ["is the shipment expected", "the shipment is expected", "does the shipment expect", "was expecting the shipment"],
+        "correctIndex": 1,
+        "explanationId": "Dalam embedded/indirect question ('let us know when...'), susunan wajib kembali ke Subjek + Verb ('the shipment is expected')."
+      }
+    },
+    {
+      "id": "en-g-045",
+      "lang": "en",
+      "order": 45,
+      "title": "Articles (A / An / The / Zero Article) in Scientific & General Nouns",
+      "nativeTitle": "Uncountable & Plural Generalizations Take Zero Article",
+      "tracks": ["ielts", "toefl-itp", "toefl-ibt"],
+      "category": "Accuracy & Proofreading",
+      "formula": "General concept/plural -> Ø (Education matters) | Specific/unique -> The (The education provided here)",
+      "explanationId": "Kata benda tak terhitung dan jamak yang bermakna umum TIDAK memakai 'the' (mis. 'Research shows', 'Renewable energy is vital'). Pakai 'the' hanya bila merujuk hal spesifik yang sudah didefinisikan oleh frasa setelahnya atau unik.",
+      "keyTip": "Penyebab umum nilai Grammar tertahan di Band 6 IELTS adalah kelebihan memakai 'the' sebelum konsep abstrak umum seperti 'the society' atau 'the technology'.",
+      "examples": [
+        {
+          "sentence": "Automation is reshaping supply chains, though the automation deployed in healthcare requires strict human oversight.",
+          "translationId": "Otomatisasi sedang mengubah rantai pasok, meski otomatisasi yang diterapkan di layanan kesehatan membutuhkan pengawasan ketat manusia."
+        },
+        {
+          "sentence": "Information gathered by deep-sea buoys helps meteorologists refine storm tracks.",
+          "translationId": "Informasi yang dikumpulkan pelampung laut dalam membantu ahli meteorologi menyempurnakan jalur badai."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Select the most natural academic sentence:",
+        "sentence": "___ plays a decisive role in reducing long-term urban air pollution.",
+        "choices": ["A public transportation", "Public transportation", "The public transportations", "Many public transportation"],
+        "correctIndex": 1,
+        "explanationId": "'Public transportation' adalah konsep umum tak terhitung (uncountable), sehingga tidak memerlukan artikel ('zero article')."
+      }
+    },
+    {
+      "id": "en-g-046",
+      "lang": "en",
+      "order": 46,
+      "title": "Quantifiers & Expressions of Proportion (IELTS Task 1)",
+      "nativeTitle": "Three times as much as / Nearly a third of / Twice as many",
+      "tracks": ["ielts", "toefl-itp", "toeic"],
+      "category": "Data & Comparisons",
+      "formula": "twice / three times + as much (uncountable) / as many (countable) + N + as",
+      "explanationId": "Untuk membandingkan rasio angka secara akurat di IELTS Task 1 dan TOEFL, gunakan 'as much ... as' untuk benda tak terhitung (energy, water, money) dan 'as many ... as' untuk benda dapat dihitung (households, students, units).",
+      "keyTip": "Hati-hati jebakan: gunakan 'twice as high as', BUKAN 'twice higher than' dalam standar tata bahasa TOEFL ITP!",
+      "examples": [
+        {
+          "sentence": "In 2024, households consumed nearly twice as much solar electricity as they did in 2018.",
+          "translationId": "Pada tahun 2024, rumah tangga mengonsumsi hampir dua kali lipat listrik surya dibanding tahun 2018."
+        },
+        {
+          "sentence": "The western campus enrolled three times as many engineering majors as the northern annex.",
+          "translationId": "Kampus barat menerima tiga kali lipat jumlah mahasiswa teknik dibanding kampus tambahan utara."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Choose the accurate TOEFL/IELTS multiplier comparison:",
+        "sentence": "The upgraded battery stores ___ energy as the previous generation model.",
+        "choices": ["twice as much", "twice as many", "two times more much", "as twice much"],
+        "correctIndex": 0,
+        "explanationId": "'Energy' bersifat uncountable, sehingga pola kelipatan baku adalah 'twice as much + uncountable noun + as'."
+      }
+    },
+    {
+      "id": "en-g-047",
+      "lang": "en",
+      "order": 47,
+      "title": "Phrasal Verbs & Separable Objects in TOEIC",
+      "nativeTitle": "carry out · call off · put off · look into · turn down",
+      "tracks": ["toeic", "toefl-itp"],
+      "category": "TOEIC Workplace Grammar",
+      "formula": "Pronoun object WAJIB di tengah separable phrasal verb: 'put it off' (BUKAN 'put off it')",
+      "explanationId": "Phrasal verb bisnis seperti 'carry out' (melaksanakan), 'call off' (membatalkan), 'put off' (menunda), 'turn down' (menolak), dan 'look into' (menyelidiki) sangat sering muncul di TOEIC Listening & Reading.",
+      "keyTip": "Jika objeknya berupa pronomina ('it/them'), selalu selipkan di tengah untuk phrasal verb yang dapat dipisah: 'call it off', 'turn them down'.",
+      "examples": [
+        {
+          "sentence": "The quality team will look into the packaging complaint before dispatching the next batch.",
+          "translationId": "Tim mutu akan menyelidiki keluhan pengemasan sebelum mengirimkan gelombang berikutnya."
+        },
+        {
+          "sentence": "Because the keynote speaker fell ill, organizers had to put the symposium off until October.",
+          "translationId": "Karena pembicara utama jatuh sakit, penyelenggara terpaksa menunda simposium hingga Oktober."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Which phrasal verb means 'conduct / execute' in a business context?",
+        "choices": ["carry out", "call off", "turn down", "run out of"],
+        "correctIndex": 0,
+        "explanationId": "'Carry out' berarti melaksanakan (survei, inspeksi, penelitian); 'call off' = membatalkan, 'turn down' = menolak."
+      }
+    },
+    {
+      "id": "en-g-048",
+      "lang": "en",
+      "order": 48,
+      "title": "Passive Voice with Modals & Continuous Aspect",
+      "nativeTitle": "is being renovated · must be submitted · has been approved",
+      "tracks": ["toeic", "ielts", "toefl-itp"],
+      "category": "Passive Structures",
+      "formula": "Modal + be + V3 | is/are + being + V3 | has/have + been + V3",
+      "explanationId": "Kalimat pasif sangat dominan dalam instruksi kantor TOEIC ('must be submitted'), deskripsi proses IELTS Task 1 ('the beans are roasted and ground'), serta laporan ilmiah TOEFL.",
+      "keyTip": "Jangan pernah lupa 'be/being/been' sebelum V3! 'The form must submitted' SALAH -> 'The form must be submitted'.",
+      "examples": [
+        {
+          "sentence": "All expense receipts must be uploaded to the portal within five business days.",
+          "translationId": "Semua tanda terima pengeluaran wajib diunggah ke portal dalam lima hari kerja."
+        },
+        {
+          "sentence": "The main auditorium is currently being renovated to improve acoustic clarity.",
+          "translationId": "Auditorium utama saat ini sedang direnovasi untuk meningkatkan kejernihan akustik."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Complete the TOEIC announcement:",
+        "sentence": "Safety helmets ___ at all times while inside the assembly floor.",
+        "choices": ["must wear", "must be worn", "must wearing", "have worn"],
+        "correctIndex": 1,
+        "explanationId": "Subjek 'Safety helmets' dikenai tindakan (dipakai), sehingga memerlukan modal pasif 'must be worn'."
+      }
+    },
+    {
+      "id": "en-g-049",
+      "lang": "en",
+      "order": 49,
+      "title": "Adverb Placement & Degree Modifiers (TOEIC Part 5)",
+      "nativeTitle": "Verb + Adv · Adv + Adj · Adv + V3",
+      "tracks": ["toeic", "toefl-itp"],
+      "category": "Word Form Selection",
+      "formula": "be + Adv + Adj (remarkably efficient) | have + Adv + V3 (has significantly reduced)",
+      "explanationId": "Soal Word Family TOEIC Part 5 sering menempatkan celah di antara auxiliary dan kata kerja utama ('has ___ improved') atau tepat sebelum kata sifat ('a ___ competitive market'). Posisi tersebut selalu diisi Adverb (-ly).",
+      "keyTip": "Hati-hati kata berakhiran '-ly' yang sebenarnya Adjective (bukan Adverb): 'timely', 'costly', 'friendly', 'orderly'!",
+      "examples": [
+        {
+          "sentence": "The revised routing algorithm has substantially lowered overnight fuel consumption.",
+          "translationId": "Algoritma perutean yang diperbarui telah menurunkan konsumsi bahan bakar semalam secara substansial."
+        },
+        {
+          "sentence": "Customers appreciated the support desk's timely response during the outage.",
+          "translationId": "Pelanggan menghargai respons tepat waktu dari meja bantuan selama gangguan berlangsung."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Select the correct word form:",
+        "sentence": "The regional warehouse is ___ located near two major freight highways.",
+        "choices": ["strategy", "strategic", "strategically", "strategize"],
+        "correctIndex": 2,
+        "explanationId": "Untuk memodifikasi participle adjective 'located', diperlukan bentuk adverb 'strategically'."
+      }
+    },
+    {
+      "id": "en-g-050",
+      "lang": "en",
+      "order": 50,
+      "title": "Synthesizing & Contrasting Sources (TOEFL iBT Integrated)",
+      "nativeTitle": "While the reading posits..., the lecturer counters by noting...",
+      "tracks": ["toefl-ibt", "ielts"],
+      "category": "TOEFL iBT Synthesis",
+      "formula": "While/Whereas [Reading claim], the professor casts doubt on / challenges this by explaining that...",
+      "explanationId": "Pada TOEFL iBT Integrated Writing dan Speaking Task 3/4, kejelasan atribusi sumber menentukan skor tinggi. Selalu tandai mana gagasan bacaan ('the passage asserts') dan mana sanggahan atau ilustrasi dosen ('the lecturer counters').",
+      "keyTip": "Variasikan kata kerja atribusi: 'posits', 'maintains', 'casts doubt on', 'illustrates', 'contradicts' — hindari mengulang 'says' terus-menerus.",
+      "examples": [
+        {
+          "sentence": "While the reading claims that vertical farms require minimal labor, the lecturer counters that specialized technicians are costly to hire.",
+          "translationId": "Sementara bacaan mengklaim bahwa pertanian vertikal membutuhkan sedikit tenaga kerja, dosen membantah bahwa teknisi spesialis mahal untuk direkrut."
+        },
+        {
+          "sentence": "The professor illustrates the concept of biomimicry by describing how kingfisher beaks inspired quieter high-speed trains.",
+          "translationId": "Profesor mengilustrasikan konsep biomimikri dengan menjelaskan bagaimana paruh burung cekakak menginspirasi kereta cepat yang lebih senyap."
+        }
+      ],
+      "quiz": {
+        "questionType": "mcq",
+        "prompt": "Which verb best introduces a lecturer's opposing evidence in TOEFL iBT Integrated Writing?",
+        "choices": ["counters", "fabricates", "postpones", "delegates"],
+        "correctIndex": 0,
+        "explanationId": "'Counters' (membantah balik) secara presisi menandai argumen dosen yang menentang klaim bacaan."
+      }
+    }
+  ]
+}
