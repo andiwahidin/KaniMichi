@@ -1,0 +1,246 @@
+{
+  "pack": "pack1",
+  "items": [
+    {
+      "id": "ko-l-001",
+      "lang": "ko",
+      "order": 1,
+      "title": "카페에서 주문하기 (Memesan di Kafe)",
+      "tracks": ["topik-1"],
+      "formatLabel": "TOPIK I 듣기 · Dialog Pendek (No. 1–10)",
+      "introText": "다음을 듣고 알맞은 대답을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "직원",
+          "role": "female",
+          "text": "어서 오세요. 무엇을 드릴까요?",
+          "translationId": "Selamat datang. Mau pesan apa?"
+        },
+        {
+          "speaker": "손님",
+          "role": "male",
+          "text": "따뜻한 아메리카노 한 잔하고 치즈 케이크 하나 주세요.",
+          "translationId": "Tolong satu gelas Americano hangat dan satu cheesecake."
+        },
+        {
+          "speaker": "직원",
+          "role": "female",
+          "text": "네, 여기서 드시고 가세요, 아니면 포장해 드릴까요?",
+          "translationId": "Baik, diminum di sini atau dibungkus bawa pulang?"
+        },
+        {
+          "speaker": "손님",
+          "role": "male",
+          "text": "시간이 없어서 가지고 갈게요.",
+          "translationId": "Karena tidak ada waktu, saya bawa pulang saja."
+        }
+      ],
+      "questionPrompt": "남자는 어디에서 커피를 마시겠습니까?",
+      "choices": [
+        "포장해서 가지고 나갈 것이다.",
+        "카페 창가 자리에 앉아서 마실 것이다.",
+        "치즈 케이크만 취소할 것이다.",
+        "차가운 커피로 바꿀 것이다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Pria berkata «시간이 없어서 가지고 갈게요» (karena tidak ada waktu, saya bawa pulang = 포장)."
+    },
+    {
+      "id": "ko-l-002",
+      "lang": "ko",
+      "order": 2,
+      "title": "약속 시간 변경 (Mengubah Jam Pertemuan)",
+      "tracks": ["topik-1"],
+      "formatLabel": "TOPIK I 듣기 · Pemahaman Detail (No. 11–20)",
+      "introText": "대화를 잘 듣고 질문에 알맞은 것을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "수진",
+          "role": "female",
+          "text": "민호 씨, 내일 두 시에 시청역 앞에서 만나기로 했지요?",
+          "translationId": "Minho, besok kita janji bertemu jam dua di depan Stasiun Balai Kota, kan?"
+        },
+        {
+          "speaker": "민호",
+          "role": "male",
+          "text": "죄송해요, 수진 씨. 내일 갑자기 회사 회의가 생겨서 두 시는 좀 어려울 것 같아요.",
+          "translationId": "Maaf, Sujin. Besok mendadak ada rapat kantor jadi jam dua sepertinya sulit."
+        },
+        {
+          "speaker": "수진",
+          "role": "female",
+          "text": "그래요? 그럼 몇 시가 괜찮아요?",
+          "translationId": "Begitu ya? Kalau begitu jam berapa yang bisa?"
+        },
+        {
+          "speaker": "민호",
+          "role": "male",
+          "text": "회의가 세 시 반에 끝나니까 네 시에 만나면 어떨까요?",
+          "translationId": "Karena rapat selesai jam 3.30, bagaimana kalau kita bertemu jam 4?"
+        },
+        {
+          "speaker": "수진",
+          "role": "female",
+          "text": "좋아요, 그럼 내일 네 시에 같은 장소에서 봐요.",
+          "translationId": "Baiklah, kalau begitu besok jam 4 kita bertemu di tempat yang sama."
+        }
+      ],
+      "questionPrompt": "두 사람은 내일 몇 시에 만나기로 했습니까?",
+      "choices": ["네 시", "두 시", "세 시 반", "다섯 시"],
+      "correctIndex": 0,
+      "explanationId": "Rapat selesai pukul 3.30, lalu keduanya sepakat bertemu pukul 4 (네 시) di tempat yang sama."
+    },
+    {
+      "id": "ko-l-003",
+      "lang": "ko",
+      "order": 3,
+      "title": "우체국에서 소포 보내기 (Mengirim Paket di Kantor Pos)",
+      "tracks": ["topik-1"],
+      "formatLabel": "TOPIK I 듣기 · Lokasi & Tindakan (No. 15–25)",
+      "introText": "대화를 듣고 남자가 이어서 할 행동으로 알맞은 것을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "저기요, 이 상자를 인도네시아로 보내고 싶은데요. 얼마나 걸릴까요?",
+          "translationId": "Permisi, saya ingin mengirim kotak ini ke Indonesia. Kira-kira berapa lama?"
+        },
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "항공 우편으로 보내시면 보통 일주일 정도 걸립니다. 안에 깨지기 쉬운 물건이 있나요?",
+          "translationId": "Kalau dikirim lewat pos udara biasanya sekitar satu minggu. Apakah di dalamnya ada barang mudah pecah?"
+        },
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "아니요, 한국 과자하고 옷만 들어 있어요.",
+          "translationId": "Tidak, hanya ada camilan Korea dan pakaian."
+        },
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "알겠습니다. 그럼 먼저 저쪽 책상에서 받는 분 주소와 전화번호를 적어 오세요.",
+          "translationId": "Baik. Kalau begitu, silakan tulis dulu alamat dan nomor telepon penerima di meja sebelah sana."
+        }
+      ],
+      "questionPrompt": "남자가 이어서 할 행동으로 알맞은 것은 무엇입니까?",
+      "choices": [
+        "받는 사람의 주소와 전화번호를 적는다.",
+        "상자 안에 깨지는 물건을 다시 포장한다.",
+        "한국 과자를 사러 마트에 간다.",
+        "일주일 뒤에 다시 우체국에 온다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Petugas meminta pria menulis alamat dan nomor telepon penerima di meja sebelah sana (받는 분 주소와 전화번호를 적어 오세요)."
+    },
+    {
+      "id": "ko-l-004",
+      "lang": "ko",
+      "order": 4,
+      "title": "지하철 분실물 안내 방송 (Pengumuman Barang Hilang di Subway)",
+      "tracks": ["topik-2"],
+      "formatLabel": "TOPIK II 듣기 · Pengumuman Publik (No. 9–16)",
+      "introText": "다음을 듣고 내용과 일치하는 것을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "안내원",
+          "role": "narrator",
+          "text": "승객 여러분께 안내 말씀 드립니다. 조금 전 2호선 강남역에서 신촌 방면으로 향하는 열차 안에 검은색 노트북 가방을 두고 내리신 승객이 계십니다.",
+          "translationId": "Pengumuman bagi para penumpang. Baru saja ada penumpang yang tertinggal tas laptop berwarna hitam di dalam kereta Jalur 2 dari Stasiun Gangnam menuju Sinchon."
+        },
+        {
+          "speaker": "안내원",
+          "role": "narrator",
+          "text": "현재 해당 가방은 역무실에서 안전하게 보관 중이오니, 주인께서는 신분증을 지참하셔서 시청역 유실물 센터를 방문해 주시기 바랍니다.",
+          "translationId": "Saat ini tas tersebut disimpan dengan aman di kantor stasiun, jadi pemilik harap membawa kartu identitas dan mengunjungi Pusat Barang Hilang di Stasiun Balai Kota."
+        }
+      ],
+      "questionPrompt": "안내 방송의 내용과 같은 것은 무엇입니까?",
+      "choices": [
+        "가방을 찾으려면 신분증을 가지고 시청역 유실물 센터로 가야 한다.",
+        "가방은 아직 열차 안에 그대로 놓여 있다.",
+        "분실된 물건은 흰색 우산과 지갑이다.",
+        "강남역에서만 가방을 돌려받을 수 있다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Pengumuman meminta pemilik membawa KTP/ID (신분증을 지참하셔서) ke Pusat Barang Hilang Stasiun Balai Kota (시청역 유실물 센터)."
+    },
+    {
+      "id": "ko-l-005",
+      "lang": "ko",
+      "order": 5,
+      "title": "기업의 주 4일제 도입 논의 (Diskusi 4 Hari Kerja)",
+      "tracks": ["topik-2"],
+      "formatLabel": "TOPIK II 듣기 · Gagasan Utama Pembicara (No. 21–30)",
+      "introText": "대화를 듣고 남자의 중심 생각으로 알맞은 것을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "요즘 일부 IT 기업에서 주 4일제를 시범 도입했다고 하는데, 팀장님은 어떻게 생각하세요?",
+          "translationId": "Akhir-akhir ini beberapa perusahaan IT menguji coba sistem 4 hari kerja seminggu, bagaimana pendapat Ketua Tim?"
+        },
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "직원들의 피로를 줄여 준다는 점은 좋지만, 업무량이 그대로인 상태에서 근무일만 줄이면 오히려 남은 나흘 동안 야근이 늘어날 우려가 큽니다.",
+          "translationId": "Sisi baiknya memang mengurangi kelelahan karyawan, tetapi jika hari kerja dikurangi sementara beban kerja tetap sama, ada kekhawatiran besar lembur justru meningkat selama empat hari tersisa."
+        },
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "그렇다면 생산성을 높이는 준비가 먼저 필요하겠네요.",
+          "translationId": "Kalau begitu diperlukan persiapan peningkatan produktivitas terlebih dahulu ya."
+        },
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "맞습니다. 불필요한 회의를 줄이고 업무 효율화 체계를 갖춘 뒤에 단계적으로 검토하는 것이 바람직하다고 봅니다.",
+          "translationId": "Benar. Menurut saya lebih ideal jika mengurangi rapat yang tidak perlu dan membangun sistem efisiensi kerja dulu, baru mempertimbangkannya secara bertahap."
+        }
+      ],
+      "questionPrompt": "남자의 중심 생각으로 가장 알맞은 것은 무엇입니까?",
+      "choices": [
+        "업무 효율화 체계를 먼저 갖춘 뒤 주 4일제를 단계적으로 검토해야 한다.",
+        "모든 기업이 내년부터 즉시 주 4일제를 의무 도입해야 한다.",
+        "주 4일제를 도입하면 직원들의 피로도가 더 커지므로 절대 반대한다.",
+        "야근을 늘리더라도 회의 시간을 두 배로 늘려야 한다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Pria menegaskan efisiensi kerja harus dibangun dulu sebelum mengkaji 4 hari kerja secara bertahap (업무 효율화 체계를 갖춘 뒤에 단계적으로 검토)."
+    },
+    {
+      "id": "ko-l-006",
+      "lang": "ko",
+      "order": 6,
+      "title": "도시 열섬 현상과 옥상 정원 (Pulau Panas Kota & Taman Atap)",
+      "tracks": ["topik-2"],
+      "formatLabel": "TOPIK II 듣기 · Kuliah / Monolog Akademik (No. 33–40)",
+      "introText": "다음 강연을 듣고 질문에 알맞은 것을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "교수",
+          "role": "narrator",
+          "text": "여름철 도심의 기온이 주변 교외 지역보다 유독 높게 나타나는 현상을 '도시 열섬 현상'이라고 합니다. 아스팔트 도로와 콘크리트 건물이 낮 동안 태양열을 흡수했다가 밤에도 식지 않고 열기를 내뿜기 때문입니다.",
+          "translationId": "Fenomena suhu pusat kota di musim panas yang jauh lebih tinggi dibanding pinggiran kota disebut 'fenomena pulau panas perkotaan'. Hal ini karena jalan aspal dan gedung beton menyerap panas matahari di siang hari lalu terus memancarkannya di malam hari."
+        },
+        {
+          "speaker": "교수",
+          "role": "narrator",
+          "text": "이를 완화하는 효과적인 대안 중 하나가 건물 옥상에 식물을 심는 '옥상 정원'입니다. 식물의 증산 작용이 주변 온도를 2~3도 낮춰 줄 뿐만 아니라, 건물 냉방 에너지 소비도 크게 줄여 줍니다.",
+          "translationId": "Salah satu solusi efektif untuk meredakannya adalah 'taman atap' dengan menanam tumbuhan di atap gedung. Transpirasi tumbuhan tidak hanya menurunkan suhu sekitar 2–3 derajat, tetapi juga secara signifikan menekan konsumsi energi pendingin ruangan."
+        }
+      ],
+      "questionPrompt": "강연에서 언급한 '옥상 정원'의 효과로 알맞은 것은 무엇입니까?",
+      "choices": [
+        "도심 온도를 낮추고 건물 냉방 에너지 소비를 줄여 준다.",
+        "콘크리트 건물의 태양열 흡수를 두 배로 높인다.",
+        "교외 지역의 기온을 도심보다 높게 만든다.",
+        "아스팔트 도로를 넓히는 비용을 절감한다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Dosen menyebutkan dua efek utama taman atap: menurunkan suhu 2–3°C (주변 온도를 낮춰 줄 뿐만 아니라) dan menghemat energi pendingin (냉방 에너지 소비도 크게 줄여 줍니다)."
+    }
+  ]
+}

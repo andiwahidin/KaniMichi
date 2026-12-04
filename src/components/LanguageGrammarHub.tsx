@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getLangGrammarLoader } from '../data/langPackLoader';
-import type { LangGrammarItem } from '../types/language';
+import type { LangGrammarItem, NonJaLanguageId } from '../types/language';
 import { formatArabicDisplay } from '../utils/arabic';
 import { speakText, stopSpeech } from '../utils/audio';
 import { SRS_STAGE_NAMES, formatRelativeTime } from '../utils/srs';
@@ -21,7 +21,7 @@ import { AiExplainButton } from './AiExplainButton';
 type GrammarMode = 'browse' | 'review' | 'quiz';
 
 interface LanguageGrammarHubProps {
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
 }
 
 export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) => {
@@ -54,14 +54,19 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
   const [done, setDone] = useState(false);
 
   const isAr = lang === 'ar';
+  const isKo = lang === 'ko';
   const showHarakat = state.settings.arabicShowHarakat !== false;
   const enAccent = state.settings.englishAccent ?? 'en-US';
-  const ttsLocale = isAr ? 'ar-SA' : enAccent;
+  const ttsLocale = isAr ? 'ar-SA' : isKo ? 'ko-KR' : enAccent;
   const accentBtnClass = isAr
     ? 'bg-[#059669] hover:bg-[#047857] text-white'
+    : isKo
+    ? 'bg-[#4F46E5] hover:bg-[#4338CA] text-white'
     : 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white';
   const accentTextClass = isAr
     ? 'text-[#059669] dark:text-emerald-400'
+    : isKo
+    ? 'text-[#4F46E5] dark:text-indigo-400'
     : 'text-[#2563EB] dark:text-blue-400';
 
   useEffect(() => {
@@ -203,7 +208,13 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
     return (
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white dark:bg-[#161A22] border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center text-sm text-slate-500">
-          Memuat materi {isAr ? 'Qawaid (Nahwu & Shorof)' : 'Grammar & Structure'}...
+          Memuat materi{' '}
+          {isAr
+            ? 'Qawaid (Nahwu & Shorof)'
+            : isKo
+            ? 'Tata Bahasa Korea (문법 TOPIK)'
+            : 'Grammar & Structure'}
+          ...
         </div>
       </main>
     );
@@ -414,14 +425,21 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Kembali ke Beranda {isAr ? 'Bahasa Arab' : 'Bahasa Inggris'}
+            Kembali ke Beranda{' '}
+            {isAr ? 'Bahasa Arab' : isKo ? 'Bahasa Korea' : 'Bahasa Inggris'}
           </button>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            {isAr ? 'Qawaid: Nahwu, Shorof & Tarakib TOAFL' : 'Grammar, Structure & Written Expression'}
+            {isAr
+              ? 'Qawaid: Nahwu, Shorof & Tarakib TOAFL'
+              : isKo
+              ? 'Tata Bahasa Korea (문법) TOPIK I & II'
+              : 'Grammar, Structure & Written Expression'}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
             {isAr
               ? 'Kaidah i’rab, jumlah ismiyah/fi’liyah, nawasikh, manshubat, dan shorof lengkap dengan latihan Tarakib TOAFL.'
+              : isKo
+              ? 'Partikel 은/는 vs 이/가, konjugasi sopan & formal, penghubung sebab-kontras, serta ekspresi akademik TOPIK II.'
               : 'Struktur kunci TOEFL ITP (Structure & Error-ID), TOEIC Part 5–6 Cloze, dan IELTS Academic Grammar.'}
           </p>
         </div>
@@ -449,7 +467,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
             onClick={() => startPracticeQuiz()}
             className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${accentBtnClass}`}
           >
-            Mulai Kuis {isAr ? 'Tarakib' : 'Structure'} (10 Soal)
+            Mulai Kuis {isAr ? 'Tarakib' : isKo ? '문법 TOPIK' : 'Structure'} (10 Soal)
           </button>
         </div>
       </div>

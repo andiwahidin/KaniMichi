@@ -3,11 +3,13 @@ import type { ExamGuideBlueprint, ExamScoringSystem } from '../../types/examGuid
 import { JLPT_GUIDES } from './jlptGuides';
 import { ENGLISH_GUIDES } from './englishGuides';
 import { ARABIC_GUIDES } from './arabicGuides';
+import { KOREAN_GUIDES } from './koreanGuides';
 
 export const EXAM_GUIDE_CATALOG: Record<ExamVariantId, ExamGuideBlueprint> = {
   ...JLPT_GUIDES,
   ...ENGLISH_GUIDES,
   ...ARABIC_GUIDES,
+  ...KOREAN_GUIDES,
 };
 
 export function getExamGuideBlueprint(variantId: ExamVariantId): ExamGuideBlueprint {
@@ -75,6 +77,8 @@ export function calculateInteractiveScore(
       } else {
         scaledScore = rawToIeltsBand(raw, sec.maxRaw);
       }
+    } else if (scoring.mode === 'topik-200' || scoring.mode === 'topik-300') {
+      scaledScore = Math.round(ratio * sec.maxScaled);
     } else {
       // toeic-990 (5..495 in steps of 5)
       scaledScore = Math.min(495, Math.max(5, Math.round((5 + ratio * 490) / 5) * 5));
@@ -119,6 +123,28 @@ export function calculateInteractiveScore(
       Math.max(1, sectionResults.length);
     totalScore = Math.round(avg * 2) / 2;
     totalDisplay = `Band ${totalScore.toFixed(1)}`;
+  } else if (scoring.mode === 'topik-200') {
+    totalScore = sectionResults.reduce((acc, s) => acc + s.scaledScore, 0);
+    totalDisplay = `${totalScore} / 200`;
+    secondaryDisplay =
+      totalScore >= 140
+        ? 'Estimasi Lulus 2급 (Level 2)'
+        : totalScore >= 80
+        ? 'Estimasi Lulus 1급 (Level 1)'
+        : 'Belum Mencapai 1급 (≥ 80)';
+  } else if (scoring.mode === 'topik-300') {
+    totalScore = sectionResults.reduce((acc, s) => acc + s.scaledScore, 0);
+    totalDisplay = `${totalScore} / 300`;
+    secondaryDisplay =
+      totalScore >= 230
+        ? 'Estimasi 6급 (Mahir)'
+        : totalScore >= 190
+        ? 'Estimasi 5급 (Pascasarjana)'
+        : totalScore >= 150
+        ? 'Estimasi 4급 (Standar GKS)'
+        : totalScore >= 120
+        ? 'Estimasi 3급 (Menengah)'
+        : 'Belum Mencapai 3급 (≥ 120)';
   } else {
     totalScore = sectionResults.reduce((acc, s) => acc + s.scaledScore, 0);
     totalDisplay = `${totalScore} / 990`;

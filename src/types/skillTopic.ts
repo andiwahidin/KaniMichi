@@ -49,6 +49,7 @@ export interface TopicComprehensionCheckItem {
 export interface TopicPracticeQuestion {
   id: string;
   stimulusText?: string;
+  stimulusTranslationId?: string;
   dialogueLines?: TopicDialogueLine[];
   prompt: string;
   choices: string[];

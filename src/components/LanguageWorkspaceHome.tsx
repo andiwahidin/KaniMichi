@@ -18,10 +18,11 @@ import {
   getLangReadingLoader,
   getLangVocabLoader,
   enStudioLoader,
+  koStudioLoader,
 } from '../data/langPackLoader';
 import { getLanguageDefinition } from '../data/languageRegistry';
 import type { ActiveView } from '../types/curriculum';
-import type { ExamTrackId } from '../types/language';
+import type { ExamTrackId, NonJaLanguageId } from '../types/language';
 import { formatArabicDisplay } from '../utils/arabic';
 import { speakText } from '../utils/audio';
 import { openAiTutorWithPrompt } from './AiTutorDrawer';
@@ -29,7 +30,7 @@ import { LiveProficiencyCard } from './LiveProficiencyCard';
 import { ReadinessSummaryStrip } from './ReadinessSummaryStrip';
 
 interface LanguageWorkspaceHomeProps {
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
 }
 
 export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ lang }) => {
@@ -45,6 +46,7 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
 
   const langDef = getLanguageDefinition(lang);
   const isAr = lang === 'ar';
+  const isKo = lang === 'ko';
   const showHarakat = state.settings.arabicShowHarakat ?? true;
   const englishAccent = state.settings.englishAccent ?? 'en-US';
 
@@ -63,7 +65,11 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
       getLangGrammarLoader(lang).loadManifest(),
       getLangReadingLoader(lang).loadManifest(),
       getLangListeningLoader(lang).loadManifest(),
-      lang === 'en' ? enStudioLoader.loadManifest() : Promise.resolve(null),
+      lang === 'en'
+        ? enStudioLoader.loadManifest()
+        : lang === 'ko'
+        ? koStudioLoader.loadManifest()
+        : Promise.resolve(null),
     ])
       .then(([v, g, r, l, s]) => {
         if (!active) return;
@@ -117,7 +123,7 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
     }
 
     const recentExams = (state.langMockExamHistory ?? []).filter((e) => e.lang === lang);
-    const studioAttempts = lang === 'en' ? state.langStudioHistory ?? [] : [];
+    const studioAttempts = (state.langStudioHistory ?? []).filter((a) => a.language === lang);
 
     return {
       vocabLearned,
@@ -149,36 +155,60 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
   }[] = [
     {
       id: 'lang-vocab',
-      title: isAr ? 'Mufradat & Akar Kata SRS' : 'Kosakata Akademik & Bisnis SRS',
+      title: isAr
+        ? 'Mufradat & Akar Kata SRS'
+        : isKo
+        ? 'Kosakata TOPIK SRS (어휘)'
+        : 'Kosakata Akademik & Bisnis SRS',
       subtitle: isAr
         ? 'Kosakata Arab Fusha dengan akar 3 huruf, jamak, harakat, dan audio ar-SA.'
+        : isKo
+        ? 'Kosakata inti TOPIK I & II dengan catatan Hanja, romanisasi, contoh kalimat, dan audio ko-KR.'
         : 'Academic Word List (TOEFL/IELTS) & Business Vocab (TOEIC) dengan IPA & kolokasi.',
       metric: `${metrics.vocabLearned}/${counts.vocab} dipelajari · ${metrics.vocabDue} review siap`,
       icon: <BookOpen className="w-5 h-5" />,
     },
     {
       id: 'lang-grammar',
-      title: isAr ? 'Qawaid (Nahwu & Shorof)' : 'Grammar & Structure',
+      title: isAr
+        ? 'Qawaid (Nahwu & Shorof)'
+        : isKo
+        ? 'Tata Bahasa Korea (문법)'
+        : 'Grammar & Structure',
       subtitle: isAr
         ? 'Kaidah inti Nahwu-Shorof dan latihan Tarakib TOAFL dengan penjadwalan SRS.'
+        : isKo
+        ? 'Partikel 은/는 vs 이/가, konjugasi sopan/formal, dan penghubung kalimat TOPIK I & II.'
         : 'TOEFL ITP Structure & Error Identification, TOEIC Part 5–6 Cloze, & IELTS Cohesion.',
       metric: `${metrics.grammarLearned}/${counts.grammar} dikuasai · ${metrics.grammarDue} review siap`,
       icon: <Sparkles className="w-5 h-5" />,
     },
     {
       id: 'lang-reading',
-      title: isAr ? "Qira'ah (Membaca RTL)" : 'Reading Comprehension',
+      title: isAr
+        ? "Qira'ah (Membaca RTL)"
+        : isKo
+        ? 'Membaca TOPIK (읽기)'
+        : 'Reading Comprehension',
       subtitle: isAr
         ? 'Wacana Fusha akademik & berita dengan toggle Harakat Penuh vs. Gundul.'
+        : isKo
+        ? 'Pengumuman, dialog pendek, artikel berita, dan esai akademik TOPIK I & II.'
         : 'Wacana akademik TOEFL/IELTS (TFNG & Inference) serta dokumen bisnis TOEIC Part 7.',
       metric: `${metrics.readingPassed}/${counts.reading} wacana lulus`,
       icon: <FileText className="w-5 h-5" />,
     },
     {
       id: 'lang-listening',
-      title: isAr ? "Istima' (Mendengarkan)" : 'Listening Comprehension',
+      title: isAr
+        ? "Istima' (Mendengarkan)"
+        : isKo
+        ? 'Menyimak TOPIK (듣기)'
+        : 'Listening Comprehension',
       subtitle: isAr
         ? 'Dialog kampus, pengumuman, dan narasi Fusha dengan transkrip tersembunyi.'
+        : isKo
+        ? 'Respons dialog, lokasi, niat pembicara, dan berita audio standar Korea (ko-KR).'
         : 'Dialog pendek, kuliah kampus, & pengumuman kantor dengan suara US/UK.',
       metric: `${metrics.listeningPassed}/${counts.listening} trek lulus`,
       icon: <Headphones className="w-5 h-5" />,
@@ -187,20 +217,30 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
       id: 'lang-studio' as ActiveView,
       title: isAr
         ? "Studio AI Insya' & Muhadatsah"
+        : isKo
+        ? 'Studio AI Menulis TOPIK II (쓰기)'
         : 'Studio AI Writing & Speaking',
       subtitle: isAr
         ? 'AI Agent pribadi untuk menilai karangan Fusha (Insya\') & rekaman percakapan (Muhadatsah) dengan koreksi Nahwu-Shorof dan memori perkembangan.'
+        : isKo
+        ? 'AI Agent untuk menilai latihan 쓰기 TOPIK II No. 51–54 (isian, grafik 200–300 huruf, esai 600–700 huruf) & latihan berbicara.'
         : 'AI Agent pribadi untuk menilai esai & rekaman suara IELTS/TOEFL iBT atau topik bebas dengan skor resmi, koreksi kalimat, dan memori akun.',
       metric: isAr
-        ? `${metrics.studioAttempts.filter((a) => a.language === 'ar').length} evaluasi Arab tersimpan`
+        ? `${metrics.studioAttempts.length} evaluasi Arab tersimpan`
         : `${counts.studio} tugas + Topik Bebas · ${metrics.studioAttempts.length} evaluasi`,
       icon: <PenTool className="w-5 h-5" />,
     },
     {
       id: 'lang-exam',
-      title: isAr ? 'Simulasi Ujian TOAFL Resmi' : 'Simulasi TOEFL · IELTS · TOEIC',
+      title: isAr
+        ? 'Simulasi Ujian TOAFL Resmi'
+        : isKo
+        ? 'Simulasi Ujian TOPIK I & II'
+        : 'Simulasi TOEFL · IELTS · TOEIC',
       subtitle: isAr
         ? '3 sesi resmi (Istima\', Tarakib, Qira\'ah) skala 310–677 dengan penanda standar UIN.'
+        : isKo
+        ? 'TOPIK I (0–200 · 1급–2급) dan TOPIK II (0–300 · 3급–6급 termasuk 쓰기 AI) sesuai standar NIIED.'
         : 'Ujian berwaktu skala resmi: TOEFL ITP 310–677, TOEFL iBT 0–120, IELTS 0–9.0, TOEIC 10–990.',
       metric: `${metrics.recentExams.length} simulasi selesai`,
       icon: <Award className="w-5 h-5" />,
@@ -261,6 +301,11 @@ export const LanguageWorkspaceHome: React.FC<LanguageWorkspaceHomeProps> = ({ la
               <Languages className="w-4 h-4 text-[#059669]" />
               Harakat: <strong>{showHarakat ? 'Aktif (Penuh)' : 'Mati (Gundul)'}</strong>
             </button>
+          ) : isKo ? (
+            <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A22] text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100">
+              <Volume2 className="w-4 h-4 text-[#4F46E5]" />
+              Audio: <strong>Korea Standar (ko-KR)</strong>
+            </span>
           ) : (
             <button
               type="button"

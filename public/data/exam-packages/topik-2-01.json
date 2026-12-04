@@ -1,0 +1,510 @@
+{
+  "id": "topik-2-01",
+  "variantId": "topik-2",
+  "language": "ko",
+  "packageNumber": 1,
+  "title": "TOPIK II — Paket 1",
+  "subtitle": "Simulasi Resmi TOPIK II (듣기 · 쓰기 AI · 읽기 · Level 3–6 · Skala 0–300)",
+  "difficultyLabel": "Bahasa Korea Menengah–Mahir (3급 ≥ 120 · 4급 ≥ 150 · 6급 ≥ 230)",
+  "totalQuestions": 20,
+  "totalDurationSec": 5400,
+  "officialScaleLabel": "Skala 0–300 (듣기 100 + 쓰기 100 + 읽기 100)",
+  "passingBenchmarkLabel": "Lulus 3급 ≥ 120 · 4급 GKS ≥ 150 · 6급 ≥ 230",
+  "productiveBridgeNote": "Seksi 쓰기 (No. 53 & No. 54) dinilai langsung dengan Rubrik Resmi TOPIK II oleh Penilai AI Leksika.",
+  "sections": [
+    {
+      "id": "topik2-listening",
+      "order": 1,
+      "title": "Seksi 1: 듣기 (Menyimak Menengah–Lanjut)",
+      "nativeTitle": "듣기",
+      "timeLimitSec": 1500,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Dengarkan pengumuman publik, diskusi kerja, dan kuliah akademik bahasa Korea. Sesuai aturan TOPIK II No. 1–20, fokuslah sejak putaran pertama.",
+      "subTypes": [
+        { "id": "topik2-l-main", "label": "Pengumuman, Gagasan Utama & Kuliah (듣기)", "count": 8 }
+      ],
+      "stimuli": [
+        {
+          "id": "t2-s-l1",
+          "kind": "audio",
+          "title": "듣기 #1 · Pengumuman Barang Hilang Subway",
+          "subtitle": "안내 방송 (내용 일치)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.94,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.94×)",
+          "audioLines": [
+            { "speaker": "안내원", "role": "narrator", "text": "승객 여러분께 안내 말씀 드립니다. 조금 전 2호선 열차 안에 검은색 노트북 가방을 두고 내리신 승객이 계십니다. 주인께서는 신분증을 지참하셔서 시청역 유실물 센터를 방문해 주시기 바랍니다.", "translationId": "Pengumuman bagi penumpang. Baru saja ada penumpang tertinggal tas laptop hitam di kereta Jalur 2. Pemilik harap membawa KTP/identitas ke Pusat Barang Hilang Stasiun Balai Kota.", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t2-s-l2",
+          "kind": "audio",
+          "title": "듣기 #2 · Diskusi Sistem 4 Hari Kerja",
+          "subtitle": "중심 생각 고르기",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.96,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
+          "audioLines": [
+            { "speaker": "여자", "role": "female", "text": "팀장님, 최근 IT 기업들의 주 4일제 시범 도입에 대해 어떻게 생각하세요?", "translationId": "Ketua Tim, bagaimana pendapat Anda tentang uji coba 4 hari kerja di perusahaan IT belakangan ini?", "pauseAfterMs": 450 },
+            { "speaker": "남자", "role": "male", "text": "피로를 줄여 주는 점은 좋지만, 업무량이 그대로인 채 근무일만 줄이면 오히려 야근이 늘 우려가 큽니다. 불필요한 회의를 줄이고 업무 효율화 체계를 갖춘 뒤 단계적으로 검토하는 것이 바람직합니다.", "translationId": "Baik untuk mengurangi lelah, tetapi jika hari kerja berkurang tanpa mengurangi beban kerja, lembur berisiko meningkat. Idealnya rapikan sistem efisiensi kerja dulu lalu kaji bertahap.", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t2-s-l3",
+          "kind": "audio",
+          "title": "듣기 #3 · Fenomena Pulau Panas Kota & Taman Atap",
+          "subtitle": "강연 듣기 (2문항)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
+          "audioLines": [
+            { "speaker": "교수", "role": "narrator", "text": "여름철 도심의 기온이 주변 교외보다 유독 높아지는 현상을 도시 열섬 현상이라고 합니다. 아스팔트와 콘크리트가 낮에 흡수한 태양열을 밤에도 계속 방출하기 때문입니다. 이를 완화하기 위해 건물 옥상에 식물을 심는 옥상 정원이 주목받고 있습니다. 식물의 증산 작용이 주변 온도를 2~3도 낮춰 줄 뿐만 아니라 건물의 냉방 에너지 소비도 크게 줄여 줍니다.", "translationId": "Suhu pusat kota di musim panas yang jauh lebih tinggi daripada pinggiran disebut fenomena pulau panas kota karena aspal dan beton terus melepaskan panas matahari hingga malam. Untuk meredakannya, taman atap banyak disorot karena transpirasi tumbuhan menurunkan suhu 2–3 derajat sekaligus menekan konsumsi energi pendingin gedung.", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t2-s-l4",
+          "kind": "audio",
+          "title": "듣기 #4 · Berita Ekonomi: Konsumsi Produk Ramah Lingkungan",
+          "subtitle": "뉴스 보도 (2문항)",
+          "audioLocale": "ko-KR",
+          "audioRate": 1.0,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Berita TOPIK II (1.00×)",
+          "audioLines": [
+            { "speaker": "앵커", "role": "female", "text": "최근 가격보다 가치와 환경을 중시하는 가치 소비 문화가 확산되면서 친환경 포장재를 도입하는 유통 기업이 크게 늘고 있습니다. 초기 도입 비용은 다소 높지만, 소비자 신뢰도 향상과 장기적인 브랜드 가치 상승으로 이어지고 있다는 평가가 나옵니다.", "translationId": "Seiring meluasnya budaya konsumsi berbasis nilai yang mengutamakan lingkungan dibanding harga semata, perusahaan ritel yang mengadopsi kemasan ramah lingkungan meningkat pesat. Meskipun biaya awal agak tinggi, langkah ini dinilai meningkatkan kepercayaan konsumen dan nilai merek jangka panjang.", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t2-s-l5",
+          "kind": "audio",
+          "title": "듣기 #5 · Wawancara Kurator Museum Digital",
+          "subtitle": "인터뷰 (2문항)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
+          "audioLines": [
+            { "speaker": "기자", "role": "male", "text": "박물관에 가상현실 기술을 도입하신 계기가 무엇인가요?", "translationId": "Apa latar belakang Anda menghadirkan teknologi VR di museum?", "pauseAfterMs": 450 },
+            { "speaker": "관장", "role": "female", "text": "유리 진열장 너머로 유물을 보기만 하는 기존 방식에는 한계가 있었습니다. 가상현실 전시를 통해 관람객이 과거 건축물의 내부를 직접 걸어 보듯 체험할 수 있게 되면서 젊은 층의 재방문율이 두 배 가까이 증가했습니다.", "translationId": "Cara lama yang hanya melihat artefak di balik kaca memiliki keterbatasan. Lewat pameran VR pengunjung bisa merasakan berjalan di dalam bangunan sejarah sehingga tingkat kunjungan ulang kaum muda meningkat hampir dua kali lipat.", "pauseAfterMs": 450 }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "t2-01-q1",
+          "number": 1,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "t2-s-l1",
+          "prompt": "안내 방송의 내용과 일치하는 것은 무엇입니까?",
+          "choices": [
+            "가방 주인은 신분증을 가지고 시청역 유실물 센터로 가야 한다.",
+            "분실된 물건은 흰색 서류 가방이다.",
+            "가방은 3호선 열차 안에서 발견되었다.",
+            "신분증 없이도 전화로 바로 배송받을 수 있다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pengumuman menyebutkan tas laptop hitam ditemukan di Jalur 2 dan pemilik perlu membawa identitas ke Pusat Barang Hilang Stasiun Balai Kota."
+        },
+        {
+          "id": "t2-01-q2",
+          "number": 2,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "t2-s-l2",
+          "prompt": "남자의 중심 생각으로 가장 알맞은 것은 무엇입니까?",
+          "choices": [
+            "업무 효율화 체계를 먼저 갖춘 뒤 주 4일제를 단계적으로 검토해야 한다.",
+            "내년부터 모든 기업에 주 4일제를 전면 의무화해야 한다.",
+            "회의 시간을 늘려서 업무량을 자연스럽게 줄여야 한다.",
+            "주 4일제는 직원 피로를 오히려 악화시키므로 논의할 가치가 없다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pria menegaskan efisiensi kerja harus disiapkan terlebih dahulu sebelum mengkaji 4 hari kerja secara bertahap."
+        },
+        {
+          "id": "t2-01-q3",
+          "number": 3,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "t2-s-l3",
+          "prompt": "강연에서 설명한 '도시 열섬 현상'의 주된 원인은 무엇입니까?",
+          "choices": [
+            "아스팔트와 콘크리트가 낮에 흡수한 열을 밤에도 계속 방출하기 때문이다.",
+            "교외 지역의 공장이 여름철에 가동을 중단하기 때문이다.",
+            "옥상 정원이 태양열을 건물 내부로 가두기 때문이다.",
+            "여름철 도심의 강수량이 교외보다 훨씬 많기 때문이다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Dosen menjelaskan aspal dan beton menyerap panas siang hari lalu terus memancarkannya saat malam."
+        },
+        {
+          "id": "t2-01-q4",
+          "number": 4,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "t2-s-l3",
+          "prompt": "옥상 정원의 효과로 언급되지 않은 것은?",
+          "choices": [
+            "주변 기온을 2~3도 낮춰 준다.",
+            "건물의 냉방 에너지 소비를 줄여 준다.",
+            "도시 열섬 현상을 완화하는 데 도움이 된다.",
+            "건물 신축 비용을 절반으로 낮춰 준다."
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pengurangan biaya pembangunan gedung baru tidak pernah disebutkan dalam kuliah."
+        },
+        {
+          "id": "t2-01-q5",
+          "number": 5,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "t2-s-l4",
+          "prompt": "보도에서 말하는 '가치 소비'의 특징은 무엇입니까?",
+          "choices": [
+            "가격보다 가치와 환경을 중시하는 소비 경향",
+            "무조건 가장 저렴한 제품만 구매하는 습관",
+            "포장재가 화려한 고가 제품만 선호하는 현상",
+            "오프라인 매장 방문을 전면 중단하는 소비 방식"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Anchor mendefinisikan 가치 소비 sebagai konsumsi yang mengutamakan nilai dan lingkungan dibanding harga semata."
+        },
+        {
+          "id": "t2-01-q6",
+          "number": 6,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "t2-s-l4",
+          "prompt": "친환경 포장재 도입에 대한 평가로 맞는 것은?",
+          "choices": [
+            "초기 비용은 높지만 소비자 신뢰와 장기적 브랜드 가치를 높인다.",
+            "초기 비용이 전혀 들지 않아 모든 기업이 즉시 흑자를 낸다.",
+            "소비자 신뢰가 하락하여 매출이 크게 감소했다.",
+            "법적 규제 때문에 단기적으로만 사용되고 중단되었다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Meskipun biaya awal agak tinggi, dampaknya positif bagi kepercayaan konsumen dan nilai merek jangka panjang."
+        },
+        {
+          "id": "t2-01-q7",
+          "number": 7,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "t2-s-l5",
+          "prompt": "박물관이 가상현실(VR) 전시를 도입한 이유는 무엇입니까?",
+          "choices": [
+            "유리 진열장 너머로만 유물을 보는 기존 방식의 한계를 극복하기 위해서",
+            "박물관 건물이 낡아서 오프라인 전시를 폐쇄했기 때문에",
+            "유물 보관 비용을 줄이고 입장료를 인상하기 위해서",
+            "외국인 관광객의 방문을 제한하기 위해서"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Direktur museum menyebut cara konvensional di balik etalase kaca terbatas sehingga VR dipakai untuk pengalaman imersif."
+        },
+        {
+          "id": "t2-01-q8",
+          "number": 8,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "t2-s-l5",
+          "prompt": "가상현실 전시 도입 이후 나타난 변화는 무엇입니까?",
+          "choices": [
+            "젊은 층의 재방문율이 두 배 가까이 증가했다.",
+            "전체 관람객 수가 절반으로 감소했다.",
+            "어린이 관람객의 입장이 금지되었다.",
+            "전시 기간이 일주일로 단축되었다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kalimat penutup menyebutkan tingkat kunjungan ulang generasi muda naik hampir dua kali lipat (재방문율이 두 배 가까이 증가)."
+        }
+      ]
+    },
+    {
+      "id": "topik2-writing",
+      "order": 2,
+      "title": "Seksi 2: 쓰기 (Menulis No. 53 & No. 54)",
+      "nativeTitle": "쓰기",
+      "timeLimitSec": 2100,
+      "isListening": false,
+      "sectionKind": "writing",
+      "maxAudioPlays": 0,
+      "instructionsId": "Tulis laporan grafik (No. 53 · 200–300 karakter) dan esai argumentatif (No. 54 · 600–700 karakter) dalam gaya tulis formal 한다체. Setelah selesai, gunakan tombol Penilaian AI untuk skor rubrik resmi TOPIK II.",
+      "subTypes": [
+        { "id": "topik2-w-53", "label": "쓰기 No. 53 · Analisis Grafik (30 Poin)", "count": 1 },
+        { "id": "topik2-w-54", "label": "쓰기 No. 54 · Esai Argumentatif (50 Poin)", "count": 1 }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "id": "t2-01-q9",
+          "number": 9,
+          "sectionId": "topik2-writing",
+          "subTypeId": "topik2-w-53",
+          "subTypeLabel": "쓰기 No. 53 · Analisis Grafik (30 Poin)",
+          "format": "writing",
+          "prompt": "다음 자료를 참고하여 '서울 시민의 친환경 교통수단 이용 변화'에 대한 글을 200~300자로 쓰십시오.\n• 조사 기관: 한국교통연구원 (서울 시민 1,000명 대상)\n• 이용률 변화: 2020년 32% → 2022년 48% → 2024년 65%\n• 증가 원인: ① 교통비 절감 및 할인 패스 확대  ② 환경 보호 의식 향상\n• 향후 과제: 자전거 전용 도로 및 충전 인프라 확충 필요",
+          "choices": [],
+          "answerIndex": 0,
+          "minWords": 40,
+          "recommendedMin": 15,
+          "taskWeight": 1,
+          "rubricCriteria": [
+            { "id": "content", "name": "Kelengkapan Data (내용)", "description": "Seluruh angka 2020–2024, dua penyebab, dan tugas ke depan tercantum akurat." },
+            { "id": "structure", "name": "Struktur Laporan (구조)", "description": "Pengantar → tren → sebab → penutup runtut." },
+            { "id": "language", "name": "Gaya 한다체 & Tata Bahasa (언어)", "description": "Konsisten 한다체 tanpa mencampur -요/-습니다." }
+          ],
+          "sampleOutlineId": "Gunakan pola baku: (1) 한국교통연구원에서 서울 시민 1,000명을 대상으로 조사하였다. (2) 조사 결과에 따르면 2020년 32%에서 2024년 65%로 약 2배 크게 증가하였다. (3) 원인은 첫째 교통비 절감과 할인 패스 확대, 둘째 환경 보호 의식 향상 때문이다. (4) 앞으로 전용 도로와 인프라를 확충할 필요가 있다.",
+          "explanationId": "No. 53 bernilai 30 poin: hindari opini pribadi di luar tabel dan pastikan seluruh akhiran memakai 한다체 (-하였다 / -기 때문이다 / -필요가 있다)."
+        },
+        {
+          "id": "t2-01-q10",
+          "number": 10,
+          "sectionId": "topik2-writing",
+          "subTypeId": "topik2-w-54",
+          "subTypeLabel": "쓰기 No. 54 · Esai Argumentatif (50 Poin)",
+          "format": "writing",
+          "prompt": "최근 교육 현장에서 인공지능(AI) 활용이 확대되고 있습니다. 아래 세 가지 내용을 포함하여 자신의 생각을 600~700자로 쓰십시오.\n1. 교육 현장에서 인공지능을 활용할 때 얻을 수 있는 장점은 무엇인가?\n2. 인공지능 활용으로 발생할 수 있는 문제점은 무엇인가?\n3. 올바르게 활용하기 위해 어떤 노력이 필요한가?",
+          "choices": [],
+          "answerIndex": 0,
+          "minWords": 100,
+          "recommendedMin": 25,
+          "taskWeight": 2,
+          "rubricCriteria": [
+            { "id": "content", "name": "Kedalaman Argumen 3 Poin (내용)", "description": "Menjawab kelebihan, masalah, dan solusi secara seimbang." },
+            { "id": "coherence", "name": "Organisasi Paragraf (전개 구조)", "description": "Kohesi paragraf jelas dengan penanda wacana formal." },
+            { "id": "language", "name": "Kosakata & Tata Bahasa TOPIK II (언어)", "description": "Konsisten 한다체 dengan variasi pola menengah–lanjut." }
+          ],
+          "sampleOutlineId": "Susun 4 paragraf: Pendahuluan (fenomena AI di pendidikan) → Kelebihan (맞춤형 학습 & efisiensi tugas guru) → Masalah (과도한 의존, 비판적 사고 약화, kesenjangan akses) → Solusi (보조 도구, literasi digital, dukungan pemerataan).",
+          "explanationId": "No. 54 bernilai 50 poin (setengah dari nilai 쓰기): pastikan ketiga poin pertanyaan dijawab tuntas dalam gaya tulis 한다체."
+        }
+      ]
+    },
+    {
+      "id": "topik2-reading",
+      "order": 3,
+      "title": "Seksi 3: 읽기 (Membaca Menengah–Lanjut)",
+      "nativeTitle": "읽기",
+      "timeLimitSec": 1800,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Selesaikan soal tata bahasa formal, sinonim, dan bacaan analitis TOPIK II.",
+      "subTypes": [
+        { "id": "topik2-r-grammar", "label": "Tata Bahasa Formal & Sinonim (No. 1–4)", "count": 4 },
+        { "id": "topik2-r-main", "label": "Gagasan Utama, Detail & Inferensi Teks", "count": 6 }
+      ],
+      "stimuli": [
+        {
+          "id": "t2-s-r1",
+          "kind": "passage",
+          "title": "Teks 1: 공유 자전거와 도시 교통",
+          "paragraphs": [
+            "최근 대도시를 중심으로 스마트폰 앱을 통해 대여하는 공유 자전거 이용자가 꾸준히 증가하고 있다. 공유 자전거는 교통 혼잡을 줄여 줄 뿐만 아니라 도심 대기 질 개선에도 긍정적인 영향을 미친다.",
+            "그러나 이용자가 늘어남에 따라 자전거 전용 도로 부족과 무분별한 주차 문제도 제기되고 있다. 전문가들은 공유 자전거가 지속 가능한 교통수단으로 자리 잡기 위해서는 안전 인프라 확충과 성숙한 시민 의식이 뒷받침되어야 한다고 강조한다."
+          ]
+        },
+        {
+          "id": "t2-s-r2",
+          "kind": "passage",
+          "title": "Teks 2: 디지털 피로와 디지털 디톡스",
+          "paragraphs": [
+            "현대인은 끊임없는 스마트폰 알림과 과도한 정보 유입으로 인해 뇌가 쉴 틈을 잃어버리는 '디지털 피로'를 겪고 있다. 특히 취침 한 시간 전까지 화면을 보는 사람은 수면의 질과 낮 시간대 집중력이 현저히 떨어진다.",
+            "이에 주목받는 '디지털 디톡스'는 기기를 완전히 버리자는 극단적 주장이 아니라, 식사나 취침 전 한 시간만이라도 알림을 끄고 독서나 산책 같은 오프라인 활동에 집중하는 작은 습관을 뜻한다."
+          ]
+        },
+        {
+          "id": "t2-s-r3",
+          "kind": "passage",
+          "title": "Teks 3: 한옥의 온돌과 마루",
+          "paragraphs": [
+            "한국의 전통 가옥인 한옥은 추운 겨울과 무더운 여름이라는 상반된 기후에 적응하기 위해 온돌과 마루를 조화롭게 결합했다. 온돌은 방바닥 아래의 구들장이 열기를 오래 머금고 천천히 방출하여 적은 연료로도 밤새 따뜻함을 유지한다.",
+            "반면에 대청마루는 바닥을 지면에서 띄우고 앞뒤 문을 활짝 열어 바람이 집 안을 관통하게 함으로써 에어컨 없이도 쾌적한 여름을 날 수 있게 해 준다."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "t2-01-q11",
+          "number": 11,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «갑작스러운 태풍(   ) 항공편이 모두 취소되었다.»",
+          "choices": ["으로 인해", "기 때문에", "뿐만 아니라", "는 반면에"],
+          "answerIndex": 0,
+          "explanationId": "태풍 adalah nomina ber-batchim ㅇ → sebab formal melekat pada nomina memakai -(으)로 인해."
+        },
+        {
+          "id": "t2-01-q12",
+          "number": 12,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «20대의 이용률은 크게 증가한 (   ) 50대의 이용률은 소폭 감소했다.»",
+          "choices": ["반면에", "덕분에", "바람에", "통해서"],
+          "answerIndex": 0,
+          "explanationId": "Kontras kenaikan vs penurunan antara dua kelompok usia memakai -(으)ㄴ/는 반면에."
+        },
+        {
+          "id": "t2-01-q13",
+          "number": 13,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «어려운 경제 여건(   ) 연구 개발 투자는 오히려 확대되었다.»",
+          "choices": ["에도 불구하고", "기 위해서", "는 바람에", "에 따라"],
+          "answerIndex": 0,
+          "explanationId": "Hubungan konsesif formal ('meskipun kondisi ekonomi sulit, investasi justru meningkat') memakai -에도 불구하고."
+        },
+        {
+          "id": "t2-01-q14",
+          "number": 14,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "밑줄 친 부분과 의미가 비슷한 것을 고르십시오: «폭설로 도로가 막혀 일정을 취소할 수밖에 없었다.»",
+          "choices": [
+            "취소해야만 했다",
+            "취소할 뻔했다",
+            "취소하는 척했다",
+            "취소할 리가 없었다"
+          ],
+          "answerIndex": 0,
+          "explanationId": "-(으)ㄹ 수밖에 없었다 (mau tidak mau harus...) bermakna paling dekat dengan -아야/어야만 했다."
+        },
+        {
+          "id": "t2-01-q15",
+          "number": 15,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "t2-s-r1",
+          "prompt": "이 글의 중심 생각으로 가장 알맞은 것은?",
+          "choices": [
+            "공유 자전거가 정착하려면 안전 인프라 확충과 성숙한 시민 의식이 필요하다.",
+            "공유 자전거는 대기 질을 악화시키므로 운행을 제한해야 한다.",
+            "대도시의 스마트폰 앱 사용률을 줄여야 한다.",
+            "자전거 전용 도로보다 고속도로를 먼저 넓혀야 한다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kalimat penutup menegaskan syarat keberlanjutan sepeda berbagi adalah infrastruktur aman dan kesadaran warga."
+        },
+        {
+          "id": "t2-01-q16",
+          "number": 16,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "t2-s-r1",
+          "prompt": "윗글의 내용과 일치하지 않는 것은?",
+          "choices": [
+            "공유 자전거 이용자가 해마다 급격히 줄어들고 있다.",
+            "교통 혼잡 완화와 대기 질 개선에 도움이 된다.",
+            "전용 도로 부족과 무분별한 주차 문제가 제기된다.",
+            "스마트폰 앱을 통해 대여할 수 있다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menyatakan pengguna terus MENINGKAT (꾸준히 증가), bukan menurun."
+        },
+        {
+          "id": "t2-01-q17",
+          "number": 17,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "t2-s-r2",
+          "prompt": "글쓴이가 설명하는 '디지털 디톡스'의 올바른 실천법은?",
+          "choices": [
+            "식사나 취침 전 일정 시간 알림을 끄고 오프라인 활동에 집중하는 것",
+            "모든 디지털 기기를 영구히 폐기하는 것",
+            "취침 직전까지 스마트폰으로 뉴스를 검색하는 것",
+            "업무 시간 중 인터넷 연결을 하루 종일 차단하는 것"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menekankan kebiasaan kecil mematikan notifikasi saat makan atau 1 jam sebelum tidur."
+        },
+        {
+          "id": "t2-01-q18",
+          "number": 18,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "t2-s-r2",
+          "prompt": "취침 한 시간 전까지 스마트폰을 사용하는 사람에게 나타나는 경향은?",
+          "choices": [
+            "수면의 질과 낮 시간대 집중력이 현저히 떨어진다.",
+            "뇌의 피로가 빠르게 회복된다.",
+            "독서 습관이 자연스럽게 형성된다.",
+            "정보 검색 능력이 두 배로 향상된다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menyebutkan kualitas tidur dan konsentrasi siang hari menurun secara signifikan (현저히 떨어진다)."
+        },
+        {
+          "id": "t2-01-q19",
+          "number": 19,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "t2-s-r3",
+          "prompt": "온돌이 적은 연료로도 밤새 따뜻함을 유지할 수 있는 이유는?",
+          "choices": [
+            "방바닥 아래 구들장이 열기를 오래 머금고 천천히 방출하기 때문이다.",
+            "앞뒤 문을 활짝 열어 바깥 공기를 막기 때문이다.",
+            "바닥을 지면에서 높게 띄웠기 때문이다.",
+            "전기 난방 장치를 바닥에 설치했기 때문이다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menjelaskan batu lantai (구들장) menyimpan panas lama dan melepaskannya perlahan."
+        },
+        {
+          "id": "t2-01-q20",
+          "number": 20,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "t2-s-r3",
+          "prompt": "대청마루의 여름철 냉방 원리로 알맞은 것은?",
+          "choices": [
+            "바닥을 띄우고 앞뒤 문을 열어 바람이 집 안을 관통하게 한다.",
+            "방바닥 아래에 불을 피워 습기를 제거한다.",
+            "창문을 모두 밀폐해 외부 공기를 차단한다.",
+            "지붕 위에 얼음을 쌓아 실내 온도를 낮춘다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menyebutkan lantai ditinggikan dari tanah dan pintu depan-belakang dibuka lebar agar angin mengalir menembus rumah."
+        }
+      ]
+    }
+  ]
+}

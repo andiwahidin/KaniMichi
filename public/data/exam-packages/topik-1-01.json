@@ -1,0 +1,578 @@
+{
+  "id": "topik-1-01",
+  "variantId": "topik-1",
+  "language": "ko",
+  "packageNumber": 1,
+  "title": "TOPIK I — Paket 1",
+  "subtitle": "Simulasi Resmi TOPIK I (듣기 & 읽기 · Level 1–2 · Skala 0–200)",
+  "difficultyLabel": "Bahasa Korea Dasar (1급 ≥ 80 · 2급 ≥ 140)",
+  "totalQuestions": 24,
+  "totalDurationSec": 3600,
+  "officialScaleLabel": "Skala 0–200 (듣기 100 + 읽기 100)",
+  "passingBenchmarkLabel": "Lulus 1급 ≥ 80 · Lulus 2급 ≥ 140",
+  "sections": [
+    {
+      "id": "topik1-listening",
+      "order": 1,
+      "title": "Seksi 1: 듣기 (Menyimak)",
+      "nativeTitle": "듣기",
+      "timeLimitSec": 1500,
+      "isListening": true,
+      "maxAudioPlays": 2,
+      "instructionsId": "Dengarkan dialog dan pengumuman singkat bahasa Korea (diputar maksimal 2 kali sesuai aturan resmi TOPIK I), lalu pilih jawaban paling tepat.",
+      "subTypes": [
+        { "id": "topik1-l-dialog", "label": "Respons & Dialog Singkat (이어질 말)", "count": 5 },
+        { "id": "topik1-l-detail", "label": "Detail, Lokasi & Tindakan Lanjutan", "count": 5 }
+      ],
+      "stimuli": [
+        {
+          "id": "t1-s-l1",
+          "kind": "audio",
+          "title": "듣기 #1 · Respons Sehari-hari",
+          "subtitle": "이어질 말 고르기",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.86,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
+          "audioLines": [
+            { "speaker": "여자", "role": "female", "text": "민수 씨, 주말에 보통 뭐 해요?", "translationId": "Minsu, di akhir pekan biasanya melakukan apa?", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t1-s-l2",
+          "kind": "audio",
+          "title": "듣기 #2 · Waktu & Jadwal",
+          "subtitle": "이어질 말 고르기",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.86,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
+          "audioLines": [
+            { "speaker": "남자", "role": "male", "text": "도서관이 몇 시에 문을 닫아요?", "translationId": "Perpustakaan tutup jam berapa?", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t1-s-l3",
+          "kind": "audio",
+          "title": "듣기 #3 · Belanja di Toko",
+          "subtitle": "이어질 말 고르기",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.86,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
+          "audioLines": [
+            { "speaker": "여자", "role": "female", "text": "이 사과 얼마예요?", "translationId": "Apel ini harganya berapa?", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t1-s-l4",
+          "kind": "audio",
+          "title": "듣기 #4 · Ajakan",
+          "subtitle": "이어질 말 고르기",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.86,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
+          "audioLines": [
+            { "speaker": "남자", "role": "male", "text": "오늘 저녁에 같이 불고기 먹을까요?", "translationId": "Malam ini mau makan bulgogi bersama?", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t1-s-l5",
+          "kind": "audio",
+          "title": "듣기 #5 · Lokasi Percakapan",
+          "subtitle": "장소 고르기",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.86,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
+          "audioLines": [
+            { "speaker": "여자", "role": "female", "text": "어디가 아프셔서 오셨어요?", "translationId": "Bagian mana yang sakit sehingga Anda datang?", "pauseAfterMs": 450 },
+            { "speaker": "남자", "role": "male", "text": "어젯밤부터 목이 아프고 열이 조금 나요.", "translationId": "Sejak semalam tenggorokan sakit dan agak demam.", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t1-s-l6",
+          "kind": "audio",
+          "title": "듣기 #6 · Perubahan Jam Pertemuan",
+          "subtitle": "내용 일치",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.88,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK I (0.88×)",
+          "audioLines": [
+            { "speaker": "여자", "role": "female", "text": "민호 씨, 내일 두 시에 시청역에서 만나기로 했지요?", "translationId": "Minho, besok kita janji bertemu jam 2 di Stasiun Balai Kota kan?", "pauseAfterMs": 450 },
+            { "speaker": "남자", "role": "male", "text": "죄송해요. 갑자기 회의가 생겨서 세 시 반에 끝나요. 네 시에 만나면 어떨까요?", "translationId": "Maaf, mendadak ada rapat yang selesai jam 3.30. Bagaimana kalau bertemu jam 4?", "pauseAfterMs": 450 },
+            { "speaker": "여자", "role": "female", "text": "좋아요. 그럼 네 시에 시청역 앞에서 봐요.", "translationId": "Baik, kalau begitu jam 4 kita bertemu di depan Stasiun Balai Kota.", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t1-s-l7",
+          "kind": "audio",
+          "title": "듣기 #7 · Memesan di Kafe",
+          "subtitle": "내용 일치",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.88,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK I (0.88×)",
+          "audioLines": [
+            { "speaker": "여자", "role": "female", "text": "어서 오세요. 여기서 드시고 가세요?", "translationId": "Selamat datang. Mau diminum di sini?", "pauseAfterMs": 450 },
+            { "speaker": "남자", "role": "male", "text": "아니요, 곧 수업이 시작돼서 따뜻한 녹차 한 잔 포장해 주세요.", "translationId": "Tidak, kuliah segera dimulai jadi tolong bungkus satu gelas teh hijau hangat.", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t1-s-l8",
+          "kind": "audio",
+          "title": "듣기 #8 · Di Kantor Pos",
+          "subtitle": "이어서 할 행동",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.88,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK I (0.88×)",
+          "audioLines": [
+            { "speaker": "남자", "role": "male", "text": "이 상자를 인도네시아로 보내고 싶습니다.", "translationId": "Saya ingin mengirim kotak ini ke Indonesia.", "pauseAfterMs": 450 },
+            { "speaker": "여자", "role": "female", "text": "네, 먼저 저쪽 책상에서 받는 분 주소와 전화번호를 적어 오세요.", "translationId": "Baik, pertama silakan tulis alamat dan nomor telepon penerima di meja sebelah sana.", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t1-s-l9",
+          "kind": "audio",
+          "title": "듣기 #9 · Rencana Akhir Pekan",
+          "subtitle": "대화 내용 이해",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.88,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK I (0.88×)",
+          "audioLines": [
+            { "speaker": "여자", "role": "female", "text": "토요일에 같이 등산 갈래요?", "translationId": "Hari Sabtu mau pergi mendaki bersama?", "pauseAfterMs": 450 },
+            { "speaker": "남자", "role": "male", "text": "일기 예보에서 토요일에 비가 많이 온다고 했어요. 대신 미술관에 가는 게 어때요?", "translationId": "Di prakiraan cuaca katanya hari Sabtu hujan deras. Bagaimana kalau sebagai gantinya kita ke galeri seni?", "pauseAfterMs": 450 },
+            { "speaker": "여자", "role": "female", "text": "좋은 생각이에요! 저도 요즘 보고 싶은 전시회가 있었어요.", "translationId": "Ide bagus! Saya juga belakangan ini punya pameran yang ingin ditonton.", "pauseAfterMs": 450 }
+          ]
+        },
+        {
+          "id": "t1-s-l10",
+          "kind": "audio",
+          "title": "듣기 #10 · Pengumuman Kereta",
+          "subtitle": "안내 방송",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.88,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK I (0.88×)",
+          "audioLines": [
+            { "speaker": "안내원", "role": "narrator", "text": "안내 말씀 드립니다. 10시 30분에 서울역으로 출발하는 기차는 5번 승강장에서 타실 수 있습니다. 승객 여러분께서는 출발 10분 전까지 탑승해 주시기 바랍니다.", "translationId": "Pengumuman. Kereta menuju Stasiun Seoul pukul 10.30 dapat dinaiki di Peron 5. Para penumpang harap naik paling lambat 10 menit sebelum keberangkatan.", "pauseAfterMs": 450 }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "t1-01-q1",
+          "number": 1,
+          "sectionId": "topik1-listening",
+          "subTypeId": "topik1-l-dialog",
+          "subTypeLabel": "Respons & Dialog Singkat (이어질 말)",
+          "format": "mcq",
+          "stimulusId": "t1-s-l1",
+          "prompt": "다음을 듣고 알맞은 대답을 고르십시오.",
+          "choices": [
+            "보통 공원에서 운동을 해요.",
+            "지난주에 영화를 봤어요.",
+            "주말이 아주 짧았어요.",
+            "공원이 집에서 멀어요."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pertanyaan memakai «보통» (biasanya) sehingga respons alami memakai bentuk sekarang kebiasaan: «보통 공원에서 운동을 해요»."
+        },
+        {
+          "id": "t1-01-q2",
+          "number": 2,
+          "sectionId": "topik1-listening",
+          "subTypeId": "topik1-l-dialog",
+          "subTypeLabel": "Respons & Dialog Singkat (이어질 말)",
+          "format": "mcq",
+          "stimulusId": "t1-s-l2",
+          "prompt": "다음을 듣고 알맞은 대답을 고르십시오.",
+          "choices": [
+            "저녁 여덟 시에 닫아요.",
+            "도서관에 책이 많아요.",
+            "어제 도서관에 갔어요.",
+            "집에서 걸어서 십 분 걸려요."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pertanyaan menanyakan jam tutup (몇 시에 문을 닫아요?) → jawaban yang tepat menyebut jam: 저녁 여덟 시에 닫아요."
+        },
+        {
+          "id": "t1-01-q3",
+          "number": 3,
+          "sectionId": "topik1-listening",
+          "subTypeId": "topik1-l-dialog",
+          "subTypeLabel": "Respons & Dialog Singkat (이어질 말)",
+          "format": "mcq",
+          "stimulusId": "t1-s-l3",
+          "prompt": "다음을 듣고 알맞은 대답을 고르십시오.",
+          "choices": [
+            "사과가 아주 달아요.",
+            "한 개에 천오백 원이에요.",
+            "시장에서 사과를 샀어요.",
+            "저는 사과를 좋아해요."
+          ],
+          "answerIndex": 1,
+          "explanationId": "얼마예요? menanyakan harga → 한 개에 천오백 원이에요 (1.500 won per buah)."
+        },
+        {
+          "id": "t1-01-q4",
+          "number": 4,
+          "sectionId": "topik1-listening",
+          "subTypeId": "topik1-l-dialog",
+          "subTypeLabel": "Respons & Dialog Singkat (이어질 말)",
+          "format": "mcq",
+          "stimulusId": "t1-s-l4",
+          "prompt": "다음을 듣고 알맞은 대답을 고르십시오.",
+          "choices": [
+            "좋아요, 저도 불고기를 좋아해요.",
+            "네, 어제 저녁에 먹었어요.",
+            "불고기는 한국 음식이에요.",
+            "식당이 여기에 없어요."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Ajakan -(으)ㄹ까요? (mau makan bersama?) dijawab dengan persetujuan: «좋아요, 저도 불고기를 좋아해요»."
+        },
+        {
+          "id": "t1-01-q5",
+          "number": 5,
+          "sectionId": "topik1-listening",
+          "subTypeId": "topik1-l-dialog",
+          "subTypeLabel": "Respons & Dialog Singkat (이어질 말)",
+          "format": "mcq",
+          "stimulusId": "t1-s-l5",
+          "prompt": "여기는 어디입니까?",
+          "choices": ["병원 (Rumah Sakit/Klinik)", "은행 (Bank)", "서점 (Toko Buku)", "미용실 (Salon)"],
+          "answerIndex": 0,
+          "explanationId": "Kata kunci «어디가 아프셔서», «목이 아프고 열이 나요» (tenggorokan sakit dan demam) menandakan lokasi 병원."
+        },
+        {
+          "id": "t1-01-q6",
+          "number": 6,
+          "sectionId": "topik1-listening",
+          "subTypeId": "topik1-l-detail",
+          "subTypeLabel": "Detail, Lokasi & Tindakan Lanjutan",
+          "format": "mcq",
+          "stimulusId": "t1-s-l6",
+          "prompt": "두 사람은 내일 몇 시에 만나기로 했습니까?",
+          "choices": ["두 시", "세 시 반", "네 시", "다섯 시"],
+          "answerIndex": 2,
+          "explanationId": "Rapat selesai 3.30, lalu keduanya menyepakati jam 4 (네 시) di depan Stasiun Balai Kota."
+        },
+        {
+          "id": "t1-01-q7",
+          "number": 7,
+          "sectionId": "topik1-listening",
+          "subTypeId": "topik1-l-detail",
+          "subTypeLabel": "Detail, Lokasi & Tindakan Lanjutan",
+          "format": "mcq",
+          "stimulusId": "t1-s-l7",
+          "prompt": "남자는 무엇을 주문했습니까?",
+          "choices": [
+            "포장할 따뜻한 녹차 한 잔",
+            "매장에서 마실 차가운 커피",
+            "따뜻한 녹차 두 잔과 빵",
+            "포장할 아이스 아메리카노"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pria memesan satu teh hijau hangat untuk dibawa pulang (따뜻한 녹차 한 잔 포장해 주세요)."
+        },
+        {
+          "id": "t1-01-q8",
+          "number": 8,
+          "sectionId": "topik1-listening",
+          "subTypeId": "topik1-l-detail",
+          "subTypeLabel": "Detail, Lokasi & Tindakan Lanjutan",
+          "format": "mcq",
+          "stimulusId": "t1-s-l8",
+          "prompt": "남자가 이어서 할 행동으로 알맞은 것은?",
+          "choices": [
+            "받는 사람의 주소와 전화번호를 적는다.",
+            "상자를 집으로 다시 가지고 간다.",
+            "우체국 밖에서 친구를 기다린다.",
+            "인도네시아행 비행기 표를 산다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Petugas meminta pria menulis alamat dan nomor telepon penerima di meja sebelah sana."
+        },
+        {
+          "id": "t1-01-q9",
+          "number": 9,
+          "sectionId": "topik1-listening",
+          "subTypeId": "topik1-l-detail",
+          "subTypeLabel": "Detail, Lokasi & Tindakan Lanjutan",
+          "format": "mcq",
+          "stimulusId": "t1-s-l9",
+          "prompt": "두 사람은 토요일에 어디에 가기로 했습니까?",
+          "choices": ["미술관 (Galeri Seni)", "북한산 (Gunung Bukhansan)", "수영장 (Kolam Renang)", "놀이공원 (Taman Hiburan)"],
+          "answerIndex": 0,
+          "explanationId": "Karena prakiraan cuaca hujan deras, rencana mendaki diganti ke galeri seni (미술관)."
+        },
+        {
+          "id": "t1-01-q10",
+          "number": 10,
+          "sectionId": "topik1-listening",
+          "subTypeId": "topik1-l-detail",
+          "subTypeLabel": "Detail, Lokasi & Tindakan Lanjutan",
+          "format": "mcq",
+          "stimulusId": "t1-s-l10",
+          "prompt": "안내 방송의 내용과 같은 것은?",
+          "choices": [
+            "서울역행 기차는 5번 승강장에서 탈 수 있다.",
+            "기차는 10시 20분에 출발한다.",
+            "출발 5분 후까지 탑승할 수 있다.",
+            "이 기차는 부산역으로 간다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kereta tujuan Stasiun Seoul pukul 10.30 naik dari Peron 5 (5번 승강장) dan boarding paling lambat 10 menit sebelum berangkat."
+        }
+      ]
+    },
+    {
+      "id": "topik1-reading",
+      "order": 2,
+      "title": "Seksi 2: 읽기 (Membaca)",
+      "nativeTitle": "읽기",
+      "timeLimitSec": 2100,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Kerjakan soal kosakata, tata bahasa, pengumuman, dan pemahaman bacaan TOPIK I.",
+      "subTypes": [
+        { "id": "topik1-r-cloze", "label": "Kosakata & Tata Bahasa (빈칸 채우기)", "count": 7 },
+        { "id": "topik1-r-detail", "label": "Pengumuman, Urutan & Detail Bacaan", "count": 7 }
+      ],
+      "stimuli": [
+        {
+          "id": "t1-s-r1",
+          "kind": "notice",
+          "title": "Pengumuman: 서울 시민 도서관 운영 안내",
+          "paragraphs": [
+            "서울 시민 도서관은 6월부터 열람실 운영 시간을 밤 10시까지 연장합니다. 원래는 저녁 7시에 문을 닫았지만, 퇴근 후 공부하려는 직장인들의 요청이 많았습니다. 단, 책 대출은 기존과 같이 저녁 7시까지만 가능하며 7시 이후 책 반납은 1층 무인 반납기를 이용해 주십시오."
+          ]
+        },
+        {
+          "id": "t1-s-r2",
+          "kind": "passage",
+          "title": "Bacaan: 주말 등산 동호회 안내",
+          "paragraphs": [
+            "우리 회사 등산 동호회에서는 이번 주 토요일에 북한산으로 등산을 갈 예정입니다. 아침 여덟 시까지 3호선 구파발역 1번 출구 앞에서 모입니다.",
+            "참가비는 무료이지만 점심 도시락과 물은 각자 준비해야 합니다. 비가 오면 행사는 다음 주 토요일로 연기됩니다."
+          ]
+        },
+        {
+          "id": "t1-s-r3",
+          "kind": "passage",
+          "title": "Bacaan: 한국의 사계절",
+          "paragraphs": [
+            "한국에는 봄, 여름, 가을, 겨울의 사계절이 있습니다. 봄에는 벚꽃이 피고 따뜻하지만 아침과 저녁에는 아직 쌀쌀하므로 얇은 겉옷을 챙기는 것이 좋습니다.",
+            "가을은 하늘이 높고 날씨가 선선해서 여행하기에 가장 좋은 계절입니다. 겨울에는 눈이 오고 매우 추워서 두꺼운 외투가 필요합니다."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "t1-01-q11",
+          "number": 11,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-cloze",
+          "subTypeLabel": "Kosakata & Tata Bahasa (빈칸 채우기)",
+          "format": "mcq",
+          "prompt": "무엇에 대한 이야기입니까? «저는 사과와 딸기를 좋아합니다. 매일 아침에 먹습니다.»",
+          "choices": ["과일 (Buah-buahan)", "계절 (Musim)", "운동 (Olahraga)", "직업 (Pekerjaan)"],
+          "answerIndex": 0,
+          "explanationId": "사과 (apel) dan 딸기 (stroberi) adalah buah-buahan (과일)."
+        },
+        {
+          "id": "t1-01-q12",
+          "number": 12,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-cloze",
+          "subTypeLabel": "Kosakata & Tata Bahasa (빈칸 채우기)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «출근 시간에는 길이 막혀서 (   )을/를 타는 것이 가장 빠릅니다.»",
+          "choices": ["지하철", "우산", "도서관", "약속"],
+          "answerIndex": 0,
+          "explanationId": "Saat jam berangkat kerja jalanan macet, moda tercepat untuk dinaiki (타다) adalah 지하철 (subway)."
+        },
+        {
+          "id": "t1-01-q13",
+          "number": 13,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-cloze",
+          "subTypeLabel": "Kosakata & Tata Bahasa (빈칸 채우기)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «시간이 별로 (   ) 빨리 출발합시다.»",
+          "choices": ["없으니까", "없어서", "없고", "없지만"],
+          "answerIndex": 0,
+          "explanationId": "Klausa kedua adalah ajakan (출발합시다), sehingga kata hubung sebab wajib memakai -(으)니까 → 없으니까."
+        },
+        {
+          "id": "t1-01-q14",
+          "number": 14,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-cloze",
+          "subTypeLabel": "Kosakata & Tata Bahasa (빈칸 채우기)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «한국 여행을 (   ) 매일 돈을 조금씩 모으고 있습니다.»",
+          "choices": ["가려고", "가러", "가서", "가지만"],
+          "answerIndex": 0,
+          "explanationId": "Kata kerja kedua adalah 모으다 (menabung, bukan kata kerja perpindahan), sehingga tujuan memakai -(으)려고 → 가려고."
+        },
+        {
+          "id": "t1-01-q15",
+          "number": 15,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-cloze",
+          "subTypeLabel": "Kosakata & Tata Bahasa (빈칸 채우기)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «박물관 안에서는 사진을 (   ).»",
+          "choices": ["찍으면 안 됩니다", "찍어도 됩니다", "찍고 싶습니다", "찍으러 갑니다"],
+          "answerIndex": 0,
+          "explanationId": "Aturan larangan di museum memakai -(으)면 안 됩니다 (tidak boleh memotret)."
+        },
+        {
+          "id": "t1-01-q16",
+          "number": 16,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-cloze",
+          "subTypeLabel": "Kosakata & Tata Bahasa (빈칸 채우기)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «어제 백화점(   ) 가서 식당(   ) 점심을 먹었어요.»",
+          "choices": ["에 / 에서", "에서 / 에", "에 / 에", "에서 / 에서"],
+          "answerIndex": 0,
+          "explanationId": "가다 (tujuan) menggunakan 에; 먹다 (aksi di lokasi) menggunakan 에서."
+        },
+        {
+          "id": "t1-01-q17",
+          "number": 17,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-cloze",
+          "subTypeLabel": "Kosakata & Tata Bahasa (빈칸 채우기)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «지난주에 친구에게서 (   ) 책이 아주 재미있습니다.»",
+          "choices": ["받은", "받는", "받을", "받아서"],
+          "answerIndex": 0,
+          "explanationId": "지난주 (minggu lalu) menandakan bentuk lampau penjelas kata benda: 받다 → 받은 책."
+        },
+        {
+          "id": "t1-01-q18",
+          "number": 18,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-detail",
+          "subTypeLabel": "Pengumuman, Urutan & Detail Bacaan",
+          "format": "mcq",
+          "stimulusId": "t1-s-r1",
+          "prompt": "6월부터 밤 8시에 도서관에서 할 수 있는 일은 무엇입니까?",
+          "choices": [
+            "열람실에서 공부하거나 무인 반납기로 책을 반납하기",
+            "데스크에서 새 책을 대출하기",
+            "도서관이 닫혀서 들어갈 수 없다",
+            "직원에게 회원증을 새로 만들기"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Ruang baca buka sampai 22.00 dan pengembalian setelah 19.00 memakai mesin otomatis lantai 1."
+        },
+        {
+          "id": "t1-01-q19",
+          "number": 19,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-detail",
+          "subTypeLabel": "Pengumuman, Urutan & Detail Bacaan",
+          "format": "mcq",
+          "stimulusId": "t1-s-r1",
+          "prompt": "도서관이 열람실 운영 시간을 연장한 이유는 무엇입니까?",
+          "choices": [
+            "퇴근 후 공부하려는 직장인들의 요청이 많았기 때문이다.",
+            "여름 방학 동안 학생이 줄었기 때문이다.",
+            "새 책 대출 시간을 줄이기 위해서이다.",
+            "1층 무인 반납기가 고장 났기 때문이다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kalimat kedua menyatakan banyak permintaan dari pekerja yang ingin belajar sepulang kerja (퇴근 후 공부하려는 직장인들의 요청)."
+        },
+        {
+          "id": "t1-01-q20",
+          "number": 20,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-detail",
+          "subTypeLabel": "Pengumuman, Urutan & Detail Bacaan",
+          "format": "mcq",
+          "stimulusId": "t1-s-r2",
+          "prompt": "등산 안내의 내용과 같은 것은 무엇입니까?",
+          "choices": [
+            "참가비는 무료이지만 도시락과 물은 직접 챙겨야 한다.",
+            "일요일 아침 여덟 시에 구파발역에서 모인다.",
+            "비가 와도 이번 주 토요일에 그대로 출발한다.",
+            "참가비로 만 원을 내야 한다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menyebutkan gratis (무료), tetapi bekal dan air disiapkan masing-masing (각자 준비)."
+        },
+        {
+          "id": "t1-01-q21",
+          "number": 21,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-detail",
+          "subTypeLabel": "Pengumuman, Urutan & Detail Bacaan",
+          "format": "mcq",
+          "stimulusId": "t1-s-r2",
+          "prompt": "이번 주 토요일에 비가 오면 어떻게 됩니까?",
+          "choices": [
+            "다음 주 토요일로 행사가 연기된다.",
+            "회사의 강당에서 등산 대신 운동한다.",
+            "아침 아홉 시로 출발 시간이 늦춰진다.",
+            "행사가 완전히 취소된다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "«비가 오면 행사는 다음 주 토요일로 연기됩니다» (ditunda ke Sabtu minggu depan)."
+        },
+        {
+          "id": "t1-01-q22",
+          "number": 22,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-detail",
+          "subTypeLabel": "Pengumuman, Urutan & Detail Bacaan",
+          "format": "mcq",
+          "stimulusId": "t1-s-r3",
+          "prompt": "봄에 얇은 겉옷을 챙기는 것이 좋은 이유는?",
+          "choices": [
+            "아침과 저녁에는 아직 쌀쌀하기 때문이다.",
+            "눈이 많이 내리기 때문이다.",
+            "비가 매일 오기 때문이다.",
+            "낮에 너무 덥기 때문이다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menjelaskan pagi dan malam hari di musim semi masih agak dingin (쌀쌀하므로)."
+        },
+        {
+          "id": "t1-01-q23",
+          "number": 23,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-detail",
+          "subTypeLabel": "Pengumuman, Urutan & Detail Bacaan",
+          "format": "mcq",
+          "stimulusId": "t1-s-r3",
+          "prompt": "이 글에서 여행하기에 가장 좋다고 말한 계절은?",
+          "choices": ["가을 (Musim Gugur)", "봄 (Musim Semi)", "여름 (Musim Panas)", "겨울 (Musim Dingin)"],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menyebutkan musim gugur (가을) langitnya tinggi dan sejuk, terbaik untuk berwisata."
+        },
+        {
+          "id": "t1-01-q24",
+          "number": 24,
+          "sectionId": "topik1-reading",
+          "subTypeId": "topik1-r-detail",
+          "subTypeLabel": "Pengumuman, Urutan & Detail Bacaan",
+          "format": "mcq",
+          "prompt": "다음 문장을 순서대로 바르게 배열한 것을 고르십시오:\n(가) 그래서 우산을 사러 편의점에 갔습니다.\n(나) 오늘 아침 집에서 나올 때는 날씨가 맑았습니다.\n(다) 그런데 오후가 되자 갑자기 비가 내리기 시작했습니다.",
+          "choices": ["(나) - (다) - (가)", "(가) - (나) - (다)", "(다) - (나) - (가)", "(나) - (가) - (다)"],
+          "answerIndex": 0,
+          "explanationId": "Urutan logis: pagi cerah (나) → namun sore mendadak hujan (다, 그런데) → jadi pergi beli payung (가, 그래서)."
+        }
+      ]
+    }
+  ]
+}

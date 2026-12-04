@@ -37,6 +37,8 @@ export const DAILY_PROGRAM_DAYS_MAP: Record<ExamVariantId, number> = {
   'toefl-ibt': 240, // 8 Bulan (4 Skills + Integrated Speaking/Writing + ~4.000 Vocab)
   ielts: 270, // 9 Bulan (4 Skills + Essay/Graph/Interview + ~4.500 Academic Vocab)
   toafl: 240, // 8 Bulan (Hijaiyah + Harakat + Gundul Bridge + Nahwu-Sharaf + ~3.000 Mufradat)
+  'topik-1': 120, // 4 Bulan (dari 0: Hangul & Batchim + ~1.800 Kosakata + 듣기/읽기 TOPIK I)
+  'topik-2': 300, // 10 Bulan (Hangul/Hanja + ~6.000 Kosakata + 쓰기 No. 51–54 + 듣기/읽기 TOPIK II)
 };
 
 export const PACE_CONFIG: Record<
@@ -95,6 +97,8 @@ const EXAM_TARGET_METRICS: Record<ExamVariantId, ExamTargetMetrics> = {
   'toefl-ibt': { vocabGoal: 4000, vocabUnitLabel: 'Kosakata Akademik', grammarGoal: 140, phase0BaseDays: 14 },
   ielts: { vocabGoal: 4500, vocabUnitLabel: 'Kosakata Akademik', grammarGoal: 150, phase0BaseDays: 14 },
   toafl: { vocabGoal: 3000, vocabUnitLabel: 'Mufradat Fusha', grammarGoal: 160, phase0BaseDays: 21 },
+  'topik-1': { vocabGoal: 1800, vocabUnitLabel: 'Kosakata TOPIK I', grammarGoal: 100, phase0BaseDays: 14 },
+  'topik-2': { vocabGoal: 6000, vocabUnitLabel: 'Kosakata & Hanja TOPIK II', grammarGoal: 240, phase0BaseDays: 14 },
 };
 
 export function formatTotalMonthsLabel(totalDays: number): string {
@@ -108,6 +112,7 @@ export function formatTotalMonthsLabel(totalDays: number): string {
 export function getVariantsForLanguage(language: SupportedLanguageId): ExamVariantId[] {
   if (language === 'ja') return ['jlpt-n5', 'jlpt-n4', 'jlpt-n3', 'jlpt-n2', 'jlpt-n1'];
   if (language === 'en') return ['toefl-itp', 'toefl-ibt', 'ielts', 'toeic'];
+  if (language === 'ko') return ['topik-1', 'topik-2'];
   return ['toafl'];
 }
 
@@ -134,6 +139,12 @@ export function getDefaultVariantForLanguage(
       return activeExamTrack;
     }
     return 'toefl-itp';
+  }
+  if (language === 'ko') {
+    if (activeExamTrack === 'topik-1' || activeExamTrack === 'topik-2') {
+      return activeExamTrack;
+    }
+    return 'topik-1';
   }
   return 'toafl';
 }
@@ -267,6 +278,68 @@ function buildPhases(
     ];
   }
 
+  if (guide.language === 'ko') {
+    const isTopik2 = guide.variantId === 'topik-2';
+    return [
+      {
+        phase: 0,
+        title: 'Fase 0 · Aksara Hangul, Batchim & Aturan Bunyi',
+        dayStart: 1,
+        dayEnd: p0End,
+        focus:
+          'Kuasai 14 konsonan dasar, 10 vokal dasar, konsonan ganda (쌍자음), batchim (받침), dan aturan pelafalan 연음·비음화 hingga bebas romanisasi.',
+        milestoneBadge: 'Target: 100% Baca Hangul Tanpa Romanisasi',
+        canSkipToNextPhase: true,
+      },
+      {
+        phase: 1,
+        title: 'Fase 1 · Kosakata (어휘), Hanja-eo & Tata Bahasa (문법) + SRS',
+        dayStart: p0End + 1,
+        dayEnd: p1End,
+        focus: `Bangun ${metrics.vocabGoal.toLocaleString('id-ID')} ${metrics.vocabUnitLabel.toLowerCase()}, partikel (은/는·이/가·을/를), dan konektor kalimat TOPIK lewat SRS harian.`,
+        milestoneBadge: `Target: ${metrics.vocabGoal.toLocaleString('id-ID')} Kosakata · Pola 문법`,
+        canSkipToNextPhase: true,
+      },
+      {
+        phase: 2,
+        title: 'Fase 2 · Membaca (읽기) & Menyimak (듣기) Terpadu',
+        dayStart: p1End + 1,
+        dayEnd: p2End,
+        focus:
+          'Pahami arti utuh wacana pengumuman/artikel & dialog Korea via Pra-Kosakata, Glosarium Klik-Kata, dan Bedah Kalimat per tipe soal TOPIK.',
+        milestoneBadge: 'Target: Paham Penuh 읽기 & 듣기 TOPIK',
+        canSkipToNextPhase: true,
+      },
+      {
+        phase: 3,
+        title: isTopik2
+          ? 'Fase 3 · Produksi Menulis 쓰기 (No. 51–54) & Pacing'
+          : 'Fase 3 · Drilling Kecepatan & Eliminasi Pengecoh',
+        dayStart: p2End + 1,
+        dayEnd: p3End,
+        focus: isTopik2
+          ? 'Latih gaya tulis formal 한다체, analisis grafik No. 53 (200–300 karakter), dan esai argumentatif No. 54 (600–700 karakter) di Studio AI.'
+          : 'Kalibrasi kecepatan detik/soal resmi TOPIK I dan tutup tipe soal terlemah hingga akurasi ≥ 80%.',
+        milestoneBadge: isTopik2
+          ? 'Target: Kerangka 쓰기 No. 51–54 Solid'
+          : 'Target: Akurasi Drilling ≥ 80%',
+        canSkipToNextPhase: false,
+      },
+      {
+        phase: 4,
+        title: `Fase 4 · Simulasi Utuh ${guide.title} & Gladi Bersih`,
+        dayStart: p3End + 1,
+        dayEnd: totalDays,
+        focus:
+          'Simulasi paket ujian utuh berbatas waktu nyata, audit skor tiap seksi, dan ceklis kesiapan lokasi ujian TOPIK.',
+        milestoneBadge: isTopik2
+          ? 'Target: Lulus TOPIK II (3급–6급)'
+          : 'Target: Lulus TOPIK I (2급 ≥ 140/200)',
+        canSkipToNextPhase: false,
+      },
+    ];
+  }
+
   // English variants (TOEIC, TOEFL ITP, TOEFL iBT, IELTS)
   const hasProd = guide.sections.some(
     (s) => s.skillCategories.includes('writing') || s.skillCategories.includes('speaking')
@@ -353,6 +426,8 @@ function buildMilestoneNote(
         ? 'Aksara Kana'
         : guide.language === 'ar'
         ? 'Hijaiyah & Harakat'
+        : guide.language === 'ko'
+        ? 'Hangul & Batchim'
         : 'Fonetik & Sintaksis';
     return `${label} · Unit ${unitNum}/${units.length}`;
   }
@@ -393,24 +468,28 @@ function getAllQuestionTypes(
 function getVocabView(language: SupportedLanguageId): { view: ActiveView; label: string } {
   if (language === 'ja') return { view: 'kana-vocab', label: 'Kosakata & Kanji JLPT' };
   if (language === 'ar') return { view: 'lang-vocab', label: 'Mufradat & Istilah TOAFL' };
+  if (language === 'ko') return { view: 'lang-vocab', label: 'Kosakata TOPIK (어휘)' };
   return { view: 'lang-vocab', label: 'Academic & Exam Vocabulary' };
 }
 
 function getGrammarView(language: SupportedLanguageId): { view: ActiveView; label: string } {
   if (language === 'ja') return { view: 'grammar', label: 'Tata Bahasa (Bunpō)' };
   if (language === 'ar') return { view: 'lang-grammar', label: 'Qawaid & Tarakib' };
+  if (language === 'ko') return { view: 'lang-grammar', label: 'Tata Bahasa Korea (문법)' };
   return { view: 'lang-grammar', label: 'Grammar & Structure' };
 }
 
 function getReadingView(language: SupportedLanguageId): { view: ActiveView; label: string } {
   if (language === 'ja') return { view: 'reading', label: 'Membaca (Dokkai)' };
   if (language === 'ar') return { view: 'lang-reading', label: 'Fahmul Maqru (Qira’ah)' };
+  if (language === 'ko') return { view: 'lang-reading', label: 'Membaca TOPIK (읽기)' };
   return { view: 'lang-reading', label: 'Reading Comprehension' };
 }
 
 function getListeningView(language: SupportedLanguageId): { view: ActiveView; label: string } {
   if (language === 'ja') return { view: 'listening', label: 'Menyimak (Chōkai)' };
   if (language === 'ar') return { view: 'lang-listening', label: 'Fahmul Masmu’ (Istima’)' };
+  if (language === 'ko') return { view: 'lang-listening', label: 'Menyimak TOPIK (듣기)' };
   return { view: 'lang-listening', label: 'Listening Comprehension' };
 }
 

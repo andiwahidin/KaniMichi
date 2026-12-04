@@ -98,7 +98,7 @@ export const SettingsModal: React.FC = () => {
   const [confirmReset, setConfirmReset] = useState<'fresh' | 'starter' | null>(null);
 
   // Listening Multi-Speaker Neural Audio Preview State
-  const [testLang, setTestLang] = useState<'ja' | 'en' | 'ar'>('en');
+  const [testLang, setTestLang] = useState<'ja' | 'en' | 'ar' | 'ko'>('en');
   const [isTestingAudio, setIsTestingAudio] = useState(false);
   const [isLoadingTestAudio, setIsLoadingTestAudio] = useState(false);
   const [testAudioSource, setTestAudioSource] = useState<DialogueAudioSource | null>(null);
@@ -117,13 +117,14 @@ export const SettingsModal: React.FC = () => {
 
   // Manual Offline Browser Voice Overrides State
   const [showVoiceOverrides, setShowVoiceOverrides] = useState(false);
-  const [overrideLangTab, setOverrideLangTab] = useState<'en' | 'ja' | 'ar'>('en');
+  const [overrideLangTab, setOverrideLangTab] = useState<'en' | 'ja' | 'ar' | 'ko'>('en');
   const [browserVoices, setBrowserVoices] = useState<
-    Record<'en' | 'ja' | 'ar', SpeechSynthesisVoice[]>
+    Record<'en' | 'ja' | 'ar' | 'ko', SpeechSynthesisVoice[]>
   >({
     en: [],
     ja: [],
     ar: [],
+    ko: [],
   });
 
   // Multi-API-Key Gemini Pool State (Admin & Regular Users)
@@ -179,6 +180,7 @@ export const SettingsModal: React.FC = () => {
         en: getAvailableBrowserVoicesForLang('en'),
         ja: getAvailableBrowserVoicesForLang('ja'),
         ar: getAvailableBrowserVoicesForLang('ar'),
+        ko: getAvailableBrowserVoicesForLang('ko'),
       });
     };
     loadVoices();
@@ -303,7 +305,7 @@ export const SettingsModal: React.FC = () => {
   };
 
   const handleVoiceOverrideChange = (
-    lang: 'en' | 'ja' | 'ar',
+    lang: 'en' | 'ja' | 'ar' | 'ko',
     slot: 'female' | 'male' | 'narrator',
     value: string
   ) => {
@@ -1122,6 +1124,7 @@ export const SettingsModal: React.FC = () => {
                           { id: 'en', label: 'Inggris' },
                           { id: 'ja', label: 'Jepang' },
                           { id: 'ar', label: 'Arab' },
+                          { id: 'ko', label: 'Korea' },
                         ] as const
                       ).map((l) => (
                         <button
@@ -1194,6 +1197,7 @@ export const SettingsModal: React.FC = () => {
                         { id: 'en', label: 'Inggris' },
                         { id: 'ja', label: 'Jepang' },
                         { id: 'ar', label: 'Arab' },
+                        { id: 'ko', label: 'Korea' },
                       ] as const
                     ).map((l) => (
                       <button

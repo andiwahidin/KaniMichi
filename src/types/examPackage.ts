@@ -11,7 +11,9 @@ export type ExamVariantId =
   | 'toefl-ibt'
   | 'ielts'
   | 'toeic'
-  | 'toafl';
+  | 'toafl'
+  | 'topik-1'
+  | 'topik-2';
 
 export type ExamQuestionFormat =
   | 'mcq'

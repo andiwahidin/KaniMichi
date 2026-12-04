@@ -4,11 +4,13 @@ import type { SkillTopicDomain, SkillTopicUnit } from '../../types/skillTopic';
 import { AR_SKILL_TOPICS } from './arTopics';
 import { EN_SKILL_TOPICS } from './enTopics';
 import { JA_SKILL_TOPICS } from './jaTopics';
+import { KO_SKILL_TOPICS } from './koTopics';
 
 export const ALL_SKILL_TOPICS: SkillTopicUnit[] = [
   ...EN_SKILL_TOPICS,
   ...JA_SKILL_TOPICS,
   ...AR_SKILL_TOPICS,
+  ...KO_SKILL_TOPICS,
 ];
 
 export const SKILL_TOPICS_BY_ID: Record<string, SkillTopicUnit> = Object.fromEntries(
@@ -115,6 +117,41 @@ export function getSkillDomainLabel(
           title: 'Insya’ & Kalam · Menulis & Berbicara Fusha',
           subtitle: 'Pelajari kerangka esai akademik dan rawabith Fusha sebelum praktik produksi penuh.',
           shortLabel: 'Insya’ & Kalam',
+        };
+    }
+  }
+
+  if (language === 'ko') {
+    switch (skill) {
+      case 'reading':
+        return {
+          title: 'Ilgi (읽기) · Membaca TOPIK I & II',
+          subtitle: 'Kuasai strategi gagasan utama, pengumuman, urutan kalimat, dan teks akademik Korea sebelum latihan.',
+          shortLabel: 'Reading (읽기)',
+        };
+      case 'listening':
+        return {
+          title: 'Deutgi (듣기) · Menyimak TOPIK I & II',
+          subtitle: 'Pelajari pola revisi jadwal, tindakan lanjutan, dan hukum pelafalan 연음화 sebelum latihan audio ko-KR.',
+          shortLabel: 'Listening (듣기)',
+        };
+      case 'grammar':
+        return {
+          title: 'Munbeop (문법) · Tata Bahasa TOPIK I & II',
+          subtitle: 'Bedah perbedaan halus partikel, penghubung sebab-akibat, dan gaya tulis formal sebelum masuk kuis.',
+          shortLabel: 'Grammar (문법)',
+        };
+      case 'vocab':
+        return {
+          title: 'Eohwi (어휘) · Kosakata & Akar Hanja TOPIK',
+          subtitle: 'Kuasai akar kata Hanja, kolokasi wajib, dan pasangan antonim sebelum menguji ketepatan kontekstual.',
+          shortLabel: 'Kosakata (어휘)',
+        };
+      case 'studio':
+        return {
+          title: 'Sseugi (쓰기) & Malhagi · Menulis Esai TOPIK II',
+          subtitle: 'Pelajari template No. 51–54 dan aturan 한다체 sebelum praktik menulis esai berpenilaian AI.',
+          shortLabel: 'Writing (쓰기)',
         };
     }
   }

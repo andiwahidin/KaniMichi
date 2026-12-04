@@ -35,7 +35,7 @@ import { getExamGuideBlueprint } from '../data/examGuides';
 import { EXAM_VARIANT_CATALOG } from '../data/examPackageLoader';
 import type { DailyPaceMode, DailyStudyTask, DailyTaskActionTarget } from '../types/examGuide';
 import type { ExamVariantId } from '../types/examPackage';
-import type { SupportedLanguageId } from '../types/language';
+import type { ExamTrackId, SupportedLanguageId } from '../types/language';
 import { LiveProficiencyCard } from './LiveProficiencyCard';
 import { PhaseSkipPlacementModal } from './PhaseSkipPlacementModal';
 import { ReadinessSummaryStrip } from './ReadinessSummaryStrip';
@@ -93,6 +93,12 @@ const LANG_CONFIG: Record<
     accentText: 'text-[#059669] dark:text-emerald-400',
     accentBg: 'bg-[#059669] hover:bg-[#047857]',
   },
+  ko: {
+    name: 'Bahasa Korea',
+    subtitle: 'Program Harian TOPIK I & II',
+    accentText: 'text-[#4F46E5] dark:text-indigo-400',
+    accentBg: 'bg-[#4F46E5] hover:bg-[#4338CA]',
+  },
 };
 
 export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
@@ -131,6 +137,7 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
   const srsDueCounts = useMemo(() => {
     let en = 0;
     let ar = 0;
+    let ko = 0;
     if (!state.settings.vacationMode) {
       for (const p of Object.values(state.langSrsProgress ?? {})) {
         if (
@@ -141,18 +148,19 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
         ) {
           if (p.lang === 'en') en += 1;
           else if (p.lang === 'ar') ar += 1;
+          else if (p.lang === 'ko') ko += 1;
         }
       }
     }
-    return { ja: availableReviews.length, en, ar };
+    return { ja: availableReviews.length, en, ar, ko };
   }, [availableReviews.length, liveNow, state.langSrsProgress, state.settings.vacationMode]);
 
   // =========================================================================
   // UNIFIED ALL-LANGUAGE DAILY OVERVIEW (scope === 'all')
   // =========================================================================
   if (scope === 'all') {
-    const langs: SupportedLanguageId[] = ['ja', 'en', 'ar'];
-    const totalDue = srsDueCounts.ja + srsDueCounts.en + srsDueCounts.ar;
+    const langs: SupportedLanguageId[] = ['ja', 'en', 'ar', 'ko'];
+    const totalDue = srsDueCounts.ja + srsDueCounts.en + srsDueCounts.ar + srsDueCounts.ko;
 
     return (
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 pb-16 min-w-0">
@@ -187,8 +195,8 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
           </div>
         </section>
 
-        {/* 3 Language Daily Program Cards */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {/* 4 Language Daily Program Cards */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {langs.map((lang) => {
             const cfg = LANG_CONFIG[lang];
             const variantId =
@@ -307,7 +315,7 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
   }
 
   // =========================================================================
-  // SINGLE-LANGUAGE DAILY PROGRAM HUB ('ja' | 'en' | 'ar')
+  // SINGLE-LANGUAGE DAILY PROGRAM HUB ('ja' | 'en' | 'ar' | 'ko')
   // =========================================================================
   return (
     <LanguageDailyWorkspace
@@ -355,7 +363,7 @@ interface LanguageDailyWorkspaceProps {
   srsDueCount: number;
   jaLessonsCount: number;
   activeExamTrack: string | null;
-  setActiveExamTrack: (track: 'toefl-itp' | 'toefl-ibt' | 'ielts' | 'toeic' | 'toafl' | null) => void;
+  setActiveExamTrack: (track: ExamTrackId | null) => void;
   onOpenAction: (variantId: ExamVariantId, taskId: string, target: DailyTaskActionTarget) => void;
   toggleDailyTaskDone: (variantId: ExamVariantId, taskId: string) => void;
   completeDailyDayAndAdvance: (
@@ -489,7 +497,9 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
       vId === 'toefl-ibt' ||
       vId === 'ielts' ||
       vId === 'toeic' ||
-      vId === 'toafl'
+      vId === 'toafl' ||
+      vId === 'topik-1' ||
+      vId === 'topik-2'
     ) {
       setActiveExamTrack(vId);
     }

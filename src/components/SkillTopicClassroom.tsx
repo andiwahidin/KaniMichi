@@ -90,6 +90,7 @@ const STAGE_META: {
 function getDefaultAudioLang(language: SkillTopicUnit['language']): string {
   if (language === 'ja') return 'ja-JP';
   if (language === 'ar') return 'ar-SA';
+  if (language === 'ko') return 'ko-KR';
   return 'en-US';
 }
 

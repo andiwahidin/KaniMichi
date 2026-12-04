@@ -1,0 +1,266 @@
+{
+  "pack": "pack1",
+  "items": [
+    {
+      "id": "ko-r-001",
+      "lang": "ko",
+      "order": 1,
+      "title": "주말 등산 동호회 안내 (Pengumuman Klub Mendaki Akhir Pekan)",
+      "tracks": ["topik-1"],
+      "genre": "TOPIK I 읽기 · Pengumuman & Kehidupan Sehari-hari",
+      "recommendedMinutes": 4,
+      "paragraphs": [
+        "우리 회사 등산 동호회에서는 이번 주 토요일에 북한산으로 등산을 갈 예정입니다. 아침 여덟 시까지 지하철 3호선 구파발역 1번 출구 앞에서 모입니다.",
+        "참가비는 무료이지만 점심 도시락과 마실 물은 각자 준비해야 합니다. 비가 오면 행사는 다음 주 토요일로 연기됩니다. 참가를 원하는 분은 목요일 오후 다섯 시까지 김민수 대리에게 문자로 연락해 주시기 바랍니다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "동호회", "meaningId": "klub hobi / komunitas" },
+        { "term": "예정이다", "meaningId": "dijadwalkan / berencana" },
+        { "term": "연기되다", "meaningId": "ditunda" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-001-q1",
+          "questionType": "detail",
+          "prompt": "이 글의 내용과 같은 것은 무엇입니까?",
+          "choices": [
+            "참가자는 도시락과 물을 직접 준비해야 한다.",
+            "일요일 아침 여덟 시에 구파발역에서 모인다.",
+            "비가 와도 이번 주 토요일에 등산을 간다.",
+            "참가비로 만 원을 내야 한다."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 2 menyebutkan «점심 도시락과 마실 물은 각자 준비해야 합니다» (bekal makan siang dan air minum harus disiapkan masing-masing)."
+        },
+        {
+          "id": "ko-r-001-q2",
+          "questionType": "detail",
+          "prompt": "등산에 참가하고 싶은 사람은 언제까지 연락해야 합니까?",
+          "choices": [
+            "목요일 오후 다섯 시까지",
+            "토요일 아침 여덟 시까지",
+            "금요일 저녁까지",
+            "다음 주 월요일까지"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Kalimat terakhir menyatakan batas pendaftaran via pesan singkat adalah 목요일 오후 다섯 시까지 (Kamis pukul 17.00)."
+        }
+      ]
+    },
+    {
+      "id": "ko-r-002",
+      "lang": "ko",
+      "order": 2,
+      "title": "한국의 사계절과 옷차림 (Empat Musim di Korea & Pakaian)",
+      "tracks": ["topik-1"],
+      "genre": "TOPIK I 읽기 · Budaya & Kehidupan",
+      "recommendedMinutes": 5,
+      "paragraphs": [
+        "한국에는 봄, 여름, 가을, 겨울의 사계절이 뚜렷하게 나타납니다. 봄에는 날씨가 따뜻하고 벚꽃이 피어서 공원에 꽃구경을 가는 사람들이 많습니다. 하지만 아침과 저녁에는 아직 쌀쌀하므로 얇은 겉옷을 챙기는 것이 좋습니다.",
+        "여름에는 덥고 습해서 반팔 옷을 입고, 장마철에는 비가 자주 오기 때문에 우산을 항상 가지고 다닙니다. 가을은 하늘이 높고 선선해서 여행하기 가장 좋은 계절이며, 겨울에는 눈이 내리고 매우 추워서 두꺼운 외투와 장갑이 필요합니다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "뚜렷하다", "meaningId": "jelas, kontras" },
+        { "term": "쌀쌀하다", "meaningId": "agak sejuk / dingin" },
+        { "term": "장마철", "meaningId": "musim hujan berkepanjangan" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-002-q1",
+          "questionType": "detail",
+          "prompt": "봄에 얇은 겉옷을 챙기는 것이 좋은 이유는 무엇입니까?",
+          "choices": [
+            "아침과 저녁에는 아직 쌀쌀하기 때문이다.",
+            "비가 매일 많이 내리기 때문이다.",
+            "눈이 많이 와서 춥기 때문이다.",
+            "낮에 너무 덥고 습하기 때문이다."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 1 menjelaskan: «아침과 저녁에는 아직 쌀쌀하므로 얇은 겉옷을 챙기는 것이 좋습니다»."
+        },
+        {
+          "id": "ko-r-002-q2",
+          "questionType": "detail",
+          "prompt": "글쓴이가 여행하기 가장 좋다고 말한 계절은 언제입니까?",
+          "choices": ["가을", "봄", "여름", "겨울"],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 2 menyebutkan «가을은 하늘이 높고 선선해서 여행하기 가장 좋은 계절» (musim gugur)."
+        }
+      ]
+    },
+    {
+      "id": "ko-r-003",
+      "lang": "ko",
+      "order": 3,
+      "title": "도서관 야간 연장 운영 안내 (Jam Operasional Perpustakaan)",
+      "tracks": ["topik-1"],
+      "genre": "TOPIK I 읽기 · Pengumuman Publik",
+      "recommendedMinutes": 4,
+      "paragraphs": [
+        "서울 시민 도서관은 직장인과 학생들의 편의를 위해 6월부터 열람실 운영 시간을 밤 열 시까지 연장합니다. 원래는 저녁 일곱 시에 문을 닫았지만, 퇴근 후 책을 읽고 싶어 하는 시민들의 요청이 많았습니다.",
+        "단, 자료 대출과 반납은 기존과 같이 저녁 일곱 시까지만 가능합니다. 밤 일곱 시 이후에는 건물 1층의 무인 반납기를 이용해 주시기 바랍니다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "연장하다", "meaningId": "memperpanjang (waktu)" },
+        { "term": "대출 / 반납", "meaningId": "peminjaman / pengembalian" },
+        { "term": "무인 반납기", "meaningId": "mesin pengembalian otomatis tanpa petugas" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-003-q1",
+          "questionType": "detail",
+          "prompt": "6월부터 밤 여덟 시에 도서관에서 할 수 있는 일은 무엇입니까?",
+          "choices": [
+            "열람실에서 공부하거나 무인 반납기로 책을 반납하기",
+            "데스크에서 새 책을 직접 대출하기",
+            "직원에게 도서관 회원증을 새로 발급받기",
+            "도서관이 닫혀서 들어갈 수 없다"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Ruang baca (열람실) buka sampai 22.00 dan pengembalian setelah 19.00 memakai 무인 반납기, sedangkan peminjaman (대출) hanya sampai 19.00."
+        }
+      ]
+    },
+    {
+      "id": "ko-r-004",
+      "lang": "ko",
+      "order": 4,
+      "title": "공유 자전거 이용 증가와 도시 교통의 변화",
+      "tracks": ["topik-2"],
+      "genre": "TOPIK II 읽기 · Sosial & Perkotaan",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "최근 대도시를 중심으로 스마트폰 앱을 통해 간편하게 대여할 수 있는 공유 자전거 이용자가 꾸준히 증가하고 있다. 특히 지하철역이나 버스 정류장에서 목적지까지 애매하게 떨어져 있는 '단거리 이동' 구간에서 공유 자전거가 큰 인기를 끌고 있다.",
+        "공유 자전거는 출퇴근 시간대의 교통 혼잡을 줄여 줄 뿐만 아니라 자동차 배출가스를 감소시켜 도심 대기 질 개선에도 긍정적인 영향을 미친다. 또한 저렴한 이용 요금 덕분에 학생과 직장인 모두 부담 없이 활용할 수 있다는 장점이 있다.",
+        "그러나 이용자가 늘어남에 따라 자전거 전용 도로 부족과 무분별한 주차 문제도 함께 제기되고 있다. 전문가들은 공유 자전거가 지속 가능한 친환경 교통수단으로 자리 잡기 위해서는 안전 인프라 확충과 성숙한 시민 의식이 뒷받침되어야 한다고 강조한다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "공유 자전거", "meaningId": "sepeda berbagi (bike-sharing)" },
+        { "term": "대기 질 개선", "meaningId": "perbaikan kualitas udara" },
+        { "term": "무분별하다", "meaningId": "sembarangan / tanpa aturan" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-004-q1",
+          "questionType": "inference",
+          "prompt": "이 글의 중심 생각으로 가장 알맞은 것은 무엇입니까?",
+          "choices": [
+            "공유 자전거가 정착하려면 안전 인프라 확충과 성숙한 이용 문화가 함께 필요하다.",
+            "공유 자전거는 요금이 비싸서 직장인보다 관광객에게 적합하다.",
+            "공유 자전거 도입으로 도시의 모든 지하철 노선이 축소되었다.",
+            "공유 자전거는 장거리 출퇴근에만 효과적이다."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 3 menyimpulkan gagasan utama penulis (중심 생각): perlu infrastruktur aman dan kesadaran warga agar bike-sharing berkelanjutan."
+        },
+        {
+          "id": "ko-r-004-q2",
+          "questionType": "detail",
+          "prompt": "글의 내용과 일치하지 않는 것을 고르십시오.",
+          "choices": [
+            "공유 자전거는 대기 오염을 심화시키는 주요 원인으로 꼽힌다.",
+            "스마트폰 앱으로 간편하게 빌릴 수 있다.",
+            "단거리 이동 구간에서 특히 인기가 높다.",
+            "이용자 증가와 함께 무분별한 주차 문제가 제기되고 있다."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 2 menyatakan sebaliknya: sepeda berbagi mengurangi emisi dan memperbaiki kualitas udara (대기 질 개선)."
+        }
+      ]
+    },
+    {
+      "id": "ko-r-005",
+      "lang": "ko",
+      "order": 5,
+      "title": "디지털 피로와 '디지털 디톡스'의 필요성",
+      "tracks": ["topik-2"],
+      "genre": "TOPIK II 읽기 · Psikologi & Gaya Hidup Modern",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "현대인은 아침에 눈을 뜨는 순간부터 잠들기 직전까지 스마트폰과 컴퓨터 화면에 노출되어 있다. 디지털 기기는 정보 검색과 업무 효율을 획기적으로 높여 주었지만, 끊임없는 알림과 과도한 정보 유입으로 인해 뇌가 쉴 틈을 잃어버리는 '디지털 피로'를 유발하고 있다.",
+        "연구 결과에 따르면 잠들기 한 시간 전까지 스마트폰을 사용하는 사람은 그렇지 않은 사람에 비해 수면의 질이 현저히 떨어지고 낮 시간대 집중력도 저하되는 경향을 보였다. 이에 따라 최근에는 일정 시간 디지털 기기 사용을 의도적으로 중단하는 '디지털 디톡스'가 주목받고 있다.",
+        "디지털 디톡스는 기기를 완전히 버리자는 극단적인 주장이 아니다. 식사 시간이나 취침 전 한 시간만이라도 알림을 끄고 독서나 산책 같은 오프라인 활동에 집중하는 작은 습관만으로도 정신적 여유를 회복하고 인간관계의 깊이를 되찾을 수 있다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "획기적이다", "meaningId": "revolusioner / luar biasa besar" },
+        { "term": "현저히", "meaningId": "secara mencolok / signifikan" },
+        { "term": "극단적이다", "meaningId": "ekstrem" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-005-q1",
+          "questionType": "inference",
+          "prompt": "글쓴이가 바라보는 '디지털 디톡스'의 올바른 실천 방향은 무엇입니까?",
+          "choices": [
+            "식사나 취침 전 등 일정 시간만이라도 의도적으로 기기 알림을 끄고 휴식하는 것",
+            "모든 스마트폰과 컴퓨터를 영구히 폐기하고 아날로그로 돌아가는 것",
+            "업무 시간을 줄이기 위해 알림을 더 자주 확인하는 것",
+            "수면 시간을 줄여서라도 디지털 기술을 더 익히는 것"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 3 menegaskan bukan tindakan ekstrem membuang gawai, melainkan kebiasaan kecil mematikan notifikasi saat makan atau 1 jam sebelum tidur."
+        },
+        {
+          "id": "ko-r-005-q2",
+          "questionType": "detail",
+          "prompt": "이 글에서 언급한 '디지털 피로'의 원인으로 알맞은 것은?",
+          "choices": [
+            "끊임없는 알림과 과도한 정보 유입으로 뇌가 쉬지 못함",
+            "스마트폰 배터리 수명이 너무 짧음",
+            "인터넷 요금이 해마다 크게 상승함",
+            "오프라인 서점의 수가 지나치게 많음"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 1 menjelaskan: «끊임없는 알림과 과도한 정보 유입으로 인해 뇌가 쉴 틈을 잃어버리는 디지털 피로»."
+        }
+      ]
+    },
+    {
+      "id": "ko-r-006",
+      "lang": "ko",
+      "order": 6,
+      "title": "한옥의 과학적 지혜: 온돌과 마루의 조화",
+      "tracks": ["topik-2"],
+      "genre": "TOPIK II 읽기 · Budaya & Sains Tradisional",
+      "recommendedMinutes": 7,
+      "paragraphs": [
+        "한국의 전통 가옥인 한옥은 한반도의 극명한 사계절 기후에 적응하기 위해 발달한 과학적인 건축물이다. 겨울에는 시베리아 기단의 영향으로 매서운 한파가 몰아치고, 여름에는 고온다습한 장마와 무더위가 이어진다. 한옥은 이 상반된 기후 조건을 '온돌'과 '마루'라는 두 공간의 조화로 슬기롭게 극복했다.",
+        "온돌은 아궁이에서 피운 불의 열기가 방바닥 아래의 구들장을 데워 실내를 따뜻하게 유지하는 난방 방식이다. 공기를 직접 데우는 서양의 벽난로와 달리 바닥의 돌이 열기를 오래 머금고 천천히 방출하기 때문에 적은 연료로도 밤새 온기를 유지할 수 있다.",
+        "반면에 여름철 주 생활 공간인 대청마루는 바닥을 지면에서 띄워 짓고 앞뒤 문을 활짝 열 수 있게 설계했다. 덕분에 마루 아래의 서늘한 공기가 위로 올라오고 바람이 집 안을 관통하여 에어컨 없이도 쾌적한 실내 환경을 만들어 낸다. 이처럼 한옥은 자연을 억지로 통제하기보다 자연의 원리를 활용한 친환경 건축의 모범이라 할 수 있다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "극명하다", "meaningId": "sangat kontras / jelas sekali" },
+        { "term": "상반되다", "meaningId": "bertolak belakang" },
+        { "term": "방출하다", "meaningId": "melepaskan / memancarkan (panas)" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-006-q1",
+          "questionType": "detail",
+          "prompt": "온돌이 적은 연료로도 밤새 따뜻함을 유지할 수 있는 이유는 무엇입니까?",
+          "choices": [
+            "방바닥 아래의 돌(구들장)이 열기를 오래 머금었다가 천천히 방출하기 때문이다.",
+            "벽난로처럼 실내 공기를 매우 빠르게 직접 가열하기 때문이다.",
+            "앞뒤 문을 활짝 열어 차가운 공기를 순환시키기 때문이다.",
+            "바닥을 지면에서 높게 띄워 바람을 막기 때문이다."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Paragraf 2 menjelaskan batu lantai (구들장) menyimpan panas lama dan melepaskannya perlahan (열기를 오래 머금고 천천히 방출)."
+        },
+        {
+          "id": "ko-r-006-q2",
+          "questionType": "inference",
+          "prompt": "글쓴이가 한옥을 '친환경 건축의 모범'이라고 평가한 근거로 가장 알맞은 것은?",
+          "choices": [
+            "자연을 억지로 통제하지 않고 자연의 열과 바람 원리를 건축에 활용했기 때문이다.",
+            "건축 비용이 현대 아파트보다 훨씬 비싸기 때문이다.",
+            "오직 여름철에만 사용할 수 있도록 단순하게 설계했기 때문이다.",
+            "서양의 벽난로 기술을 그대로 도입했기 때문이다."
+          ],
+          "correctIndex": 0,
+          "explanationId": "Kalimat penutup menegaskan «자연을 억지로 통제하기보다 자연의 원리를 활용한 친환경 건축의 모범»."
+        }
+      ]
+    }
+  ]
+}

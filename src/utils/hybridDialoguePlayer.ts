@@ -1105,7 +1105,7 @@ export function formatAudioSourceLabel(source: DialogueAudioSource | null): stri
 }
 
 export function buildTwoSpeakerSampleCues(
-  lang: 'ja' | 'en' | 'ar',
+  lang: 'ja' | 'en' | 'ar' | 'ko',
   enAccent: 'en-US' | 'en-GB' = 'en-US'
 ): { cues: MultiLangDialogueCue[]; defaultLang: string } {
   if (lang === 'ja') {
@@ -1145,6 +1145,27 @@ export function buildTwoSpeakerSampleCues(
           role: 'male',
           text: 'وَعَلَيْكُمُ السَّلَامُ، لَا، سَتَبْدَأُ بَعْدَ عَشْرِ دَقَائِقَ إِنْ شَاءَ اللَّهُ.',
           lang: 'ar-SA',
+          pauseAfterMs: 300,
+        },
+      ],
+    };
+  }
+  if (lang === 'ko') {
+    return {
+      defaultLang: 'ko-KR',
+      cues: [
+        {
+          id: 'sample-1',
+          role: 'female',
+          text: '실례합니다, 도서관이 오늘 몇 시까지 열어요?',
+          lang: 'ko-KR',
+          pauseAfterMs: 420,
+        },
+        {
+          id: 'sample-2',
+          role: 'male',
+          text: '오늘은 저녁 아홉 시까지 운영합니다. 열람실은 이층에 있습니다.',
+          lang: 'ko-KR',
           pauseAfterMs: 300,
         },
       ],

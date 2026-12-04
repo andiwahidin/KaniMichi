@@ -27,6 +27,8 @@ import {
   arVocabLoader,
   enGrammarLoader,
   enVocabLoader,
+  koGrammarLoader,
+  koVocabLoader,
 } from '../data/langPackLoader';
 import type { ExamVariantId, FullExamPackage } from '../types/examPackage';
 import type { LangGrammarItem, LangVocabItem } from '../types/language';
@@ -76,6 +78,8 @@ export const ActiveComprehensionLab: React.FC<ActiveComprehensionLabProps> = ({
   const [enGrammar, setEnGrammar] = useState<LangGrammarItem[]>([]);
   const [arVocab, setArVocab] = useState<LangVocabItem[]>([]);
   const [arGrammar, setArGrammar] = useState<LangGrammarItem[]>([]);
+  const [koVocab, setKoVocab] = useState<LangVocabItem[]>([]);
+  const [koGrammar, setKoGrammar] = useState<LangGrammarItem[]>([]);
 
   // Mode A (Cloze) state
   const [clozeItems, setClozeItems] = useState<ContextualClozeItem[]>([]);
@@ -162,6 +166,15 @@ export const ActiveComprehensionLab: React.FC<ActiveComprehensionLabProps> = ({
           if (active) setArGrammar(items);
         })
       );
+    } else if (language === 'ko') {
+      tasks.push(
+        koVocabLoader.loadAll().then((items) => {
+          if (active) setKoVocab(items);
+        }),
+        koGrammarLoader.loadAll().then((items) => {
+          if (active) setKoGrammar(items);
+        })
+      );
     }
 
     Promise.all(tasks)
@@ -192,6 +205,8 @@ export const ActiveComprehensionLab: React.FC<ActiveComprehensionLabProps> = ({
           enGrammar,
           arVocab,
           arGrammar,
+          koVocab,
+          koGrammar,
           packages,
           englishAccent: defaultEnLocale,
           count: 8,
@@ -205,7 +220,7 @@ export const ActiveComprehensionLab: React.FC<ActiveComprehensionLabProps> = ({
       setClozeDone(false);
       setClozeStartTs(Date.now());
     },
-    [language, variantId, dataset, enVocab, enGrammar, arVocab, arGrammar, packages, defaultEnLocale, stopAudio]
+    [language, variantId, dataset, enVocab, enGrammar, arVocab, arGrammar, koVocab, koGrammar, packages, defaultEnLocale, stopAudio]
   );
 
   const startFreshTrap = useCallback(
@@ -366,11 +381,19 @@ export const ActiveComprehensionLab: React.FC<ActiveComprehensionLabProps> = ({
     }
     setIsLoadingAudio(true);
     setIsPlayingAudio(true);
+    const trapFallbackLocale =
+      language === 'ja'
+        ? 'ja-JP'
+        : language === 'ar'
+        ? 'ar-SA'
+        : language === 'ko'
+        ? 'ko-KR'
+        : defaultEnLocale;
     const { cues, resolvedLocale, effectiveRate } = buildExamDialogueCues(
       activeTrap.stimulus,
       variantId,
       activeTrap.question.subTypeId,
-      defaultEnLocale
+      trapFallbackLocale
     );
     const handle = playHybridDialogue(cues, {
       defaultLang: resolvedLocale,

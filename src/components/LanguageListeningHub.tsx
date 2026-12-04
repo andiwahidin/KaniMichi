@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getLangListeningLoader } from '../data/langPackLoader';
-import type { LangListeningTrack } from '../types/language';
+import type { LangListeningTrack, NonJaLanguageId } from '../types/language';
 import type { SpeakerRole } from '../types/listening';
 import { formatArabicDisplay } from '../utils/arabic';
 import {
@@ -27,7 +27,7 @@ import { ActiveSpeakerStage } from './ActiveSpeakerStage';
 import { AiExplainButton } from './AiExplainButton';
 
 interface LanguageListeningHubProps {
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
 }
 
 export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang }) => {
@@ -55,16 +55,21 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
   const playbackHandleRef = useRef<HybridDialoguePlaybackHandle | null>(null);
 
   const isAr = lang === 'ar';
+  const isKo = lang === 'ko';
   const showHarakat = state.settings.arabicShowHarakat !== false;
   const enAccent = state.settings.englishAccent ?? 'en-US';
   const voiceEngine = state.settings.listeningVoiceEngine ?? 'neural-free';
   const prefetchEnabled = state.settings.listeningPrefetchNext !== false;
-  const defaultTtsLocale = isAr ? 'ar-SA' : enAccent;
+  const defaultTtsLocale = isAr ? 'ar-SA' : isKo ? 'ko-KR' : enAccent;
   const accentBtnClass = isAr
     ? 'bg-[#059669] hover:bg-[#047857] text-white'
+    : isKo
+    ? 'bg-[#4F46E5] hover:bg-[#4338CA] text-white'
     : 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white';
   const accentTextClass = isAr
     ? 'text-[#059669] dark:text-emerald-400'
+    : isKo
+    ? 'text-[#4F46E5] dark:text-indigo-400'
     : 'text-[#2563EB] dark:text-blue-400';
 
   const stopPlayback = () => {
@@ -220,7 +225,13 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
     return (
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white dark:bg-[#161A22] border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center text-sm text-slate-500">
-          Memuat paket {isAr ? 'Fahm al-Masmu’ (Istima’ TOAFL)' : 'Multi-Accent Listening'}...
+          Memuat paket{' '}
+          {isAr
+            ? 'Fahm al-Masmu’ (Istima’ TOAFL)'
+            : isKo
+            ? 'Menyimak TOPIK (듣기)'
+            : 'Multi-Accent Listening'}
+          ...
         </div>
       </main>
     );
@@ -263,7 +274,7 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            Daftar Audio {isAr ? 'Istima’' : 'Listening'}
+            Daftar Audio {isAr ? 'Istima’' : isKo ? 'TOPIK 듣기' : 'Listening'}
           </button>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -275,6 +286,10 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
               >
                 Transkrip: {showHarakat ? 'Harakat Penuh' : 'Teks Gundul'}
               </button>
+            ) : isKo ? (
+              <span className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#161A22] text-xs font-semibold text-slate-600 dark:text-slate-300">
+                Korea Standar (ko-KR)
+              </span>
             ) : (
               <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#161A22] p-0.5 text-xs font-semibold">
                 <button
@@ -371,7 +386,15 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
               isPlaying={isPlaying}
               audioSource={audioSource}
               fallbackReason={fallbackReason}
-              metaDetail={isAr ? 'Arab Fusha (ar-SA)' : enAccent === 'en-GB' ? 'Aksen UK (en-GB)' : 'Aksen US (en-US)'}
+              metaDetail={
+                isAr
+                  ? 'Arab Fusha (ar-SA)'
+                  : isKo
+                  ? 'Korea Standar Seoul (ko-KR)'
+                  : enAccent === 'en-GB'
+                  ? 'Aksen UK (en-GB)'
+                  : 'Aksen US (en-US)'
+              }
             />
           </div>
 
@@ -396,6 +419,8 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
                 if (!submitted && isSelected) {
                   style = isAr
                     ? 'border-[#059669] bg-emerald-50 dark:bg-emerald-950/30'
+                    : isKo
+                    ? 'border-[#4F46E5] bg-indigo-50 dark:bg-indigo-950/30'
                     : 'border-[#2563EB] bg-blue-50 dark:bg-blue-950/30';
                 } else if (submitted) {
                   if (isRight) {
@@ -562,20 +587,27 @@ export const LanguageListeningHub: React.FC<LanguageListeningHubProps> = ({ lang
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Kembali ke Beranda {isAr ? 'Bahasa Arab' : 'Bahasa Inggris'}
+            Kembali ke Beranda{' '}
+            {isAr ? 'Bahasa Arab' : isKo ? 'Bahasa Korea' : 'Bahasa Inggris'}
           </button>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            {isAr ? 'Fahm al-Masmu’ — Istima’ TOAFL' : 'Multi-Accent Listening Hub'}
+            {isAr
+              ? 'Fahm al-Masmu’ — Istima’ TOAFL'
+              : isKo
+              ? 'Menyimak TOPIK I & II (듣기)'
+              : 'Multi-Accent Listening Hub'}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
             {isAr
               ? 'Latihan menyimak dialog kampus, pengumuman, dan kuliah singkat Arab Fusha dengan kontrol kecepatan audio.'
+              : isKo
+              ? 'Latihan menyimak respons dialog, lokasi, niat pembicara, berita & ceramah Korea standar Seoul (ko-KR).'
               : 'Dialog kampus TOEFL, percakapan aksen Britania/US IELTS, serta pengumuman bisnis TOEIC.'}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {!isAr && (
+          {!isAr && !isKo && (
             <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#161A22] p-0.5 text-xs font-semibold">
               <button
                 type="button"

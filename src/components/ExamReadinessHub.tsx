@@ -249,7 +249,13 @@ export const ExamReadinessHub: React.FC = () => {
       setActiveLanguage('ja', 'mock-exam');
     } else {
       setActiveExamTrack(
-        vId === 'toafl' ? 'toafl' : (vId as 'toefl-itp' | 'toefl-ibt' | 'ielts' | 'toeic')
+        vId === 'toafl'
+          ? 'toafl'
+          : vId === 'topik-1'
+          ? 'topik-1'
+          : vId === 'topik-2'
+          ? 'topik-2'
+          : (vId as 'toefl-itp' | 'toefl-ibt' | 'ielts' | 'toeic')
       );
       setActiveLanguage(meta.language, 'lang-exam');
     }

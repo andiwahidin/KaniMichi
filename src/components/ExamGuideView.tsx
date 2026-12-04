@@ -300,7 +300,9 @@ export const ExamGuideView: React.FC<ExamGuideViewProps> = ({
       vId === 'toefl-ibt' ||
       vId === 'ielts' ||
       vId === 'toeic' ||
-      vId === 'toafl'
+      vId === 'toafl' ||
+      vId === 'topik-1' ||
+      vId === 'topik-2'
     ) {
       setActiveExamTrack(vId);
     }

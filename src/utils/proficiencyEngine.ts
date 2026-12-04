@@ -17,6 +17,7 @@ import type {
   DecayState,
   ExamScoreEstimate,
   JapaneseTierCode,
+  KoreanTierCode,
   LiveProficiencyReport,
   ProficiencySnapshot,
   ProficiencySnapshotSource,
@@ -49,8 +50,20 @@ export const CEFR_MILESTONES: TierMilestone[] = [
   { code: 'C2', label: 'CEFR C2 · Fasih', minIndex: 860, maxIndex: 1000 },
 ];
 
+export const KO_MILESTONES: TierMilestone[] = [
+  { code: 'Pra-1급', label: 'Pra-TOPIK 1급 · Hangul', minIndex: 0, maxIndex: 139 },
+  { code: '1급', label: 'TOPIK I · 1급 (Pemula)', minIndex: 140, maxIndex: 279 },
+  { code: '2급', label: 'TOPIK I · 2급 (Dasar)', minIndex: 280, maxIndex: 439 },
+  { code: '3급', label: 'TOPIK II · 3급 (Menengah 1)', minIndex: 440, maxIndex: 589 },
+  { code: '4급', label: 'TOPIK II · 4급 (Menengah 2)', minIndex: 590, maxIndex: 729 },
+  { code: '5급', label: 'TOPIK II · 5급 (Mahir 1)', minIndex: 730, maxIndex: 869 },
+  { code: '6급', label: 'TOPIK II · 6급 (Mahir 2)', minIndex: 870, maxIndex: 1000 },
+];
+
 export function getMilestonesForLanguage(language: SupportedLanguageId): TierMilestone[] {
-  return language === 'ja' ? JA_MILESTONES : CEFR_MILESTONES;
+  if (language === 'ja') return JA_MILESTONES;
+  if (language === 'ko') return KO_MILESTONES;
+  return CEFR_MILESTONES;
 }
 
 export function resolveTierFromIndex(
@@ -93,6 +106,16 @@ export function difficultyRankToIndexCenter(
     };
     return centers[rank];
   }
+  if (language === 'ko') {
+    const centers: Record<1 | 2 | 3 | 4 | 5, number> = {
+      1: 210, // 1급
+      2: 360, // 2급
+      3: 515, // 3급
+      4: 660, // 4급
+      5: 860, // 5급-6급
+    };
+    return centers[rank];
+  }
   const centers: Record<1 | 2 | 3 | 4 | 5, number> = {
     1: 185, // A1/A2
     2: 360, // A2/B1
@@ -114,6 +137,16 @@ export function difficultyRankToTierCode(
       3: 'N3',
       4: 'N2',
       5: 'N1',
+    };
+    return map[rank];
+  }
+  if (language === 'ko') {
+    const map: Record<1 | 2 | 3 | 4 | 5, KoreanTierCode> = {
+      1: '1급',
+      2: '2급',
+      3: '3급',
+      4: '4급',
+      5: '6급',
     };
     return map[rank];
   }
@@ -268,6 +301,54 @@ export function mapIndexToExamEstimates(
     return { primary, all };
   }
 
+  if (language === 'ko') {
+    const topik1Score = Math.max(0, Math.min(200, Math.round((Math.min(clamped, 500) / 500) * 200)));
+    const topik2Score = Math.max(0, Math.min(300, Math.round((clamped / 1000) * 300)));
+    const all: ExamScoreEstimate[] = [
+      {
+        variantId: 'topik-1',
+        examLabel: 'TOPIK I',
+        score: topik1Score,
+        scoreLabel: `${topik1Score} / 200`,
+        passingLabel: '1급 ≥ 80 · 2급 ≥ 140',
+        passingThreshold: 80,
+        isPassing: topik1Score >= 80,
+        bandNote:
+          topik1Score >= 140
+            ? 'Lulus TOPIK 2급'
+            : topik1Score >= 80
+            ? 'Lulus TOPIK 1급'
+            : `Butuh +${80 - topik1Score} poin ke 1급`,
+      },
+      {
+        variantId: 'topik-2',
+        examLabel: 'TOPIK II',
+        score: topik2Score,
+        scoreLabel: `${topik2Score} / 300`,
+        passingLabel: '3급 ≥ 120 · 4급 ≥ 150 · 6급 ≥ 230',
+        passingThreshold: 120,
+        isPassing: topik2Score >= 120,
+        bandNote:
+          topik2Score >= 230
+            ? 'Lulus TOPIK 6급 (Mahir)'
+            : topik2Score >= 190
+            ? 'Lulus TOPIK 5급'
+            : topik2Score >= 150
+            ? 'Lulus TOPIK 4급 (Beasiswa S1/S2)'
+            : topik2Score >= 120
+            ? 'Lulus TOPIK 3급'
+            : `Butuh +${120 - topik2Score} poin ke 3급`,
+      },
+    ];
+    const autoVariant: ExamVariantId = clamped >= 440 ? 'topik-2' : 'topik-1';
+    const targetVariant =
+      preferredVariantId === 'topik-1' || preferredVariantId === 'topik-2'
+        ? preferredVariantId
+        : autoVariant;
+    const primary = all.find((e) => e.variantId === targetVariant) ?? all[0];
+    return { primary, all };
+  }
+
   // Arabic -> TOAFL
   const ratio = clamped / 1000;
   const toafl = Math.round(310 + ratio * 367);
@@ -382,6 +463,12 @@ function examAttemptToIndex(
     }
     const ratio = acc / Math.max(1, passAcc);
     return Math.round(spec.minIndex + ratio * (spec.passIndex - spec.minIndex));
+  }
+  if (language === 'ko') {
+    if (variantId === 'topik-1') {
+      return Math.round(Math.max(40, Math.min(480, acc * 4.6)));
+    }
+    return Math.round(Math.max(120, Math.min(980, acc * 9.6)));
   }
   // English & Arabic scaled linearly with realistic CEFR mapping
   return Math.round(Math.max(40, Math.min(980, acc * 9.6)));
@@ -650,7 +737,11 @@ export function computeLiveProficiencyReport(params: {
     const isMatch =
       (language === 'ja' && dr.variantId.startsWith('jlpt-')) ||
       (language === 'ar' && dr.variantId === 'toafl') ||
-      (language === 'en' && !dr.variantId.startsWith('jlpt-') && dr.variantId !== 'toafl');
+      (language === 'ko' && dr.variantId.startsWith('topik-')) ||
+      (language === 'en' &&
+        !dr.variantId.startsWith('jlpt-') &&
+        !dr.variantId.startsWith('topik-') &&
+        dr.variantId !== 'toafl');
     if (!isMatch) continue;
     bumpTs('grammar', dr.completedAt);
   }
@@ -781,12 +872,19 @@ export function computeLiveProficiencyReport(params: {
             buildSkill('reading', 'Reading Comprehension', readingSkillRaw, 'lang-reading'),
             buildSkill('listening', 'Listening Comprehension', listeningSkillRaw, 'lang-listening'),
           ]
-        : [
-            buildSkill('vocab', 'Mufradat (Kosakata)', vocabSkillRaw, 'lang-vocab'),
-            buildSkill('grammar', 'Tarakib & Qawaid', grammarSkillRaw, 'lang-grammar'),
-            buildSkill('reading', 'Fahmul Maqru\' (Membaca)', readingSkillRaw, 'lang-reading'),
-            buildSkill('listening', 'Istima\' (Menyimak)', listeningSkillRaw, 'lang-listening'),
-          ];
+        : language === 'ko'
+          ? [
+              buildSkill('vocab', 'Kosakata TOPIK (어휘)', vocabSkillRaw, 'lang-vocab'),
+              buildSkill('grammar', 'Tata Bahasa (문법)', grammarSkillRaw, 'lang-grammar'),
+              buildSkill('reading', 'Membaca (읽기)', readingSkillRaw, 'lang-reading'),
+              buildSkill('listening', 'Menyimak (듣기)', listeningSkillRaw, 'lang-listening'),
+            ]
+          : [
+              buildSkill('vocab', 'Mufradat (Kosakata)', vocabSkillRaw, 'lang-vocab'),
+              buildSkill('grammar', 'Tarakib & Qawaid', grammarSkillRaw, 'lang-grammar'),
+              buildSkill('reading', 'Fahmul Maqru\' (Membaca)', readingSkillRaw, 'lang-reading'),
+              buildSkill('listening', 'Istima\' (Menyimak)', listeningSkillRaw, 'lang-listening'),
+            ];
 
   const weakestSkill =
     skillRetentions
@@ -1136,7 +1234,14 @@ export function buildVirtualAiBankPackage(
         kind: 'audio',
         title: item.situationId || `Dialog AI · ${item.difficultyTier}`,
         sceneDescription: item.situationId,
-        audioLocale: lang === 'ja' ? 'ja-JP' : lang === 'ar' ? 'ar-SA' : 'en-US',
+        audioLocale:
+          lang === 'ja'
+            ? 'ja-JP'
+            : lang === 'ar'
+            ? 'ar-SA'
+            : lang === 'ko'
+            ? 'ko-KR'
+            : 'en-US',
         audioLines: item.dialogueLines.map((ln) => ({
           speaker: ln.speaker,
           role: ln.role,

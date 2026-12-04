@@ -250,6 +250,8 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
         ? 'ja-JP'
         : variantMeta.language === 'ar'
         ? 'ar-SA'
+        : variantMeta.language === 'ko'
+        ? 'ko-KR'
         : defaultEnLocale;
     const { cues, resolvedLocale, effectiveRate } = buildExamDialogueCues(
       nextEntry.stimulus,
@@ -484,6 +486,8 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
         ? 'ja-JP'
         : variantMeta.language === 'ar'
         ? 'ar-SA'
+        : variantMeta.language === 'ko'
+        ? 'ko-KR'
         : defaultEnLocale;
     const { cues, resolvedLocale, effectiveRate } = buildExamDialogueCues(
       entry.stimulus,
@@ -883,6 +887,8 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                         ? 'ja-JP'
                         : variantMeta.language === 'ar'
                         ? 'ar-SA'
+                        : variantMeta.language === 'ko'
+                        ? 'ko-KR'
                         : defaultEnLocale
                     ).cues.map((c) => c.role)
                   }

@@ -217,6 +217,36 @@ export function getExamListeningAudioProfile(
         wpmOrMoraeLabel: '~120–145 kata/mnt',
       };
     }
+    case 'topik-1': {
+      const rate = 0.84;
+      return {
+        variantId,
+        defaultLocale: 'ko-KR',
+        baseRate: rate,
+        narratorRate: 0.82,
+        turnPauseMs: 520,
+        beforeQuestionPauseMs: 720,
+        optionPauseMs: 600,
+        accentSummary: 'Korea Standar Seoul (ko-KR)',
+        speedLabel: `Tempo Resmi TOPIK I · Jelas Pemula (${rate.toFixed(2)}×)`,
+        wpmOrMoraeLabel: '~210–250 suku kata/mnt',
+      };
+    }
+    case 'topik-2': {
+      const rate = 0.98;
+      return {
+        variantId,
+        defaultLocale: 'ko-KR',
+        baseRate: rate,
+        narratorRate: 0.94,
+        turnPauseMs: 380,
+        beforeQuestionPauseMs: 580,
+        optionPauseMs: 540,
+        accentSummary: 'Korea Standar Seoul (ko-KR)',
+        speedLabel: `Tempo Resmi TOPIK II · Alami & Akademik (${rate.toFixed(2)}×)`,
+        wpmOrMoraeLabel: '~280–340 suku kata/mnt',
+      };
+    }
   }
 }
 
@@ -234,6 +264,8 @@ export function formatAccentBadge(locale: string): string {
       return 'Aksen Kanada (en-CA)';
     case 'ar-SA':
       return 'Arab Fusha (ar-SA)';
+    case 'ko-KR':
+      return 'Korea Standar Seoul (ko-KR)';
     default:
       return locale;
   }

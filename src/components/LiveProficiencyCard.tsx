@@ -44,6 +44,13 @@ const LANG_META: Record<
     accentBg: 'bg-[#059669]',
     accentBtn: 'bg-[#059669] hover:bg-[#047857]',
   },
+  ko: {
+    name: 'Bahasa Korea',
+    scaleTag: 'TOPIK I & II · 1급–6급',
+    accentText: 'text-[#4F46E5] dark:text-indigo-400',
+    accentBg: 'bg-[#4F46E5]',
+    accentBtn: 'bg-[#4F46E5] hover:bg-[#4338CA]',
+  },
 };
 
 export const LiveProficiencyCard: React.FC<LiveProficiencyCardProps> = ({ scope }) => {
@@ -51,7 +58,7 @@ export const LiveProficiencyCard: React.FC<LiveProficiencyCardProps> = ({ scope 
 
   const reports = useMemo(() => {
     const langs: SupportedLanguageId[] =
-      scope === 'all' ? ['ja', 'en', 'ar'] : [scope];
+      scope === 'all' ? ['ja', 'en', 'ar', 'ko'] : [scope];
     return langs.map((lang) => {
       const savedVariant = state.examStudyPlans?.[lang]?.variantId;
       return computeLiveProficiencyReport({
@@ -152,11 +159,28 @@ export const LiveProficiencyCard: React.FC<LiveProficiencyCardProps> = ({ scope 
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-          {reports.map((rep) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:grid-flow-row divide-slate-200 dark:divide-slate-800">
+          {reports.map((rep, idx) => {
             const meta = LANG_META[rep.language];
+            const tierLabel =
+              rep.language === 'ja'
+                ? rep.tierCode === 'Pra-N5'
+                  ? 'Pra-N5'
+                  : `JLPT ${rep.tierCode}`
+                : rep.language === 'ko'
+                ? rep.tierCode === 'Pra-1급'
+                  ? 'Pra-1급'
+                  : `TOPIK ${rep.tierCode}`
+                : `CEFR ${rep.tierCode}`;
             return (
-              <div key={rep.language} className="p-5 flex flex-col justify-between gap-4">
+              <div
+                key={rep.language}
+                className={`p-5 flex flex-col justify-between gap-4 ${
+                  idx >= 2 ? 'md:border-t md:border-slate-200 dark:md:border-slate-800' : ''
+                } ${
+                  idx % 2 === 1 ? 'md:border-l md:border-slate-200 dark:md:border-slate-800' : ''
+                }`}
+              >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                     <span className={`font-semibold ${meta.accentText}`}>{meta.name}</span>
@@ -166,11 +190,7 @@ export const LiveProficiencyCard: React.FC<LiveProficiencyCardProps> = ({ scope 
                   <div className="flex items-baseline justify-between gap-3">
                     <div className="flex items-baseline gap-2">
                       <span className="font-display text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                        {rep.language === 'ja'
-                          ? rep.tierCode === 'Pra-N5'
-                            ? 'Pra-N5'
-                            : `JLPT ${rep.tierCode}`
-                          : `CEFR ${rep.tierCode}`}
+                        {tierLabel}
                       </span>
                       <span className="text-xs font-mono-num tabular-nums text-slate-500 dark:text-slate-400">
                         {rep.currentIndex}/1000
@@ -264,6 +284,10 @@ export const LiveProficiencyCard: React.FC<LiveProficiencyCardProps> = ({ scope 
                 ? rep.tierCode === 'Pra-N5'
                   ? 'Pra-JLPT N5'
                   : `JLPT ${rep.tierCode}`
+                : rep.language === 'ko'
+                ? rep.tierCode === 'Pra-1급'
+                  ? 'Pra-TOPIK 1급'
+                  : `TOPIK ${rep.tierCode}`
                 : `CEFR ${rep.tierCode}`}
             </h2>
             <span className="font-mono-num tabular-nums text-lg font-bold text-slate-800 dark:text-slate-100">
@@ -299,9 +323,13 @@ export const LiveProficiencyCard: React.FC<LiveProficiencyCardProps> = ({ scope 
         </div>
       </div>
 
-      {/* Tier Track Bar (N5..N1 or A1..C2) */}
+      {/* Tier Track Bar (N5..N1, A1..C2, or 1급..6급) */}
       <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-        <div className="grid grid-cols-6 gap-1.5">
+        <div
+          className={`grid gap-1.5 ${
+            rep.milestones.length === 7 ? 'grid-cols-4 sm:grid-cols-7' : 'grid-cols-6'
+          }`}
+        >
           {rep.milestones.map((m) => {
             const isCurrent = m.code === rep.tierCode;
             const isPassed = rep.currentIndex > m.maxIndex;

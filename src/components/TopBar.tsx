@@ -49,6 +49,13 @@ const LANGUAGE_OPTIONS: {
     subtitle: 'TOAFL · 8 Bulan Fusha',
     accentDot: 'bg-[#059669]',
   },
+  {
+    id: 'ko',
+    label: 'Bahasa Korea',
+    shortLabel: 'Korea',
+    subtitle: 'TOPIK I & II · 4–10 Bulan',
+    accentDot: 'bg-[#4F46E5]',
+  },
 ];
 
 const JA_MATERIAL_VIEWS: ActiveView[] = [
@@ -94,6 +101,7 @@ function getNavItemsForScope(scope: ActiveLanguageScope): NavLinkItem[] {
         { id: 'lang-exam', label: 'Pusat Ujian', matchViews: ['lang-exam', 'readiness'] },
       ];
     case 'ar':
+    case 'ko':
       return [
         { id: 'lang-home', label: 'Program Harian', matchViews: ['lang-home', 'dashboard'] },
         { id: 'exam-guide', label: 'Panduan Ujian' },
@@ -160,6 +168,7 @@ export const TopBar: React.FC = () => {
   const langDueCounts = React.useMemo(() => {
     let enDue = 0;
     let arDue = 0;
+    let koDue = 0;
     if (!state.settings.vacationMode) {
       for (const p of Object.values(state.langSrsProgress ?? {})) {
         if (
@@ -170,14 +179,15 @@ export const TopBar: React.FC = () => {
         ) {
           if (p.lang === 'en') enDue += 1;
           else if (p.lang === 'ar') arDue += 1;
+          else if (p.lang === 'ko') koDue += 1;
         }
       }
     }
-    return { enDue, arDue };
+    return { enDue, arDue, koDue };
   }, [state.langSrsProgress, state.settings.vacationMode, now]);
 
   const jaDue = availableReviews.length;
-  const totalDueAll = jaDue + langDueCounts.enDue + langDueCounts.arDue;
+  const totalDueAll = jaDue + langDueCounts.enDue + langDueCounts.arDue + langDueCounts.koDue;
 
   const activeDayNumber = React.useMemo(() => {
     const lang: SupportedLanguageId = activeLanguage === 'all' ? 'ja' : activeLanguage;
@@ -200,6 +210,8 @@ export const TopBar: React.FC = () => {
       ? 'bg-[#2563EB] hover:bg-[#1D4ED8]'
       : activeLanguage === 'ar'
       ? 'bg-[#059669] hover:bg-[#047857]'
+      : activeLanguage === 'ko'
+      ? 'bg-[#4F46E5] hover:bg-[#4338CA]'
       : 'bg-[#0284C7] hover:bg-[#0369A1]';
 
   const accentBar =
@@ -209,6 +221,8 @@ export const TopBar: React.FC = () => {
       ? 'bg-[#2563EB]'
       : activeLanguage === 'ar'
       ? 'bg-[#059669]'
+      : activeLanguage === 'ko'
+      ? 'bg-[#4F46E5]'
       : 'bg-[#0284C7]';
 
   const isOnDailyHome = activeView === 'dashboard' || activeView === 'lang-home';
@@ -234,12 +248,19 @@ export const TopBar: React.FC = () => {
       else setActiveView('lang-exam');
       return;
     }
+    if (activeLanguage === 'ko') {
+      if (langDueCounts.koDue > 0) setActiveView('lang-vocab');
+      else setActiveView('lang-exam');
+      return;
+    }
     if (jaDue > 0) {
       setActiveLanguage('ja', 'review');
     } else if (langDueCounts.enDue > 0) {
       setActiveLanguage('en', 'lang-vocab');
     } else if (langDueCounts.arDue > 0) {
       setActiveLanguage('ar', 'lang-vocab');
+    } else if (langDueCounts.koDue > 0) {
+      setActiveLanguage('ko', 'lang-vocab');
     } else {
       setActiveLanguage('ja', 'dashboard');
     }
@@ -258,6 +279,10 @@ export const TopBar: React.FC = () => {
     : activeLanguage === 'ar'
     ? langDueCounts.arDue > 0
       ? `Review AR (${langDueCounts.arDue})`
+      : `Hari ke-${activeDayNumber}`
+    : activeLanguage === 'ko'
+    ? langDueCounts.koDue > 0
+      ? `Review KO (${langDueCounts.koDue})`
       : `Hari ke-${activeDayNumber}`
     : totalDueAll > 0
     ? `Review (${totalDueAll})`

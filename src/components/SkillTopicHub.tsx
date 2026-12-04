@@ -38,6 +38,8 @@ const VARIANT_LABELS: Partial<Record<ExamVariantId, string>> = {
   'jlpt-n2': 'JLPT N2',
   'jlpt-n1': 'JLPT N1',
   toafl: 'TOAFL',
+  'topik-1': 'TOPIK I',
+  'topik-2': 'TOPIK II',
 };
 
 export const SkillTopicHub: React.FC<SkillTopicHubProps> = ({

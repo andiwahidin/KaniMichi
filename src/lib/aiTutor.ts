@@ -497,7 +497,7 @@ export async function askAiTutor(params: {
 }
 
 export async function evaluateWritingWithAi(params: {
-  language: 'en' | 'ja' | 'ar';
+  language: 'en' | 'ja' | 'ar' | 'ko';
   examTrack: string;
   taskTitle: string;
   promptBody: string;
@@ -515,7 +515,7 @@ export async function evaluateWritingWithAi(params: {
 }
 
 export async function evaluateSpeakingWithAi(params: {
-  language: 'en' | 'ja' | 'ar';
+  language: 'en' | 'ja' | 'ar' | 'ko';
   examTrack: string;
   taskTitle: string;
   promptBody: string;
@@ -550,7 +550,7 @@ export async function explainWithAi(params: {
 
 export async function generateExamQuestionsWithUserAi(params: {
   mode: 'adaptive-pack' | 'drilling-batch';
-  language: 'ja' | 'en' | 'ar';
+  language: 'ja' | 'en' | 'ar' | 'ko';
   variantId?: string;
   sectionId?: string;
   subTypeId?: string;
@@ -569,6 +569,7 @@ export async function generateExamQuestionsWithUserAi(params: {
     usageToday?: AiDailyUsageSummary;
   }>('/api/ai/generate-questions', {
     method: 'POST',
+    edgeAction: 'generate-questions',
     body: params,
   });
 }

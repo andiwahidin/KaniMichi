@@ -1,0 +1,521 @@
+import type { ExamGuideBlueprint } from '../../types/examGuide';
+
+export const KOREAN_GUIDES: Record<'topik-1' | 'topik-2', ExamGuideBlueprint> = {
+  'topik-1': {
+    variantId: 'topik-1',
+    language: 'ko',
+    title: 'Panduan Lengkap & Strategi Lulus TOPIK I (Level 1–2)',
+    subtitle: 'Bahasa Korea Dasar · 2 Seksi Resmi · 70 Soal · 100 Menit · Skala 0–200',
+    formatVersionLabel: 'Standar Resmi NIIED (국립국제교육원) Korea Selatan',
+    totalQuestionsLabel: '70 soal pilihan ganda (30 듣기 Listening + 40 읽기 Reading)',
+    totalDurationMinutes: 100,
+    officialOverview:
+      'TOPIK I (Test of Proficiency in Korean — Tingkat Dasar) menguji kemampuan komunikasi bahasa Korea sehari-hari pada level 1급 (≥ 80 poin) hingga 2급 (≥ 140 poin) dari skor maksimal 200. Ujian berlangsung 100 menit tanpa istirahat dengan dua sesi berurutan: 듣기 (Menyimak, 40 menit) dan 읽기 (Membaca, 60 menit), tanpa sesi menulis.',
+    productiveNote:
+      'TOPIK I sepenuhnya berbentuk pilihan ganda (듣기 & 읽기). Setelah lulus 2급, Anda dapat naik ke TOPIK II yang menambahkan sesi menulis (쓰기 No. 51–54).',
+    sections: [
+      {
+        id: 'topik1-listening',
+        order: 1,
+        officialName: 'Seksi 1: 듣기 (Deutgi · Menyimak)',
+        nativeName: '듣기 (30문항 · 40분 · 100점)',
+        skillCategories: ['listening'],
+        questionCount: 30,
+        questionCountNote: 'Respons Lanjutan (1–6) · Lokasi & Topik (7–14) · Detail & Tindakan Lanjutan (15–24) · Dialog Panjang 2 Soal (25–30)',
+        durationMinutes: 40,
+        idealSecPerQuestion: 80,
+        scoringMax: 100,
+        coreStudyTopics: [
+          'Hukum pelafalan wajib saat mendengar: Liaison (연음화: 한국어→한구거), Nasalisasi (비음화: 학년→항년), dan Palatalisasi (같이→가치).',
+          'Respons paling alami terhadap pertanyaan sehari-hari (No. 1–4): kata tanya 언제, 어디, 누구, 얼마, 무슨.',
+          'Menangkap lokasi percakapan (은행, 우체국, 약국, 도서관, 공항) lewat kata kunci spesifik.',
+          'Menangkap rencana tindakan lanjutan (이어서 할 행동) serta perubahan jam/tanggal di paruh akhir dialog.',
+        ],
+        keyFormulasOrFrameworks: [
+          'Audio TOPIK I diputar DUA KALI! Putaran ke-1: tangkap topik & eliminasi 2 opsi salah; Putaran ke-2: kunci angka/tindakan detail.',
+          'Pada No. 1–4 (respons lanjutan), perhatikan tense (lampau -았/었어요 vs akan -(으)ㄹ 거예요) dan subjek pertanyaan.',
+        ],
+        practiceViewTarget: 'lang-listening',
+        practiceViewLabel: 'Buka Modul Listening (듣기)',
+        questionTypes: [
+          {
+            id: 'topik1-l-response',
+            code: '듣기 No. 1–6',
+            title: 'Memilih Respons & Kalimat Lanjutan (이어질 말)',
+            questionCountLabel: '6 soal',
+            idealSecPerItem: 60,
+            whatIsTested: 'Kesesuaian jawaban spontan terhadap pertanyaan/pernyataan sehari-hari.',
+            steps: [
+              'Identifikasi jenis kalimat di audio: pertanyaan ya/tidak, kata tanya (언제/어디/누구), atau permintaan tolong.',
+              'Cocokkan kata kunci respons dan pastikan tidak terjebak jawaban yang hanya mengulang kata dari audio.',
+            ],
+            commonTraps: [
+              'Jawaban mengulang kata benda dari pertanyaan tetapi salah konteks waktu/pelaku.',
+              'Keliru menangkap bentuk negatif (안 / 못 / 없어요).',
+            ],
+            workedExample: {
+              prompt: 'Audio: «주말에 보통 뭐 해요?» (Akhir pekan biasanya melakukan apa?)',
+              choices: [
+                '① 친구하고 영화를 봐요.',
+                '② 지난주에 영화를 봤어요.',
+                '③ 영화관이 집에서 가까워요.',
+                '④ 영화표를 두 장 샀어요.',
+              ],
+              correctAnswer: '① 친구하고 영화를 봐요.',
+              tacticalBreakdown:
+                'Kata «보통» (biasanya) menanyakan kebiasaan sekarang (-아요/어요), bukan kejadian minggu lalu (②) atau lokasi bioskop (③).',
+            },
+            drillSectionId: 'topik1-listening',
+            drillSubTypeId: 'topik1-l-dialog',
+          },
+          {
+            id: 'topik1-l-detail',
+            code: '듣기 No. 7–30',
+            title: 'Lokasi, Detail Factual & Tindakan Berikutnya (내용 일치 · 이어서 할 행동)',
+            questionCountLabel: '24 soal',
+            idealSecPerItem: 85,
+            whatIsTested: 'Pemahaman tempat percakapan, alasan, perubahan jadwal, dan aksi lanjutan pembicara.',
+            steps: [
+              'Baca 4 opsi pilihan jawaban SEBELUM audio dimulai agar tahu apa yang sedang dicari (pria vs wanita!).',
+              'Waspadai kata pembalik «그런데», «하지만», «아, 맞다» yang biasanya mengubah rencana awal.',
+            ],
+            commonTraps: [
+              'Tertukar antara tindakan pria (남자) dan wanita (여자).',
+              'Memilih jam/harga awal sebelum direvisi di akhir percakapan.',
+            ],
+            workedExample: {
+              prompt: 'Audio: «두 시에 만나기로 했는데 회의가 늦게 끝나서 네 시에 만납시다.»',
+              choices: ['① 두 시', '② 세 시', '③ 네 시', '④ 다섯 시'],
+              correctAnswer: '③ 네 시',
+              tacticalBreakdown:
+                '두 시 adalah janji awal (만나기로 했는데), namun diubah setelah kata sebab (-아서) menjadi 네 시.',
+            },
+            drillSectionId: 'topik1-listening',
+            drillSubTypeId: 'topik1-l-detail',
+          },
+        ],
+      },
+      {
+        id: 'topik1-reading',
+        order: 2,
+        officialName: 'Seksi 2: 읽기 (Ilgi · Membaca)',
+        nativeName: '읽기 (40문항 · 60분 · 100점)',
+        skillCategories: ['reading', 'vocab', 'grammar'],
+        questionCount: 40,
+        questionCountNote: 'Topik Kalimat (31–33) · Isi Kosong Kosakata/Tata Bahasa (34–39) · Pengumuman/Iklan (40–42) · Detail & Urut Kalimat (43–70)',
+        durationMinutes: 60,
+        idealSecPerQuestion: 90,
+        scoringMax: 100,
+        coreStudyTopics: [
+          'Kosakata 800–1.500 kata dasar TOPIK I (keluarga, transportasi, cuaca, belanja, hobi, kampus).',
+          'Tata bahasa penghubung wajib: -아/어서 vs -(으)니까, -지만, -(으)려고, -(으)면, -(으)ㄴ/는/을 N.',
+          'Membaca cepat poster, struk, jadwal, dan pesan singkat (No. 40–42).',
+          'Menyusun urutan 4 kalimat (순서 배열) dan mencari kalimat yang sesuai/tidak sesuai isi teks (No. 43–70).',
+        ],
+        keyFormulasOrFrameworks: [
+          'Kerjakan No. 31–42 dalam ≤ 12 menit agar tersisa ≥ 45 menit untuk bacaan panjang No. 49–70!',
+          'Pada soal urutan kalimat, cari kata penunjuk (그래서, 그런데, 이, 그) — kalimat yang diawali konjungsi tidak pernah menjadi kalimat pertama.',
+        ],
+        practiceViewTarget: 'lang-reading',
+        practiceViewLabel: 'Buka Modul Reading (읽기)',
+        questionTypes: [
+          {
+            id: 'topik1-r-vocab-grammar',
+            code: '읽기 No. 31–39',
+            title: 'Topik Kalimat & Melengkapi Kosakata/Tata Bahasa (빈칸 채우기)',
+            questionCountLabel: '9 soal',
+            idealSecPerItem: 50,
+            whatIsTested: 'Penguasaan kolokasi kosakata dasar dan penghubung tata bahasa TOPIK I.',
+            steps: [
+              'Periksa kata tepat sebelum dan sesudah garis kosong (partikel 은/는/이/가/에/에서 dan bentuk akhir kalimat).',
+              'Cek relasi logika antar klausa: sebab, kontras, tujuan, atau syarat.',
+            ],
+            commonTraps: [
+              'Memakai -아/어서 sebelum kalimat ajakan/perintah (-(으)세요 / -(으)ㅂ시다) — seharusnya -(으)니까.',
+            ],
+            workedExample: {
+              prompt: '«날씨가 너무 추우니까 따뜻한 옷을 (   ).»',
+              choices: ['① 입으세요', '② 입었어요', '③ 입지 마세요', '④ 벗으세요'],
+              correctAnswer: '① 입으세요',
+              tacticalBreakdown:
+                'Karena cuaca dingin (추우니까), saran yang logis adalah memakai pakaian hangat (입으세요).',
+            },
+            drillSectionId: 'topik1-reading',
+            drillSubTypeId: 'topik1-r-cloze',
+          },
+          {
+            id: 'topik1-r-comprehension',
+            code: '읽기 No. 40–70',
+            title: 'Pengumuman, Detail Isi & Gagasan Utama (내용 일치 · 중심 생각)',
+            questionCountLabel: '31 soal',
+            idealSecPerItem: 95,
+            whatIsTested: 'Ketepatan mencocokkan fakta teks, menyimpulkan gagasan utama, dan memahami paragraf 3–5 kalimat.',
+            steps: [
+              'Baca pertanyaan lebih dulu (apakah mencari 같은 것 [sesuai] atau 다른 것 [berbeda]?).',
+              'Cocokkan kata kunci per opsi langsung ke kalimat di paragraf; waspadai pembalikan makna (무료 vs 유료, 전 vs 후).',
+            ],
+            commonTraps: [
+              'Terjebak kata yang persis sama di teks padahal kalimatnya menggunakan negasi (지 않습니다 / 못합니다).',
+            ],
+            workedExample: {
+              prompt: '«열람실은 밤 열 시까지 열지만 자료 대출은 저녁 일곱 시까지만 가능합니다.» — 밤 여덟 시에 가능한 것은?',
+              choices: ['① 열람실 이용', '② 새 책 대출', '③ 회원증 발급', '④ 도서관 휴관'],
+              correctAnswer: '① 열람실 이용',
+              tacticalBreakdown:
+                'Pukul 20.00 masih sebelum 22.00 (열람실 buka), tetapi sudah lewat 19.00 (peminjaman tutup).',
+            },
+            drillSectionId: 'topik1-reading',
+            drillSubTypeId: 'topik1-r-detail',
+          },
+        ],
+      },
+    ],
+    scoring: {
+      mode: 'topik-200',
+      scaleLabel: 'Skala Resmi 0–200 (1급 ≥ 80 · 2급 ≥ 140)',
+      passingRuleSummary: 'Total minimal 80/200 untuk lulus 1급 dan ≥ 140/200 untuk 2급. Tidak ada cutoff per seksi dan tidak ada penalti jawaban salah.',
+      totalPassMin: 80,
+      totalMax: 200,
+      noWrongPenalty: true,
+      mechanismBullets: [
+        'Skor 듣기 (0–100) + Skor 읽기 (0–100) = Total 0–200 poin.',
+        'Setiap soal berbobot 2, 3, atau 4 poin tergantung tingkat kesulitannya.',
+        'Sertifikat TOPIK resmi berlaku selama 2 tahun sejak tanggal pengumuman hasil.',
+      ],
+      benchmarks: [
+        { scoreRange: '80–139 / 200', label: 'TOPIK I · Level 1 (1급)', usage: 'Komunikasi dasar: perkenalan, belanja, memesan makanan, jadwal harian.' },
+        { scoreRange: '140–200 / 200', label: 'TOPIK I · Level 2 (2급)', usage: 'Percakapan keseharian lancar di kantor pos/bank, syarat awal visa/kursus bahasa.' },
+      ],
+      calculatorSections: [
+        { id: 'topik1-l', label: '듣기 (Listening)', maxRaw: 30, maxScaled: 100, unitLabel: 'soal benar' },
+        { id: 'topik1-r', label: '읽기 (Reading)', maxRaw: 40, maxScaled: 100, unitLabel: 'soal benar' },
+      ],
+    },
+    strategyQuiz: [
+      {
+        id: 't1-sq-1',
+        category: 'pacing',
+        scenario: 'Saat mengerjakan Listening TOPIK I, berapa kali rekaman audio setiap soal diputar pada ujian resmi?',
+        choices: ['Hanya 1 kali', '2 kali (putaran 1 tangkap inti, putaran 2 kunci detail)', '3 kali', 'Bebas diputar ulang'],
+        correctIndex: 1,
+        explanation: 'Di TOPIK I (No. 1–30), seluruh audio diputar 2 kali secara otomatis. Manfaatkan jeda antar soal untuk membaca opsi berikutnya.',
+      },
+      {
+        id: 't1-sq-2',
+        category: 'scoring',
+        scenario: 'Anda meraih skor 듣기 75 dan 읽기 70 (total 145/200) di TOPIK I. Tingkat kelulusan apa yang Anda peroleh?',
+        choices: ['Tidak lulus', 'TOPIK I Level 1 (1급)', 'TOPIK I Level 2 (2급)', 'TOPIK II Level 3 (3급)'],
+        correctIndex: 2,
+        explanation: 'Total 145 ≥ 140 memenuhi ambang lulus TOPIK I Level 2 (2급).',
+      },
+      {
+        id: 't1-sq-3',
+        category: 'distractor',
+        scenario: 'Dalam soal 읽기, Anda melihat kalimat «비가 오니까 우산을 ( )». Pola akhiran manakah yang tidak mungkin melengkapi kalimat setelah -(으)니까?',
+        choices: ['가지고 가세요 (perintah/saran)', '챙깁시다 (ajakan)', '가져가는 게 좋아요 (saran)', 'Semuanya boleh dipakai setelah -(으)니까'],
+        correctIndex: 3,
+        explanation: 'Keunggulan -(으)니까 adalah boleh diikuti perintah, ajakan, maupun saran (berbeda dengan -아/어서 yang melarang perintah/ajakan).',
+      },
+    ],
+    logistics: {
+      deliveryFormats: ['PBT (Paper-Based Test) resmi NIIED di Indonesia', 'IBT (Internet-Based Test) di pusat tes terpilih'],
+      scheduleSummary: 'Di Indonesia umumnya diselenggarakan 2–3 kali per tahun (April, Juli, dan Oktober/November).',
+      registrationWindow: 'Pendaftaran dibuka ±2–3 bulan sebelum hari ujian dan kuota cepat penuh (sering habis dalam hitungan hari).',
+      indonesiaOrganizers: [
+        { name: 'JIKS (Jakarta International Korean School)', role: 'Penyelenggara Utama Wilayah Jakarta', portalLabel: 'topikindonesia.org' },
+        { name: 'Pusat Bahasa / KCC & Kampus Mitra (Bandung, Yogyakarta, Surabaya, Bali)', role: 'Lokasi Tes Regional Resmi', portalLabel: 'topik.go.kr' },
+      ],
+      feesIndonesia: [
+        { item: 'Pendaftaran TOPIK I (PBT Indonesia)', priceIdr: '± Rp 350.000 – Rp 400.000', note: 'Bervariasi tipis mengikuti kurs dan kebijakan lokasi tes resmi' },
+      ],
+      feesGlobal: [
+        { region: 'Korea Selatan (Domestik)', price: 'KRW 40.000 (PBT)', note: 'Pendaftaran melalui portal topik.go.kr' },
+      ],
+      testDayRules: [
+        'Wajib membawa Kartu Tanda Peserta (수험표) cetak dan kartu identitas asli (KTP/Paspor) yang sesuai data pendaftaran.',
+        'Lembar jawaban OMR diisi menggunakan spidol khusus dua sisi yang dibagikan panitia (bukan pensil 2B).',
+        'Ponsel wajib dimatikan total dan diserahkan sebelum ujian dimulai.',
+      ],
+      antiFraudNotice: 'Ponsel berbunyi atau membawa catatan sekecil apa pun menyebabkan pembatalan skor dan larangan ikut TOPIK selama 2–4 tahun.',
+      checklistItems: [
+        { id: 't1-c1', phase: 'H-30', text: 'Daftar akun & pantau jadwal pembukaan kuota TOPIK Indonesia (JIKS/kampus mitra).' },
+        { id: 't1-c2', phase: 'H-7', text: 'Unduh & cetak Kartu Peserta (수험표) serta cek lokasi ruang ujian.' },
+        { id: 't1-c3', phase: 'H-1', text: 'Siapkan KTP/Paspor asli dan latihan simulasi 100 menit penuh.' },
+        { id: 't1-c4', phase: 'Hari-H', text: 'Hadir minimal 30 menit sebelum pintu ruang ujian ditutup (09.10 WIB).' },
+      ],
+    },
+  },
+  'topik-2': {
+    variantId: 'topik-2',
+    language: 'ko',
+    title: 'Panduan Lengkap & Strategi Lulus TOPIK II (Level 3–6)',
+    subtitle: 'Menengah–Mahir · 3 Seksi Resmi (듣기 · 쓰기 · 읽기) · 104 Soal · 180 Menit',
+    formatVersionLabel: 'Standar Resmi NIIED (국립국제교육원) — Syarat GKS/KGSP & Karier Korea',
+    totalQuestionsLabel: '104 soal (50 듣기 + 4 쓰기 Esai + 50 읽기) · Total 300 Poin',
+    totalDurationMinutes: 180,
+    officialOverview:
+      'TOPIK II mengukur kemampuan bahasa Korea tingkat menengah hingga mahir (3급 ≥ 120, 4급 ≥ 150, 5급 ≥ 190, 6급 ≥ 230 dari 300 poin). Terdiri dari dua sesi dengan jeda istirahat: Sesi 1 (110 menit: 듣기 60 mnt + 쓰기 50 mnt) dan Sesi 2 (70 menit: 읽기). Nilai 4급 menjadi standar umum beasiswa GKS/KGSP dan masuk S1/S2 Korea.',
+    productiveNote:
+      'Seksi 쓰기 (Menulis, 100 poin) adalah penentu utama lonjakan dari 3급 ke 5–6급! Gunakan Studio Menulis TOPIK II Leksika untuk melatih No. 51–54 lengkap dengan penilaian rubrik AI.',
+    sections: [
+      {
+        id: 'topik2-listening',
+        order: 1,
+        officialName: 'Seksi 1: 듣기 (Deutgi · Menyimak Menengah–Lanjut)',
+        nativeName: '듣기 (50문항 · 60분 · 100점)',
+        skillCategories: ['listening'],
+        questionCount: 50,
+        questionCountNote: 'No. 1–20 diputar 1 KALI (cepat!) · No. 21–50 diputar 2 KALI (wawancara, berita, debat, kuliah)',
+        durationMinutes: 60,
+        idealSecPerQuestion: 72,
+        scoringMax: 100,
+        coreStudyTopics: [
+          'PENTING: No. 1–20 HANYA DIPUTAR 1 KALI! Wajib membaca opsi sebelum audio berbunyi.',
+          'No. 17–20 & 21–32: Menangkap gagasan utama pembicara (중심 생각) dan sikap/nada bicara (태도).',
+          'No. 33–50: Berita televisi, wawancara pakar, kuliah akademik, dan debat pro-kontra (masing-masing 2 soal per audio).',
+        ],
+        keyFormulasOrFrameworks: [
+          'Untuk soal sikap pembicara (태도), hafalkan kosakata kunci opsi: 비판하다 (mengkritik), 우려하다 (mengkhawatirkan), 강조하다 (menekankan), 촉구하다 (mendesak), 옹호하다 (membela).',
+          'Pada audio panjang 2 soal, soal pertama hampir selalu menanyakan tema/tujuan umum, soal kedua menanyakan detail spesifik/kesesuaian isi.',
+        ],
+        practiceViewTarget: 'lang-listening',
+        practiceViewLabel: 'Buka Modul Listening TOPIK II',
+        questionTypes: [
+          {
+            id: 'topik2-l-oneshot',
+            code: '듣기 No. 1–20 (1× Putar)',
+            title: 'Dialog Singkat, Pengumuman & Gagasan Utama Cepat',
+            questionCountLabel: '20 soal',
+            idealSecPerItem: 55,
+            whatIsTested: 'Kecepatan memproses dialog sehari-hari, pengumuman publik, dan ide pokok pembicara dalam 1 kali dengar.',
+            steps: [
+              'Jangan terpaku pada soal yang terlewat—langsung pindah ke opsi soal berikutnya sebelum narator mulai bicara.',
+              'Catat kata kerja inti di ujung kalimat (misalnya -는 게 좋겠어요, -기로 했어요, -해야 합니다).',
+            ],
+            commonTraps: [
+              'Tertinggal membaca 4 opsi sehingga panik saat audio 1× putar mulai berjalan.',
+            ],
+            workedExample: {
+              prompt: 'Audio: «업무 효율화 체계를 먼저 갖춘 뒤에 주 4일제를 단계적으로 검토하는 것이 바람직하다고 봅니다.»',
+              choices: [
+                '① 업무 효율화 체계를 먼저 갖춘 뒤 단계적으로 검토해야 한다.',
+                '② 모든 기업이 즉시 주 4일제를 도입해야 한다.',
+                '③ 주 4일제 도입을 전면 금지해야 한다.',
+                '④ 야근 시간을 두 배로 늘려야 한다.',
+              ],
+              correctAnswer: '① 업무 효율화 체계를 먼저 갖춘 뒤 단계적으로 검토해야 한다.',
+              tacticalBreakdown:
+                'Frasa penutup «바람직하다고 봅니다» (saya memandang lebih ideal...) langsung mengunci gagasan utama pembicara.',
+            },
+            drillSectionId: 'topik2-listening',
+            drillSubTypeId: 'topik2-l-main',
+          },
+        ],
+      },
+      {
+        id: 'topik2-writing',
+        order: 2,
+        officialName: 'Seksi 2: 쓰기 (Sseugi · Menulis Akademik)',
+        nativeName: '쓰기 (4문항 · 50분 · 100점)',
+        skillCategories: ['writing'],
+        questionCount: 4,
+        questionCountNote: 'No. 51 (10 poin · Sopan) · No. 52 (10 poin · Netral) · No. 53 (30 poin · Grafik 200–300 huruf) · No. 54 (50 poin · Esai 600–700 huruf)',
+        durationMinutes: 50,
+        idealSecPerQuestion: 750,
+        scoringMax: 100,
+        coreStudyTopics: [
+          'No. 51 (5 mnt): Melengkapi surat/pengumuman memakai akhiran sopan (-ㅂ니다/습니다).',
+          'No. 52 (5 mnt): Melengkapi teks eksposisi singkat memakai 한다체 (-ㄴ/는다, -다).',
+          'No. 53 (15 mnt): Mendeskripsikan data survei/grafik dalam 200–300 karakter dengan formula tetap (조사 결과에 따르면 · 증가하였다 · 원인은 ~기 때문이다).',
+          'No. 54 (25 mnt): Menulis esai argumentatif 600–700 karakter yang menjawab tuntas ketiga pertanyaan panduan dengan 한다체 konsisten.',
+        ],
+        keyFormulasOrFrameworks: [
+          'Alokasi waktu emas 50 menit: No. 51–52 (10 mnt) → No. 53 (15 mnt) → No. 54 (25 mnt).',
+          'Aturan kertas kotak (원고지): mulai paragraf baru dengan 1 kotak kosong, tanda baca (.,) di 1 kotak, dan JANGAN mencampur -요/-습니다 di soal 53–54!',
+        ],
+        practiceViewTarget: 'lang-studio',
+        practiceViewLabel: 'Buka Studio Menulis TOPIK II (쓰기)',
+        questionTypes: [
+          {
+            id: 'topik2-w-graph',
+            code: '쓰기 No. 53 (30 Poin)',
+            title: 'Analisis Grafik & Hasil Survei (200–300 Karakter)',
+            questionCountLabel: '1 tugas (30 poin)',
+            idealSecPerItem: 900,
+            whatIsTested: 'Kemampuan merangkum data statistik, perbandingan, penyebab, dan prospek secara akurat dalam 한다체.',
+            steps: [
+              'Tulis 1 kalimat pengantar sumber survei, 1–2 kalimat perubahan angka utama, 1 kalimat penyebab, dan 1 kalimat kesimpulan/prospek.',
+              'Pastikan setiap angka dan poin di diagram masuk agar tidak terkena pengurangan nilai kelengkapan isi.',
+            ],
+            commonTraps: [
+              'Memakai akhiran -습니다/-어요 padahal No. 53 wajib 한다체.',
+              'Menambahkan opini pribadi yang tidak ada di grafik.',
+            ],
+            workedExample: {
+              prompt: 'Data: 2020년 32% → 2024년 65% (친환경 교통 이용률)',
+              correctAnswer: '조사 결과에 따르면 이용률은 2020년 32%에서 2024년 65%로 약 2배 크게 증가하였다.',
+              tacticalBreakdown:
+                'Memadukan pembuka baku (조사 결과에 따르면), rentang angka (A에서 B로), kelipatan (약 2배), dan akhiran 한다체 (증가하였다).',
+            },
+            drillSectionId: 'topik2-writing',
+            drillSubTypeId: 'topik2-w-53',
+          },
+          {
+            id: 'topik2-w-essay',
+            code: '쓰기 No. 54 (50 Poin)',
+            title: 'Esai Argumentatif Terstruktur (600–700 Karakter)',
+            questionCountLabel: '1 tugas (50 poin)',
+            idealSecPerItem: 1500,
+            whatIsTested: 'Kedalaman argumen terhadap 3 pertanyaan prompt, organisasi paragraf, kosakata akademik, dan ketepatan tata bahasa.',
+            steps: [
+              'Buat kerangka 3 menit: Paragraf 1 (Latar Belakang) + 3 Paragraf Isi yang masing-masing menjawab 1 pertanyaan panduan + Kesimpulan singkat.',
+              'Sisipkan minimal 3–4 tata bahasa TOPIK II (-(으)ㄹ 뿐만 아니라, -는 반면에, -기 위해서는, -(으)ㅁ에도 불구하고).',
+            ],
+            commonTraps: [
+              'Melewatkan salah satu dari 3 pertanyaan panduan atau menulis kurang dari 500 karakter (skor dipotong drastis).',
+            ],
+            workedExample: {
+              prompt: 'Prompt 3 poin: Kelebihan AI di pendidikan · Risiko · Solusi.',
+              correctAnswer: 'Struktur 4 paragraf (Pendahuluan · Kelebihan 맞춤형 학습 · Risiko 의존/격차 · Solusi 보조 도구 & 리터러시) ±650 huruf.',
+              tacticalBreakdown:
+                'Pembagian paragraf yang 1-ke-1 dengan 3 poin prompt memudahkan penguji memberi skor maksimal pada rubrik 내용 (Isi) dan 구조 (Struktur).',
+            },
+            drillSectionId: 'topik2-writing',
+            drillSubTypeId: 'topik2-w-54',
+          },
+        ],
+      },
+      {
+        id: 'topik2-reading',
+        order: 3,
+        officialName: 'Seksi 3: 읽기 (Ilgi · Membaca Menengah–Lanjut)',
+        nativeName: '읽기 (50문항 · 70분 · 100점)',
+        skillCategories: ['reading', 'grammar', 'vocab'],
+        questionCount: 50,
+        questionCountNote: 'Tata Bahasa & Sinonim (1–4) · Iklan/Grafik/Urut Kalimat (5–18) · Tajuk Berita & Artikel Menengah (19–34) · Teks Akademik & Editorial Panjang (35–50)',
+        durationMinutes: 70,
+        idealSecPerQuestion: 84,
+        scoringMax: 100,
+        coreStudyTopics: [
+          'Kecepatan membaca 50 soal dalam 70 menit (rata-rata hanya 84 detik/soal!).',
+          'Sinonim tata bahasa menengah–lanjut (No. 3–4), tajuk berita koran (신문 기사 제목 No. 25–27), dan menyisipkan kalimat (문장 삽입 No. 39–41).',
+          'Menangkap emosi/sikap tokoh di teks sastra (No. 42–43) dan argumen teks sosial/sains panjang (No. 44–50).',
+        ],
+        keyFormulasOrFrameworks: [
+          'Target waktu ketat: No. 1–18 selesai dalam ≤ 18 menit; No. 19–34 dalam ≤ 22 menit; sisa 30 menit penuh untuk teks panjang No. 35–50.',
+          'Di soal tajuk berita (No. 25–27), pahami pola ringkas judul koran Korea (kata benda + koma + hasil/reaksi).',
+        ],
+        practiceViewTarget: 'lang-reading',
+        practiceViewLabel: 'Buka Modul Reading TOPIK II',
+        questionTypes: [
+          {
+            id: 'topik2-r-academic',
+            code: '읽기 No. 19–50',
+            title: 'Artikel Berita, Sisip Kalimat & Teks Akademik Panjang',
+            questionCountLabel: '32 soal',
+            idealSecPerItem: 95,
+            whatIsTested: 'Pemahaman gagasan pokok, inferensi, struktur wacana, dan sikap penulis dalam teks formal panjang.',
+            steps: [
+              'Cari kalimat topik di awal & akhir paragraf (perhatikan penanda: 그러나, 하지만, 따라서, 결국, 즉).',
+              'Pada soal sisip kalimat (No. 39–41), fokus pada kata rujukan (이, 그, 이러한, 반면에) di kalimat yang hendak disisipkan.',
+            ],
+            commonTraps: [
+              'Memilih opsi yang terlalu ekstrem (항상, 모든, 전혀) padahal teks menggunakan bahasa hati-hati (경향이 있다, 일부).',
+            ],
+            workedExample: {
+              prompt: '«공유 자전거는 대기 질 개선에 긍정적이지만, 안전 인프라와 성숙한 시민 의식이 뒷받침되어야 한다.»',
+              choices: [
+                '① 지속 가능한 정착을 위해 안전 인프라와 시민 의식이 필요하다.',
+                '② 공유 자전거는 환경에 부정적인 영향을 준다.',
+                '③ 대중교통을 모두 자전거로 대체해야 한다.',
+                '④ 요금을 인상해 이용자를 줄여야 한다.',
+              ],
+              correctAnswer: '① 지속 가능한 정착을 위해 안전 인프라와 시민 의식이 필요하다.',
+              tacticalBreakdown:
+                'Kalimat setelah «지만» (tetapi) dengan pola «-아야/어야 한다» (harus) selalu memuat tesis utama penulis.',
+            },
+            drillSectionId: 'topik2-reading',
+            drillSubTypeId: 'topik2-r-main',
+          },
+        ],
+      },
+    ],
+    scoring: {
+      mode: 'topik-300',
+      scaleLabel: 'Skala Resmi 0–300 (3급 ≥ 120 · 4급 ≥ 150 · 5급 ≥ 190 · 6급 ≥ 230)',
+      passingRuleSummary: 'Total skor dari 듣기 (100) + 쓰기 (100) + 읽기 (100) menentukan tingkat 3급 hingga 6급 tanpa cutoff per seksi.',
+      totalPassMin: 120,
+      totalMax: 300,
+      noWrongPenalty: true,
+      mechanismBullets: [
+        'Tidak ada nilai mati (cutoff) per seksi, sehingga skor tinggi di 읽기/듣기 bisa membantu total skor sambil memperkuat 쓰기.',
+        'Untuk beasiswa GKS/KGSP dan masuk universitas Korea, target realistis minimal adalah 4급 (150/300) atau 5급 (190/300).',
+        'Tidak ada pengurangan poin untuk jawaban salah — pastikan semua 100 soal pilihan ganda terisi sebelum waktu habis.',
+      ],
+      benchmarks: [
+        { scoreRange: '120–149 / 300', label: 'TOPIK II · Level 3 (3급)', usage: 'Mandiri dalam kehidupan publik Korea, syarat minimal sebagian program S1.' },
+        { scoreRange: '150–189 / 300', label: 'TOPIK II · Level 4 (4급)', usage: 'Standar utama beasiswa GKS/KGSP, masuk kuliah S1/S2, dan kerja kantor.' },
+        { scoreRange: '190–229 / 300', label: 'TOPIK II · Level 5 (5급)', usage: 'Kemampuan akademik & riset pascasarjana, memahami berita dan jurnal.' },
+        { scoreRange: '230–300 / 300', label: 'TOPIK II · Level 6 (6급)', usage: 'Tingkat mahir mendekati penutur asli untuk riset doktoral & profesional.' },
+      ],
+      calculatorSections: [
+        { id: 'topik2-l', label: '듣기 (Listening)', maxRaw: 50, maxScaled: 100, unitLabel: 'soal benar' },
+        { id: 'topik2-w', label: '쓰기 (Writing No. 51–54)', maxRaw: 100, maxScaled: 100, unitLabel: 'estimasi poin' },
+        { id: 'topik2-r', label: '읽기 (Reading)', maxRaw: 50, maxScaled: 100, unitLabel: 'soal benar' },
+      ],
+    },
+    strategyQuiz: [
+      {
+        id: 't2-sq-1',
+        category: 'execution',
+        scenario: 'Pada sesi 쓰기 TOPIK II, gaya bahasa (register) apakah yang WAJIB digunakan pada soal No. 53 (grafik) dan No. 54 (esai)?',
+        choices: ['Gaya sopan informal (-아/어요)', 'Gaya sopan formal (-ㅂ니다/습니다)', 'Gaya tulis formal netral 한다체 (-ㄴ/는다, -다)', 'Bebas dicampur sesuai kenyamanan'],
+        correctIndex: 2,
+        explanation: 'Soal 53 dan 54 wajib menggunakan 한다체 secara konsisten. Akhiran -ㅂ니다/습니다 hanya dipakai untuk surat/pengumuman No. 51.',
+      },
+      {
+        id: 't2-sq-2',
+        category: 'pacing',
+        scenario: 'Di sesi 듣기 TOPIK II, nomor soal manakah yang HANYA DIPUTAR 1 KALI sehingga menuntut pembacaan opsi lebih awal?',
+        choices: ['No. 1–20', 'No. 21–30', 'No. 31–50', 'Semua 50 soal diputar 2 kali'],
+        correctIndex: 0,
+        explanation: 'Pada TOPIK II, soal 듣기 No. 1–20 hanya diputar 1 kali; baru mulai No. 21–50 audio diputar 2 kali.',
+      },
+      {
+        id: 't2-sq-3',
+        category: 'scoring',
+        scenario: 'Anda memperoleh 듣기 64, 쓰기 42, dan 읽기 58 (total 164/300). Level TOPIK II apakah yang Anda raih?',
+        choices: ['Level 3 (3급)', 'Level 4 (4급 · ≥ 150)', 'Level 5 (5급 · ≥ 190)', 'Belum lulus'],
+        correctIndex: 1,
+        explanation: 'Skor 164 berada pada rentang 150–189, sehingga lulus TOPIK II Level 4 (4급).',
+      },
+    ],
+    logistics: {
+      deliveryFormats: ['PBT (Paper-Based Test) resmi NIIED', 'IBT (Internet-Based Test) di lokasi tertentu'],
+      scheduleSummary: 'Diselenggarakan 2–3 kali per tahun di Indonesia (Sesi siang 12.50–16.20 WIB setelah TOPIK I pagi).',
+      registrationWindow: 'Dibuka 2–3 bulan sebelum ujian; peserta boleh mendaftar TOPIK I pagi dan TOPIK II siang di hari yang sama bila diinginkan.',
+      indonesiaOrganizers: [
+        { name: 'JIKS (Jakarta International Korean School)', role: 'Pusat Koordinasi TOPIK Indonesia', portalLabel: 'topikindonesia.org' },
+        { name: 'Universitas Mitra (UI, UPI, UGM, Unair, Udayana)', role: 'Lokasi Pelaksanaan Regional', portalLabel: 'topik.go.kr' },
+      ],
+      feesIndonesia: [
+        { item: 'Pendaftaran TOPIK II (PBT Indonesia)', priceIdr: '± Rp 500.000 – Rp 550.000', note: 'Sudah termasuk lembar jawaban OMR dan kertas kotak 원고지 resmi' },
+      ],
+      feesGlobal: [
+        { region: 'Korea Selatan (Domestik)', price: 'KRW 55.000 (PBT)', note: 'Pendaftaran online di topik.go.kr' },
+      ],
+      testDayRules: [
+        'Sesi 1 (듣기 + 쓰기, 110 menit) dilanjutkan jeda 30 menit sebelum Sesi 2 (읽기, 70 menit).',
+        'Untuk soal 쓰기 (51–54), gunakan sisi tipis spidol khusus panitia; kesalahan cukup dicoret rapi atau memakai pita koreksi yang diizinkan pengawas.',
+        'Dilarang membuka lembar soal 읽기 sebelum aba-aba Sesi 2 dimulai.',
+      ],
+      antiFraudNotice: 'Menulis setelah aba-aba selesai (종료) atau menyimpan ponsel aktif di saku langsung membatalkan ujian.',
+      checklistItems: [
+        { id: 't2-c1', phase: 'H-30', text: 'Latihan rutin menulis No. 53 (200–300 huruf) dan No. 54 (600–700 huruf) dengan timer 50 menit.' },
+        { id: 't2-c2', phase: 'H-7', text: 'Cetak Kartu Peserta (수험표) dan cek apakah diperbolehkan membawa pita koreksi (수정 테이프).' },
+        { id: 't2-c3', phase: 'H-1', text: 'Review daftar kata hubung 한다체 dan kolokasi grafik No. 53; tidur cukup untuk fokus 3 jam.' },
+        { id: 't2-c4', phase: 'Hari-H', text: 'Bawa camilan ringan & air minum untuk jeda 30 menit antara Sesi 1 dan Sesi 2.' },
+      ],
+    },
+  },
+};

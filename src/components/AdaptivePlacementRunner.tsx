@@ -94,7 +94,12 @@ async function buildOfflineAdaptivePool(
             { id: 'ielts-01', rank: 4 },
             { id: 'toefl-ibt-01', rank: 5 },
           ]
-        : [{ id: 'toafl-01', rank: 3 }];
+        : language === 'ko'
+          ? [
+              { id: 'topik-1-01', rank: 2 },
+              { id: 'topik-2-01', rank: 4 },
+            ]
+          : [{ id: 'toafl-01', rank: 3 }];
 
   const loaded = await Promise.all(
     packageIds.map(async ({ id, rank }) => {
@@ -134,9 +139,13 @@ async function buildOfflineAdaptivePool(
                 | 3
                 | 4
                 | 5)
-            : language === 'en' && rank === 2 && i === 0
-              ? 1
-              : rank;
+            : language === 'ko'
+              ? rank <= 2
+                ? ((i === 0 ? 1 : 2) as 1 | 2)
+                : (Math.max(3, Math.min(5, 3 + Math.floor((i / Math.max(1, mcqQs.length)) * 3))) as 3 | 4 | 5)
+              : language === 'en' && rank === 2 && i === 0
+                ? 1
+                : rank;
 
         const dialogueLines =
           sec.isListening && stim?.audioLines && stim.audioLines.length > 0
@@ -422,7 +431,13 @@ export const AdaptivePlacementRunner: React.FC<AdaptivePlacementRunnerProps> = (
     }
 
     const defaultLang =
-      language === 'ja' ? 'ja-JP' : language === 'ar' ? 'ar-SA' : englishAccent;
+      language === 'ja'
+        ? 'ja-JP'
+        : language === 'ar'
+        ? 'ar-SA'
+        : language === 'ko'
+        ? 'ko-KR'
+        : englishAccent;
 
     const cues: MultiLangDialogueCue[] = currentQuestion.dialogueLines.map((ln, idx) => ({
       id: `${currentQuestion.id}-line-${idx}`,
@@ -788,12 +803,18 @@ export const AdaptivePlacementRunner: React.FC<AdaptivePlacementRunnerProps> = (
   // =========================================================================
   if (phase === 'result' && completedRecord) {
     const deltaIdx = completedRecord.estimatedIndex - completedRecord.beforeIndex;
-    const targetDrillVariant =
+    const targetDrillVariant: ExamVariantId =
       language === 'ja'
         ? (`jlpt-${completedRecord.estimatedTierCode === 'Pra-N5' ? 'n5' : completedRecord.estimatedTierCode.toLowerCase()}` as ExamVariantId)
         : language === 'ar'
           ? 'toafl'
-          : 'toefl-itp';
+          : language === 'ko'
+            ? completedRecord.estimatedTierCode === 'Pra-1급' ||
+              completedRecord.estimatedTierCode === '1급' ||
+              completedRecord.estimatedTierCode === '2급'
+              ? 'topik-1'
+              : 'topik-2'
+            : 'toefl-itp';
 
     return (
       <section className="bg-white dark:bg-[#161A22] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-6">

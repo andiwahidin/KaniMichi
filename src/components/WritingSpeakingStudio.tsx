@@ -18,7 +18,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { enStudioLoader } from '../data/langPackLoader';
+import { enStudioLoader, koStudioLoader } from '../data/langPackLoader';
 import {
   askAiTutor,
   blobToBase64,
@@ -125,11 +125,37 @@ const SAMPLE_FREE_TOPICS: Record<SupportedLanguageId, SampleFreeTopic[]> = {
       minWords: 80,
     },
   ],
+  ko: [
+    {
+      title: 'TOPIK II 쓰기 53번: Ringkasan Grafik Survei (조사 결과 요약)',
+      promptBody:
+        '다음은 성인 남녀를 대상으로 조사한 "외국어를 배우는 이유"에 대한 설문 결과입니다. 취업 준비(45%), 자기 계발(30%), 해외 여행(25%) 순으로 나타났습니다. 이 결과를 바탕으로 200~300자 분량의 설명문을 작성하십시오.',
+      skill: 'writing',
+      examTrack: 'topik-2',
+      minWords: 60,
+    },
+    {
+      title: 'TOPIK II 쓰기 54번: Esai Opini Pendidikan Online (온라인 교육)',
+      promptBody:
+        '최근 온라인 교육이 빠르게 확산되고 있습니다. 온라인 교육의 장점과 단점은 무엇이며, 효과적으로 활용하기 위한 방안은 무엇인지 자신의 생각을 600~700자 분량으로 쓰십시오.',
+      skill: 'writing',
+      examTrack: 'topik-2',
+      minWords: 120,
+    },
+    {
+      title: '말하기 TOPIK: Perkenalan & Rencana Belajar Korea (한국어 공부 계획)',
+      promptBody:
+        '한국어를 공부하게 된 계기와 앞으로 한국어를 통해 이루고 싶은 목표에 대해 존댓말(-아요/어요 또는 -습니다)을 사용하여 1~2분 동안 이야기해 보세요.',
+      skill: 'speaking',
+      examTrack: 'topik-2',
+    },
+  ],
 };
 
 function getLangDisplayName(lang: SupportedLanguageId): string {
   if (lang === 'ja') return 'Bahasa Jepang';
   if (lang === 'ar') return 'Bahasa Arab';
+  if (lang === 'ko') return 'Bahasa Korea';
   return 'Bahasa Inggris';
 }
 
@@ -143,6 +169,8 @@ function getExamTrackLabel(track: StudioExamTrack): string {
       return 'JLPT';
     case 'toafl':
       return 'TOAFL / Fusha';
+    case 'topik-2':
+      return 'TOPIK II (쓰기)';
     default:
       return 'Latihan Bebas';
   }
@@ -215,6 +243,23 @@ function buildDefaultRubricCriteria(
     ];
   }
 
+  if (lang === 'ko') {
+    if (skill === 'writing') {
+      return [
+        { id: 'content', name: 'Isi & Penyelesaian Tugas (내용 및 과제 수행)', description: 'Menjawab semua poin soal (TOPIK II No. 51–54) dengan argumen dan contoh relevan.', levels },
+        { id: 'structure', name: 'Struktur & Alur Paragraf (글의 전개 구조)', description: 'Organisasi pembuka–isi–penutup logis dengan kata hubung (그러나, 따라서, 또한).', levels },
+        { id: 'language', name: 'Tata Bahasa & Kosakata (언어 사용)', description: 'Ketepatan partikel (은/는, 이/가, 을/를), akhiran ragam tulis (-(으)ㄴ/는다), dan diksi akademik.', levels },
+        { id: 'orthography', name: 'Ejaan & Spasi Hangul (맞춤법·띄어쓰기)', description: 'Ketepatan ejaan Hangul, tanda baca, dan pemisahan spasi standar Korea.', levels },
+      ];
+    }
+    return [
+      { id: 'fluency', name: 'Kelancaran Bicara (유창성)', description: 'Berbicara runtut tanpa jeda panjang yang memutus maksud.', levels },
+      { id: 'pronunciation', name: 'Pelafalan & Batchim (발음·억양)', description: 'Kejelasan konsonan aspirasi/ganda, hukum perubahan bunyi batchim, dan intonasi.', levels },
+      { id: 'grammar', name: 'Tata Bahasa & Tingkat Tutur (문법·높임법)', description: 'Ketepatan partikel, pola penghubung, serta konsistensi -아요/어요 atau -습니다.', levels },
+      { id: 'vocab', name: 'Kosakata & Relevansi (어휘·내용)', description: 'Ketepatan kosakata sesuai konteks dan kelengkapan jawaban.', levels },
+    ];
+  }
+
   if (skill === 'writing') {
     return [
       { id: 'task', name: 'Task Response / Achievement', description: 'Menjawab seluruh instruksi soal dengan argumen dan contoh relevan.', levels },
@@ -251,6 +296,10 @@ function buildFreeTopicPrompt(params: {
       ? isWriting
         ? "Insya' Bebas (AI Agent)"
         : 'Muhadatsah Bebas (AI Agent)'
+      : lang === 'ko'
+      ? isWriting
+        ? 'TOPIK 쓰기 Bebas (AI Agent)'
+        : '말하기 Bebas (AI Agent)'
       : isWriting
       ? 'Writing Topik Bebas (AI Agent)'
       : 'Speaking Topik Bebas (AI Agent)';
@@ -279,6 +328,18 @@ function buildFreeTopicPrompt(params: {
             'Sampaikan poin utama dengan tenang dan jelas dalam bahasa Arab Fusha.',
             'Berikan alasan atau contoh singkat agar jawaban lebih kaya.',
             'Jaga kejelasan makhraj huruf dan panjang-pendek mad.',
+          ]
+      : lang === 'ko'
+      ? isWriting
+        ? [
+            'Gunakan ragam tulis formal TOPIK II (-(으)ㄴ/는다, -이다) secara konsisten di seluruh paragraf.',
+            'Pakai kata hubung akademik seperti 첫째, 둘째, 그러나, 따라서, 결론적으로.',
+            'Perhatikan spasi Hangul (띄어쓰기) dan ketepatan partikel 은/는, 이/가, 을/를.',
+          ]
+        : [
+            'Awali jawaban dengan kalimat inti menggunakan bentuk sopan (-아요/어요 atau -습니다).',
+            'Kembangkan alasan dengan penghubung seperti -기 때문에 atau -(으)니까.',
+            'Perhatikan pelafalan batchim (받침) dan konsonan ganda (ㄲ, ㄸ, ㅃ, ㅆ, ㅉ).',
           ]
       : isWriting
       ? [
@@ -385,13 +446,13 @@ export const WritingSpeakingStudio: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [examFilter, setExamFilter] = useState<'all' | 'ielts' | 'toefl-ibt' | 'jlpt' | 'toafl'>('all');
+  const [examFilter, setExamFilter] = useState<'all' | 'ielts' | 'toefl-ibt' | 'jlpt' | 'toafl' | 'topik-2'>('all');
   const [skillFilter, setSkillFilter] = useState<'all' | 'writing' | 'speaking'>('all');
   const [activePrompt, setActivePrompt] = useState<StudioPromptItem | null>(null);
 
   // Free-topic multilingual builder state
   const defaultBuilderLang: SupportedLanguageId =
-    activeLanguage === 'ja' || activeLanguage === 'ar' || activeLanguage === 'en'
+    activeLanguage === 'ja' || activeLanguage === 'ar' || activeLanguage === 'en' || activeLanguage === 'ko'
       ? activeLanguage
       : 'en';
   const [freeLang, setFreeLang] = useState<SupportedLanguageId>(defaultBuilderLang);
@@ -401,6 +462,8 @@ export const WritingSpeakingStudio: React.FC = () => {
       ? 'jlpt'
       : defaultBuilderLang === 'ar'
       ? 'toafl'
+      : defaultBuilderLang === 'ko'
+      ? 'topik-2'
       : 'ielts'
   );
   const [freeTitle, setFreeTitle] = useState('');
@@ -460,10 +523,16 @@ export const WritingSpeakingStudio: React.FC = () => {
 
   // Keep builder language synced if user switches global language in TopBar
   useEffect(() => {
-    if (activeLanguage === 'ja' || activeLanguage === 'ar' || activeLanguage === 'en') {
+    if (activeLanguage === 'ja' || activeLanguage === 'ar' || activeLanguage === 'en' || activeLanguage === 'ko') {
       setFreeLang(activeLanguage);
       setFreeExamTrack(
-        activeLanguage === 'ja' ? 'jlpt' : activeLanguage === 'ar' ? 'toafl' : 'ielts'
+        activeLanguage === 'ja'
+          ? 'jlpt'
+          : activeLanguage === 'ar'
+          ? 'toafl'
+          : activeLanguage === 'ko'
+          ? 'topik-2'
+          : 'ielts'
       );
     }
   }, [activeLanguage]);
@@ -471,11 +540,13 @@ export const WritingSpeakingStudio: React.FC = () => {
   useEffect(() => {
     let active = true;
     setLoading(true);
-    enStudioLoader
-      .loadAll()
-      .then((loaded) => {
+    Promise.all([
+      enStudioLoader.loadAll(),
+      koStudioLoader.loadAll().catch(() => [] as StudioPromptItem[]),
+    ])
+      .then(([enLoaded, koLoaded]) => {
         if (!active) return;
-        setPrompts(loaded);
+        setPrompts([...enLoaded, ...koLoaded]);
         setLoading(false);
       })
       .catch((err) => {
@@ -524,6 +595,7 @@ export const WritingSpeakingStudio: React.FC = () => {
   const getTtsLocaleForLang = (lang: SupportedLanguageId): string => {
     if (lang === 'ja') return 'ja-JP';
     if (lang === 'ar') return 'ar-SA';
+    if (lang === 'ko') return 'ko-KR';
     return enAccent;
   };
 
@@ -1943,12 +2015,13 @@ export const WritingSpeakingStudio: React.FC = () => {
           </div>
 
           {/* Language Selector */}
-          <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-1 gap-1">
+          <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-1 gap-1">
             {(
               [
                 { id: 'en', label: 'Inggris', mobileLabel: 'Inggris' },
                 { id: 'ja', label: 'Jepang (JLPT)', mobileLabel: 'Jepang' },
                 { id: 'ar', label: 'Arab (TOAFL)', mobileLabel: 'Arab' },
+                { id: 'ko', label: 'Korea (TOPIK)', mobileLabel: 'Korea' },
               ] as const
             ).map((opt) => (
               <button
@@ -1957,7 +2030,13 @@ export const WritingSpeakingStudio: React.FC = () => {
                 onClick={() => {
                   setFreeLang(opt.id);
                   setFreeExamTrack(
-                    opt.id === 'ja' ? 'jlpt' : opt.id === 'ar' ? 'toafl' : 'ielts'
+                    opt.id === 'ja'
+                      ? 'jlpt'
+                      : opt.id === 'ar'
+                      ? 'toafl'
+                      : opt.id === 'ko'
+                      ? 'topik-2'
+                      : 'ielts'
                   );
                 }}
                 className={`px-2 sm:px-3 py-2 sm:py-1.5 rounded-md text-xs font-semibold text-center transition-colors cursor-pointer ${
@@ -2029,6 +2108,7 @@ export const WritingSpeakingStudio: React.FC = () => {
                 )}
                 {freeLang === 'ja' && <option value="jlpt">JLPT</option>}
                 {freeLang === 'ar' && <option value="toafl">TOAFL</option>}
+                {freeLang === 'ko' && <option value="topik-2">TOPIK II (쓰기)</option>}
                 <option value="free-practice">Bebas (0–100)</option>
               </select>
             </div>
@@ -2073,11 +2153,11 @@ export const WritingSpeakingStudio: React.FC = () => {
         </div>
       </section>
 
-      {/* OFFICIAL EXAM BANK (IELTS, TOEFL iBT, JLPT, TOAFL) */}
+      {/* OFFICIAL EXAM BANK (IELTS, TOEFL iBT, JLPT, TOAFL, TOPIK II) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
         <div>
           <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-            Bank Tugas Resmi IELTS, TOEFL iBT, JLPT &amp; TOAFL
+            Bank Tugas Resmi IELTS, TOEFL iBT, JLPT, TOAFL &amp; TOPIK II
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Dilengkapi kutipan bacaan, audio tugas, model jawaban referensi tinggi, dan pemeriksaan AI
@@ -2089,7 +2169,7 @@ export const WritingSpeakingStudio: React.FC = () => {
           <select
             value={examFilter}
             onChange={(e) =>
-              setExamFilter(e.target.value as 'all' | 'ielts' | 'toefl-ibt' | 'jlpt' | 'toafl')
+              setExamFilter(e.target.value as 'all' | 'ielts' | 'toefl-ibt' | 'jlpt' | 'toafl' | 'topik-2')
             }
             className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#161A22] text-xs font-semibold"
           >
@@ -2098,6 +2178,7 @@ export const WritingSpeakingStudio: React.FC = () => {
             <option value="toefl-ibt">TOEFL iBT</option>
             <option value="jlpt">JLPT (Jepang)</option>
             <option value="toafl">TOAFL (Arab)</option>
+            <option value="topik-2">TOPIK II 쓰기 (Korea)</option>
           </select>
 
           <select

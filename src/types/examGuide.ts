@@ -74,7 +74,9 @@ export interface ExamScoringSystem {
     | 'scaled-677'
     | 'ibt-adaptive-2026'
     | 'ielts-band-9'
-    | 'toeic-990';
+    | 'toeic-990'
+    | 'topik-200'
+    | 'topik-300';
   scaleLabel: string;
   passingRuleSummary: string;
   totalPassMin: number;

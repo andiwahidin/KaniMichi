@@ -174,6 +174,47 @@ export const EXAM_BENCHMARKS: Record<ExamVariantId, ExamScoringBenchmark> = {
     accuracyToScore: (pct) => Math.round(310 + (Math.max(0, Math.min(100, pct)) / 100) * 367),
     scoreToRequiredAccuracy: (t) => Math.max(40, Math.min(96, Math.round(((t - 310) / 367) * 100))),
   },
+  'topik-1': {
+    variantId: 'topik-1',
+    language: 'ko',
+    minScore: 0,
+    maxScore: 200,
+    defaultTargetScore: 140,
+    passingScore: 80,
+    passingAccuracyPct: 70,
+    hasSectionalCutoff: false,
+    sectionCutoffMinPct: 40,
+    targetSecPerQuestion: 55,
+    targetOptions: [
+      { score: 80, label: 'Target 1급 (≥ 80 / 200)' },
+      { score: 140, label: 'Target 2급 (≥ 140 / 200)' },
+      { score: 170, label: 'Skor Unggul (170+ / 200)' },
+    ],
+    formatScore: (s) => `${Math.round(s)} / 200`,
+    accuracyToScore: (pct) => Math.round((Math.max(0, Math.min(100, pct)) / 100) * 200),
+    scoreToRequiredAccuracy: (t) => Math.max(40, Math.min(96, Math.round((t / 200) * 100))),
+  },
+  'topik-2': {
+    variantId: 'topik-2',
+    language: 'ko',
+    minScore: 0,
+    maxScore: 300,
+    defaultTargetScore: 150,
+    passingScore: 120,
+    passingAccuracyPct: 50,
+    hasSectionalCutoff: false,
+    sectionCutoffMinPct: 40,
+    targetSecPerQuestion: 65,
+    targetOptions: [
+      { score: 120, label: 'Target 3급 (≥ 120 / 300)' },
+      { score: 150, label: 'Target 4급 (≥ 150 / 300 · S1/S2)' },
+      { score: 190, label: 'Target 5급 (≥ 190 / 300)' },
+      { score: 230, label: 'Target 6급 (≥ 230 / 300 · Mahir)' },
+    ],
+    formatScore: (s) => `${Math.round(s)} / 300`,
+    accuracyToScore: (pct) => Math.round((Math.max(0, Math.min(100, pct)) / 100) * 300),
+    scoreToRequiredAccuracy: (t) => Math.max(40, Math.min(96, Math.round((t / 300) * 100))),
+  },
 };
 
 export function getDefaultVariantForLanguage(
@@ -188,6 +229,7 @@ export function getDefaultVariantForLanguage(
     return 'jlpt-n1';
   }
   if (language === 'ar') return 'toafl';
+  if (language === 'ko') return 'topik-1';
   return 'toefl-itp';
 }
 
@@ -741,6 +783,8 @@ export function computePassReadinessReport(params: {
         ? 'Selesaikan ulasan atau pelajaran kanji, kosakata, dan tata bahasa agar memori jangka panjang stabil.'
         : language === 'en'
         ? 'Latih kosakata akademik dan grammar SRS agar kecepatan membaca soal meningkat.'
+        : language === 'ko'
+        ? 'Ulangi kosakata 어휘 & pola 문법 TOPIK agar cepat memahami bacaan dan audio Korea.'
         : 'Ulangi mufradat & qawaid TOAFL agar cepat mengenali struktur kalimat Fusha.',
     estimatedMin: Math.max(5, Math.round(plan.dailyMinutes * 0.3)),
     category: 'srs',

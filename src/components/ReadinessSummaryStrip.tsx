@@ -76,6 +76,8 @@ export const ReadinessSummaryStrip: React.FC<ReadinessSummaryStripProps> = ({ sc
       ? 'bg-[#2563EB] hover:bg-[#1D4ED8]'
       : targetLang === 'ar'
       ? 'bg-[#059669] hover:bg-[#047857]'
+      : targetLang === 'ko'
+      ? 'bg-[#4F46E5] hover:bg-[#4338CA]'
       : 'bg-[#0284C7] hover:bg-[#0369A1]';
 
   return (

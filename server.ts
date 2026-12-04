@@ -1602,7 +1602,9 @@ async function createApp() {
           ? 'Bahasa Inggris (TOEFL ITP, TOEFL iBT, IELTS Academic, TOEIC: Vocabulary, Grammar, Reading, Listening, Writing, Speaking)'
           : language === 'ar'
           ? 'Bahasa Arab Fusha (TOAFL UIN/PTKIN: Mufradat, Nahwu & Shorof, Tarakib, Qira’ah, Istima’, Insya’/Writing, Muhadatsah/Speaking)'
-          : 'Multibahasa (Bahasa Jepang JLPT N5–N1, Bahasa Inggris TOEFL/IELTS/TOEIC, Bahasa Arab TOAFL)';
+          : language === 'ko'
+          ? 'Bahasa Korea (TOPIK I 1–2급 & TOPIK II 3–6급: Hangul, Kosakata 어휘, Tata Bahasa 문법, 읽기 Reading, 듣기 Listening, 쓰기 Writing No. 51–54, 말하기 Speaking)'
+          : 'Multibahasa (Bahasa Jepang JLPT N5–N1, Bahasa Inggris TOEFL/IELTS/TOEIC, Bahasa Arab TOAFL, Bahasa Korea TOPIK I & II)';
 
       const personalBlock = formatLearnerContextPrompt(mergedContext);
       const evalBlock = String(evaluationContext || '').trim()
@@ -1617,9 +1619,10 @@ ATURAN WAJIB:
 1. SELALU jawab dalam Bahasa Indonesia yang alami, hangat, jelas, dan mudah dipahami (jangan gunakan istilah rumit tanpa penjelasan sederhana).
 2. Jika menampilkan contoh bahasa Jepang, sertakan furigana/cara baca hiragana + terjemahan Bahasa Indonesia yang akurat.
 3. Jika menampilkan contoh bahasa Arab, sertakan harakat lengkap + transliterasi Latin + terjemahan Bahasa Indonesia yang akurat.
-4. Jika menampilkan contoh bahasa Inggris, sertakan terjemahan Bahasa Indonesia dan jelaskan nuansa pemakaiannya di ujian TOEFL/IELTS/TOEIC.
-5. Gunakan struktur ringkas dan rapi: (a) Inti Jawaban / Rumus Mudah, (b) Contoh Kontekstual + Terjemahan Indonesia, (c) Jebakan Umum di Ujian & Tips Lulus, dan (d) 1 Pertanyaan Latihan Singkat jika relevan.
-6. Panjang jawaban ideal 120–320 kata kecuali pelajar meminta penjelasan panjang atau revisi esai lengkap.`;
+4. Jika menampilkan contoh bahasa Korea, sertakan aksara Hangul + romanisasi (Revised Romanization) + terjemahan Bahasa Indonesia yang akurat.
+5. Jika menampilkan contoh bahasa Inggris, sertakan terjemahan Bahasa Indonesia dan jelaskan nuansa pemakaiannya di ujian TOEFL/IELTS/TOEIC.
+6. Gunakan struktur ringkas dan rapi: (a) Inti Jawaban / Rumus Mudah, (b) Contoh Kontekstual + Terjemahan Indonesia, (c) Jebakan Umum di Ujian & Tips Lulus, dan (d) 1 Pertanyaan Latihan Singkat jika relevan.
+7. Panjang jawaban ideal 120–320 kata kecuali pelajar meminta penjelasan panjang atau revisi esai lengkap.`;
 
       const recentHistory = messages.slice(-12).map((m) => ({
         role: m.role === 'assistant' ? 'model' : 'user',
@@ -1678,7 +1681,7 @@ ATURAN WAJIB:
         rubricCriteria = [],
         learnerContext,
       } = req.body as {
-        language?: 'en' | 'ja' | 'ar';
+        language?: 'en' | 'ja' | 'ar' | 'ko';
         examTrack?: string;
         taskTitle?: string;
         promptBody?: string;
@@ -1720,6 +1723,8 @@ ATURAN WAJIB:
           ? 'Bahasa target adalah BAHASA JEPANG (Sakubun / JLPT). Evaluasi ketepatan partikel (助詞), penggunaan kanji/kana, kesesuaian gaya bahasa (丁寧語 desu/masu atau 普通形), serta kealamian ungkapan. Pada improvedSample dan koreksi, sertakan bacaan hiragana dalam tanda kurung untuk kanji yang agak sulit.'
           : language === 'ar'
           ? 'Bahasa target adalah BAHASA ARAB FUSHA (Insya’ / TOAFL). Evaluasi ketepatan Nahwu (I’rab), Shorof, kesesuaian mudzakkar/muannats, dan pilihan uslub/kosakata Fusha. Pada improvedSample dan bagian corrected, WAJIB sertakan harakat lengkap agar pelajar Indonesia mudah membacanya.'
+          : language === 'ko'
+          ? 'Bahasa target adalah BAHASA KOREA (TOPIK II 쓰기 / Menulis No. 51–54). Evaluasi penyelesaian tugas, struktur paragraf akademik, ketepatan partikel (은/는, 이/가, 을/를), konsistensi ragam tulis formal (-(으)ㄴ/는다), ejaan Hangul (맞춤법), dan spasi (띄어쓰기). Berikan contoh perbaikan Hangul yang alami.'
           : 'Bahasa target adalah BAHASA INGGRIS (IELTS / TOEFL iBT / Akademik). Evaluasi kejelasan argumen, kohesi antar paragraf, variasi kosakata akademik, dan akurasi tata bahasa.';
 
       const personalBlock = formatLearnerContextPrompt(mergedContext);
@@ -1865,7 +1870,7 @@ Berikan hasil evaluasi JSON yang lengkap dalam Bahasa Indonesia untuk seluruh pe
         rubricCriteria = [],
         learnerContext,
       } = req.body as {
-        language?: 'en' | 'ja' | 'ar';
+        language?: 'en' | 'ja' | 'ar' | 'ko';
         examTrack?: string;
         taskTitle?: string;
         promptBody?: string;
@@ -1950,6 +1955,8 @@ Berikan hasil evaluasi JSON yang lengkap dalam Bahasa Indonesia untuk seluruh pe
           ? 'Bahasa target adalah BAHASA JEPANG (Kaiwa / Percakapan JLPT). Nilai kealamian intonasi/kelancaran, ketepatan partikel & kesopanan (desu/masu atau keigo sesuai konteks), serta berikan furigana/hiragana untuk kata sulit di naturalPhrasingSample.'
           : language === 'ar'
           ? 'Bahasa target adalah BAHASA ARAB FUSHA (Muhadatsah / TOAFL). Nilai kejelasan makharijul huruf dari transkrip, kelancaran, ketepatan I’rab/tata bahasa lisan, dan WAJIB beri harakat lengkap pada naturalPhrasingSample serta koreksi.'
+          : language === 'ko'
+          ? 'Bahasa target adalah BAHASA KOREA (말하기 / Percakapan TOPIK). Nilai kelancaran, ketepatan tingkat tutur (존댓말 -아요/어요 atau -습니다), partikel, serta catatan pelafalan batchim (받침) dan konsonan ganda. Sertakan Hangul + romanisasi ringkas pada naturalPhrasingSample.'
           : 'Bahasa target adalah BAHASA INGGRIS (IELTS / TOEFL iBT / Percakapan). Nilai kelancaran, koherensi, variasi kosakata alami, tata bahasa lisan, dan saran pengucapan.';
 
       const hasPriorStudio =
@@ -2186,7 +2193,7 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
         avoidPrompts = [],
       } = req.body as {
         mode?: 'adaptive-pack' | 'drilling-batch';
-        language?: 'ja' | 'en' | 'ar';
+        language?: 'ja' | 'en' | 'ar' | 'ko';
         variantId?: string;
         subTypeId?: string;
         subTypeLabel?: string;
@@ -2196,8 +2203,8 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
         avoidPrompts?: string[];
       };
 
-      const safeLang: 'ja' | 'en' | 'ar' =
-        language === 'en' || language === 'ar' ? language : 'ja';
+      const safeLang: 'ja' | 'en' | 'ar' | 'ko' =
+        language === 'en' || language === 'ar' || language === 'ko' ? language : 'ja';
       const targetCount = Math.max(4, Math.min(16, Number(count) || (mode === 'adaptive-pack' ? 15 : 8)));
       const avoidBlock =
         Array.isArray(avoidPrompts) && avoidPrompts.length > 0
@@ -2225,7 +2232,18 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
   * sectionId "structure" (subTypeId: "grammar-completion" | "error-identification" | "toeic-part5")
   * sectionId "reading" (subTypeId: "reading-inference" | "ielts-tfng" | "reading-main-idea", sertakan passageText 2–4 kalimat autentik)
   * sectionId "listening" (subTypeId: "listening-short-conv", isListening: true, dialogueLines 3–5 baris dialog alami berbahasa Inggris antara 2 pembicara pria/wanita tanpa menulis nama pembicara di dalam field text).`
-            : `BAHASA ARAB FUSHA — STANDAR RESMI CEFR A1–C1 & TOAFL:
+            : safeLang === 'ko'
+              ? `BAHASA KOREA — STANDAR RESMI TOPIK I (1–2급) & TOPIK II (3–6급):
+- difficultyRank 1 = TOPIK 1급 (variantId: "topik-1", difficultyTier: "TOPIK 1급")
+- difficultyRank 2 = TOPIK 2급 (variantId: "topik-1", difficultyTier: "TOPIK 2급")
+- difficultyRank 3 = TOPIK 3급 (variantId: "topik-2", difficultyTier: "TOPIK 3급")
+- difficultyRank 4 = TOPIK 4급 (variantId: "topik-2", difficultyTier: "TOPIK 4급")
+- difficultyRank 5 = TOPIK 5급–6급 (variantId: "topik-2", difficultyTier: "TOPIK 5급")
+- Gunakan Hangul alami sesuai level TOPIK I (dasar kehidupan sehari-hari) atau TOPIK II (menengah-mahir berita/akademik).
+- Format soal TOPIK asli:
+  * sectionId "reading" (subTypeId: "topik-vocab-grammar" | "topik-reading-topic" | "topik-reading-detail", sertakan passageText Hangul 2–4 kalimat untuk soal bacaan)
+  * sectionId "listening" (subTypeId: "topik-listening-response" | "topik-listening-detail", isListening: true, dialogueLines 3–5 baris percakapan alami Bahasa Korea pria/wanita/narator tanpa label nama pembicara di field text).`
+              : `BAHASA ARAB FUSHA — STANDAR RESMI CEFR A1–C1 & TOAFL:
 - difficultyRank 1 = A1 ("A1"), 2 = A2 ("A2"), 3 = B1 ("B1"), 4 = B2 ("B2"), 5 = C1 ("C1")
 - Gunakan Bahasa Arab Fusha berharakat rapi dan jelas.
 - Format soal TOAFL asli (variantId: "toafl"):
@@ -2247,7 +2265,7 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
                 : ' Fokus pada soal teks (isListening: false).'
             }`;
 
-      const prompt = `Kamu adalah pembuat soal ujian sertifikasi bahasa profesional (JLPT / TOEFL / IELTS / TOEIC / TOAFL).
+      const prompt = `Kamu adalah pembuat soal ujian sertifikasi bahasa profesional (JLPT / TOEFL / IELTS / TOEIC / TOAFL / TOPIK I & II).
 ${modeInstructions}
 
 ${langSpec}
@@ -2348,11 +2366,20 @@ ATURAN KUALITAS WAJIB:
         'ielts',
         'toeic',
         'toafl',
+        'topik-1',
+        'topik-2',
       ]);
 
       const rankToTier = (r: number) => {
         if (safeLang === 'ja') {
           return (['N5', 'N4', 'N3', 'N2', 'N1'][Math.max(0, Math.min(4, r - 1))] || 'N5');
+        }
+        if (safeLang === 'ko') {
+          return (
+            ['TOPIK 1급', 'TOPIK 2급', 'TOPIK 3급', 'TOPIK 4급', 'TOPIK 5급'][
+              Math.max(0, Math.min(4, r - 1))
+            ] || 'TOPIK 1급'
+          );
         }
         return (['A1', 'A2', 'B1', 'B2', 'C1'][Math.max(0, Math.min(4, r - 1))] || 'B1');
       };
@@ -2385,9 +2412,13 @@ ATURAN KUALITAS WAJIB:
             resolvedVariant = `jlpt-n${6 - rank}`;
           } else if (safeLang === 'ar') {
             resolvedVariant = 'toafl';
+          } else if (safeLang === 'ko' && !resolvedVariant.startsWith('topik-')) {
+            resolvedVariant = rank <= 2 ? 'topik-1' : 'topik-2';
           } else if (
             safeLang === 'en' &&
-            (resolvedVariant.startsWith('jlpt-') || resolvedVariant === 'toafl')
+            (resolvedVariant.startsWith('jlpt-') ||
+              resolvedVariant === 'toafl' ||
+              resolvedVariant.startsWith('topik-'))
           ) {
             resolvedVariant = 'toefl-itp';
           }

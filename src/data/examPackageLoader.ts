@@ -115,6 +115,23 @@ export const EXAM_VARIANT_CATALOG: ExamVariantMeta[] = [
     officialScaleLabel: 'Skala 310–677',
     targetScoreLabel: '≥ 500 (S2 / Beasiswa)',
   },
+  {
+    id: 'topik-1',
+    language: 'ko',
+    label: 'TOPIK I (Level 1–2)',
+    shortLabel: 'TOPIK I',
+    officialScaleLabel: 'Skala 0–200 (1급 ≥ 80 · 2급 ≥ 140)',
+    targetScoreLabel: '≥ 140 / 200 (Level 2)',
+  },
+  {
+    id: 'topik-2',
+    language: 'ko',
+    label: 'TOPIK II (Level 3–6)',
+    shortLabel: 'TOPIK II',
+    officialScaleLabel: 'Skala 0–300 (3급 ≥ 120 · 4급 ≥ 150 · 6급 ≥ 230)',
+    targetScoreLabel: '≥ 150 / 300 (Level 4 · GKS)',
+    hasProductiveSections: true,
+  },
 ];
 
 export function getExamVariantMeta(variantId: ExamVariantId): ExamVariantMeta {
@@ -631,6 +648,90 @@ export function scoreFullExamPackage(
         : scaledTotal >= 785
         ? 'Working Proficiency Plus (785+)'
         : 'Menengah — Perlu Latihan Kecepatan';
+  } else if (pkg.variantId === 'topik-1') {
+    const listenScore = Math.round((rawSections[0]?.ratio ?? 0) * 100);
+    const readScore = Math.round((rawSections[1]?.ratio ?? 0) * 100);
+    sections = rawSections.map((r, i) => ({
+      sectionId: r.section.id,
+      title: r.section.title,
+      correct: r.correct,
+      total: r.total,
+      scaledScore: i === 0 ? listenScore : readScore,
+      scaledMax: 100,
+    }));
+    scaledTotal = listenScore + readScore;
+    scaledMax = 200;
+    scaledLabel = `${scaledTotal} / 200`;
+    passed = scaledTotal >= 80;
+    benchmarkLabel =
+      scaledTotal >= 140
+        ? 'Lulus TOPIK I · Level 2 (2급)'
+        : scaledTotal >= 80
+        ? 'Lulus TOPIK I · Level 1 (1급)'
+        : 'Belum Lulus (Butuh ≥ 80 untuk 1급)';
+  } else if (pkg.variantId === 'topik-2') {
+    const computeTopikWritingScore = (sec: ExamSectionSpec): number => {
+      let weightedSum = 0;
+      let totalWeight = 0;
+      for (const q of sec.questions) {
+        const w = q.taskWeight ?? 1;
+        totalWeight += w;
+        if (isProductiveQuestion(q)) {
+          const ev = evalMap[q.id];
+          if (ev && ev.maxScore > 0) {
+            const normalized100 = Math.max(0, Math.min(100, (ev.overallScore / ev.maxScore) * 100));
+            weightedSum += normalized100 * w;
+          }
+        } else if (isQuestionAnswerCorrect(q, answers[q.id])) {
+          weightedSum += 100 * w;
+        }
+      }
+      return totalWeight > 0 ? Math.round(weightedSum / totalWeight) : 0;
+    };
+
+    sections = rawSections.map((r) => {
+      if (r.isProductiveSec || r.section.sectionKind === 'writing') {
+        const wScore = computeTopikWritingScore(r.section);
+        return {
+          sectionId: r.section.id,
+          title: r.section.title,
+          correct: r.correct,
+          total: r.total,
+          scaledScore: wScore,
+          scaledMax: 100,
+          isAiGraded: r.section.questions.some((q) => isProductiveQuestion(q)),
+          pendingAiCount: r.pendingAiCount,
+        };
+      }
+      return {
+        sectionId: r.section.id,
+        title: r.section.title,
+        correct: r.correct,
+        total: r.total,
+        scaledScore: Math.round(r.ratio * 100),
+        scaledMax: 100,
+      };
+    });
+
+    scaledTotal = sections.reduce((sum, s) => sum + s.scaledScore, 0);
+    scaledMax = 300;
+    scaledLabel =
+      pendingAiGradingCount > 0
+        ? `${scaledTotal} / 300 (${pendingAiGradingCount} tugas 쓰기 menunggu AI)`
+        : `${scaledTotal} / 300`;
+    passed = scaledTotal >= 120 && pendingAiGradingCount === 0;
+    benchmarkLabel =
+      pendingAiGradingCount > 0
+        ? 'Sebagian Tugas Menulis (쓰기) Belum Dinilai AI'
+        : scaledTotal >= 230
+        ? 'Lulus TOPIK II · Level 6 (6급 · Mahir)'
+        : scaledTotal >= 190
+        ? 'Lulus TOPIK II · Level 5 (5급 · Pascasarjana)'
+        : scaledTotal >= 150
+        ? 'Lulus TOPIK II · Level 4 (4급 · Standar GKS)'
+        : scaledTotal >= 120
+        ? 'Lulus TOPIK II · Level 3 (3급 · Menengah)'
+        : 'Belum Lulus (Butuh ≥ 120 untuk 3급)';
   }
 
   return {
@@ -821,6 +922,9 @@ export function computeWeaknessDiagnostics(
       } else if (variantId === 'toefl-ibt') {
         const pts = Math.max(2, Math.round((gap / 100) * 14));
         estimatedScoreImpactLabel = `Potensi +${pts} poin iBT`;
+      } else if (variantId === 'topik-1' || variantId === 'topik-2') {
+        const pts = Math.max(4, Math.round((gap / 100) * Math.min(30, meta.weight * 2)));
+        estimatedScoreImpactLabel = `Potensi +${pts} poin TOPIK`;
       } else {
         const pts = Math.max(10, Math.round((gap / 100) * Math.min(55, meta.weight * 2.2)));
         estimatedScoreImpactLabel = `Potensi +${pts} poin`;

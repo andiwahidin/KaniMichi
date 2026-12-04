@@ -220,6 +220,7 @@ export const UserProfileView: React.FC = () => {
         const langSrs = Object.values(state.langSrsProgress ?? {});
         const enLearned = langSrs.filter((p) => p.lang === 'en' && p.srsStage > 0).length;
         const arLearned = langSrs.filter((p) => p.lang === 'ar' && p.srsStage > 0).length;
+        const koLearned = langSrs.filter((p) => p.lang === 'ko' && p.srsStage > 0).length;
         const multiExams = state.langMockExamHistory ?? [];
         const jlptHistory = state.mockExamHistory ?? [];
         const bestJlpt =
@@ -231,7 +232,9 @@ export const UserProfileView: React.FC = () => {
                 return `${top.jlpt} · ${top.totalScore}/180`;
               })()
             : null;
-        const bestByTrack = (track: 'toefl-itp' | 'toefl-ibt' | 'ielts' | 'toeic' | 'toafl') => {
+        const bestByTrack = (
+          track: 'toefl-itp' | 'toefl-ibt' | 'ielts' | 'toeic' | 'toafl' | 'topik-1' | 'topik-2'
+        ) => {
           const filtered = multiExams.filter((m) => m.examTrack === track);
           if (filtered.length === 0) return 'Belum diuji';
           const top = filtered.reduce((a, b) => (b.scaledTotal > a.scaledTotal ? b : a));
@@ -246,13 +249,17 @@ export const UserProfileView: React.FC = () => {
                   Ringkasan Sertifikasi Global &amp; Progres Multibahasa
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Inggris SRS dipelajari:{' '}
+                  Inggris SRS:{' '}
                   <span className="font-mono-num font-bold text-[#2563EB] dark:text-blue-400">
                     {enLearned}
                   </span>{' '}
-                  · Arab SRS dipelajari:{' '}
+                  · Arab SRS:{' '}
                   <span className="font-mono-num font-bold text-[#059669] dark:text-emerald-400">
                     {arLearned}
+                  </span>{' '}
+                  · Korea SRS:{' '}
+                  <span className="font-mono-num font-bold text-[#4F46E5] dark:text-indigo-400">
+                    {koLearned}
                   </span>{' '}
                   · Studio Writing/Speaking:{' '}
                   <span className="font-mono-num font-bold text-slate-900 dark:text-white">
@@ -262,7 +269,7 @@ export const UserProfileView: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { label: 'JLPT', value: bestJlpt ?? 'Belum diuji', accent: 'text-[#E11D48] dark:text-rose-400' },
                 { label: 'TOEFL ITP', value: bestByTrack('toefl-itp'), accent: 'text-[#2563EB] dark:text-blue-400' },
@@ -270,6 +277,8 @@ export const UserProfileView: React.FC = () => {
                 { label: 'IELTS', value: bestByTrack('ielts'), accent: 'text-[#2563EB] dark:text-blue-400' },
                 { label: 'TOEIC', value: bestByTrack('toeic'), accent: 'text-[#2563EB] dark:text-blue-400' },
                 { label: 'TOAFL', value: bestByTrack('toafl'), accent: 'text-[#059669] dark:text-emerald-400' },
+                { label: 'TOPIK I', value: bestByTrack('topik-1'), accent: 'text-[#4F46E5] dark:text-indigo-400' },
+                { label: 'TOPIK II', value: bestByTrack('topik-2'), accent: 'text-[#4F46E5] dark:text-indigo-400' },
               ].map((cert) => (
                 <div
                   key={cert.label}

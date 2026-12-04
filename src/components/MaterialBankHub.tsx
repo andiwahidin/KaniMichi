@@ -49,6 +49,7 @@ export const MaterialBankHub: React.FC = () => {
   const dueCounts = useMemo(() => {
     let en = 0;
     let ar = 0;
+    let ko = 0;
     if (!state.settings.vacationMode) {
       for (const p of Object.values(state.langSrsProgress ?? {})) {
         if (
@@ -59,10 +60,11 @@ export const MaterialBankHub: React.FC = () => {
         ) {
           if (p.lang === 'en') en += 1;
           else if (p.lang === 'ar') ar += 1;
+          else if (p.lang === 'ko') ko += 1;
         }
       }
     }
-    return { ja: availableReviews.length, en, ar };
+    return { ja: availableReviews.length, en, ar, ko };
   }, [availableReviews.length, now, state.langSrsProgress, state.settings.vacationMode]);
 
   const getTopicMeta = (lang: SupportedLanguageId, skill: SkillTopicDomain): string => {
@@ -288,6 +290,63 @@ export const MaterialBankHub: React.FC = () => {
     },
   ];
 
+  const koModules: MaterialModuleCard[] = [
+    {
+      id: 'ko-script-bootcamp',
+      title: 'Bootcamp Hangul (한글), Batchim & Aturan Bunyi',
+      subtitle: 'Kuasai 14 konsonan dasar, 10 vokal, 5 konsonan ganda, vokal gabungan, batchim & liaision Korea.',
+      view: 'script-bootcamp',
+      lang: 'ko',
+      metaText: getBootcampMeta('ko'),
+      Icon: Languages,
+    },
+    {
+      id: 'ko-vocab',
+      title: 'Kosakata TOPIK (어휘 · Dasar & Sino-Korea)',
+      subtitle: 'Pelajari kosakata inti TOPIK I–II, akar Hanja, dan antonim/sinonim sebelum latihan & SRS.',
+      view: 'lang-vocab',
+      lang: 'ko',
+      metaText: `${getTopicMeta('ko', 'vocab')} · ${dueCounts.ko} due`,
+      Icon: BookOpen,
+    },
+    {
+      id: 'ko-grammar',
+      title: 'Tata Bahasa Korea (문법 · Partikel & Penghubung)',
+      subtitle: 'Materi partikel 은/는 vs 이/가, bentuk sopan -아/어요, serta penghubung sebab-kontras TOPIK.',
+      view: 'lang-grammar',
+      lang: 'ko',
+      metaText: getTopicMeta('ko', 'grammar'),
+      Icon: BookOpenCheck,
+    },
+    {
+      id: 'ko-reading',
+      title: 'Membaca TOPIK (읽기 · Pengumuman s.d. Esai)',
+      subtitle: 'Bedah pola teks rumpang, urutan paragraf, dan ide pokok bacaan TOPIK I & II.',
+      view: 'lang-reading',
+      lang: 'ko',
+      metaText: getTopicMeta('ko', 'reading'),
+      Icon: Layers,
+    },
+    {
+      id: 'ko-listening',
+      title: 'Menyimak TOPIK (듣기 · Audio ko-KR)',
+      subtitle: 'Latih respons dialog, niat pembicara, dan berita/ceramah Korea standar Seoul.',
+      view: 'lang-listening',
+      lang: 'ko',
+      metaText: getTopicMeta('ko', 'listening'),
+      Icon: Headphones,
+    },
+    {
+      id: 'ko-studio',
+      title: 'Studio Menulis TOPIK II (쓰기 No. 51–54)',
+      subtitle: 'Kerangka resmi soal isian (51–52), grafik 200–300 huruf (53), dan esai 600–700 huruf (54).',
+      view: 'lang-studio',
+      lang: 'ko',
+      metaText: getTopicMeta('ko', 'studio'),
+      Icon: Sparkles,
+    },
+  ];
+
   const openModule = (mod: MaterialModuleCard) => {
     if (mod.view === 'script-bootcamp') {
       openScriptBootcamp(mod.lang);
@@ -459,6 +518,14 @@ export const MaterialBankHub: React.FC = () => {
           'Mufradat SRS, Qawaid & Tarakib, Qira’ah teks gundul, Istima’ audio fusha, dan Studio AI.',
           'ar',
           arModules
+        )}
+
+      {(activeLanguage === 'all' || activeLanguage === 'ko') &&
+        renderGroup(
+          'Bahasa Korea · TOPIK I & TOPIK II',
+          'Bootcamp Hangul & Batchim, Kosakata 어휘 SRS, Tata Bahasa 문법, 읽기, 듣기, dan Studio 쓰기.',
+          'ko',
+          koModules
         )}
     </main>
   );

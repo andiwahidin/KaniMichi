@@ -23,7 +23,7 @@ import {
   loadFullExamPackage,
 } from '../data/examPackageLoader';
 import { loadListeningDataset } from '../data/listening';
-import { arListeningLoader, enListeningLoader } from '../data/langPackLoader';
+import { arListeningLoader, enListeningLoader, koListeningLoader } from '../data/langPackLoader';
 import { fetchAiAccountStatus } from '../lib/aiTutor';
 import type { AiAccountStatus } from '../types/curriculum';
 import type { ExamPackageManifestItem } from '../types/examPackage';
@@ -289,6 +289,8 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
                 ? 'ja-JP'
                 : pkg.language === 'ar'
                 ? 'ar-SA'
+                : pkg.language === 'ko'
+                ? 'ko-KR'
                 : defaultEnLocale;
 
             for (const sec of pkg.sections) {
@@ -384,11 +386,14 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
               cues,
             });
           }
-        } else if (target === 'practice:en' || target === 'practice:ar') {
+        } else if (target === 'practice:en' || target === 'practice:ar' || target === 'practice:ko') {
           const isAr = target === 'practice:ar';
-          const defaultTtsLocale = isAr ? 'ar-SA' : defaultEnLocale;
+          const isKo = target === 'practice:ko';
+          const defaultTtsLocale = isAr ? 'ar-SA' : isKo ? 'ko-KR' : defaultEnLocale;
           const tracks = isAr
             ? await arListeningLoader.loadAll()
+            : isKo
+            ? await koListeningLoader.loadAll()
             : await enListeningLoader.loadAll();
 
           for (const track of tracks) {
@@ -920,6 +925,7 @@ export const AdminAudioPreSynthStudio: React.FC = () => {
                   <option value="practice:ja">Latihan Listening JLPT Chōkai (N5–N1)</option>
                   <option value="practice:en">Latihan Listening Bahasa Inggris (TOEFL / IELTS / TOEIC)</option>
                   <option value="practice:ar">Latihan Istima&apos; Bahasa Arab (TOAFL)</option>
+                  <option value="practice:ko">Latihan 듣기 Bahasa Korea (TOPIK I &amp; II)</option>
                 </optgroup>
                 {groupedPackages.map((group) => (
                   <optgroup key={group.label} label={`Paket Ujian Penuh · ${group.label}`}>

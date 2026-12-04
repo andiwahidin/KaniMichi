@@ -1,7 +1,8 @@
 import type { SrsStage } from './curriculum';
 import type { SpeakerRole } from './listening';
 
-export type SupportedLanguageId = 'ja' | 'en' | 'ar';
+export type SupportedLanguageId = 'ja' | 'en' | 'ar' | 'ko';
+export type NonJaLanguageId = Exclude<SupportedLanguageId, 'ja'>;
 export type ActiveLanguageScope = 'all' | SupportedLanguageId;
 
 export type ExamTrackId =
@@ -10,7 +11,9 @@ export type ExamTrackId =
   | 'toefl-ibt'
   | 'ielts'
   | 'toeic'
-  | 'toafl';
+  | 'toafl'
+  | 'topik-1'
+  | 'topik-2';
 
 export type EnglishAccent = 'en-US' | 'en-GB';
 
@@ -55,7 +58,7 @@ export interface LangVocabQuiz {
 
 export interface LangVocabItem {
   id: string;
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
   order: number;
   term: string;
   /** Phonetic IPA (English) or Latin transliteration (Arabic) */
@@ -95,7 +98,7 @@ export interface LangGrammarQuiz {
 
 export interface LangGrammarItem {
   id: string;
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
   order: number;
   title: string;
   /** Arabic grammar term or concise English structure label */
@@ -120,7 +123,7 @@ export interface LangReadingQuestion {
 
 export interface LangReadingPassage {
   id: string;
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
   order: number;
   title: string;
   tracks: string[];
@@ -141,7 +144,7 @@ export interface LangListeningLine {
 
 export interface LangListeningTrack {
   id: string;
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
   order: number;
   title: string;
   tracks: string[];
@@ -191,7 +194,7 @@ export interface StudioPromptItem {
 
 export interface LangSrsProgress {
   itemId: string;
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
   kind: 'vocab' | 'grammar';
   srsStage: SrsStage;
   startedAt: number;
@@ -204,7 +207,7 @@ export interface LangSrsProgress {
 
 export interface LangPracticeRecord {
   itemId: string;
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
   kind: 'reading' | 'listening';
   attempts: number;
   bestScore: number;
@@ -215,7 +218,7 @@ export interface LangPracticeRecord {
   lastAttemptAt: number;
 }
 
-export type StudioExamTrack = 'ielts' | 'toefl-ibt' | 'jlpt' | 'toafl' | 'free-practice';
+export type StudioExamTrack = 'ielts' | 'toefl-ibt' | 'jlpt' | 'toafl' | 'topik-2' | 'free-practice';
 
 export interface StudioRubricAttempt {
   id: string;
@@ -250,7 +253,7 @@ export interface MultiExamSectionResult {
 
 export interface MultiExamResult {
   id: string;
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
   examTrack: Exclude<ExamTrackId, 'jlpt'>;
   examName: string;
   mode: 'quick' | 'standard';

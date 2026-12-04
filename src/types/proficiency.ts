@@ -3,7 +3,8 @@ import type { SupportedLanguageId } from './language';
 
 export type JapaneseTierCode = 'Pra-N5' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 export type CefrTierCode = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
-export type ProficiencyTierCode = JapaneseTierCode | CefrTierCode;
+export type KoreanTierCode = 'Pra-1급' | '1급' | '2급' | '3급' | '4급' | '5급' | '6급';
+export type ProficiencyTierCode = JapaneseTierCode | CefrTierCode | KoreanTierCode;
 
 export type DecayState = 'fresh' | 'drifting' | 'declining';
 

@@ -443,6 +443,7 @@ const FEMALE_VOICE_HINTS = [
   'aria', 'jenny', 'sonia', 'libby', 'natasha', 'clara', 'zira', 'hazel', 'catherine', 'linda', 'emma', 'michelle',
   'ana', 'steffan-f', 'maisie', 'freya', 'sara', 'chloe', 'emily',
   'laila', 'zariyah', 'salma', 'mariam', 'rana', 'amira', 'fatima', 'hoda', 'amina', 'nour', 'layla',
+  'yuna', 'sora', 'sunhi', 'sun-hi', 'seoyeon', 'jimin', 'ji-min', 'heami', 'soonbok', 'yujin',
 ];
 
 const MALE_VOICE_HINTS = [
@@ -451,6 +452,7 @@ const MALE_VOICE_HINTS = [
   'guy', 'ryan', 'william', 'liam', 'david', 'george', 'mark', 'james', 'richard', 'christopher', 'thomas', 'eric',
   'steffan', 'roger', 'davis', 'tony', 'jason', 'brandon', 'alfie', 'mitchell',
   'maged', 'tarik', 'hamed', 'shakir', 'naayf', 'bassel', 'hamdan', 'omar', 'jamal', 'fahed', 'salman',
+  'injoon', 'in-joon', 'hyunsu', 'bongjin', 'gookmin', 'minsu', 'min-su',
 ];
 
 function scoreVoiceQuality(v: SpeechSynthesisVoice, targetLocale?: string): number {
@@ -464,7 +466,7 @@ function scoreVoiceQuality(v: SpeechSynthesisVoice, targetLocale?: string): numb
   }
   if (/natural|neural|online|premium|enhanced|siri/.test(name)) score += 35;
   else if (/google/.test(name)) score += 28;
-  else if (/microsoft|apple|kyoko|otoya|samantha|daniel|karen|maged|laila/.test(name)) score += 20;
+  else if (/microsoft|apple|kyoko|otoya|samantha|daniel|karen|maged|laila|yuna|sunhi|injoon/.test(name)) score += 20;
   if (v.localService) score += 4;
   if (/compact|espeak|festival|eloquence/.test(name)) score -= 25;
   return score;
@@ -493,6 +495,13 @@ function normalizeTtsText(text: string, lang: string): string {
       .replace(/\s+/g, ' ')
       .trim();
   }
+  if (lower.startsWith('ko')) {
+    return text
+      .replace(/\(\s*\)/g, ', ')
+      .replace(/_{2,}/g, ', ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
   // English: clean blanks and awkward written notation for natural speech
   return text
     .replace(/_{2,}/g, ' blank ')
@@ -514,26 +523,30 @@ export function setBrowserVoiceOverrides(overrides?: BrowserVoiceOverrides): voi
   activeBrowserVoiceOverrides = overrides ? { ...overrides } : {};
 }
 
-export function getAvailableBrowserVoicesForLang(lang: 'ja' | 'en' | 'ar'): SpeechSynthesisVoice[] {
+export function getAvailableBrowserVoicesForLang(
+  lang: 'ja' | 'en' | 'ar' | 'ko'
+): SpeechSynthesisVoice[] {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
   const voices = window.speechSynthesis.getVoices();
-  const targetLocale = lang === 'ja' ? 'ja-JP' : lang === 'ar' ? 'ar-SA' : 'en-US';
+  const targetLocale =
+    lang === 'ja' ? 'ja-JP' : lang === 'ar' ? 'ar-SA' : lang === 'ko' ? 'ko-KR' : 'en-US';
   return voices
     .filter((v) => v.lang.toLowerCase().startsWith(lang))
     .sort((a, b) => scoreVoiceQuality(b, targetLocale) - scoreVoiceQuality(a, targetLocale));
 }
 
-function getLangFamilyFromLocale(locale?: string): 'ja' | 'en' | 'ar' {
+function getLangFamilyFromLocale(locale?: string): 'ja' | 'en' | 'ar' | 'ko' {
   const norm = (locale || 'en-US').toLowerCase();
   if (norm.startsWith('ja')) return 'ja';
   if (norm.startsWith('ar')) return 'ar';
+  if (norm.startsWith('ko')) return 'ko';
   return 'en';
 }
 
 function resolveManualVoiceOverride(
   role: SpeakerRole,
   voices: SpeechSynthesisVoice[],
-  langFamily?: 'ja' | 'en' | 'ar'
+  langFamily?: 'ja' | 'en' | 'ar' | 'ko'
 ): SpeechSynthesisVoice | undefined {
   if (!langFamily || voices.length === 0) return undefined;
   const overrides = activeBrowserVoiceOverrides[langFamily];
@@ -552,7 +565,7 @@ function resolveManualVoiceOverride(
 function getVoiceAndPitch(
   role: SpeakerRole,
   voices: SpeechSynthesisVoice[],
-  langFamily?: 'ja' | 'en' | 'ar'
+  langFamily?: 'ja' | 'en' | 'ar' | 'ko'
 ): { voice?: SpeechSynthesisVoice; pitch: number } {
   if (voices.length === 0) {
     switch (role) {

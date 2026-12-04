@@ -173,7 +173,7 @@ export interface AiAccountStatus {
 export type ListeningVoiceEngine = 'neural-free' | 'browser' | 'gemini-ai';
 
 export type BrowserVoiceOverrides = Partial<
-  Record<'ja' | 'en' | 'ar', Partial<Record<'female' | 'male' | 'narrator', string>>>
+  Record<'ja' | 'en' | 'ar' | 'ko', Partial<Record<'female' | 'male' | 'narrator', string>>>
 >;
 
 export interface AdminUserAiSummary {

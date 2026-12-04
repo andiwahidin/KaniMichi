@@ -51,11 +51,14 @@ export const UnifiedHomeDashboard: React.FC = () => {
     let enDue = 0;
     let arLearned = 0;
     let arDue = 0;
+    let koLearned = 0;
+    let koDue = 0;
 
     for (const p of Object.values(state.langSrsProgress ?? {})) {
       if (p.srsStage >= 1) {
         if (p.lang === 'en') enLearned += 1;
         if (p.lang === 'ar') arLearned += 1;
+        if (p.lang === 'ko') koLearned += 1;
       }
       const isDue =
         !state.settings.vacationMode &&
@@ -66,11 +69,12 @@ export const UnifiedHomeDashboard: React.FC = () => {
       if (isDue) {
         if (p.lang === 'en') enDue += 1;
         if (p.lang === 'ar') arDue += 1;
+        if (p.lang === 'ko') koDue += 1;
       }
     }
 
-    const totalDue = availableReviews.length + enDue + arDue;
-    const totalLearned = jaLearned + enLearned + arLearned;
+    const totalDue = availableReviews.length + enDue + arDue + koDue;
+    const totalLearned = jaLearned + enLearned + arLearned + koLearned;
 
     const latestByTrack: Partial<Record<ExamTrackId, string>> = {};
     if (state.mockExamHistory && state.mockExamHistory.length > 0) {
@@ -92,6 +96,8 @@ export const UnifiedHomeDashboard: React.FC = () => {
       enDue,
       arLearned,
       arDue,
+      koLearned,
+      koDue,
       totalDue,
       totalLearned,
       latestByTrack,
@@ -122,7 +128,7 @@ export const UnifiedHomeDashboard: React.FC = () => {
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
         <div className="space-y-1.5">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Beranda Gabungan · Mode SRS {srsPolicy.shortLabel} · 3 Bahasa Aktif
+            Beranda Gabungan · Mode SRS {srsPolicy.shortLabel} · 4 Bahasa Aktif
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
             {userProfile?.displayName
@@ -135,8 +141,9 @@ export const UnifiedHomeDashboard: React.FC = () => {
             <strong className="text-slate-800 dark:text-slate-200">
               TOEFL ITP / iBT, IELTS, TOEIC
             </strong>
-            , dan{' '}
-            <strong className="text-slate-800 dark:text-slate-200">TOAFL</strong>.
+            ,{' '}
+            <strong className="text-slate-800 dark:text-slate-200">TOAFL</strong>, dan{' '}
+            <strong className="text-slate-800 dark:text-slate-200">TOPIK I &amp; II</strong>.
           </p>
         </div>
 
@@ -170,7 +177,7 @@ export const UnifiedHomeDashboard: React.FC = () => {
             {stats.totalDue}
           </div>
           <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono-num break-words">
-            JA {stats.jaDue} · EN {stats.enDue} · AR {stats.arDue}
+            JA {stats.jaDue} · EN {stats.enDue} · AR {stats.arDue} · KO {stats.koDue}
           </div>
         </div>
 
@@ -182,7 +189,7 @@ export const UnifiedHomeDashboard: React.FC = () => {
             {stats.totalLearned.toLocaleString('id-ID')}
           </div>
           <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Lintas Jepang, Inggris &amp; Arab
+            Lintas Jepang, Inggris, Arab &amp; Korea
           </div>
         </div>
 
@@ -208,7 +215,7 @@ export const UnifiedHomeDashboard: React.FC = () => {
               (state.langMockExamHistory?.length ?? 0)}
           </div>
           <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">
-            6 format sertifikasi resmi
+            8 format sertifikasi resmi
           </div>
         </div>
       </section>
@@ -230,19 +237,28 @@ export const UnifiedHomeDashboard: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {LANGUAGE_REGISTRY.map((lang) => {
             const langId = lang.id as SupportedLanguageId;
             const isJa = langId === 'ja';
             const isEn = langId === 'en';
             const isAr = langId === 'ar';
+            const isKo = langId === 'ko';
 
             const learned = isJa
               ? stats.jaLearned
               : isEn
               ? stats.enLearned
+              : isKo
+              ? stats.koLearned
               : stats.arLearned;
-            const due = isJa ? stats.jaDue : isEn ? stats.enDue : stats.arDue;
+            const due = isJa
+              ? stats.jaDue
+              : isEn
+              ? stats.enDue
+              : isKo
+              ? stats.koDue
+              : stats.arDue;
 
             return (
               <article
@@ -377,6 +393,40 @@ export const UnifiedHomeDashboard: React.FC = () => {
                           className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
                         >
                           Simulasi
+                        </button>
+                      </>
+                    ) : isKo ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setActiveLanguage('ko', 'lang-vocab')}
+                          className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                        >
+                          Kosakata 어휘
+                        </button>
+                        <span aria-hidden="true">·</span>
+                        <button
+                          type="button"
+                          onClick={() => setActiveLanguage('ko', 'lang-grammar')}
+                          className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                        >
+                          Tata Bahasa 문법
+                        </button>
+                        <span aria-hidden="true">·</span>
+                        <button
+                          type="button"
+                          onClick={() => setActiveLanguage('ko', 'lang-reading')}
+                          className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                        >
+                          Membaca 읽기
+                        </button>
+                        <span aria-hidden="true">·</span>
+                        <button
+                          type="button"
+                          onClick={() => setActiveLanguage('ko', 'lang-exam')}
+                          className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                        >
+                          Simulasi TOPIK
                         </button>
                       </>
                     ) : (
@@ -522,7 +572,7 @@ export const UnifiedHomeDashboard: React.FC = () => {
               Audio Multi-Aksen &amp; Fusha
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              TTS multi-suara untuk Jepang, Inggris US/UK, dan Arab Fusha di web &amp; Android.
+              TTS multi-suara untuk Jepang, Inggris US/UK, Arab Fusha, dan Korea (ko-KR) di web &amp; Android.
             </p>
           </div>
         </button>
@@ -586,7 +636,7 @@ export const UnifiedHomeDashboard: React.FC = () => {
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-[#0284C7]" />
             <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
-              Riwayat Simulasi Terbaru (Inggris &amp; Arab)
+              Riwayat Simulasi Terbaru (Inggris, Arab &amp; Korea)
             </h2>
           </div>
           <div className="divide-y divide-slate-100 dark:divide-slate-800">

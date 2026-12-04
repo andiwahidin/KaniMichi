@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getLangVocabLoader } from '../data/langPackLoader';
-import type { LangVocabItem } from '../types/language';
+import type { LangVocabItem, NonJaLanguageId } from '../types/language';
 import { formatArabicDisplay } from '../utils/arabic';
 import { speakText, stopSpeech } from '../utils/audio';
 import { SRS_STAGE_NAMES, formatRelativeTime } from '../utils/srs';
@@ -21,7 +21,7 @@ import { SRS_STAGE_NAMES, formatRelativeTime } from '../utils/srs';
 type HubMode = 'overview' | 'lesson' | 'review' | 'drill';
 
 interface LanguageVocabSrsHubProps {
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
 }
 
 export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }) => {
@@ -63,14 +63,19 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
   const [sessionDone, setSessionDone] = useState(false);
 
   const isAr = lang === 'ar';
+  const isKo = lang === 'ko';
   const showHarakat = state.settings.arabicShowHarakat !== false;
   const enAccent = state.settings.englishAccent ?? 'en-US';
-  const ttsLocale = isAr ? 'ar-SA' : enAccent;
+  const ttsLocale = isAr ? 'ar-SA' : isKo ? 'ko-KR' : enAccent;
   const accentBtnClass = isAr
     ? 'bg-[#059669] hover:bg-[#047857] text-white'
+    : isKo
+    ? 'bg-[#4F46E5] hover:bg-[#4338CA] text-white'
     : 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white';
   const accentTextClass = isAr
     ? 'text-[#059669] dark:text-emerald-400'
+    : isKo
+    ? 'text-[#4F46E5] dark:text-indigo-400'
     : 'text-[#2563EB] dark:text-blue-400';
 
   useEffect(() => {
@@ -276,7 +281,13 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
     return (
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white dark:bg-[#161A22] border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center text-sm text-slate-500">
-          Memuat bank {isAr ? 'Mufradat Arab Fusha' : 'Kosakata Akademik & Bisnis Inggris'}...
+          Memuat bank{' '}
+          {isAr
+            ? 'Mufradat Arab Fusha'
+            : isKo
+            ? 'Kosakata TOPIK (어휘)'
+            : 'Kosakata Akademik & Bisnis Inggris'}
+          ...
         </div>
       </main>
     );
@@ -756,14 +767,21 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Kembali ke Beranda {isAr ? 'Bahasa Arab' : 'Bahasa Inggris'}
+            Kembali ke Beranda{' '}
+            {isAr ? 'Bahasa Arab' : isKo ? 'Bahasa Korea' : 'Bahasa Inggris'}
           </button>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            {isAr ? 'Mufradat & Akar Kata SRS (TOAFL)' : 'Academic & Business Vocabulary SRS'}
+            {isAr
+              ? 'Mufradat & Akar Kata SRS (TOAFL)'
+              : isKo
+              ? 'Kosakata TOPIK I & II SRS (어휘)'
+              : 'Academic & Business Vocabulary SRS'}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
             {isAr
               ? 'Penguasaan kosakata Arab Fusha berbasis SRS dengan akar kata tsulatsi, jamak, dan audio TTS.'
+              : isKo
+              ? 'Kosakata inti TOPIK I (1급–2급) hingga TOPIK II (3급–6급) lengkap dengan romanisasi, contoh kalimat, dan audio ko-KR.'
               : 'Kosakata inti Academic Word List (TOEFL/IELTS) dan korporasi (TOEIC) dengan ulasan terjadwal SRS.'}
           </p>
         </div>
@@ -777,6 +795,10 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
             >
               Tampilan: {showHarakat ? 'Harakat Penuh' : 'Teks Gundul'}
             </button>
+          ) : isKo ? (
+            <span className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#161A22] text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Audio: Korea Standar (ko-KR)
+            </span>
           ) : (
             <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#161A22] p-0.5 text-xs font-semibold">
               <button

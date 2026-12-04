@@ -119,18 +119,33 @@ export const arGrammarLoader = createLangPackLoader<LangGrammarItem>('ar/grammar
 export const arReadingLoader = createLangPackLoader<LangReadingPassage>('ar/reading', 'Qiraah Arab');
 export const arListeningLoader = createLangPackLoader<LangListeningTrack>('ar/listening', 'Istima Arab');
 
-export function getLangVocabLoader(lang: 'en' | 'ar') {
-  return lang === 'en' ? enVocabLoader : arVocabLoader;
+// Korean loaders (TOPIK I & II)
+export const koVocabLoader = createLangPackLoader<LangVocabItem>('ko/vocab', 'Kosakata Korea');
+export const koGrammarLoader = createLangPackLoader<LangGrammarItem>('ko/grammar', 'Tata Bahasa Korea');
+export const koReadingLoader = createLangPackLoader<LangReadingPassage>('ko/reading', 'Membaca Korea (읽기)');
+export const koListeningLoader = createLangPackLoader<LangListeningTrack>('ko/listening', 'Menyimak Korea (듣기)');
+export const koStudioLoader = createLangPackLoader<StudioPromptItem>('ko/studio', 'Studio Menulis TOPIK II (쓰기)');
+
+export function getLangVocabLoader(lang: 'en' | 'ar' | 'ko') {
+  if (lang === 'en') return enVocabLoader;
+  if (lang === 'ar') return arVocabLoader;
+  return koVocabLoader;
 }
 
-export function getLangGrammarLoader(lang: 'en' | 'ar') {
-  return lang === 'en' ? enGrammarLoader : arGrammarLoader;
+export function getLangGrammarLoader(lang: 'en' | 'ar' | 'ko') {
+  if (lang === 'en') return enGrammarLoader;
+  if (lang === 'ar') return arGrammarLoader;
+  return koGrammarLoader;
 }
 
-export function getLangReadingLoader(lang: 'en' | 'ar') {
-  return lang === 'en' ? enReadingLoader : arReadingLoader;
+export function getLangReadingLoader(lang: 'en' | 'ar' | 'ko') {
+  if (lang === 'en') return enReadingLoader;
+  if (lang === 'ar') return arReadingLoader;
+  return koReadingLoader;
 }
 
-export function getLangListeningLoader(lang: 'en' | 'ar') {
-  return lang === 'en' ? enListeningLoader : arListeningLoader;
+export function getLangListeningLoader(lang: 'en' | 'ar' | 'ko') {
+  if (lang === 'en') return enListeningLoader;
+  if (lang === 'ar') return arListeningLoader;
+  return koListeningLoader;
 }

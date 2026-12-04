@@ -87,6 +87,9 @@ function normalizeCueSpeechText(text: string, locale: string): string {
   if (lower.startsWith('ar')) {
     return text.replace(/_{2,}/g, '، ').replace(/\s+/g, ' ').trim();
   }
+  if (lower.startsWith('ko')) {
+    return text.replace(/_{2,}/g, ' ').replace(/\s+/g, ' ').trim();
+  }
   return text
     .replace(/_{2,}/g, ' blank ')
     .replace(/\b([A-D]):\s+/g, '$1. ')
@@ -135,6 +138,22 @@ export function resolveEdgeNeuralVoice(
       case 'narrator':
       default:
         return { voice: 'ar-SA-HamedNeural', xmlLang: 'ar-SA', pitchHz: '-2Hz' };
+    }
+  }
+
+  if (norm.startsWith('ko')) {
+    switch (role) {
+      case 'female':
+        return { voice: 'ko-KR-SunHiNeural', xmlLang: 'ko-KR', pitchHz: '+0Hz' };
+      case 'female2':
+        return { voice: 'ko-KR-SunHiNeural', xmlLang: 'ko-KR', pitchHz: '+12Hz' };
+      case 'male':
+        return { voice: 'ko-KR-InJoonNeural', xmlLang: 'ko-KR', pitchHz: '+0Hz' };
+      case 'male2':
+        return { voice: 'ko-KR-InJoonNeural', xmlLang: 'ko-KR', pitchHz: '-10Hz' };
+      case 'narrator':
+      default:
+        return { voice: 'ko-KR-InJoonNeural', xmlLang: 'ko-KR', pitchHz: '-3Hz' };
     }
   }
 
@@ -460,6 +479,7 @@ function buildGeminiAccentStyle(locale: string, role: ServerSpeakerRole, rate: n
   let langAccent = 'North American English';
   if (norm.startsWith('ja')) langAccent = 'Standard Tokyo Japanese';
   else if (norm.startsWith('ar')) langAccent = 'Formal Modern Standard Arabic (Fusha) with accurate articulation';
+  else if (norm.startsWith('ko')) langAccent = 'Standard Seoul Korean with clear TOPIK broadcast pronunciation';
   else if (norm.startsWith('en-gb')) langAccent = 'British RP English';
   else if (norm.startsWith('en-au')) langAccent = 'Australian English';
   else if (norm.startsWith('en-ca')) langAccent = 'Canadian English';

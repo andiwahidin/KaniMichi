@@ -19,6 +19,7 @@ const LANG_LOCALE: Record<SupportedLanguageId, string> = {
   ja: 'ja-JP',
   en: 'en-US',
   ar: 'ar-SA',
+  ko: 'ko-KR',
 };
 
 const LANG_BOOTCAMP_META: Record<
@@ -43,6 +44,12 @@ const LANG_BOOTCAMP_META: Record<
       'Bangun fondasi telinga terhadap minimal pairs, struktur S-V-O & tenses inti, kata sambung logis, serta strategi parafrase akademik.',
     badge: 'Inggris · TOEFL / IELTS / TOEIC',
   },
+  ko: {
+    heading: 'Bootcamp Aksara Hangul, Batchim & Aturan Bunyi',
+    subtitle:
+      'Kuasai 14 konsonan dasar, 10 vokal, konsonan ganda, vokal gabungan, serta aturan batchim & liaision agar lancar membaca Hangul TOPIK tanpa romanisasi.',
+    badge: 'Korea · TOPIK I & II',
+  },
 };
 
 export const ScriptBootcampHub: React.FC = () => {
@@ -58,7 +65,10 @@ export const ScriptBootcampHub: React.FC = () => {
 
   const resolvedLang: SupportedLanguageId =
     scriptBootcampLaunchIntent?.language ??
-    (activeLanguage === 'ja' || activeLanguage === 'en' || activeLanguage === 'ar'
+    (activeLanguage === 'ja' ||
+    activeLanguage === 'en' ||
+    activeLanguage === 'ar' ||
+    activeLanguage === 'ko'
       ? activeLanguage
       : 'ja');
 
@@ -201,8 +211,15 @@ export const ScriptBootcampHub: React.FC = () => {
           aria-label="Pilih Bahasa Bootcamp"
           className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800/80"
         >
-          {(['ja', 'ar', 'en'] as SupportedLanguageId[]).map((lang) => {
-            const label = lang === 'ja' ? 'Jepang' : lang === 'ar' ? 'Arab' : 'Inggris';
+          {(['ja', 'ko', 'ar', 'en'] as SupportedLanguageId[]).map((lang) => {
+            const label =
+              lang === 'ja'
+                ? 'Jepang'
+                : lang === 'ko'
+                ? 'Korea'
+                : lang === 'ar'
+                ? 'Arab'
+                : 'Inggris';
             const active = selectedLang === lang;
             return (
               <button

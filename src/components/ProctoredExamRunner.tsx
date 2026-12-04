@@ -211,6 +211,8 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
         ? 'ja-JP'
         : examPackage.language === 'ar'
         ? 'ar-SA'
+        : examPackage.language === 'ko'
+        ? 'ko-KR'
         : defaultEnLocale;
 
     for (let i = questionIdx + 1; i < currentSection.questions.length; i++) {
@@ -658,6 +660,8 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
         ? 'ja-JP'
         : examPackage.language === 'ar'
         ? 'ar-SA'
+        : examPackage.language === 'ko'
+        ? 'ko-KR'
         : defaultEnLocale;
 
     const { cues, resolvedLocale, effectiveRate } = buildExamDialogueCues(
@@ -1995,6 +1999,8 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                         ? 'ja-JP'
                         : examPackage.language === 'ar'
                         ? 'ar-SA'
+                        : examPackage.language === 'ko'
+                        ? 'ko-KR'
                         : defaultEnLocale
                     ).cues.map((c) => c.role)
                   }

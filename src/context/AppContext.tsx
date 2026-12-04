@@ -56,6 +56,7 @@ import type {
   LangPracticeRecord,
   LangSrsProgress,
   MultiExamResult,
+  NonJaLanguageId,
   StudioRubricAttempt,
   SupportedLanguageId,
 } from '../types/language';
@@ -203,20 +204,20 @@ interface AppContextValue {
     pairId?: string
   ) => void;
   completeLangSrsLessons: (
-    lang: 'en' | 'ar',
+    lang: NonJaLanguageId,
     kind: 'vocab' | 'grammar',
     itemIds: string[]
   ) => void;
   submitLangSrsReview: (
     itemId: string,
-    lang: 'en' | 'ar',
+    lang: NonJaLanguageId,
     kind: 'vocab' | 'grammar',
     hadMistake: boolean
   ) => { previousStage: SrsStage; newStage: SrsStage };
   resurrectLangSrsItem: (itemId: string) => void;
   recordLangPractice: (
     itemId: string,
-    lang: 'en' | 'ar',
+    lang: NonJaLanguageId,
     kind: 'reading' | 'listening',
     correctCount: number,
     totalQuestions: number,
@@ -619,7 +620,7 @@ function mergeCloudAndLocalModules(
   const examStudyPlans: Partial<Record<SupportedLanguageId, ExamStudyPlan>> = {
     ...(remote.examStudyPlans ?? {}),
   };
-  for (const langKey of ['ja', 'en', 'ar'] as SupportedLanguageId[]) {
+  for (const langKey of ['ja', 'en', 'ar', 'ko'] as SupportedLanguageId[]) {
     const lp = local.examStudyPlans?.[langKey];
     const rp = examStudyPlans[langKey];
     if (lp && (!rp || lp.updatedAt > rp.updatedAt)) {
@@ -1381,7 +1382,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     if (!state || !dataset) return;
     const today = getTodayDateStr(now);
-    const langs: SupportedLanguageId[] = ['ja', 'en', 'ar'];
+    const langs: SupportedLanguageId[] = ['ja', 'en', 'ar', 'ko'];
     const missingAny = langs.some(
       (l) => !(state.proficiencyHistory?.[l] ?? []).some((s) => s.date === today)
     );
@@ -2132,7 +2133,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const completeLangSrsLessons = (
-    lang: 'en' | 'ar',
+    lang: NonJaLanguageId,
     kind: 'vocab' | 'grammar',
     itemIds: string[]
   ) => {
@@ -2172,7 +2173,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const submitLangSrsReview = (
     itemId: string,
-    lang: 'en' | 'ar',
+    lang: NonJaLanguageId,
     kind: 'vocab' | 'grammar',
     hadMistake: boolean
   ): { previousStage: SrsStage; newStage: SrsStage } => {
@@ -2245,7 +2246,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const recordLangPractice = (
     itemId: string,
-    lang: 'en' | 'ar',
+    lang: NonJaLanguageId,
     kind: 'reading' | 'listening',
     correctCount: number,
     totalQuestions: number,
@@ -2343,7 +2344,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const applyComponentOutcomes = (
     prev: UserState,
     variantId: ExamVariantId,
-    language: 'ja' | 'en' | 'ar',
+    language: SupportedLanguageId,
     ts: number,
     itemOutcomes: {
       questionId: string;
@@ -2562,6 +2563,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ? 'ja'
         : intent.variantId === 'toafl'
         ? 'ar'
+        : intent.variantId?.startsWith('topik-')
+        ? 'ko'
         : intent.variantId
         ? 'en'
         : activeLanguage === 'all'
@@ -2593,6 +2596,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ? 'ja'
         : variantId === 'toafl'
         ? 'ar'
+        : variantId?.startsWith('topik-')
+        ? 'ko'
         : variantId
         ? 'en'
         : undefined);

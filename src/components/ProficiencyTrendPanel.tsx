@@ -57,8 +57,10 @@ export const ProficiencyTrendPanel: React.FC<ProficiencyTrendPanelProps> = ({
       const isValid =
         (language === 'ja' && scaleOverride.startsWith('jlpt-')) ||
         (language === 'ar' && scaleOverride === 'toafl') ||
+        (language === 'ko' && scaleOverride.startsWith('topik-')) ||
         (language === 'en' &&
           !scaleOverride.startsWith('jlpt-') &&
+          !scaleOverride.startsWith('topik-') &&
           scaleOverride !== 'toafl');
       if (isValid) return scaleOverride;
     }
@@ -104,6 +106,8 @@ export const ProficiencyTrendPanel: React.FC<ProficiencyTrendPanelProps> = ({
   const yAxisDomain: [number, number] = useMemo(() => {
     const v = report.primaryExam.variantId;
     if (v.startsWith('jlpt-')) return [0, 180];
+    if (v === 'topik-1') return [0, 200];
+    if (v === 'topik-2') return [0, 300];
     if (v === 'toefl-itp' || v === 'toafl') return [310, 677];
     if (v === 'toefl-ibt') return [0, 120];
     if (v === 'ielts') return [3, 9];
@@ -111,7 +115,13 @@ export const ProficiencyTrendPanel: React.FC<ProficiencyTrendPanelProps> = ({
   }, [report.primaryExam.variantId]);
 
   const accentHex =
-    language === 'ja' ? '#E11D48' : language === 'en' ? '#2563EB' : '#059669';
+    language === 'ja'
+      ? '#E11D48'
+      : language === 'en'
+      ? '#2563EB'
+      : language === 'ko'
+      ? '#4F46E5'
+      : '#059669';
 
   const recentPlacements = useMemo(
     () =>

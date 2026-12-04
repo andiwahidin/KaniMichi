@@ -67,6 +67,8 @@ const QUICK_GOAL_PRESETS = [
   'IELTS Band 7.0+',
   'TOEIC 800+',
   'TOAFL 450+',
+  'TOPIK I (2급)',
+  'TOPIK II (4급+)',
 ];
 
 const QUICK_PROMPTS: Record<string, { label: string; prompt: string }[]> = {
@@ -136,11 +138,33 @@ const QUICK_PROMPTS: Record<string, { label: string; prompt: string }[]> = {
         'Berikan 1 soal Tarakib TOAFL pilihan ganda tentang I’rab, lalu tunggu jawaban saya.',
     },
   ],
+  ko: [
+    {
+      label: 'Rencana lulus TOPIK I (2급)',
+      prompt:
+        'Buatkan panduan belajar harian 30–60 menit dari nol (Hangul, kosakata, tata bahasa) agar saya bisa lulus TOPIK I 2급 dengan mantap.',
+    },
+    {
+      label: 'Bedakan partikel 은/는 dan 이/가',
+      prompt:
+        'Jelaskan perbedaan partikel 은/는 dan 이/가 dalam Bahasa Korea secara sederhana beserta 4 contoh kalimat Hangul, romanisasi, dan arti Indonesia.',
+    },
+    {
+      label: 'Strategi TOPIK II 쓰기 No. 53–54',
+      prompt:
+        'Ajarkan struktur kalimat resmi (-(으)ㄴ/는다) dan kerangka paragraf terbaik untuk mengerjakan TOPIK II 쓰기 (Menulis) No. 53 dan No. 54.',
+    },
+    {
+      label: 'Latih Tata Bahasa TOPIK II',
+      prompt:
+        'Berikan 1 soal pilihan ganda tata bahasa TOPIK II (misalnya -기 때문에 vs -(으)므로 atau -는 반면에), tunggu jawaban saya sebelum memberi pembahasan.',
+    },
+  ],
   all: [
     {
       label: 'Pilih jalur ujian terbaik',
       prompt:
-        'Bantu saya membandingkan JLPT, TOEFL ITP/iBT, IELTS, TOEIC, dan TOAFL serta cara menyusun jadwal belajar yang realistis.',
+        'Bantu saya membandingkan JLPT, TOEFL ITP/iBT, IELTS, TOEIC, TOAFL, dan TOPIK I/II serta cara menyusun jadwal belajar yang realistis.',
     },
     {
       label: 'Tips hafal kosakata cepat',
@@ -343,6 +367,8 @@ export const AiTutorDrawer: React.FC = () => {
       ? 'ja-JP'
       : tutorLang === 'ar'
       ? 'ar-SA'
+      : tutorLang === 'ko'
+      ? 'ko-KR'
       : tutorLang === 'en'
       ? state.settings.englishAccent ?? 'en-US'
       : 'id-ID';

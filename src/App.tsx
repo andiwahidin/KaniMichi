@@ -8,6 +8,7 @@ import { SettingsModal } from './components/SettingsModal';
 import { AuthModal } from './components/AuthModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { AiTutorDrawer } from './components/AiTutorDrawer';
+import type { NonJaLanguageId } from './types/language';
 
 const CurriculumBrowser = lazy(() =>
   import('./components/CurriculumBrowser').then((m) => ({
@@ -160,7 +161,8 @@ const AppShell: React.FC = () => {
   } = useApp();
   const isFullStudySession =
     activeView === 'lesson' || activeView === 'review' || activeView === 'extra-study';
-  const workspaceLang: 'en' | 'ar' = activeLanguage === 'ar' ? 'ar' : 'en';
+  const workspaceLang: NonJaLanguageId =
+    activeLanguage === 'ar' ? 'ar' : activeLanguage === 'ko' ? 'ko' : 'en';
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
@@ -228,7 +230,7 @@ const AppShell: React.FC = () => {
           {activeView === 'material-bank' && <MaterialBankHub />}
           {activeView === 'script-bootcamp' && <ScriptBootcampHub />}
 
-          {/* Multi-language workspace views (English & Arabic) — Topic-First Guided Mastery */}
+          {/* Multi-language workspace views (English, Arabic & Korean) — Topic-First Guided Mastery */}
           {activeView === 'lang-vocab' && (
             <SkillTopicHub
               language={workspaceLang}
@@ -327,7 +329,7 @@ const AppShell: React.FC = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
             <div>
               Leksika — Platform Belajar Multibahasa &amp; Sertifikasi Global (JLPT · TOEFL · IELTS ·
-              TOEIC · TOAFL)
+              TOEIC · TOAFL · TOPIK)
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               {activeLanguage === 'ja' ? (
@@ -411,6 +413,13 @@ const AppShell: React.FC = () => {
                     className="hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                   >
                     Arab · TOAFL
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveLanguage('ko', 'lang-home')}
+                    className="hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                  >
+                    Korea · TOPIK
                   </button>
                 </>
               )}

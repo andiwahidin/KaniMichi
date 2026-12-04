@@ -20,6 +20,7 @@ const LANG_LOCALE: Record<SupportedLanguageId, string> = {
   ja: 'ja-JP',
   en: 'en-US',
   ar: 'ar-SA',
+  ko: 'ko-KR',
 };
 
 export const InteractiveGlossaryText: React.FC<InteractiveGlossaryTextProps> = ({

@@ -152,6 +152,52 @@ export const LANGUAGE_REGISTRY: LanguageDefinition[] = [
       },
     ],
   },
+  {
+    id: 'ko',
+    name: 'Bahasa Korea',
+    nativeLabel: '한국어',
+    shortCode: 'KO',
+    direction: 'ltr',
+    defaultTtsLocale: 'ko-KR',
+    alternateTtsLocales: [{ code: 'ko-KR', label: 'Korea Standar (Seoul)' }],
+    accentHex: '#4F46E5',
+    accentHoverHex: '#4338CA',
+    accentSoftClass: 'bg-indigo-50 dark:bg-indigo-950/30',
+    accentTextClass: 'text-[#4F46E5] dark:text-indigo-400',
+    summary:
+      'Persiapan sistematis dari nol Hangul & Batchim hingga TOPIK I (Level 1–2) dan TOPIK II (Level 3–6): Kosakata SRS, Tata Bahasa (문법), Membaca (읽기), Menyimak (듣기), Menulis Esai (쓰기), dan Simulasi Resmi.',
+    hasWritingSpeakingStudio: true,
+    examTracks: [
+      {
+        id: 'topik-1',
+        languageId: 'ko',
+        name: 'TOPIK I (Level 1–2)',
+        shortName: 'TOPIK I',
+        scoreRangeLabel: '0–200',
+        sections: ['듣기 (Listening · 0–100)', '읽기 (Reading · 0–100)'],
+        summary: 'Ujian Kemahiran Bahasa Korea tingkat dasar (급 1–2) untuk kehidupan sehari-hari dan syarat awal EPS/beasiswa dasar.',
+        passingBenchmarks: [
+          { label: 'Level 1 (1급)', value: '80+ / 200' },
+          { label: 'Level 2 (2급)', value: '140+ / 200' },
+        ],
+      },
+      {
+        id: 'topik-2',
+        languageId: 'ko',
+        name: 'TOPIK II (Level 3–6)',
+        shortName: 'TOPIK II',
+        scoreRangeLabel: '0–300',
+        sections: ['듣기 (Listening · 0–100)', '쓰기 (Writing · 0–100)', '읽기 (Reading · 0–100)'],
+        summary: 'Ujian tingkat menengah–mahir (급 3–6) mencakup esai 쓰기 (No. 51–54), syarat kuliah S1/S2 Korea (GKS/KGSP) dan kerja profesional.',
+        passingBenchmarks: [
+          { label: 'Level 3 (3급 · Dasar S1)', value: '120+ / 300' },
+          { label: 'Level 4 (4급 · Standar GKS)', value: '150+ / 300' },
+          { label: 'Level 5 (5급 · Pascasarjana)', value: '190+ / 300' },
+          { label: 'Level 6 (6급 · Mahir/Riset)', value: '230+ / 300' },
+        ],
+      },
+    ],
+  },
 ];
 
 /**
@@ -165,13 +211,6 @@ export const FUTURE_LANGUAGE_SLOTS: {
   targetExam: string;
   description: string;
 }[] = [
-  {
-    id: 'ko',
-    name: 'Bahasa Korea',
-    nativeLabel: '한국어',
-    targetExam: 'TOPIK I & II',
-    description: 'Siap ditambah lewat registri bahasa & paket data Hangul, Kosakata SRS, dan Simulasi TOPIK.',
-  },
   {
     id: 'zh',
     name: 'Bahasa Mandarin',
@@ -364,3 +403,55 @@ export function convertToeflIbtScore(
       : 'Tahap Pengembangan (Target 80+)';
   return { reading, listening, integratedEstimate, total, benchmarkLabel, passed: total >= 80 };
 }
+
+export function convertTopik1Score(
+  listeningRatio: number,
+  readingRatio: number
+): {
+  listening: number;
+  reading: number;
+  total: number;
+  benchmarkLabel: string;
+  passed: boolean;
+} {
+  const listening = Math.round(Math.max(0, Math.min(1, listeningRatio)) * 100);
+  const reading = Math.round(Math.max(0, Math.min(1, readingRatio)) * 100);
+  const total = listening + reading;
+  const benchmarkLabel =
+    total >= 140
+      ? 'Lulus TOPIK I · Level 2 (2급 · ≥ 140)'
+      : total >= 80
+      ? 'Lulus TOPIK I · Level 1 (1급 · ≥ 80)'
+      : 'Belum Lulus (Butuh ≥ 80 untuk 1급)';
+  return { listening, reading, total, benchmarkLabel, passed: total >= 80 };
+}
+
+export function convertTopik2Score(
+  listeningRatio: number,
+  writingRatio: number,
+  readingRatio: number
+): {
+  listening: number;
+  writing: number;
+  reading: number;
+  total: number;
+  benchmarkLabel: string;
+  passed: boolean;
+} {
+  const listening = Math.round(Math.max(0, Math.min(1, listeningRatio)) * 100);
+  const writing = Math.round(Math.max(0, Math.min(1, writingRatio)) * 100);
+  const reading = Math.round(Math.max(0, Math.min(1, readingRatio)) * 100);
+  const total = listening + writing + reading;
+  const benchmarkLabel =
+    total >= 230
+      ? 'Lulus TOPIK II · Level 6 (6급 · Mahir)'
+      : total >= 190
+      ? 'Lulus TOPIK II · Level 5 (5급 · Pascasarjana)'
+      : total >= 150
+      ? 'Lulus TOPIK II · Level 4 (4급 · Standar GKS)'
+      : total >= 120
+      ? 'Lulus TOPIK II · Level 3 (3급 · Menengah)'
+      : 'Belum Lulus (Butuh ≥ 120 untuk 3급)';
+  return { listening, writing, reading, total, benchmarkLabel, passed: total >= 120 };
+}
+

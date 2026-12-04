@@ -495,6 +495,160 @@ export const SCRIPT_BOOTCAMP_UNITS: ScriptBootcampUnit[] = [
       { id: 'en-ab-q4', prompt: 'Sinonim akademik yang paling dekat dengan "mitigate" (mis. mitigate the risk) adalah...', choices: ['memperparah risiko', 'mengurangi / meredakan dampak buruk', 'mengabaikan sepenuhnya', 'menggandakan biaya'], correctIndex: 1, explanationId: '"mitigate" = mengurangi keparahan/dampak buruk (alleviate / reduce).' },
     ],
   },
+
+  // =========================================================================
+  // KOREAN SCRIPT BOOTCAMP (PHASE 0: HANGUL, BATCHIM & SOUND RULES)
+  // =========================================================================
+  {
+    id: 'ko-script-vowels',
+    language: 'ko',
+    order: 1,
+    code: 'HGL-01',
+    categoryLabel: 'Vokal Hangul (모음)',
+    title: '10 Vokal Dasar & Vokal Gabung Hangul (기본 모음 · 이중 모음)',
+    subtitle: 'Menguasai seluruh vokal Hangul dengan konsonan penyangga ㅇ sehingga langsung bisa membaca suku kata vokal murni.',
+    estimatedMinutes: 16,
+    passMinPct: 80,
+    conceptNotes: [
+      'Aksara Hangul (한글) diciptakan secara ilmiah pada abad ke-15 oleh Raja Sejong: huruf-hurufnya disusun dalam BLOK suku kata, bukan berderet linear seperti Latin.',
+      'Vokal Hangul tidak pernah berdiri sendiri di awal suku kata—selalu ditemani huruf ㅇ (ieung) yang TIDAK berbunyi di awal: 아 (a), 어 (eo), 오 (o), 우 (u), 으 (eu), 이 (i).',
+      'Perhatikan pasangan pendek & bunyi y-: menambah satu garis pendek menambahkan bunyi "y" (ㅏ a → ㅑ ya, ㅓ eo → ㅕ yeo, ㅗ o → ㅛ yo, ㅜ u → ㅠ yu).',
+    ],
+    characters: [
+      { symbol: '아 / 야', name: 'ㅏ (a) · ㅑ (ya)', pronunciation: 'a / ya', exampleWord: '아이', exampleReading: 'a-i', exampleMeaningId: 'anak kecil', tip: 'Garis pendek ke kanan = a; dua garis ke kanan = ya.' },
+      { symbol: '어 / 여', name: 'ㅓ (eo) · ㅕ (yeo)', pronunciation: 'eo / yeo', exampleWord: '어머니', exampleReading: 'eo-meo-ni', exampleMeaningId: 'ibu', tip: 'ㅓ seperti "o" terbuka (mulut agak lebar tanpa membulat).' },
+      { symbol: '오 / 요', name: 'ㅗ (o) · ㅛ (yo)', pronunciation: 'o / yo', exampleWord: '오이', exampleReading: 'o-i', exampleMeaningId: 'mentimun', tip: 'ㅗ bibir membulat rapat ke depan.' },
+      { symbol: '우 / 유', name: 'ㅜ (u) · ㅠ (yu)', pronunciation: 'u / yu', exampleWord: '우유', exampleReading: 'u-yu', exampleMeaningId: 'susu', tip: 'Garis pendek ke bawah = u; dua garis ke bawah = yu.' },
+      { symbol: '으 / 이', name: 'ㅡ (eu) · ㅣ (i)', pronunciation: 'eu / i', exampleWord: '이유', exampleReading: 'i-yu', exampleMeaningId: 'alasan', tip: 'ㅡ seperti "e" pada kata "emas" dengan bibir mendatar.' },
+      { symbol: '애 / 에', name: 'ㅐ (ae) · ㅔ (e)', pronunciation: 'e / e', exampleWord: '에어컨', exampleReading: 'e-eo-keon', exampleMeaningId: 'AC', tip: 'Dalam bahasa Korea modern, bunyi ㅐ dan ㅔ hampir identik ("e" seperti "enak").' },
+      { symbol: '와 / 워', name: 'ㅘ (wa) · ㅝ (wo)', pronunciation: 'wa / wo', exampleWord: '과일', exampleReading: 'gwa-il', exampleMeaningId: 'buah-buahan', tip: 'Gabungan ㅗ+ㅏ=와 (wa) dan ㅜ+ㅓ=워 (wo).' },
+      { symbol: '의 / 위', name: 'ㅢ (ui) · ㅟ (wi)', pronunciation: 'ui / wi', exampleWord: '의사', exampleReading: 'ui-sa', exampleMeaningId: 'dokter', tip: '의 di awal kata dibaca eu-i; sebagai partikel milik sering dibaca [에].' },
+    ],
+    quiz: [
+      { id: 'ko-v-q1', prompt: 'Bagaimana cara membaca kata Hangul berikut?', stimulus: '우유', choices: ['u-yu (susu)', 'o-i (mentimun)', 'a-i (anak)', 'i-yu (alasan)'], correctIndex: 0, explanationId: '우 (u) + 유 (yu) = u-yu (susu).' },
+      { id: 'ko-v-q2', prompt: 'Apa fungsi huruf ㅇ (ieung) pada awal suku kata «아» dan «어»?', choices: ['Berbunyi "ng" di awal', 'Penyangga vokal tanpa bunyi (silent)', 'Berbunyi "h"', 'Memanjangkan vokal'], correctIndex: 1, explanationId: 'ㅇ di posisi awal tidak berbunyi; ia hanya berbunyi "ng" jika berada di posisi bawah (batchim).' },
+      { id: 'ko-v-q3', prompt: 'Bagaimana bacaan vokal gabung pada kata «의사» (dokter)?', stimulus: '의사', choices: ['ui-sa', 'wa-sa', 'wo-sa', 'yeo-sa'], correctIndex: 0, explanationId: '의 (ui) + 사 (sa) = ui-sa (dokter).' },
+      { id: 'ko-v-q4', prompt: 'Manakah pasangan vokal «eo» dan «o» yang benar?', choices: ['ㅓ (eo) dan ㅗ (o)', 'ㅏ (eo) dan ㅜ (o)', 'ㅡ (eo) dan ㅣ (o)', 'ㅑ (eo) dan ㅠ (o)'], correctIndex: 0, explanationId: 'ㅓ berbunyi "eo" (mulut terbuka), sedangkan ㅗ berbunyi "o" (bibir membulat).' },
+    ],
+  },
+  {
+    id: 'ko-script-consonants',
+    language: 'ko',
+    order: 2,
+    code: 'HGL-02',
+    categoryLabel: 'Konsonan Dasar (자음)',
+    title: '14 Konsonan Dasar & Penyusunan Blok Suku Kata',
+    subtitle: 'Menguasai bentuk 14 konsonan dasar (ㄱ–ㅎ), perbedaan bunyi awal vs tengah kata, dan cara menyusun blok C+V.',
+    estimatedMinutes: 18,
+    passMinPct: 80,
+    conceptNotes: [
+      'Bentuk konsonan Hangul meniru bentuk alat ucap: ㄱ (lidah menyentuh langit-langit belakang), ㄴ (ujung lidah ke gusi atas), ㅁ (bentuk mulut), ㅅ (gigi), ㅇ (tenggorokan).',
+      'Konsonan dasar ㄱ, ㄷ, ㅂ, ㅈ terdengar sedikit lunak (g/k, d/t, b/p, j/ch) di awal kata dan menjadi bersuara jelas (g, d, b, j) di antara vokal.',
+      'Konsonan berhembus (aspirasi) ㅋ, ㅌ, ㅍ, ㅊ selalu diucapkan dengan embusan napas kuat (k!, t!, p!, ch!).',
+    ],
+    characters: [
+      { symbol: 'ㄱ / ㅋ', name: 'giyeok / kieuk', pronunciation: 'g·k / kh', exampleWord: '가방 / 커피', exampleReading: 'ga-bang / keo-pi', exampleMeaningId: 'tas / kopi', tip: 'ㅋ adalah versi aspirasi (berhembus kuat) dari ㄱ.' },
+      { symbol: 'ㄴ / ㄷ / ㅌ', name: 'nieun / digeut / tieut', pronunciation: 'n / d·t / th', exampleWord: '나라 / 도시', exampleReading: 'na-ra / do-si', exampleMeaningId: 'negara / kota', tip: 'ㅌ menambah garis tengah pada ㄷ → embusan napas kuat.' },
+      { symbol: 'ㄹ / ㅁ', name: 'rieul / mieum', pronunciation: 'r·l / m', exampleWord: '라디오 / 마음', exampleReading: 'ra-di-o / ma-eum', exampleMeaningId: 'radio / hati', tip: 'ㄹ di awal/tengah = r ringan; di posisi batchim (bawah) = l.' },
+      { symbol: 'ㅂ / ㅍ', name: 'bieup / pieup', pronunciation: 'b·p / ph', exampleWord: '바다 / 포도', exampleReading: 'ba-da / po-do', exampleMeaningId: 'laut / anggur', tip: 'ㅍ selalu diucapkan p berhembus kuat.' },
+      { symbol: 'ㅅ / ㅈ / ㅊ', name: 'siot / jieut / chieut', pronunciation: 's·sy / j / ch', exampleWord: '시간 / 지하철', exampleReading: 'si-gan / ji-ha-cheol', exampleMeaningId: 'waktu / subway', tip: 'ㅅ sebelum vokal ㅣ/ㅑ/ㅕ/ㅛ/ㅠ dibaca halus seperti "sy" (시 = syi).' },
+      { symbol: 'ㅎ', name: 'hieut', pronunciation: 'h', exampleWord: '한국', exampleReading: 'han-guk', exampleMeaningId: 'Korea', tip: 'ㅎ di tengah kata di antara vokal sering terdengar sangat ringan.' },
+    ],
+    quiz: [
+      { id: 'ko-c-q1', prompt: 'Bagaimana cara membaca kata Hangul ini?', stimulus: '바다', choices: ['ba-da (laut)', 'pa-ta', 'ma-da', 'ga-da'], correctIndex: 0, explanationId: 'ㅂ+ㅏ (ba) + ㄷ+ㅏ (da) = ba-da (laut).' },
+      { id: 'ko-c-q2', prompt: 'Apa bunyi huruf «시» (ㅅ + ㅣ) dalam bahasa Korea standar?', choices: ['si keras', 'syi halus (seperti "shi")', 'ji', 'chi'], correctIndex: 1, explanationId: 'Konsonan ㅅ bertemu vokal ㅣ selalu terpalatalisasi menjadi bunyi "syi" (시간 = syi-gan).' },
+      { id: 'ko-c-q3', prompt: 'Manakah kata yang berarti «kopi» (keo-pi)?', choices: ['커피', '거비', '허피', '터비'], correctIndex: 0, explanationId: 'ㅋ+ㅓ (keo) + ㅍ+ㅣ (pi) = 커피.' },
+      { id: 'ko-c-q4', prompt: 'Bagaimana cara membaca «도시»?', stimulus: '도시', choices: ['do-si (kota)', 'to-ji', 'no-si', 'ro-si'], correctIndex: 0, explanationId: 'ㄷ+ㅗ (do) + ㅅ+ㅣ (si) = do-si (kota).' },
+    ],
+  },
+  {
+    id: 'ko-script-double',
+    language: 'ko',
+    order: 3,
+    code: 'HGL-03',
+    categoryLabel: 'Konsonan Ganda (쌍자음)',
+    title: '5 Konsonan Ganda (ㄲ ㄸ ㅃ ㅆ ㅉ) vs Konsonan Aspirasi',
+    subtitle: 'Membedakan ketegangan pita suara (tense) agar tidak salah arti pada soal Listening TOPIK (mis. 자다 vs 짜다 vs 차다).',
+    estimatedMinutes: 15,
+    passMinPct: 80,
+    conceptNotes: [
+      'Bahasa Korea punya 3 kelompok konsonan untuk posisi mulut yang sama: Biasa (ㄱ ㄷ ㅂ ㅅ ㅈ), Aspirasi/Berhembus (ㅋ ㅌ ㅍ ㅊ), dan Ganda/Tegang (ㄲ ㄸ ㅃ ㅆ ㅉ).',
+      'Konsonan ganda diucapkan dengan menegangkan tenggorokan TANPA hembusan napas keluar — bunyinya lebih tajam dan bernada sedikit lebih tinggi.',
+      'Kesalahan membedakan 3 seri ini langsung mengubah arti kata: 불 (api) · 풀 (rumput) · 뿔 (tanduk); 자다 (tidur) · 차다 (dingin/menendang) · 짜다 (asin).',
+    ],
+    characters: [
+      { symbol: 'ㄲ', name: 'ssang-giyeok', pronunciation: 'kk (tegang)', exampleWord: '꼬리 / 아끼다', exampleReading: 'kko-ri / a-kki-da', exampleMeaningId: 'ekor / menghemat', tip: 'Tanpa napas keluar, beda dari ㅋ (k+h).' },
+      { symbol: 'ㄸ', name: 'ssang-digeut', pronunciation: 'tt (tegang)', exampleWord: '따뜻하다', exampleReading: 'tta-tteu-ta-da', exampleMeaningId: 'hangat', tip: 'Bandingkan 달 (bulan) · 탈 (topeng) · 딸 (anak perempuan).' },
+      { symbol: 'ㅃ', name: 'ssang-bieup', pronunciation: 'pp (tegang)', exampleWord: '빵 / 빠르다', exampleReading: 'ppang / ppa-reu-da', exampleMeaningId: 'roti / cepat', tip: 'Bibir terkatup rapat lalu meletup tajam tanpa hembusan.' },
+      { symbol: 'ㅆ', name: 'ssang-siot', pronunciation: 'ss (tajam)', exampleWord: '쓰다 / 비싸다', exampleReading: 'sseu-da / bi-ssa-da', exampleMeaningId: 'menulis / mahal', tip: 'Desisan "s" sangat tajam & tegas.' },
+      { symbol: 'ㅉ', name: 'ssang-jieut', pronunciation: 'jj (tegang)', exampleWord: '짜다 / 쪽', exampleReading: 'jja-da / jjok', exampleMeaningId: 'asin / arah·sisi', tip: 'Bandingkan 자다 (tidur), 차다 (dingin), 짜다 (asin).' },
+    ],
+    quiz: [
+      { id: 'ko-d-q1', prompt: 'Manakah kata yang berarti «anak perempuan» (ttal)?', choices: ['딸', '달', '탈', '날'], correctIndex: 0, explanationId: '딸 (ttal = anak perempuan), 달 (dal = bulan), 탈 (tal = topeng).' },
+      { id: 'ko-d-q2', prompt: 'Apa arti kata «비싸다» yang mengandung konsonan ganda ㅆ?', stimulus: '비싸다', choices: ['mahal', 'murah', 'cepat', 'hangat'], correctIndex: 0, explanationId: '비싸다 (bi-ssa-da) berarti mahal; lawan katanya adalah 싸다 (murah).' },
+      { id: 'ko-d-q3', prompt: 'Bagaimana cara mengucapkan konsonan ganda (ㄲ, ㄸ, ㅃ, ㅆ, ㅉ) dengan benar?', choices: ['Dengan hembusan napas sekuat mungkin', 'Menegangkan pita suara secara tajam tanpa hembusan napas', 'Sangat pelan hampir tidak terdengar', 'Selalu dibaca dua suku kata'], correctIndex: 1, explanationId: 'Konsonan ganda bersifat tegang (fortis/tense) tanpa aspirasi.' },
+      { id: 'ko-d-q4', prompt: 'Apa arti kata «빵» (ppang)?', stimulus: '빵', choices: ['roti', 'kamar', 'malam', 'nasi'], correctIndex: 0, explanationId: '빵 (roti), sedangkan 방 (bang = kamar), 밤 (bam = malam), 밥 (bap = nasi).' },
+    ],
+  },
+  {
+    id: 'ko-script-batchim',
+    language: 'ko',
+    order: 4,
+    code: 'HGL-04',
+    categoryLabel: 'Konsonan Akhir (받침)',
+    title: 'Batchim (받침) & Aturan 7 Bunyi Akhir Suku Kata',
+    subtitle: 'Memahami mengapa 27 konsonan akhir mengerucut menjadi hanya 7 bunyi saat dibaca di akhir kata/sebelum konsonan.',
+    estimatedMinutes: 18,
+    passMinPct: 80,
+    conceptNotes: [
+      'Batchim (받침) adalah konsonan yang diletakkan di bagian BAWAH blok suku kata (contoh: 한 memiliki batchim ㄴ, 국 memiliki batchim ㄱ).',
+      'Kabar baiknya: meski ada banyak konsonan yang bisa menjadi batchim, di akhir kata semuanya HANYA menghasilkan 7 bunyi akhir: ㄱ[k], ㄴ[n], ㄷ[t], ㄹ[l], ㅁ[m], ㅂ[p], ㅇ[ng]!',
+      'Contoh penting: ㅅ, ㅆ, ㅈ, ㅊ, ㅌ di akhir suku kata semuanya mengatup menjadi bunyi [t] tertahan (옷 → [옫], 꽃 → [꼳], 낮 → [낟]).',
+    ],
+    characters: [
+      { symbol: 'ㄱ ㅋ ㄲ → [k]', name: 'Bunyi akhir -k', pronunciation: '-k tertahan', exampleWord: '한국 / 부엌', exampleReading: 'han-guk / bu-eok', exampleMeaningId: 'Korea / dapur', tip: 'Jangan lepaskan bunyi k di akhir—cukup tahan pangkal lidah.' },
+      { symbol: 'ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ → [t]', name: 'Bunyi akhir -t', pronunciation: '-t tertahan', exampleWord: '옷 / 꽃 / 낮', exampleReading: 'ot / kkot / nat', exampleMeaningId: 'baju / bunga / siang', tip: 'Paling sering mengecoh pemula! 옷 dibaca [ot], BUKAN [os].' },
+      { symbol: 'ㅂ ㅍ → [p]', name: 'Bunyi akhir -p', pronunciation: '-p tertahan', exampleWord: '밥 / 앞', exampleReading: 'bap / ap', exampleMeaningId: 'nasi / depan', tip: 'Bibir menutup rapat di akhir.' },
+      { symbol: 'ㄴ / ㅁ / ㅇ', name: 'Bunyi nasal', pronunciation: '-n / -m / -ng', exampleWord: '산 / 밤 / 방', exampleReading: 'san / bam / bang', exampleMeaningId: 'gunung / malam / kamar', tip: 'ㅇ di posisi bawah (batchim) barulah berbunyi "ng"!' },
+      { symbol: 'ㄹ → [l]', name: 'Bunyi akhir -l', pronunciation: '-l lembut', exampleWord: '물 / 학교 앞길', exampleReading: 'mul / gil', exampleMeaningId: 'air / jalan', tip: 'ㄹ di bawah selalu dibaca L, bukan R.' },
+      { symbol: 'ㄺ ㄻ ㅄ', name: 'Batchim Ganda (겹받침)', pronunciation: '1 huruf utama dibaca', exampleWord: '읽다 / 없다', exampleReading: 'ik-tta / eop-tta', exampleMeaningId: 'membaca / tidak ada', tip: 'Pada kata berdiri sendiri, hanya 1 konsonan yang berbunyi: 읽다 [익따], 없다 [업따].' },
+    ],
+    quiz: [
+      { id: 'ko-b-q1', prompt: 'Bagaimana cara membaca kata «꽃» (bunga) saat berdiri sendiri?', stimulus: '꽃', choices: ['kkot (bunyi akhir -t tertahan)', 'kkoch', 'kkos', 'kkok'], correctIndex: 0, explanationId: 'Batchim ㅊ mengerucut menjadi bunyi [t] tertahan → [꼳] (kkot).' },
+      { id: 'ko-b-q2', prompt: 'Bagaimana cara membaca huruf ㅇ pada kata «방» (kamar)?', stimulus: '방', choices: ['bang (ㅇ di bawah berbunyi -ng)', 'ba (ㅇ selalu diam)', 'bak', 'ban'], correctIndex: 0, explanationId: 'ㅇ diam di awal suku kata, tetapi berbunyi "ng" saat menjadi batchim di bawah.' },
+      { id: 'ko-b-q3', prompt: 'Bagaimana pelafalan baku dari kata «없다» (tidak ada)?', stimulus: '없다', choices: ['eop-tta [업따]', 'eos-da', 'eol-da', 'eom-da'], correctIndex: 0, explanationId: 'Pada batchim ganda ㅄ, ㅂ yang berbunyi dan memicu ㄷ mengeras → [업따].' },
+      { id: 'ko-b-q4', prompt: 'Berapa jumlah bunyi akhir (representatif) dari seluruh batchim bahasa Korea?', choices: ['7 bunyi (ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ)', '14 bunyi', '27 bunyi', '5 bunyi'], correctIndex: 0, explanationId: 'Seluruh batchim bahasa Korea tereduksi menjadi 7 bunyi akhir: ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ.' },
+    ],
+  },
+  {
+    id: 'ko-script-sound-rules',
+    language: 'ko',
+    order: 5,
+    code: 'HGL-05',
+    categoryLabel: 'Aturan Pelafalan TOPIK',
+    title: 'Hukum Pelafalan Kritis: Liaison (연음), Nasalisasi & Palatalisasi',
+    subtitle: 'Rahasia mendengar audio Listening TOPIK dengan jernih—mengapa «한국어» terdengar [한구거] dan «학년» terdengar [항년].',
+    estimatedMinutes: 18,
+    passMinPct: 80,
+    conceptNotes: [
+      'Liaison (연음화): Jika suku kata ber-batchim bertemu suku kata berikutnya yang diawali ㅇ (vokal), bunyi batchim langsung PINDAH ke suku kata berikutnya! Contoh: 한국어 → [한구거], 먹어요 → [머거요], 이름이 → [이르미].',
+      'Nasalisasi (비음화): Jika batchim ㄱ/ㄷ/ㅂ bertemu ㄴ atau ㅁ, bunyi keras berubah menjadi sengau (ㄱ→ㅇ, ㄷ→ㄴ, ㅂ→ㅁ). Contoh: 학년 → [항년], 입니다 → [임니다], 못 먹어요 → [몬 머거요].',
+      'Palatalisasi & Aspirasi: ㄷ/ㅌ bertemu 이 menjadi ㅈ/ㅊ (같이 → [가치]); ㄱ/ㄷ/ㅂ/ㅈ bertemu ㅎ melebur jadi ㅋ/ㅌ/ㅍ/ㅊ (축하 → [추카], 좋다 → [조타]).',
+    ],
+    characters: [
+      { symbol: '한국어 → [한구거]', name: 'Liaison (연음화)', pronunciation: 'han-gu-geo', exampleWord: '도서관에', exampleReading: 'do-seo-gwa-ne', exampleMeaningId: 'ke perpustakaan', tip: 'Batchim ㄱ pindah ke ㅇ → 거; batchim ㄴ pindah ke ㅇ → 네.' },
+      { symbol: '입니다 → [임니다]', name: 'Nasalisasi (비음화)', pronunciation: 'im-ni-da', exampleWord: '작년 / 감사합니다', exampleReading: 'jang-nyeon / gam-sa-ham-ni-da', exampleMeaningId: 'tahun lalu / terima kasih', tip: 'ㅂ + ㄴ selalu dibaca [ㅁ + ㄴ] → -im-ni-da, BUKAN -ip-ni-da!' },
+      { symbol: '같이 → [가치]', name: 'Palatalisasi (구개음화)', pronunciation: 'ga-chi', exampleWord: '해돋이', exampleReading: 'hae-do-ji', exampleMeaningId: 'matahari terbit', tip: 'ㅌ + ㅣ → 치; ㄷ + ㅣ → 지.' },
+      { symbol: '축하 → [추카]', name: 'Aspirasi ㅎ (거센소리되기)', pronunciation: 'chu-ka', exampleWord: '좋다 / 많다', exampleReading: 'jo-ta / man-ta', exampleMeaningId: 'bagus / banyak', tip: 'ㅎ melebur dengan ㄱ/ㄷ/ㅂ/ㅈ menjadi ㅋ/ㅌ/ㅍ/ㅊ.' },
+      { symbol: '신라 → [실라]', name: 'Liquidasi (유음화)', pronunciation: 'sil-la', exampleWord: '편리하다 / 연락', exampleReading: 'pyeol-li-ha-da / yeol-lak', exampleMeaningId: 'praktis / kontak', tip: 'ㄴ bertemu ㄹ (atau sebaliknya) melebur menjadi [ㄹㄹ].' },
+    ],
+    quiz: [
+      { id: 'ko-s-q1', prompt: 'Bagaimana pelafalan alami penutur asli untuk «감사합니다»?', stimulus: '감사합니다', choices: ['gam-sa-ham-ni-da [감사함니다]', 'gam-sa-hap-ni-da', 'gam-sa-ha-bi-da', 'gam-sa-han-da'], correctIndex: 0, explanationId: 'Nasalisasi: batchim ㅂ bertemu ㄴ berubah menjadi ㅁ → [감사함니다].' },
+      { id: 'ko-s-q2', prompt: 'Bagaimana bunyi kata «같이» (bersama) saat terdengar di Listening TOPIK?', stimulus: '같이', choices: ['ga-chi [가치]', 'gat-i', 'ga-ti', 'ga-si'], correctIndex: 0, explanationId: 'Aturan palatalisasi: batchim ㅌ bertemu 이 selalu berbunyi [치] → [가치].' },
+      { id: 'ko-s-q3', prompt: 'Mengapa «한국어» terdengar seperti [한구거] (han-gu-geo)?', choices: ['Karena aturan Liaison (연음화): batchim ㄱ berpindah ke suku kata vokal 어', 'Karena huruf ㄱ hilang', 'Karena aksen daerah', 'Karena tanda baca'], correctIndex: 0, explanationId: 'Batchim ㄱ bertemu suku kata diawali ㅇ langsung berpindah sebagai konsonan awal [거].' },
+      { id: 'ko-s-q4', prompt: 'Bagaimana pelafalan standar dari kata «편리하다» (praktis)?', stimulus: '편리하다', choices: ['pyeol-li-ha-da [펼리하다]', 'pyeon-ri-ha-da', 'pyeo-ni-ha-da', 'pyeol-gi-ha-da'], correctIndex: 0, explanationId: 'Aturan 유음화 (ㄴ+ㄹ → ㄹㄹ): 편리하다 dibaca [펼리하다].' },
+    ],
+  },
 ];
 
 export function getScriptBootcampUnits(language: SupportedLanguageId): ScriptBootcampUnit[] {
@@ -590,6 +744,43 @@ export function getPhaseSkipDiagnostic(
         { id: 'skip-ar-px-4', prompt: 'Setelah huruf لَمْ, bentuk benar dari يَحْضُرُونَ adalah...', choices: ['يَحْضُرُونَ', 'يَحْضُرُوا', 'يَحْضُرُ', 'حَضَرُوا'], correctIndex: 1, explanationId: 'لَمْ menjazmkan af’alul khamsah dengan membuang huruf nun → يَحْضُرُوا.' },
         { id: 'skip-ar-px-5', prompt: 'Bentuk bilangan tepat untuk "3 buku" (كِتَاب mudzakkar) adalah...', choices: ['ثَلَاثُ كُتُبٍ', 'ثَلَاثَةُ كُتُبٍ', 'ثَلَاثَةُ كِتَابٍ', 'ثَلَاثُ كُتُبًا'], correctIndex: 1, explanationId: 'Bilangan 3–10 berlawanan gender dengan mufradnya (كِتَاب mudzakkar → ثَلَاثَةُ mu’annats) + jamak majrur.' },
         { id: 'skip-ar-px-6', prompt: 'Sinonim (مُرَادِف) dari kata «نَادِر» (langka) adalah...', choices: ['كَثِير', 'قَلِيل الوُجُود', 'رَخِيص', 'مَشْهُور'], correctIndex: 1, explanationId: 'نَادِر berarti langka / jarang keberadaannya (قَلِيل الوُجُود).' },
+      ],
+    };
+  }
+
+  if (language === 'ko') {
+    if (targetPhaseNumber === 1) {
+      return {
+        targetPhaseNumber,
+        targetStartDay,
+        title: `Tes Lompat ke ${targetPhaseTitle} (Verifikasi Hangul, Batchim & Pelafalan)`,
+        description:
+          'Buktikan bahwa Anda sudah lancar membaca Hangul, batchim, konsonan ganda, dan aturan pelafalan 연음화/비음화 (lulus ≥ 80%) untuk langsung ke Fase Kosakata & Tata Bahasa TOPIK.',
+        passMinPct: 80,
+        questions: [
+          { id: 'skip-ko-p1-1', prompt: 'Bagaimana bacaan dan arti kata berikut?', stimulus: '도서관', choices: ['do-seo-gwan (perpustakaan)', 'hak-gyo (sekolah)', 'byeong-won (rumah sakit)', 'u-che-guk (kantor pos)'], correctIndex: 0, explanationId: '도(do) 서(seo) 관(gwan) = perpustakaan.' },
+          { id: 'skip-ko-p1-2', prompt: 'Bagaimana pelafalan alami kata «감사합니다» menurut hukum nasalisasi?', stimulus: '감사합니다', choices: ['gam-sa-ham-ni-da [감사함니다]', 'gam-sa-hap-ni-da', 'gam-sa-ha-mi-da', 'gam-sa-han-ni-da'], correctIndex: 0, explanationId: 'Batchim ㅂ + ㄴ mengalami nasalisasi menjadi ㅁ + ㄴ → [감사함니다].' },
+          { id: 'skip-ko-p1-3', prompt: 'Bagaimana bunyi batchim pada kata «꽃» (bunga) saat berdiri sendiri?', stimulus: '꽃', choices: ['kkot [꼳] (-t tertahan)', 'kkoch', 'kkos', 'kkok'], correctIndex: 0, explanationId: 'Batchim ㅊ di akhir kata tereduksi menjadi bunyi [t] tertahan.' },
+          { id: 'skip-ko-p1-4', prompt: 'Manakah pelafalan baku dari «같이» (bersama) dan «편리하다» (praktis)?', choices: ['[가치] dan [펼리하다]', '[가티] dan [편리하다]', '[가시] dan [편니하다]', '[가지] dan [펼니하다]'], correctIndex: 0, explanationId: 'Palatalisasi ㅌ+ㅣ→치 ([가치]) dan liquidasi ㄴ+ㄹ→ㄹㄹ ([펼리하다]).' },
+          { id: 'skip-ko-p1-5', prompt: 'Apa arti kata dengan konsonan ganda «딸» vs «빵»?', choices: ['anak perempuan / roti', 'bulan / kamar', 'topeng / malam', 'air / nasi'], correctIndex: 0, explanationId: '딸 = anak perempuan, 빵 = roti.' },
+          { id: 'skip-ko-p1-6', prompt: 'Bagaimana bunyi penghubungan (연음화) dari «한국어»?', stimulus: '한국어', choices: ['[한구거] (han-gu-geo)', '[항구거]', '[한쿠거]', '[한구어]'], correctIndex: 0, explanationId: 'Batchim ㄱ pindah ke suku kata 어 menjadi [거] → [한구거].' },
+        ],
+      };
+    }
+    return {
+      targetPhaseNumber,
+      targetStartDay,
+      title: `Tes Lompat ke ${targetPhaseTitle} (Verifikasi Fondasi TOPIK)`,
+      description:
+        'Uji cepat partikel, penghubung sebab-akibat, dan gaya tulis formal TOPIK (lulus ≥ 80%) untuk langsung melompat ke fase menengah/lanjut.',
+      passMinPct: 80,
+      questions: [
+        { id: 'skip-ko-px-1', prompt: 'Pilih penghubung sebab yang tepat: 시간이 별로 _____ 빨리 출발합시다.', choices: ['없으니까', '없어서', '없고', '없지만'], correctIndex: 0, explanationId: 'Klausa kedua adalah ajakan (출발합시다) sehingga wajib memakai -(으)니까.' },
+        { id: 'skip-ko-px-2', prompt: 'Pilih partikel lokasi yang tepat: 어제 백화점___ 가서 식당___ 점심을 먹었어요.', choices: ['에 / 에서', '에서 / 에', '에 / 에', '에서 / 에서'], correctIndex: 0, explanationId: '가다 memakai 에; 먹다 (aksi di lokasi) memakai 에서.' },
+        { id: 'skip-ko-px-3', prompt: 'Pilih ungkapan sebab negatif mendadak: 갑자기 비가 쏟아지_____ 행사가 취소되었다.', choices: ['는 바람에', '는 덕분에', '기 위해서', '는 반면에'], correctIndex: 0, explanationId: 'Hasil negatif tak terduga (acara batal) memakai -는 바람에.' },
+        { id: 'skip-ko-px-4', prompt: 'Apa antonim dari «증가하다» (meningkat) dan «장점» (kelebihan)?', choices: ['감소하다 / 단점', '유지하다 / 초점', '참여하다 / 시점', '극복하다 / 지점'], correctIndex: 0, explanationId: '증가하다 ↔ 감소하다 (menurun); 장점 ↔ 단점 (kekurangan).' },
+        { id: 'skip-ko-px-5', prompt: 'Bentuk 한다체 yang benar untuk esai TOPIK II No. 54 dari «중요하다» & «노력하다» adalah:', choices: ['중요하다 / 노력한다', '중요한다 / 노력하다', '중요해요 / 노력해요', '중요합니다 / 노력합니다'], correctIndex: 0, explanationId: 'Kata sifat tetap bentuk kamus (중요하다); kata kerja sekarang mendapat -ㄴ다 (노력한다).' },
+        { id: 'skip-ko-px-6', prompt: 'Apa arti kolokasi «영향을 미치다»?', choices: ['memberikan pengaruh/dampak', 'membatalkan jadwal', 'meminjam buku', 'menghubungi teman'], correctIndex: 0, explanationId: '영향을 미치다 = memberikan dampak/pengaruh.' },
       ],
     };
   }

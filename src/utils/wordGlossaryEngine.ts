@@ -471,6 +471,148 @@ function normalizeArabicToken(raw: string): string {
     .trim();
 }
 
+function normalizeKoreanToken(raw: string): string {
+  return raw
+    .replace(/[^\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]/g, '')
+    .trim();
+}
+
+const KO_CORE_DICT: Record<string, { r?: string; m: string; pos?: string; b?: string }> = {
+  학교: { r: 'hak-gyo', m: 'sekolah', pos: '명사 (Nomina)', b: '學校 (belajar + sekolah)' },
+  도서관: { r: 'do-seo-gwan', m: 'perpustakaan', pos: '명사', b: '圖書館' },
+  열람실: { r: 'yeol-lam-sil', m: 'ruang baca', pos: '명사' },
+  약속: { r: 'yak-sok', m: 'janji / pertemuan', pos: '명사', b: '約束' },
+  지하철: { r: 'ji-ha-cheol', m: 'kereta bawah tanah (subway)', pos: '명사', b: '地下鐵' },
+  준비: { r: 'jun-bi', m: 'persiapan', pos: '명사' },
+  준비하다: { r: 'jun-bi-ha-da', m: 'mempersiapkan', pos: '동사 (Verba)' },
+  편리하다: { r: 'pyeol-li-ha-da', m: 'praktis / nyaman', pos: '형용사 (Adjektiva)', b: 'pelafalan: [펼리하다]' },
+  불편하다: { r: 'bul-pyeon-ha-da', m: 'tidak praktis / tidak nyaman', pos: '형용사' },
+  건강: { r: 'geon-gang', m: 'kesehatan', pos: '명사' },
+  날씨: { r: 'nal-ssi', m: 'cuaca', pos: '명사' },
+  연락하다: { r: 'yeol-lak-ha-da', m: 'menghubungi', pos: '동사', b: 'pelafalan: [열라카다]' },
+  신청: { r: 'sin-cheong', m: 'pendaftaran / permohonan', pos: '명사' },
+  경험: { r: 'gyeong-heom', m: 'pengalaman', pos: '명사' },
+  이용: { r: 'i-yong', m: 'penggunaan / pemanfaatan', pos: '명사' },
+  이용자: { r: 'i-yong-ja', m: 'pengguna', pos: '명사', b: '이용 (guna) + 자 (orang)' },
+  관심: { r: 'gwan-sim', m: 'minat / perhatian', pos: '명사' },
+  변화: { r: 'byeon-hwa', m: 'perubahan', pos: '명사' },
+  증가: { r: 'jeung-ga', m: 'peningkatan / pertambahan', pos: '명사' },
+  증가하다: { r: 'jeung-ga-ha-da', m: 'meningkat / bertambah', pos: '동사' },
+  감소: { r: 'gam-so', m: 'penurunan / pengurangan', pos: '명사' },
+  감소하다: { r: 'gam-so-ha-da', m: 'menurun / berkurang', pos: '동사' },
+  원인: { r: 'won-in', m: 'penyebab / akar masalah', pos: '명사' },
+  영향: { r: 'yeong-hyang', m: 'pengaruh / dampak', pos: '명사' },
+  해결: { r: 'hae-gyeol', m: 'penyelesaian / pemecahan', pos: '명사' },
+  환경: { r: 'hwan-gyeong', m: 'lingkungan', pos: '명사' },
+  참여: { r: 'cham-yeo', m: 'partisipasi', pos: '명사' },
+  유지: { r: 'yu-ji', m: 'pemeliharaan / kestabilan', pos: '명사' },
+  효과: { r: 'hyo-gwa', m: 'efek / khasiat / hasil nyata', pos: '명사' },
+  비교: { r: 'bi-gyo', m: 'perbandingan', pos: '명사' },
+  장점: { r: 'jang-jeom', m: 'kelebihan / keunggulan', pos: '명사', b: '長點 ↔ 단점' },
+  단점: { r: 'dan-jeom', m: 'kekurangan / kelemahan', pos: '명사', b: '短點 ↔ 장점' },
+  조사: { r: 'jo-sa', m: 'survei / investigasi', pos: '명사' },
+  전통: { r: 'jeon-tong', m: 'tradisi', pos: '명사' },
+  노력: { r: 'no-ryeok', m: 'usaha / upaya', pos: '명사' },
+  극복: { r: 'geuk-bok', m: 'mengatasi / menaklukkan', pos: '명사' },
+  공유: { r: 'gong-yu', m: 'berbagi (sharing)', pos: '명사' },
+  자전거: { r: 'ja-jeon-geo', m: 'sepeda', pos: '명사' },
+  대도시: { r: 'dae-do-si', m: 'kota besar / metropolitan', pos: '명사' },
+  교통: { r: 'gyo-tong', m: 'lalu lintas / transportasi', pos: '명사' },
+  혼잡: { r: 'hon-jap', m: 'kemacetan / kepadatan', pos: '명사' },
+  대기: { r: 'dae-gi', m: 'udara / atmosfer', pos: '명사' },
+  개선: { r: 'gae-seon', m: 'perbaikan / peningkatan kualitas', pos: '명사' },
+  긍정적인: { r: 'geung-jeong-jeo-gin', m: 'yang positif', pos: '관형사/형용사' },
+  부정적인: { r: 'bu-jeong-jeo-gin', m: 'yang negatif', pos: '관형사/형용사' },
+  그러나: { r: 'geu-reo-na', m: 'namun / tetapi', pos: '접속사 (Konjungsi)' },
+  하지만: { r: 'ha-ji-man', m: 'tetapi / akan tetapi', pos: '접속사' },
+  따라서: { r: 'tta-ra-seo', m: 'oleh karena itu / maka', pos: '접속사' },
+  그래서: { r: 'geu-rae-seo', m: 'jadi / oleh sebab itu', pos: '접속사' },
+  그런데: { r: 'geu-reon-de', m: 'namun / ngomong-ngomong', pos: '접속사' },
+  반면에: { r: 'ban-myeo-ne', m: 'sebaliknya / sedangkan', pos: '접속 표현' },
+  덕분에: { r: 'deok-bu-ne', m: 'berkat (hasil positif)', pos: '표현' },
+  바람에: { r: 'ba-ra-me', m: 'gara-gara (hasil negatif)', pos: '표현' },
+  전용: { r: 'jeon-yong', m: 'khusus untuk', pos: '명사' },
+  도로: { r: 'do-ro', m: 'jalan raya', pos: '명사' },
+  부족: { r: 'bu-jok', m: 'kekurangan / kurang', pos: '명사' },
+  무분별한: { r: 'mu-bun-byeol-han', m: 'sembarangan / tanpa aturan', pos: '형용사' },
+  주차: { r: 'ju-cha', m: 'parkir', pos: '명사' },
+  문제: { r: 'mun-je', m: 'masalah / persoalan', pos: '명사' },
+  전문가: { r: 'jeon-mun-ga', m: 'ahli / pakar', pos: '명사' },
+  지속: { r: 'ji-sok', m: 'keberlanjutan', pos: '명사' },
+  안전: { r: 'an-jeon', m: 'keselamatan / keamanan', pos: '명사' },
+  인프라: { r: 'in-peu-ra', m: 'infrastruktur', pos: '명사' },
+  확충: { r: 'hwak-chung', m: 'perluasan / penambahan kapasitas', pos: '명사' },
+  시민: { r: 'si-min', m: 'warga kota', pos: '명사' },
+  의식: { r: 'ui-sik', m: 'kesadaran', pos: '명사' },
+  강조한다: { r: 'gang-jo-han-da', m: 'menekankan', pos: '동사 (한다체)' },
+  스마트폰: { r: 'seu-ma-teu-pon', m: 'ponsel pintar', pos: '명사' },
+  알림: { r: 'al-lim', m: 'notifikasi / pemberitahuan', pos: '명사' },
+  디지털: { r: 'di-ji-teol', m: 'digital', pos: '명사' },
+  디톡스: { r: 'di-tok-seu', m: 'detoks / jeda istirahat', pos: '명사' },
+  습관: { r: 'seup-gwan', m: 'kebiasaan', pos: '명사' },
+  독서: { r: 'dok-seo', m: 'membaca buku', pos: '명사' },
+  산책: { r: 'san-chaek', m: 'jalan santai', pos: '명사' },
+  취침: { r: 'chwi-chim', m: 'waktu tidur', pos: '명사' },
+  수면: { r: 'su-myeon', m: 'tidur', pos: '명사' },
+  집중력: { r: 'jip-jung-nyeok', m: 'daya konsentrasi', pos: '명사' },
+  정신적: { r: 'jeong-sin-jeok', m: 'mental / psikologis', pos: '명사' },
+  여유: { r: 'yeo-yu', m: 'kelonggaran / ketenangan', pos: '명사' },
+  회복: { r: 'hoe-bok', m: 'pemulihan', pos: '명사' },
+  한옥: { r: 'ha-nok', m: 'rumah tradisional Korea', pos: '명사' },
+  온돌: { r: 'on-dol', m: 'sistem pemanas lantai tradisional Korea', pos: '명사' },
+  대청마루: { r: 'dae-cheong-ma-ru', m: 'serambi kayu terbuka tradisional Korea', pos: '명사' },
+  바닥: { r: 'ba-dak', m: 'lantai / dasar', pos: '명사' },
+  열기: { r: 'yeol-gi', m: 'hawa panas', pos: '명사' },
+  방출: { r: 'bang-chul', m: 'pelepasan / pemancaran', pos: '명사' },
+  연료: { r: 'yeol-lyo', m: 'bahan bakar', pos: '명사' },
+  바람: { r: 'ba-ram', m: 'angin', pos: '명사' },
+  여름: { r: 'yeo-reum', m: 'musim panas', pos: '명사' },
+  겨울: { r: 'gyeo-ul', m: 'musim dingin', pos: '명사' },
+  봄: { r: 'bom', m: 'musim semi', pos: '명사' },
+  가을: { r: 'ga-eul', m: 'musim gugur', pos: '명사' },
+  기후: { r: 'gi-hu', m: 'iklim', pos: '명사' },
+  직장인: { r: 'jik-jang-in', m: 'pekerja kantoran / karyawan', pos: '명사' },
+  운영: { r: 'un-yeong', m: 'operasional / pengelolaan', pos: '명사' },
+  시간: { r: 'si-gan', m: 'waktu / jam', pos: '명사' },
+  연장: { r: 'yeon-jang', m: 'perpanjangan', pos: '명사' },
+  대출: { r: 'dae-chul', m: 'peminjaman (buku/dana)', pos: '명사' },
+  반납: { r: 'ban-nap', m: 'pengembalian', pos: '명사' },
+  무료: { r: 'mu-ryo', m: 'gratis / bebas biaya', pos: '명사' },
+  도시락: { r: 'do-si-rak', m: 'bekal makan siang', pos: '명사' },
+  등산: { r: 'deung-san', m: 'mendaki gunung', pos: '명사' },
+  동호회: { r: 'dong-ho-hoe', m: 'klub hobi / komunitas', pos: '명사' },
+  연기: { r: 'yeon-gi', m: 'penundaan', pos: '명사' },
+  취소: { r: 'chwi-so', m: 'pembatalan', pos: '명사' },
+  회의: { r: 'hoe-ui', m: 'rapat / pertemuan', pos: '명사' },
+  우체국: { r: 'u-che-guk', m: 'kantor pos', pos: '명사' },
+  상자: { r: 'sang-ja', m: 'kotak / kardus', pos: '명사' },
+  주소: { r: 'ju-so', m: 'alamat', pos: '명사' },
+  전화번호: { r: 'jeon-hwa-beon-ho', m: 'nomor telepon', pos: '명사' },
+  미술관: { r: 'mi-sul-gwan', m: 'galeri seni', pos: '명사' },
+  우산: { r: 'u-san', m: 'payung', pos: '명사' },
+  편의점: { r: 'pyeon-ui-jeom', m: 'minimarket (24 jam)', pos: '명사' },
+  야근: { r: 'ya-geun', m: 'kerja lembur malam', pos: '명사' },
+  시험: { r: 'si-heom', m: 'ujian', pos: '명사' },
+  합격: { r: 'hap-gyeok', m: 'lulus ujian', pos: '명사' },
+  위기: { r: 'wi-gi', m: 'krisis', pos: '명사' },
+  기술: { r: 'gi-sul', m: 'teknologi / keterampilan', pos: '명사' },
+  혁신: { r: 'hyeok-sin', m: 'inovasi', pos: '명사' },
+  인공지능: { r: 'in-gong-ji-neung', m: 'kecerdasan buatan (AI)', pos: '명사' },
+  친환경: { r: 'chin-hwan-gyeong', m: 'ramah lingkungan', pos: '명사' },
+  최근: { r: 'choe-geun', m: 'akhir-akhir ini / baru-baru ini', pos: '명사' },
+  꾸준히: { r: 'kku-jun-hi', m: 'secara konsisten / terus-menerus', pos: '부사 (Adverbia)' },
+  갑자기: { r: 'gap-ja-gi', m: 'tiba-tiba / mendadak', pos: '부사' },
+  먼저: { r: 'meon-jeo', m: 'terlebih dahulu / duluan', pos: '부사' },
+  대신: { r: 'dae-sin', m: 'sebagai gantinya', pos: '명사/부사' },
+};
+
+const KO_PARTICLE_SUFFIXES = [
+  '에서는', '에서도', '에게는', '으로부터', '으로', '에서', '에게', '까지', '부터', '보다', '처럼', '들은', '들이', '들을', '들의',
+  '이나', '하고', '과의', '와의', '에도', '에는', '로는', '으로의',
+  '은', '는', '이', '가', '을', '를', '의', '에', '로', '와', '과', '도', '만', '들',
+  '합니다', '했습니다', '했다', '한다', '하고', '하는', '하여', '합니다', '입니다', '이다', '되는', '된다', '됩니다',
+];
+
 function buildExtraMap(
   language: SupportedLanguageId,
   extraEntries?: GlossaryEntry[]
@@ -482,6 +624,8 @@ function buildExtraMap(
       map.set(normalizeEnglishToken(e.term), e);
     } else if (language === 'ar') {
       map.set(normalizeArabicToken(e.term), e);
+    } else if (language === 'ko') {
+      map.set(normalizeKoreanToken(e.term), e);
     } else {
       map.set(e.term.trim(), e);
     }
@@ -595,6 +739,45 @@ export function lookupGlossaryWord(
     return null;
   }
 
+  if (language === 'ko') {
+    const norm = normalizeKoreanToken(trimmed);
+    if (!norm || norm.length < 1) return null;
+    if (extraMap.has(norm)) return extraMap.get(norm)!;
+    const direct = KO_CORE_DICT[norm];
+    if (direct) {
+      return {
+        term: norm,
+        language: 'ko',
+        reading: direct.r,
+        meaningId: direct.m,
+        partOfSpeech: direct.pos,
+        rootOrBreakdown: direct.b,
+      };
+    }
+
+    // Strip common Korean particles & verb endings (-은/는/이/가/을/를/에서/한다/했다/...)
+    for (const suf of KO_PARTICLE_SUFFIXES) {
+      if (norm.endsWith(suf) && norm.length > suf.length) {
+        const stem = norm.slice(0, -suf.length);
+        if (extraMap.has(stem)) return extraMap.get(stem)!;
+        const hit = KO_CORE_DICT[stem];
+        if (hit) {
+          return {
+            term: norm,
+            language: 'ko',
+            reading: hit.r,
+            meaningId: hit.m,
+            partOfSpeech: hit.pos,
+            rootOrBreakdown: hit.b
+              ? `${hit.b} (${stem} + -${suf})`
+              : `Akar: ${stem} + akhiran -${suf}`,
+          };
+        }
+      }
+    }
+    return null;
+  }
+
   // Japanese direct lookup
   if (extraMap.has(trimmed)) return extraMap.get(trimmed)!;
   const hit = JA_CORE_DICT[trimmed];
@@ -694,6 +877,8 @@ export function getPreVocabForTopic(topic: SkillTopicUnit): GlossaryEntry[] {
         ? normalizeEnglishToken(entry.term)
         : topic.language === 'ar'
         ? normalizeArabicToken(entry.term)
+        : topic.language === 'ko'
+        ? normalizeKoreanToken(entry.term)
         : entry.term.trim();
     if (!normKey || seen.has(normKey)) return;
     seen.add(normKey);
@@ -809,6 +994,8 @@ export function buildSentenceBreakdown(
         ? 'Perhatikan partikel (は/が/を/に/で) & predikat di akhir kalimat.'
         : language === 'ar'
         ? 'Identifikasi Fi’il + Fa’il atau Mubtada + Khabar pada kalimat ini.'
+        : language === 'ko'
+        ? 'Perhatikan partikel (은/는/이/가/을/를) & predikat/penghubung di akhir kalimat.'
         : 'Identifikasi Subjek utama, Kata Kerja inti, dan kata hubung logika.';
 
     const mappedTranslation =

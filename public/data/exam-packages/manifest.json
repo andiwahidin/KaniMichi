@@ -3943,6 +3943,139 @@
           "count": 10
         }
       ]
+    },
+    {
+      "id": "topik-1-01",
+      "variantId": "topik-1",
+      "language": "ko",
+      "packageNumber": 1,
+      "title": "TOPIK I — Paket 1",
+      "subtitle": "Simulasi Resmi TOPIK I (듣기 & 읽기 · Level 1–2 · Skala 0–200)",
+      "totalQuestions": 24,
+      "totalDurationMin": 60,
+      "officialScaleLabel": "Skala 0–200 (듣기 100 + 읽기 100)",
+      "passingBenchmarkLabel": "Lulus 1급 ≥ 80 · Lulus 2급 ≥ 140",
+      "file": "topik-1-01.json",
+      "sections": [
+        {
+          "id": "topik1-listening",
+          "title": "Seksi 1: 듣기 (Menyimak)",
+          "questionCount": 10,
+          "durationMin": 25,
+          "isListening": true
+        },
+        {
+          "id": "topik1-reading",
+          "title": "Seksi 2: 읽기 (Membaca)",
+          "questionCount": 14,
+          "durationMin": 35,
+          "isListening": false
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "topik1-listening",
+          "sectionTitle": "Seksi 1: 듣기 (Menyimak)",
+          "id": "topik1-l-dialog",
+          "label": "Respons & Dialog Singkat (이어질 말)",
+          "count": 5
+        },
+        {
+          "sectionId": "topik1-listening",
+          "sectionTitle": "Seksi 1: 듣기 (Menyimak)",
+          "id": "topik1-l-detail",
+          "label": "Detail, Lokasi & Tindakan Lanjutan",
+          "count": 5
+        },
+        {
+          "sectionId": "topik1-reading",
+          "sectionTitle": "Seksi 2: 읽기 (Membaca)",
+          "id": "topik1-r-cloze",
+          "label": "Kosakata & Tata Bahasa (빈칸 채우기)",
+          "count": 7
+        },
+        {
+          "sectionId": "topik1-reading",
+          "sectionTitle": "Seksi 2: 읽기 (Membaca)",
+          "id": "topik1-r-detail",
+          "label": "Pengumuman, Urutan & Detail Bacaan",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "topik-2-01",
+      "variantId": "topik-2",
+      "language": "ko",
+      "packageNumber": 1,
+      "title": "TOPIK II — Paket 1",
+      "subtitle": "Simulasi Resmi TOPIK II (듣기 · 쓰기 AI · 읽기 · Level 3–6 · Skala 0–300)",
+      "totalQuestions": 20,
+      "totalDurationMin": 90,
+      "officialScaleLabel": "Skala 0–300 (듣기 100 + 쓰기 100 + 읽기 100)",
+      "passingBenchmarkLabel": "Lulus 3급 ≥ 120 · 4급 GKS ≥ 150 · 6급 ≥ 230",
+      "file": "topik-2-01.json",
+      "sections": [
+        {
+          "id": "topik2-listening",
+          "title": "Seksi 1: 듣기 (Menyimak Menengah–Lanjut)",
+          "questionCount": 8,
+          "durationMin": 25,
+          "isListening": true
+        },
+        {
+          "id": "topik2-writing",
+          "title": "Seksi 2: 쓰기 (Menulis No. 53 & No. 54)",
+          "questionCount": 2,
+          "durationMin": 35,
+          "isListening": false,
+          "sectionKind": "writing"
+        },
+        {
+          "id": "topik2-reading",
+          "title": "Seksi 3: 읽기 (Membaca Menengah–Lanjut)",
+          "questionCount": 10,
+          "durationMin": 30,
+          "isListening": false
+        }
+      ],
+      "subTypes": [
+        {
+          "sectionId": "topik2-listening",
+          "sectionTitle": "Seksi 1: 듣기 (Menyimak Menengah–Lanjut)",
+          "id": "topik2-l-main",
+          "label": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "count": 8
+        },
+        {
+          "sectionId": "topik2-writing",
+          "sectionTitle": "Seksi 2: 쓰기 (Menulis No. 53 & No. 54)",
+          "id": "topik2-w-53",
+          "label": "쓰기 No. 53 · Analisis Grafik (30 Poin)",
+          "count": 1
+        },
+        {
+          "sectionId": "topik2-writing",
+          "sectionTitle": "Seksi 2: 쓰기 (Menulis No. 53 & No. 54)",
+          "id": "topik2-w-54",
+          "label": "쓰기 No. 54 · Esai Argumentatif (50 Poin)",
+          "count": 1
+        },
+        {
+          "sectionId": "topik2-reading",
+          "sectionTitle": "Seksi 3: 읽기 (Membaca Menengah–Lanjut)",
+          "id": "topik2-r-grammar",
+          "label": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "count": 4
+        },
+        {
+          "sectionId": "topik2-reading",
+          "sectionTitle": "Seksi 3: 읽기 (Membaca Menengah–Lanjut)",
+          "id": "topik2-r-main",
+          "label": "Gagasan Utama, Detail & Inferensi Teks",
+          "count": 6
+        }
+      ]
     }
   ]
 }

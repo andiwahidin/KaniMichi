@@ -10,13 +10,13 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getLangReadingLoader } from '../data/langPackLoader';
-import type { LangReadingPassage } from '../types/language';
+import type { LangReadingPassage, NonJaLanguageId } from '../types/language';
 import { formatArabicDisplay } from '../utils/arabic';
 import { speakText, stopSpeech } from '../utils/audio';
 import { AiExplainButton } from './AiExplainButton';
 
 interface LanguageReadingHubProps {
-  lang: 'en' | 'ar';
+  lang: NonJaLanguageId;
 }
 
 export const LanguageReadingHub: React.FC<LanguageReadingHubProps> = ({ lang }) => {
@@ -34,14 +34,19 @@ export const LanguageReadingHub: React.FC<LanguageReadingHubProps> = ({ lang }) 
   const [elapsedSec, setElapsedSec] = useState(0);
 
   const isAr = lang === 'ar';
+  const isKo = lang === 'ko';
   const showHarakat = state.settings.arabicShowHarakat !== false;
   const enAccent = state.settings.englishAccent ?? 'en-US';
-  const ttsLocale = isAr ? 'ar-SA' : enAccent;
+  const ttsLocale = isAr ? 'ar-SA' : isKo ? 'ko-KR' : enAccent;
   const accentBtnClass = isAr
     ? 'bg-[#059669] hover:bg-[#047857] text-white'
+    : isKo
+    ? 'bg-[#4F46E5] hover:bg-[#4338CA] text-white'
     : 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white';
   const accentTextClass = isAr
     ? 'text-[#059669] dark:text-emerald-400'
+    : isKo
+    ? 'text-[#4F46E5] dark:text-indigo-400'
     : 'text-[#2563EB] dark:text-blue-400';
 
   useEffect(() => {
@@ -135,7 +140,13 @@ export const LanguageReadingHub: React.FC<LanguageReadingHubProps> = ({ lang }) 
     return (
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white dark:bg-[#161A22] border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center text-sm text-slate-500">
-          Memuat paket {isAr ? 'Qira’ah Fusha (TOAFL)' : 'Academic & Business Reading'}...
+          Memuat paket{' '}
+          {isAr
+            ? 'Qira’ah Fusha (TOAFL)'
+            : isKo
+            ? 'Bacaan TOPIK (읽기)'
+            : 'Academic & Business Reading'}
+          ...
         </div>
       </main>
     );
@@ -356,6 +367,8 @@ export const LanguageReadingHub: React.FC<LanguageReadingHubProps> = ({ lang }) 
                       if (!submitted && isSelected) {
                         style = isAr
                           ? 'border-[#059669] bg-emerald-50 dark:bg-emerald-950/30 text-slate-900 dark:text-white'
+                          : isKo
+                          ? 'border-[#4F46E5] bg-indigo-50 dark:bg-indigo-950/30 text-slate-900 dark:text-white'
                           : 'border-[#2563EB] bg-blue-50 dark:bg-blue-950/30 text-slate-900 dark:text-white';
                       } else if (submitted) {
                         if (isRight) {
@@ -449,14 +462,21 @@ export const LanguageReadingHub: React.FC<LanguageReadingHubProps> = ({ lang }) 
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Kembali ke Beranda {isAr ? 'Bahasa Arab' : 'Bahasa Inggris'}
+            Kembali ke Beranda{' '}
+            {isAr ? 'Bahasa Arab' : isKo ? 'Bahasa Korea' : 'Bahasa Inggris'}
           </button>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            {isAr ? 'Fahm al-Maqru’ — Qira’ah Fusha (TOAFL)' : 'Academic & Workplace Reading Hub'}
+            {isAr
+              ? 'Fahm al-Maqru’ — Qira’ah Fusha (TOAFL)'
+              : isKo
+              ? 'Membaca TOPIK I & II (읽기)'
+              : 'Academic & Workplace Reading Hub'}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
             {isAr
               ? 'Naskah bacaan Arab Fusha dengan tata letak RTL presisi dan toggle Harakat Penuh / Teks Gundul instan.'
+              : isKo
+              ? 'Naskah pengumuman, percakapan, berita, dan esai akademik TOPIK lengkap dengan audio ko-KR dan glosarium.'
               : 'Naskah TOEFL Academic, IELTS (termasuk True/False/Not Given), dan dokumen bisnis TOEIC Part 7.'}
           </p>
         </div>

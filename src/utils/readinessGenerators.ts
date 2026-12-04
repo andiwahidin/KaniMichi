@@ -256,6 +256,8 @@ export function buildContextualClozeItems(params: {
   enGrammar: LangGrammarItem[];
   arVocab: LangVocabItem[];
   arGrammar: LangGrammarItem[];
+  koVocab?: LangVocabItem[];
+  koGrammar?: LangGrammarItem[];
   packages: FullExamPackage[];
   englishAccent?: EnglishAccent;
   count?: number;
@@ -268,6 +270,8 @@ export function buildContextualClozeItems(params: {
     enGrammar,
     arVocab,
     arGrammar,
+    koVocab = [],
+    koGrammar = [],
     packages,
     englishAccent = 'en-US',
     count = 10,
@@ -526,6 +530,84 @@ export function buildContextualClozeItems(params: {
         aiDeepDivePrompt: `Saya baru berlatih Qawaid Bahasa Arab (TOAFL) tentang "${g.title}": "${g.quiz.sentence}" dengan jawaban "${correctChoice}". Jelaskan kaidah nahwu/sharf yang berlaku di kalimat ini.`,
       });
     }
+  } else if (language === 'ko') {
+    const trackKey = variantId;
+    const prioritizedKoVocab = [
+      ...shuffleArray(koVocab.filter((v) => v.tracks.includes(trackKey))),
+      ...shuffleArray(koVocab.filter((v) => !v.tracks.includes(trackKey))),
+    ];
+
+    for (const item of prioritizedKoVocab) {
+      if (built.length >= Math.ceil(count * 0.7)) break;
+      const sentence = item.exampleSentence?.trim();
+      const term = item.term?.trim();
+      if (!sentence || !term) continue;
+
+      const stem = term.endsWith('다') && term.length > 2 ? term.slice(0, -1) : term;
+      if (!sentence.includes(stem)) continue;
+
+      const promptWithBlank = sentence.includes(term)
+        ? sentence.replace(term, '(        )')
+        : sentence.replace(stem, '(        )');
+
+      const samePos = koVocab.filter(
+        (cand) => cand.id !== item.id && cand.term !== term && cand.partOfSpeech === item.partOfSpeech
+      );
+      const fallback = koVocab.filter((cand) => cand.id !== item.id && cand.term !== term);
+      const distractors = shuffleArray(samePos.length >= 3 ? samePos : fallback)
+        .map((d) => d.term)
+        .filter((v, idx, arr) => arr.indexOf(v) === idx)
+        .slice(0, 3);
+
+      if (distractors.length < 3) continue;
+      const rawChoices = shuffleArray([term, ...distractors]);
+      const correctIndex = rawChoices.indexOf(term);
+
+      built.push({
+        id: `cloze-ko-${item.id}`,
+        language: 'ko',
+        sourceLabel: `어휘 TOPIK · ${item.category}`,
+        targetTerm: term,
+        readingOrPhonetic: item.phonetic,
+        partOfSpeechLabel: item.partOfSpeech,
+        promptWithBlank,
+        fullSentence: sentence,
+        translationId: item.exampleTranslationId || item.meaningId,
+        contextHint: `${item.partOfSpeech}${item.root ? ` · ${item.root}` : ''} · Makna: "${item.meaningId}"`,
+        choices: rawChoices,
+        correctIndex,
+        audioText: sentence,
+        audioLang: 'ko-KR',
+        explanationId: `"${term}" (${item.phonetic} — ${item.meaningId}) tepat melengkapi konteks kalimat bahasa Korea tersebut.`,
+        aiDeepDivePrompt: `Saya baru berlatih Lengkapi Kalimat Bahasa Korea (${variantId.toUpperCase()}): "${promptWithBlank}" dengan jawaban "${term}" (${item.meaningId}). Jelaskan kolokasi, partikel pasangannya, dan mengapa pilihan pengecoh (${distractors.join(', ')}) kurang cocok.`,
+      });
+    }
+
+    const koGrammarPool = shuffleArray(
+      koGrammar.filter((g) => g.quiz && g.quiz.choices.length >= 4 && g.quiz.sentence)
+    );
+    for (const g of koGrammarPool) {
+      if (built.length >= count) break;
+      const correctChoice = g.quiz.choices[g.quiz.correctIndex] ?? '';
+      const filled = g.quiz.sentence.replace(/_{2,}|\(\s*\)/g, correctChoice);
+      built.push({
+        id: `cloze-kog-${g.id}`,
+        language: 'ko',
+        sourceLabel: `문법 TOPIK · ${g.title}`,
+        targetTerm: correctChoice,
+        partOfSpeechLabel: g.category,
+        promptWithBlank: g.quiz.sentence,
+        fullSentence: filled,
+        translationId: g.examples?.[0]?.translationId || g.explanationId,
+        contextHint: `Pola: ${g.formula} · Tips: ${g.keyTip}`,
+        choices: g.quiz.choices,
+        correctIndex: g.quiz.correctIndex,
+        audioText: filled,
+        audioLang: 'ko-KR',
+        explanationId: g.quiz.explanationId || g.explanationId,
+        aiDeepDivePrompt: `Saya baru berlatih 문법 TOPIK tentang "${g.title}": "${g.quiz.sentence}" dengan jawaban "${correctChoice}". Jelaskan aturan konjugasi dan pemakaiannya dalam kalimat TOPIK.`,
+      });
+    }
   }
 
   // Fallback supplement from official exam packages' cloze/grammar items if pool < count
@@ -551,7 +633,14 @@ export function buildContextualClozeItems(params: {
               choices: q.choices,
               correctIndex: q.answerIndex,
               audioText: q.prompt.replace(/_{2,}/g, correctChoice),
-              audioLang: language === 'ja' ? 'ja-JP' : language === 'ar' ? 'ar-SA' : englishAccent,
+              audioLang:
+                language === 'ja'
+                  ? 'ja-JP'
+                  : language === 'ar'
+                  ? 'ar-SA'
+                  : language === 'ko'
+                  ? 'ko-KR'
+                  : englishAccent,
               explanationId: q.explanationId,
               aiDeepDivePrompt: `Saya berlatih soal konteks ujian: "${q.prompt}" dengan jawaban "${correctChoice}". Tolong jelaskan kenapa jawaban ini benar dan apa jebakan pada pilihan lainnya.`,
             });

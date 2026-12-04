@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Loader2, Sparkles } from 'lucide-react';
 import { explainWithAi, type AiExplanationResult } from '../lib/aiTutor';
+import type { SupportedLanguageId } from '../types/language';
 
 interface AiExplainButtonProps {
-  language: 'ja' | 'en' | 'ar';
+  language: SupportedLanguageId;
   contextType?: string;
   examContext?: string;
   content: string;
