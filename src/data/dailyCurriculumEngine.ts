@@ -2,6 +2,7 @@ import type { ActiveView, UserState } from '../types/curriculum';
 import type {
   DailyDayGateResult,
   DailyDayGateStatus,
+  DailyPaceMode,
   DailyPlanUserProgress,
   DailyStudyDay,
   DailyStudyPhaseSummary,
@@ -15,21 +16,94 @@ import type {
 } from '../types/examGuide';
 import type { ExamVariantId } from '../types/examPackage';
 import type { SupportedLanguageId } from '../types/language';
+import type { SkillTopicDomain, SkillTopicUnit } from '../types/skillTopic';
 import { getTodayDateStr } from '../utils/srs';
 import { getExamGuideBlueprint } from './examGuides';
+import { getScriptBootcampUnitById, getScriptBootcampUnits } from './scriptBootcamps';
+import { getSkillTopicById, getTopicsForVariantAndSkill } from './skillTopics';
 
+/**
+ * Realistic Zero-to-Exam Standard Total Days at ~60 minutes/day (Standar).
+ * Scaled automatically for Santai (×1.5, ~40 mnt/hr) and Intensif (×0.65, ~95 mnt/hr).
+ */
 export const DAILY_PROGRAM_DAYS_MAP: Record<ExamVariantId, number> = {
-  'jlpt-n5': 30,
-  'jlpt-n4': 45,
-  'jlpt-n3': 60,
-  'jlpt-n2': 60,
-  'jlpt-n1': 60,
-  'toefl-itp': 30,
-  'toefl-ibt': 30,
-  ielts: 45,
-  toeic: 30,
-  toafl: 30,
+  'jlpt-n5': 120, // 4 Bulan (dari 0: Hiragana/Katakana + ~100 Kanji + ~800 Kosakata)
+  'jlpt-n4': 210, // 7 Bulan (~300 Kanji + ~1.500 Kosakata)
+  'jlpt-n3': 360, // 12 Bulan / 1 Tahun (~650 Kanji + ~3.700 Kosakata)
+  'jlpt-n2': 540, // 18 Bulan / 1,5 Tahun (~1.000 Kanji + ~6.000 Kosakata)
+  'jlpt-n1': 720, // 24 Bulan / 2 Tahun (~2.136 Kanji + ~10.000 Kosakata)
+  toeic: 150, // 5 Bulan (Fonetik + ~2.500 Kosakata Bisnis + Speed Reading/Listening)
+  'toefl-itp': 180, // 6 Bulan (Fonetik + Structure + ~3.000 Academic Vocab + Reading)
+  'toefl-ibt': 240, // 8 Bulan (4 Skills + Integrated Speaking/Writing + ~4.000 Vocab)
+  ielts: 270, // 9 Bulan (4 Skills + Essay/Graph/Interview + ~4.500 Academic Vocab)
+  toafl: 240, // 8 Bulan (Hijaiyah + Harakat + Gundul Bridge + Nahwu-Sharaf + ~3.000 Mufradat)
 };
+
+export const PACE_CONFIG: Record<
+  DailyPaceMode,
+  {
+    label: string;
+    shortLabel: string;
+    targetMinutesPerDay: number;
+    dayMultiplier: number;
+    minuteMultiplier: number;
+    description: string;
+  }
+> = {
+  relaxed: {
+    label: 'Santai (~40 mnt/hari)',
+    shortLabel: 'Santai',
+    targetMinutesPerDay: 40,
+    dayMultiplier: 1.5,
+    minuteMultiplier: 0.72,
+    description: 'Ritme ringan untuk pelajar/pekerja sibuk dengan durasi total 1,5× lebih panjang.',
+  },
+  normal: {
+    label: 'Standar (~60 mnt/hari)',
+    shortLabel: 'Standar',
+    targetMinutesPerDay: 60,
+    dayMultiplier: 1.0,
+    minuteMultiplier: 1.0,
+    description: 'Patokan realistis seimbang: review SRS, aksara/kosakata, materi, dan latihan terpadu.',
+  },
+  intensive: {
+    label: 'Intensif (~95 mnt/hari)',
+    shortLabel: 'Intensif',
+    targetMinutesPerDay: 95,
+    dayMultiplier: 0.65,
+    minuteMultiplier: 1.45,
+    description: 'Percepatan terfokus bagi peserta dengan tenggat ujian lebih dekat (~35% lebih cepat).',
+  },
+};
+
+interface ExamTargetMetrics {
+  kanjiGoal?: number;
+  vocabGoal: number;
+  vocabUnitLabel: string;
+  grammarGoal: number;
+  phase0BaseDays: number;
+}
+
+const EXAM_TARGET_METRICS: Record<ExamVariantId, ExamTargetMetrics> = {
+  'jlpt-n5': { kanjiGoal: 100, vocabGoal: 800, vocabUnitLabel: 'Kosakata', grammarGoal: 80, phase0BaseDays: 14 },
+  'jlpt-n4': { kanjiGoal: 300, vocabGoal: 1500, vocabUnitLabel: 'Kosakata', grammarGoal: 150, phase0BaseDays: 14 },
+  'jlpt-n3': { kanjiGoal: 650, vocabGoal: 3700, vocabUnitLabel: 'Kosakata', grammarGoal: 240, phase0BaseDays: 14 },
+  'jlpt-n2': { kanjiGoal: 1000, vocabGoal: 6000, vocabUnitLabel: 'Kosakata', grammarGoal: 360, phase0BaseDays: 14 },
+  'jlpt-n1': { kanjiGoal: 2136, vocabGoal: 10000, vocabUnitLabel: 'Kosakata', grammarGoal: 500, phase0BaseDays: 14 },
+  toeic: { vocabGoal: 2500, vocabUnitLabel: 'Kosakata Bisnis', grammarGoal: 90, phase0BaseDays: 12 },
+  'toefl-itp': { vocabGoal: 3000, vocabUnitLabel: 'Kosakata Akademik', grammarGoal: 120, phase0BaseDays: 12 },
+  'toefl-ibt': { vocabGoal: 4000, vocabUnitLabel: 'Kosakata Akademik', grammarGoal: 140, phase0BaseDays: 14 },
+  ielts: { vocabGoal: 4500, vocabUnitLabel: 'Kosakata Akademik', grammarGoal: 150, phase0BaseDays: 14 },
+  toafl: { vocabGoal: 3000, vocabUnitLabel: 'Mufradat Fusha', grammarGoal: 160, phase0BaseDays: 21 },
+};
+
+export function formatTotalMonthsLabel(totalDays: number): string {
+  const months = Math.max(1, Math.round(totalDays / 30));
+  if (months < 12) return `${months} Bulan`;
+  const years = months / 12;
+  const yearStr = Number.isInteger(years) ? `${years}` : years.toFixed(1).replace('.', ',');
+  return `${months} Bulan (${yearStr} Tahun)`;
+}
 
 export function getVariantsForLanguage(language: SupportedLanguageId): ExamVariantId[] {
   if (language === 'ja') return ['jlpt-n5', 'jlpt-n4', 'jlpt-n3', 'jlpt-n2', 'jlpt-n1'];
@@ -64,38 +138,191 @@ export function getDefaultVariantForLanguage(
   return 'toafl';
 }
 
-function buildPhases(totalDays: number): DailyStudyPhaseSummary[] {
-  const p1End = Math.max(6, Math.round(totalDays * 0.25));
-  const p2End = Math.max(p1End + 6, Math.round(totalDays * 0.55));
-  const p3End = Math.max(p2End + 6, Math.round(totalDays * 0.82));
+function scaleMinutes(baseMin: number, paceMode: DailyPaceMode): number {
+  const mult = PACE_CONFIG[paceMode].minuteMultiplier;
+  return Math.max(5, Math.round(baseMin * mult));
+}
+
+function buildPhases(
+  guide: ExamGuideBlueprint,
+  totalDays: number,
+  paceMode: DailyPaceMode
+): DailyStudyPhaseSummary[] {
+  const metrics = EXAM_TARGET_METRICS[guide.variantId];
+  const paceMult = PACE_CONFIG[paceMode].dayMultiplier;
+  const p0End = Math.min(
+    Math.max(7, Math.round(metrics.phase0BaseDays * paceMult)),
+    Math.max(7, Math.floor(totalDays * 0.16))
+  );
+  const remaining = totalDays - p0End;
+  const p1End = p0End + Math.max(14, Math.round(remaining * 0.32));
+  const p2End = p1End + Math.max(14, Math.round(remaining * 0.34));
+  const p3End = Math.min(totalDays - 7, p2End + Math.max(10, Math.round(remaining * 0.22)));
+
+  if (guide.language === 'ja') {
+    return [
+      {
+        phase: 0,
+        title: 'Fase 0 · Aksara Dasar (Hiragana & Katakana)',
+        dayStart: 1,
+        dayEnd: p0End,
+        focus:
+          'Kuasai 46 Hiragana, 46 Katakana, dakuten, sokuon, dan bunyi gabung yōon hingga siap lepas romaji.',
+        milestoneBadge: 'Target: 100% Kana Tanpa Romaji',
+        canSkipToNextPhase: true,
+      },
+      {
+        phase: 1,
+        title: 'Fase 1 · Radikal, Kanji & Kosakata Inti + SRS',
+        dayStart: p0End + 1,
+        dayEnd: p1End,
+        focus: `Bangun fondasi ${metrics.kanjiGoal ?? 100} Kanji & ${metrics.vocabGoal.toLocaleString('id-ID')} kosakata inti bertahap bersama review SRS harian.`,
+        milestoneBadge: `Target: ${metrics.kanjiGoal ?? 100} Kanji · ${metrics.vocabGoal.toLocaleString('id-ID')} Kosakata`,
+        canSkipToNextPhase: true,
+      },
+      {
+        phase: 2,
+        title: 'Fase 2 · Bunpō, Dokkai & Chōkai Terpadu',
+        dayStart: p1End + 1,
+        dayEnd: p2End,
+        focus:
+          'Pahami arti utuh bacaan & percakapan via Pra-Kosakata, Glosarium Klik-Kata, dan Bedah Kalimat per tipe soal.',
+        milestoneBadge: 'Target: Paham Arti Utuh Bacaan & Audio',
+        canSkipToNextPhase: true,
+      },
+      {
+        phase: 3,
+        title: 'Fase 3 · Drilling Kecepatan & Penguatan Kelemahan',
+        dayStart: p2End + 1,
+        dayEnd: p3End,
+        focus:
+          'Kalibrasi pacing detik/soal resmi JLPT, kuasai jebakan distraktor, dan perbaiki titik lemah terukur.',
+        milestoneBadge: 'Target: Akurasi Drilling ≥ 80%',
+        canSkipToNextPhase: false,
+      },
+      {
+        phase: 4,
+        title: 'Fase 4 · Simulasi Penuh & Gladi Bersih',
+        dayStart: p3End + 1,
+        dayEnd: totalDays,
+        focus:
+          'Simulasi paket ujian utuh berbatas waktu nyata, audit skor tiap seksi, dan persiapan Hari-H.',
+        milestoneBadge: 'Target: Lulus Margin Aman JLPT',
+        canSkipToNextPhase: false,
+      },
+    ];
+  }
+
+  if (guide.language === 'ar') {
+    return [
+      {
+        phase: 0,
+        title: 'Fase 0 · Huruf Hijaiyah, Harakat & Jembatan Gundul',
+        dayStart: 1,
+        dayEnd: p0End,
+        focus:
+          'Kuasai 28 huruf Hijaiyah (4 bentuk sambung), harakat, mad, Al-Syamsiyah/Qamariyah, hingga dasar membaca teks gundul.',
+        milestoneBadge: 'Target: Lancar Baca Fusha & Dasar Gundul',
+        canSkipToNextPhase: true,
+      },
+      {
+        phase: 1,
+        title: 'Fase 1 · Mufradat Inti & Qawaid Nahwu-Sharaf',
+        dayStart: p0End + 1,
+        dayEnd: p1End,
+        focus: `Bangun ${metrics.vocabGoal.toLocaleString('id-ID')} mufradat Fusha akademik, akar 3 huruf, dan pola tarkib Nahwu-Sharaf + SRS harian.`,
+        milestoneBadge: `Target: ${metrics.vocabGoal.toLocaleString('id-ID')} Mufradat · Nahwu-Sharaf`,
+        canSkipToNextPhase: true,
+      },
+      {
+        phase: 2,
+        title: 'Fase 2 · Fahmul Maqru’ & Fahmul Masmu’ Bertahap',
+        dayStart: p1End + 1,
+        dayEnd: p2End,
+        focus:
+          'Pahami wacana akademik & audio Fusha secara utuh (Pra-Kosakata, klik-kata gundul/berharakat, dan bedah kalimat).',
+        milestoneBadge: 'Target: Paham Qira’ah & Istima’ Gundul',
+        canSkipToNextPhase: true,
+      },
+      {
+        phase: 3,
+        title: 'Fase 3 · Drilling Tarakib, Pacing & Anti-Jebakan',
+        dayStart: p2End + 1,
+        dayEnd: p3End,
+        focus:
+          'Latih kecepatan menjawab soal Tarakib, Qira’ah, dan Istima’ tanpa harakat di bawah tekanan waktu TOAFL.',
+        milestoneBadge: 'Target: Akurasi Drilling ≥ 80%',
+        canSkipToNextPhase: false,
+      },
+      {
+        phase: 4,
+        title: 'Fase 4 · Simulasi Utuh TOAFL & Gladi Bersih',
+        dayStart: p3End + 1,
+        dayEnd: totalDays,
+        focus:
+          'Simulasi paket TOAFL penuh berdurasi nyata, analisis seksi terlemah, dan ceklis kesiapan akhir.',
+        milestoneBadge: 'Target: Skor Aman TOAFL ≥ 500',
+        canSkipToNextPhase: false,
+      },
+    ];
+  }
+
+  // English variants (TOEIC, TOEFL ITP, TOEFL iBT, IELTS)
+  const hasProd = guide.sections.some(
+    (s) => s.skillCategories.includes('writing') || s.skillCategories.includes('speaking')
+  );
   return [
     {
-      phase: 1,
-      title: 'Fase 1 · Orientasi & Fondasi',
+      phase: 0,
+      title: 'Fase 0 · Fonetik, Sintaksis Inti & Logika Kalimat',
       dayStart: 1,
+      dayEnd: p0End,
+      focus:
+        'Latih telinga pada minimal pairs, kuasai pola S-V-O & tenses inti, kata hubung logis, serta strategi parafrase.',
+      milestoneBadge: 'Target: Fondasi Fonetik & Kalimat Inti',
+      canSkipToNextPhase: true,
+    },
+    {
+      phase: 1,
+      title: 'Fase 1 · Kosakata Inti & Struktur Grammar + SRS',
+      dayStart: p0End + 1,
       dayEnd: p1End,
-      focus: 'Pahami struktur ujian, aturan skor, kosakata inti, dan tata bahasa dasar.',
+      focus: `Kuasai ${metrics.vocabGoal.toLocaleString('id-ID')} ${metrics.vocabUnitLabel.toLowerCase()} dan pola struktur ujian melalui siklus review SRS harian.`,
+      milestoneBadge: `Target: ${metrics.vocabGoal.toLocaleString('id-ID')} ${metrics.vocabUnitLabel}`,
+      canSkipToNextPhase: true,
     },
     {
       phase: 2,
-      title: 'Fase 2 · Penguasaan Tipe Soal & Reseptif',
+      title: 'Fase 2 · Reading & Listening Terpadu (Paham Makna Utuh)',
       dayStart: p1End + 1,
       dayEnd: p2End,
-      focus: 'Bedah seluruh pola soal resmi, teknik reading cepat, dan listening anti-distraktor.',
+      focus:
+        'Bedah seluruh tipe soal Reading & Listening dengan Pra-Kosakata, Glosarium Klik-Kata, dan Bedah Arti Per Kalimat.',
+      milestoneBadge: 'Target: Paham Penuh Wacana & Audio',
+      canSkipToNextPhase: true,
     },
     {
       phase: 3,
-      title: 'Fase 3 · Produksi, Pacing & Drilling Kelemahan',
+      title: hasProd
+        ? 'Fase 3 · Produksi Writing & Speaking + Pacing'
+        : 'Fase 3 · Drilling Kecepatan & Eliminasi Jebakan',
       dayStart: p2End + 1,
       dayEnd: p3End,
-      focus: 'Kalibrasi kecepatan detik/soal, latihan produksi, dan menutup kelemahan terukur.',
+      focus: hasProd
+        ? 'Praktik menulis esai & berbicara sesuai rubrik resmi sambil memperketat kecepatan Reading/Listening.'
+        : 'Kalibrasi kecepatan detik/soal resmi dan tutup titik lemah per tipe soal lewat drilling intensif.',
+      milestoneBadge: hasProd ? 'Target: Rubrik Writing/Speaking Solid' : 'Target: Akurasi Drilling ≥ 80%',
+      canSkipToNextPhase: false,
     },
     {
       phase: 4,
-      title: 'Fase 4 · Simulasi Penuh & Gladi Bersih',
+      title: 'Fase 4 · Simulasi Paket Penuh & Gladi Bersih',
       dayStart: p3End + 1,
       dayEnd: totalDays,
-      focus: 'Simulasi paket ujian utuh dengan timer nyata, audit skor, dan persiapan Hari-H.',
+      focus:
+        'Kerjakan paket ujian utuh dalam satu duduk berdurasi nyata, audit skor akhir, dan siapkan logistik Hari-H.',
+      milestoneBadge: `Target: Siap Ujian ${guide.title}`,
+      canSkipToNextPhase: false,
     },
   ];
 }
@@ -108,6 +335,35 @@ function getPhaseForDay(
     phases.find((p) => dayNumber >= p.dayStart && dayNumber <= p.dayEnd) ??
     phases[phases.length - 1]
   );
+}
+
+function buildMilestoneNote(
+  guide: ExamGuideBlueprint,
+  dayNumber: number,
+  totalDays: number,
+  phase: DailyStudyPhaseSummary
+): string {
+  const metrics = EXAM_TARGET_METRICS[guide.variantId];
+  if (phase.phase === 0) {
+    const units = getScriptBootcampUnits(guide.language);
+    const span = Math.max(1, phase.dayEnd - phase.dayStart + 1);
+    const unitNum = Math.min(units.length, Math.max(1, Math.ceil(((dayNumber - phase.dayStart + 1) / span) * units.length)));
+    const label =
+      guide.language === 'ja'
+        ? 'Aksara Kana'
+        : guide.language === 'ar'
+        ? 'Hijaiyah & Harakat'
+        : 'Fonetik & Sintaksis';
+    return `${label} · Unit ${unitNum}/${units.length}`;
+  }
+
+  const ratio = Math.min(1, dayNumber / Math.max(1, totalDays - 2));
+  const vocabSoFar = Math.max(15, Math.round((metrics.vocabGoal * ratio) / 10) * 10);
+  if (metrics.kanjiGoal) {
+    const kanjiSoFar = Math.max(5, Math.round((metrics.kanjiGoal * ratio) / 5) * 5);
+    return `Target Kumulatif: ~${kanjiSoFar.toLocaleString('id-ID')} Kanji · ~${vocabSoFar.toLocaleString('id-ID')} Kosakata`;
+  }
+  return `Target Kumulatif: ~${vocabSoFar.toLocaleString('id-ID')} ${metrics.vocabUnitLabel} · Review SRS Aktif`;
 }
 
 function pickSectionBySkill(
@@ -191,20 +447,32 @@ function getProductionView(guide: ExamGuideBlueprint): {
   };
 }
 
+function pickSkillTopicForDay(
+  language: SupportedLanguageId,
+  variantId: ExamVariantId,
+  skill: SkillTopicDomain,
+  seed: number
+): SkillTopicUnit | undefined {
+  const list = getTopicsForVariantAndSkill(language, variantId, skill);
+  if (list.length === 0) return undefined;
+  return list[Math.abs(seed) % list.length];
+}
+
 function createDayOne(
   guide: ExamGuideBlueprint,
-  phase: DailyStudyPhaseSummary
+  phase: DailyStudyPhaseSummary,
+  paceMode: DailyPaceMode
 ): DailyStudyDay {
-  const firstSec = guide.sections[0];
-  const vocabMod = getVocabView(guide.language);
+  const bootcampUnits = getScriptBootcampUnits(guide.language);
+  const firstUnit = bootcampUnits[0];
 
   const studyTasks: DailyStudyTask[] = [
     {
       id: `${guide.variantId}-d1-s1`,
       group: 'study',
-      title: `Pahami Struktur Resmi ${guide.title}`,
-      detail: `Pelajari jumlah soal (${guide.totalQuestionsLabel}), durasi (${guide.totalDurationMinutes} menit), urutan seksi, dan aturan ruang ujian.`,
-      estimatedMinutes: 12,
+      title: `Pahami Peta Resmi ${guide.title} & Aturan Skor`,
+      detail: `Kenali jumlah soal (${guide.totalQuestionsLabel}), durasi (${guide.totalDurationMinutes} menit), serta ambang lulus (${guide.scoring.passingRuleSummary}).`,
+      estimatedMinutes: scaleMinutes(14, paceMode),
       skillTag: 'blueprint',
       actionLabel: 'Buka Struktur Ujian',
       actionTarget: { kind: 'guide', subTab: 'overview' },
@@ -216,40 +484,58 @@ function createDayOne(
     {
       id: `${guide.variantId}-d1-s2`,
       group: 'study',
-      title: `Pelajari Sistem Penskoran & Syarat Lulus`,
-      detail: `Pahami skala ${guide.scoring.scaleLabel} dan simulasikan target skor minimal (${guide.scoring.passingRuleSummary}).`,
-      estimatedMinutes: 10,
-      skillTag: 'strategy',
-      actionLabel: 'Buka Kalkulator Skor',
-      actionTarget: { kind: 'guide', subTab: 'scoring-quiz' },
+      title: firstUnit
+        ? `Bootcamp Fondasi (${firstUnit.code}): ${firstUnit.title}`
+        : `Pelajari Sistem Penskoran ${guide.title}`,
+      detail: firstUnit
+        ? `Pelajari seluruh kartu huruf/konsep beserta pengucapan audio pada ${firstUnit.title} sebagai pijakan belajar dari nol.`
+        : `Pahami skala ${guide.scoring.scaleLabel} dan target skor minimal.`,
+      estimatedMinutes: scaleMinutes(firstUnit?.estimatedMinutes ?? 18, paceMode),
+      skillTag: 'script',
+      actionLabel: firstUnit ? 'Buka Bootcamp Aksara' : 'Buka Kalkulator Skor',
+      actionTarget: firstUnit
+        ? { kind: 'script-bootcamp', language: guide.language, unitId: firstUnit.id }
+        : { kind: 'guide', subTab: 'scoring-quiz' },
       requirement: {
         kind: 'study-visit',
-        label: 'Buka Kalkulator Skor lalu tandai selesai',
-      },
-    },
-    {
-      id: `${guide.variantId}-d1-s3`,
-      group: 'study',
-      title: `Fondasi Awal: ${vocabMod.label}`,
-      detail: `Mulai hafalkan 10–15 kosakata/item inti pertama dari ${firstSec.officialName} agar otak mulai akrab dengan domain ujian.`,
-      estimatedMinutes: 15,
-      skillTag: 'vocab',
-      actionLabel: 'Mulai Modul Kosakata',
-      actionTarget: { kind: 'view', view: vocabMod.view },
-      requirement: {
-        kind: 'study-visit',
-        label: 'Pelajari modul kosakata lalu tandai selesai',
+        label: firstUnit
+          ? `Pelajari kartu materi ${firstUnit.code} lalu tandai selesai`
+          : 'Buka Kalkulator Skor lalu tandai selesai',
       },
     },
   ];
 
   const practiceTasks: DailyStudyTask[] = [
+    ...(firstUnit
+      ? [
+          {
+            id: `${guide.variantId}-d1-p1`,
+            group: 'practice' as const,
+            title: `Kuis Penguasaan ${firstUnit.code} (Wajib Lulus ≥ ${firstUnit.passMinPct}%)`,
+            detail: `Uji pengenalan aksara/fondasi unit pembuka agar siap membaca kosakata di hari-hari berikutnya.`,
+            estimatedMinutes: scaleMinutes(14, paceMode),
+            skillTag: 'script' as DailyTaskSkillTag,
+            actionLabel: 'Kerjakan Kuis Bootcamp',
+            actionTarget: {
+              kind: 'script-bootcamp' as const,
+              language: guide.language,
+              unitId: firstUnit.id,
+            },
+            requirement: {
+              kind: 'script-bootcamp' as const,
+              scriptUnitId: firstUnit.id,
+              minScorePct: firstUnit.passMinPct,
+              label: `Wajib lulus Kuis ${firstUnit.code} minimal ${firstUnit.passMinPct}%`,
+            },
+          },
+        ]
+      : []),
     {
-      id: `${guide.variantId}-d1-p1`,
+      id: `${guide.variantId}-d1-p2`,
       group: 'practice',
-      title: `Kuis Strategi Awal (Wajib Lulus ≥ 80%)`,
-      detail: `Kerjakan 5 soal kuis skenario strategi ${guide.title}. Anda harus mencapai skor minimal 80% agar Hari ke-1 lulus.`,
-      estimatedMinutes: 8,
+      title: `Kuis Strategi Awal ${guide.title} (Wajib Lulus ≥ 80%)`,
+      detail: `Kerjakan 5 soal kuis skenario strategi ujian untuk memastikan arah belajar jangka panjang Anda sudah tepat.`,
+      estimatedMinutes: scaleMinutes(10, paceMode),
       skillTag: 'strategy',
       actionLabel: 'Kerjakan Kuis Strategi',
       actionTarget: { kind: 'guide', subTab: 'scoring-quiz' },
@@ -257,25 +543,6 @@ function createDayOne(
         kind: 'strategy-quiz',
         minScorePct: 80,
         label: 'Wajib lulus Kuis Strategi minimal 80%',
-      },
-    },
-    {
-      id: `${guide.variantId}-d1-p2`,
-      group: 'practice',
-      title: `Drilling Diagnostik (${firstSec.officialName} · Min. 75%)`,
-      detail: `Selesaikan minimal 1 sesi Drilling di Pusat Ujian dengan akurasi minimal 75% untuk menguasai dasar seksi pembuka.`,
-      estimatedMinutes: 10,
-      skillTag: firstSec.skillCategories[0] ?? 'vocab',
-      actionLabel: 'Mulai Drilling Awal',
-      actionTarget: {
-        kind: 'exam-tab',
-        tab: 'drilling',
-        sectionId: firstSec.questionTypes[0]?.drillSectionId,
-      },
-      requirement: {
-        kind: 'drilling-score',
-        minScorePct: 75,
-        label: 'Wajib selesaikan Drilling dengan akurasi ≥ 75%',
       },
     },
   ];
@@ -288,12 +555,184 @@ function createDayOne(
   return {
     dayNumber: 1,
     weekNumber: 1,
+    monthNumber: 1,
     phaseNumber: phase.phase,
     phaseTitle: phase.title,
     dayKind: 'study',
-    title: `Orientasi ${guide.title}, Aturan Skor & Diagnostik Awal`,
+    milestoneNote: buildMilestoneNote(guide, 1, DAILY_PROGRAM_DAYS_MAP[guide.variantId], phase),
+    title: `Orientasi ${guide.title} & Mulai Bootcamp Fondasi (${firstUnit?.code ?? 'Dasar'})`,
     objective:
-      'Mengenal peta medan ujian secara menyeluruh, lulus Kuis Strategi (≥ 80%), dan menyelesaikan Drilling pembuka (≥ 75%) sebelum lanjut ke Hari ke-2 besok.',
+      'Mengenal peta medan ujian secara utuh dan menuntaskan Unit 1 Bootcamp Aksara/Fondasi (≥ 80%) sebelum berlanjut ke Hari ke-2 besok.',
+    totalMinutes,
+    studyTasks,
+    practiceTasks,
+  };
+}
+
+function buildPhaseZeroDay(
+  guide: ExamGuideBlueprint,
+  dayNumber: number,
+  totalDays: number,
+  phase: DailyStudyPhaseSummary,
+  paceMode: DailyPaceMode
+): DailyStudyDay {
+  const weekNumber = Math.ceil(dayNumber / 7);
+  const monthNumber = Math.ceil(dayNumber / 30);
+  const dayInWeek = ((dayNumber - 1) % 7) + 1;
+  const units = getScriptBootcampUnits(guide.language);
+  const vocabMod = getVocabView(guide.language);
+  const reviewView: ActiveView = guide.language === 'ja' ? 'review' : 'lang-vocab';
+
+  // Day 7 in Phase 0: Light Consolidation & Review
+  if (dayInWeek === 7) {
+    const reviewUnit = units[Math.min(units.length - 1, Math.floor((dayNumber - 1) / 3))];
+    const studyTasks: DailyStudyTask[] = [
+      {
+        id: `${guide.variantId}-d${dayNumber}-s1`,
+        group: 'study',
+        title: `Ulasan Ringan Aksara & Fondasi Minggu ke-${weekNumber}`,
+        detail: `Putar kembali audio pengucapan kartu ${reviewUnit?.title ?? 'dasar'} tanpa menambah beban baru agar memori jangka panjang menguat.`,
+        estimatedMinutes: scaleMinutes(15, paceMode),
+        skillTag: 'script',
+        actionLabel: 'Tinjau Kartu Bootcamp',
+        actionTarget: {
+          kind: 'script-bootcamp',
+          language: guide.language,
+          unitId: reviewUnit?.id ?? units[0]?.id ?? '',
+        },
+        requirement: {
+          kind: 'study-visit',
+          label: 'Buka kartu Bootcamp untuk review lalu tandai selesai',
+        },
+      },
+    ];
+    const practiceTasks: DailyStudyTask[] = [
+      {
+        id: `${guide.variantId}-d${dayNumber}-p1`,
+        group: 'practice',
+        title: 'Review SRS & Kosakata Pembuka',
+        detail: 'Selesaikan ulasan SRS ringan agar huruf dan kata contoh minggu ini melekat permanen.',
+        estimatedMinutes: scaleMinutes(15, paceMode),
+        skillTag: 'srs-review',
+        actionLabel: 'Mulai Review SRS',
+        actionTarget: { kind: 'view', view: reviewView },
+        requirement: {
+          kind: 'srs-activity',
+          minItems: 1,
+          label: 'Selesaikan minimal 1 sesi Review SRS',
+        },
+      },
+    ];
+    return {
+      dayNumber,
+      weekNumber,
+      monthNumber,
+      phaseNumber: phase.phase,
+      phaseTitle: phase.title,
+      dayKind: 'consolidation',
+      milestoneNote: buildMilestoneNote(guide, dayNumber, totalDays, phase),
+      title: `Konsolidasi Fase Aksara · Minggu ke-${weekNumber}`,
+      objective:
+        'Mengunci daya ingat huruf, bunyi, dan struktur dasar tanpa kelelahan kognitif.',
+      totalMinutes: studyTasks[0].estimatedMinutes + practiceTasks[0].estimatedMinutes,
+      studyTasks,
+      practiceTasks,
+    };
+  }
+
+  // Regular Phase 0 day: map cleanly across all bootcamp units for the language
+  const phaseSpan = Math.max(1, phase.dayEnd - phase.dayStart + 1);
+  const unitIdx = Math.min(
+    units.length - 1,
+    Math.floor(((dayNumber - 1) / phaseSpan) * units.length)
+  );
+  const unit = units[unitIdx] ?? units[0];
+  const isJa = guide.language === 'ja';
+
+  const studyTasks: DailyStudyTask[] = [
+    {
+      id: `${guide.variantId}-d${dayNumber}-s1`,
+      group: 'study',
+      title: `Pelajari ${unit.code}: ${unit.title}`,
+      detail: `Pahami catatan konsep, bentuk huruf/pola, dan dengarkan audio pengucapan seluruh kartu pada unit ${unit.code}.`,
+      estimatedMinutes: scaleMinutes(unit.estimatedMinutes, paceMode),
+      skillTag: 'script',
+      actionLabel: 'Buka Materi Bootcamp',
+      actionTarget: { kind: 'script-bootcamp', language: guide.language, unitId: unit.id },
+      requirement: {
+        kind: 'study-visit',
+        label: `Buka dan pelajari kartu ${unit.code} lalu tandai selesai`,
+      },
+    },
+    {
+      id: `${guide.variantId}-d${dayNumber}-s2`,
+      group: 'study',
+      title: isJa
+        ? 'Latih Goresan & Kosakata Contoh Kana'
+        : `Pengenalan Awal ${vocabMod.label} (10 Kata Pertama)`,
+      detail: isJa
+        ? 'Buka kanvas tulis atau modul kosakata Kana untuk melatih pengenalan visual huruf yang baru dipelajari.'
+        : 'Mulai kenal 10 kosakata/istilah inti berbekal fondasi aksara & fonetik yang sedang dibangun.',
+      estimatedMinutes: scaleMinutes(14, paceMode),
+      skillTag: 'vocab',
+      actionLabel: isJa ? 'Buka Kosakata Kana' : 'Buka Modul Kosakata',
+      actionTarget: { kind: 'view', view: vocabMod.view },
+      requirement: {
+        kind: 'study-visit',
+        label: 'Pelajari 10 kata contoh lalu tandai selesai',
+      },
+    },
+  ];
+
+  const practiceTasks: DailyStudyTask[] = [
+    {
+      id: `${guide.variantId}-d${dayNumber}-p1`,
+      group: 'practice',
+      title: `Kuis Penguasaan ${unit.code} (Wajib ≥ ${unit.passMinPct}%)`,
+      detail: `Selesaikan kuis penguasaan ${unit.title} dengan skor minimal ${unit.passMinPct}% untuk membuktikan Anda siap ke tahap berikutnya.`,
+      estimatedMinutes: scaleMinutes(14, paceMode),
+      skillTag: 'script',
+      actionLabel: 'Kerjakan Kuis Unit',
+      actionTarget: { kind: 'script-bootcamp', language: guide.language, unitId: unit.id },
+      requirement: {
+        kind: 'script-bootcamp',
+        scriptUnitId: unit.id,
+        minScorePct: unit.passMinPct,
+        label: `Wajib lulus Kuis ${unit.code} minimal ${unit.passMinPct}%`,
+      },
+    },
+    {
+      id: `${guide.variantId}-d${dayNumber}-p2`,
+      group: 'practice',
+      title: 'Review SRS Harian (Jaga Ingatan)',
+      detail: 'Ulangi kartu yang jatuh tempo hari ini agar tidak lupa seiring bertambahnya materi.',
+      estimatedMinutes: scaleMinutes(10, paceMode),
+      skillTag: 'srs-review',
+      actionLabel: 'Mulai Review SRS',
+      actionTarget: { kind: 'view', view: reviewView },
+      requirement: {
+        kind: 'srs-activity',
+        minItems: 1,
+        label: 'Selesaikan sesi Review SRS hari ini',
+      },
+    },
+  ];
+
+  const totalMinutes = [...studyTasks, ...practiceTasks].reduce(
+    (acc, t) => acc + t.estimatedMinutes,
+    0
+  );
+
+  return {
+    dayNumber,
+    weekNumber,
+    monthNumber,
+    phaseNumber: phase.phase,
+    phaseTitle: phase.title,
+    dayKind: 'study',
+    milestoneNote: buildMilestoneNote(guide, dayNumber, totalDays, phase),
+    title: `Bootcamp ${unit.code}: ${unit.title}`,
+    objective: `Kuasai seluruh kartu ${unit.code}, lulus kuis minimal ${unit.passMinPct}%, dan jaga ritme Review SRS harian.`,
     totalMinutes,
     studyTasks,
     practiceTasks,
@@ -304,9 +743,11 @@ function createFinalPrepDay(
   guide: ExamGuideBlueprint,
   dayNumber: number,
   totalDays: number,
-  phase: DailyStudyPhaseSummary
+  phase: DailyStudyPhaseSummary,
+  paceMode: DailyPaceMode
 ): DailyStudyDay {
   const weekNumber = Math.ceil(dayNumber / 7);
+  const monthNumber = Math.ceil(dayNumber / 30);
   const isLastDay = dayNumber === totalDays;
   const totalChecklist = guide.logistics.checklistItems.length;
 
@@ -370,9 +811,11 @@ function createFinalPrepDay(
     return {
       dayNumber,
       weekNumber,
+      monthNumber,
       phaseNumber: phase.phase,
       phaseTitle: phase.title,
       dayKind: 'consolidation',
+      milestoneNote: 'H-1 Ujian · Siap Tampil Maksimal',
       title: 'Kesiapan Akhir H-1, Ceklis Hari-H & Istirahat Kognitif',
       objective:
         'Memastikan logistik ujian aman 100%, menjaga ketenangan mental, dan mengunci rasa percaya diri tanpa begadang.',
@@ -390,7 +833,7 @@ function createFinalPrepDay(
       title: 'Audit Skor & Kelemahan Terakhir',
       detail:
         'Cek grafik analisis kelemahan untuk memastikan tidak ada satu pun seksi yang berisiko jatuh di bawah batas minimal.',
-      estimatedMinutes: 12,
+      estimatedMinutes: scaleMinutes(12, paceMode),
       skillTag: 'strategy',
       actionLabel: 'Lihat Analisis Kelemahan',
       actionTarget: { kind: 'exam-tab', tab: 'analytics' },
@@ -407,7 +850,7 @@ function createFinalPrepDay(
       group: 'practice',
       title: `Gladi Bersih Paket Ujian Utuh (${guide.title} · Min. 65%)`,
       detail: `Kerjakan 1 paket simulasi penuh (${guide.totalDurationMinutes} menit) dalam satu duduk dengan skor minimal 65% atau Lulus.`,
-      estimatedMinutes: Math.min(90, Math.max(45, Math.round(guide.totalDurationMinutes * 0.65))),
+      estimatedMinutes: Math.min(95, Math.max(45, Math.round(guide.totalDurationMinutes * 0.65))),
       skillTag: 'mock-exam',
       actionLabel: 'Mulai Simulasi Penuh',
       actionTarget: { kind: 'exam-tab', tab: 'packages' },
@@ -442,9 +885,11 @@ function createFinalPrepDay(
   return {
     dayNumber,
     weekNumber,
+    monthNumber,
     phaseNumber: phase.phase,
     phaseTitle: phase.title,
     dayKind: 'evaluation',
+    milestoneNote: 'Gladi Bersih Akhir · Verifikasi Margin Lulus',
     title: `Gladi Bersih Simulasi Penuh & Verifikasi Skor Akhir`,
     objective:
       'Merasakan ritme penuh ujian sesungguhnya dan memastikan seluruh seksi melewati ambang kelulusan.',
@@ -457,11 +902,15 @@ function createFinalPrepDay(
 function buildRegularDay(
   guide: ExamGuideBlueprint,
   dayNumber: number,
+  totalDays: number,
   phase: DailyStudyPhaseSummary,
-  allQuestionTypes: { section: ExamSectionBlueprint; qType: ExamQuestionTypePlaybook }[]
+  allQuestionTypes: { section: ExamSectionBlueprint; qType: ExamQuestionTypePlaybook }[],
+  paceMode: DailyPaceMode
 ): DailyStudyDay {
   const weekNumber = Math.ceil(dayNumber / 7);
+  const monthNumber = Math.ceil(dayNumber / 30);
   const dayInWeek = ((dayNumber - 1) % 7) + 1; // 1..7
+  const milestoneNote = buildMilestoneNote(guide, dayNumber, totalDays, phase);
 
   const vocabMod = getVocabView(guide.language);
   const grammarMod = getGrammarView(guide.language);
@@ -477,10 +926,10 @@ function buildRegularDay(
 
   const qtEntry = allQuestionTypes[(dayNumber - 2) % Math.max(1, allQuestionTypes.length)];
   const totalQTypes = Math.max(1, allQuestionTypes.length);
-  const playbookTargetCount = Math.min(totalQTypes, Math.max(1, Math.ceil(dayNumber / 3)));
+  const playbookTargetCount = Math.min(totalQTypes, Math.max(1, Math.ceil(weekNumber / 2)));
   const checklistTargetCount = Math.min(
     guide.logistics.checklistItems.length,
-    Math.max(2, weekNumber * 2)
+    Math.max(2, Math.min(guide.logistics.checklistItems.length, weekNumber))
   );
 
   const topicForSection = (sec: ExamSectionBlueprint, seed: number) =>
@@ -494,14 +943,14 @@ function buildRegularDay(
   // Day 7 of week: Light Consolidation & Anti-Burnout
   if (dayInWeek === 7) {
     const checklistPhase =
-      phase.phase === 1 ? 'H-30' : phase.phase === 2 ? 'H-7' : phase.phase === 3 ? 'H-1' : 'Hari-H';
+      phase.phase <= 1 ? 'Fondasi' : phase.phase === 2 ? 'Reseptif' : phase.phase === 3 ? 'Drilling' : 'Pra-Ujian';
     const studyTasks: DailyStudyTask[] = [
       {
         id: `${guide.variantId}-d${dayNumber}-s1`,
         group: 'study',
-        title: `Konsolidasi Ringan & Ceklis Logistik (${checklistPhase})`,
-        detail: `Hari pemulihan mingguan: centang minimal ${checklistTargetCount} item kesiapan ujian dan ulas catatan jebakan minggu ke-${weekNumber}.`,
-        estimatedMinutes: 10,
+        title: `Konsolidasi Ringan & Ceklis Persiapan (${checklistPhase})`,
+        detail: `Hari pemulihan mingguan: centang minimal ${checklistTargetCount} item kesiapan ujian dan ulas catatan kosakata minggu ke-${weekNumber}.`,
+        estimatedMinutes: scaleMinutes(10, paceMode),
         skillTag: 'blueprint',
         actionLabel: 'Buka Jadwal & Ceklis',
         actionTarget: { kind: 'guide', subTab: 'logistics' },
@@ -518,8 +967,8 @@ function buildRegularDay(
         group: 'practice',
         title: 'Sapu Bersih Antrean Review SRS',
         detail:
-          'Fokus hanya pada pengulangan kartu yang sudah dipelajari selama 6 hari terakhir tanpa menambah materi berat baru.',
-        estimatedMinutes: 15,
+          'Fokus hanya pada pengulangan kartu & kata tersimpan selama 6 hari terakhir tanpa menambah materi berat baru.',
+        estimatedMinutes: scaleMinutes(16, paceMode),
         skillTag: 'srs-review',
         actionLabel: 'Mulai Review SRS',
         actionTarget: { kind: 'view', view: reviewView },
@@ -535,7 +984,7 @@ function buildRegularDay(
         title: 'Tinjau Peta Kelemahan Mingguan',
         detail:
           'Catat 1 tipe soal dengan akurasi terendah minggu ini untuk diprioritaskan pada awal minggu depan.',
-        estimatedMinutes: 8,
+        estimatedMinutes: scaleMinutes(8, paceMode),
         skillTag: 'strategy',
         actionLabel: 'Buka Analisis Kelemahan',
         actionTarget: { kind: 'exam-tab', tab: 'analytics' },
@@ -545,16 +994,22 @@ function buildRegularDay(
         },
       },
     ];
+    const totalMinutes = [...studyTasks, ...practiceTasks].reduce(
+      (acc, t) => acc + t.estimatedMinutes,
+      0
+    );
     return {
       dayNumber,
       weekNumber,
+      monthNumber,
       phaseNumber: phase.phase,
       phaseTitle: phase.title,
       dayKind: 'consolidation',
+      milestoneNote,
       title: `Konsolidasi Minggu ke-${weekNumber} & Review SRS Ringan`,
       objective:
         'Mengunci retensi memori jangka panjang sambil mencegah kelelahan belajar (anti-burnout) sebelum memasuki minggu baru.',
-      totalMinutes: 33,
+      totalMinutes,
       studyTasks,
       practiceTasks,
     };
@@ -562,14 +1017,14 @@ function buildRegularDay(
 
   // Day 6 of week: Weekly Evaluation / Full Mock
   if (dayInWeek === 6) {
-    const isFullMockPhase = phase.phase >= 3 || weekNumber >= 3;
+    const isFullMockPhase = phase.phase >= 3;
     const studyTasks: DailyStudyTask[] = [
       {
         id: `${guide.variantId}-d${dayNumber}-s1`,
         group: 'study',
         title: `Kalibrasi Pacing sebelum Evaluasi Minggu ${weekNumber}`,
         detail: `Atur target kecepatan detik/soal di Simulator Pacing (${guide.totalDurationMinutes} menit total) agar tidak kehabisan waktu.`,
-        estimatedMinutes: 10,
+        estimatedMinutes: scaleMinutes(10, paceMode),
         skillTag: 'pacing',
         actionLabel: 'Buka Simulator Pacing',
         actionTarget: { kind: 'guide', subTab: 'pacing' },
@@ -585,9 +1040,12 @@ function buildRegularDay(
           {
             id: `${guide.variantId}-d${dayNumber}-p1`,
             group: 'practice',
-            title: `Simulasi Paket Ujian Utuh #${Math.max(1, weekNumber - 1)} (${guide.title} · Min. 65%)`,
+            title: `Simulasi Paket Ujian Utuh Minggu ${weekNumber} (${guide.title} · Min. 65%)`,
             detail: `Kerjakan paket ujian utuh berdurasi nyata dan capai skor minimal 65% atau status Lulus.`,
-            estimatedMinutes: Math.min(75, Math.max(40, Math.round(guide.totalDurationMinutes * 0.55))),
+            estimatedMinutes: Math.min(
+              85,
+              Math.max(40, Math.round(guide.totalDurationMinutes * 0.55))
+            ),
             skillTag: 'mock-exam',
             actionLabel: 'Buka Paket Ujian Utuh',
             actionTarget: { kind: 'exam-tab', tab: 'packages' },
@@ -603,7 +1061,7 @@ function buildRegularDay(
             title: 'Evaluasi Skor & Deteksi Risiko Gagal Seksi',
             detail:
               'Bandingkan akurasi per seksi pada tab Analisis Kelemahan lalu simulasikan estimasi skor akhir.',
-            estimatedMinutes: 10,
+            estimatedMinutes: scaleMinutes(10, paceMode),
             skillTag: 'strategy',
             actionLabel: 'Cek Analisis & Skor',
             actionTarget: { kind: 'exam-tab', tab: 'analytics' },
@@ -619,7 +1077,7 @@ function buildRegularDay(
             group: 'practice',
             title: `Mini-Tryout Evaluasi Minggu ke-${weekNumber} (Min. 75%)`,
             detail: `Selesaikan latihan Drilling campuran berbatas waktu dengan akurasi minimal 75% untuk lulus evaluasi minggu ke-${weekNumber}.`,
-            estimatedMinutes: 25,
+            estimatedMinutes: scaleMinutes(25, paceMode),
             skillTag: 'mock-exam',
             actionLabel: 'Mulai Drilling Evaluasi',
             actionTarget: { kind: 'exam-tab', tab: 'drilling' },
@@ -632,17 +1090,17 @@ function buildRegularDay(
           {
             id: `${guide.variantId}-d${dayNumber}-p2`,
             group: 'practice',
-            title: 'Kuis Strategi & Pengecekan Skor Target (Min. 80%)',
+            title: 'Review SRS & Uji Strategi Mingguan (Min. 80%)',
             detail:
-              'Uji ulang pemahaman taktik menjawabmu dengan target akurasi minimal 80% di Kuis Strategi.',
-            estimatedMinutes: 10,
-            skillTag: 'strategy',
-            actionLabel: 'Kerjakan Kuis Strategi',
-            actionTarget: { kind: 'guide', subTab: 'scoring-quiz' },
+              'Tuntaskan ulasan kartu SRS hari ini dan pastikan skor Kuis Strategi tetap di atas 80%.',
+            estimatedMinutes: scaleMinutes(15, paceMode),
+            skillTag: 'srs-review',
+            actionLabel: 'Buka Review SRS',
+            actionTarget: { kind: 'view', view: reviewView },
             requirement: {
-              kind: 'strategy-quiz',
-              minScorePct: 80,
-              label: 'Wajib lulus Kuis Strategi minimal 80%',
+              kind: 'srs-activity',
+              minItems: 1,
+              label: 'Selesaikan sesi Review SRS hari ini',
             },
           },
         ];
@@ -655,83 +1113,126 @@ function buildRegularDay(
     return {
       dayNumber,
       weekNumber,
+      monthNumber,
       phaseNumber: phase.phase,
       phaseTitle: phase.title,
       dayKind: 'evaluation',
+      milestoneNote,
       title: isFullMockPhase
         ? `Simulasi Ujian Utuh & Evaluasi Skor Minggu ${weekNumber}`
-        : `Evaluasi Mingguan ke-${weekNumber} & Uji Strategi`,
+        : `Evaluasi Mingguan ke-${weekNumber} & Review Retensi`,
       objective: isFullMockPhase
         ? 'Menguji ketahanan stamina penuh dan memverifikasi kenaikan skor melewati ambang lulus.'
-        : 'Mengukur penguasaan materi 5 hari terakhir dengan target akurasi minimal 75%–80%.',
+        : 'Mengukur penguasaan materi 5 hari terakhir dengan target akurasi minimal 75%.',
       totalMinutes,
       studyTasks,
       practiceTasks,
     };
   }
 
-  // Day 1 of week (Mon): Vocab / Kanji + Section Core Playbook
+  // Day 1 of week: Vocab / Kanji Topic Lesson + Targeted Practice + SRS Review
   if (dayInWeek === 1) {
     const topic = topicForSection(vocabSec, weekNumber);
     const qType = vocabSec.questionTypes[(weekNumber - 1) % Math.max(1, vocabSec.questionTypes.length)];
+    const skillTopic = pickSkillTopicForDay(guide.language, guide.variantId, 'vocab', weekNumber - 1);
     const studyTasks: DailyStudyTask[] = [
       {
         id: `${guide.variantId}-d${dayNumber}-s1`,
         group: 'study',
-        title: `Materi ${vocabMod.label}: ${topic}`,
-        detail: `Pelajari target 15–20 item baru dan catat kolokasi/konteks pemakaiannya dalam kalimat resmi.`,
-        estimatedMinutes: 20,
+        title: skillTopic
+          ? `Materi Topik ${skillTopic.code}: ${skillTopic.title}`
+          : `Materi ${vocabMod.label}: ${topic}`,
+        detail: skillTopic
+          ? `Tuntaskan Tahap 1–3 (Konsep, Pra-Kosakata, Contoh & Bedah Kalimat, Cek Pemahaman) agar Latihan ${skillTopic.code} terbuka.`
+          : `Pelajari target 15–20 item baru dan catat kolokasi/konteks pemakaiannya dalam kalimat resmi.`,
+        estimatedMinutes: scaleMinutes(skillTopic?.estimatedMinutes ?? 20, paceMode),
         skillTag: 'vocab',
-        actionLabel: 'Pelajari Kosakata',
-        actionTarget: { kind: 'view', view: vocabMod.view },
-        requirement: {
-          kind: 'study-visit',
-          label: 'Buka & pelajari modul kosakata lalu tandai selesai',
-        },
+        actionLabel: skillTopic ? 'Pelajari Materi Topik' : 'Pelajari Kosakata',
+        actionTarget: skillTopic
+          ? { kind: 'topic', topicId: skillTopic.id, initialStage: 'concept' }
+          : { kind: 'view', view: vocabMod.view },
+        requirement: skillTopic
+          ? {
+              kind: 'topic-lesson',
+              topicId: skillTopic.id,
+              label: `Selesaikan Materi & Cek Pemahaman (${skillTopic.code})`,
+            }
+          : {
+              kind: 'study-visit',
+              label: 'Buka & pelajari modul kosakata lalu tandai selesai',
+            },
       },
       {
         id: `${guide.variantId}-d${dayNumber}-s2`,
         group: 'study',
-        title: `Bedah Tipe Soal: ${qType ? `${qType.code} · ${qType.title}` : vocabSec.officialName}`,
-        detail: `Pelajari langkah cepat (${qType?.idealSecPerItem ?? vocabSec.idealSecPerQuestion} dtk/soal) dan tandai minimal ${playbookTargetCount} tipe soal "Dipahami".`,
-        estimatedMinutes: 12,
-        skillTag: 'blueprint',
-        actionLabel: 'Buka Playbook Soal',
-        actionTarget: { kind: 'guide', subTab: 'sections', sectionId: vocabSec.id },
-        requirement: {
-          kind: 'guide-playbooks',
-          minItems: playbookTargetCount,
-          label: `Tandai minimal ${playbookTargetCount} tipe soal Dipahami di Panduan`,
-        },
+        title:
+          guide.language === 'ja'
+            ? `Pelajaran Kanji & Kosakata Baru (Target Hari #${dayNumber})`
+            : `Bedah Tipe Soal: ${qType ? `${qType.code} · ${qType.title}` : vocabSec.officialName}`,
+        detail:
+          guide.language === 'ja'
+            ? 'Buka modul Pelajaran Kanji/Kosakata untuk menambah 10–15 item baru ke memori SRS Anda.'
+            : `Pelajari langkah cepat (${qType?.idealSecPerItem ?? vocabSec.idealSecPerQuestion} dtk/soal) dan tandai minimal ${playbookTargetCount} tipe soal "Dipahami".`,
+        estimatedMinutes: scaleMinutes(14, paceMode),
+        skillTag: guide.language === 'ja' ? 'vocab' : 'blueprint',
+        actionLabel: guide.language === 'ja' ? 'Buka Pelajaran Kanji' : 'Buka Playbook Soal',
+        actionTarget:
+          guide.language === 'ja'
+            ? { kind: 'view', view: 'lesson' }
+            : { kind: 'guide', subTab: 'sections', sectionId: vocabSec.id },
+        requirement:
+          guide.language === 'ja'
+            ? {
+                kind: 'study-visit',
+                label: 'Pelajari item Kanji/Kosakata baru lalu tandai selesai',
+              }
+            : {
+                kind: 'guide-playbooks',
+                minItems: playbookTargetCount,
+                label: `Tandai minimal ${playbookTargetCount} tipe soal Dipahami di Panduan`,
+              },
       },
     ];
     const practiceTasks: DailyStudyTask[] = [
       {
         id: `${guide.variantId}-d${dayNumber}-p1`,
         group: 'practice',
-        title: `Drilling Terfokus: ${qType?.title ?? vocabSec.officialName} (Min. 75%)`,
-        detail: `Kerjakan sesi latihan komponen sesuai pola ${qType?.code ?? 'seksi inti'} dan capai akurasi minimal 75%.`,
-        estimatedMinutes: 15,
+        title: skillTopic
+          ? `Latihan Tipe Soal ${skillTopic.code} (Min. ${skillTopic.passMinPct}%)`
+          : `Drilling Terfokus: ${qType?.title ?? vocabSec.officialName} (Min. 75%)`,
+        detail: skillTopic
+          ? `Setelah Materi ${skillTopic.code} selesai, kerjakan Latihan Terarah tipe soal yang sama dan capai nilai minimal ${skillTopic.passMinPct}%.`
+          : `Kerjakan sesi latihan komponen sesuai pola ${qType?.code ?? 'seksi inti'} dan capai akurasi minimal 75%.`,
+        estimatedMinutes: scaleMinutes(16, paceMode),
         skillTag: 'vocab',
-        actionLabel: 'Mulai Drilling',
-        actionTarget: {
-          kind: 'exam-tab',
-          tab: 'drilling',
-          sectionId: qType?.drillSectionId,
-          subTypeId: qType?.drillSubTypeId,
-        },
-        requirement: {
-          kind: 'drilling-score',
-          minScorePct: 75,
-          label: 'Wajib lulus Drilling dengan akurasi ≥ 75%',
-        },
+        actionLabel: skillTopic ? 'Kerjakan Latihan Topik' : 'Mulai Drilling',
+        actionTarget: skillTopic
+          ? { kind: 'topic', topicId: skillTopic.id, initialStage: 'practice' }
+          : {
+              kind: 'exam-tab',
+              tab: 'drilling',
+              sectionId: qType?.drillSectionId,
+              subTypeId: qType?.drillSubTypeId,
+            },
+        requirement: skillTopic
+          ? {
+              kind: 'topic-practice',
+              topicId: skillTopic.id,
+              minScorePct: skillTopic.passMinPct,
+              label: `Wajib lulus Latihan ${skillTopic.code} minimal ${skillTopic.passMinPct}%`,
+            }
+          : {
+              kind: 'drilling-score',
+              minScorePct: 75,
+              label: 'Wajib lulus Drilling dengan akurasi ≥ 75%',
+            },
       },
       {
         id: `${guide.variantId}-d${dayNumber}-p2`,
         group: 'practice',
-        title: 'Review SRS Harian (Jaga Retensi)',
-        detail: 'Selesaikan ulasan SRS yang jatuh tempo hari ini agar kosakata hari sebelumnya tidak lupa.',
-        estimatedMinutes: 10,
+        title: 'Review SRS Harian (Wajib Jaga Retensi)',
+        detail: 'Selesaikan ulasan SRS yang jatuh tempo hari ini agar kosakata/Kanji sebelumnya tidak lupa.',
+        estimatedMinutes: scaleMinutes(12, paceMode),
         skillTag: 'srs-review',
         actionLabel: 'Buka Review SRS',
         actionTarget: { kind: 'view', view: reviewView },
@@ -742,47 +1243,66 @@ function buildRegularDay(
         },
       },
     ];
+    const totalMinutes = [...studyTasks, ...practiceTasks].reduce(
+      (acc, t) => acc + t.estimatedMinutes,
+      0
+    );
     return {
       dayNumber,
       weekNumber,
+      monthNumber,
       phaseNumber: phase.phase,
       phaseTitle: phase.title,
       dayKind: 'study',
-      title: `Kosakata Inti & Strategi ${qType?.code ?? vocabSec.officialName}`,
-      objective: `Memperluas kosakata aktif dan lulus latihan ${qType?.title ?? vocabSec.officialName} minimal 75%.`,
-      totalMinutes: 57,
+      milestoneNote,
+      title: `Kosakata/Kanji Inti & Latihan ${skillTopic?.code ?? qType?.code ?? vocabSec.officialName}`,
+      objective: `Tuntaskan materi ${skillTopic?.title ?? vocabMod.label}, lulus latihan minimal ${skillTopic?.passMinPct ?? 75}%, dan selesaikan Review SRS.`,
+      totalMinutes,
       studyTasks,
       practiceTasks,
     };
   }
 
-  // Day 2 of week (Tue): Grammar / Structure / Qawaid
+  // Day 2 of week: Grammar / Structure / Qawaid Topic Lesson + Targeted Practice + SRS
   if (dayInWeek === 2) {
     const topic = topicForSection(grammarSec, weekNumber + 1);
     const formula = formulaForSection(grammarSec, weekNumber);
     const qType =
       grammarSec.questionTypes[weekNumber % Math.max(1, grammarSec.questionTypes.length)];
+    const skillTopic = pickSkillTopicForDay(guide.language, guide.variantId, 'grammar', weekNumber - 1);
     const studyTasks: DailyStudyTask[] = [
       {
         id: `${guide.variantId}-d${dayNumber}-s1`,
         group: 'study',
-        title: `Materi ${grammarMod.label}: ${topic}`,
-        detail: `Pahami aturan struktur, sambungan bentuk, dan contoh kontras: "${formula}".`,
-        estimatedMinutes: 20,
+        title: skillTopic
+          ? `Materi Topik ${skillTopic.code}: ${skillTopic.title}`
+          : `Materi ${grammarMod.label}: ${topic}`,
+        detail: skillTopic
+          ? `Pelajari pola inti, pra-kosakata, bedah contoh kalimat & jebakan pada topik ${skillTopic.code}, lalu lulus Cek Pemahaman.`
+          : `Pahami aturan struktur, sambungan bentuk, dan contoh kontras: "${formula}".`,
+        estimatedMinutes: scaleMinutes(skillTopic?.estimatedMinutes ?? 20, paceMode),
         skillTag: 'grammar',
-        actionLabel: 'Buka Modul Grammar',
-        actionTarget: { kind: 'view', view: grammarMod.view },
-        requirement: {
-          kind: 'study-visit',
-          label: 'Buka & pelajari modul Grammar lalu tandai selesai',
-        },
+        actionLabel: skillTopic ? 'Pelajari Materi Grammar' : 'Buka Modul Grammar',
+        actionTarget: skillTopic
+          ? { kind: 'topic', topicId: skillTopic.id, initialStage: 'concept' }
+          : { kind: 'view', view: grammarMod.view },
+        requirement: skillTopic
+          ? {
+              kind: 'topic-lesson',
+              topicId: skillTopic.id,
+              label: `Selesaikan Materi & Cek Pemahaman (${skillTopic.code})`,
+            }
+          : {
+              kind: 'study-visit',
+              label: 'Buka & pelajari modul Grammar lalu tandai selesai',
+            },
       },
       {
         id: `${guide.variantId}-d${dayNumber}-s2`,
         group: 'study',
         title: `Bedah Pola Jebakan: ${qType ? `${qType.code} · ${qType.title}` : grammarSec.officialName}`,
         detail: `Pelajari langkah identifikasi pola dan tandai minimal ${playbookTargetCount} tipe soal Dipahami.`,
-        estimatedMinutes: 12,
+        estimatedMinutes: scaleMinutes(12, paceMode),
         skillTag: 'blueprint',
         actionLabel: 'Lihat Panduan Seksi',
         actionTarget: { kind: 'guide', subTab: 'sections', sectionId: grammarSec.id },
@@ -797,79 +1317,111 @@ function buildRegularDay(
       {
         id: `${guide.variantId}-d${dayNumber}-p1`,
         group: 'practice',
-        title: `Drilling Grammar & Struktur (Min. 75%)`,
-        detail: `Latih kecepatan identifikasi pola tata bahasa dengan target akurasi minimal 75%.`,
-        estimatedMinutes: 15,
+        title: skillTopic
+          ? `Latihan Tipe Soal ${skillTopic.code} (Min. ${skillTopic.passMinPct}%)`
+          : `Drilling Grammar & Struktur (Min. 75%)`,
+        detail: skillTopic
+          ? `Kerjakan latihan khusus tipe soal ${skillTopic.code} setelah materi selesai dengan target minimal ${skillTopic.passMinPct}%.`
+          : `Latih kecepatan identifikasi pola tata bahasa dengan target akurasi minimal 75%.`,
+        estimatedMinutes: scaleMinutes(16, paceMode),
         skillTag: 'grammar',
-        actionLabel: 'Mulai Drilling Grammar',
-        actionTarget: {
-          kind: 'exam-tab',
-          tab: 'drilling',
-          sectionId: qType?.drillSectionId,
-          subTypeId: qType?.drillSubTypeId,
-        },
-        requirement: {
-          kind: 'drilling-score',
-          minScorePct: 75,
-          label: 'Wajib lulus Drilling Grammar minimal 75%',
-        },
+        actionLabel: skillTopic ? 'Kerjakan Latihan Grammar' : 'Mulai Drilling Grammar',
+        actionTarget: skillTopic
+          ? { kind: 'topic', topicId: skillTopic.id, initialStage: 'practice' }
+          : {
+              kind: 'exam-tab',
+              tab: 'drilling',
+              sectionId: qType?.drillSectionId,
+              subTypeId: qType?.drillSubTypeId,
+            },
+        requirement: skillTopic
+          ? {
+              kind: 'topic-practice',
+              topicId: skillTopic.id,
+              minScorePct: skillTopic.passMinPct,
+              label: `Wajib lulus Latihan ${skillTopic.code} minimal ${skillTopic.passMinPct}%`,
+            }
+          : {
+              kind: 'drilling-score',
+              minScorePct: 75,
+              label: 'Wajib lulus Drilling Grammar minimal 75%',
+            },
       },
       {
         id: `${guide.variantId}-d${dayNumber}-p2`,
         group: 'practice',
-        title: 'Latihan Pace Metronome (10 Nomor Cepat)',
-        detail: 'Uji disiplin waktu agar tidak terjebak terlalu lama pada satu nomor struktur yang rumit.',
-        estimatedMinutes: 8,
-        skillTag: 'pacing',
-        actionLabel: 'Jalankan Metronome',
-        actionTarget: { kind: 'guide', subTab: 'pacing' },
+        title: 'Review SRS Harian (Kosakata & Pola Kalimat)',
+        detail: 'Jaga konsistensi memori jangka panjang dengan menuntaskan antrean Review SRS hari ini.',
+        estimatedMinutes: scaleMinutes(12, paceMode),
+        skillTag: 'srs-review',
+        actionLabel: 'Buka Review SRS',
+        actionTarget: { kind: 'view', view: reviewView },
         requirement: {
-          kind: 'study-visit',
-          label: 'Jalankan Pace Metronome lalu tandai selesai',
+          kind: 'srs-activity',
+          minItems: 1,
+          label: 'Selesaikan sesi Review SRS hari ini',
         },
       },
     ];
+    const totalMinutes = [...studyTasks, ...practiceTasks].reduce(
+      (acc, t) => acc + t.estimatedMinutes,
+      0
+    );
     return {
       dayNumber,
       weekNumber,
+      monthNumber,
       phaseNumber: phase.phase,
       phaseTitle: phase.title,
       dayKind: 'study',
-      title: `Tata Bahasa, Rumus Cepat & Drilling ${qType?.code ?? 'Struktur'}`,
-      objective:
-        'Menguasai pola struktur resmi ujian dan lulus Drilling Grammar minimal 75%.',
-      totalMinutes: 55,
+      milestoneNote,
+      title: `Tata Bahasa, Bedah Kalimat & Latihan ${skillTopic?.code ?? qType?.code ?? 'Struktur'}`,
+      objective: `Kuasai materi ${skillTopic?.title ?? grammarMod.label}, lulus latihan minimal ${skillTopic?.passMinPct ?? 75}%, dan jaga Review SRS.`,
+      totalMinutes,
       studyTasks,
       practiceTasks,
     };
   }
 
-  // Day 3 of week (Wed): Reading / Dokkai / Qira'ah
+  // Day 3 of week: Reading / Dokkai / Qira'ah with Pre-Vocab + Click-Word Glossary + Sentence Breakdown
   if (dayInWeek === 3) {
     const topic = topicForSection(readingSec, weekNumber);
     const qType =
       readingSec.questionTypes[(weekNumber - 1) % Math.max(1, readingSec.questionTypes.length)];
+    const skillTopic = pickSkillTopicForDay(guide.language, guide.variantId, 'reading', weekNumber - 1);
     const studyTasks: DailyStudyTask[] = [
       {
         id: `${guide.variantId}-d${dayNumber}-s1`,
         group: 'study',
-        title: `Materi ${readingMod.label}: ${topic}`,
-        detail: `Latih teknik baca pertanyaan terlebih dulu, scanning kata kunci, dan membedakan ide pokok vs detail jebakan.`,
-        estimatedMinutes: 20,
+        title: skillTopic
+          ? `Materi Reading ${skillTopic.code}: ${skillTopic.title}`
+          : `Materi ${readingMod.label}: ${topic}`,
+        detail: skillTopic
+          ? `Pelajari Bekal Pra-Kosakata, klik kata sulit pada wacana contoh, gunakan Bedah Arti Per Kalimat, lalu lulus Cek Pemahaman.`
+          : `Latih pemahaman arti penuh wacana, scanning kata kunci, dan membedakan ide pokok vs detail jebakan.`,
+        estimatedMinutes: scaleMinutes(skillTopic?.estimatedMinutes ?? 22, paceMode),
         skillTag: 'reading',
-        actionLabel: 'Buka Modul Reading',
-        actionTarget: { kind: 'view', view: readingMod.view },
-        requirement: {
-          kind: 'study-visit',
-          label: 'Pelajari wacana Reading lalu tandai selesai',
-        },
+        actionLabel: skillTopic ? 'Pelajari Materi Reading' : 'Buka Modul Reading',
+        actionTarget: skillTopic
+          ? { kind: 'topic', topicId: skillTopic.id, initialStage: 'concept' }
+          : { kind: 'view', view: readingMod.view },
+        requirement: skillTopic
+          ? {
+              kind: 'topic-lesson',
+              topicId: skillTopic.id,
+              label: `Selesaikan Materi & Cek Pemahaman (${skillTopic.code})`,
+            }
+          : {
+              kind: 'study-visit',
+              label: 'Pelajari wacana Reading lalu tandai selesai',
+            },
       },
       {
         id: `${guide.variantId}-d${dayNumber}-s2`,
         group: 'study',
         title: `Strategi Tipe Soal: ${qType ? `${qType.code} · ${qType.title}` : readingSec.officialName}`,
         detail: `Tinjau contoh soal reading dan tandai minimal ${playbookTargetCount} tipe soal sebagai "Dipahami".`,
-        estimatedMinutes: 12,
+        estimatedMinutes: scaleMinutes(10, paceMode),
         skillTag: 'blueprint',
         actionLabel: 'Buka Panduan Reading',
         actionTarget: { kind: 'guide', subTab: 'sections', sectionId: readingSec.id },
@@ -884,65 +1436,111 @@ function buildRegularDay(
       {
         id: `${guide.variantId}-d${dayNumber}-p1`,
         group: 'practice',
-        title: `Drilling Wacana ${readingSec.officialName} (Min. 75%)`,
-        detail: `Kerjakan set wacana dengan disiplin waktu ${readingSec.idealSecPerQuestion} detik/soal dan capai akurasi minimal 75%.`,
-        estimatedMinutes: 20,
+        title: skillTopic
+          ? `Latihan Wacana ${skillTopic.code} (Min. ${skillTopic.passMinPct}%)`
+          : `Drilling Wacana ${readingSec.officialName} (Min. 75%)`,
+        detail: skillTopic
+          ? `Kerjakan latihan wacana ${skillTopic.code}, cek Bedah Arti Per Kalimat sesudah selesai, dan capai nilai minimal ${skillTopic.passMinPct}%.`
+          : `Kerjakan set wacana dengan disiplin waktu ${readingSec.idealSecPerQuestion} detik/soal dan capai akurasi minimal 75%.`,
+        estimatedMinutes: scaleMinutes(18, paceMode),
         skillTag: 'reading',
-        actionLabel: 'Mulai Drilling Reading',
-        actionTarget: {
-          kind: 'exam-tab',
-          tab: 'drilling',
-          sectionId: qType?.drillSectionId,
-          subTypeId: qType?.drillSubTypeId,
-        },
+        actionLabel: skillTopic ? 'Kerjakan Latihan Reading' : 'Mulai Drilling Reading',
+        actionTarget: skillTopic
+          ? { kind: 'topic', topicId: skillTopic.id, initialStage: 'practice' }
+          : {
+              kind: 'exam-tab',
+              tab: 'drilling',
+              sectionId: qType?.drillSectionId,
+              subTypeId: qType?.drillSubTypeId,
+            },
+        requirement: skillTopic
+          ? {
+              kind: 'topic-practice',
+              topicId: skillTopic.id,
+              minScorePct: skillTopic.passMinPct,
+              label: `Wajib lulus Latihan ${skillTopic.code} minimal ${skillTopic.passMinPct}%`,
+            }
+          : {
+              kind: 'drilling-score',
+              minScorePct: 75,
+              label: 'Wajib lulus Drilling Reading minimal 75%',
+            },
+      },
+      {
+        id: `${guide.variantId}-d${dayNumber}-p2`,
+        group: 'practice',
+        title: 'Review SRS Harian (Kunci Kosakata Bacaan)',
+        detail: 'Selesaikan sesi Review SRS hari ini agar kata baru dari bacaan tersimpan kuat.',
+        estimatedMinutes: scaleMinutes(10, paceMode),
+        skillTag: 'srs-review',
+        actionLabel: 'Buka Review SRS',
+        actionTarget: { kind: 'view', view: reviewView },
         requirement: {
-          kind: 'drilling-score',
-          minScorePct: 75,
-          label: 'Wajib lulus Drilling Reading minimal 75%',
+          kind: 'srs-activity',
+          minItems: 1,
+          label: 'Selesaikan sesi Review SRS hari ini',
         },
       },
     ];
+    const totalMinutes = [...studyTasks, ...practiceTasks].reduce(
+      (acc, t) => acc + t.estimatedMinutes,
+      0
+    );
     return {
       dayNumber,
       weekNumber,
+      monthNumber,
       phaseNumber: phase.phase,
       phaseTitle: phase.title,
       dayKind: 'practice',
-      title: `Reading Cepat (${readingSec.officialName}) & Eliminasi Distraktor`,
-      objective:
-        'Meningkatkan kecepatan baca pemahaman dan lulus Drilling Reading dengan skor ≥ 75%.',
-      totalMinutes: 52,
+      milestoneNote,
+      title: `Reading Terpandu (${skillTopic?.code ?? readingSec.officialName}) & Bedah Makna Wacana`,
+      objective: `Pahami makna penuh wacana ${skillTopic?.title ?? readingSec.officialName} melalui pra-kosakata & bedah kalimat, lalu lulus latihan minimal ${skillTopic?.passMinPct ?? 75}%.`,
+      totalMinutes,
       studyTasks,
       practiceTasks,
     };
   }
 
-  // Day 4 of week (Thu): Listening / Choukai / Istima'
+  // Day 4 of week: Listening / Choukai / Istima' with Pre-Vocab + Transcript Glossary + Sentence Breakdown
   if (dayInWeek === 4) {
     const topic = topicForSection(listeningSec, weekNumber);
     const qType =
       listeningSec.questionTypes[(weekNumber - 1) % Math.max(1, listeningSec.questionTypes.length)];
+    const skillTopic = pickSkillTopicForDay(guide.language, guide.variantId, 'listening', weekNumber - 1);
     const studyTasks: DailyStudyTask[] = [
       {
         id: `${guide.variantId}-d${dayNumber}-s1`,
         group: 'study',
-        title: `Materi ${listeningMod.label}: ${topic}`,
-        detail: `Latih telinga menangkap inti pembicara, intonasi revisi/pengecualian, dan kata transisi penting pada audio satu kali putar.`,
-        estimatedMinutes: 18,
+        title: skillTopic
+          ? `Materi Listening ${skillTopic.code}: ${skillTopic.title}`
+          : `Materi ${listeningMod.label}: ${topic}`,
+        detail: skillTopic
+          ? `Pelajari Pra-Kosakata Audio, putar dialog neural, klik kata sulit pada transkrip bedah, dan lulus Cek Pemahaman.`
+          : `Latih telinga menangkap inti pembicara, intonasi revisi, dan arti penuh percakapan pada audio satu kali putar.`,
+        estimatedMinutes: scaleMinutes(skillTopic?.estimatedMinutes ?? 20, paceMode),
         skillTag: 'listening',
-        actionLabel: 'Buka Modul Listening',
-        actionTarget: { kind: 'view', view: listeningMod.view },
-        requirement: {
-          kind: 'study-visit',
-          label: 'Pelajari modul Listening lalu tandai selesai',
-        },
+        actionLabel: skillTopic ? 'Pelajari Materi Listening' : 'Buka Modul Listening',
+        actionTarget: skillTopic
+          ? { kind: 'topic', topicId: skillTopic.id, initialStage: 'concept' }
+          : { kind: 'view', view: listeningMod.view },
+        requirement: skillTopic
+          ? {
+              kind: 'topic-lesson',
+              topicId: skillTopic.id,
+              label: `Selesaikan Materi & Cek Pemahaman (${skillTopic.code})`,
+            }
+          : {
+              kind: 'study-visit',
+              label: 'Pelajari modul Listening lalu tandai selesai',
+            },
       },
       {
         id: `${guide.variantId}-d${dayNumber}-s2`,
         group: 'study',
         title: `Playbook Audio: ${qType ? `${qType.code} · ${qType.title}` : listeningSec.officialName}`,
         detail: `Pelajari pola jebakan audio dan tandai minimal ${playbookTargetCount} tipe soal Dipahami.`,
-        estimatedMinutes: 10,
+        estimatedMinutes: scaleMinutes(10, paceMode),
         skillTag: 'blueprint',
         actionLabel: 'Buka Panduan Listening',
         actionTarget: { kind: 'guide', subTab: 'sections', sectionId: listeningSec.id },
@@ -957,59 +1555,104 @@ function buildRegularDay(
       {
         id: `${guide.variantId}-d${dayNumber}-p1`,
         group: 'practice',
-        title: `Drilling Audio ${listeningSec.officialName} (Min. 75%)`,
-        detail:
-          'Latih konsentrasi penuh layaknya ruang ujian: dengarkan 1x, pilih jawaban, dan capai akurasi minimal 75%.',
-        estimatedMinutes: 20,
+        title: skillTopic
+          ? `Latihan Audio ${skillTopic.code} (Min. ${skillTopic.passMinPct}%)`
+          : `Drilling Audio ${listeningSec.officialName} (Min. 75%)`,
+        detail: skillTopic
+          ? `Putar audio neural multi-pembicara ${skillTopic.code}, raih minimal ${skillTopic.passMinPct}%, lalu bedah transkripnya.`
+          : 'Latih konsentrasi penuh layaknya ruang ujian: dengarkan 1x, pilih jawaban, dan capai akurasi minimal 75%.',
+        estimatedMinutes: scaleMinutes(18, paceMode),
         skillTag: 'listening',
-        actionLabel: 'Mulai Drilling Listening',
-        actionTarget: {
-          kind: 'exam-tab',
-          tab: 'drilling',
-          sectionId: qType?.drillSectionId,
-          subTypeId: qType?.drillSubTypeId,
-        },
+        actionLabel: skillTopic ? 'Kerjakan Latihan Audio' : 'Mulai Drilling Listening',
+        actionTarget: skillTopic
+          ? { kind: 'topic', topicId: skillTopic.id, initialStage: 'practice' }
+          : {
+              kind: 'exam-tab',
+              tab: 'drilling',
+              sectionId: qType?.drillSectionId,
+              subTypeId: qType?.drillSubTypeId,
+            },
+        requirement: skillTopic
+          ? {
+              kind: 'topic-practice',
+              topicId: skillTopic.id,
+              minScorePct: skillTopic.passMinPct,
+              label: `Wajib lulus Latihan Audio ${skillTopic.code} minimal ${skillTopic.passMinPct}%`,
+            }
+          : {
+              kind: 'drilling-score',
+              minScorePct: 75,
+              label: 'Wajib lulus Drilling Listening minimal 75%',
+            },
+      },
+      {
+        id: `${guide.variantId}-d${dayNumber}-p2`,
+        group: 'practice',
+        title: 'Review SRS Harian (Kosakata Percakapan)',
+        detail: 'Tuntaskan antrean Review SRS agar ekspresi lisan yang baru didengar melekat kuat.',
+        estimatedMinutes: scaleMinutes(10, paceMode),
+        skillTag: 'srs-review',
+        actionLabel: 'Buka Review SRS',
+        actionTarget: { kind: 'view', view: reviewView },
         requirement: {
-          kind: 'drilling-score',
-          minScorePct: 75,
-          label: 'Wajib lulus Drilling Listening minimal 75%',
+          kind: 'srs-activity',
+          minItems: 1,
+          label: 'Selesaikan sesi Review SRS hari ini',
         },
       },
     ];
+    const totalMinutes = [...studyTasks, ...practiceTasks].reduce(
+      (acc, t) => acc + t.estimatedMinutes,
+      0
+    );
     return {
       dayNumber,
       weekNumber,
+      monthNumber,
       phaseNumber: phase.phase,
       phaseTitle: phase.title,
       dayKind: 'practice',
-      title: `Listening Fokus Penuh (${listeningSec.officialName}) & Catatan Cepat`,
-      objective:
-        'Melatih daya tangkap audio satu kali putar dan lulus Drilling Listening minimal 75%.',
-      totalMinutes: 48,
+      milestoneNote,
+      title: `Listening Terpandu (${skillTopic?.code ?? listeningSec.officialName}) & Bedah Transkrip`,
+      objective: `Pahami penuh percakapan audio ${skillTopic?.title ?? listeningSec.officialName} dan lulus latihan minimal ${skillTopic?.passMinPct ?? 75}%.`,
+      totalMinutes,
       studyTasks,
       practiceTasks,
     };
   }
 
-  // Day 5 of week (Fri): Production (Writing/Speaking) OR Intensive Pacing & Weakness Drilling
+  // Day 5 of week: Production (Writing/Speaking Topic) OR Intensive Pacing & Weakness Drilling
   const targetQt = qtEntry.qType;
   const targetSec = prodMod.hasProductiveExam ? prodSec : qtEntry.section;
+  const studioTopic = pickSkillTopicForDay(guide.language, guide.variantId, 'studio', weekNumber - 1);
   const studyTasks: DailyStudyTask[] = prodMod.hasProductiveExam
     ? [
         {
           id: `${guide.variantId}-d${dayNumber}-s1`,
           group: 'study',
-          title: `Bedah Rubrik & Kerangka ${prodSec.officialName}`,
-          detail: `Pelajari struktur respons standar: "${formulaForSection(prodSec, weekNumber)}" dan rubrik penilaian resmi.`,
-          estimatedMinutes: 15,
+          title: studioTopic
+            ? `Materi Topik ${studioTopic.code}: ${studioTopic.title}`
+            : `Bedah Rubrik & Kerangka ${prodSec.officialName}`,
+          detail: studioTopic
+            ? `Pelajari kerangka esai/speaking, contoh model beranotasi, dan lulus Cek Pemahaman (${studioTopic.code}).`
+            : `Pelajari struktur respons standar: "${formulaForSection(prodSec, weekNumber)}" dan rubrik penilaian resmi.`,
+          estimatedMinutes: scaleMinutes(studioTopic?.estimatedMinutes ?? 18, paceMode),
           skillTag: prodMod.skillTag,
-          actionLabel: 'Buka Panduan Rubrik',
-          actionTarget: { kind: 'guide', subTab: 'sections', sectionId: prodSec.id },
-          requirement: {
-            kind: 'guide-playbooks',
-            minItems: playbookTargetCount,
-            label: `Tandai minimal ${playbookTargetCount} tipe soal Dipahami`,
-          },
+          actionLabel: studioTopic ? 'Pelajari Materi Studio' : 'Buka Panduan Rubrik',
+          actionTarget: studioTopic
+            ? { kind: 'topic', topicId: studioTopic.id, initialStage: 'concept' }
+            : { kind: 'guide', subTab: 'sections', sectionId: prodSec.id },
+          requirement: studioTopic
+            ? {
+                kind: 'topic-lesson',
+                topicId: studioTopic.id,
+                label: `Selesaikan Materi & Cek Pemahaman (${studioTopic.code})`,
+              }
+            : {
+                kind: 'guide-playbooks',
+                minItems: playbookTargetCount,
+                label: `Tandai minimal ${playbookTargetCount} tipe soal Dipahami`,
+              },
         },
         {
           id: `${guide.variantId}-d${dayNumber}-s2`,
@@ -1017,7 +1660,7 @@ function buildRegularDay(
           title: 'Rancang Strategi Pacing & Alokasi Waktu Menulis/Bicara',
           detail:
             'Simulasikan batas waktu perencanaan, eksekusi, dan proofreading 2 menit terakhir di Simulator Pacing.',
-          estimatedMinutes: 10,
+          estimatedMinutes: scaleMinutes(10, paceMode),
           skillTag: 'pacing',
           actionLabel: 'Buka Simulator Pacing',
           actionTarget: { kind: 'guide', subTab: 'pacing' },
@@ -1033,7 +1676,7 @@ function buildRegularDay(
           group: 'study',
           title: `Pendalaman Khusus: ${targetQt.code} · ${targetQt.title}`,
           detail: `Bedah tuntas tipe soal yang paling sering menguras waktu pada seksi ${targetSec.officialName}.`,
-          estimatedMinutes: 15,
+          estimatedMinutes: scaleMinutes(14, paceMode),
           skillTag: 'blueprint',
           actionLabel: 'Buka Playbook Tipe Soal',
           actionTarget: { kind: 'guide', subTab: 'sections', sectionId: targetSec.id },
@@ -1046,17 +1689,28 @@ function buildRegularDay(
         {
           id: `${guide.variantId}-d${dayNumber}-s2`,
           group: 'study',
-          title: `Latihan Aktif: ${prodMod.label}`,
-          detail:
-            'Perkuat daya ingat aktif melalui latihan menulis/pengucapan atau simulasi konteks kalimat.',
-          estimatedMinutes: 15,
+          title: studioTopic
+            ? `Materi Aktif ${studioTopic.code}: ${studioTopic.title}`
+            : `Latihan Aktif: ${prodMod.label}`,
+          detail: studioTopic
+            ? `Kuasai kerangka produksi aktif pada topik ${studioTopic.code} lalu lulus Cek Pemahaman.`
+            : 'Perkuat daya ingat aktif melalui latihan menulis Kanji/pengucapan atau konteks kalimat.',
+          estimatedMinutes: scaleMinutes(studioTopic?.estimatedMinutes ?? 16, paceMode),
           skillTag: prodMod.skillTag,
-          actionLabel: 'Buka Modul Aktif',
-          actionTarget: { kind: 'view', view: prodMod.view },
-          requirement: {
-            kind: 'study-visit',
-            label: 'Pelajari modul aktif lalu tandai selesai',
-          },
+          actionLabel: studioTopic ? 'Pelajari Materi Aktif' : 'Buka Modul Aktif',
+          actionTarget: studioTopic
+            ? { kind: 'topic', topicId: studioTopic.id, initialStage: 'concept' }
+            : { kind: 'view', view: prodMod.view },
+          requirement: studioTopic
+            ? {
+                kind: 'topic-lesson',
+                topicId: studioTopic.id,
+                label: `Selesaikan Materi & Cek Pemahaman (${studioTopic.code})`,
+              }
+            : {
+                kind: 'study-visit',
+                label: 'Pelajari modul aktif lalu tandai selesai',
+              },
         },
       ];
 
@@ -1065,17 +1719,44 @@ function buildRegularDay(
         {
           id: `${guide.variantId}-d${dayNumber}-p1`,
           group: 'practice',
-          title: `Praktik Produksi di ${prodMod.label}`,
-          detail:
-            'Selesaikan 1 tugas Writing atau Speaking berbatas waktu beserta penilaian rubrik di Studio AI.',
-          estimatedMinutes: 25,
+          title: studioTopic
+            ? `Latihan Diagnostik ${studioTopic.code} (Min. ${studioTopic.passMinPct}%)`
+            : `Praktik Produksi di ${prodMod.label}`,
+          detail: studioTopic
+            ? `Uji penguasaan kerangka & rubrik ${studioTopic.title} minimal ${studioTopic.passMinPct}%, lalu lanjut praktik penuh di Studio.`
+            : 'Selesaikan 1 tugas Writing atau Speaking berbatas waktu beserta penilaian rubrik di Studio AI.',
+          estimatedMinutes: scaleMinutes(22, paceMode),
           skillTag: prodMod.skillTag,
-          actionLabel: 'Buka Studio AI',
-          actionTarget: { kind: 'view', view: prodMod.view },
+          actionLabel: studioTopic ? 'Kerjakan Latihan Studio' : 'Buka Studio AI',
+          actionTarget: studioTopic
+            ? { kind: 'topic', topicId: studioTopic.id, initialStage: 'practice' }
+            : { kind: 'view', view: prodMod.view },
+          requirement: studioTopic
+            ? {
+                kind: 'topic-practice',
+                topicId: studioTopic.id,
+                minScorePct: studioTopic.passMinPct,
+                label: `Wajib lulus Latihan ${studioTopic.code} minimal ${studioTopic.passMinPct}%`,
+              }
+            : {
+                kind: 'studio-activity',
+                minItems: 1,
+                label: 'Wajib selesaikan 1 sesi Studio Writing/Speaking',
+              },
+        },
+        {
+          id: `${guide.variantId}-d${dayNumber}-p2`,
+          group: 'practice',
+          title: 'Review SRS Harian (Kosakata Aktif)',
+          detail: 'Selesaikan antrean Review SRS hari ini untuk memperkaya diksi menulis & berbicara.',
+          estimatedMinutes: scaleMinutes(10, paceMode),
+          skillTag: 'srs-review',
+          actionLabel: 'Buka Review SRS',
+          actionTarget: { kind: 'view', view: reviewView },
           requirement: {
-            kind: 'studio-activity',
+            kind: 'srs-activity',
             minItems: 1,
-            label: 'Wajib selesaikan 1 sesi Studio Writing/Speaking',
+            label: 'Selesaikan sesi Review SRS hari ini',
           },
         },
       ]
@@ -1085,7 +1766,7 @@ function buildRegularDay(
           group: 'practice',
           title: `Drilling Kecepatan (${targetSec.officialName} · Min. 75%)`,
           detail: `Kerjakan sesi drilling dengan target ≤ ${targetQt.idealSecPerItem} detik/soal dan akurasi minimal 75%.`,
-          estimatedMinutes: 20,
+          estimatedMinutes: scaleMinutes(18, paceMode),
           skillTag: targetSec.skillCategories[0] ?? 'grammar',
           actionLabel: 'Mulai Drilling Kecepatan',
           actionTarget: {
@@ -1100,6 +1781,21 @@ function buildRegularDay(
             label: 'Wajib lulus Drilling dengan akurasi ≥ 75%',
           },
         },
+        {
+          id: `${guide.variantId}-d${dayNumber}-p2`,
+          group: 'practice',
+          title: 'Review SRS Harian',
+          detail: 'Tuntaskan antrean Review SRS hari ini sebelum evaluasi mingguan besok.',
+          estimatedMinutes: scaleMinutes(12, paceMode),
+          skillTag: 'srs-review',
+          actionLabel: 'Buka Review SRS',
+          actionTarget: { kind: 'view', view: reviewView },
+          requirement: {
+            kind: 'srs-activity',
+            minItems: 1,
+            label: 'Selesaikan sesi Review SRS hari ini',
+          },
+        },
       ];
 
   const totalMinutes = [...studyTasks, ...practiceTasks].reduce(
@@ -1110,9 +1806,11 @@ function buildRegularDay(
   return {
     dayNumber,
     weekNumber,
+    monthNumber,
     phaseNumber: phase.phase,
     phaseTitle: phase.title,
     dayKind: 'practice',
+    milestoneNote,
     title: prodMod.hasProductiveExam
       ? `Praktik ${prodSec.officialName} & Kalibrasi Pacing`
       : `Drilling Kecepatan ${targetQt.code} & Perbaikan Titik Lemah`,
@@ -1125,26 +1823,36 @@ function buildRegularDay(
   };
 }
 
-const PLAN_CACHE: Partial<Record<ExamVariantId, DailyStudyPlan>> = {};
+const PLAN_CACHE: Record<string, DailyStudyPlan> = {};
 
-export function getDailyStudyPlan(variantId: ExamVariantId): DailyStudyPlan {
-  const cached = PLAN_CACHE[variantId];
+export function getDailyStudyPlan(
+  variantId: ExamVariantId,
+  paceMode: DailyPaceMode = 'normal'
+): DailyStudyPlan {
+  const cacheKey = `${variantId}:${paceMode}`;
+  const cached = PLAN_CACHE[cacheKey];
   if (cached) return cached;
 
   const guide = getExamGuideBlueprint(variantId);
-  const totalDays = DAILY_PROGRAM_DAYS_MAP[variantId] ?? 30;
-  const phases = buildPhases(totalDays);
+  const standardTotalDays = DAILY_PROGRAM_DAYS_MAP[variantId] ?? 180;
+  const totalDays = Math.max(
+    45,
+    Math.round(standardTotalDays * PACE_CONFIG[paceMode].dayMultiplier)
+  );
+  const phases = buildPhases(guide, totalDays, paceMode);
   const allQuestionTypes = getAllQuestionTypes(guide);
 
   const days: DailyStudyDay[] = [];
   for (let dayNum = 1; dayNum <= totalDays; dayNum += 1) {
     const phase = getPhaseForDay(phases, dayNum);
     if (dayNum === 1) {
-      days.push(createDayOne(guide, phase));
+      days.push(createDayOne(guide, phase, paceMode));
+    } else if (phase.phase === 0) {
+      days.push(buildPhaseZeroDay(guide, dayNum, totalDays, phase, paceMode));
     } else if (dayNum >= totalDays - 1) {
-      days.push(createFinalPrepDay(guide, dayNum, totalDays, phase));
+      days.push(createFinalPrepDay(guide, dayNum, totalDays, phase, paceMode));
     } else {
-      days.push(buildRegularDay(guide, dayNum, phase, allQuestionTypes));
+      days.push(buildRegularDay(guide, dayNum, totalDays, phase, allQuestionTypes, paceMode));
     }
   }
 
@@ -1155,13 +1863,16 @@ export function getDailyStudyPlan(variantId: ExamVariantId): DailyStudyPlan {
   const plan: DailyStudyPlan = {
     variantId,
     language: guide.language,
+    paceMode,
+    standardTotalDays,
     totalDays,
+    totalMonthsLabel: formatTotalMonthsLabel(totalDays),
     avgMinutesPerDay,
     phases,
     days,
   };
 
-  PLAN_CACHE[variantId] = plan;
+  PLAN_CACHE[cacheKey] = plan;
   return plan;
 }
 
@@ -1172,7 +1883,7 @@ export interface DailyPlanComputedStats {
   completionPct: number;
   remainingDays: number;
   daysUntilExam: number | null;
-  recommendedPace: 'normal' | 'intensive';
+  recommendedPace: DailyPaceMode;
   isWaitingForTomorrow: boolean;
   unlocksTomorrowAtMs: number | null;
   countdownLabel: string | null;
@@ -1198,8 +1909,8 @@ export function isWaitingForNextCalendarDay(
   nowTs: number
 ): boolean {
   if (!progress?.lastCompletedDayDate) return false;
+  if (progress.lastCompletedDayDate === 'placement-skip') return false;
   const todayStr = getTodayDateStr(nowTs);
-  // If user already completed a day today, next day unlocks tomorrow (next local calendar date)
   return progress.lastCompletedDayDate >= todayStr;
 }
 
@@ -1208,7 +1919,9 @@ export function computeDailyPlanStats(
   progress?: DailyPlanUserProgress,
   nowTs: number = Date.now()
 ): DailyPlanComputedStats {
-  const completedSet = new Set(progress?.completedDays ?? []);
+  const completedSet = new Set(
+    (progress?.completedDays ?? []).filter((d) => d >= 1 && d <= plan.totalDays)
+  );
   const activeDay = Math.min(plan.totalDays, Math.max(1, progress?.activeDay ?? 1));
   const completedDaysCount = completedSet.size;
   const completionPct = Math.round((completedDaysCount / Math.max(1, plan.totalDays)) * 100);
@@ -1224,7 +1937,7 @@ export function computeDailyPlanStats(
     }
   }
 
-  const recommendedPace: 'normal' | 'intensive' =
+  const recommendedPace: DailyPaceMode =
     daysUntilExam !== null && daysUntilExam > 0 && daysUntilExam < remainingDays
       ? 'intensive'
       : progress?.paceMode ?? 'normal';
@@ -1269,7 +1982,6 @@ export function evaluateDailyTask(
   const manualChecked = (progress?.completedTaskIds ?? []).includes(task.id);
   const isVisited = (progress?.visitedTaskIds ?? []).includes(task.id);
 
-  // Already-completed historical days always remain verified
   if (isDayAlreadyCompleted) {
     return {
       taskId: task.id,
@@ -1283,7 +1995,6 @@ export function evaluateDailyTask(
   const req = task.requirement;
   const todayStr = getTodayDateStr(nowTs);
   const todayStartMs = getLocalStartOfDayMs(nowTs);
-  // For Day 1, accept attempts from today or earlier; for Day 2+, accept attempts since day was unlocked (or today)
   const rawUnlockTs = progress?.dayUnlockedAt?.[dayNumber];
   const sessionCutoffMs =
     dayNumber === 1
@@ -1291,6 +2002,87 @@ export function evaluateDailyTask(
       : rawUnlockTs !== undefined
       ? Math.min(rawUnlockTs - 60_000, todayStartMs)
       : todayStartMs;
+
+  if (req.kind === 'script-bootcamp') {
+    const unitId = req.scriptUnitId ?? '';
+    const unitMeta = getScriptBootcampUnitById(unitId);
+    const minPct = req.minScorePct ?? unitMeta?.passMinPct ?? 80;
+    const bProg = state.scriptBootcampProgress?.[unitId];
+    const bestPct = bProg?.bestScorePct ?? null;
+    const passed = bestPct !== null && bestPct >= minPct;
+    return {
+      taskId: task.id,
+      isSatisfied: passed,
+      canManualToggle: false,
+      isVisited: isVisited || (bProg?.attempts ?? 0) > 0,
+      achievedScorePct: bestPct,
+      requiredScorePct: minPct,
+      statusLabel: passed
+        ? `Lulus Bootcamp · ${bestPct}%`
+        : bestPct !== null
+        ? `Terbaik ${bestPct}% · Perlu ≥ ${minPct}%`
+        : `Belum lulus · Min. ${minPct}%`,
+      blockedReason: passed
+        ? undefined
+        : bestPct !== null
+        ? `Skor Kuis ${unitMeta?.code ?? 'Bootcamp'} masih ${bestPct}%. Ulangi hingga ≥ ${minPct}%.`
+        : `Selesaikan Kuis Bootcamp ${unitMeta?.code ?? ''} dengan nilai minimal ${minPct}%.`,
+    };
+  }
+
+  if (req.kind === 'topic-lesson') {
+    const topicId = req.topicId ?? '';
+    const topicMeta = getSkillTopicById(topicId);
+    const tProg = state.topicMasteryProgress?.[topicId];
+    const done = Boolean(tProg?.lessonCompletedAt);
+    const visitedCount = tProg?.visitedStages.length ?? 0;
+    return {
+      taskId: task.id,
+      isSatisfied: done,
+      canManualToggle: false,
+      isVisited: isVisited || visitedCount > 0,
+      statusLabel: done
+        ? `Materi & Cek Tuntas · ${topicMeta?.code ?? 'Topik'}`
+        : visitedCount > 0
+        ? `Sedang dipelajari (${Math.min(3, visitedCount)}/3 tahap)`
+        : 'Belum selesai · Wajib lulus Cek Pemahaman',
+      blockedReason: done
+        ? undefined
+        : `Selesaikan Tahap 1–3 & Cek Pemahaman pada topik "${topicMeta?.title ?? task.title}" agar materi tuntas dan latihan terbuka.`,
+    };
+  }
+
+  if (req.kind === 'topic-practice') {
+    const topicId = req.topicId ?? '';
+    const topicMeta = getSkillTopicById(topicId);
+    const minPct = req.minScorePct ?? topicMeta?.passMinPct ?? 75;
+    const tProg = state.topicMasteryProgress?.[topicId];
+    const lessonDone = Boolean(tProg?.lessonCompletedAt);
+    const bestPct = tProg?.bestPracticePct ?? null;
+    const passed = bestPct !== null && bestPct >= minPct;
+    return {
+      taskId: task.id,
+      isSatisfied: passed,
+      canManualToggle: false,
+      isVisited: isVisited || (tProg?.practiceAttempts ?? 0) > 0,
+      achievedScorePct: bestPct,
+      requiredScorePct: minPct,
+      statusLabel: passed
+        ? `Lulus Latihan · ${bestPct}%`
+        : !lessonDone
+        ? `Terkunci · Selesaikan Materi dulu`
+        : bestPct !== null
+        ? `Terbaik ${bestPct}% · Perlu ≥ ${minPct}%`
+        : `Siap Latihan · Min. ${minPct}%`,
+      blockedReason: passed
+        ? undefined
+        : !lessonDone
+        ? `Selesaikan materi & Cek Pemahaman (${topicMeta?.code ?? 'topik'}) terlebih dahulu untuk membuka latihan ini.`
+        : bestPct !== null
+        ? `Nilai Latihan ${topicMeta?.code ?? 'topik'} masih ${bestPct}%. Ulangi hingga mencapai minimal ${minPct}%.`
+        : `Kerjakan Latihan Terarah (${topicMeta?.code ?? 'topik'}) dan capai skor minimal ${minPct}%.`,
+    };
+  }
 
   if (req.kind === 'strategy-quiz') {
     const minPct = req.minScorePct ?? 80;
@@ -1480,7 +2272,7 @@ export function evaluateDailyTask(
     };
   }
 
-  // Default: 'study-visit' — Must open the study module first, then confirm completion (or auto-verify via real activity today)
+  // Default: 'study-visit'
   let autoDoneByRealActivity = false;
   if (task.skillTag === 'reading') {
     if (plan.language === 'ja') {
@@ -1592,7 +2384,6 @@ export function evaluateDayGate(
     status = 'completed';
     isAccessible = true;
   } else if (dayNumber < stats.activeDay) {
-    // Edge case: earlier day wasn't marked done
     status = allRequirementsMet ? 'active-ready-to-finish' : 'active-in-progress';
     isAccessible = true;
   } else if (dayNumber === stats.activeDay) {

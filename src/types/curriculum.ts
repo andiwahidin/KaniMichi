@@ -35,6 +35,11 @@ import type {
   DailyPlanUserProgress,
   ExamGuideUserProgress,
 } from './examGuide';
+import type { TopicMasteryProgress } from './skillTopic';
+import type {
+  SavedGlossaryWord,
+  ScriptBootcampProgress,
+} from './scriptBootcamp';
 
 export type ItemType = 'radical' | 'kanji' | 'vocabulary';
 
@@ -267,6 +272,12 @@ export interface UserState {
   examGuideProgress?: Partial<Record<ExamVariantId, ExamGuideUserProgress>>;
   /** Per-exam variant Day 1..N daily study plan progress */
   dailyPlanProgress?: Partial<Record<ExamVariantId, DailyPlanUserProgress>>;
+  /** Per-topic 4-stage lesson completion & targeted practice mastery across all 3 languages */
+  topicMasteryProgress?: Record<string, TopicMasteryProgress>;
+  /** Per-unit Script & Foundation Bootcamp completion (JA Kana, AR Hijaiyah, EN Phonics/Syntax) */
+  scriptBootcampProgress?: Record<string, ScriptBootcampProgress>;
+  /** Words bookmarked by user via Interactive Click-to-Define Word Glossary */
+  savedGlossaryWords?: SavedGlossaryWord[];
   history: ReviewHistoryEntry[];
   settings: UserSettings;
   streakDays: number;
@@ -301,6 +312,7 @@ export type ActiveView =
   | 'lang-exam'
   | 'exam-guide'
   | 'material-bank'
+  | 'script-bootcamp'
   | 'profile'
   | 'admin';
 

@@ -5,10 +5,14 @@ import {
   BookOpen,
   Calendar,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Circle,
   Clock,
   Compass,
+  FastForward,
   Flame,
+  Languages,
   Layers,
   Lock,
   Play,
@@ -25,13 +29,15 @@ import {
   getDailyStudyPlan,
   getDefaultVariantForLanguage,
   getVariantsForLanguage,
+  PACE_CONFIG,
 } from '../data/dailyCurriculumEngine';
 import { getExamGuideBlueprint } from '../data/examGuides';
 import { EXAM_VARIANT_CATALOG } from '../data/examPackageLoader';
-import type { DailyStudyTask, DailyTaskActionTarget } from '../types/examGuide';
+import type { DailyPaceMode, DailyStudyTask, DailyTaskActionTarget } from '../types/examGuide';
 import type { ExamVariantId } from '../types/examPackage';
 import type { SupportedLanguageId } from '../types/language';
 import { LiveProficiencyCard } from './LiveProficiencyCard';
+import { PhaseSkipPlacementModal } from './PhaseSkipPlacementModal';
 import { ReadinessSummaryStrip } from './ReadinessSummaryStrip';
 
 interface DailyProgramHubProps {
@@ -39,6 +45,7 @@ interface DailyProgramHubProps {
 }
 
 const SKILL_LABEL: Record<string, string> = {
+  script: 'Aksara & Fondasi',
   vocab: 'Kosakata',
   grammar: 'Tata Bahasa',
   reading: 'Membaca',
@@ -101,10 +108,13 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
     openExamGuide,
     openExamHubWithIntent,
     openReadinessCenter,
+    openSkillTopic,
+    openScriptBootcamp,
     toggleDailyTaskDone,
     markDailyTaskVisited,
     completeDailyDayAndAdvance,
     updateDailyPlanPrefs,
+    skipDailyPhasesUpTo,
   } = useApp();
 
   // Live 30s ticker so "Terbuka Besok 00:00" countdown updates smoothly & unlocks at midnight
@@ -184,9 +194,10 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
             const variantId =
               state.examStudyPlans?.[lang]?.variantId ??
               getDefaultVariantForLanguage(lang, activeExamTrack ?? undefined, state.currentLevel);
-            const plan = getDailyStudyPlan(variantId);
-            const guide = getExamGuideBlueprint(variantId);
             const progress = state.dailyPlanProgress?.[variantId];
+            const paceMode: DailyPaceMode = progress?.paceMode ?? 'normal';
+            const plan = getDailyStudyPlan(variantId, paceMode);
+            const guide = getExamGuideBlueprint(variantId);
             const stats = computeDailyPlanStats(plan, progress, liveNow);
             const activeDayObj =
               plan.days.find((d) => d.dayNumber === stats.activeDay) ?? plan.days[0];
@@ -210,7 +221,7 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
                       <p className="text-xs text-slate-500 dark:text-slate-400">
                         {stats.isWaitingForTomorrow
                           ? `Terbuka besok 00:00 (${stats.countdownLabel})`
-                          : `Day ${stats.activeDay} · ${activeDayObj.phaseTitle}`}
+                          : `${plan.totalMonthsLabel} · ${activeDayObj.phaseTitle}`}
                       </p>
                     </div>
                     <span className="text-xs font-mono-num font-bold text-slate-600 dark:text-slate-300">
@@ -322,6 +333,10 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
           );
         } else if (target.kind === 'readiness') {
           openReadinessCenter({ variantId, tab: 'roadmap' }, scope);
+        } else if (target.kind === 'topic') {
+          openSkillTopic(target.topicId, target.initialStage);
+        } else if (target.kind === 'script-bootcamp') {
+          openScriptBootcamp(target.language, target.unitId);
         }
       }}
       activeExamTrack={activeExamTrack}
@@ -329,6 +344,7 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
       toggleDailyTaskDone={toggleDailyTaskDone}
       completeDailyDayAndAdvance={completeDailyDayAndAdvance}
       updateDailyPlanPrefs={updateDailyPlanPrefs}
+      skipDailyPhasesUpTo={skipDailyPhasesUpTo}
     />
   );
 };
@@ -349,7 +365,12 @@ interface LanguageDailyWorkspaceProps {
   ) => void;
   updateDailyPlanPrefs: (
     variantId: ExamVariantId,
-    prefs: { paceMode?: 'normal' | 'intensive'; targetExamDate?: string | null }
+    prefs: { paceMode?: DailyPaceMode; targetExamDate?: string | null }
+  ) => void;
+  skipDailyPhasesUpTo: (
+    variantId: ExamVariantId,
+    targetPhaseNumber: number,
+    targetStartDay: number
   ) => void;
 }
 
@@ -364,8 +385,9 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
   toggleDailyTaskDone,
   completeDailyDayAndAdvance,
   updateDailyPlanPrefs,
+  skipDailyPhasesUpTo,
 }) => {
-  const { state, setActiveView, openExamGuide, openReadinessCenter } = useApp();
+  const { state, setActiveView, openExamGuide, openReadinessCenter, openScriptBootcamp } = useApp();
   const cfg = LANG_CONFIG[lang];
   const variants = useMemo(() => getVariantsForLanguage(lang), [lang]);
 
@@ -376,6 +398,11 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
 
   const [selectedVariant, setSelectedVariant] = useState<ExamVariantId>(defaultVariant);
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
+  const [skipModalTarget, setSkipModalTarget] = useState<{
+    phaseNumber: number;
+    phaseTitle: string;
+    startDay: number;
+  } | null>(null);
 
   useEffect(() => {
     if (!variants.includes(selectedVariant)) {
@@ -383,22 +410,28 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
     }
   }, [variants, selectedVariant, defaultVariant]);
 
-  const plan = useMemo(() => getDailyStudyPlan(selectedVariant), [selectedVariant]);
-  const guide = useMemo(() => getExamGuideBlueprint(selectedVariant), [selectedVariant]);
   const progress = state.dailyPlanProgress?.[selectedVariant];
+  const paceMode: DailyPaceMode = progress?.paceMode ?? 'normal';
+  const plan = useMemo(
+    () => getDailyStudyPlan(selectedVariant, paceMode),
+    [selectedVariant, paceMode]
+  );
+  const guide = useMemo(() => getExamGuideBlueprint(selectedVariant), [selectedVariant]);
   const stats = useMemo(
     () => computeDailyPlanStats(plan, progress, liveNow),
     [plan, progress, liveNow]
   );
 
   const [viewedDayNumber, setViewedDayNumber] = useState<number>(stats.activeDay);
+  const [selectedMonth, setSelectedMonth] = useState<number>(Math.ceil(stats.activeDay / 30));
   const [selectedWeek, setSelectedWeek] = useState<number>(Math.ceil(stats.activeDay / 7));
 
   useEffect(() => {
     setViewedDayNumber(stats.activeDay);
+    setSelectedMonth(Math.ceil(stats.activeDay / 30));
     setSelectedWeek(Math.ceil(stats.activeDay / 7));
     setLockedNotice(null);
-  }, [selectedVariant, stats.activeDay]);
+  }, [selectedVariant, paceMode, stats.activeDay]);
 
   const viewedDay =
     plan.days.find((d) => d.dayNumber === viewedDayNumber) ?? plan.days[0];
@@ -417,11 +450,36 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
     [viewedDay]
   );
 
-  const totalWeeks = Math.ceil(plan.totalDays / 7);
+  const totalMonths = Math.max(1, Math.ceil(plan.totalDays / 30));
+  const weeksInSelectedMonth = useMemo(() => {
+    const startDay = (selectedMonth - 1) * 30 + 1;
+    const endDay = Math.min(plan.totalDays, selectedMonth * 30);
+    const firstW = Math.ceil(startDay / 7);
+    const lastW = Math.ceil(endDay / 7);
+    const list: number[] = [];
+    for (let w = firstW; w <= lastW; w += 1) list.push(w);
+    return list;
+  }, [plan.totalDays, selectedMonth]);
+
+  useEffect(() => {
+    if (weeksInSelectedMonth.length > 0 && !weeksInSelectedMonth.includes(selectedWeek)) {
+      setSelectedWeek(weeksInSelectedMonth[0]);
+    }
+  }, [weeksInSelectedMonth, selectedWeek]);
+
   const weekDays = useMemo(
     () => plan.days.filter((d) => d.weekNumber === selectedWeek),
     [plan.days, selectedWeek]
   );
+
+  const estimatedFinishDateLabel = useMemo(() => {
+    const ms = liveNow + stats.remainingDays * 24 * 60 * 60 * 1000;
+    return new Date(ms).toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  }, [liveNow, stats.remainingDays]);
 
   const handleSelectVariant = (vId: ExamVariantId) => {
     setSelectedVariant(vId);
@@ -447,6 +505,7 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
     }
     setLockedNotice(null);
     setViewedDayNumber(dayNumber);
+    setSelectedMonth(Math.ceil(dayNumber / 30));
     setSelectedWeek(Math.ceil(dayNumber / 7));
   };
 
@@ -456,6 +515,7 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
     completeDailyDayAndAdvance(selectedVariant, viewedDay.dayNumber, ids);
     const next = Math.min(plan.totalDays, viewedDay.dayNumber + 1);
     setViewedDayNumber(next);
+    setSelectedMonth(Math.ceil(next / 30));
     setSelectedWeek(Math.ceil(next / 7));
   };
 
@@ -579,7 +639,7 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1 min-w-0">
             <p className={`text-xs font-extrabold uppercase tracking-wider ${cfg.accentText}`}>
-              {cfg.subtitle} · Program {plan.totalDays} Hari Bertahap
+              {cfg.subtitle} · {plan.totalDays} Hari ({plan.totalMonthsLabel}) · Dari Nol s.d. Siap Ujian
             </p>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               {guide.title} — Jadwal Belajar &amp; Ujian Harian
@@ -591,8 +651,8 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
               </span>{' '}
               · Rata-rata{' '}
               <span className="font-mono-num font-semibold">{plan.avgMinutesPerDay} mnt/hari</span>{' '}
-              · Target{' '}
-              <span className="font-mono-num font-semibold">{guide.scoring.passingRuleSummary}</span>
+              · Estimasi siap{' '}
+              <span className="font-mono-num font-semibold">{estimatedFinishDateLabel}</span>
             </p>
           </div>
 
@@ -622,40 +682,82 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
           </div>
         </div>
 
-        {/* Variant Switcher */}
-        {variants.length > 1 && (
-          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 mr-1">
-              Target Ujian:
-            </span>
-            {variants.map((vId) => {
-              const meta = EXAM_VARIANT_CATALOG.find((v) => v.id === vId);
-              const vPlan = getDailyStudyPlan(vId);
-              const active = vId === selectedVariant;
-              return (
-                <button
-                  key={vId}
-                  type="button"
-                  onClick={() => handleSelectVariant(vId)}
-                  className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
-                    active
-                      ? 'border-sky-600 bg-sky-600 text-white'
-                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
-                  }`}
-                >
-                  {meta?.shortLabel ?? vId.toUpperCase()}
-                  <span
-                    className={`ml-1.5 font-mono-num ${
-                      active ? 'text-sky-100' : 'text-slate-400'
+        {/* Pace Mode Selector + Variant Switcher Row */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+          {variants.length > 1 ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold text-slate-500 dark:text-slate-400 mr-1">
+                Target Ujian:
+              </span>
+              {variants.map((vId) => {
+                const meta = EXAM_VARIANT_CATALOG.find((v) => v.id === vId);
+                const vPlan = getDailyStudyPlan(vId, paceMode);
+                const active = vId === selectedVariant;
+                return (
+                  <button
+                    key={vId}
+                    type="button"
+                    onClick={() => handleSelectVariant(vId)}
+                    className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                      active
+                        ? 'border-sky-600 bg-sky-600 text-white'
+                        : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
-                    ({vPlan.totalDays}h)
-                  </span>
-                </button>
-              );
-            })}
+                    {meta?.shortLabel ?? vId.toUpperCase()}
+                    <span
+                      className={`ml-1.5 font-mono-num ${
+                        active ? 'text-sky-100' : 'text-slate-400'
+                      }`}
+                    >
+                      ({vPlan.totalDays}h)
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="text-xs text-slate-500 dark:text-slate-400">
+              Target Lulus:{' '}
+              <span className="font-semibold text-slate-700 dark:text-slate-200">
+                {guide.scoring.passingRuleSummary}
+              </span>
+            </div>
+          )}
+
+          {/* Segmented Pace Mode Selector */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              Ritme Belajar:
+            </span>
+            <div
+              role="radiogroup"
+              aria-label="Pilih ritme belajar harian"
+              className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 p-0.5"
+            >
+              {(['relaxed', 'normal', 'intensive'] as DailyPaceMode[]).map((mode) => {
+                const active = paceMode === mode;
+                const pCfg = PACE_CONFIG[mode];
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => updateDailyPlanPrefs(selectedVariant, { paceMode: mode })}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                      active
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    {pCfg.shortLabel} · {pCfg.targetMinutesPerDay}m
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        )}
+        </div>
 
         {/* Overall Progress Bar */}
         <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
@@ -739,14 +841,22 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
                     <span className={cfg.accentText}>
-                      Hari ke-{viewedDay.dayNumber} / Day {viewedDay.dayNumber}
+                      Hari ke-{viewedDay.dayNumber} / {plan.totalDays}
                     </span>
                     <span>·</span>
-                    <span>Minggu {viewedDay.weekNumber}</span>
+                    <span>Bulan {viewedDay.monthNumber} · Minggu {viewedDay.weekNumber}</span>
                     <span>·</span>
                     <span>{DAY_KIND_LABEL[viewedDay.dayKind] ?? viewedDay.dayKind}</span>
                     <span>·</span>
                     <span className="font-mono-num">±{viewedDay.totalMinutes} menit</span>
+                    {viewedDay.milestoneNote && (
+                      <>
+                        <span>·</span>
+                        <span className="text-indigo-600 dark:text-indigo-400">
+                          {viewedDay.milestoneNote}
+                        </span>
+                      </>
+                    )}
                     {dayGate.status === 'completed' && (
                       <>
                         <span>·</span>
@@ -770,6 +880,7 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
                     type="button"
                     onClick={() => {
                       setViewedDayNumber(stats.activeDay);
+                      setSelectedMonth(Math.ceil(stats.activeDay / 30));
                       setSelectedWeek(Math.ceil(stats.activeDay / 7));
                     }}
                     className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
@@ -943,6 +1054,17 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
               </button>
               <button
                 type="button"
+                onClick={() => openScriptBootcamp(lang)}
+                className="w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/50 dark:bg-indigo-950/25 text-indigo-800 dark:text-indigo-200 hover:bg-indigo-100/70 dark:hover:bg-indigo-950/50 text-xs font-bold transition-colors cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Languages className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                  Bootcamp Aksara &amp; Fondasi (Fase 0)
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
                 onClick={() =>
                   openReadinessCenter({ variantId: selectedVariant, tab: 'diagnostic' }, lang)
                 }
@@ -957,13 +1079,18 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
             </div>
           </div>
 
-          {/* 4-Phase Progression Ladder */}
+          {/* Multi-Phase Progression Ladder with Verified Phase-Skip Placement */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Peta 4 Fase Program ({plan.totalDays} Hari)
-            </h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Peta {plan.phases.length} Fase ({plan.totalMonthsLabel})
+              </h3>
+              <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+                Mulai Nol / Lompat Fase
+              </span>
+            </div>
             <div className="space-y-2.5">
-              {plan.phases.map((p) => {
+              {plan.phases.map((p, idx) => {
                 const isPhaseLocked = p.dayStart > stats.activeDay;
                 const isCurrentPhase = viewedDay.phaseNumber === p.phase;
                 const phaseDone = Array.from(
@@ -971,32 +1098,68 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
                   (_, i) => p.dayStart + i
                 ).filter((d) => completedDaysSet.has(d)).length;
                 const phaseLen = p.dayEnd - p.dayStart + 1;
+                const prevPhase = idx > 0 ? plan.phases[idx - 1] : null;
+                const canPlacementSkipHere =
+                  isPhaseLocked && Boolean(prevPhase?.canSkipToNextPhase);
                 return (
-                  <button
+                  <div
                     key={p.phase}
-                    type="button"
-                    onClick={() => handleTrySelectDay(p.dayStart)}
-                    className={`w-full text-left rounded-xl border p-3 transition-colors ${
+                    className={`rounded-xl border p-3 transition-colors ${
                       isPhaseLocked
-                        ? 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/60 opacity-65 cursor-not-allowed'
+                        ? 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/60'
                         : isCurrentPhase
-                        ? 'border-sky-500 bg-sky-50/60 dark:bg-sky-950/25 cursor-pointer'
-                        : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 hover:bg-slate-100/70 dark:hover:bg-slate-800/50 cursor-pointer'
+                        ? 'border-sky-500 bg-sky-50/60 dark:bg-sky-950/25'
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                      <span className="text-slate-900 dark:text-white inline-flex items-center gap-1.5">
-                        {isPhaseLocked && <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />}
-                        {p.title}
-                      </span>
-                      <span className="font-mono-num text-slate-500 dark:text-slate-400">
-                        H{p.dayStart}–H{p.dayEnd} ({phaseDone}/{phaseLen})
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {p.focus}
-                    </p>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => handleTrySelectDay(p.dayStart)}
+                      className={`w-full text-left ${
+                        isPhaseLocked ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                        <span className="text-slate-900 dark:text-white inline-flex items-center gap-1.5">
+                          {isPhaseLocked && <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />}
+                          {p.title}
+                        </span>
+                        <span className="font-mono-num text-slate-500 dark:text-slate-400 shrink-0">
+                          H{p.dayStart}–{p.dayEnd} ({phaseDone}/{phaseLen})
+                        </span>
+                      </div>
+                      {p.milestoneBadge && (
+                        <p className="mt-0.5 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+                          {p.milestoneBadge}
+                        </p>
+                      )}
+                      <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {p.focus}
+                      </p>
+                    </button>
+
+                    {canPlacementSkipHere && (
+                      <div className="mt-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                          Sudah mahir fase sebelumnya?
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSkipModalTarget({
+                              phaseNumber: p.phase,
+                              phaseTitle: p.title,
+                              startDay: p.dayStart,
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 cursor-pointer whitespace-nowrap"
+                        >
+                          <FastForward className="w-3 h-3" />
+                          Tes Lompat Fase
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -1005,34 +1168,86 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
       </section>
 
       {/* =================================================================== */}
-      {/* WEEKLY DAY TIMELINE MAP (STRICTLY SEQUENTIAL LOCKED DAYS)           */}
+      {/* 3-LEVEL TIMELINE NAVIGATOR: BULAN -> MINGGU -> GRID 7 HARI         */}
       {/* =================================================================== */}
       <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              Peta Jadwal Mingguan (Hari 1 – Hari {plan.totalDays})
+              Peta Jadwal Harian (Hari 1 – Hari {plan.totalDays} · {plan.totalMonthsLabel})
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Setiap hari terbuka secara berurutan keesokan harinya setelah hari sebelumnya diselesaikan dengan nilai baik.
+              Pilih Bulan lalu Minggu untuk menelusuri seluruh kurikulum secara rapi. Hari terbuka berurutan setelah lulus hari sebelumnya.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {Array.from({ length: totalWeeks }, (_, i) => i + 1).map((w) => (
+
+          {/* Month Selector Controls */}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              disabled={selectedMonth <= 1}
+              onClick={() => setSelectedMonth((m) => Math.max(1, m - 1))}
+              aria-label="Bulan sebelumnya"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <select
+              aria-label="Pilih Bulan Jadwal"
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(Number(e.target.value))}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white font-mono-num cursor-pointer"
+            >
+              {Array.from({ length: totalMonths }, (_, i) => i + 1).map((m) => {
+                const startD = (m - 1) * 30 + 1;
+                const endD = Math.min(plan.totalDays, m * 30);
+                return (
+                  <option key={m} value={m}>
+                    Bulan {m} (Hari {startD}–{endD})
+                  </option>
+                );
+              })}
+            </select>
+            <button
+              type="button"
+              disabled={selectedMonth >= totalMonths}
+              onClick={() => setSelectedMonth((m) => Math.min(totalMonths, m + 1))}
+              aria-label="Bulan berikutnya"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            {selectedMonth !== Math.ceil(stats.activeDay / 30) && (
               <button
-                key={w}
                 type="button"
-                onClick={() => setSelectedWeek(w)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono-num transition-colors cursor-pointer ${
-                  selectedWeek === w
-                    ? 'bg-sky-600 text-white'
-                    : 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
-                }`}
+                onClick={() => {
+                  setSelectedMonth(Math.ceil(stats.activeDay / 30));
+                  setSelectedWeek(Math.ceil(stats.activeDay / 7));
+                }}
+                className="rounded-lg border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/40 px-2.5 py-1.5 text-xs font-bold text-sky-700 dark:text-sky-300 hover:bg-sky-100 cursor-pointer whitespace-nowrap"
               >
-                Minggu {w}
+                Bulan Aktif ({Math.ceil(stats.activeDay / 30)})
               </button>
-            ))}
+            )}
           </div>
+        </div>
+
+        {/* Weeks within Selected Month (4-5 buttons max!) */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100 dark:border-slate-800">
+          {weeksInSelectedMonth.map((w) => (
+            <button
+              key={w}
+              type="button"
+              onClick={() => setSelectedWeek(w)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono-num transition-colors cursor-pointer whitespace-nowrap ${
+                selectedWeek === w
+                  ? 'bg-sky-600 text-white'
+                  : 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+              }`}
+            >
+              Minggu {w}
+            </button>
+          ))}
         </div>
 
         {lockedNotice && (
@@ -1113,6 +1328,25 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
       {/* Live Proficiency & Readiness Summary */}
       <LiveProficiencyCard scope={lang} />
       <ReadinessSummaryStrip scope={lang} />
+
+      {/* Verified Phase-Skip Placement Modal */}
+      {skipModalTarget && (
+        <PhaseSkipPlacementModal
+          open={Boolean(skipModalTarget)}
+          variantId={selectedVariant}
+          language={lang}
+          targetPhaseNumber={skipModalTarget.phaseNumber}
+          targetPhaseTitle={skipModalTarget.phaseTitle}
+          targetStartDay={skipModalTarget.startDay}
+          onClose={() => setSkipModalTarget(null)}
+          onPassedSkip={(targetPhaseNum, targetStartDay) => {
+            skipDailyPhasesUpTo(selectedVariant, targetPhaseNum, targetStartDay);
+            setViewedDayNumber(targetStartDay);
+            setSelectedMonth(Math.ceil(targetStartDay / 30));
+            setSelectedWeek(Math.ceil(targetStartDay / 7));
+          }}
+        />
+      )}
     </main>
   );
 };

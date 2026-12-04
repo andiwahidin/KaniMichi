@@ -13,8 +13,11 @@ import {
   Target,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { getScriptBootcampUnits } from '../data/scriptBootcamps';
+import { getSkillTopics } from '../data/skillTopics';
 import type { ActiveView } from '../types/curriculum';
 import type { SupportedLanguageId } from '../types/language';
+import type { SkillTopicDomain } from '../types/skillTopic';
 import { Dashboard } from './Dashboard';
 
 interface MaterialModuleCard {
@@ -38,6 +41,7 @@ export const MaterialBankHub: React.FC = () => {
     lessonQueue,
     openExamGuide,
     openReadinessCenter,
+    openScriptBootcamp,
   } = useApp();
 
   const [jaMode, setJaMode] = useState<'catalog' | 'classic-srs'>('catalog');
@@ -61,7 +65,34 @@ export const MaterialBankHub: React.FC = () => {
     return { ja: availableReviews.length, en, ar };
   }, [availableReviews.length, now, state.langSrsProgress, state.settings.vacationMode]);
 
+  const getTopicMeta = (lang: SupportedLanguageId, skill: SkillTopicDomain): string => {
+    const list = getSkillTopics(lang, skill);
+    if (list.length === 0) return '';
+    const done = list.filter((t) =>
+      Boolean(state.topicMasteryProgress?.[t.id]?.masteredAt)
+    ).length;
+    return `${done}/${list.length} topik · Materi → Latihan`;
+  };
+
+  const getBootcampMeta = (lang: SupportedLanguageId): string => {
+    const units = getScriptBootcampUnits(lang);
+    const done = units.filter((u) => {
+      const p = state.scriptBootcampProgress?.[u.id];
+      return p?.bestScorePct !== null && p?.bestScorePct !== undefined && p.bestScorePct >= u.passMinPct;
+    }).length;
+    return `${done}/${units.length} unit · Fase 0 Fondasi`;
+  };
+
   const jaModules: MaterialModuleCard[] = [
+    {
+      id: 'ja-script-bootcamp',
+      title: 'Bootcamp Aksara: Hiragana & Katakana',
+      subtitle: 'Pelajari 46 Hiragana, 46 Katakana, dakuten, sokuon & yōon lengkap audio & kuis penguasaan.',
+      view: 'script-bootcamp',
+      lang: 'ja',
+      metaText: getBootcampMeta('ja'),
+      Icon: Languages,
+    },
     {
       id: 'ja-levels',
       title: 'Kurikulum 60 Level (N5–N1)',
@@ -82,34 +113,38 @@ export const MaterialBankHub: React.FC = () => {
     },
     {
       id: 'ja-kana-vocab',
-      title: 'Kosakata Kana JLPT (Non-Kanji)',
-      subtitle: 'Hafalan kosakata hiragana/katakana, onomatope, dan kata keterangan resmi JLPT.',
+      title: 'Moji & Goi · Kanji & Kosakata JLPT',
+      subtitle: 'Pelajari radikal, pola bacaan, dan kolokasi kata per topik sebelum masuk latihan & SRS.',
       view: 'kana-vocab',
       lang: 'ja',
+      metaText: getTopicMeta('ja', 'vocab'),
       Icon: BookOpen,
     },
     {
       id: 'ja-grammar',
       title: 'Tata Bahasa (Bunpō N5–N1)',
-      subtitle: 'Pola kalimat resmi, sambungan bentuk, contoh kontras, dan SRS tata bahasa.',
+      subtitle: 'Materi konsep, bedah contoh soal & susun bintang (★), tips, lalu latihan bertipe sama.',
       view: 'grammar',
       lang: 'ja',
+      metaText: getTopicMeta('ja', 'grammar'),
       Icon: BookOpenCheck,
     },
     {
       id: 'ja-reading',
       title: 'Membaca (Dokkai)',
-      subtitle: 'Wacana pendek, menengah, panjang, dan tabel informasi ala soal resmi JLPT.',
+      subtitle: 'Belajar teknik baca cepat & cari informasi per tipe soal Dokkai sebelum latihan wacana.',
       view: 'reading',
       lang: 'ja',
+      metaText: getTopicMeta('ja', 'reading'),
       Icon: BookOpen,
     },
     {
       id: 'ja-listening',
       title: 'Menyimak (Chōkai)',
-      subtitle: 'Audio dialog neural multibahasa dengan pembeda pembicara & transkrip evaluasi.',
+      subtitle: 'Bedah pola dialog, jebakan revisi, dan latihan audio neural per tipe soal Chōkai.',
       view: 'listening',
       lang: 'ja',
+      metaText: getTopicMeta('ja', 'listening'),
       Icon: Headphones,
     },
     {
@@ -130,103 +165,134 @@ export const MaterialBankHub: React.FC = () => {
     },
     {
       id: 'ja-studio',
-      title: 'Studio AI Writing & Speaking',
-      subtitle: 'Latihan menulis karangan/email Jepang dan simulasi percakapan dengan evaluasi rubrik.',
+      title: 'Sakubun & Kaiwa · Writing & Speaking',
+      subtitle: 'Kerangka karangan formal & respons lisan sopan sebelum praktik penuh di Studio AI.',
       view: 'lang-studio',
       lang: 'ja',
+      metaText: getTopicMeta('ja', 'studio'),
       Icon: Sparkles,
     },
   ];
 
   const enModules: MaterialModuleCard[] = [
     {
+      id: 'en-script-bootcamp',
+      title: 'Bootcamp Fonetik, Sintaksis & Logika Inggris',
+      subtitle: 'Kuasai minimal pairs, struktur S-V-O & tenses inti, konektor logis, serta strategi parafrase.',
+      view: 'script-bootcamp',
+      lang: 'en',
+      metaText: getBootcampMeta('en'),
+      Icon: Languages,
+    },
+    {
       id: 'en-vocab',
-      title: 'Academic & Exam Vocabulary SRS',
-      subtitle: 'Kosakata inti TOEFL ITP/iBT, IELTS Academic, dan bisnis TOEIC dengan sistem SRS.',
+      title: 'Academic & Exam Vocabulary (Materi & SRS)',
+      subtitle: 'Bedah context clues, prefiks, dan kolokasi akademik sebelum masuk latihan & SRS.',
       view: 'lang-vocab',
       lang: 'en',
-      metaText: `${dueCounts.en} kartu review due`,
+      metaText: `${getTopicMeta('en', 'vocab')} · ${dueCounts.en} due`,
       Icon: BookOpen,
     },
     {
       id: 'en-grammar',
       title: 'Grammar, Structure & Written Expression',
-      subtitle: 'Aturan klausa, inversi, paralelisme, dan analisis kesalahan ala TOEFL/TOEIC.',
+      subtitle: 'Pelajari pola Subject-Verb, Clause Reduction, dan Error Recognition sebelum latihan soal.',
       view: 'lang-grammar',
       lang: 'en',
+      metaText: getTopicMeta('en', 'grammar'),
       Icon: BookOpenCheck,
     },
     {
       id: 'en-reading',
-      title: 'Reading Comprehension (Academic & Business)',
-      subtitle: 'Wacana akademik, True/False/Not Given, dan teks ganda bisnis untuk IELTS/TOEIC.',
+      title: 'Reading Comprehension (TOEFL · IELTS · TOEIC)',
+      subtitle: 'Materi konsep, bedah contoh, tips, dan latihan khusus per tipe soal Reading.',
       view: 'lang-reading',
       lang: 'en',
+      metaText: getTopicMeta('en', 'reading'),
       Icon: Layers,
     },
     {
       id: 'en-listening',
       title: 'Listening Comprehension (Audio Neural)',
-      subtitle: 'Percakapan kampus, kuliah pendek, dan pengumuman kantor tanpa replay.',
+      subtitle: 'Bedah pola dialog kampus & kuliah akademik sebelum latihan audio multi-pembicara.',
       view: 'lang-listening',
       lang: 'en',
+      metaText: getTopicMeta('en', 'listening'),
       Icon: Headphones,
     },
     {
       id: 'en-studio',
-      title: 'Studio AI Writing & Speaking',
-      subtitle: 'Latihan esai IELTS Task 1/2, TOEFL iBT Writing/Speaking, dan umpan balik rubrik.',
+      title: 'Writing & Speaking Studio (TOEFL · IELTS)',
+      subtitle: 'Kerangka esai & respons speaking model beranotasi sebelum praktik rubrik penuh.',
       view: 'lang-studio',
       lang: 'en',
+      metaText: getTopicMeta('en', 'studio'),
       Icon: Sparkles,
     },
   ];
 
   const arModules: MaterialModuleCard[] = [
     {
+      id: 'ar-script-bootcamp',
+      title: 'Bootcamp Hijaiyah (4 Bentuk), Harakat & Gundul',
+      subtitle: 'Kuasai 28 huruf Hijaiyah sambung, harakat, mad, Al-Syamsiyah/Qamariyah hingga jembatan teks gundul.',
+      view: 'script-bootcamp',
+      lang: 'ar',
+      metaText: getBootcampMeta('ar'),
+      Icon: Languages,
+    },
+    {
       id: 'ar-vocab',
-      title: 'Mufradat & Istilah Akademik TOAFL (SRS)',
-      subtitle: 'Kosakata fusha ilmiah, sosial-humaniora, dan teks keislaman dengan dukungan RTL.',
+      title: 'Mufradat, Akar Kata & Sinonim TOAFL',
+      subtitle: 'Pelajari akar tsulatsi, pola wazan, dan sinonim Fusha sebelum latihan & SRS.',
       view: 'lang-vocab',
       lang: 'ar',
-      metaText: `${dueCounts.ar} kartu review due`,
+      metaText: `${getTopicMeta('ar', 'vocab')} · ${dueCounts.ar} due`,
       Icon: BookOpen,
     },
     {
       id: 'ar-grammar',
-      title: 'Qawaid, Nahwu & Sharaf (Tarakib)',
-      subtitle: 'I’rab, jumlah ismiyah/fi’liyah, na’at-man’ut, idhafah, dan analisis Tahlil al-Khatha’.',
+      title: 'Tarakib wa Ta’birat (Nahwu & Sharaf)',
+      subtitle: 'Materi Nawasikh, I’rab, Idhafah, dan Adad-Ma’dud beserta bedah contoh sebelum latihan.',
       view: 'lang-grammar',
       lang: 'ar',
+      metaText: getTopicMeta('ar', 'grammar'),
       Icon: BookOpenCheck,
     },
     {
       id: 'ar-reading',
-      title: 'Fahmul Maqru’ (Qira’ah Teks Gundul)',
-      subtitle: 'Latihan membaca wacana Arab fusha akademik beserta pertanyaan ide pokok & rujukan dhamir.',
+      title: 'Fahm al-Maqru’ (Qira’ah Teks Gundul)',
+      subtitle: 'Strategi ide pokok & pelacakan dhamir per tipe soal lengkap dengan toggle harakat.',
       view: 'lang-reading',
       lang: 'ar',
+      metaText: getTopicMeta('ar', 'reading'),
       Icon: Layers,
     },
     {
       id: 'ar-listening',
-      title: 'Fahmul Masmu’ (Istima’ Audio Fusha)',
-      subtitle: 'Latihan dialog pendek, percakapan panjang, dan ceramah singkat berbahasa Arab fusha.',
+      title: 'Fahm al-Masmu’ (Istima’ Audio Fusha)',
+      subtitle: 'Bedah dialog pendek & ceramah Fusha beserta penanda sebab-akibat sebelum latihan audio.',
       view: 'lang-listening',
       lang: 'ar',
+      metaText: getTopicMeta('ar', 'listening'),
       Icon: Headphones,
     },
     {
       id: 'ar-studio',
-      title: 'Studio AI Insya’ & Kalam',
-      subtitle: 'Latihan menulis paragraf fusha dan berbicara terstruktur dengan umpan balik langsung.',
+      title: 'Insya’ & Kalam Fusha Studio',
+      subtitle: 'Kerangka paragraf akademik & rawabith Fusha sebelum praktik produksi penuh.',
       view: 'lang-studio',
       lang: 'ar',
+      metaText: getTopicMeta('ar', 'studio'),
       Icon: Sparkles,
     },
   ];
 
   const openModule = (mod: MaterialModuleCard) => {
+    if (mod.view === 'script-bootcamp') {
+      openScriptBootcamp(mod.lang);
+      return;
+    }
     if (activeLanguage !== mod.lang) {
       setActiveLanguage(mod.lang, mod.view);
     } else {

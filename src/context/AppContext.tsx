@@ -72,11 +72,25 @@ import type {
   ProficiencySnapshotSource,
 } from '../types/proficiency';
 import type {
+  DailyPaceMode,
   DailyPlanUserProgress,
   ExamGuideSubTab,
   ExamGuideUserProgress,
   ExamHubLaunchIntent,
 } from '../types/examGuide';
+import type {
+  GlossaryEntry,
+  SavedGlossaryWord,
+  ScriptBootcampLaunchIntent,
+  ScriptBootcampProgress,
+} from '../types/scriptBootcamp';
+import type {
+  SkillTopicDomain,
+  SkillTopicLaunchIntent,
+  TopicLessonStageId,
+  TopicMasteryProgress,
+} from '../types/skillTopic';
+import { getSkillTopicById } from '../data/skillTopics';
 import { getDailyStudyPlan } from '../data/dailyCurriculumEngine';
 import {
   buildProficiencySnapshot,
@@ -276,6 +290,22 @@ interface AppContextValue {
     variantId: ExamVariantId,
     prefs: Partial<Pick<DailyPlanUserProgress, 'paceMode' | 'targetExamDate'>>
   ) => void;
+  skipDailyPhasesUpTo: (
+    variantId: ExamVariantId,
+    targetPhaseNumber: number,
+    targetStartDay: number
+  ) => void;
+  scriptBootcampLaunchIntent: ScriptBootcampLaunchIntent | null;
+  openScriptBootcamp: (language: SupportedLanguageId, unitId?: string) => void;
+  clearScriptBootcampLaunchIntent: () => void;
+  recordScriptBootcampScore: (unitId: string, pct: number, passMinPct: number) => void;
+  toggleSavedGlossaryWord: (entry: GlossaryEntry) => void;
+  skillTopicLaunchIntent: SkillTopicLaunchIntent | null;
+  openSkillTopic: (topicId: string, initialStage?: TopicLessonStageId) => void;
+  clearSkillTopicLaunchIntent: () => void;
+  recordTopicStageVisited: (topicId: string, stage: TopicLessonStageId) => void;
+  completeTopicLesson: (topicId: string) => void;
+  recordTopicPracticeScore: (topicId: string, pct: number, passMinPct: number) => void;
   saveExamStudyPlan: (plan: ExamStudyPlan) => void;
   recordDiagnosticAttempt: (
     attempt: DiagnosticAttemptRecord,
@@ -737,6 +767,118 @@ function mergeCloudAndLocalModules(
     }
   }
 
+  const topicMasteryProgress: Record<string, TopicMasteryProgress> = {
+    ...(remote.topicMasteryProgress ?? {}),
+  };
+  for (const [topicId, localTopic] of Object.entries(local.topicMasteryProgress ?? {})) {
+    const remoteTopic = topicMasteryProgress[topicId];
+    if (!remoteTopic) {
+      topicMasteryProgress[topicId] = localTopic;
+      needsCloudPush = true;
+    } else {
+      const visitedStages = Array.from(
+        new Set<TopicLessonStageId>([
+          ...(remoteTopic.visitedStages ?? []),
+          ...(localTopic.visitedStages ?? []),
+        ])
+      );
+      const comprehensionCheckPassed =
+        Boolean(remoteTopic.comprehensionCheckPassed) ||
+        Boolean(localTopic.comprehensionCheckPassed);
+      const lessonCompletedAt =
+        remoteTopic.lessonCompletedAt && localTopic.lessonCompletedAt
+          ? Math.min(remoteTopic.lessonCompletedAt, localTopic.lessonCompletedAt)
+          : remoteTopic.lessonCompletedAt ?? localTopic.lessonCompletedAt ?? null;
+      const practiceAttempts = Math.max(
+        remoteTopic.practiceAttempts ?? 0,
+        localTopic.practiceAttempts ?? 0
+      );
+      const bestPracticePct =
+        remoteTopic.bestPracticePct === null && localTopic.bestPracticePct === null
+          ? null
+          : Math.max(remoteTopic.bestPracticePct ?? 0, localTopic.bestPracticePct ?? 0);
+      const localNewer = (localTopic.lastUpdatedAt ?? 0) > (remoteTopic.lastUpdatedAt ?? 0);
+      const lastPracticePct = localNewer
+        ? localTopic.lastPracticePct ?? remoteTopic.lastPracticePct
+        : remoteTopic.lastPracticePct ?? localTopic.lastPracticePct;
+      const masteredAt =
+        remoteTopic.masteredAt && localTopic.masteredAt
+          ? Math.min(remoteTopic.masteredAt, localTopic.masteredAt)
+          : remoteTopic.masteredAt ?? localTopic.masteredAt ?? null;
+      if (
+        visitedStages.length > (remoteTopic.visitedStages?.length ?? 0) ||
+        (comprehensionCheckPassed && !remoteTopic.comprehensionCheckPassed) ||
+        (lessonCompletedAt !== null && remoteTopic.lessonCompletedAt === null) ||
+        practiceAttempts > (remoteTopic.practiceAttempts ?? 0) ||
+        (bestPracticePct ?? -1) > (remoteTopic.bestPracticePct ?? -1) ||
+        (masteredAt !== null && remoteTopic.masteredAt === null) ||
+        localNewer
+      ) {
+        topicMasteryProgress[topicId] = {
+          topicId,
+          visitedStages,
+          comprehensionCheckPassed,
+          lessonCompletedAt,
+          practiceAttempts,
+          bestPracticePct,
+          lastPracticePct,
+          masteredAt,
+          lastUpdatedAt: Math.max(remoteTopic.lastUpdatedAt ?? 0, localTopic.lastUpdatedAt ?? 0),
+        };
+        needsCloudPush = true;
+      }
+    }
+  }
+
+  const scriptBootcampProgress: Record<string, ScriptBootcampProgress> = {
+    ...(remote.scriptBootcampProgress ?? {}),
+  };
+  for (const [unitId, localUnit] of Object.entries(local.scriptBootcampProgress ?? {})) {
+    const remoteUnit = scriptBootcampProgress[unitId];
+    if (!remoteUnit) {
+      scriptBootcampProgress[unitId] = localUnit;
+      needsCloudPush = true;
+    } else {
+      const bestScorePct =
+        remoteUnit.bestScorePct === null && localUnit.bestScorePct === null
+          ? null
+          : Math.max(remoteUnit.bestScorePct ?? 0, localUnit.bestScorePct ?? 0);
+      const attempts = Math.max(remoteUnit.attempts ?? 0, localUnit.attempts ?? 0);
+      const completedAt =
+        remoteUnit.completedAt && localUnit.completedAt
+          ? Math.min(remoteUnit.completedAt, localUnit.completedAt)
+          : remoteUnit.completedAt ?? localUnit.completedAt ?? null;
+      if (
+        (bestScorePct ?? -1) > (remoteUnit.bestScorePct ?? -1) ||
+        attempts > (remoteUnit.attempts ?? 0) ||
+        (completedAt !== null && remoteUnit.completedAt === null)
+      ) {
+        scriptBootcampProgress[unitId] = {
+          unitId,
+          bestScorePct,
+          attempts,
+          completedAt,
+          lastUpdatedAt: Math.max(remoteUnit.lastUpdatedAt ?? 0, localUnit.lastUpdatedAt ?? 0),
+        };
+        needsCloudPush = true;
+      }
+    }
+  }
+
+  const savedGlossaryMap = new Map<string, SavedGlossaryWord>();
+  for (const w of remote.savedGlossaryWords ?? []) {
+    savedGlossaryMap.set(w.id, w);
+  }
+  for (const w of local.savedGlossaryWords ?? []) {
+    if (!savedGlossaryMap.has(w.id)) {
+      savedGlossaryMap.set(w.id, w);
+      needsCloudPush = true;
+    }
+  }
+  const savedGlossaryWords = Array.from(savedGlossaryMap.values()).sort(
+    (a, b) => b.savedAt - a.savedAt
+  );
+
   return {
     merged: {
       ...remote,
@@ -762,6 +904,9 @@ function mergeCloudAndLocalModules(
       dailyMissionProgress,
       examGuideProgress,
       dailyPlanProgress,
+      topicMasteryProgress,
+      scriptBootcampProgress,
+      savedGlossaryWords,
       aiTutorHistory,
     },
     needsCloudPush,
@@ -837,6 +982,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     useState<ReadinessLaunchIntent | null>(null);
   const [examHubLaunchIntent, setExamHubLaunchIntent] =
     useState<ExamHubLaunchIntent | null>(null);
+  const [skillTopicLaunchIntent, setSkillTopicLaunchIntent] =
+    useState<SkillTopicLaunchIntent | null>(null);
+  const [scriptBootcampLaunchIntent, setScriptBootcampLaunchIntent] =
+    useState<ScriptBootcampLaunchIntent | null>(null);
 
   const [cloudUser, setCloudUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
@@ -2606,8 +2755,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const setDailyActiveDay = (variantId: ExamVariantId, dayNumber: number) => {
-    const plan = getDailyStudyPlan(variantId);
-    const clamped = Math.min(plan.totalDays, Math.max(1, Math.round(dayNumber)));
     const ts = Date.now();
     setState((prev) => {
       if (!prev) return prev;
@@ -2623,7 +2770,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         targetExamDate: null,
         lastUpdatedAt: null,
       };
-      // Prevent jumping past the highest unlocked sequential day
+      const plan = getDailyStudyPlan(variantId, existing.paceMode ?? 'normal');
+      const clamped = Math.min(plan.totalDays, Math.max(1, Math.round(dayNumber)));
       const maxUnlockedDay = Math.min(plan.totalDays, Math.max(1, existing.activeDay));
       const safeDay = Math.min(clamped, maxUnlockedDay);
       return {
@@ -2645,9 +2793,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     dayNumber: number,
     taskIdsToMarkDone: string[] = []
   ) => {
-    const plan = getDailyStudyPlan(variantId);
-    const clampedDay = Math.min(plan.totalDays, Math.max(1, Math.round(dayNumber)));
-    const nextDay = Math.min(plan.totalDays, clampedDay + 1);
     const ts = Date.now();
     const todayStr = getTodayDateStr(ts);
     setNow(ts);
@@ -2665,6 +2810,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         targetExamDate: null,
         lastUpdatedAt: null,
       };
+      const plan = getDailyStudyPlan(variantId, existing.paceMode ?? 'normal');
+      const clampedDay = Math.min(plan.totalDays, Math.max(1, Math.round(dayNumber)));
+      const nextDay = Math.min(plan.totalDays, clampedDay + 1);
       const completedDays = Array.from(new Set([...existing.completedDays, clampedDay])).sort(
         (a, b) => a - b
       );
@@ -2704,6 +2852,319 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  const skipDailyPhasesUpTo = (
+    variantId: ExamVariantId,
+    targetPhaseNumber: number,
+    targetStartDay: number
+  ) => {
+    const ts = Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: DailyPlanUserProgress = prev.dailyPlanProgress?.[variantId] ?? {
+        activeDay: 1,
+        completedDays: [],
+        completedTaskIds: [],
+        visitedTaskIds: [],
+        completedDayDates: {},
+        lastCompletedDayDate: null,
+        dayUnlockedAt: { 1: ts },
+        paceMode: 'normal',
+        targetExamDate: null,
+        skippedPhaseNumbers: [],
+        lastUpdatedAt: null,
+      };
+      const plan = getDailyStudyPlan(variantId, existing.paceMode ?? 'normal');
+      const safeStart = Math.min(plan.totalDays, Math.max(1, Math.round(targetStartDay)));
+      const skippedDays: number[] = [];
+      const nextCompletedDayDates: Record<number, string> = {
+        ...(existing.completedDayDates ?? {}),
+      };
+      for (let d = 1; d < safeStart; d += 1) {
+        skippedDays.push(d);
+        if (!nextCompletedDayDates[d]) {
+          nextCompletedDayDates[d] = 'placement-skip';
+        }
+      }
+      const completedDays = Array.from(
+        new Set([...existing.completedDays, ...skippedDays])
+      ).sort((a, b) => a - b);
+      const skippedPhasesToAdd: number[] = [];
+      for (let p = 0; p < targetPhaseNumber; p += 1) {
+        skippedPhasesToAdd.push(p);
+      }
+      const skippedPhaseNumbers = Array.from(
+        new Set([...(existing.skippedPhaseNumbers ?? []), ...skippedPhasesToAdd])
+      ).sort((a, b) => a - b);
+
+      return {
+        ...prev,
+        dailyPlanProgress: {
+          ...(prev.dailyPlanProgress ?? {}),
+          [variantId]: {
+            ...existing,
+            activeDay: Math.max(existing.activeDay, safeStart),
+            completedDays,
+            completedDayDates: nextCompletedDayDates,
+            // Do not force wait-until-tomorrow after a verified placement skip!
+            lastCompletedDayDate:
+              existing.lastCompletedDayDate === getTodayDateStr(ts)
+                ? existing.lastCompletedDayDate
+                : 'placement-skip',
+            dayUnlockedAt: {
+              ...(existing.dayUnlockedAt ?? { 1: ts }),
+              [safeStart]: ts,
+            },
+            skippedPhaseNumbers,
+            lastUpdatedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const openScriptBootcamp = (language: SupportedLanguageId, unitId?: string) => {
+    setScriptBootcampLaunchIntent({ language, unitId });
+    if (language !== activeLanguage) {
+      setActiveLanguage(language, 'script-bootcamp');
+    } else {
+      setActiveView('script-bootcamp');
+    }
+  };
+
+  const clearScriptBootcampLaunchIntent = () => {
+    setScriptBootcampLaunchIntent(null);
+  };
+
+  const recordScriptBootcampScore = (
+    unitId: string,
+    pct: number,
+    passMinPct: number
+  ) => {
+    const ts = Date.now();
+    const clampedPct = Math.max(0, Math.min(100, Math.round(pct)));
+    const passed = clampedPct >= passMinPct;
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: ScriptBootcampProgress = prev.scriptBootcampProgress?.[unitId] ?? {
+        unitId,
+        bestScorePct: null,
+        attempts: 0,
+        completedAt: null,
+        lastUpdatedAt: ts,
+      };
+      const bestScorePct =
+        existing.bestScorePct === null
+          ? clampedPct
+          : Math.max(existing.bestScorePct, clampedPct);
+      const activity = updateHistoryAndStreak(prev, 1, passed ? 1 : 0, passed ? 0 : 1, ts, 0, 12);
+      return {
+        ...prev,
+        ...activity,
+        scriptBootcampProgress: {
+          ...(prev.scriptBootcampProgress ?? {}),
+          [unitId]: {
+            ...existing,
+            bestScorePct,
+            attempts: existing.attempts + 1,
+            completedAt: passed ? existing.completedAt ?? ts : existing.completedAt,
+            lastUpdatedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const toggleSavedGlossaryWord = (entry: GlossaryEntry) => {
+    const ts = Date.now();
+    const wordId = `${entry.language}:${entry.term.trim().toLowerCase()}`;
+    setState((prev) => {
+      if (!prev) return prev;
+      const list = prev.savedGlossaryWords ?? [];
+      const exists = list.some((w) => w.id === wordId);
+      const nextList: SavedGlossaryWord[] = exists
+        ? list.filter((w) => w.id !== wordId)
+        : [
+            {
+              id: wordId,
+              language: entry.language,
+              term: entry.term,
+              reading: entry.reading,
+              meaningId: entry.meaningId,
+              rootOrBreakdown: entry.rootOrBreakdown,
+              savedAt: ts,
+            },
+            ...list,
+          ].slice(0, 300);
+      return {
+        ...prev,
+        savedGlossaryWords: nextList,
+      };
+    });
+  };
+
+  const resolveViewForSkillTopic = (
+    language: SupportedLanguageId,
+    skill: SkillTopicDomain
+  ): ActiveView => {
+    if (skill === 'studio') return 'lang-studio';
+    if (language === 'ja') {
+      if (skill === 'reading') return 'reading';
+      if (skill === 'listening') return 'listening';
+      if (skill === 'grammar') return 'grammar';
+      return 'kana-vocab';
+    }
+    if (skill === 'reading') return 'lang-reading';
+    if (skill === 'listening') return 'lang-listening';
+    if (skill === 'grammar') return 'lang-grammar';
+    return 'lang-vocab';
+  };
+
+  const openSkillTopic = (topicId: string, initialStage?: TopicLessonStageId) => {
+    const topic = getSkillTopicById(topicId);
+    if (!topic) return;
+    const targetView = resolveViewForSkillTopic(topic.language, topic.skill);
+    setSkillTopicLaunchIntent({
+      language: topic.language,
+      skill: topic.skill,
+      topicId: topic.id,
+      initialStage,
+    });
+    if (topic.language !== activeLanguage) {
+      setActiveLanguage(topic.language, targetView);
+    } else {
+      setActiveView(targetView);
+    }
+  };
+
+  const clearSkillTopicLaunchIntent = () => {
+    setSkillTopicLaunchIntent(null);
+  };
+
+  const recordTopicStageVisited = (topicId: string, stage: TopicLessonStageId) => {
+    const ts = Date.now();
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: TopicMasteryProgress = prev.topicMasteryProgress?.[topicId] ?? {
+        topicId,
+        visitedStages: [],
+        comprehensionCheckPassed: false,
+        lessonCompletedAt: null,
+        practiceAttempts: 0,
+        bestPracticePct: null,
+        lastPracticePct: null,
+        masteredAt: null,
+        lastUpdatedAt: ts,
+      };
+      if (existing.visitedStages.includes(stage)) return prev;
+      return {
+        ...prev,
+        topicMasteryProgress: {
+          ...(prev.topicMasteryProgress ?? {}),
+          [topicId]: {
+            ...existing,
+            visitedStages: [...existing.visitedStages, stage],
+            lastUpdatedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const completeTopicLesson = (topicId: string) => {
+    const ts = Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: TopicMasteryProgress = prev.topicMasteryProgress?.[topicId] ?? {
+        topicId,
+        visitedStages: [],
+        comprehensionCheckPassed: false,
+        lessonCompletedAt: null,
+        practiceAttempts: 0,
+        bestPracticePct: null,
+        lastPracticePct: null,
+        masteredAt: null,
+        lastUpdatedAt: ts,
+      };
+      const visitedStages = Array.from(
+        new Set<TopicLessonStageId>([
+          ...existing.visitedStages,
+          'concept',
+          'example',
+          'tips',
+        ])
+      );
+      const activity = updateHistoryAndStreak(prev, 1, 1, 0, ts, 0, 10);
+      return {
+        ...prev,
+        ...activity,
+        topicMasteryProgress: {
+          ...(prev.topicMasteryProgress ?? {}),
+          [topicId]: {
+            ...existing,
+            visitedStages,
+            comprehensionCheckPassed: true,
+            lessonCompletedAt: existing.lessonCompletedAt ?? ts,
+            lastUpdatedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
+  const recordTopicPracticeScore = (
+    topicId: string,
+    pct: number,
+    passMinPct: number
+  ) => {
+    const ts = Date.now();
+    const clampedPct = Math.max(0, Math.min(100, Math.round(pct)));
+    const passed = clampedPct >= passMinPct;
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: TopicMasteryProgress = prev.topicMasteryProgress?.[topicId] ?? {
+        topicId,
+        visitedStages: ['concept', 'example', 'tips', 'practice'],
+        comprehensionCheckPassed: true,
+        lessonCompletedAt: ts,
+        practiceAttempts: 0,
+        bestPracticePct: null,
+        lastPracticePct: null,
+        masteredAt: null,
+        lastUpdatedAt: ts,
+      };
+      const bestPracticePct =
+        existing.bestPracticePct === null
+          ? clampedPct
+          : Math.max(existing.bestPracticePct, clampedPct);
+      const visitedStages = Array.from(
+        new Set<TopicLessonStageId>([...existing.visitedStages, 'practice'])
+      );
+      const activity = updateHistoryAndStreak(prev, 1, passed ? 1 : 0, passed ? 0 : 1, ts, 0, 15);
+      return {
+        ...prev,
+        ...activity,
+        topicMasteryProgress: {
+          ...(prev.topicMasteryProgress ?? {}),
+          [topicId]: {
+            ...existing,
+            visitedStages,
+            comprehensionCheckPassed: true,
+            lessonCompletedAt: existing.lessonCompletedAt ?? ts,
+            practiceAttempts: existing.practiceAttempts + 1,
+            bestPracticePct,
+            lastPracticePct: clampedPct,
+            masteredAt: passed ? existing.masteredAt ?? ts : existing.masteredAt,
+            lastUpdatedAt: ts,
+          },
+        },
+      };
+    });
+  };
+
   const updateDailyPlanPrefs = (
     variantId: ExamVariantId,
     prefs: Partial<Pick<DailyPlanUserProgress, 'paceMode' | 'targetExamDate'>>
@@ -2719,6 +3180,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         targetExamDate: null,
         lastUpdatedAt: null,
       };
+      const nextPace: DailyPaceMode = prefs.paceMode ?? existing.paceMode ?? 'normal';
+      const nextPlan = getDailyStudyPlan(variantId, nextPace);
+      const clampedActiveDay = Math.min(nextPlan.totalDays, Math.max(1, existing.activeDay));
       return {
         ...prev,
         dailyPlanProgress: {
@@ -2726,6 +3190,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           [variantId]: {
             ...existing,
             ...prefs,
+            paceMode: nextPace,
+            activeDay: clampedActiveDay,
             lastUpdatedAt: ts,
           },
         },
@@ -3570,6 +4036,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setDailyActiveDay,
         completeDailyDayAndAdvance,
         updateDailyPlanPrefs,
+        skipDailyPhasesUpTo,
+        scriptBootcampLaunchIntent,
+        openScriptBootcamp,
+        clearScriptBootcampLaunchIntent,
+        recordScriptBootcampScore,
+        toggleSavedGlossaryWord,
+        skillTopicLaunchIntent,
+        openSkillTopic,
+        clearSkillTopicLaunchIntent,
+        recordTopicStageVisited,
+        completeTopicLesson,
+        recordTopicPracticeScore,
         saveExamStudyPlan,
         recordDiagnosticAttempt,
         recordActiveLabSession,

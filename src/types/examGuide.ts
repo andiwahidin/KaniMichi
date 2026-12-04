@@ -140,6 +140,7 @@ export interface ExamGuideBlueprint {
 
 export type DailyTaskSkillTag =
   | ExamSkillCategory
+  | 'script'
   | 'blueprint'
   | 'pacing'
   | 'strategy'
@@ -155,10 +156,23 @@ export type DailyTaskActionTarget =
       sectionId?: string;
       subTypeId?: string;
     }
+  | {
+      kind: 'topic';
+      topicId: string;
+      initialStage?: 'concept' | 'example' | 'tips' | 'practice';
+    }
+  | {
+      kind: 'script-bootcamp';
+      language: SupportedLanguageId;
+      unitId: string;
+    }
   | { kind: 'readiness' };
 
 export type DailyTaskVerificationKind =
   | 'study-visit'
+  | 'script-bootcamp'
+  | 'topic-lesson'
+  | 'topic-practice'
   | 'guide-playbooks'
   | 'guide-checklist'
   | 'strategy-quiz'
@@ -169,6 +183,8 @@ export type DailyTaskVerificationKind =
 
 export interface DailyTaskRequirement {
   kind: DailyTaskVerificationKind;
+  topicId?: string;
+  scriptUnitId?: string;
   minScorePct?: number;
   minItems?: number;
   label: string;
@@ -218,31 +234,41 @@ export interface DailyDayGateResult {
   completedDate: string | null;
 }
 
+export type DailyPaceMode = 'relaxed' | 'normal' | 'intensive';
+
 export interface DailyStudyDay {
   dayNumber: number;
+  monthNumber: number;
   weekNumber: number;
-  phaseNumber: 1 | 2 | 3 | 4;
+  phaseNumber: number;
   phaseTitle: string;
   dayKind: 'study' | 'practice' | 'evaluation' | 'consolidation';
   title: string;
   objective: string;
   totalMinutes: number;
+  /** Optional cumulative milestone note (e.g. "Target Kanji #21-30 · Review SRS 15 mnt") */
+  milestoneNote?: string;
   studyTasks: DailyStudyTask[];
   practiceTasks: DailyStudyTask[];
 }
 
 export interface DailyStudyPhaseSummary {
-  phase: 1 | 2 | 3 | 4;
+  phase: number;
   title: string;
   dayStart: number;
   dayEnd: number;
   focus: string;
+  milestoneBadge?: string;
+  canSkipToNextPhase?: boolean;
 }
 
 export interface DailyStudyPlan {
   variantId: ExamVariantId;
   language: SupportedLanguageId;
+  paceMode: DailyPaceMode;
+  standardTotalDays: number;
   totalDays: number;
+  totalMonthsLabel: string;
   avgMinutesPerDay: number;
   phases: DailyStudyPhaseSummary[];
   days: DailyStudyDay[];
@@ -263,7 +289,9 @@ export interface DailyPlanUserProgress {
   completedDayDates?: Record<number, string>;
   lastCompletedDayDate?: string | null;
   dayUnlockedAt?: Record<number, number>;
-  paceMode: 'normal' | 'intensive';
+  /** Phases passed via verified Placement Skip (>= 80%) */
+  skippedPhaseNumbers?: number[];
+  paceMode: DailyPaceMode;
   targetExamDate?: string | null;
   lastUpdatedAt: number | null;
 }

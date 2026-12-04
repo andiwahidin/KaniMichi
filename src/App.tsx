@@ -120,6 +120,16 @@ const MaterialBankHub = lazy(() =>
     default: m.MaterialBankHub,
   }))
 );
+const SkillTopicHub = lazy(() =>
+  import('./components/SkillTopicHub').then((m) => ({
+    default: m.SkillTopicHub,
+  }))
+);
+const ScriptBootcampHub = lazy(() =>
+  import('./components/ScriptBootcampHub').then((m) => ({
+    default: m.ScriptBootcampHub,
+  }))
+);
 
 const ModuleLoadingFallback: React.FC = () => (
   <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -216,24 +226,88 @@ const AppShell: React.FC = () => {
           {activeView === 'lang-home' && <DailyProgramHub scope={workspaceLang} />}
           {activeView === 'exam-guide' && <ExamGuideView mode="standalone" />}
           {activeView === 'material-bank' && <MaterialBankHub />}
+          {activeView === 'script-bootcamp' && <ScriptBootcampHub />}
 
-          {/* Multi-language workspace views (English & Arabic) */}
-          {activeView === 'lang-vocab' && <LanguageVocabSrsHub lang={workspaceLang} />}
-          {activeView === 'lang-grammar' && <LanguageGrammarHub lang={workspaceLang} />}
-          {activeView === 'lang-reading' && <LanguageReadingHub lang={workspaceLang} />}
-          {activeView === 'lang-listening' && <LanguageListeningHub lang={workspaceLang} />}
-          {activeView === 'lang-studio' && <WritingSpeakingStudio />}
+          {/* Multi-language workspace views (English & Arabic) — Topic-First Guided Mastery */}
+          {activeView === 'lang-vocab' && (
+            <SkillTopicHub
+              language={workspaceLang}
+              skill="vocab"
+              archiveLabel="Arsip SRS Kosakata"
+              archiveContent={<LanguageVocabSrsHub lang={workspaceLang} />}
+            />
+          )}
+          {activeView === 'lang-grammar' && (
+            <SkillTopicHub
+              language={workspaceLang}
+              skill="grammar"
+              archiveLabel="Arsip Bank Grammar"
+              archiveContent={<LanguageGrammarHub lang={workspaceLang} />}
+            />
+          )}
+          {activeView === 'lang-reading' && (
+            <SkillTopicHub
+              language={workspaceLang}
+              skill="reading"
+              archiveLabel="Arsip Wacana Reading"
+              archiveContent={<LanguageReadingHub lang={workspaceLang} />}
+            />
+          )}
+          {activeView === 'lang-listening' && (
+            <SkillTopicHub
+              language={workspaceLang}
+              skill="listening"
+              archiveLabel="Arsip Audio Listening"
+              archiveContent={<LanguageListeningHub lang={workspaceLang} />}
+            />
+          )}
+          {activeView === 'lang-studio' && (
+            <SkillTopicHub
+              language={activeLanguage === 'ja' ? 'ja' : workspaceLang}
+              skill="studio"
+              archiveLabel="Studio Praktik Penuh"
+              archiveContent={<WritingSpeakingStudio />}
+            />
+          )}
           {activeView === 'lang-exam' && <MultiExamSimulatorHub lang={workspaceLang} />}
 
-          {/* Existing Japanese / JLPT views (100% preserved) */}
+          {/* Existing Japanese / JLPT views — Topic-First Guided Mastery + 100% preserved archives */}
           {activeView === 'levels' && <CurriculumBrowser mode="levels" />}
           {activeView === 'radicals' && <CurriculumBrowser mode="radicals" />}
           {activeView === 'kanji' && <CurriculumBrowser mode="kanji" />}
           {activeView === 'vocabulary' && <CurriculumBrowser mode="vocabulary" />}
-          {activeView === 'kana-vocab' && <KanaVocabHub />}
-          {activeView === 'grammar' && <GrammarHub />}
-          {activeView === 'reading' && <ReadingHub />}
-          {activeView === 'listening' && <ListeningHub />}
+          {activeView === 'kana-vocab' && (
+            <SkillTopicHub
+              language="ja"
+              skill="vocab"
+              archiveLabel="Arsip Kana & Kosakata"
+              archiveContent={<KanaVocabHub />}
+            />
+          )}
+          {activeView === 'grammar' && (
+            <SkillTopicHub
+              language="ja"
+              skill="grammar"
+              archiveLabel="Arsip Bank Bunpō"
+              archiveContent={<GrammarHub />}
+            />
+          )}
+          {activeView === 'reading' && (
+            <SkillTopicHub
+              language="ja"
+              skill="reading"
+              archiveLabel="Arsip Wacana Dokkai"
+              archiveContent={<ReadingHub />}
+            />
+          )}
+          {activeView === 'listening' && (
+            <SkillTopicHub
+              language="ja"
+              skill="listening"
+              archiveLabel="Arsip Audio Chōkai"
+              archiveContent={<ListeningHub />}
+            />
+          )}
           {activeView === 'writing' && <WritingHub />}
           {activeView === 'pronunciation' && <PronunciationHub />}
           {activeView === 'mock-exam' && <MockExamHub />}
