@@ -32,7 +32,7 @@ const LANGUAGE_OPTIONS: {
     id: 'ja',
     label: 'Bahasa Jepang',
     shortLabel: 'Jepang',
-    subtitle: 'JLPT N5–N1 · 30–60 Hari',
+    subtitle: 'JLPT N5–N1 · 4–24 Bulan',
     accentDot: 'bg-[#E11D48]',
   },
   {
@@ -46,13 +46,14 @@ const LANGUAGE_OPTIONS: {
     id: 'ar',
     label: 'Bahasa Arab',
     shortLabel: 'Arab',
-    subtitle: 'TOAFL · 30 Hari Fusha',
+    subtitle: 'TOAFL · 8 Bulan Fusha',
     accentDot: 'bg-[#059669]',
   },
 ];
 
 const JA_MATERIAL_VIEWS: ActiveView[] = [
   'material-bank',
+  'script-bootcamp',
   'levels',
   'radicals',
   'kanji',
@@ -68,6 +69,7 @@ const JA_MATERIAL_VIEWS: ActiveView[] = [
 
 const LANG_MATERIAL_VIEWS: ActiveView[] = [
   'material-bank',
+  'script-bootcamp',
   'lang-vocab',
   'lang-grammar',
   'lang-reading',
@@ -133,7 +135,7 @@ export const TopBar: React.FC = () => {
   const langDropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const handleOutside = (e: MouseEvent) => {
+    const handleOutside = (e: PointerEvent) => {
       if (
         langDropdownRef.current &&
         !langDropdownRef.current.contains(e.target as Node)
@@ -141,8 +143,17 @@ export const TopBar: React.FC = () => {
         setLangMenuOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLangMenuOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handleOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   // Compute due SRS reviews per scope
@@ -356,12 +367,15 @@ export const TopBar: React.FC = () => {
         {/* Zone 3: Compact Language Switcher + Primary CTA + Mobile Trigger */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
           {/* Header Language Switcher */}
-          <div ref={langDropdownRef} className="relative">
+          <div ref={langDropdownRef} className="sm:relative">
             <button
               type="button"
               aria-haspopup="menu"
               aria-expanded={langMenuOpen}
-              onClick={() => setLangMenuOpen((v) => !v)}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setLangMenuOpen((v) => !v);
+              }}
               className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 min-h-[38px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap transition-colors cursor-pointer"
             >
               <Globe className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
@@ -372,7 +386,7 @@ export const TopBar: React.FC = () => {
             {langMenuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 mt-2 w-60 max-w-[calc(100vw-1.5rem)] rounded-xl bg-white dark:bg-[#161A22] border border-slate-200 dark:border-slate-800 shadow-xl py-1.5 z-50"
+                className="absolute left-3 right-3 top-full mt-1.5 sm:left-auto sm:right-0 sm:mt-2 sm:w-64 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-xl bg-white dark:bg-[#161A22] border border-slate-200 dark:border-slate-800 shadow-xl py-1.5 z-50"
               >
                 <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                   Pilih Jalur Bahasa
@@ -444,7 +458,10 @@ export const TopBar: React.FC = () => {
           <button
             type="button"
             aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
-            onClick={() => setMobileMenuOpen((v) => !v)}
+            onClick={() => {
+              setLangMenuOpen(false);
+              setMobileMenuOpen((v) => !v);
+            }}
             className="lg:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-lg cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
