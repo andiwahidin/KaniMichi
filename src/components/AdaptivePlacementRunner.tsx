@@ -47,6 +47,7 @@ import {
   resolveTierFromIndex,
 } from '../utils/proficiencyEngine';
 import { ActiveSpeakerStage } from './ActiveSpeakerStage';
+import { ExamFormattedText, ExamPromptRenderer } from './ExamPromptRenderer';
 
 interface AdaptivePlacementRunnerProps {
   language: SupportedLanguageId;
@@ -1083,31 +1084,25 @@ export const AdaptivePlacementRunner: React.FC<AdaptivePlacementRunnerProps> = (
               isArabic ? 'font-arabic text-lg' : ''
             }`}
           >
-            {isArabic
-              ? formatArabicDisplay(currentQuestion.passageText, showHarakat)
-              : currentQuestion.passageText}
+            <ExamFormattedText
+              text={currentQuestion.passageText}
+              transformText={(raw) =>
+                isArabic ? formatArabicDisplay(raw, showHarakat) : raw
+              }
+            />
           </p>
         </div>
       )}
 
-      {/* Question Prompt */}
-      <div className="space-y-1.5">
-        <p
-          dir={isArabic ? 'rtl' : 'ltr'}
-          className={`font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed whitespace-pre-line ${
-            isArabic ? 'font-arabic text-xl' : ''
-          }`}
-        >
-          {isArabic
-            ? formatArabicDisplay(currentQuestion.prompt, showHarakat)
-            : currentQuestion.prompt}
-        </p>
-        {currentQuestion.promptSub && (
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            {currentQuestion.promptSub}
-          </p>
-        )}
-      </div>
+      {/* Question Prompt (Authentic Exam Booklet Layout) */}
+      <ExamPromptRenderer
+        prompt={currentQuestion.prompt}
+        promptSub={currentQuestion.promptSub}
+        isArabic={isArabic}
+        transformText={(raw) =>
+          isArabic ? formatArabicDisplay(raw, showHarakat) : raw
+        }
+      />
 
       {/* 4 MCQ Choices */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

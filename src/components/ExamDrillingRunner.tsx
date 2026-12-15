@@ -35,6 +35,7 @@ import {
   generateExamQuestionsWithUserAi,
 } from '../lib/aiTutor';
 import { buildVirtualAiBankPackage } from '../utils/proficiencyEngine';
+import { ExamFormattedText, ExamPromptRenderer } from './ExamPromptRenderer';
 import type {
   AiProductiveTaskGrade,
   DrillingSessionRecord,
@@ -918,7 +919,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
               >
                 {stim.paragraphs?.map((p, i) => (
                   <p key={i} className="whitespace-pre-line">
-                    {renderArabicSafe(p)}
+                    <ExamFormattedText text={p} transformText={renderArabicSafe} />
                   </p>
                 ))}
               </div>
@@ -1028,57 +1029,16 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
               </div>
             )}
 
-            {/* Prompt & Special Formats */}
-            <div dir={isArabic ? 'rtl' : 'ltr'} className="space-y-3 min-w-0">
-              <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed break-words">
-                {renderArabicSafe(q.prompt)}
-              </p>
-
-              {q.format === 'error-id' && q.errorSentenceParts && (
-                <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm sm:text-base leading-loose text-slate-900 dark:text-slate-100 break-words">
-                  {q.errorSentenceParts.map((part, idx) =>
-                    part.segment ? (
-                      <span
-                        key={idx}
-                        className="inline mx-0.5 px-1 rounded bg-sky-50 dark:bg-sky-950/50 underline decoration-2 underline-offset-4 decoration-sky-600 font-semibold"
-                      >
-                        {renderArabicSafe(part.text)}
-                        <sup className="ml-0.5 text-[11px] font-extrabold text-sky-700 dark:text-sky-300">
-                          ({part.segment})
-                        </sup>
-                      </span>
-                    ) : (
-                      <span key={idx}>{renderArabicSafe(part.text)}</span>
-                    )
-                  )}
-                </div>
-              )}
-
-              {q.format === 'star-order' && q.starTemplate && (
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-base font-medium text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5">
-                  <span>{q.starTemplate.before}</span>
-                  {[0, 1, 2, 3].map((slot) => (
-                    <span
-                      key={slot}
-                      className={`inline-flex items-center justify-center min-w-[3.2rem] px-2 py-0.5 border-b-2 font-bold ${
-                        slot === q.starTemplate?.starSlotIndex
-                          ? 'border-amber-500 text-amber-600 dark:text-amber-400 bg-amber-50/70 dark:bg-amber-950/40 rounded-t'
-                          : 'border-slate-400 dark:border-slate-600 text-slate-400'
-                      }`}
-                    >
-                      {slot === q.starTemplate?.starSlotIndex ? '★' : '＿＿'}
-                    </span>
-                  ))}
-                  <span>{q.starTemplate.after}</span>
-                </div>
-              )}
-
-              {q.promptSub && (
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-base text-slate-900 dark:text-slate-100">
-                  {renderArabicSafe(q.promptSub)}
-                </div>
-              )}
-            </div>
+            {/* Prompt & Special Formats (Authentic Exam Booklet Layout) */}
+            <ExamPromptRenderer
+              prompt={q.prompt}
+              promptSub={q.promptSub}
+              format={q.format}
+              errorSentenceParts={q.errorSentenceParts}
+              starTemplate={q.starTemplate}
+              isArabic={isArabic}
+              transformText={renderArabicSafe}
+            />
 
             {/* Answer Controls */}
             {isProd ? (

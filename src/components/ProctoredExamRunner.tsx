@@ -58,6 +58,7 @@ import {
   prefetchHybridDialogue,
   stopHybridDialogue,
 } from '../utils/hybridDialoguePlayer';
+import { ExamPromptRenderer } from './ExamPromptRenderer';
 import { ActiveSpeakerStage } from './ActiveSpeakerStage';
 import { AiExplainButton } from './AiExplainButton';
 import {
@@ -1417,34 +1418,15 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
 
                     {/* Question Stem */}
                     <div dir={isArabic ? 'rtl' : 'ltr'} className="space-y-2 min-w-0">
-                      {question.format === 'error-id' && question.errorSentenceParts ? (
-                        <p className="text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed break-words">
-                          {question.errorSentenceParts.map((part, idx) =>
-                            part.segment ? (
-                              <span
-                                key={idx}
-                                className="inline mx-0.5 underline decoration-2 underline-offset-4 decoration-sky-500 font-semibold"
-                              >
-                                {renderArabicSafe(part.text)}
-                                <sup className="ml-0.5 text-[10px] font-bold text-sky-600 dark:text-sky-400">
-                                  ({part.segment})
-                                </sup>
-                              </span>
-                            ) : (
-                              <span key={idx}>{renderArabicSafe(part.text)}</span>
-                            )
-                          )}
-                        </p>
-                      ) : (
-                        <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed break-words">
-                          {renderArabicSafe(question.prompt)}
-                        </p>
-                      )}
-                      {question.promptSub && (
-                        <p className="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/60 p-3 rounded-lg">
-                          {renderArabicSafe(question.promptSub)}
-                        </p>
-                      )}
+                      <ExamPromptRenderer
+                        prompt={question.prompt}
+                        promptSub={question.promptSub}
+                        format={question.format}
+                        errorSentenceParts={question.errorSentenceParts}
+                        starTemplate={question.starTemplate}
+                        isArabic={isArabic}
+                        transformText={renderArabicSafe}
+                      />
                     </div>
 
                     {/* Productive Response + AI Rubric Evaluation OR Objective User vs Correct */}
@@ -2023,57 +2005,16 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
               </div>
             )}
 
-            {/* QUESTION PROMPT (Specialized renderers for Error-ID & Star-Order ★) */}
-            <div dir={isArabic ? 'rtl' : 'ltr'} className="space-y-3 min-w-0">
-              <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed break-words">
-                {renderArabicSafe(currentQuestion.prompt)}
-              </p>
-
-              {currentQuestion.format === 'error-id' && currentQuestion.errorSentenceParts && (
-                <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm sm:text-lg leading-loose text-slate-900 dark:text-slate-100 break-words">
-                  {currentQuestion.errorSentenceParts.map((part, idx) =>
-                    part.segment ? (
-                      <span
-                        key={idx}
-                        className="inline mx-0.5 px-1 rounded bg-sky-50 dark:bg-sky-950/50 underline decoration-2 underline-offset-4 decoration-sky-600 dark:decoration-sky-400 font-semibold"
-                      >
-                        {renderArabicSafe(part.text)}
-                        <sup className="ml-0.5 text-[11px] font-extrabold text-sky-700 dark:text-sky-300">
-                          ({part.segment})
-                        </sup>
-                      </span>
-                    ) : (
-                      <span key={idx}>{renderArabicSafe(part.text)}</span>
-                    )
-                  )}
-                </div>
-              )}
-
-              {currentQuestion.format === 'star-order' && currentQuestion.starTemplate && (
-                <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm sm:text-lg font-medium text-slate-900 dark:text-white leading-loose flex flex-wrap items-center gap-1.5 break-words">
-                  <span>{currentQuestion.starTemplate.before}</span>
-                  {[0, 1, 2, 3].map((slot) => (
-                    <span
-                      key={slot}
-                      className={`inline-flex items-center justify-center min-w-[2.6rem] sm:min-w-[3.2rem] px-1.5 sm:px-2 py-0.5 border-b-2 text-center font-bold ${
-                        slot === currentQuestion.starTemplate?.starSlotIndex
-                          ? 'border-amber-500 text-amber-600 dark:text-amber-400 bg-amber-50/70 dark:bg-amber-950/40 rounded-t'
-                          : 'border-slate-400 dark:border-slate-600 text-slate-400'
-                      }`}
-                    >
-                      {slot === currentQuestion.starTemplate?.starSlotIndex ? '★' : '＿＿'}
-                    </span>
-                  ))}
-                  <span>{currentQuestion.starTemplate.after}</span>
-                </div>
-              )}
-
-              {currentQuestion.promptSub && (
-                <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-relaxed break-words">
-                  {renderArabicSafe(currentQuestion.promptSub)}
-                </div>
-              )}
-            </div>
+            {/* QUESTION PROMPT (Authentic Exam Booklet Layout) */}
+            <ExamPromptRenderer
+              prompt={currentQuestion.prompt}
+              promptSub={currentQuestion.promptSub}
+              format={currentQuestion.format}
+              errorSentenceParts={currentQuestion.errorSentenceParts}
+              starTemplate={currentQuestion.starTemplate}
+              isArabic={isArabic}
+              transformText={renderArabicSafe}
+            />
 
             {/* ANSWER INPUT: Productive Writing/Speaking, IELTS Short-Answer, OR Multiple Choice */}
             {currentQuestion.format === 'writing' || currentQuestion.format === 'speaking' ? (

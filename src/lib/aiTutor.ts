@@ -736,8 +736,8 @@ function buildCompactQuestionGenPrompt(params: GenerateQuestionsParams): string 
     'MODE JSON RINGKAS: Balas HANYA 1 JSON valid tanpa markdown/teks lain.',
     `Target: ${langHint}. ${taskLine}`,
     avoidList ? `Hindari: ${avoidList}` : '',
-    'Schema: {"q":[{"r":1,"s":"sectionId","st":"subTypeLabel","l":false,"t":"bacaan singkat jika perlu","d":[{"o":"f","x":"dialog"}],"p":"pertanyaan","c":["A","B","C","D"],"a":0,"e":"penjelasan 1 kalimat Indonesia"}]}',
-    'Aturan: c=4 pilihan unik, a=0..3 bervariasi, e=1 kalimat Indonesia singkat. Jika l:true isi d 2-3 baris (o:"f"|"m"|"n"); jika l:false kosongkan d:[].',
+    'Schema: {"q":[{"r":1,"s":"sectionId","st":"subTypeLabel","l":false,"t":"bacaan singkat jika perlu","d":[{"o":"f","x":"dialog"}],"p":"kalimat soal","ps":"instruksi singkat Indonesia","c":["A","B","C","D"],"a":0,"e":"penjelasan 1 kalimat Indonesia"}]}',
+    'Aturan: c=4 pilihan unik, a=0..3 bervariasi, e=1 kalimat Indonesia singkat. Jika ada kata/kanji yang digarisbawahi, WAJIB bungkus dengan <u>...</u> di p/t (contoh: <u>今</u>、何時ですか。); untuk rumpang pakai （　　　） atau ______; untuk JLPT ★ pakai ＿＿ ＿＿ ★ ＿＿; untuk error-ID pakai <u>frasa</u> (A)..(D). Jika l:true isi d 2-3 baris (o:"f"|"m"|"n"); jika l:false kosongkan d:[].',
   ]
     .filter(Boolean)
     .join('\n');
@@ -850,7 +850,7 @@ function sanitizeGeneratedQuestions(
       situationId: String(q.situationId ?? '').trim() || undefined,
       dialogueLines: isListening ? rawLines : undefined,
       prompt: promptVal,
-      promptSub: String(q.promptSub ?? '').trim() || undefined,
+      promptSub: String(q.promptSub ?? q.ps ?? '').trim() || undefined,
       choices,
       answerIndex: ansIdx,
       explanationId,

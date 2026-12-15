@@ -2271,13 +2271,18 @@ ${modeInstructions}
 ${langSpec}
 ${avoidBlock}
 
-ATURAN KUALITAS WAJIB:
+ATURAN KUALITAS & FORMAT SOAL ASLI WAJIB:
 1. Setiap soal HARUS memiliki tepat 4 pilihan jawaban (choices) yang semuanya unik, masuk akal sebagai pengecoh, dan HANYA 1 jawaban yang mutlak benar.
 2. answerIndex adalah indeks 0, 1, 2, atau 3 yang menunjuk ke jawaban benar di array choices (variasikan posisi 0/1/2/3 secara merata!).
 3. explanationId HARUS ditulis dalam Bahasa Indonesia yang jelas, ringkas, dan menjelaskan mengapa jawaban benar serta mengapa pengecoh lain salah.
-4. promptSub adalah instruksi singkat dalam Bahasa Indonesia.
-5. Jika isListening = true, WAJIB isi dialogueLines (3–5 baris percakapan dengan speaker, role: "female" | "male" | "narrator", dan text hanya berisi kalimat yang diucapkan) serta situationId (konteks singkat dalam Bahasa Indonesia). Jika isListening = false, kosongkan dialogueLines sebagai [].
-6. Jangan membuat soal ambigu atau memiliki dua jawaban benar.`;
+4. promptSub adalah instruksi singkat dalam Bahasa Indonesia (seperti rubrik soal asli). JANGAN menuliskan ulang kata target di dalam tanda kurung pada promptSub bila sudah digarisbawahi dengan <u>...</u> di prompt.
+5. FORMAT VISUAL SEPERTI LEMBAR SOAL ASLI:
+   - Jika soal menanyakan kanji/kata/frasa yang digarisbawahi, WAJIB bungkus kata target di dalam prompt atau passageText dengan tag <u>...</u> (contoh: "<u>今</u>、何時ですか。").
+   - Untuk soal isian rumpang, gunakan （　　　） untuk Jepang/Korea atau ______ untuk Inggris/Arab.
+   - Untuk soal susun kalimat JLPT ★, gunakan format 4 slot: "＿＿ ＿＿ ★ ＿＿".
+   - Untuk soal Error Identification TOEFL ITP / TOAFL, tandai 4 segmen uji dengan format "<u>teks</u> (A) ... <u>teks</u> (B) ... <u>teks</u> (C) ... <u>teks</u> (D)".
+6. Jika isListening = true, WAJIB isi dialogueLines (3–5 baris percakapan dengan speaker, role: "female" | "male" | "narrator", dan text hanya berisi kalimat yang diucapkan) serta situationId (konteks singkat dalam Bahasa Indonesia). Jika isListening = false, kosongkan dialogueLines sebagai [].
+7. Jangan membuat soal ambigu atau memiliki dua jawaban benar.`;
 
       const { result: response, usedKeyLabel } = await executeWithAccountKeyFailover(
         cred.keys,

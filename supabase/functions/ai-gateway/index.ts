@@ -2405,13 +2405,18 @@ ${modeInstructions}
 ${langSpec}
 ${avoidBlock}
 
-ATURAN KUALITAS WAJIB:
+ATURAN KUALITAS & FORMAT SOAL ASLI WAJIB:
 1. Setiap soal HARUS memiliki tepat 4 pilihan jawaban (choices) yang semuanya unik dan HANYA 1 jawaban benar.
 2. answerIndex adalah integer 0, 1, 2, atau 3 (variasikan posisi secara merata).
 3. explanationId ditulis ringkas 1–2 kalimat dalam Bahasa Indonesia.
-4. promptSub adalah instruksi singkat 1 kalimat dalam Bahasa Indonesia.
-5. Jika isListening = true, WAJIB isi dialogueLines (2–4 baris percakapan dengan speaker, role: "female" | "male" | "narrator", dan text kalimat yang diucapkan) serta situationId singkat. Jika isListening = false, kosongkan dialogueLines sebagai [].
-6. Kembalikan HANYA JSON valid dengan format:
+4. promptSub adalah instruksi singkat 1 kalimat dalam Bahasa Indonesia (seperti rubrik buku soal ujian asli). JANGAN menuliskan ulang kata target dalam tanda kurung di promptSub jika sudah digarisbawahi di prompt.
+5. FORMAT VISUAL SEPERTI LEMBAR SOAL ASLI:
+   - Jika soal menanyakan bacaan kanji, penulisan kanji, sinonim, kosakata, atau frasa yang digarisbawahi (JLPT Moji-Goi / TOPIK / TOEFL / TOAFL), WAJIB bungkus kata/frasa target di dalam prompt (atau passageText) dengan tag <u>...</u>. Contoh: "<u>今</u>、何時ですか。" dengan promptSub: "Pilihlah cara baca kanji yang digarisbawahi."
+   - Untuk soal isian rumpang, gunakan （　　　） untuk Jepang/Korea atau ______ untuk Inggris/Arab.
+   - Untuk soal susun kalimat JLPT ★ (bunpou-star), gunakan tepat 4 slot: "きのう わたしは ＿＿ ＿＿ ★ ＿＿ 買いました。"
+   - Untuk soal Error Identification TOEFL ITP / TOAFL, bungkus 4 segmen uji dengan format: "<u>amount of</u> (A) ... <u>reaching</u> (B) ... <u>has fluctuated</u> (C) ... <u>over the past decade</u> (D)".
+6. Jika isListening = true, WAJIB isi dialogueLines (2–4 baris percakapan dengan speaker, role: "female" | "male" | "narrator", dan text kalimat yang diucapkan) serta situationId singkat. Jika isListening = false, kosongkan dialogueLines sebagai [].
+7. Kembalikan HANYA JSON valid dengan format:
 {"questions":[{"variantId":"string","difficultyRank":1,"difficultyTier":"string","sectionId":"string","sectionTitle":"string","subTypeId":"string","subTypeLabel":"string","isListening":false,"passageTitle":"","passageText":"","situationId":"","dialogueLines":[],"prompt":"...","promptSub":"...","choices":["A","B","C","D"],"answerIndex":0,"explanationId":"..."}]}`;
 
       const {
