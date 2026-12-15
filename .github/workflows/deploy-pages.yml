@@ -1,8 +1,6 @@
-name: Deploy ke GitHub Pages (Tanpa Server Node.js)
+name: Deploy ke GitHub Pages (Manual · Mode Edge)
 
 on:
-  push:
-    branches: ['main']
   workflow_dispatch:
 
 permissions:
@@ -19,30 +17,48 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repositori
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Siapkan Node.js untuk build statis Vite
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install dependensi
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps
+          else
+            npm install --legacy-peer-deps
+          fi
+
+      - name: Hitung base path GitHub Pages
+        id: pages_base
+        run: |
+          REPO_NAME="${{ github.event.repository.name }}"
+          if [[ "$REPO_NAME" == *.github.io ]]; then
+            echo "base=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=/${REPO_NAME}/" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build aplikasi statis (mode Supabase Edge Function)
         env:
-          VITE_BASE_PATH: './'
+          VITE_BASE_PATH: ${{ steps.pages_base.outputs.base }}
           VITE_AI_GATEWAY_MODE: 'edge'
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
 
       - name: Salin index.html ke 404.html (dukungan SPA GitHub Pages)
         run: cp dist/index.html dist/404.html
 
+      - name: Konfigurasi GitHub Pages
+        uses: actions/configure-pages@v5
+
       - name: Upload artefak GitHub Pages
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: './dist'
 
