@@ -548,7 +548,7 @@ export async function explainWithAi(params: {
   });
 }
 
-export async function generateExamQuestionsWithUserAi(params: {
+type GenerateQuestionsParams = {
   mode: 'adaptive-pack' | 'drilling-batch';
   language: 'ja' | 'en' | 'ar' | 'ko';
   variantId?: string;
@@ -558,20 +558,281 @@ export async function generateExamQuestionsWithUserAi(params: {
   includeListening?: boolean;
   count?: number;
   avoidPrompts?: string[];
-}): Promise<{
+};
+
+const VALID_GENERATED_VARIANTS = new Set<string>([
+  'jlpt-n5',
+  'jlpt-n4',
+  'jlpt-n3',
+  'jlpt-n2',
+  'jlpt-n1',
+  'toefl-itp',
+  'toefl-ibt',
+  'ielts',
+  'toeic',
+  'toafl',
+  'topik-1',
+  'topik-2',
+]);
+
+function extractJsonPayloadFromText(rawText: string): unknown {
+  const cleaned = rawText
+    .replace(/^\uFEFF/, '')
+    .replace(/```(?:json)?\s*/gi, '')
+    .replace(/```/g, '')
+    .trim();
+
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    // Try extracting the outermost JSON object or array
+  }
+
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace >= 0 && lastBrace > firstBrace) {
+    try {
+      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+    } catch {
+      // Continue to array check
+    }
+  }
+
+  const firstBracket = cleaned.indexOf('[');
+  const lastBracket = cleaned.lastIndexOf(']');
+  if (firstBracket >= 0 && lastBracket > firstBracket) {
+    try {
+      return JSON.parse(cleaned.slice(firstBracket, lastBracket + 1));
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+function buildCompactQuestionGenPrompt(params: GenerateQuestionsParams): string {
+  const { mode, language, sectionId, subTypeId, subTypeLabel } = params;
+  const variantId =
+    params.variantId ||
+    (language === 'ja'
+      ? 'jlpt-n5'
+      : language === 'ar'
+      ? 'toafl'
+      : language === 'ko'
+      ? 'topik-1'
+      : 'toefl-itp');
+  const includeListening = params.includeListening !== false;
+  const targetCount = Math.max(4, Math.min(12, Number(params.count) || (mode === 'adaptive-pack' ? 12 : 8)));
+  const avoidList = (params.avoidPrompts ?? [])
+    .slice(0, 6)
+    .map((p) => String(p).slice(0, 50))
+    .join(' | ');
+
+  const langHint =
+    language === 'ja'
+      ? 'Jepang JLPT (moji-goi/bunpou/dokkai/choukai; rank 1=N5..5=N1)'
+      : language === 'en'
+      ? `Inggris ${variantId.toUpperCase()} (structure/reading/listening; rank 1=A1..5=C1)`
+      : language === 'ko'
+      ? 'Korea TOPIK I/II Hangul (reading/listening; rank 1=1급..5=5급)'
+      : 'Arab Fusha berharakat TOAFL (tarakib/qiraah/istima; rank 1=A1..5=C1)';
+
+  const taskLine =
+    mode === 'adaptive-pack'
+      ? `Buat TEPAT ${targetCount} soal penempatan adaptif lintas difficultyRank 1..5 (${includeListening ? 'sertakan 3 soal isListening:true' : 'semua isListening:false'}).`
+      : `Buat TEPAT ${targetCount} soal drilling baru untuk "${variantId}"${sectionId && sectionId !== 'all' ? ` seksi "${sectionId}"` : ''}${subTypeId && subTypeId !== 'all' ? ` tipe "${subTypeLabel || subTypeId}"` : ''}. ${includeListening ? 'Sertakan 1-2 soal isListening:true dengan dialogueLines.' : 'Semua isListening:false.'}`;
+
+  return [
+    'INSTRUKSI KHUSUS MODE JSON: Abaikan format percakapan biasa. Balas HANYA satu objek JSON murni valid tanpa markdown, tanpa kata pembuka/penutup.',
+    `Bahasa & standar: ${langHint}.`,
+    taskLine,
+    avoidList ? `Hindari ulang: ${avoidList}` : '',
+    'Format JSON WAJIB: {"questions":[{"variantId":"string","difficultyRank":1,"difficultyTier":"string","sectionId":"string","sectionTitle":"string","subTypeId":"string","subTypeLabel":"string","isListening":false,"passageTitle":"","passageText":"","situationId":"","dialogueLines":[{"speaker":"Man","role":"male","text":"..."}],"prompt":"...","promptSub":"instruksi singkat Indonesia","choices":["A","B","C","D"],"answerIndex":0,"explanationId":"pembahasan singkat Indonesia"}]}',
+    'Aturan ketat: choices WAJIB 4 string unik, answerIndex integer 0..3 (variasikan posisi), explanationId wajib Bahasa Indonesia. Jika isListening:true isi dialogueLines 3-4 baris alami (role: female|male|narrator, text tanpa label nama); jika false isi dialogueLines:[].',
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+function sanitizeGeneratedQuestions(
+  rawPayload: unknown,
+  params: GenerateQuestionsParams
+): import('../types/proficiency').AiGeneratedQuestionItem[] {
+  const rawQuestions: Record<string, unknown>[] = Array.isArray(rawPayload)
+    ? (rawPayload as Record<string, unknown>[])
+    : rawPayload && typeof rawPayload === 'object' && Array.isArray((rawPayload as { questions?: unknown }).questions)
+    ? ((rawPayload as { questions: Record<string, unknown>[] }).questions)
+    : [];
+
+  const safeLang = params.language;
+  const fallbackVariant =
+    params.variantId ||
+    (safeLang === 'ja'
+      ? 'jlpt-n5'
+      : safeLang === 'ar'
+      ? 'toafl'
+      : safeLang === 'ko'
+      ? 'topik-1'
+      : 'toefl-itp');
+  const nowStamp = Date.now();
+
+  const rankToTier = (r: number): import('../types/proficiency').ProficiencyTierCode => {
+    if (safeLang === 'ja') {
+      return (['N5', 'N4', 'N3', 'N2', 'N1'][Math.max(0, Math.min(4, r - 1))] || 'N5') as import('../types/proficiency').ProficiencyTierCode;
+    }
+    if (safeLang === 'ko') {
+      return (['1급', '2급', '3급', '4급', '5급'][Math.max(0, Math.min(4, r - 1))] || '1급') as import('../types/proficiency').ProficiencyTierCode;
+    }
+    return (['A1', 'A2', 'B1', 'B2', 'C1'][Math.max(0, Math.min(4, r - 1))] || 'B1') as import('../types/proficiency').ProficiencyTierCode;
+  };
+
+  const out: import('../types/proficiency').AiGeneratedQuestionItem[] = [];
+  rawQuestions.forEach((q, idx) => {
+    if (!q || typeof q !== 'object') return;
+    const choices = Array.isArray(q.choices)
+      ? q.choices.map((c) => String(c ?? '').trim()).filter(Boolean)
+      : [];
+    const uniqueChoices = Array.from(new Set(choices));
+    const ansIdx = Number(q.answerIndex);
+    if (choices.length !== 4 || uniqueChoices.length !== 4) return;
+    if (!Number.isInteger(ansIdx) || ansIdx < 0 || ansIdx > 3) return;
+
+    const promptVal = String(q.prompt ?? '').trim();
+    const explanationId = String(q.explanationId ?? '').trim();
+    if (!promptVal || !explanationId) return;
+
+    const rank = Math.max(1, Math.min(5, Math.round(Number(q.difficultyRank) || 2))) as 1 | 2 | 3 | 4 | 5;
+    const rawVar = String(q.variantId ?? fallbackVariant).trim().toLowerCase();
+    let resolvedVariant = VALID_GENERATED_VARIANTS.has(rawVar) ? rawVar : fallbackVariant;
+    if (safeLang === 'ja' && !resolvedVariant.startsWith('jlpt-')) {
+      resolvedVariant = `jlpt-n${6 - rank}`;
+    } else if (safeLang === 'ar') {
+      resolvedVariant = 'toafl';
+    } else if (safeLang === 'ko' && !resolvedVariant.startsWith('topik-')) {
+      resolvedVariant = rank <= 2 ? 'topik-1' : 'topik-2';
+    } else if (
+      safeLang === 'en' &&
+      (resolvedVariant.startsWith('jlpt-') ||
+        resolvedVariant === 'toafl' ||
+        resolvedVariant.startsWith('topik-'))
+    ) {
+      resolvedVariant = 'toefl-itp';
+    }
+
+    const rawLines = Array.isArray(q.dialogueLines)
+      ? q.dialogueLines
+          .map((ln: unknown) => {
+            if (!ln || typeof ln !== 'object') return null;
+            const row = ln as Record<string, unknown>;
+            const lineText = String(row.text ?? '').trim();
+            if (!lineText) return null;
+            const roleRaw = String(row.role ?? 'narrator').toLowerCase();
+            const role: 'female' | 'male' | 'narrator' =
+              roleRaw === 'female' || roleRaw === 'male' ? roleRaw : 'narrator';
+            const speaker =
+              String(row.speaker ?? '').trim() ||
+              (role === 'female' ? 'Woman' : role === 'male' ? 'Man' : 'Narrator');
+            return { speaker, role, text: lineText };
+          })
+          .filter((x): x is { speaker: string; role: 'female' | 'male' | 'narrator'; text: string } => x !== null)
+      : [];
+
+    const isListening = Boolean(q.isListening) && rawLines.length > 0;
+    out.push({
+      id: `aiq-${safeLang}-${nowStamp}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+      language: safeLang,
+      variantId: resolvedVariant as import('../types/examPackage').ExamVariantId,
+      difficultyRank: rank,
+      difficultyTier: rankToTier(rank),
+      sectionId: String(q.sectionId ?? (isListening ? 'listening' : 'general')).trim(),
+      sectionTitle: String(q.sectionTitle ?? (isListening ? 'Listening' : 'Pengetahuan Bahasa')).trim(),
+      subTypeId: String(q.subTypeId ?? (params.subTypeId || 'ai-mixed')).trim(),
+      subTypeLabel: String(q.subTypeLabel ?? (params.subTypeLabel || 'Soal Segar Ujian')).trim(),
+      isListening,
+      passageTitle: String(q.passageTitle ?? '').trim() || undefined,
+      passageText: String(q.passageText ?? '').trim() || undefined,
+      situationId: String(q.situationId ?? '').trim() || undefined,
+      dialogueLines: isListening ? rawLines : undefined,
+      prompt: promptVal,
+      promptSub: String(q.promptSub ?? '').trim() || undefined,
+      choices,
+      answerIndex: ansIdx,
+      explanationId,
+      createdAt: nowStamp,
+      origin: params.mode === 'adaptive-pack' ? 'adaptive-placement' : 'drilling-generator',
+      timesPracticed: 0,
+      timesCorrect: 0,
+    });
+  });
+
+  return out;
+}
+
+let edgeGenerateQuestionsUnsupported = false;
+
+export async function generateExamQuestionsWithUserAi(
+  params: GenerateQuestionsParams
+): Promise<{
   questions: import('../types/proficiency').AiGeneratedQuestionItem[];
   usedKeyLabel?: string;
   usageToday?: AiDailyUsageSummary;
 }> {
-  return requestJson<{
-    questions: import('../types/proficiency').AiGeneratedQuestionItem[];
-    usedKeyLabel?: string;
-    usageToday?: AiDailyUsageSummary;
-  }>('/api/ai/generate-questions', {
-    method: 'POST',
-    edgeAction: 'generate-questions',
-    body: params,
-  });
+  const runViaTutorFallback = async () => {
+    const prompt = buildCompactQuestionGenPrompt(params);
+    const tutorRes = await requestJson<{
+      reply: string;
+      usedKeyLabel?: string;
+      usageToday?: AiDailyUsageSummary;
+    }>('/api/ai/tutor', {
+      method: 'POST',
+      edgeAction: 'tutor',
+      body: {
+        language: params.language,
+        examTarget: params.variantId,
+        messages: [{ role: 'user', content: prompt }],
+      },
+    });
+    const parsed = extractJsonPayloadFromText(tutorRes.reply || '');
+    const sanitized = sanitizeGeneratedQuestions(parsed, params);
+    if (sanitized.length === 0) {
+      throw new AiApiError(
+        'AI belum mengembalikan format soal yang valid. Silakan coba klik ulang, atau deploy ulang Edge Function ai-gateway terbaru untuk mode terstruktur.',
+        502,
+        'AI_QUESTION_PARSE_FAILED'
+      );
+    }
+    return {
+      questions: sanitized,
+      usedKeyLabel: tutorRes.usedKeyLabel,
+      usageToday: tutorRes.usageToday,
+    };
+  };
+
+  if (edgeGenerateQuestionsUnsupported) {
+    return runViaTutorFallback();
+  }
+
+  try {
+    return await requestJson<{
+      questions: import('../types/proficiency').AiGeneratedQuestionItem[];
+      usedKeyLabel?: string;
+      usageToday?: AiDailyUsageSummary;
+    }>('/api/ai/generate-questions', {
+      method: 'POST',
+      edgeAction: 'generate-questions',
+      body: params,
+    });
+  } catch (err) {
+    const isUnknownEdgeAction =
+      err instanceof AiApiError &&
+      err.status === 400 &&
+      /action tidak dikenali/i.test(err.message);
+    if (isUnknownEdgeAction) {
+      edgeGenerateQuestionsUnsupported = true;
+      return runViaTutorFallback();
+    }
+    throw err;
+  }
 }
 
 export function blobToBase64(blob: Blob): Promise<string> {
