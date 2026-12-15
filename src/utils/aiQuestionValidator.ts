@@ -452,11 +452,32 @@ function normalizeCmp(s: string): string {
 }
 
 function hasBlankSlot(text: string): boolean {
-  return /（[\s　]*）|\([\s　]{1,}\)|_{2,}|＿{2,}|\[[\s　]*\]/.test(text);
+  return /（[\s　….]*）|\([\s　….]*\)|_{2,}|＿{2,}|\[[\s　….]*\]|【[\s　….]*】|……|——/.test(text);
 }
 
 function hasUnderlineTag(text: string): boolean {
   return /<u>[\s\S]+?<\/u>/i.test(text);
+}
+
+/**
+ * Normalizes harmless AI underline variations (__word__, **word**, 【word】) into <u>word</u>
+ * when an underlined question format is expected.
+ */
+function normalizeUnderlineMarkup(text: string): string {
+  if (hasUnderlineTag(text)) return text;
+  if (/__([^_\n]{1,60})__/.test(text)) {
+    return text.replace(/__([^_\n]{1,60})__/, '<u>$1</u>');
+  }
+  if (/\*\*([^*\n]{1,60})\*\*/.test(text)) {
+    return text.replace(/\*\*([^*\n]{1,60})\*\*/, '<u>$1</u>');
+  }
+  if (/【([^】\n]{1,40})】/.test(text)) {
+    return text.replace(/【([^】\n]{1,40})】/, '<u>$1</u>');
+  }
+  if (/「([^」\n]{1,24})」/.test(text)) {
+    return text.replace(/「([^」\n]{1,24})」/, '<u>$1</u>');
+  }
+  return text;
 }
 
 function extractUnderlinedText(text: string): string {
@@ -468,8 +489,33 @@ function containsJapaneseKanji(text: string): boolean {
   return /[\u4E00-\u9FFF]/.test(text);
 }
 
+function normalizeErrorMarkers(text: string): string {
+  return text
+    .replace(/\[([A-D])\]/g, '($1)')
+    .replace(/（([A-D])）/g, '($1)');
+}
+
 function hasAllErrorMarkers(text: string): boolean {
-  return /\(A\)/i.test(text) && /\(B\)/i.test(text) && /\(C\)/i.test(text) && /\(D\)/i.test(text);
+  const norm = normalizeErrorMarkers(text);
+  return /\(A\)/i.test(norm) && /\(B\)/i.test(norm) && /\(C\)/i.test(norm) && /\(D\)/i.test(norm);
+}
+
+function extractErrorIdChoicesFromPrompt(prompt: string): string[] {
+  const norm = normalizeErrorMarkers(prompt);
+  const found: Record<string, string> = {};
+  const ulRe = /<u>([\s\S]+?)<\/u>\s*\(([A-D])\)/gi;
+  let m: RegExpExecArray | null;
+  while ((m = ulRe.exec(norm)) !== null) {
+    const seg = m[1].trim();
+    const letter = m[2].toUpperCase();
+    if (seg && !found[letter]) {
+      found[letter] = `(${letter}) ${seg}`;
+    }
+  }
+  if (found.A && found.B && found.C && found.D) {
+    return [found.A, found.B, found.C, found.D];
+  }
+  return [];
 }
 
 function shuffleDeterministicButVaried<T>(arr: T[], seed: number): T[] {
@@ -487,15 +533,116 @@ function shuffleDeterministicButVaried<T>(arr: T[], seed: number): T[] {
 
 function rebuildStarBarInPrompt(prompt: string, starSlotIndex: number): string | null {
   const starBar = [0, 1, 2, 3].map((i) => (i === starSlotIndex ? '★' : '＿＿')).join(' ');
-  // Replace an existing 4-slot sequence containing ★ and blanks
-  const starPattern = /(?:[＿_]{1,}|★)(?:\s*[　 ]+\s*(?:[＿_]{1,}|★)){2,4}/;
-  if (starPattern.test(prompt)) {
-    return prompt.replace(starPattern, starBar);
+  // Replace an existing 3-5 slot sequence containing ★ and blanks (with or without spaces/parens)
+  const spacedPattern = /(?:[＿_]{1,}|★|（[\s　]*）|\([\s　]*\))(?:\s*[　 ]*\s*(?:[＿_]{1,}|★|（[\s　]*）|\([\s　]*\))){2,4}/;
+  if (spacedPattern.test(prompt)) {
+    const matched = prompt.match(spacedPattern)?.[0] || '';
+    if (matched.includes('★')) {
+      return prompt.replace(spacedPattern, starBar);
+    }
   }
   if (prompt.includes('★')) {
     return prompt.replace(/★/, starBar);
   }
   return null;
+}
+
+/**
+ * Resilient JSON parser for AI question batches.
+ * Strips markdown fences and, if output was truncated mid-array,
+ * recovers every complete question object inside `"questions": [...]`.
+ */
+export function parseQuestionsJsonResilient(rawText: string): {
+  questions: Record<string, unknown>[];
+} {
+  const cleaned = String(rawText || '')
+    .replace(/^\uFEFF/, '')
+    .replace(/```(?:json)?\s*/gi, '')
+    .replace(/```/g, '')
+    .trim();
+
+  if (!cleaned) return { questions: [] };
+
+  const tryExtract = (parsed: unknown): Record<string, unknown>[] | null => {
+    if (Array.isArray(parsed)) return parsed as Record<string, unknown>[];
+    if (parsed && typeof parsed === 'object') {
+      const obj = parsed as { questions?: unknown; q?: unknown };
+      if (Array.isArray(obj.questions)) return obj.questions as Record<string, unknown>[];
+      if (Array.isArray(obj.q)) return obj.q as Record<string, unknown>[];
+    }
+    return null;
+  };
+
+  try {
+    const direct = tryExtract(JSON.parse(cleaned));
+    if (direct) return { questions: direct };
+  } catch {
+    // Fall through to recovery
+  }
+
+  // Try outermost {...}
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace >= 0 && lastBrace > firstBrace) {
+    try {
+      const sliced = tryExtract(JSON.parse(cleaned.slice(firstBrace, lastBrace + 1)));
+      if (sliced) return { questions: sliced };
+    } catch {
+      // Fall through to object-by-object salvage
+    }
+  }
+
+  // Salvage complete top-level objects inside `"questions": [ ...` even if truncated at the end
+  const qKeyIdx = cleaned.indexOf('"questions"');
+  const arrStart =
+    qKeyIdx >= 0 ? cleaned.indexOf('[', qKeyIdx) : cleaned.indexOf('[');
+  if (arrStart < 0) return { questions: [] };
+
+  const salvaged: Record<string, unknown>[] = [];
+  let inString = false;
+  let escapeNext = false;
+  let depth = 0;
+  let objStart = -1;
+
+  for (let i = arrStart + 1; i < cleaned.length; i += 1) {
+    const ch = cleaned[i];
+    if (escapeNext) {
+      escapeNext = false;
+      continue;
+    }
+    if (ch === '\\' && inString) {
+      escapeNext = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      continue;
+    }
+    if (inString) continue;
+
+    if (ch === '{') {
+      if (depth === 0) objStart = i;
+      depth += 1;
+    } else if (ch === '}') {
+      depth -= 1;
+      if (depth === 0 && objStart >= 0) {
+        const candidate = cleaned.slice(objStart, i + 1);
+        try {
+          const parsedObj = JSON.parse(candidate);
+          if (parsedObj && typeof parsedObj === 'object' && !Array.isArray(parsedObj)) {
+            salvaged.push(parsedObj as Record<string, unknown>);
+          }
+        } catch {
+          // Skip malformed object
+        }
+        objStart = -1;
+      }
+    } else if (ch === ']' && depth === 0) {
+      break;
+    }
+  }
+
+  return { questions: salvaged };
 }
 
 function rankToTierCode(lang: SupportedGenLang, r: number): ProficiencyTierCode {
@@ -534,20 +681,26 @@ export function sanitizeAndVerifyGeneratedQuestions(
     spec.includeListening !== false
   );
   const strictFmt = spec.strictFormat;
+  // When strictFormat is explicitly specified, it MUST be the single source of truth
+  // without OR-merging conflicting requirements from baseRule (which previously caused 0% pass rates).
   const subtypeRule: SubtypeFormatRule | null = strictFmt
     ? {
         canonicalFormat: strictFmt,
         allowedFormats: [strictFmt],
         formatInstruction: baseRule?.formatInstruction || '',
-        requireBlank: strictFmt === 'fill-blank' || baseRule?.requireBlank,
-        requireUnderline: strictFmt === 'underlined' || baseRule?.requireUnderline,
+        requireBlank: strictFmt === 'fill-blank',
+        requireUnderline:
+          strictFmt === 'underlined' ||
+          (strictFmt === 'comprehension' && Boolean(baseRule?.requireUnderline)),
         requireStar: strictFmt === 'star-order',
         requireErrorMarkers: strictFmt === 'error-id',
-        requirePassage: strictFmt === 'comprehension' || baseRule?.requirePassage,
+        requirePassage:
+          strictFmt === 'comprehension' ||
+          (strictFmt === 'fill-blank' && Boolean(baseRule?.requirePassage)),
         requireListening: strictFmt === 'listening',
         forbidStar: strictFmt !== 'star-order',
-        kanjiReadingMode: baseRule?.kanjiReadingMode,
-        kanjiWritingMode: baseRule?.kanjiWritingMode,
+        kanjiReadingMode: strictFmt === 'underlined' ? baseRule?.kanjiReadingMode : false,
+        kanjiWritingMode: strictFmt === 'underlined' ? baseRule?.kanjiWritingMode : false,
       }
     : baseRule;
   const targetMax = Math.max(1, Math.min(16, Number(spec.count) || (spec.mode === 'adaptive-pack' ? 15 : 8)));
@@ -565,10 +718,45 @@ export function sanitizeAndVerifyGeneratedQuestions(
 
     let promptVal = String(q.prompt ?? q.p ?? '').trim();
     let promptSub = String(q.promptSub ?? q.ps ?? '').trim() || undefined;
-    const passageText = String(q.passageText ?? q.t ?? '').trim() || undefined;
+    let passageText = String(q.passageText ?? q.t ?? '').trim() || undefined;
     const explanationId = String(q.explanationId ?? q.e ?? '').trim();
     const completedSentence = String(q.completedSentence ?? q.cs ?? '').trim();
-    if (!promptVal || !explanationId) continue;
+    if (!promptVal) continue;
+
+    // Normalize error markers [A]->(A), （A）->(A)
+    if (subtypeRule?.requireErrorMarkers || hasAllErrorMarkers(promptVal)) {
+      promptVal = normalizeErrorMarkers(promptVal);
+    }
+
+    // Normalize harmless underline variations (__word__, **word**, 【word】) when underlined is required
+    if (subtypeRule?.requireUnderline) {
+      if (passageText && !hasUnderlineTag(passageText) && !hasUnderlineTag(promptVal)) {
+        const normP = normalizeUnderlineMarkup(passageText);
+        if (hasUnderlineTag(normP)) {
+          passageText = normP;
+        } else {
+          promptVal = normalizeUnderlineMarkup(promptVal);
+        }
+      } else if (!hasUnderlineTag(promptVal) && !hasUnderlineTag(passageText || '')) {
+        promptVal = normalizeUnderlineMarkup(promptVal);
+      }
+    }
+
+    // If comprehension requires passageText but AI put passage + question together in prompt, auto-split
+    if (subtypeRule?.requirePassage && !passageText && promptVal.includes('\n')) {
+      const blocks = promptVal
+        .split(/\n{2,}|\n/)
+        .map((b) => b.trim())
+        .filter(Boolean);
+      if (blocks.length >= 2) {
+        const lastBlock = blocks[blocks.length - 1];
+        const bodyBlocks = blocks.slice(0, -1).join('\n');
+        if (bodyBlocks.length >= 30) {
+          passageText = bodyBlocks;
+          promptVal = lastBlock;
+        }
+      }
+    }
 
     // Parse dialogue lines
     const rawDialogueSrc = Array.isArray(q.dialogueLines)
@@ -576,7 +764,7 @@ export function sanitizeAndVerifyGeneratedQuestions(
       : Array.isArray(q.d)
       ? q.d
       : [];
-    const rawLines = rawDialogueSrc
+    let rawLines = rawDialogueSrc
       .map((ln: unknown) => {
         if (!ln || typeof ln !== 'object') return null;
         const row = ln as Record<string, unknown>;
@@ -599,7 +787,37 @@ export function sanitizeAndVerifyGeneratedQuestions(
           x !== null
       );
 
-    const isListening = Boolean(q.isListening ?? q.l) && rawLines.length >= 2;
+    // Rescue listening items if AI placed the script inside passageText instead of dialogueLines
+    if (subtypeRule?.requireListening && rawLines.length === 0 && passageText) {
+      const scriptLines = passageText
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (scriptLines.length > 0) {
+        rawLines = scriptLines.map((line, lineIdx) => {
+          const colonMatch = line.match(/^([^:：]{1,24})[:：]\s*(.+)$/);
+          const speaker = colonMatch ? colonMatch[1].trim() : lineIdx % 2 === 0 ? 'Speaker A' : 'Speaker B';
+          const text = colonMatch ? colonMatch[2].trim() : line;
+          const role: 'female' | 'male' | 'narrator' =
+            /woman|female|girl|女|wanita|perempuan/i.test(speaker)
+              ? 'female'
+              : /man|male|boy|男|pria|laki/i.test(speaker)
+              ? 'male'
+              : scriptLines.length === 1
+              ? 'narrator'
+              : lineIdx % 2 === 0
+              ? 'female'
+              : 'male';
+          return { speaker, role, text };
+        });
+        passageText = undefined;
+      }
+    }
+
+    // Allow >= 1 line so announcements/monologues/lectures pass listening validation
+    const isListening =
+      (Boolean(q.isListening ?? q.l) || Boolean(subtypeRule?.requireListening)) &&
+      rawLines.length >= 1;
     const combinedText = `${passageText || ''}\n${promptVal}`;
     const rawFormat = String(q.questionFormat ?? q.fmt ?? '').trim().toLowerCase();
     const isStarCandidate =
@@ -607,7 +825,7 @@ export function sanitizeAndVerifyGeneratedQuestions(
       promptVal.includes('★') ||
       (Array.isArray(q.starOrderedParts) && q.starOrderedParts.length === 4);
 
-    // Enforce subtype rules strictly
+    // Enforce subtype rules cleanly
     if (subtypeRule?.forbidStar && isStarCandidate) continue;
     if (subtypeRule?.requireStar && !isStarCandidate) continue;
     if (subtypeRule?.requireListening && !isListening) continue;
@@ -678,11 +896,28 @@ export function sanitizeAndVerifyGeneratedQuestions(
       if (answerIndex < 0) continue;
 
       // Guarantee explanation cites the true ordered sequence and ★ piece
-      if (!finalExplanation.includes(starAnswer)) {
+      if (!finalExplanation) {
+        finalExplanation = `Urutan yang benar: ${orderedParts.join(' → ')} (posisi ★ ditempati oleh 「${starAnswer}」).`;
+      } else if (!finalExplanation.includes(starAnswer)) {
         finalExplanation = `Urutan yang benar: ${orderedParts.join(' → ')} (posisi ★ ditempati oleh 「${starAnswer}」). ${finalExplanation}`;
       }
     } else if (rawFormat === 'error-id' || subtypeRule?.requireErrorMarkers || hasAllErrorMarkers(combinedText)) {
-      if (rawChoices.length !== 4 || new Set(rawChoices.map(normalizeCmp)).size !== 4) continue;
+      // Reconstruct choices if AI populated distractors or left choices empty
+      let errChoices = rawChoices;
+      if (errChoices.length !== 4) {
+        const extracted = extractErrorIdChoicesFromPrompt(promptVal);
+        if (extracted.length === 4) {
+          errChoices = extracted;
+        } else if (rawCorrectAnswer && rawDistractors.length === 3) {
+          const merged = [rawCorrectAnswer, ...rawDistractors];
+          const orderOf = (s: string) => {
+            const lm = s.match(/^\(?([A-D])\)?/i);
+            return lm ? lm[1].toUpperCase().charCodeAt(0) : 999;
+          };
+          errChoices = [...merged].sort((a, b) => orderOf(a) - orderOf(b));
+        }
+      }
+      if (errChoices.length !== 4 || new Set(errChoices.map(normalizeCmp)).size !== 4) continue;
       // Deterministically catch "all 4 segments are correct" hallucination:
       // if completedSentence equals prompt stripped of <u> and (A)-(D), zero error was injected!
       if (completedSentence) {
@@ -700,18 +935,27 @@ export function sanitizeAndVerifyGeneratedQuestions(
             ? 'Identifikasi satu bagian bergaris bawah (A), (B), (C), atau (D) yang SALAH secara nahwu/sharf dan harus diperbaiki.'
             : 'Identifikasi satu bagian bergaris bawah (A), (B), (C), atau (D) yang SALAH secara tata bahasa dan harus diperbaiki.';
       }
-      choices = rawChoices;
+      choices = errChoices;
 
       if (rawCorrectAnswer) {
         const normCA = normalizeCmp(rawCorrectAnswer);
         answerIndex = choices.findIndex((c) => normalizeCmp(c) === normCA);
         if (answerIndex < 0) {
-          const letterMatch = rawCorrectAnswer.match(/\(([A-D])\)|^([A-D])[\s.):-]/i);
+          const letterMatch = rawCorrectAnswer.match(/\(([A-D])\)|^([A-D])(?:\s|$|[.):-])/i);
           if (letterMatch) {
             const letter = (letterMatch[1] || letterMatch[2]).toUpperCase();
             answerIndex = choices.findIndex((c) =>
               new RegExp(`^\\(?${letter}\\)?(?:\\s|$|[.)])`, 'i').test(c.trim())
             );
+          }
+        }
+        if (answerIndex < 0) {
+          // Match by inner phrase text ignoring (A)/(B)/(C)/(D) prefix
+          const stripPrefix = (s: string) =>
+            normalizeCmp(s.replace(/^\(?[A-D]\)?[\s.):-]*/i, ''));
+          const cleanCA = stripPrefix(rawCorrectAnswer);
+          if (cleanCA) {
+            answerIndex = choices.findIndex((c) => stripPrefix(c) === cleanCA);
           }
         }
       } else {
@@ -728,7 +972,7 @@ export function sanitizeAndVerifyGeneratedQuestions(
 
       if (rawCorrectAnswer) {
         seenOpts.add(normalizeCmp(rawCorrectAnswer));
-        const pool = rawDistractors.length >= 3 ? rawDistractors : rawChoices;
+        const pool = [...rawDistractors, ...rawChoices];
         for (const cand of pool) {
           const norm = normalizeCmp(cand);
           if (!norm || seenOpts.has(norm)) continue;
@@ -753,6 +997,9 @@ export function sanitizeAndVerifyGeneratedQuestions(
     }
 
     const correctChoiceText = choices[answerIndex];
+    if (!finalExplanation) {
+      finalExplanation = `Jawaban yang tepat adalah "${correctChoiceText}".`;
+    }
 
     // Extra format-specific integrity checks
     if (subtypeRule?.kanjiReadingMode) {

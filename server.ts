@@ -23,6 +23,7 @@ import {
 import {
   buildQuestionAuditPrompt,
   buildVerifiedQuestionGenPrompt,
+  parseQuestionsJsonResilient,
   sanitizeAndVerifyGeneratedQuestions,
   sanitizeQuestionAuditResponse,
   type QuestionAuditInput,
@@ -864,40 +865,62 @@ async function generateWithFallback(
     contents: Parameters<GoogleGenAI['models']['generateContent']>[0]['contents'];
     config?: Record<string, unknown>;
     retriesPerModel?: number;
+    timeoutMs?: number;
   }
 ) {
-  const { models, contents, config = {}, retriesPerModel = 2 } = options;
+  const { models, contents, config = {}, retriesPerModel = 2, timeoutMs } = options;
   let lastErr: unknown = null;
 
   for (const model of models) {
-    // Strip thinkingConfig when calling gemini-3.1-flash-lite or gemini-3.5-transcribe
+    // Strip thinkingConfig on lite/transcribe models so fallback runs at maximum speed
     const effectiveConfig = { ...config };
-    if (model.startsWith('gemini-3.1-flash-lite') || model.startsWith('gemini-3.5-transcribe')) {
+    if (
+      model.startsWith('gemini-3.1-flash-lite') ||
+      model.startsWith('gemini-3.5-flash-lite') ||
+      model.startsWith('gemini-3.5-transcribe')
+    ) {
       delete effectiveConfig.thinkingConfig;
     }
 
     for (let attempt = 0; attempt < retriesPerModel; attempt++) {
+      let timer: ReturnType<typeof setTimeout> | null = null;
       try {
-        return await ai.models.generateContent({
+        const callPromise = ai.models.generateContent({
           model,
           contents,
           config: Object.keys(effectiveConfig).length > 0 ? effectiveConfig : undefined,
         });
+        if (timeoutMs && timeoutMs > 0) {
+          const timeoutPromise = new Promise<never>((_, reject) => {
+            timer = setTimeout(() => {
+              reject(
+                new Error(
+                  `504 timeout: Model ${model} melewati batas waktu (${Math.round(timeoutMs / 1000)} detik).`
+                )
+              );
+            }, timeoutMs);
+          });
+          return await Promise.race([callPromise, timeoutPromise]);
+        }
+        return await callPromise;
       } catch (err) {
         lastErr = err;
         const msg = err instanceof Error ? err.message : String(err);
         console.error(`[AI] model=${model} attempt=${attempt + 1} failed:`, msg.slice(0, 300));
 
-        if (!isModelFallbackError(err)) {
+        const isTimeoutErr = msg.includes('504 timeout') || /timeout|timed out/i.test(msg);
+        if (!isTimeoutErr && !isModelFallbackError(err)) {
           throw err;
         }
-        // If quota exhausted (429), immediately switch to next fallback model rather than waiting on the same exhausted model
-        if (msg.includes('429') || msg.toLowerCase().includes('resource_exhausted')) {
+        // On timeout or quota (429), immediately switch to next fallback model
+        if (isTimeoutErr || msg.includes('429') || msg.toLowerCase().includes('resource_exhausted')) {
           break;
         }
         if (attempt < retriesPerModel - 1) {
           await new Promise((r) => setTimeout(r, 900 * (attempt + 1)));
         }
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     }
   }
@@ -2367,17 +2390,21 @@ ${existingNote ? `\nKonteks topik & catatan singkat: ${existingNote}` : ''}`;
         required: ['questions'],
       };
 
+      const startedAt = Date.now();
       const runGenerationRound = async (
         roundSpec: typeof genSpec,
-        roundRequestCount: number
+        roundRequestCount: number,
+        roundTimeoutMs: number
       ) => {
         const roundPrompt = buildVerifiedQuestionGenPrompt(roundSpec, roundRequestCount);
         return executeWithAccountKeyFailover(cred.keys, (ai) =>
           generateWithFallback(ai, {
             models: ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
             contents: roundPrompt,
+            retriesPerModel: 1,
+            timeoutMs: roundTimeoutMs,
             config: {
-              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+              thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
               responseMimeType: 'application/json',
               responseSchema: questionResponseSchema,
             },
@@ -2385,32 +2412,41 @@ ${existingNote ? `\nKonteks topik & catatan singkat: ${existingNote}` : ''}`;
         );
       };
 
-      const firstRequestCount = Math.min(16, targetCount + (targetCount <= 8 ? 2 : 1));
+      const firstRequestCount = Math.min(
+        15,
+        targetCount <= 5 ? targetCount + 1 : targetCount
+      );
       const { result: response, usedKeyLabel } = await runGenerationRound(
         genSpec,
-        firstRequestCount
+        firstRequestCount,
+        38_000
       );
 
-      const raw = JSON.parse((response.text ?? '{"questions":[]}').trim());
+      const raw = parseQuestionsJsonResilient(response.text ?? '');
       let sanitized = sanitizeAndVerifyGeneratedQuestions(raw, genSpec);
 
-      // Automatic 1x top-up retry if strict format validation filtered out items below targetCount
-      if (sanitized.length < targetCount && targetCount <= 12) {
+      // Smart bounded top-up retry: only run if 0 items passed OR less than 60% passed with enough time budget left
+      const elapsedMs = Date.now() - startedAt;
+      const needsTopUp =
+        sanitized.length === 0 ||
+        (sanitized.length < Math.ceil(targetCount * 0.6) && targetCount <= 12 && elapsedMs < 22_000);
+      if (needsTopUp) {
         try {
-          const deficit = targetCount - sanitized.length;
+          const deficit = Math.max(1, targetCount - sanitized.length);
           const topUpSpec = {
             ...genSpec,
             count: deficit,
             avoidPrompts: [
               ...genSpec.avoidPrompts,
               ...sanitized.map((q) => q.prompt),
-            ].slice(0, 20),
+            ].slice(0, 16),
           };
           const { result: topUpRes } = await runGenerationRound(
             topUpSpec,
-            Math.min(10, deficit + 2)
+            Math.min(8, deficit + 1),
+            22_000
           );
-          const topUpRaw = JSON.parse((topUpRes.text ?? '{"questions":[]}').trim());
+          const topUpRaw = parseQuestionsJsonResilient(topUpRes.text ?? '');
           const extra = sanitizeAndVerifyGeneratedQuestions(topUpRaw, topUpSpec);
           sanitized = [...sanitized, ...extra].slice(0, targetCount);
         } catch {
@@ -2513,8 +2549,10 @@ ${existingNote ? `\nKonteks topik & catatan singkat: ${existingNote}` : ''}`;
           generateWithFallback(ai, {
             models: ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
             contents: prompt,
+            retriesPerModel: 1,
+            timeoutMs: 35_000,
             config: {
-              thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
+              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
               responseMimeType: 'application/json',
               responseSchema: {
                 type: Type.OBJECT,

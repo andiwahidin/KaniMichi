@@ -2,6 +2,7 @@ import { getLevelMeta, type CurriculumDataset } from '../data/curriculum';
 import {
   buildQuestionAuditPrompt,
   buildVerifiedQuestionGenPrompt,
+  parseQuestionsJsonResilient,
   resolveSubtypeFormatRule,
   sanitizeAndVerifyGeneratedQuestions,
   sanitizeQuestionAuditResponse,
@@ -809,30 +810,11 @@ export async function generateExamQuestionsWithUserAi(
   usageToday?: AiDailyUsageSummary;
 }> {
   const { signal, ...rawBodyParams } = params;
-  const subtypeRule = resolveSubtypeFormatRule(
-    params.language,
-    params.subTypeId,
-    params.sectionId,
-    params.includeListening !== false
-  );
-  const ref = rawBodyParams.blueprintExample;
-  const compactExampleHint =
-    ref && ref.prompt
-      ? `CONTOH FORMAT ASLI MATERI (TIRU PERSIS STRUKTURNYA): ${ref.prompt.slice(0, 220)}${
-          ref.choices?.length ? ` | Opsi: ${ref.choices.slice(0, 4).join(' / ')}` : ''
-        }`
-      : '';
-  const enrichedTopicContext = [
-    rawBodyParams.topicContext?.trim() || '',
-    subtypeRule ? `ATURAN FORMAT WAJIB: ${subtypeRule.formatInstruction}` : '',
-    compactExampleHint,
-  ]
-    .filter(Boolean)
-    .join('\n')
-    .slice(0, 1600);
+  // Server & Edge Function natively build subtypeRule and blueprintExample blocks;
+  // pass topicContext cleanly without duplicating instructions to keep latency low.
   const bodyParams = {
     ...rawBodyParams,
-    topicContext: enrichedTopicContext || undefined,
+    topicContext: rawBodyParams.topicContext?.trim().slice(0, 1200) || undefined,
   };
 
   const runViaTutorFallback = async () => {
@@ -844,7 +826,7 @@ export async function generateExamQuestionsWithUserAi(
     }>('/api/ai/tutor', {
       method: 'POST',
       edgeAction: 'tutor',
-      timeoutMs: 55_000,
+      timeoutMs: 75_000,
       signal,
       body: {
         language: params.language,
@@ -852,11 +834,11 @@ export async function generateExamQuestionsWithUserAi(
         messages: [{ role: 'user', content: prompt }],
       },
     });
-    const parsed = extractJsonPayloadFromText(tutorRes.reply || '');
+    const parsed = parseQuestionsJsonResilient(tutorRes.reply || '');
     const sanitized = sanitizeGeneratedQuestions(parsed, params);
     if (sanitized.length === 0) {
       throw new AiApiError(
-        'AI belum mengembalikan format soal yang valid. Silakan coba klik ulang.',
+        'AI belum menghasilkan soal yang lolos validasi format resmi. Silakan coba klik ulang.',
         502,
         'AI_QUESTION_PARSE_FAILED'
       );
@@ -880,7 +862,7 @@ export async function generateExamQuestionsWithUserAi(
     }>('/api/ai/generate-questions', {
       method: 'POST',
       edgeAction: 'generate-questions',
-      timeoutMs: 60_000,
+      timeoutMs: 90_000,
       signal,
       body: bodyParams,
     });
@@ -923,7 +905,7 @@ export async function reviewAiQuestionComplaint(
     }>('/api/ai/tutor', {
       method: 'POST',
       edgeAction: 'tutor',
-      timeoutMs: 55_000,
+      timeoutMs: 75_000,
       signal,
       body: {
         language: bodyParams.language,
@@ -960,7 +942,7 @@ export async function reviewAiQuestionComplaint(
     >('/api/ai/review-question', {
       method: 'POST',
       edgeAction: 'review-question',
-      timeoutMs: 55_000,
+      timeoutMs: 75_000,
       signal,
       body: bodyParams as unknown as Record<string, unknown>,
     });

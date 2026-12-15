@@ -722,14 +722,19 @@ async function callGeminiWithFallback(
   let lastStatus = 500;
 
   for (const model of models) {
-    // Strip deprecated sampling params when calling gemini-4-* models
+    // Strip deprecated sampling params on gemini-4-* and thinkingConfig on flash-lite models
     const reqPayload: Record<string, unknown> = { ...payload };
-    if (model.startsWith('gemini-4-') && reqPayload.generationConfig && typeof reqPayload.generationConfig === 'object') {
+    if (reqPayload.generationConfig && typeof reqPayload.generationConfig === 'object') {
       const cleanGenCfg = { ...(reqPayload.generationConfig as Record<string, unknown>) };
-      delete cleanGenCfg.temperature;
-      delete cleanGenCfg.topP;
-      delete cleanGenCfg.topK;
-      delete cleanGenCfg.candidateCount;
+      if (model.startsWith('gemini-4-')) {
+        delete cleanGenCfg.temperature;
+        delete cleanGenCfg.topP;
+        delete cleanGenCfg.topK;
+        delete cleanGenCfg.candidateCount;
+      }
+      if (model.startsWith('gemini-3.5-flash-lite') || model.startsWith('gemini-3.1-flash-lite')) {
+        delete cleanGenCfg.thinkingConfig;
+      }
       reqPayload.generationConfig = cleanGenCfg;
     }
 
@@ -1049,8 +1054,107 @@ function formatLearnerContextPrompt(ctx?: Record<string, unknown>): string {
 }
 
 function parseJsonSafe<T>(raw: string): T {
-  const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-  return JSON.parse(cleaned) as T;
+  const cleaned = String(raw || '')
+    .replace(/^\uFEFF/, '')
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  try {
+    return JSON.parse(cleaned) as T;
+  } catch {
+    const first = cleaned.indexOf('{');
+    const last = cleaned.lastIndexOf('}');
+    if (first >= 0 && last > first) {
+      return JSON.parse(cleaned.slice(first, last + 1)) as T;
+    }
+    throw new Error('JSON respons AI tidak valid.');
+  }
+}
+
+function parseQuestionsJsonResilient(raw: string): { questions: Record<string, unknown>[] } {
+  const cleaned = String(raw || '')
+    .replace(/^\uFEFF/, '')
+    .replace(/```(?:json)?\s*/gi, '')
+    .replace(/```/g, '')
+    .trim();
+  if (!cleaned) return { questions: [] };
+
+  const extractArr = (parsed: unknown): Record<string, unknown>[] | null => {
+    if (Array.isArray(parsed)) return parsed as Record<string, unknown>[];
+    if (parsed && typeof parsed === 'object') {
+      const o = parsed as { questions?: unknown; q?: unknown };
+      if (Array.isArray(o.questions)) return o.questions as Record<string, unknown>[];
+      if (Array.isArray(o.q)) return o.q as Record<string, unknown>[];
+    }
+    return null;
+  };
+
+  try {
+    const direct = extractArr(JSON.parse(cleaned));
+    if (direct) return { questions: direct };
+  } catch {
+    // Fall through
+  }
+
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace >= 0 && lastBrace > firstBrace) {
+    try {
+      const sliced = extractArr(JSON.parse(cleaned.slice(firstBrace, lastBrace + 1)));
+      if (sliced) return { questions: sliced };
+    } catch {
+      // Fall through to salvage
+    }
+  }
+
+  const qKeyIdx = cleaned.indexOf('"questions"');
+  const arrStart = qKeyIdx >= 0 ? cleaned.indexOf('[', qKeyIdx) : cleaned.indexOf('[');
+  if (arrStart < 0) return { questions: [] };
+
+  const salvaged: Record<string, unknown>[] = [];
+  let inString = false;
+  let escapeNext = false;
+  let depth = 0;
+  let objStart = -1;
+
+  for (let i = arrStart + 1; i < cleaned.length; i += 1) {
+    const ch = cleaned[i];
+    if (escapeNext) {
+      escapeNext = false;
+      continue;
+    }
+    if (ch === '\\' && inString) {
+      escapeNext = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      continue;
+    }
+    if (inString) continue;
+
+    if (ch === '{') {
+      if (depth === 0) objStart = i;
+      depth += 1;
+    } else if (ch === '}') {
+      depth -= 1;
+      if (depth === 0 && objStart >= 0) {
+        try {
+          const obj = JSON.parse(cleaned.slice(objStart, i + 1));
+          if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+            salvaged.push(obj as Record<string, unknown>);
+          }
+        } catch {
+          // Skip malformed object
+        }
+        objStart = -1;
+      }
+    } else if (ch === ']' && depth === 0) {
+      break;
+    }
+  }
+
+  return { questions: salvaged };
 }
 
 Deno.serve(async (req: Request) => {
@@ -2374,7 +2478,7 @@ ${inputLines}`;
         1,
         Math.min(16, Number(body.count) || (mode === 'adaptive-pack' ? 15 : 8))
       );
-      const requestCount = Math.min(16, targetCount + (targetCount <= 8 ? 2 : 1));
+      const requestCount = Math.min(15, targetCount <= 5 ? targetCount + 1 : targetCount);
       const avoidPrompts = Array.isArray(body.avoidPrompts) ? body.avoidPrompts : [];
       const topicBlock = topicContext
         ? `\nFOKUS MATERI / KAIDAH WAJIB (SELURUH soal WAJIB menguji kaidah/pola/topik spesifik ini — JANGAN melenceng ke topik lain):\n${topicContext}\n`
@@ -2582,15 +2686,19 @@ ${inputLines}`;
       const subtypeRule: EdgeRule | null = strictFormat
         ? {
             instruction: baseEdgeRule?.instruction || '',
-            requireBlank: strictFormat === 'fill-blank' || baseEdgeRule?.requireBlank,
-            requireUnderline: strictFormat === 'underlined' || baseEdgeRule?.requireUnderline,
+            requireBlank: strictFormat === 'fill-blank',
+            requireUnderline:
+              strictFormat === 'underlined' ||
+              (strictFormat === 'comprehension' && Boolean(baseEdgeRule?.requireUnderline)),
             requireStar: strictFormat === 'star-order',
             requireErrorMarkers: strictFormat === 'error-id',
-            requirePassage: strictFormat === 'comprehension' || baseEdgeRule?.requirePassage,
+            requirePassage:
+              strictFormat === 'comprehension' ||
+              (strictFormat === 'fill-blank' && Boolean(baseEdgeRule?.requirePassage)),
             requireListening: strictFormat === 'listening',
             forbidStar: strictFormat !== 'star-order',
-            kanjiReadingMode: baseEdgeRule?.kanjiReadingMode,
-            kanjiWritingMode: baseEdgeRule?.kanjiWritingMode,
+            kanjiReadingMode: strictFormat === 'underlined' ? baseEdgeRule?.kanjiReadingMode : false,
+            kanjiWritingMode: strictFormat === 'underlined' ? baseEdgeRule?.kanjiWritingMode : false,
           }
         : baseEdgeRule;
       const strictFormatLock = strictFormat
@@ -2665,28 +2773,33 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
 {"questions":[{"variantId":"string","difficultyRank":1,"difficultyTier":"string","sectionId":"string","sectionTitle":"string","subTypeId":"string","subTypeLabel":"string","questionFormat":"fill-blank","isListening":false,"passageTitle":"","passageText":"","situationId":"","dialogueLines":[],"completedSentence":"...","prompt":"...","promptSub":"...","correctAnswer":"...","distractors":["d1","d2","d3"],"choices":[],"starOrderedParts":[],"starSlotIndex":0,"explanationId":"..."}]}`;
       };
 
-      const runEdgeRound = async (roundReqCount: number, roundAvoid: unknown[]) =>
+      const startedAt = Date.now();
+      const runEdgeRound = async (
+        roundReqCount: number,
+        roundAvoid: unknown[],
+        roundTimeoutMs: number
+      ) =>
         executeWithKeyPoolFailover(cred.keys, (apiKey) =>
           callGeminiWithFallback(
             apiKey,
             {
               contents: [{ role: 'user', parts: [{ text: buildRoundPrompt(roundReqCount, roundAvoid) }] }],
               generationConfig: {
-                thinkingConfig: { thinkingLevel: 'LOW' },
+                thinkingConfig: { thinkingLevel: 'MINIMAL' },
                 responseMimeType: 'application/json',
               },
             },
             ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
-            30_000
+            roundTimeoutMs
           )
         );
 
       const {
         result: { text },
         usedKeyLabel,
-      } = await runEdgeRound(requestCount, avoidPrompts);
+      } = await runEdgeRound(requestCount, avoidPrompts, 38_000);
 
-      const raw = parseJsonSafe<{ questions?: Record<string, unknown>[] }>(text);
+      const raw = parseQuestionsJsonResilient(text);
       const rawQuestions = Array.isArray(raw?.questions) ? raw.questions : [];
       const nowStamp = Date.now();
 
@@ -2716,14 +2829,39 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
       };
 
       const normCmp = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase();
-      const hasBlank = (s: string) => /（[\s　]*）|\([\s　]{1,}\)|_{2,}|＿{2,}|\[[\s　]*\]/.test(s);
+      const hasBlank = (s: string) =>
+        /（[\s　….]*）|\([\s　….]*\)|_{2,}|＿{2,}|\[[\s　….]*\]|【[\s　….]*】|……|——/.test(s);
       const hasUnderline = (s: string) => /<u>[\s\S]+?<\/u>/i.test(s);
+      const normalizeUnderline = (s: string): string => {
+        if (hasUnderline(s)) return s;
+        if (/__([^_\n]{1,60})__/.test(s)) return s.replace(/__([^_\n]{1,60})__/, '<u>$1</u>');
+        if (/\*\*([^*\n]{1,60})\*\*/.test(s)) return s.replace(/\*\*([^*\n]{1,60})\*\*/, '<u>$1</u>');
+        if (/【([^】\n]{1,40})】/.test(s)) return s.replace(/【([^】\n]{1,40})】/, '<u>$1</u>');
+        if (/「([^」\n]{1,24})」/.test(s)) return s.replace(/「([^」\n]{1,24})」/, '<u>$1</u>');
+        return s;
+      };
       const extractUl = (s: string) => {
         const m = s.match(/<u>([\s\S]+?)<\/u>/i);
         return m ? m[1].trim() : '';
       };
-      const hasErrMarkers = (s: string) =>
-        /\(A\)/i.test(s) && /\(B\)/i.test(s) && /\(C\)/i.test(s) && /\(D\)/i.test(s);
+      const normErrMarkers = (s: string) =>
+        s.replace(/\[([A-D])\]/g, '($1)').replace(/（([A-D])）/g, '($1)');
+      const hasErrMarkers = (s: string) => {
+        const n = normErrMarkers(s);
+        return /\(A\)/i.test(n) && /\(B\)/i.test(n) && /\(C\)/i.test(n) && /\(D\)/i.test(n);
+      };
+      const extractErrChoices = (p: string): string[] => {
+        const n = normErrMarkers(p);
+        const found: Record<string, string> = {};
+        const re = /<u>([\s\S]+?)<\/u>\s*\(([A-D])\)/gi;
+        let m: RegExpExecArray | null;
+        while ((m = re.exec(n)) !== null) {
+          const seg = m[1].trim();
+          const letter = m[2].toUpperCase();
+          if (seg && !found[letter]) found[letter] = `(${letter}) ${seg}`;
+        }
+        return found.A && found.B && found.C && found.D ? [found.A, found.B, found.C, found.D] : [];
+      };
       const shuffleSeeded = <T,>(arr: T[], seed: number): T[] => {
         const copy = [...arr];
         let s = Math.abs(seed) || 1;
@@ -2738,8 +2876,11 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
       };
       const rebuildStarBar = (p: string, starSlotIdx: number): string | null => {
         const bar = [0, 1, 2, 3].map((i) => (i === starSlotIdx ? '★' : '＿＿')).join(' ');
-        const pat = /(?:[＿_]{1,}|★)(?:\s*[　 ]+\s*(?:[＿_]{1,}|★)){2,4}/;
-        if (pat.test(p)) return p.replace(pat, bar);
+        const pat = /(?:[＿_]{1,}|★|（[\s　]*）|\([\s　]*\))(?:\s*[　 ]*\s*(?:[＿_]{1,}|★|（[\s　]*）|\([\s　]*\))){2,4}/;
+        if (pat.test(p)) {
+          const matched = p.match(pat)?.[0] || '';
+          if (matched.includes('★')) return p.replace(pat, bar);
+        }
         if (p.includes('★')) return p.replace(/★/, bar);
         return null;
       };
@@ -2758,11 +2899,40 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
         let promptVal = String(q.prompt ?? '').trim();
         let promptSubVal = String(q.promptSub ?? '').trim() || undefined;
         const explanationId = String(q.explanationId ?? '').trim();
-        const passageText = String(q.passageText ?? '').trim() || undefined;
+        let passageText = String(q.passageText ?? '').trim() || undefined;
         const completedSentence = String(q.completedSentence ?? '').trim();
-        if (!promptVal || !explanationId) continue;
+        if (!promptVal) continue;
 
-        const rawLines = Array.isArray(q.dialogueLines)
+        if (subtypeRule?.requireErrorMarkers || hasErrMarkers(promptVal)) {
+          promptVal = normErrMarkers(promptVal);
+        }
+
+        if (subtypeRule?.requireUnderline) {
+          if (passageText && !hasUnderline(passageText) && !hasUnderline(promptVal)) {
+            const normP = normalizeUnderline(passageText);
+            if (hasUnderline(normP)) passageText = normP;
+            else promptVal = normalizeUnderline(promptVal);
+          } else if (!hasUnderline(promptVal) && !hasUnderline(passageText || '')) {
+            promptVal = normalizeUnderline(promptVal);
+          }
+        }
+
+        if (subtypeRule?.requirePassage && !passageText && promptVal.includes('\n')) {
+          const blocks = promptVal
+            .split(/\n{2,}|\n/)
+            .map((b) => b.trim())
+            .filter(Boolean);
+          if (blocks.length >= 2) {
+            const lastBlock = blocks[blocks.length - 1];
+            const bodyBlocks = blocks.slice(0, -1).join('\n');
+            if (bodyBlocks.length >= 30) {
+              passageText = bodyBlocks;
+              promptVal = lastBlock;
+            }
+          }
+        }
+
+        let rawLines = Array.isArray(q.dialogueLines)
           ? q.dialogueLines
               .map((ln: Record<string, unknown>) => {
                 const lineText = String(ln?.text ?? '').trim();
@@ -2777,7 +2947,37 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
               .filter(Boolean)
           : [];
 
-        const isListening = Boolean(q.isListening) && rawLines.length >= 2;
+        if (subtypeRule?.requireListening && rawLines.length === 0 && passageText) {
+          const scriptLines = passageText
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          if (scriptLines.length > 0) {
+            rawLines = scriptLines.map((line, lineIdx) => {
+              const colonMatch = line.match(/^([^:：]{1,24})[:：]\s*(.+)$/);
+              const speaker = colonMatch
+                ? colonMatch[1].trim()
+                : lineIdx % 2 === 0
+                ? 'Speaker A'
+                : 'Speaker B';
+              const lText = colonMatch ? colonMatch[2].trim() : line;
+              const role = /woman|female|girl|女|wanita|perempuan/i.test(speaker)
+                ? 'female'
+                : /man|male|boy|男|pria|laki/i.test(speaker)
+                ? 'male'
+                : scriptLines.length === 1
+                ? 'narrator'
+                : lineIdx % 2 === 0
+                ? 'female'
+                : 'male';
+              return { speaker, role, text: lText };
+            });
+            passageText = undefined;
+          }
+        }
+
+        const isListening =
+          (Boolean(q.isListening) || Boolean(subtypeRule?.requireListening)) && rawLines.length >= 1;
         const combinedText = `${passageText || ''}\n${promptVal}`;
         const rawFormat = String(q.questionFormat ?? '').trim().toLowerCase();
         const isStarCandidate =
@@ -2838,11 +3038,26 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
           choices = shuffled;
           ansIdx = choices.indexOf(starAnswer);
           if (ansIdx < 0) continue;
-          if (!finalExplanation.includes(starAnswer)) {
+          if (!finalExplanation) {
+            finalExplanation = `Urutan yang benar: ${orderedParts.join(' → ')} (posisi ★ ditempati oleh 「${starAnswer}」).`;
+          } else if (!finalExplanation.includes(starAnswer)) {
             finalExplanation = `Urutan yang benar: ${orderedParts.join(' → ')} (posisi ★ ditempati oleh 「${starAnswer}」). ${finalExplanation}`;
           }
         } else if (rawFormat === 'error-id' || subtypeRule?.requireErrorMarkers || hasErrMarkers(combinedText)) {
-          if (rawChoices.length !== 4 || new Set(rawChoices.map(normCmp)).size !== 4) continue;
+          let errChoices = rawChoices;
+          if (errChoices.length !== 4) {
+            const extracted = extractErrChoices(promptVal);
+            if (extracted.length === 4) {
+              errChoices = extracted;
+            } else if (rawCA && rawDist.length === 3) {
+              const orderOf = (s: string) => {
+                const lm = s.match(/^\(?([A-D])\)?/i);
+                return lm ? lm[1].toUpperCase().charCodeAt(0) : 999;
+              };
+              errChoices = [rawCA, ...rawDist].sort((a, b) => orderOf(a) - orderOf(b));
+            }
+          }
+          if (errChoices.length !== 4 || new Set(errChoices.map(normCmp)).size !== 4) continue;
           if (completedSentence) {
             const strippedPrompt = promptVal
               .replace(/<\/?u>/gi, '')
@@ -2856,16 +3071,23 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
                 ? 'Identifikasi satu bagian bergaris bawah (A), (B), (C), atau (D) yang SALAH secara nahwu/sharf dan harus diperbaiki.'
                 : 'Identifikasi satu bagian bergaris bawah (A), (B), (C), atau (D) yang SALAH secara tata bahasa dan harus diperbaiki.';
           }
-          choices = rawChoices;
+          choices = errChoices;
           if (rawCA) {
             ansIdx = choices.findIndex((c) => normCmp(c) === normCmp(rawCA));
             if (ansIdx < 0) {
-              const lm = rawCA.match(/\(([A-D])\)|^([A-D])[\s.):-]/i);
+              const lm = rawCA.match(/\(([A-D])\)|^([A-D])(?:\s|$|[.):-])/i);
               if (lm) {
                 const letter = (lm[1] || lm[2]).toUpperCase();
                 ansIdx = choices.findIndex((c) =>
                   new RegExp(`^\\(?${letter}\\)?(?:\\s|$|[.)])`, 'i').test(c.trim())
                 );
+              }
+            }
+            if (ansIdx < 0) {
+              const stripPrefix = (s: string) => normCmp(s.replace(/^\(?[A-D]\)?[\s.):-]*/i, ''));
+              const cleanCA = stripPrefix(rawCA);
+              if (cleanCA) {
+                ansIdx = choices.findIndex((c) => stripPrefix(c) === cleanCA);
               }
             }
           } else {
@@ -2877,7 +3099,7 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
           if (rawCA) {
             const seenOpts = new Set<string>([normCmp(rawCA)]);
             const dists: string[] = [];
-            const pool = rawDist.length >= 3 ? rawDist : rawChoices;
+            const pool = [...rawDist, ...rawChoices];
             for (const cand of pool) {
               const n = normCmp(cand);
               if (!n || seenOpts.has(n)) continue;
@@ -2899,6 +3121,9 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
         }
 
         const correctText = choices[ansIdx];
+        if (!finalExplanation) {
+          finalExplanation = `Jawaban yang tepat adalah "${correctText}".`;
+        }
         if (subtypeRule?.kanjiReadingMode) {
           if (/[\u4E00-\u9FFF]/.test(correctText)) continue;
           const ul = extractUl(combinedText);
@@ -3008,18 +3233,20 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
 
       collectVerified(rawQuestions, 0);
 
-      // Automatic 1x top-up retry if strict format validation filtered out items below targetCount
-      if (sanitized.length < targetCount && targetCount <= 12) {
+      // Smart bounded top-up retry: only run if 0 items passed OR <60% passed with enough time budget left
+      const elapsedMs = Date.now() - startedAt;
+      const needsTopUp =
+        sanitized.length === 0 ||
+        (sanitized.length < Math.ceil(targetCount * 0.6) && targetCount <= 12 && elapsedMs < 20_000);
+      if (needsTopUp) {
         try {
-          const deficit = targetCount - sanitized.length;
+          const deficit = Math.max(1, targetCount - sanitized.length);
           const nextAvoid = [
             ...avoidPrompts,
             ...sanitized.map((q) => String(q.prompt || '')),
-          ].slice(0, 20);
-          const topUpRes = await runEdgeRound(Math.min(10, deficit + 2), nextAvoid);
-          const topUpParsed = parseJsonSafe<{ questions?: Record<string, unknown>[] }>(
-            topUpRes.result.text
-          );
+          ].slice(0, 16);
+          const topUpRes = await runEdgeRound(Math.min(8, deficit + 1), nextAvoid, 22_000);
+          const topUpParsed = parseQuestionsJsonResilient(topUpRes.result.text);
           if (Array.isArray(topUpParsed?.questions) && topUpParsed.questions.length > 0) {
             collectVerified(topUpParsed.questions, 100);
           }
@@ -3132,12 +3359,12 @@ Balas HANYA 1 JSON valid tanpa markdown:
           {
             contents: [{ role: 'user', parts: [{ text: auditPrompt }] }],
             generationConfig: {
-              thinkingConfig: { thinkingLevel: 'MEDIUM' },
+              thinkingConfig: { thinkingLevel: 'LOW' },
               responseMimeType: 'application/json',
             },
           },
           ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
-          30_000
+          35_000
         )
       );
 
