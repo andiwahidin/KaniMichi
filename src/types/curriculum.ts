@@ -40,6 +40,7 @@ import type {
   SavedGlossaryWord,
   ScriptBootcampProgress,
 } from './scriptBootcamp';
+import type { TopicDrillProgressRecord } from './topicDrill';
 
 export type ItemType = 'radical' | 'kanji' | 'vocabulary';
 
@@ -274,6 +275,8 @@ export interface UserState {
   dailyPlanProgress?: Partial<Record<ExamVariantId, DailyPlanUserProgress>>;
   /** Per-topic 4-stage lesson completion & targeted practice mastery across all 3 languages */
   topicMasteryProgress?: Record<string, TopicMasteryProgress>;
+  /** Per-topic AI Blueprint Drilling progress, accuracy, pace, and missed-question retry queue */
+  topicDrillProgress?: Record<string, TopicDrillProgressRecord>;
   /** Per-unit Script & Foundation Bootcamp completion (JA Kana, AR Hijaiyah, EN Phonics/Syntax) */
   scriptBootcampProgress?: Record<string, ScriptBootcampProgress>;
   /** Words bookmarked by user via Interactive Click-to-Define Word Glossary */
@@ -312,6 +315,7 @@ export type ActiveView =
   | 'lang-exam'
   | 'exam-guide'
   | 'material-bank'
+  | 'topic-drill'
   | 'script-bootcamp'
   | 'profile'
   | 'admin';

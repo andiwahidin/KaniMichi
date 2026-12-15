@@ -650,6 +650,16 @@ type GenerateQuestionsParams = {
   subTypeId?: string;
   subTypeLabel?: string;
   topicContext?: string;
+  drillTopicKey?: string;
+  strictFormat?: 'fill-blank' | 'underlined' | 'error-id' | 'star-order' | 'comprehension' | 'listening';
+  blueprintExample?: {
+    prompt: string;
+    promptSub?: string;
+    passageText?: string;
+    dialogueLines?: { speaker: string; role: string; text: string }[];
+    choices?: string[];
+    correctAnswer?: string;
+  };
   includeListening?: boolean;
   count?: number;
   avoidPrompts?: string[];
@@ -692,7 +702,7 @@ function extractJsonPayloadFromText(rawText: string): unknown {
 }
 
 function buildCompactQuestionGenPrompt(params: GenerateQuestionsParams): string {
-  const targetCount = Math.max(4, Math.min(16, Number(params.count) || 8));
+  const targetCount = Math.max(1, Math.min(16, Number(params.count) || 8));
   const requestCount = Math.min(16, targetCount + (targetCount <= 8 ? 2 : 1));
   const basePrompt = buildVerifiedQuestionGenPrompt(
     {
@@ -703,6 +713,9 @@ function buildCompactQuestionGenPrompt(params: GenerateQuestionsParams): string 
       subTypeId: params.subTypeId,
       subTypeLabel: params.subTypeLabel,
       topicContext: params.topicContext,
+      drillTopicKey: params.drillTopicKey,
+      strictFormat: params.strictFormat,
+      blueprintExample: params.blueprintExample,
       includeListening: params.includeListening,
       count: targetCount,
       avoidPrompts: params.avoidPrompts,
@@ -724,6 +737,9 @@ function sanitizeGeneratedQuestions(
     subTypeId: params.subTypeId,
     subTypeLabel: params.subTypeLabel,
     topicContext: params.topicContext,
+    drillTopicKey: params.drillTopicKey,
+    strictFormat: params.strictFormat,
+    blueprintExample: params.blueprintExample,
     includeListening: params.includeListening,
     count: params.count,
     avoidPrompts: params.avoidPrompts,
@@ -740,21 +756,34 @@ function filterValidClientQuestions(
     params.sectionId,
     params.includeListening !== false
   );
-  const filtered = items.filter((q) => {
+  const strictFmt = params.strictFormat;
+  const tagged = items.map((q) => ({
+    ...q,
+    drillTopicKey: q.drillTopicKey || params.drillTopicKey || undefined,
+    canonicalFormat: q.canonicalFormat || strictFmt || rule?.canonicalFormat || undefined,
+    origin: params.drillTopicKey ? ('topic-drilling' as const) : q.origin,
+  }));
+  const filtered = tagged.filter((q) => {
     if (!q || !q.prompt || !Array.isArray(q.choices) || q.choices.length !== 4) return false;
     if (!Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex > 3) return false;
     if (new Set(q.choices.map((c) => c.trim().toLowerCase())).size !== 4) return false;
     const isStar = q.prompt.includes('★');
-    if (rule?.forbidStar && isStar) return false;
-    if (rule?.requireStar && !isStar) return false;
-    if (rule?.requireListening && !q.isListening) return false;
+    if ((strictFmt && strictFmt !== 'star-order') || rule?.forbidStar) {
+      if (isStar) return false;
+    }
+    if (strictFmt === 'star-order' || rule?.requireStar) {
+      if (!isStar) return false;
+    }
+    if (strictFmt === 'listening' || rule?.requireListening) {
+      if (!q.isListening) return false;
+    }
     if (params.includeListening === false && q.isListening) return false;
     if (rule?.kanjiReadingMode && /[\u4E00-\u9FFF]/.test(q.choices[q.answerIndex] || '')) {
       return false;
     }
     return true;
   });
-  return filtered.length > 0 ? filtered : items;
+  return filtered.length > 0 ? filtered : tagged;
 }
 
 let edgeGenerateQuestionsUnsupported = false;
@@ -773,13 +802,21 @@ export async function generateExamQuestionsWithUserAi(
     params.sectionId,
     params.includeListening !== false
   );
+  const ref = rawBodyParams.blueprintExample;
+  const compactExampleHint =
+    ref && ref.prompt
+      ? `CONTOH FORMAT ASLI MATERI (TIRU PERSIS STRUKTURNYA): ${ref.prompt.slice(0, 220)}${
+          ref.choices?.length ? ` | Opsi: ${ref.choices.slice(0, 4).join(' / ')}` : ''
+        }`
+      : '';
   const enrichedTopicContext = [
     rawBodyParams.topicContext?.trim() || '',
     subtypeRule ? `ATURAN FORMAT WAJIB: ${subtypeRule.formatInstruction}` : '',
+    compactExampleHint,
   ]
     .filter(Boolean)
     .join('\n')
-    .slice(0, 1200);
+    .slice(0, 1600);
   const bodyParams = {
     ...rawBodyParams,
     topicContext: enrichedTopicContext || undefined,

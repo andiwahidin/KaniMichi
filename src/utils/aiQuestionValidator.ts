@@ -26,6 +26,15 @@ export interface SubtypeFormatRule {
   kanjiWritingMode?: boolean;
 }
 
+export interface BlueprintExampleSpec {
+  prompt: string;
+  promptSub?: string;
+  passageText?: string;
+  dialogueLines?: { speaker: string; role: string; text: string }[];
+  choices?: string[];
+  correctAnswer?: string;
+}
+
 export interface QuestionGenRequestSpec {
   mode: 'adaptive-pack' | 'drilling-batch';
   language: SupportedGenLang;
@@ -34,6 +43,9 @@ export interface QuestionGenRequestSpec {
   subTypeId?: string;
   subTypeLabel?: string;
   topicContext?: string;
+  drillTopicKey?: string;
+  strictFormat?: CanonicalQuestionFormat;
+  blueprintExample?: BlueprintExampleSpec;
   includeListening?: boolean;
   count?: number;
   avoidPrompts?: string[];
@@ -315,19 +327,46 @@ export function buildVerifiedQuestionGenPrompt(
   const variantId = resolveFallbackVariant(language, spec.variantId);
   const includeListening = spec.includeListening !== false;
   const subtypeRule = resolveSubtypeFormatRule(language, subTypeId, sectionId, includeListening);
-  const cleanTopic = String(spec.topicContext || '').trim().slice(0, 1200);
+  const cleanTopic = String(spec.topicContext || '').trim().slice(0, 1600);
   const avoidPrompts = Array.isArray(spec.avoidPrompts) ? spec.avoidPrompts : [];
+  const effectiveFormat: CanonicalQuestionFormat | undefined =
+    spec.strictFormat || subtypeRule?.canonicalFormat;
 
   const avoidBlock =
     avoidPrompts.length > 0
       ? `\nHINDARI mengulang kalimat/konteks berikut:\n- ${avoidPrompts
-          .slice(0, 12)
-          .map((p) => String(p).slice(0, 80))
+          .slice(0, 18)
+          .map((p) => String(p).slice(0, 90))
           .join('\n- ')}`
       : '';
 
   const topicBlock = cleanTopic
     ? `\nFOKUS MATERI / KAIDAH WAJIB (SELURUH ${requestCount} soal WAJIB menguji kaidah/pola/topik spesifik ini — JANGAN melenceng ke topik lain):\n${cleanTopic}\n`
+    : '';
+
+  const ref = spec.blueprintExample;
+  const blueprintBlock =
+    ref && ref.prompt
+      ? `\nCONTOH FORMAT RUJUKAN ASLI MATERI (WAJIB TIRU PERSIS 1:1 STRUKTUR, MARKUP <u>/BLANK/★/(A)-(D), GAYA OPSI, DAN POLA PERTANYAANNYA — TAPI BUAT KALIMAT & KONTEKS BARU, JANGAN MENYALIN KALIMAT CONTOH):\n${
+          ref.passageText ? `- Contoh Wacana: ${String(ref.passageText).slice(0, 420)}\n` : ''
+        }${
+          Array.isArray(ref.dialogueLines) && ref.dialogueLines.length > 0
+            ? `- Contoh Dialog:\n${ref.dialogueLines
+                .slice(0, 5)
+                .map((l) => `  ${l.speaker}: ${l.text}`)
+                .join('\n')}\n`
+            : ''
+        }- Contoh Soal: ${String(ref.prompt).slice(0, 380)}\n${
+          ref.promptSub ? `- Contoh Instruksi: ${String(ref.promptSub).slice(0, 200)}\n` : ''
+        }${
+          Array.isArray(ref.choices) && ref.choices.length > 0
+            ? `- Contoh Pilihan: ${ref.choices.slice(0, 4).join(' | ')}\n`
+            : ''
+        }${ref.correctAnswer ? `- Contoh Jawaban Benar: ${String(ref.correctAnswer).slice(0, 120)}\n` : ''}`
+      : '';
+
+  const strictFormatLock = effectiveFormat
+    ? `\nKUNCI FORMAT WAJIB: questionFormat untuk SEMUA ${requestCount} soal WAJIB "${effectiveFormat}".\n`
     : '';
 
   const subtypeBlock = subtypeRule
@@ -379,7 +418,7 @@ export function buildVerifiedQuestionGenPrompt(
 ${modeInstructions}
 
 ${langSpec}
-${subtypeBlock}${topicBlock}${avoidBlock}
+${strictFormatLock}${subtypeBlock}${blueprintBlock}${topicBlock}${avoidBlock}
 
 PROSEDUR VERIFIKASI WAJIB SEBELUM MENULIS SETIAP SOAL (JANGAN PERNAH DILANGGAR):
 1. Tulis "completedSentence" terlebih dahulu: kalimat lengkap yang 100% benar secara tata bahasa & makna alami.
@@ -485,15 +524,36 @@ export function sanitizeAndVerifyGeneratedQuestions(
 
   const safeLang = spec.language;
   const fallbackVariant = resolveFallbackVariant(safeLang, spec.variantId);
-  const subtypeRule = resolveSubtypeFormatRule(
+  const baseRule = resolveSubtypeFormatRule(
     safeLang,
     spec.subTypeId,
     spec.sectionId,
     spec.includeListening !== false
   );
-  const targetMax = Math.max(4, Math.min(16, Number(spec.count) || (spec.mode === 'adaptive-pack' ? 15 : 8)));
+  const strictFmt = spec.strictFormat;
+  const subtypeRule: SubtypeFormatRule | null = strictFmt
+    ? {
+        canonicalFormat: strictFmt,
+        allowedFormats: [strictFmt],
+        formatInstruction: baseRule?.formatInstruction || '',
+        requireBlank: strictFmt === 'fill-blank' || baseRule?.requireBlank,
+        requireUnderline: strictFmt === 'underlined' || baseRule?.requireUnderline,
+        requireStar: strictFmt === 'star-order',
+        requireErrorMarkers: strictFmt === 'error-id',
+        requirePassage: strictFmt === 'comprehension' || baseRule?.requirePassage,
+        requireListening: strictFmt === 'listening',
+        forbidStar: strictFmt !== 'star-order',
+        kanjiReadingMode: baseRule?.kanjiReadingMode,
+        kanjiWritingMode: baseRule?.kanjiWritingMode,
+      }
+    : baseRule;
+  const targetMax = Math.max(1, Math.min(16, Number(spec.count) || (spec.mode === 'adaptive-pack' ? 15 : 8)));
   const nowStamp = Date.now();
-  const seenPrompts = new Set<string>();
+  const seenPrompts = new Set<string>(
+    (Array.isArray(spec.avoidPrompts) ? spec.avoidPrompts : [])
+      .map((p) => normalizeCmp(String(p || '').replace(/<\/?u>/gi, '')))
+      .filter(Boolean)
+  );
   const out: AiGeneratedQuestionItem[] = [];
 
   for (let idx = 0; idx < rawQuestions.length; idx += 1) {
@@ -749,7 +809,26 @@ export function sanitizeAndVerifyGeneratedQuestions(
       answerIndex,
       explanationId: finalExplanation,
       createdAt: nowStamp,
-      origin: spec.mode === 'adaptive-pack' ? 'adaptive-placement' : 'drilling-generator',
+      origin:
+        spec.mode === 'adaptive-pack'
+          ? 'adaptive-placement'
+          : spec.drillTopicKey
+          ? 'topic-drilling'
+          : 'drilling-generator',
+      drillTopicKey: spec.drillTopicKey || undefined,
+      canonicalFormat:
+        (strictFmt ||
+          (isStarCandidate
+            ? 'star-order'
+            : hasAllErrorMarkers(combinedText)
+            ? 'error-id'
+            : isListening
+            ? 'listening'
+            : passageText
+            ? 'comprehension'
+            : hasUnderlineTag(combinedText)
+            ? 'underlined'
+            : 'fill-blank')),
       timesPracticed: 0,
       timesCorrect: 0,
     });

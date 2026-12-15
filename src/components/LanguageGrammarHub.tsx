@@ -7,10 +7,12 @@ import {
   ChevronUp,
   RotateCcw,
   Sparkles,
+  Target,
   Volume2,
   XCircle,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { makeLangGrammarDrillTopicKey } from '../data/topicDrillCatalog';
 import { getLangGrammarLoader } from '../data/langPackLoader';
 import type { LangGrammarItem, NonJaLanguageId } from '../types/language';
 import { formatArabicDisplay } from '../utils/arabic';
@@ -39,6 +41,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
     submitLangSrsReview,
     resurrectLangSrsItem,
     updateSettings,
+    openTopicDrill,
   } = useApp();
 
   const [items, setItems] = useState<LangGrammarItem[]>([]);
@@ -797,6 +800,21 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
                           Bangkitkan
                         </button>
                       )}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openTopicDrill({
+                            drillTopicKey: makeLangGrammarDrillTopicKey(lang, item.id),
+                            language: lang,
+                            returnView: 'lang-grammar',
+                            returnLabel: 'Kembali ke Bank Tata Bahasa',
+                          })
+                        }
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
+                      >
+                        <Target className="w-3.5 h-3.5" />
+                        Drill Format Resmi
+                      </button>
                       <button
                         type="button"
                         onClick={() => openAiPracticeForItem(item)}

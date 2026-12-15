@@ -61,6 +61,10 @@ import type {
   SupportedLanguageId,
 } from '../types/language';
 import type {
+  TopicDrillLaunchIntent,
+  TopicDrillProgressRecord,
+} from '../types/topicDrill';
+import type {
   ActiveLabSessionRecord,
   DailyMissionRecord,
   DiagnosticAttemptRecord,
@@ -307,6 +311,20 @@ interface AppContextValue {
   recordTopicStageVisited: (topicId: string, stage: TopicLessonStageId) => void;
   completeTopicLesson: (topicId: string) => void;
   recordTopicPracticeScore: (topicId: string, pct: number, passMinPct: number) => void;
+  topicDrillLaunchIntent: TopicDrillLaunchIntent | null;
+  openTopicDrill: (intent?: TopicDrillLaunchIntent) => void;
+  clearTopicDrillLaunchIntent: () => void;
+  recordTopicDrillSession: (payload: {
+    drillTopicKey: string;
+    variantId: ExamVariantId;
+    sectionId: string;
+    sectionTitle: string;
+    subTypeId: string;
+    subTypeLabel: string;
+    outcomes: { questionId: string; correct: boolean; elapsedSec: number }[];
+    newlyGeneratedItems?: AiGeneratedQuestionItem[];
+  }) => void;
+  clearAiQuestionBankForTopic: (drillTopicKey: string) => void;
   saveExamStudyPlan: (plan: ExamStudyPlan) => void;
   recordDiagnosticAttempt: (
     attempt: DiagnosticAttemptRecord,
@@ -831,6 +849,56 @@ function mergeCloudAndLocalModules(
     }
   }
 
+  const topicDrillProgress: Record<string, TopicDrillProgressRecord> = {
+    ...(remote.topicDrillProgress ?? {}),
+  };
+  for (const [key, localRec] of Object.entries(local.topicDrillProgress ?? {})) {
+    const remoteRec = topicDrillProgress[key];
+    if (!remoteRec) {
+      topicDrillProgress[key] = localRec;
+      needsCloudPush = true;
+    } else {
+      const localNewer = (localRec.lastDrilledAt ?? 0) > (remoteRec.lastDrilledAt ?? 0);
+      const attempts = Math.max(remoteRec.attempts ?? 0, localRec.attempts ?? 0);
+      const totalAnswered = Math.max(remoteRec.totalAnswered ?? 0, localRec.totalAnswered ?? 0);
+      const totalCorrect = Math.max(remoteRec.totalCorrect ?? 0, localRec.totalCorrect ?? 0);
+      const bestScorePct =
+        remoteRec.bestScorePct === null && localRec.bestScorePct === null
+          ? null
+          : Math.max(remoteRec.bestScorePct ?? 0, localRec.bestScorePct ?? 0);
+      const masteredAt =
+        remoteRec.masteredAt && localRec.masteredAt
+          ? Math.min(remoteRec.masteredAt, localRec.masteredAt)
+          : remoteRec.masteredAt ?? localRec.masteredAt ?? null;
+      if (
+        localNewer ||
+        attempts > (remoteRec.attempts ?? 0) ||
+        (bestScorePct ?? -1) > (remoteRec.bestScorePct ?? -1) ||
+        (masteredAt !== null && remoteRec.masteredAt === null)
+      ) {
+        topicDrillProgress[key] = {
+          drillTopicKey: key,
+          attempts,
+          totalAnswered,
+          totalCorrect,
+          bestScorePct,
+          lastScorePct: localNewer
+            ? localRec.lastScorePct ?? remoteRec.lastScorePct
+            : remoteRec.lastScorePct ?? localRec.lastScorePct,
+          avgSecPerQuestion: localNewer
+            ? localRec.avgSecPerQuestion ?? remoteRec.avgSecPerQuestion
+            : remoteRec.avgSecPerQuestion ?? localRec.avgSecPerQuestion,
+          wrongQuestionIds: localNewer
+            ? localRec.wrongQuestionIds ?? []
+            : remoteRec.wrongQuestionIds ?? [],
+          masteredAt,
+          lastDrilledAt: Math.max(remoteRec.lastDrilledAt ?? 0, localRec.lastDrilledAt ?? 0),
+        };
+        needsCloudPush = true;
+      }
+    }
+  }
+
   const scriptBootcampProgress: Record<string, ScriptBootcampProgress> = {
     ...(remote.scriptBootcampProgress ?? {}),
   };
@@ -906,6 +974,7 @@ function mergeCloudAndLocalModules(
       examGuideProgress,
       dailyPlanProgress,
       topicMasteryProgress,
+      topicDrillProgress,
       scriptBootcampProgress,
       savedGlossaryWords,
       aiTutorHistory,
@@ -985,6 +1054,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     useState<ExamHubLaunchIntent | null>(null);
   const [skillTopicLaunchIntent, setSkillTopicLaunchIntent] =
     useState<SkillTopicLaunchIntent | null>(null);
+  const [topicDrillLaunchIntent, setTopicDrillLaunchIntent] =
+    useState<TopicDrillLaunchIntent | null>(null);
   const [scriptBootcampLaunchIntent, setScriptBootcampLaunchIntent] =
     useState<ScriptBootcampLaunchIntent | null>(null);
 
@@ -3170,6 +3241,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  const openTopicDrill = (intent?: TopicDrillLaunchIntent) => {
+    if (intent?.language && activeLanguage !== 'all' && activeLanguage !== intent.language) {
+      setActiveLanguage(intent.language);
+    }
+    setTopicDrillLaunchIntent(intent ?? null);
+    setActiveView('topic-drill');
+  };
+
+  const clearTopicDrillLaunchIntent = () => {
+    setTopicDrillLaunchIntent(null);
+  };
+
   const updateDailyPlanPrefs = (
     variantId: ExamVariantId,
     prefs: Partial<Pick<DailyPlanUserProgress, 'paceMode' | 'targetExamDate'>>
@@ -3360,11 +3443,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { merged: prevList, addedCount: 0 };
     }
     const combined = [...uniqueNew, ...prevList];
-    // Cap per language to 300 most recent questions to keep localStorage & cloud sync lightweight
+    // Cap per topic to 40 most recent items and per language to 400 to keep storage & cloud sync lightweight
     const countsByLang: Record<string, number> = {};
+    const countsByTopic: Record<string, number> = {};
     const capped = combined.filter((q) => {
+      if (q.drillTopicKey) {
+        countsByTopic[q.drillTopicKey] = (countsByTopic[q.drillTopicKey] ?? 0) + 1;
+        if (countsByTopic[q.drillTopicKey] > 40) return false;
+      }
       countsByLang[q.language] = (countsByLang[q.language] ?? 0) + 1;
-      return countsByLang[q.language] <= 300;
+      return countsByLang[q.language] <= 400;
     });
     return { merged: capped, addedCount: uniqueNew.length };
   };
@@ -3401,6 +3489,154 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return {
         ...prev,
         aiQuestionBank: prev.aiQuestionBank.filter((q) => q.variantId !== variantId),
+      };
+    });
+  };
+
+  const clearAiQuestionBankForTopic = (drillTopicKey: string) => {
+    setState((prev) => {
+      if (!prev || !prev.aiQuestionBank) return prev;
+      return {
+        ...prev,
+        aiQuestionBank: prev.aiQuestionBank.filter((q) => q.drillTopicKey !== drillTopicKey),
+      };
+    });
+  };
+
+  const recordTopicDrillSession = (payload: {
+    drillTopicKey: string;
+    variantId: ExamVariantId;
+    sectionId: string;
+    sectionTitle: string;
+    subTypeId: string;
+    subTypeLabel: string;
+    outcomes: { questionId: string; correct: boolean; elapsedSec: number }[];
+    newlyGeneratedItems?: AiGeneratedQuestionItem[];
+  }) => {
+    const ts = Date.now();
+    const {
+      drillTopicKey,
+      variantId,
+      sectionId,
+      sectionTitle,
+      subTypeId,
+      subTypeLabel,
+      outcomes,
+      newlyGeneratedItems = [],
+    } = payload;
+    if (outcomes.length === 0) return;
+    const correctCount = outcomes.filter((o) => o.correct).length;
+    const scorePct = Math.round((correctCount / outcomes.length) * 100);
+    const totalSec = outcomes.reduce((acc, o) => acc + Math.max(1, o.elapsedSec), 0);
+    const sessionAvgSec = Math.round(totalSec / outcomes.length);
+
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const { merged: bankWithNew } =
+        newlyGeneratedItems.length > 0
+          ? mergeAiQuestionsIntoBank(prev.aiQuestionBank, newlyGeneratedItems)
+          : { merged: prev.aiQuestionBank ?? [] };
+
+      const outcomeByQid = new Map(outcomes.map((o) => [o.questionId, o]));
+      const updatedBank = bankWithNew.map((q) => {
+        const out = outcomeByQid.get(q.id);
+        if (!out) return q;
+        return {
+          ...q,
+          timesPracticed: (q.timesPracticed ?? 0) + 1,
+          timesCorrect: (q.timesCorrect ?? 0) + (out.correct ? 1 : 0),
+        };
+      });
+
+      const prevRec = prev.topicDrillProgress?.[drillTopicKey];
+      const nextWrongSet = new Set<string>(prevRec?.wrongQuestionIds ?? []);
+      for (const o of outcomes) {
+        if (o.correct) nextWrongSet.delete(o.questionId);
+        else nextWrongSet.add(o.questionId);
+      }
+
+      const prevAnswered = prevRec?.totalAnswered ?? 0;
+      const nextAnswered = prevAnswered + outcomes.length;
+      const nextCorrect = (prevRec?.totalCorrect ?? 0) + correctCount;
+      const nextAvgSec =
+        prevRec?.avgSecPerQuestion && prevAnswered > 0
+          ? Math.round(
+              (prevRec.avgSecPerQuestion * prevAnswered + totalSec) / Math.max(1, nextAnswered)
+            )
+          : sessionAvgSec;
+      const nextBestPct =
+        prevRec?.bestScorePct === null || prevRec?.bestScorePct === undefined
+          ? scorePct
+          : Math.max(prevRec.bestScorePct, scorePct);
+      const achievedMastery = scorePct >= 80 && outcomes.length >= 5;
+
+      const nextTopicDrillProgress: Record<string, TopicDrillProgressRecord> = {
+        ...(prev.topicDrillProgress ?? {}),
+        [drillTopicKey]: {
+          drillTopicKey,
+          attempts: (prevRec?.attempts ?? 0) + 1,
+          totalAnswered: nextAnswered,
+          totalCorrect: nextCorrect,
+          bestScorePct: nextBestPct,
+          lastScorePct: scorePct,
+          avgSecPerQuestion: nextAvgSec,
+          wrongQuestionIds: Array.from(nextWrongSet).slice(-40),
+          masteredAt: achievedMastery ? prevRec?.masteredAt ?? ts : prevRec?.masteredAt ?? null,
+          lastDrilledAt: ts,
+        },
+      };
+
+      // Also sync examComponentStats so Weakness Analytics reflects topic drilling
+      const compLanguage: SupportedLanguageId = variantId.startsWith('jlpt')
+        ? 'ja'
+        : variantId === 'toafl'
+        ? 'ar'
+        : variantId.startsWith('topik')
+        ? 'ko'
+        : 'en';
+      const compKey = `${variantId}::${subTypeId}`;
+      const prevComp = prev.examComponentStats?.[compKey];
+      const compAttempts = (prevComp?.attempts ?? 0) + outcomes.length;
+      const compCorrect = (prevComp?.correct ?? 0) + correctCount;
+      const nextRecentOutcomes = [
+        ...(prevComp?.recentOutcomes ?? []),
+        ...outcomes.map((o) => o.correct),
+      ].slice(-20);
+      const nextExamComponentStats: Record<string, ComponentMasteryStat> = {
+        ...(prev.examComponentStats ?? {}),
+        [compKey]: {
+          key: compKey,
+          variantId,
+          language: compLanguage,
+          sectionId,
+          sectionTitle,
+          subTypeId,
+          subTypeLabel,
+          attempts: compAttempts,
+          correct: compCorrect,
+          totalTimeSec: (prevComp?.totalTimeSec ?? 0) + totalSec,
+          recentOutcomes: nextRecentOutcomes,
+          lastPracticedAt: ts,
+        },
+      };
+
+      const activity = updateHistoryAndStreak(
+        prev,
+        outcomes.length,
+        correctCount,
+        outcomes.length - correctCount,
+        ts,
+        0,
+        15
+      );
+
+      return {
+        ...prev,
+        ...activity,
+        aiQuestionBank: updatedBank,
+        topicDrillProgress: nextTopicDrillProgress,
+        examComponentStats: nextExamComponentStats,
       };
     });
   };
@@ -4053,6 +4289,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         recordTopicStageVisited,
         completeTopicLesson,
         recordTopicPracticeScore,
+        topicDrillLaunchIntent,
+        openTopicDrill,
+        clearTopicDrillLaunchIntent,
+        recordTopicDrillSession,
+        clearAiQuestionBankForTopic,
         saveExamStudyPlan,
         recordDiagnosticAttempt,
         recordActiveLabSession,

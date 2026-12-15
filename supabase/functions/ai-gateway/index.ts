@@ -2344,24 +2344,68 @@ ${inputLines}`;
       const subTypeId = String(body.subTypeId || '').trim();
       const subTypeLabel = String(body.subTypeLabel || '').trim();
       const sectionId = String(body.sectionId || '').trim();
-      const topicContext = String(body.topicContext || '').trim().slice(0, 1200);
+      const topicContext = String(body.topicContext || '').trim().slice(0, 1600);
+      const drillTopicKey = String(body.drillTopicKey || '').trim().slice(0, 140) || undefined;
+      const rawStrictFormat = String(body.strictFormat || '').trim().toLowerCase();
+      const validStrictFormats = new Set([
+        'fill-blank',
+        'underlined',
+        'error-id',
+        'star-order',
+        'comprehension',
+        'listening',
+      ]);
+      const strictFormat = validStrictFormats.has(rawStrictFormat) ? rawStrictFormat : undefined;
+      const refExample =
+        body.blueprintExample &&
+        typeof body.blueprintExample === 'object' &&
+        typeof (body.blueprintExample as { prompt?: unknown }).prompt === 'string'
+          ? (body.blueprintExample as {
+              prompt: string;
+              promptSub?: string;
+              passageText?: string;
+              dialogueLines?: { speaker: string; role: string; text: string }[];
+              choices?: string[];
+              correctAnswer?: string;
+            })
+          : null;
       const includeListening = body.includeListening !== false;
       const targetCount = Math.max(
-        4,
+        1,
         Math.min(16, Number(body.count) || (mode === 'adaptive-pack' ? 15 : 8))
       );
       const requestCount = Math.min(16, targetCount + (targetCount <= 8 ? 2 : 1));
       const avoidPrompts = Array.isArray(body.avoidPrompts) ? body.avoidPrompts : [];
-      const avoidBlock =
-        avoidPrompts.length > 0
-          ? `\nHINDARI mengulang kalimat/konteks berikut:\n- ${avoidPrompts
-              .slice(0, 12)
-              .map((p: unknown) => String(p).slice(0, 80))
-              .join('\n- ')}`
-          : '';
       const topicBlock = topicContext
-        ? `\nFOKUS MATERI / KAIDAH WAJIB (SELURUH ${requestCount} soal WAJIB menguji kaidah/pola/topik spesifik ini — JANGAN melenceng ke topik lain):\n${topicContext}\n`
+        ? `\nFOKUS MATERI / KAIDAH WAJIB (SELURUH soal WAJIB menguji kaidah/pola/topik spesifik ini — JANGAN melenceng ke topik lain):\n${topicContext}\n`
         : '';
+      const blueprintBlock =
+        refExample && refExample.prompt.trim()
+          ? `\nCONTOH FORMAT RUJUKAN ASLI MATERI (WAJIB TIRU PERSIS 1:1 STRUKTUR, MARKUP <u>/BLANK/★/(A)-(D), DAN GAYA OPSINYA — BUAT KALIMAT BARU, JANGAN MENYALIN KALIMAT CONTOH):\n${
+              refExample.passageText
+                ? `- Contoh Wacana: ${String(refExample.passageText).slice(0, 420)}\n`
+                : ''
+            }${
+              Array.isArray(refExample.dialogueLines) && refExample.dialogueLines.length > 0
+                ? `- Contoh Dialog:\n${refExample.dialogueLines
+                    .slice(0, 5)
+                    .map((l) => `  ${l.speaker}: ${l.text}`)
+                    .join('\n')}\n`
+                : ''
+            }- Contoh Soal: ${String(refExample.prompt).slice(0, 380)}\n${
+              refExample.promptSub
+                ? `- Contoh Instruksi: ${String(refExample.promptSub).slice(0, 200)}\n`
+                : ''
+            }${
+              Array.isArray(refExample.choices) && refExample.choices.length > 0
+                ? `- Contoh Pilihan: ${refExample.choices.slice(0, 4).join(' | ')}\n`
+                : ''
+            }${
+              refExample.correctAnswer
+                ? `- Contoh Jawaban Benar: ${String(refExample.correctAnswer).slice(0, 120)}\n`
+                : ''
+            }`
+          : '';
 
       const stLow = subTypeId.toLowerCase();
       const secLow = sectionId.toLowerCase();
@@ -2534,9 +2578,26 @@ ${inputLines}`;
         return null;
       };
 
-      const subtypeRule = resolveEdgeRule();
-      const subtypeBlock = subtypeRule
-        ? `\nATURAN TIPE SOAL KETAT (WAJIB DIPATUHI 100% UNTUK SEMUA ${requestCount} SOAL):\n${subtypeRule.instruction}\n`
+      const baseEdgeRule = resolveEdgeRule();
+      const subtypeRule: EdgeRule | null = strictFormat
+        ? {
+            instruction: baseEdgeRule?.instruction || '',
+            requireBlank: strictFormat === 'fill-blank' || baseEdgeRule?.requireBlank,
+            requireUnderline: strictFormat === 'underlined' || baseEdgeRule?.requireUnderline,
+            requireStar: strictFormat === 'star-order',
+            requireErrorMarkers: strictFormat === 'error-id',
+            requirePassage: strictFormat === 'comprehension' || baseEdgeRule?.requirePassage,
+            requireListening: strictFormat === 'listening',
+            forbidStar: strictFormat !== 'star-order',
+            kanjiReadingMode: baseEdgeRule?.kanjiReadingMode,
+            kanjiWritingMode: baseEdgeRule?.kanjiWritingMode,
+          }
+        : baseEdgeRule;
+      const strictFormatLock = strictFormat
+        ? `\nKUNCI FORMAT WAJIB: questionFormat untuk SEMUA soal WAJIB "${strictFormat}".\n`
+        : '';
+      const subtypeBlock = subtypeRule?.instruction
+        ? `\nATURAN TIPE SOAL KETAT (WAJIB DIPATUHI 100% UNTUK SEMUA SOAL):\n${subtypeRule.instruction}\n`
         : '\nCATATAN FORMAT: Untuk tata bahasa biasa gunakan isian rumpang （　　　） / ______ atau garis bawah <u>...</u>. HANYA buat soal susun kata ★ jika tipe soal secara eksplisit meminta bunpou-star.\n';
 
       const langSpec =
@@ -2577,11 +2638,19 @@ ${inputLines}`;
                 : ' Semua soal berbasis teks (isListening: false, dialogueLines: []).'
             }`;
 
-      const promptText = `Kamu adalah penyusun soal ujian sertifikasi bahasa internasional senior (JLPT / TOEFL / IELTS / TOEIC / TOAFL / TOPIK) yang 100% akurat tanpa pernah salah kunci jawaban.
-${modeInstructions}
+      const buildRoundPrompt = (roundReqCount: number, roundAvoid: unknown[]) => {
+        const roundAvoidBlock =
+          roundAvoid.length > 0
+            ? `\nHINDARI mengulang kalimat/konteks berikut:\n- ${roundAvoid
+                .slice(0, 18)
+                .map((p: unknown) => String(p).slice(0, 90))
+                .join('\n- ')}`
+            : '';
+        return `Kamu adalah penyusun soal ujian sertifikasi bahasa internasional senior (JLPT / TOEFL / IELTS / TOEIC / TOAFL / TOPIK) yang 100% akurat tanpa pernah salah kunci jawaban.
+${modeInstructions.replace(String(requestCount), String(roundReqCount))}
 
 ${langSpec}
-${subtypeBlock}${topicBlock}${avoidBlock}
+${strictFormatLock}${subtypeBlock}${blueprintBlock}${topicBlock}${roundAvoidBlock}
 
 PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
 1. Tulis "completedSentence" terlebih dahulu: kalimat lengkap yang 100% gramatikal & alami dengan jawaban benar terisi.
@@ -2594,24 +2663,28 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
 8. "promptSub": 1 kalimat instruksi singkat Bahasa Indonesia tanpa membocorkan kata yang sudah digarisbawahi.
 9. Kembalikan HANYA JSON valid:
 {"questions":[{"variantId":"string","difficultyRank":1,"difficultyTier":"string","sectionId":"string","sectionTitle":"string","subTypeId":"string","subTypeLabel":"string","questionFormat":"fill-blank","isListening":false,"passageTitle":"","passageText":"","situationId":"","dialogueLines":[],"completedSentence":"...","prompt":"...","promptSub":"...","correctAnswer":"...","distractors":["d1","d2","d3"],"choices":[],"starOrderedParts":[],"starSlotIndex":0,"explanationId":"..."}]}`;
+      };
+
+      const runEdgeRound = async (roundReqCount: number, roundAvoid: unknown[]) =>
+        executeWithKeyPoolFailover(cred.keys, (apiKey) =>
+          callGeminiWithFallback(
+            apiKey,
+            {
+              contents: [{ role: 'user', parts: [{ text: buildRoundPrompt(roundReqCount, roundAvoid) }] }],
+              generationConfig: {
+                thinkingConfig: { thinkingLevel: 'LOW' },
+                responseMimeType: 'application/json',
+              },
+            },
+            ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
+            30_000
+          )
+        );
 
       const {
         result: { text },
         usedKeyLabel,
-      } = await executeWithKeyPoolFailover(cred.keys, (apiKey) =>
-        callGeminiWithFallback(
-          apiKey,
-          {
-            contents: [{ role: 'user', parts: [{ text: promptText }] }],
-            generationConfig: {
-              thinkingConfig: { thinkingLevel: 'LOW' },
-              responseMimeType: 'application/json',
-            },
-          },
-          ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
-          30_000
-        )
-      );
+      } = await runEdgeRound(requestCount, avoidPrompts);
 
       const raw = parseJsonSafe<{ questions?: Record<string, unknown>[] }>(text);
       const rawQuestions = Array.isArray(raw?.questions) ? raw.questions : [];
@@ -2671,11 +2744,16 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
         return null;
       };
 
-      const seenPrompts = new Set<string>();
+      const seenPrompts = new Set<string>(
+        avoidPrompts
+          .map((p: unknown) => normCmp(String(p || '').replace(/<\/?u>/gi, '')))
+          .filter(Boolean)
+      );
       const sanitized: Record<string, unknown>[] = [];
 
-      for (let idx = 0; idx < rawQuestions.length; idx += 1) {
-        const q = rawQuestions[idx];
+      const collectVerified = (itemsToCheck: Record<string, unknown>[], stampOffset: number) => {
+      for (let idx = 0; idx < itemsToCheck.length; idx += 1) {
+        const q = itemsToCheck[idx];
         if (!q || typeof q !== 'object') continue;
         let promptVal = String(q.prompt ?? '').trim();
         const explanationId = String(q.explanationId ?? '').trim();
@@ -2851,7 +2929,7 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
         }
 
         sanitized.push({
-          id: `aiq-${safeLang}-${nowStamp}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+          id: `aiq-${safeLang}-${nowStamp + stampOffset}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
           language: safeLang,
           variantId: resolvedVariant,
           difficultyRank: rank,
@@ -2881,17 +2959,59 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
           answerIndex: ansIdx,
           explanationId: finalExplanation,
           createdAt: nowStamp,
-          origin: mode === 'adaptive-pack' ? 'adaptive-placement' : 'drilling-generator',
+          origin:
+            mode === 'adaptive-pack'
+              ? 'adaptive-placement'
+              : drillTopicKey
+              ? 'topic-drilling'
+              : 'drilling-generator',
+          drillTopicKey,
+          canonicalFormat:
+            strictFormat ||
+            (isStarCandidate
+              ? 'star-order'
+              : hasErrMarkers(combinedText)
+              ? 'error-id'
+              : isListening
+              ? 'listening'
+              : passageText
+              ? 'comprehension'
+              : hasUnderline(combinedText)
+              ? 'underlined'
+              : 'fill-blank'),
           timesPracticed: 0,
           timesCorrect: 0,
         });
 
         if (sanitized.length >= targetCount) break;
       }
+      };
+
+      collectVerified(rawQuestions, 0);
+
+      // Automatic 1x top-up retry if strict format validation filtered out items below targetCount
+      if (sanitized.length < targetCount && targetCount <= 12) {
+        try {
+          const deficit = targetCount - sanitized.length;
+          const nextAvoid = [
+            ...avoidPrompts,
+            ...sanitized.map((q) => String(q.prompt || '')),
+          ].slice(0, 20);
+          const topUpRes = await runEdgeRound(Math.min(10, deficit + 2), nextAvoid);
+          const topUpParsed = parseJsonSafe<{ questions?: Record<string, unknown>[] }>(
+            topUpRes.result.text
+          );
+          if (Array.isArray(topUpParsed?.questions) && topUpParsed.questions.length > 0) {
+            collectVerified(topUpParsed.questions, 100);
+          }
+        } catch {
+          // Keep verified items from Round 1
+        }
+      }
 
       if (sanitized.length === 0) {
         return jsonResponse(
-          { error: 'AI belum menghasilkan soal yang lolos validasi. Silakan coba lagi.' },
+          { error: 'AI belum menghasilkan soal yang lolos validasi format resmi. Silakan coba lagi.' },
           502
         );
       }

@@ -171,7 +171,11 @@ export interface AiGeneratedQuestionItem {
   answerIndex: number;
   explanationId: string;
   createdAt: number;
-  origin: 'adaptive-placement' | 'drilling-generator';
+  origin: 'adaptive-placement' | 'drilling-generator' | 'topic-drilling';
+  /** Stable catalog topic key (e.g. skill:..., grammar:ja:..., guide:jlpt-n5:...) */
+  drillTopicKey?: string;
+  /** Verified canonical exam format (fill-blank | underlined | error-id | star-order | comprehension | listening) */
+  canonicalFormat?: string;
   timesPracticed: number;
   timesCorrect: number;
 }

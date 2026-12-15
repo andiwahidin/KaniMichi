@@ -45,6 +45,8 @@ import {
   type AiTopicPracticeTarget,
 } from './AiTopicPracticeModal';
 import type { ExamVariantId } from '../types/examPackage';
+import type { ActiveView } from '../types/curriculum';
+import { makeSkillDrillTopicKey } from '../data/topicDrillCatalog';
 
 interface SkillTopicClassroomProps {
   topic: SkillTopicUnit;
@@ -114,7 +116,36 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
     recordTopicPracticeScore,
     setActiveView,
     openExamHubWithIntent,
+    openTopicDrill,
   } = useApp();
+
+  const canOpenOfficialTopicDrill = !topic.isProductive && topic.skill !== 'studio';
+
+  const handleOpenOfficialTopicDrill = () => {
+    stopAudio();
+    const returnView: ActiveView =
+      topic.language === 'ja'
+        ? topic.skill === 'vocab'
+          ? 'kana-vocab'
+          : topic.skill === 'grammar'
+          ? 'grammar'
+          : topic.skill === 'reading'
+          ? 'reading'
+          : 'listening'
+        : topic.skill === 'vocab'
+        ? 'lang-vocab'
+        : topic.skill === 'grammar'
+        ? 'lang-grammar'
+        : topic.skill === 'reading'
+        ? 'lang-reading'
+        : 'lang-listening';
+    openTopicDrill({
+      drillTopicKey: makeSkillDrillTopicKey(topic.id),
+      language: topic.language,
+      returnView,
+      returnLabel: `Kembali ke Materi ${topic.code}`,
+    });
+  };
 
   const progress = state.topicMasteryProgress?.[topic.id];
   const isLessonCompleted = Boolean(progress?.lessonCompletedAt);
@@ -483,6 +514,16 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
             >
               {showHarakat ? <Eye className="h-3.5 w-3.5 text-indigo-600" /> : <EyeOff className="h-3.5 w-3.5 text-amber-600" />}
               <span>{showHarakat ? 'Harakat: Aktif' : 'Mode Ujian: Teks Gundul'}</span>
+            </button>
+          )}
+          {canOpenOfficialTopicDrill && (
+            <button
+              type="button"
+              onClick={handleOpenOfficialTopicDrill}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 px-3 py-1.5 text-xs font-bold text-white transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <Target className="h-3.5 w-3.5" />
+              <span>Drill Topik Ini (AI)</span>
             </button>
           )}
           <button
@@ -1308,13 +1349,24 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
                       <span>Ulangi Latihan</span>
                     </button>
 
+                    {canOpenOfficialTopicDrill && (
+                      <button
+                        type="button"
+                        onClick={handleOpenOfficialTopicDrill}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 px-4 py-2 text-xs font-bold text-white whitespace-nowrap cursor-pointer"
+                      >
+                        <Target className="h-3.5 w-3.5" />
+                        <span>Drill Format Resmi AI</span>
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       onClick={() => openAiTopicPractice()}
                       className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 dark:bg-white px-4 py-2 text-xs font-bold text-white dark:text-slate-900 hover:opacity-90 whitespace-nowrap cursor-pointer"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
-                      <span>Buat 5 Soal AI Topik Ini</span>
+                      <span>Buat 5 Soal AI Cepat</span>
                     </button>
 
                     {topic.practice.drillVariantId && (
@@ -1356,13 +1408,23 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
+                    {canOpenOfficialTopicDrill && (
+                      <button
+                        type="button"
+                        onClick={handleOpenOfficialTopicDrill}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap cursor-pointer"
+                      >
+                        <Target className="h-3.5 w-3.5" />
+                        <span>Drill Topik AI</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => openAiTopicPractice()}
                       className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-bold text-white dark:text-slate-900 hover:opacity-90 whitespace-nowrap cursor-pointer"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
-                      <span>Buat 5 Soal AI Topik Ini</span>
+                      <span>Buat 5 Soal AI Cepat</span>
                     </button>
                     <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
                       Terjawab {Object.keys(practiceAnswers).length}/{practiceQuestions.length}

@@ -15,10 +15,12 @@ import {
   RotateCcw,
   Search,
   Sparkles,
+  Target,
   Volume2,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { makeJaGrammarDrillTopicKey } from '../data/topicDrillCatalog';
 import { AiExplainButton } from './AiExplainButton';
 import {
   AiTopicPracticeModal,
@@ -98,6 +100,7 @@ export const GrammarHub: React.FC = () => {
     submitGrammarReview,
     resurrectGrammarItem,
     fastForwardTime,
+    openTopicDrill,
   } = useApp();
 
   const srsPolicy = getSrsPolicy(resolveSrsMode(state.settings));
@@ -1765,6 +1768,24 @@ export const GrammarHub: React.FC = () => {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const pt = detailPoint;
+                            setDetailPoint(null);
+                            openTopicDrill({
+                              drillTopicKey: makeJaGrammarDrillTopicKey(pt.id),
+                              language: 'ja',
+                              returnView: 'grammar',
+                              returnLabel: 'Kembali ke Bank Bunpō',
+                            });
+                          }}
+                          className="min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
+                        >
+                          <Target className="w-3.5 h-3.5" />
+                          Drill Format Resmi
+                        </button>
+
                         <button
                           type="button"
                           onClick={() => openAiPracticeForPoint(detailPoint)}

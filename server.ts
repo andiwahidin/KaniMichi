@@ -2200,6 +2200,9 @@ ${existingNote ? `\nKonteks topik & catatan singkat: ${existingNote}` : ''}`;
         subTypeLabel = '',
         sectionId = '',
         topicContext = '',
+        drillTopicKey = '',
+        strictFormat,
+        blueprintExample,
         includeListening = true,
         count = mode === 'adaptive-pack' ? 15 : 8,
         avoidPrompts = [],
@@ -2211,6 +2214,16 @@ ${existingNote ? `\nKonteks topik & catatan singkat: ${existingNote}` : ''}`;
         subTypeLabel?: string;
         sectionId?: string;
         topicContext?: string;
+        drillTopicKey?: string;
+        strictFormat?: 'fill-blank' | 'underlined' | 'error-id' | 'star-order' | 'comprehension' | 'listening';
+        blueprintExample?: {
+          prompt: string;
+          promptSub?: string;
+          passageText?: string;
+          dialogueLines?: { speaker: string; role: string; text: string }[];
+          choices?: string[];
+          correctAnswer?: string;
+        };
         includeListening?: boolean;
         count?: number;
         avoidPrompts?: string[];
@@ -2219,10 +2232,20 @@ ${existingNote ? `\nKonteks topik & catatan singkat: ${existingNote}` : ''}`;
       const safeLang: 'ja' | 'en' | 'ar' | 'ko' =
         language === 'en' || language === 'ar' || language === 'ko' ? language : 'ja';
       const targetCount = Math.max(
-        4,
+        1,
         Math.min(16, Number(count) || (mode === 'adaptive-pack' ? 15 : 8))
       );
-      const requestCount = Math.min(16, targetCount + (targetCount <= 8 ? 2 : 1));
+      const validStrictFormats = new Set([
+        'fill-blank',
+        'underlined',
+        'error-id',
+        'star-order',
+        'comprehension',
+        'listening',
+      ]);
+      const safeStrictFormat =
+        strictFormat && validStrictFormats.has(strictFormat) ? strictFormat : undefined;
+
       const genSpec = {
         mode: (mode === 'adaptive-pack' ? 'adaptive-pack' : 'drilling-batch') as
           | 'adaptive-pack'
@@ -2232,127 +2255,168 @@ ${existingNote ? `\nKonteks topik & catatan singkat: ${existingNote}` : ''}`;
         sectionId,
         subTypeId,
         subTypeLabel,
-        topicContext: String(topicContext || '').trim().slice(0, 1200),
+        topicContext: String(topicContext || '').trim().slice(0, 1600),
+        drillTopicKey: String(drillTopicKey || '').trim().slice(0, 140) || undefined,
+        strictFormat: safeStrictFormat,
+        blueprintExample:
+          blueprintExample && typeof blueprintExample.prompt === 'string' && blueprintExample.prompt.trim()
+            ? blueprintExample
+            : undefined,
         includeListening: includeListening !== false,
         count: targetCount,
         avoidPrompts: Array.isArray(avoidPrompts) ? avoidPrompts : [],
       };
-      const prompt = buildVerifiedQuestionGenPrompt(genSpec, requestCount);
 
-      const { result: response, usedKeyLabel } = await executeWithAccountKeyFailover(
-        cred.keys,
-        (ai) =>
+      const questionResponseSchema = {
+        type: Type.OBJECT,
+        properties: {
+          questions: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                variantId: { type: Type.STRING },
+                difficultyRank: { type: Type.INTEGER },
+                difficultyTier: { type: Type.STRING },
+                sectionId: { type: Type.STRING },
+                sectionTitle: { type: Type.STRING },
+                subTypeId: { type: Type.STRING },
+                subTypeLabel: { type: Type.STRING },
+                questionFormat: {
+                  type: Type.STRING,
+                  description:
+                    'fill-blank | underlined | error-id | star-order | comprehension | listening',
+                },
+                isListening: { type: Type.BOOLEAN },
+                passageTitle: { type: Type.STRING },
+                passageText: { type: Type.STRING },
+                situationId: { type: Type.STRING },
+                dialogueLines: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      speaker: { type: Type.STRING },
+                      role: { type: Type.STRING },
+                      text: { type: Type.STRING },
+                    },
+                    required: ['speaker', 'role', 'text'],
+                  },
+                },
+                completedSentence: {
+                  type: Type.STRING,
+                  description:
+                    'Kalimat lengkap yang 100% gramatikal dengan jawaban benar terisi (untuk verifikasi internal).',
+                },
+                prompt: { type: Type.STRING },
+                promptSub: { type: Type.STRING },
+                correctAnswer: {
+                  type: Type.STRING,
+                  description: 'Teks PERSIS satu-satunya jawaban yang mutlak benar.',
+                },
+                distractors: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                  description:
+                    'Tepat 3 pilihan pengecoh yang unik & salah (untuk fill-blank, underlined, comprehension, listening).',
+                },
+                choices: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                  description:
+                    'Wajib 4 item berurutan (A)..(D) HANYA untuk format error-id.',
+                },
+                starOrderedParts: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                  description:
+                    'HANYA untuk format star-order: 4 potongan frasa unik dalam urutan kalimat yang benar [slot1..slot4].',
+                },
+                starSlotIndex: {
+                  type: Type.INTEGER,
+                  description: 'HANYA untuk format star-order: indeks posisi ★ (0, 1, 2, atau 3).',
+                },
+                explanationId: {
+                  type: Type.STRING,
+                  description:
+                    'Penjelasan Bahasa Indonesia (2 kalimat) yang menerjemahkan kalimat lengkap dan menyebut correctAnswer (tanpa menyebut huruf/nomor pilihan kecuali error-id).',
+                },
+              },
+              required: [
+                'variantId',
+                'difficultyRank',
+                'difficultyTier',
+                'sectionId',
+                'sectionTitle',
+                'subTypeId',
+                'subTypeLabel',
+                'questionFormat',
+                'isListening',
+                'completedSentence',
+                'prompt',
+                'correctAnswer',
+                'explanationId',
+              ],
+            },
+          },
+        },
+        required: ['questions'],
+      };
+
+      const runGenerationRound = async (
+        roundSpec: typeof genSpec,
+        roundRequestCount: number
+      ) => {
+        const roundPrompt = buildVerifiedQuestionGenPrompt(roundSpec, roundRequestCount);
+        return executeWithAccountKeyFailover(cred.keys, (ai) =>
           generateWithFallback(ai, {
             models: ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
-            contents: prompt,
+            contents: roundPrompt,
             config: {
               thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
               responseMimeType: 'application/json',
-              responseSchema: {
-                type: Type.OBJECT,
-                properties: {
-                  questions: {
-                    type: Type.ARRAY,
-                    items: {
-                      type: Type.OBJECT,
-                      properties: {
-                        variantId: { type: Type.STRING },
-                        difficultyRank: { type: Type.INTEGER },
-                        difficultyTier: { type: Type.STRING },
-                        sectionId: { type: Type.STRING },
-                        sectionTitle: { type: Type.STRING },
-                        subTypeId: { type: Type.STRING },
-                        subTypeLabel: { type: Type.STRING },
-                        questionFormat: {
-                          type: Type.STRING,
-                          description:
-                            'fill-blank | underlined | error-id | star-order | comprehension | listening',
-                        },
-                        isListening: { type: Type.BOOLEAN },
-                        passageTitle: { type: Type.STRING },
-                        passageText: { type: Type.STRING },
-                        situationId: { type: Type.STRING },
-                        dialogueLines: {
-                          type: Type.ARRAY,
-                          items: {
-                            type: Type.OBJECT,
-                            properties: {
-                              speaker: { type: Type.STRING },
-                              role: { type: Type.STRING },
-                              text: { type: Type.STRING },
-                            },
-                            required: ['speaker', 'role', 'text'],
-                          },
-                        },
-                        completedSentence: {
-                          type: Type.STRING,
-                          description:
-                            'Kalimat lengkap yang 100% gramatikal dengan jawaban benar terisi (untuk verifikasi internal).',
-                        },
-                        prompt: { type: Type.STRING },
-                        promptSub: { type: Type.STRING },
-                        correctAnswer: {
-                          type: Type.STRING,
-                          description: 'Teks PERSIS satu-satunya jawaban yang mutlak benar.',
-                        },
-                        distractors: {
-                          type: Type.ARRAY,
-                          items: { type: Type.STRING },
-                          description:
-                            'Tepat 3 pilihan pengecoh yang unik & salah (untuk fill-blank, underlined, comprehension, listening).',
-                        },
-                        choices: {
-                          type: Type.ARRAY,
-                          items: { type: Type.STRING },
-                          description:
-                            'Wajib 4 item berurutan (A)..(D) HANYA untuk format error-id.',
-                        },
-                        starOrderedParts: {
-                          type: Type.ARRAY,
-                          items: { type: Type.STRING },
-                          description:
-                            'HANYA untuk format star-order: 4 potongan frasa unik dalam urutan kalimat yang benar [slot1..slot4].',
-                        },
-                        starSlotIndex: {
-                          type: Type.INTEGER,
-                          description: 'HANYA untuk format star-order: indeks posisi ★ (0, 1, 2, atau 3).',
-                        },
-                        explanationId: {
-                          type: Type.STRING,
-                          description:
-                            'Penjelasan Bahasa Indonesia (2 kalimat) yang menerjemahkan kalimat lengkap dan menyebut correctAnswer (tanpa menyebut huruf/nomor pilihan kecuali error-id).',
-                        },
-                      },
-                      required: [
-                        'variantId',
-                        'difficultyRank',
-                        'difficultyTier',
-                        'sectionId',
-                        'sectionTitle',
-                        'subTypeId',
-                        'subTypeLabel',
-                        'questionFormat',
-                        'isListening',
-                        'completedSentence',
-                        'prompt',
-                        'correctAnswer',
-                        'explanationId',
-                      ],
-                    },
-                  },
-                },
-                required: ['questions'],
-              },
+              responseSchema: questionResponseSchema,
             },
           })
+        );
+      };
+
+      const firstRequestCount = Math.min(16, targetCount + (targetCount <= 8 ? 2 : 1));
+      const { result: response, usedKeyLabel } = await runGenerationRound(
+        genSpec,
+        firstRequestCount
       );
 
       const raw = JSON.parse((response.text ?? '{"questions":[]}').trim());
-      const sanitized = sanitizeAndVerifyGeneratedQuestions(raw, genSpec);
+      let sanitized = sanitizeAndVerifyGeneratedQuestions(raw, genSpec);
+
+      // Automatic 1x top-up retry if strict format validation filtered out items below targetCount
+      if (sanitized.length < targetCount && targetCount <= 12) {
+        try {
+          const deficit = targetCount - sanitized.length;
+          const topUpSpec = {
+            ...genSpec,
+            count: deficit,
+            avoidPrompts: [
+              ...genSpec.avoidPrompts,
+              ...sanitized.map((q) => q.prompt),
+            ].slice(0, 20),
+          };
+          const { result: topUpRes } = await runGenerationRound(
+            topUpSpec,
+            Math.min(10, deficit + 2)
+          );
+          const topUpRaw = JSON.parse((topUpRes.text ?? '{"questions":[]}').trim());
+          const extra = sanitizeAndVerifyGeneratedQuestions(topUpRaw, topUpSpec);
+          sanitized = [...sanitized, ...extra].slice(0, targetCount);
+        } catch {
+          // Keep verified items from Round 1 if top-up fails
+        }
+      }
 
       if (sanitized.length === 0) {
         res.status(502).json({
-          error: 'AI belum menghasilkan soal yang lolos validasi. Silakan coba lagi.',
+          error: 'AI belum menghasilkan soal yang lolos validasi format resmi. Silakan coba lagi.',
         });
         return;
       }

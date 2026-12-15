@@ -14,12 +14,17 @@ import {
   Play,
   RotateCcw,
   ShieldAlert,
+  Sparkles,
   Square,
   Target,
   Timer,
   Trophy,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import {
+  buildEntryFromGuidePlaybook,
+  makeGuideDrillTopicKey,
+} from '../data/topicDrillCatalog';
 import {
   calculateInteractiveScore,
   getExamGuideBlueprint,
@@ -98,6 +103,7 @@ export const ExamGuideView: React.FC<ExamGuideViewProps> = ({
     examHubLaunchIntent,
     clearExamHubLaunchIntent,
     openExamHubWithIntent,
+    openTopicDrill,
     toggleGuideQuestionTypeReviewed,
     recordGuideStrategyQuizScore,
     toggleGuideChecklistItem,
@@ -871,14 +877,41 @@ export const ExamGuideView: React.FC<ExamGuideViewProps> = ({
                           {isReviewed ? 'Sudah Dipahami (Klik untuk Batal)' : 'Tandai Tipe Soal Dipahami'}
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={() => handleTriggerDrill(qt)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors cursor-pointer"
-                        >
-                          <Target className="w-3.5 h-3.5" />
-                          Latih {qt.code} di Drilling
-                        </button>
+                        <div className="flex flex-wrap items-center gap-2">
+                          {Boolean(
+                            buildEntryFromGuidePlaybook(
+                              selectedVariant,
+                              guide.language,
+                              guide.title,
+                              activeSection,
+                              qt
+                            )
+                          ) && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openTopicDrill({
+                                  drillTopicKey: makeGuideDrillTopicKey(selectedVariant, qt.id),
+                                  language: guide.language,
+                                  returnView: 'exam-guide',
+                                  returnLabel: `Kembali ke Panduan ${guide.title}`,
+                                })
+                              }
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors cursor-pointer"
+                            >
+                              <Sparkles className="w-3.5 h-3.5" />
+                              Drill Topik AI (Format Ini)
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleTriggerDrill(qt)}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-bold transition-colors cursor-pointer"
+                          >
+                            <Target className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+                            Latih {qt.code} di Pusat Ujian
+                          </button>
+                        </div>
                       </div>
                     </div>
                   )}

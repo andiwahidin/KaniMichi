@@ -91,6 +91,7 @@ function getNavItemsForScope(scope: ActiveLanguageScope): NavLinkItem[] {
         { id: 'dashboard', label: 'Program Harian' },
         { id: 'exam-guide', label: 'Panduan Ujian' },
         { id: 'material-bank', label: 'Bank Materi', matchViews: JA_MATERIAL_VIEWS },
+        { id: 'topic-drill', label: 'Drilling Topik' },
         { id: 'mock-exam', label: 'Pusat Ujian', matchViews: ['mock-exam', 'readiness'] },
       ];
     case 'en':
@@ -98,6 +99,7 @@ function getNavItemsForScope(scope: ActiveLanguageScope): NavLinkItem[] {
         { id: 'lang-home', label: 'Program Harian', matchViews: ['lang-home', 'dashboard'] },
         { id: 'exam-guide', label: 'Panduan Ujian' },
         { id: 'material-bank', label: 'Bank Materi', matchViews: LANG_MATERIAL_VIEWS },
+        { id: 'topic-drill', label: 'Drilling Topik' },
         { id: 'lang-exam', label: 'Pusat Ujian', matchViews: ['lang-exam', 'readiness'] },
       ];
     case 'ar':
@@ -106,6 +108,7 @@ function getNavItemsForScope(scope: ActiveLanguageScope): NavLinkItem[] {
         { id: 'lang-home', label: 'Program Harian', matchViews: ['lang-home', 'dashboard'] },
         { id: 'exam-guide', label: 'Panduan Ujian' },
         { id: 'material-bank', label: 'Bank Materi', matchViews: LANG_MATERIAL_VIEWS },
+        { id: 'topic-drill', label: 'Drilling Topik' },
         { id: 'lang-exam', label: 'Pusat Ujian', matchViews: ['lang-exam', 'readiness'] },
       ];
     case 'all':
@@ -118,6 +121,7 @@ function getNavItemsForScope(scope: ActiveLanguageScope): NavLinkItem[] {
           label: 'Bank Materi',
           matchViews: [...JA_MATERIAL_VIEWS, ...LANG_MATERIAL_VIEWS],
         },
+        { id: 'topic-drill', label: 'Drilling Topik' },
         { id: 'mock-exam', label: 'Pusat Ujian', targetLang: 'ja', matchViews: ['mock-exam', 'lang-exam', 'readiness'] },
       ];
   }

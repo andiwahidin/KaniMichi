@@ -131,6 +131,11 @@ const ScriptBootcampHub = lazy(() =>
     default: m.ScriptBootcampHub,
   }))
 );
+const TopicDrillHub = lazy(() =>
+  import('./components/TopicDrillHub').then((m) => ({
+    default: m.TopicDrillHub,
+  }))
+);
 
 const ModuleLoadingFallback: React.FC = () => (
   <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -228,6 +233,7 @@ const AppShell: React.FC = () => {
           {activeView === 'lang-home' && <DailyProgramHub scope={workspaceLang} />}
           {activeView === 'exam-guide' && <ExamGuideView mode="standalone" />}
           {activeView === 'material-bank' && <MaterialBankHub />}
+          {activeView === 'topic-drill' && <TopicDrillHub />}
           {activeView === 'script-bootcamp' && <ScriptBootcampHub />}
 
           {/* Multi-language workspace views (English, Arabic & Korean) — Topic-First Guided Mastery */}
