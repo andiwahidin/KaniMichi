@@ -12,13 +12,18 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { AiApiError, generateExamQuestionsWithUserAi } from '../lib/aiTutor';
+import {
+  AiApiError,
+  generateExamQuestionsWithUserAi,
+  type RepairedAiQuestionPayload,
+} from '../lib/aiTutor';
 import type { ExamVariantId } from '../types/examPackage';
 import type { SupportedLanguageId } from '../types/language';
 import type { AiGeneratedQuestionItem } from '../types/proficiency';
 import { formatArabicDisplay } from '../utils/arabic';
 import { speakText, stopSpeech } from '../utils/audio';
 import { AiExplainButton } from './AiExplainButton';
+import { AiQuestionComplaintPanel } from './AiQuestionComplaintPanel';
 import {
   ExamFormattedText,
   ExamPromptRenderer,
@@ -49,7 +54,8 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
   target,
   onClose,
 }) => {
-  const { state, addAiQuestionsToBank } = useApp();
+  const { state, addAiQuestionsToBank, updateAiQuestionInBank, removeAiQuestionFromBank } =
+    useApp();
 
   const [questionCount, setQuestionCount] = useState<5 | 8>(target?.defaultCount ?? 5);
   const [generating, setGenerating] = useState(false);
@@ -235,6 +241,53 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
     if (questions.length === 0 || savedToBank) return;
     addAiQuestionsToBank(questions);
     setSavedToBank(true);
+  };
+
+  const handleApplyRepair = (repaired: RepairedAiQuestionPayload) => {
+    const item = questions[qIdx];
+    if (!item) return;
+    const patch: Partial<AiGeneratedQuestionItem> = {
+      prompt: repaired.prompt,
+      promptSub: repaired.promptSub,
+      passageText: repaired.passageText,
+      choices: repaired.choices,
+      answerIndex: repaired.answerIndex,
+      explanationId: repaired.explanationId,
+      canonicalFormat: repaired.canonicalFormat,
+    };
+    if (submitted) {
+      const wasRight = selectedChoice === item.answerIndex;
+      setScore((prev) => ({
+        correct: Math.max(0, prev.correct - (wasRight ? 1 : 0)),
+        total: Math.max(0, prev.total - 1),
+      }));
+    }
+    setQuestions((prev) => prev.map((q, idx) => (idx === qIdx ? { ...q, ...patch } : q)));
+    updateAiQuestionInBank(item.id, patch);
+    setSelectedChoice(null);
+    setSubmitted(false);
+  };
+
+  const handleDeleteCurrentQuestion = () => {
+    const item = questions[qIdx];
+    if (!item) return;
+    removeAiQuestionFromBank(item.id);
+    if (submitted) {
+      const wasRight = selectedChoice === item.answerIndex;
+      setScore((prev) => ({
+        correct: Math.max(0, prev.correct - (wasRight ? 1 : 0)),
+        total: Math.max(0, prev.total - 1),
+      }));
+    }
+    const nextList = questions.filter((_, idx) => idx !== qIdx);
+    setQuestions(nextList);
+    setSelectedChoice(null);
+    setSubmitted(false);
+    if (nextList.length === 0) {
+      setDone(true);
+    } else if (qIdx >= nextList.length) {
+      setQIdx(nextList.length - 1);
+    }
   };
 
   const current = questions[qIdx];
@@ -533,35 +586,49 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
                   <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                     {current.explanationId}
                   </p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <AiExplainButton
-                      key={current.id}
+                  <div className="space-y-2.5 pt-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <AiExplainButton
+                        key={current.id}
+                        language={target.language}
+                        examContext={`${target.variantId.toUpperCase()} · ${target.topicTitle}`}
+                        content={[
+                          current.passageText ? `Wacana:\n${current.passageText}` : '',
+                          current.prompt,
+                          current.promptSub ? `(${current.promptSub})` : '',
+                        ]
+                          .filter(Boolean)
+                          .join('\n')}
+                        choices={current.choices}
+                        correctAnswer={current.choices[current.answerIndex]}
+                        userAnswer={
+                          selectedChoice !== null ? current.choices[selectedChoice] : undefined
+                        }
+                        existingNote={`Topik: ${target.topicTitle}${target.formula ? ` · Pola: ${target.formula}` : ''}. Pembahasan: ${current.explanationId}`}
+                        label="Bedah Lebih Dalam (AI)"
+                        compact
+                      />
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
+                      >
+                        {qIdx + 1 < questions.length ? 'Soal Berikutnya' : 'Lihat Ringkasan'}
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <AiQuestionComplaintPanel
+                      key={`modal-cmp-${current.id}`}
                       language={target.language}
                       examContext={`${target.variantId.toUpperCase()} · ${target.topicTitle}`}
-                      content={[
-                        current.passageText ? `Wacana:\n${current.passageText}` : '',
-                        current.prompt,
-                        current.promptSub ? `(${current.promptSub})` : '',
-                      ]
-                        .filter(Boolean)
-                        .join('\n')}
-                      choices={current.choices}
-                      correctAnswer={current.choices[current.answerIndex]}
-                      userAnswer={
-                        selectedChoice !== null ? current.choices[selectedChoice] : undefined
-                      }
-                      existingNote={`Topik: ${target.topicTitle}${target.formula ? ` · Pola: ${target.formula}` : ''}. Pembahasan: ${current.explanationId}`}
-                      label="Bedah Lebih Dalam (AI)"
+                      expectedFormat={current.canonicalFormat}
+                      questionId={current.id}
+                      question={current}
+                      userSelectedIndex={selectedChoice}
+                      onApplyRepair={handleApplyRepair}
+                      onDeleteQuestion={handleDeleteCurrentQuestion}
                       compact
                     />
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
-                    >
-                      {qIdx + 1 < questions.length ? 'Soal Berikutnya' : 'Lihat Ringkasan'}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
                   </div>
                 </div>
               )}

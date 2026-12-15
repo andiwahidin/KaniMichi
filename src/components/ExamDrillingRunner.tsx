@@ -62,8 +62,10 @@ import {
   prefetchHybridDialogue,
   stopHybridDialogue,
 } from '../utils/hybridDialoguePlayer';
+import type { RepairedAiQuestionPayload } from '../lib/aiTutor';
 import { ActiveSpeakerStage } from './ActiveSpeakerStage';
 import { AiExplainButton } from './AiExplainButton';
+import { AiQuestionComplaintPanel } from './AiQuestionComplaintPanel';
 import {
   AiRubricGradeCard,
   ExamProductiveTaskStage,
@@ -99,6 +101,8 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
     cloudUser,
     recordExamDrillingSession,
     addAiQuestionsToBank,
+    updateAiQuestionInBank,
+    removeAiQuestionFromBank,
     clearAiQuestionBankForVariant,
   } = useApp();
   const variantMeta = getExamVariantMeta(variantId);
@@ -1222,26 +1226,117 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                 <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                   {q.explanationId}
                 </p>
-                <AiExplainButton
-                  key={q.id}
-                  language={variantMeta.language}
-                  examContext={`Drilling ${variantMeta.label} · ${q.subTypeLabel}`}
-                  content={[
-                    stim?.paragraphs?.length ? `Wacana:\n${stim.paragraphs.join('\n')}` : '',
-                    stim?.audioLines?.length
-                      ? `Transkrip Audio:\n${stim.audioLines.map((l) => `${l.speaker}: ${l.text}`).join('\n')}`
-                      : '',
-                    q.prompt,
-                    q.promptSub || '',
-                  ]
-                    .filter(Boolean)
-                    .join('\n')}
-                  choices={q.choices}
-                  correctAnswer={correctText}
-                  userAnswer={typeof userAnswer === 'string' ? userAnswer : q.choices[Number(userAnswer)]}
-                  existingNote={q.explanationId}
-                  compact
-                />
+                <div className="space-y-2.5">
+                  <AiExplainButton
+                    key={q.id}
+                    language={variantMeta.language}
+                    examContext={`Drilling ${variantMeta.label} · ${q.subTypeLabel}`}
+                    content={[
+                      stim?.paragraphs?.length ? `Wacana:\n${stim.paragraphs.join('\n')}` : '',
+                      stim?.audioLines?.length
+                        ? `Transkrip Audio:\n${stim.audioLines.map((l) => `${l.speaker}: ${l.text}`).join('\n')}`
+                        : '',
+                      q.prompt,
+                      q.promptSub || '',
+                    ]
+                      .filter(Boolean)
+                      .join('\n')}
+                    choices={q.choices}
+                    correctAnswer={correctText}
+                    userAnswer={typeof userAnswer === 'string' ? userAnswer : q.choices[Number(userAnswer)]}
+                    existingNote={q.explanationId}
+                    compact
+                  />
+                  {q.id.startsWith('aiq-') && (
+                    <AiQuestionComplaintPanel
+                      key={`drill-cmp-${q.id}`}
+                      language={variantMeta.language}
+                      examContext={`Drilling ${variantMeta.label} · ${q.subTypeLabel}`}
+                      expectedFormat={q.format}
+                      questionId={q.id}
+                      question={{
+                        prompt: q.prompt,
+                        promptSub: q.promptSub,
+                        passageTitle: stim?.title,
+                        passageText: stim?.paragraphs?.join('\n\n'),
+                        dialogueLines: stim?.audioLines?.map((l) => ({
+                          speaker: l.speaker,
+                          role: l.role,
+                          text: l.text,
+                        })),
+                        choices: q.choices,
+                        answerIndex: q.answerIndex,
+                        explanationId: q.explanationId,
+                        canonicalFormat: q.format,
+                      }}
+                      userSelectedIndex={typeof userAnswer === 'number' ? userAnswer : null}
+                      onApplyRepair={(repaired: RepairedAiQuestionPayload) => {
+                        updateAiQuestionInBank(q.id, {
+                          prompt: repaired.prompt,
+                          promptSub: repaired.promptSub,
+                          passageText: repaired.passageText,
+                          choices: repaired.choices,
+                          answerIndex: repaired.answerIndex,
+                          explanationId: repaired.explanationId,
+                          canonicalFormat: repaired.canonicalFormat,
+                        });
+                        setSessionItems((prev) =>
+                          prev
+                            ? prev.map((item) =>
+                                item.question.id === q.id
+                                  ? {
+                                      ...item,
+                                      stimulus:
+                                        repaired.passageText && item.stimulus
+                                          ? {
+                                              ...item.stimulus,
+                                              paragraphs: repaired.passageText
+                                                .split(/\n{2,}/)
+                                                .map((p) => p.trim())
+                                                .filter(Boolean),
+                                            }
+                                          : item.stimulus,
+                                      question: {
+                                        ...item.question,
+                                        prompt: repaired.prompt,
+                                        promptSub: repaired.promptSub,
+                                        choices: repaired.choices,
+                                        answerIndex: repaired.answerIndex,
+                                        explanationId: repaired.explanationId,
+                                      },
+                                    }
+                                  : item
+                              )
+                            : prev
+                        );
+                        setSubmittedAnswers((prev) => {
+                          const next = { ...prev };
+                          delete next[q.id];
+                          return next;
+                        });
+                        setQuestionStartedAt(Date.now());
+                      }}
+                      onDeleteQuestion={() => {
+                        removeAiQuestionFromBank(q.id);
+                        setSessionItems((prev) => {
+                          if (!prev) return prev;
+                          const next = prev.filter((item) => item.question.id !== q.id);
+                          if (next.length === 0) return null;
+                          if (currentIdx >= next.length) {
+                            setCurrentIdx(next.length - 1);
+                          }
+                          return next;
+                        });
+                        setSubmittedAnswers((prev) => {
+                          const next = { ...prev };
+                          delete next[q.id];
+                          return next;
+                        });
+                      }}
+                      compact
+                    />
+                  )}
+                </div>
               </div>
             )}
 

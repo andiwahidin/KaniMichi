@@ -1,9 +1,22 @@
 import { getLevelMeta, type CurriculumDataset } from '../data/curriculum';
 import {
+  buildQuestionAuditPrompt,
   buildVerifiedQuestionGenPrompt,
   resolveSubtypeFormatRule,
   sanitizeAndVerifyGeneratedQuestions,
+  sanitizeQuestionAuditResponse,
+  type QuestionAuditInput,
+  type QuestionAuditVerdict,
+  type QuestionComplaintCategory,
+  type RepairedAiQuestionPayload,
 } from '../utils/aiQuestionValidator';
+
+export type {
+  QuestionAuditInput,
+  QuestionAuditVerdict,
+  QuestionComplaintCategory,
+  RepairedAiQuestionPayload,
+};
 import { supabase } from './supabase';
 import type {
   AdminAiUsageSummary,
@@ -882,6 +895,95 @@ export async function generateExamQuestionsWithUserAi(
       /action tidak dikenali/i.test(err.message);
     if (isUnknownEdgeAction) {
       edgeGenerateQuestionsUnsupported = true;
+      return runViaTutorFallback();
+    }
+    throw err;
+  }
+}
+
+let edgeReviewQuestionUnsupported = false;
+
+export async function reviewAiQuestionComplaint(
+  params: QuestionAuditInput & { signal?: AbortSignal }
+): Promise<
+  QuestionAuditVerdict & {
+    usedKeyLabel?: string;
+    usageToday?: AiDailyUsageSummary;
+  }
+> {
+  const { signal, ...bodyParams } = params;
+
+  const runViaTutorFallback = async () => {
+    const auditPrompt = `${buildQuestionAuditPrompt(bodyParams)}\n\nPENTING: Balas HANYA 1 JSON valid tanpa markdown/teks lain dengan struktur persis:\n{"verdict":"confirmed-flawed"|"answer-key-corrected"|"question-valid","verdictTitleId":"...","auditSummaryId":"...","specificIssuesId":["..."],"repairedQuestion":{"prompt":"...","promptSub":"...","passageText":"...","choices":["...","...","...","..."],"answerIndex":0,"explanationId":"...","canonicalFormat":"error-id|fill-blank|underlined|star-order|comprehension|listening"}}`;
+
+    const tutorRes = await requestJson<{
+      reply: string;
+      usedKeyLabel?: string;
+      usageToday?: AiDailyUsageSummary;
+    }>('/api/ai/tutor', {
+      method: 'POST',
+      edgeAction: 'tutor',
+      timeoutMs: 55_000,
+      signal,
+      body: {
+        language: bodyParams.language,
+        examTarget: bodyParams.examContext,
+        messages: [{ role: 'user', content: auditPrompt }],
+      },
+    });
+    const parsed = extractJsonPayloadFromText(tutorRes.reply || '');
+    const verdict = sanitizeQuestionAuditResponse(parsed, bodyParams.question);
+    if (!verdict) {
+      throw new AiApiError(
+        'Auditor AI belum mengembalikan format hasil pemeriksaan yang valid. Silakan coba klik ulang.',
+        502,
+        'AI_AUDIT_PARSE_FAILED'
+      );
+    }
+    return {
+      ...verdict,
+      usedKeyLabel: tutorRes.usedKeyLabel,
+      usageToday: tutorRes.usageToday,
+    };
+  };
+
+  if (edgeReviewQuestionUnsupported) {
+    return runViaTutorFallback();
+  }
+
+  try {
+    const raw = await requestJson<
+      QuestionAuditVerdict & {
+        usedKeyLabel?: string;
+        usageToday?: AiDailyUsageSummary;
+      }
+    >('/api/ai/review-question', {
+      method: 'POST',
+      edgeAction: 'review-question',
+      timeoutMs: 55_000,
+      signal,
+      body: bodyParams as unknown as Record<string, unknown>,
+    });
+    const sanitized = sanitizeQuestionAuditResponse(raw, bodyParams.question);
+    if (!sanitized) {
+      throw new AiApiError(
+        'Auditor AI mengembalikan respons pemeriksaan yang tidak lengkap. Silakan coba lagi.',
+        502,
+        'AI_AUDIT_PARSE_FAILED'
+      );
+    }
+    return {
+      ...sanitized,
+      usedKeyLabel: raw.usedKeyLabel,
+      usageToday: raw.usageToday,
+    };
+  } catch (err) {
+    const isUnknownEdgeAction =
+      err instanceof AiApiError &&
+      err.status === 400 &&
+      /action tidak dikenali/i.test(err.message);
+    if (isUnknownEdgeAction) {
+      edgeReviewQuestionUnsupported = true;
       return runViaTutorFallback();
     }
     throw err;

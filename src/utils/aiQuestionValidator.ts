@@ -175,8 +175,8 @@ export function resolveSubtypeFormatRule(
       requireErrorMarkers: true,
       forbidStar: true,
       formatInstruction: isAr
-        ? 'TIPE WAJIB: TOAFL Tahlil al-Khatha\' (Error Identification Bahasa Arab Fusha berharakat). Tulis 1 kalimat Arab Fusha berharakat lengkap dengan TEPAT 4 bagian bergaris bawah bertanda (A), (B), (C), (D): contoh "<u>الْمُعَلِّمُونَ</u> (A) <u>يَبْذُلُونَ</u> (B) جُهْدًا <u>كَبِيرَةً</u> (C) فِي <u>تَرْبِيَةِ</u> (D) الأَجْيَالِ." Hanya 1 bagian yang salah secara nahwu/sharf. Isi "choices" persis 4 item berurutan: ["(A) ...", "(B) ...", "(C) ...", "(D) ..."]. "correctAnswer" WAJIB persis sama dengan salah satu item di "choices".'
-        : 'TIPE WAJIB: TOEFL ITP Written Expression (Error Identification). Tulis 1 kalimat bahasa Inggris akademik dengan TEPAT 4 frasa bergaris bawah bertanda (A), (B), (C), (D): contoh "The <u>amount of</u> (A) solar energy <u>reaching</u> (B) the Earth <u>have fluctuated</u> (C) slightly <u>over the past decade</u> (D)." Hanya TEPAT 1 bagian yang salah secara tata bahasa. Isi "choices" persis 4 item berurutan: ["(A) ...", "(B) ...", "(C) ...", "(D) ..."]. "correctAnswer" WAJIB persis sama dengan item yang salah di "choices", dan jelaskan pembetulannya di explanationId.',
+        ? 'TIPE WAJIB: TOAFL Tahlil al-Khatha\' (Error Identification Bahasa Arab Fusha berharakat). Tulis 1 kalimat Arab Fusha berharakat lengkap dengan TEPAT 4 bagian bergaris bawah bertanda (A), (B), (C), (D): contoh "<u>الْمُعَلِّمُونَ</u> (A) <u>يَبْذُلُونَ</u> (B) جُهْدًا <u>كَبِيرَةً</u> (C) فِي <u>تَرْبِيَةِ</u> (D) الأَجْيَالِ." WAJIB sengaja sisipkan TEPAT 1 kesalahan nahwu/sharf NYATA pada salah satu bagian (3 bagian lainnya WAJIB 100% benar — DILARANG KERAS membuat kalimat yang keempat bagiannya benar semua!). Isi "completedSentence" dengan versi kalimat yang SUDAH DIBETULKAN (berbeda dari prompt). promptSub WAJIB: "Identifikasi satu bagian bergaris bawah (A), (B), (C), atau (D) yang SALAH secara nahwu/sharf dan harus diperbaiki." Isi "choices" persis 4 item berurutan: ["(A) ...", "(B) ...", "(C) ...", "(D) ..."]. "correctAnswer" WAJIB persis sama dengan item yang SALAH di "choices", dan jelaskan pembetulannya di explanationId.'
+        : 'TIPE WAJIB: TOEFL ITP Written Expression (Error Identification). Tulis 1 kalimat bahasa Inggris akademik dengan TEPAT 4 frasa bergaris bawah bertanda (A), (B), (C), (D): contoh "The <u>amount of</u> (A) solar energy <u>reaching</u> (B) the Earth <u>have fluctuated</u> (C) slightly <u>over the past decade</u> (D)." WAJIB sengaja sisipkan TEPAT 1 kesalahan tata bahasa NYATA pada 1 bagian (3 bagian lainnya WAJIB 100% benar — DILARANG KERAS membuat kalimat yang keempat bagiannya benar semua!). Isi "completedSentence" dengan versi kalimat yang SUDAH DIBETULKAN (sehingga berbeda dari prompt). promptSub WAJIB: "Identifikasi satu bagian bergaris bawah (A), (B), (C), atau (D) yang SALAH secara tata bahasa dan harus diperbaiki." Isi "choices" persis 4 item berurutan: ["(A) ...", "(B) ...", "(C) ...", "(D) ..."]. "correctAnswer" WAJIB persis sama dengan item yang SALAH di "choices", dan jelaskan bentuk salah vs pembetulannya di explanationId.',
     };
   }
 
@@ -429,8 +429,11 @@ PROSEDUR VERIFIKASI WAJIB SEBELUM MENULIS SETIAP SOAL (JANGAN PERNAH DILANGGAR):
    - Kamu boleh mengosongkan "choices" atau mengisinya, karena server akan mengacak [correctAnswer, ...distractors] secara otomatis!
 5. Untuk format "error-id" (Error Identification):
    - "prompt" WAJIB memuat tepat 4 segmen: <u>...</u> (A) ... <u>...</u> (B) ... <u>...</u> (C) ... <u>...</u> (D).
+   - WAJIB sengaja membuat TEPAT 1 kesalahan tata bahasa NYATA pada 1 segmen (3 segmen lain 100% benar). DILARANG membuat kalimat yang keempat bagiannya benar semua!
+   - "completedSentence" WAJIB berupa versi kalimat yang SUDAH DIBETULKAN (sehingga berbeda dari teks "prompt").
+   - "promptSub" WAJIB meminta mencari bagian yang SALAH (JANGAN menulis "melengkapi kalimat").
    - "choices" WAJIB tepat 4 item berurutan: ["(A) ...", "(B) ...", "(C) ...", "(D) ..."].
-   - "correctAnswer" WAJIB persis sama dengan 1 item yang salah di "choices".
+   - "correctAnswer" WAJIB persis sama dengan 1 item yang SALAH di "choices", dan "explanationId" WAJIB menjelaskan mengapa segmen itu salah serta apa pembetulannya.
 6. Untuk format "star-order" (HANYA jika tipe bunpou-star):
    - "starOrderedParts" WAJIB tepat 4 potongan frasa UNIK dalam URUTAN KALIMAT YANG BENAR [slot1, slot2, slot3, slot4].
    - "starSlotIndex" adalah 0, 1, 2, atau 3 (posisi ★).
@@ -561,7 +564,7 @@ export function sanitizeAndVerifyGeneratedQuestions(
     if (!q || typeof q !== 'object') continue;
 
     let promptVal = String(q.prompt ?? q.p ?? '').trim();
-    const promptSub = String(q.promptSub ?? q.ps ?? '').trim() || undefined;
+    let promptSub = String(q.promptSub ?? q.ps ?? '').trim() || undefined;
     const passageText = String(q.passageText ?? q.t ?? '').trim() || undefined;
     const explanationId = String(q.explanationId ?? q.e ?? '').trim();
     const completedSentence = String(q.completedSentence ?? q.cs ?? '').trim();
@@ -611,7 +614,14 @@ export function sanitizeAndVerifyGeneratedQuestions(
     if (spec.includeListening === false && isListening) continue;
     if (subtypeRule?.requirePassage && !passageText) continue;
     if (subtypeRule?.requireUnderline && !hasUnderlineTag(combinedText)) continue;
-    if (subtypeRule?.requireBlank && !hasBlankSlot(combinedText) && !hasUnderlineTag(combinedText)) {
+    if (strictFmt === 'fill-blank') {
+      if (hasAllErrorMarkers(combinedText)) continue;
+      if (!hasBlankSlot(combinedText)) continue;
+    } else if (
+      subtypeRule?.requireBlank &&
+      !hasBlankSlot(combinedText) &&
+      !hasUnderlineTag(combinedText)
+    ) {
       continue;
     }
     if (subtypeRule?.requireErrorMarkers && !hasAllErrorMarkers(combinedText)) continue;
@@ -673,6 +683,23 @@ export function sanitizeAndVerifyGeneratedQuestions(
       }
     } else if (rawFormat === 'error-id' || subtypeRule?.requireErrorMarkers || hasAllErrorMarkers(combinedText)) {
       if (rawChoices.length !== 4 || new Set(rawChoices.map(normalizeCmp)).size !== 4) continue;
+      // Deterministically catch "all 4 segments are correct" hallucination:
+      // if completedSentence equals prompt stripped of <u> and (A)-(D), zero error was injected!
+      if (completedSentence) {
+        const strippedPrompt = promptVal
+          .replace(/<\/?u>/gi, '')
+          .replace(/\s*\([A-D]\)/gi, '')
+          .replace(/\s+([.,!?;:])/g, '$1');
+        if (normalizeCmp(strippedPrompt) === normalizeCmp(completedSentence)) {
+          continue;
+        }
+      }
+      if (!promptSub || /melengkapi|isi\s+bagian|rumpang/i.test(promptSub)) {
+        promptSub =
+          safeLang === 'ar'
+            ? 'Identifikasi satu bagian bergaris bawah (A), (B), (C), atau (D) yang SALAH secara nahwu/sharf dan harus diperbaiki.'
+            : 'Identifikasi satu bagian bergaris bawah (A), (B), (C), atau (D) yang SALAH secara tata bahasa dan harus diperbaiki.';
+      }
       choices = rawChoices;
 
       if (rawCorrectAnswer) {
@@ -838,3 +865,223 @@ export function sanitizeAndVerifyGeneratedQuestions(
 
   return out;
 }
+
+// ============================================================================
+// AI QUESTION COMPLAINT & AUDIT ("PERIKSA ULANG SOAL") HELPERS
+// ============================================================================
+
+export type QuestionComplaintCategory =
+  | 'all-correct-or-no-error'
+  | 'wrong-answer-key'
+  | 'multiple-correct-answers'
+  | 'wrong-format-or-instruction'
+  | 'ambiguous-or-unnatural'
+  | 'other';
+
+export interface QuestionAuditInput {
+  language: SupportedGenLang;
+  examContext?: string;
+  expectedFormat?: string;
+  complaintCategory: QuestionComplaintCategory;
+  complaintNote?: string;
+  userSelectedIndex?: number | null;
+  question: {
+    prompt: string;
+    promptSub?: string;
+    passageTitle?: string;
+    passageText?: string;
+    dialogueLines?: { speaker: string; role: string; text: string }[];
+    choices: string[];
+    answerIndex: number;
+    explanationId: string;
+    canonicalFormat?: string;
+  };
+}
+
+export interface RepairedAiQuestionPayload {
+  prompt: string;
+  promptSub?: string;
+  passageText?: string;
+  choices: string[];
+  answerIndex: number;
+  explanationId: string;
+  canonicalFormat?: CanonicalQuestionFormat;
+}
+
+export interface QuestionAuditVerdict {
+  verdict: 'confirmed-flawed' | 'answer-key-corrected' | 'question-valid';
+  verdictTitleId: string;
+  auditSummaryId: string;
+  specificIssuesId: string[];
+  repairedQuestion?: RepairedAiQuestionPayload;
+}
+
+const COMPLAINT_LABELS: Record<QuestionComplaintCategory, string> = {
+  'all-correct-or-no-error':
+    'Soal mencari kesalahan (Error ID), tetapi semua bagian (A–D) justru sudah benar / tidak ada kesalahan nyata',
+  'wrong-answer-key': 'Kunci jawaban atau pembahasan AI keliru',
+  'multiple-correct-answers': 'Ada lebih dari 1 pilihan jawaban yang sama-sama benar',
+  'wrong-format-or-instruction':
+    'Format soal atau instruksi soal tidak sesuai dengan bentuk soal/ujian resmi',
+  'ambiguous-or-unnatural': 'Kalimat soal tidak alami, tidak lengkap, atau ambigu',
+  other: 'Keluhan lainnya dari pelajar',
+};
+
+export function buildQuestionAuditPrompt(input: QuestionAuditInput): string {
+  const { language, examContext, expectedFormat, complaintCategory, complaintNote, question } =
+    input;
+  const formatHint = expectedFormat || question.canonicalFormat || 'auto';
+  const langLabel =
+    language === 'ja'
+      ? 'Bahasa Jepang (JLPT)'
+      : language === 'ar'
+      ? 'Bahasa Arab Fusha (TOAFL)'
+      : language === 'ko'
+      ? 'Bahasa Korea (TOPIK)'
+      : 'Bahasa Inggris (TOEFL / IELTS / TOEIC)';
+
+  const choicesBlock = question.choices
+    .map((c, idx) => `  [${idx}] ${c}${idx === question.answerIndex ? '  <-- KUNCI AI SAAT INI' : ''}`)
+    .join('\n');
+
+  const userPickBlock =
+    typeof input.userSelectedIndex === 'number' &&
+    input.userSelectedIndex >= 0 &&
+    input.userSelectedIndex < question.choices.length
+      ? `Pilihan yang diklik pelajar: [${input.userSelectedIndex}] ${question.choices[input.userSelectedIndex]}`
+      : 'Pilihan pelajar: tidak disebutkan';
+
+  return `Kamu adalah Chief Exam Auditor (Pemeriksa Kualitas Soal Ujian Bahasa Senior) yang OBJEKTIF, KRITIS, dan 100% JUJUR secara linguistik.
+Seorang pelajar mengajukan KOMPLAIN / LAPORAN terhadap sebuah soal yang sebelumnya dibuat oleh AI.
+
+TUGAS WAJIBMU:
+1. Periksa soal ini secara independen dari nol dengan ketelitian tata bahasa tingkat penutur asli dan standar resmi ${langLabel}.
+2. JANGAN membela soal AI yang cacat! Jika soal memang salah, akui secara lugas. Sebaliknya, jika setelah diperiksa ketat soal ternyata 100% valid, jelaskan buktinya dengan sopan dan objektif.
+3. Periksa SEMUA aspek berikut:
+   a) Khusus soal Error Identification (bergaris bawah (A)-(D)): PERIKSA SATU PER SATU bagian (A), (B), (C), dan (D). Apakah BENAR-BENAR ada TEPAT 1 bagian yang salah secara tata bahasa? Jika keempat bagiannya ternyata semua benar (seperti kalimat yang sudah gramatikal utuh tanpa kesalahan), maka soal ini PASTI CACAT ("confirmed-flawed")!
+   b) Apakah "promptSub" (instruksi soal) cocok dengan bentuk soalnya? (Contoh cacat: soal berbentuk (A)-(D) Error Identification tetapi instruksinya malah menulis "melengkapi kalimat").
+   c) Apakah kunci jawaban (answerIndex) benar-benar satu-satunya jawaban yang tepat, dan 3 opsi lainnya pasti salah?
+   d) Khusus soal susun kata ★ (star-order): apakah 4 pilihan membentuk kalimat utuh tanpa duplikasi kata di luar slot dan posisi ★ cocok dengan kunci jawaban?
+   e) Apakah pembahasan ("explanationId") konsisten dengan soal dan kunci jawaban?
+4. Tentukan "verdict":
+   - "confirmed-flawed": soal memang bermasalah (mis. tidak ada error pada Error ID, format/instruksi salah, ada 2 jawaban benar, kalimat rusak/ambigu).
+   - "answer-key-corrected": kalimat soal dan pilihan sudah bagus, tetapi kunci jawaban (answerIndex) atau pembahasannya yang keliru.
+   - "question-valid": soal, instruksi, pilihan, kunci jawaban, dan pembahasan 100% sahih dan bebas ambiguitas.
+5. WAJIB buat "repairedQuestion" jika verdict adalah "confirmed-flawed" ATAU "answer-key-corrected":
+   - Pertahankan topik/kaidah tata bahasa yang sama dan format resmi yang tepat (${formatHint}).
+   - Jika formatnya Error Identification (error-id): WAJIB buat 1 kesalahan tata bahasa NYATA pada TEPAT 1 segmen bertanda <u>...</u> (A)/(B)/(C)/(D), pastikan 3 segmen lain 100% benar, gunakan promptSub pencarian kesalahan yang tepat, isi choices persis ["(A) ...", "(B) ...", "(C) ...", "(D) ..."], set answerIndex tepat pada segmen yang SALAH, dan jelaskan di explanationId apa kesalahan + pembetulannya!
+   - Jika formatnya fill-blank / underlined / star-order / comprehension: pastikan 100% valid, 4 pilihan unik, hanya 1 jawaban benar, dan explanationId akurat dalam Bahasa Indonesia.
+   - Jika Bahasa Arab: WAJIB berharakat lengkap.
+
+DATA SOAL YANG DILAPORKAN:
+- Bahasa & Konteks: ${langLabel}${examContext ? ` · ${examContext}` : ''}
+- Format yang diharapkan: ${formatHint}
+- Kategori Keluhan Pelajar: ${COMPLAINT_LABELS[complaintCategory]}
+- Catatan Tambahan Pelajar: ${complaintNote?.trim() ? complaintNote.trim().slice(0, 600) : '(tidak ada catatan tambahan)'}
+- ${userPickBlock}
+${question.passageText ? `- Wacana:\n${question.passageText}\n` : ''}${
+    question.dialogueLines && question.dialogueLines.length > 0
+      ? `- Transkrip Dialog:\n${question.dialogueLines.map((l) => `  ${l.speaker}: ${l.text}`).join('\n')}\n`
+      : ''
+  }- Instruksi Soal (promptSub): ${question.promptSub || '(kosong)'}
+- Teks Soal (prompt): ${question.prompt}
+- Pilihan Jawaban:
+${choicesBlock}
+- Pembahasan AI saat ini: ${question.explanationId}`;
+}
+
+export function sanitizeQuestionAuditResponse(
+  raw: unknown,
+  fallbackQuestion: QuestionAuditInput['question']
+): QuestionAuditVerdict | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Record<string, unknown>;
+  const rawVerdict = String(obj.verdict ?? '').trim().toLowerCase();
+  const verdict: QuestionAuditVerdict['verdict'] =
+    rawVerdict === 'confirmed-flawed'
+      ? 'confirmed-flawed'
+      : rawVerdict === 'answer-key-corrected'
+      ? 'answer-key-corrected'
+      : 'question-valid';
+
+  const verdictTitleId =
+    String(obj.verdictTitleId ?? '').trim() ||
+    (verdict === 'confirmed-flawed'
+      ? 'Laporan Dikonfirmasi — Soal AI Bermasalah & Sudah Diperbaiki'
+      : verdict === 'answer-key-corrected'
+      ? 'Kunci Jawaban Dikoreksi oleh Auditor AI'
+      : 'Soal Terverifikasi Valid oleh Auditor AI');
+
+  const auditSummaryId = String(obj.auditSummaryId ?? '').trim();
+  if (!auditSummaryId) return null;
+
+  const specificIssuesId = Array.isArray(obj.specificIssuesId)
+    ? obj.specificIssuesId
+        .map((s) => String(s ?? '').trim())
+        .filter(Boolean)
+        .slice(0, 5)
+    : [];
+
+  let repairedQuestion: RepairedAiQuestionPayload | undefined;
+  const rawRep = obj.repairedQuestion;
+  if (verdict !== 'question-valid' && rawRep && typeof rawRep === 'object') {
+    const rep = rawRep as Record<string, unknown>;
+    const repPrompt = String(rep.prompt ?? '').trim();
+    const repChoices = Array.isArray(rep.choices)
+      ? rep.choices.map((c) => String(c ?? '').trim()).filter(Boolean)
+      : [];
+    const repAnsIdx = Number(rep.answerIndex);
+    const repExplanation = String(rep.explanationId ?? '').trim();
+    const repPromptSub = String(rep.promptSub ?? '').trim() || fallbackQuestion.promptSub;
+    const repPassage = String(rep.passageText ?? '').trim() || fallbackQuestion.passageText;
+    const rawFmt = String(rep.canonicalFormat ?? '').trim().toLowerCase();
+    const validFormats = new Set<CanonicalQuestionFormat>([
+      'fill-blank',
+      'underlined',
+      'error-id',
+      'star-order',
+      'comprehension',
+      'listening',
+    ]);
+    const repFormat = validFormats.has(rawFmt as CanonicalQuestionFormat)
+      ? (rawFmt as CanonicalQuestionFormat)
+      : hasAllErrorMarkers(repPrompt)
+      ? 'error-id'
+      : repPrompt.includes('★')
+      ? 'star-order'
+      : hasBlankSlot(repPrompt)
+      ? 'fill-blank'
+      : hasUnderlineTag(repPrompt)
+      ? 'underlined'
+      : (fallbackQuestion.canonicalFormat as CanonicalQuestionFormat | undefined);
+
+    if (
+      repPrompt &&
+      repExplanation &&
+      repChoices.length === 4 &&
+      new Set(repChoices.map(normalizeCmp)).size === 4 &&
+      Number.isInteger(repAnsIdx) &&
+      repAnsIdx >= 0 &&
+      repAnsIdx <= 3
+    ) {
+      repairedQuestion = {
+        prompt: repPrompt,
+        promptSub: repPromptSub,
+        passageText: repPassage,
+        choices: repChoices,
+        answerIndex: repAnsIdx,
+        explanationId: repExplanation,
+        canonicalFormat: repFormat,
+      };
+    }
+  }
+
+  return {
+    verdict,
+    verdictTitleId,
+    auditSummaryId,
+    specificIssuesId,
+    repairedQuestion,
+  };
+}
+

@@ -2486,8 +2486,8 @@ ${inputLines}`;
             forbidStar: true,
             instruction:
               safeLang === 'ar' || stLow === 'toafl-error-id'
-                ? 'TIPE WAJIB: TOAFL Tahlil al-Khatha\' (Error Identification Bahasa Arab Fusha berharakat). Tulis 1 kalimat Arab Fusha berharakat penuh dengan TEPAT 4 segmen bergaris bawah bertanda (A), (B), (C), (D): <u>...</u> (A) ... <u>...</u> (D). Isi "choices" persis 4 item berurutan ["(A) ...", "(B) ...", "(C) ...", "(D) ..."] dan "correctAnswer" persis sama dengan 1 item yang salah.'
-                : 'TIPE WAJIB: TOEFL ITP Written Expression (Error Identification). Tulis 1 kalimat Inggris akademik dengan TEPAT 4 segmen bergaris bawah: <u>...</u> (A) ... <u>...</u> (B) ... <u>...</u> (C) ... <u>...</u> (D). Hanya 1 bagian yang salah secara tata bahasa. Isi "choices" persis 4 item berurutan ["(A) ...", "(B) ...", "(C) ...", "(D) ..."] dan "correctAnswer" persis sama dengan item yang salah.',
+                ? 'TIPE WAJIB: TOAFL Tahlil al-Khatha\' (Error Identification Bahasa Arab Fusha berharakat). Tulis 1 kalimat Arab Fusha berharakat penuh dengan TEPAT 4 segmen bergaris bawah bertanda (A), (B), (C), (D): <u>...</u> (A) ... <u>...</u> (D). WAJIB sengaja sisipkan TEPAT 1 kesalahan nahwu/sharf NYATA pada 1 segmen (3 segmen lain 100% benar — DILARANG kalimat yang 4 bagiannya benar semua!). Isi "completedSentence" dengan versi kalimat yang SUDAH DIBETULKAN. promptSub WAJIB meminta mencari bagian yang SALAH. Isi "choices" persis 4 item berurutan ["(A) ...", "(B) ...", "(C) ...", "(D) ..."] dan "correctAnswer" persis sama dengan 1 item yang SALAH.'
+                : 'TIPE WAJIB: TOEFL ITP Written Expression (Error Identification). Tulis 1 kalimat Inggris akademik dengan TEPAT 4 segmen bergaris bawah: <u>...</u> (A) ... <u>...</u> (B) ... <u>...</u> (C) ... <u>...</u> (D). WAJIB sengaja sisipkan TEPAT 1 kesalahan tata bahasa NYATA pada 1 segmen (3 segmen lain 100% benar — DILARANG membuat kalimat yang 4 bagiannya benar semua!). Isi "completedSentence" dengan versi kalimat yang SUDAH DIBETULKAN. promptSub WAJIB meminta mencari bagian yang SALAH (bukan melengkapi kalimat). Isi "choices" persis 4 item berurutan ["(A) ...", "(B) ...", "(C) ...", "(D) ..."] dan "correctAnswer" persis sama dengan item yang SALAH.',
           };
         }
         if (stLow === 'structure-completion' || stLow === 'grammar-completion' || stLow === 'toeic-part5') {
@@ -2657,7 +2657,7 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
 2. Dari "completedSentence", buat "prompt" (rumpang （　　　） / ______, atau <u>...</u>, atau 4 slot ★ khusus bunpou-star, atau 4 segmen (A)-(D) khusus error-id).
 3. Tentukan "correctAnswer" = SATU-SATUNYA teks jawaban yang mutlak benar.
 4. Untuk format selain error-id dan star-order: isi "distractors" dengan TEPAT 3 pengecoh UNIK yang pasti salah & tidak ambigu (server akan mengacak [correctAnswer, ...distractors] secara otomatis).
-5. Untuk format "error-id": "prompt" WAJIB memuat <u>...</u> (A) ... <u>...</u> (B) ... <u>...</u> (C) ... <u>...</u> (D); "choices" WAJIB 4 item berurutan ["(A) ...", "(B) ...", "(C) ...", "(D) ..."]; "correctAnswer" persis sama dengan 1 item yang salah.
+5. Untuk format "error-id": "prompt" WAJIB memuat <u>...</u> (A) ... <u>...</u> (B) ... <u>...</u> (C) ... <u>...</u> (D) dengan TEPAT 1 kesalahan tata bahasa NYATA (DILARANG keempat bagian benar semua!); "completedSentence" WAJIB kalimat yang SUDAH DIBETULKAN; "promptSub" WAJIB meminta mencari bagian yang SALAH; "choices" WAJIB 4 item berurutan ["(A) ...", "(B) ...", "(C) ...", "(D) ..."]; "correctAnswer" persis sama dengan 1 item yang SALAH.
 6. Untuk format "star-order" (HANYA jika bunpou-star): "starOrderedParts" WAJIB tepat 4 potongan frasa unik dalam urutan kalimat benar [slot1..slot4]; "starSlotIndex" 0..3 posisi ★; tidak ada potongan yang sudah muncul di luar 4 slot; "correctAnswer" persis sama dengan starOrderedParts[starSlotIndex].
 7. "explanationId" (WAJIB Bahasa Indonesia, 2 kalimat): terjemahan kalimat lengkap + alasan mengapa "correctAnswer" benar (sebut kata/frasa aslinya, JANGAN sebut huruf/nomor pilihan seperti "pilihan A/2" kecuali error-id!).
 8. "promptSub": 1 kalimat instruksi singkat Bahasa Indonesia tanpa membocorkan kata yang sudah digarisbawahi.
@@ -2756,6 +2756,7 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
         const q = itemsToCheck[idx];
         if (!q || typeof q !== 'object') continue;
         let promptVal = String(q.prompt ?? '').trim();
+        let promptSubVal = String(q.promptSub ?? '').trim() || undefined;
         const explanationId = String(q.explanationId ?? '').trim();
         const passageText = String(q.passageText ?? '').trim() || undefined;
         const completedSentence = String(q.completedSentence ?? '').trim();
@@ -2790,7 +2791,12 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
         if (!includeListening && isListening) continue;
         if (subtypeRule?.requirePassage && !passageText) continue;
         if (subtypeRule?.requireUnderline && !hasUnderline(combinedText)) continue;
-        if (subtypeRule?.requireBlank && !hasBlank(combinedText) && !hasUnderline(combinedText)) continue;
+        if (strictFormat === 'fill-blank') {
+          if (hasErrMarkers(combinedText)) continue;
+          if (!hasBlank(combinedText)) continue;
+        } else if (subtypeRule?.requireBlank && !hasBlank(combinedText) && !hasUnderline(combinedText)) {
+          continue;
+        }
         if (subtypeRule?.requireErrorMarkers && !hasErrMarkers(combinedText)) continue;
 
         let choices: string[] = [];
@@ -2837,6 +2843,19 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
           }
         } else if (rawFormat === 'error-id' || subtypeRule?.requireErrorMarkers || hasErrMarkers(combinedText)) {
           if (rawChoices.length !== 4 || new Set(rawChoices.map(normCmp)).size !== 4) continue;
+          if (completedSentence) {
+            const strippedPrompt = promptVal
+              .replace(/<\/?u>/gi, '')
+              .replace(/\s*\([A-D]\)/gi, '')
+              .replace(/\s+([.,!?;:])/g, '$1');
+            if (normCmp(strippedPrompt) === normCmp(completedSentence)) continue;
+          }
+          if (!promptSubVal || /melengkapi|isi\s+bagian|rumpang/i.test(promptSubVal)) {
+            promptSubVal =
+              safeLang === 'ar'
+                ? 'Identifikasi satu bagian bergaris bawah (A), (B), (C), atau (D) yang SALAH secara nahwu/sharf dan harus diperbaiki.'
+                : 'Identifikasi satu bagian bergaris bawah (A), (B), (C), atau (D) yang SALAH secara tata bahasa dan harus diperbaiki.';
+          }
           choices = rawChoices;
           if (rawCA) {
             ansIdx = choices.findIndex((c) => normCmp(c) === normCmp(rawCA));
@@ -2954,7 +2973,7 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
           situationId: String(q.situationId ?? '').trim() || undefined,
           dialogueLines: isListening ? rawLines : undefined,
           prompt: promptVal,
-          promptSub: String(q.promptSub ?? '').trim() || undefined,
+          promptSub: promptSubVal,
           choices,
           answerIndex: ansIdx,
           explanationId: finalExplanation,
@@ -3019,6 +3038,171 @@ PROSEDUR VERIFIKASI WAJIB UNTUK SETIAP SOAL:
       const usageToday = await recordUsage(serviceClient, auth.user.id, 'explain');
       return jsonResponse({
         questions: sanitized,
+        usedKeyLabel,
+        usageToday,
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 14. review-question (Auditor Komplain & Perbaikan Soal AI)
+    // -----------------------------------------------------------------------
+    if (action === 'review-question') {
+      const rawLang = String(body.language || 'en');
+      const safeLang: 'ja' | 'en' | 'ar' | 'ko' =
+        rawLang === 'ja' || rawLang === 'ar' || rawLang === 'ko' ? rawLang : 'en';
+      const q = body.question as Record<string, unknown> | undefined;
+      if (
+        !q ||
+        typeof q !== 'object' ||
+        !String(q.prompt || '').trim() ||
+        !Array.isArray(q.choices) ||
+        q.choices.length < 2
+      ) {
+        return jsonResponse({ error: 'Data soal yang akan diperiksa ulang tidak lengkap.' }, 400);
+      }
+
+      const complaintCategory = String(body.complaintCategory || 'other').trim();
+      const complaintNote = String(body.complaintNote || '').trim().slice(0, 600);
+      const examContext = String(body.examContext || '').trim().slice(0, 200);
+      const expectedFormat = String(body.expectedFormat || q.canonicalFormat || 'auto').trim().slice(0, 60);
+      const qChoices = (q.choices as unknown[]).map((c) => String(c ?? '').trim()).slice(0, 4);
+      const qAnswerIndex = Number.isInteger(Number(q.answerIndex)) ? Number(q.answerIndex) : 0;
+      const userSel = typeof body.userSelectedIndex === 'number' ? body.userSelectedIndex : null;
+      const langLabel =
+        safeLang === 'ja'
+          ? 'Bahasa Jepang (JLPT)'
+          : safeLang === 'ar'
+          ? 'Bahasa Arab Fusha (TOAFL)'
+          : safeLang === 'ko'
+          ? 'Bahasa Korea (TOPIK)'
+          : 'Bahasa Inggris (TOEFL / IELTS / TOEIC)';
+
+      const complaintMap: Record<string, string> = {
+        'all-correct-or-no-error':
+          'Soal mencari kesalahan (Error ID), tetapi semua bagian (A–D) justru sudah benar / tidak ada kesalahan nyata',
+        'wrong-answer-key': 'Kunci jawaban atau pembahasan AI keliru',
+        'multiple-correct-answers': 'Ada lebih dari 1 pilihan jawaban yang sama-sama benar',
+        'wrong-format-or-instruction': 'Format soal atau instruksi soal tidak sesuai ujian resmi',
+        'ambiguous-or-unnatural': 'Kalimat soal tidak alami, tidak lengkap, atau ambigu',
+        other: 'Keluhan lainnya dari pelajar',
+      };
+
+      const dialogueLines = Array.isArray(q.dialogueLines)
+        ? (q.dialogueLines as { speaker?: string; text?: string }[]).slice(0, 8)
+        : [];
+
+      const auditPrompt = `Kamu adalah Chief Exam Auditor (Pemeriksa Kualitas Soal Ujian Bahasa Senior) yang OBJEKTIF, KRITIS, dan 100% JUJUR secara linguistik.
+Seorang pelajar mengajukan KOMPLAIN / LAPORAN terhadap soal AI berikut.
+
+TUGAS WAJIBMU:
+1. Periksa soal secara independen dari nol sesuai standar resmi ${langLabel}.
+2. JANGAN membela soal AI yang cacat! Jika soal memang salah, akui secara lugas. Jika setelah pemeriksaan ketat soal ternyata 100% valid, jelaskan buktinya secara objektif.
+3. Periksa khusus:
+   - Untuk Error Identification ((A)-(D)): cek SATU PER SATU bagian (A), (B), (C), (D). Jika keempat bagiannya semua benar (tidak ada kesalahan nyata), WAJIB putuskan "confirmed-flawed"!
+   - Cek apakah instruksi (promptSub) cocok dengan bentuk soal (contoh cacat: soal Error ID tapi instruksinya menulis "melengkapi kalimat").
+   - Cek apakah hanya ada 1 jawaban benar dan explanationId 100% konsisten.
+4. Putuskan verdict: "confirmed-flawed" | "answer-key-corrected" | "question-valid".
+5. Jika verdict bukan "question-valid", WAJIB sertakan "repairedQuestion" yang 100% valid dalam format "${expectedFormat}" (untuk error-id: WAJIB sisipkan TEPAT 1 kesalahan tata bahasa NYATA pada 1 segmen (A)-(D), 3 segmen lain benar, instruksi pencarian kesalahan yang tepat, 4 pilihan ["(A) ...", "(B) ...", "(C) ...", "(D) ..."], answerIndex tepat pada yang salah, dan explanationId menjelaskan kesalahan + pembetulannya).
+
+DATA SOAL:
+- Bahasa & Konteks: ${langLabel}${examContext ? ` · ${examContext}` : ''}
+- Format diharapkan: ${expectedFormat}
+- Kategori Keluhan: ${complaintMap[complaintCategory] || complaintMap.other}
+- Catatan Pelajar: ${complaintNote || '(tidak ada catatan tambahan)'}
+- Pilihan Pelajar: ${userSel !== null && qChoices[userSel] ? `[${userSel}] ${qChoices[userSel]}` : 'tidak disebutkan'}
+${q.passageText ? `- Wacana:\n${String(q.passageText)}\n` : ''}${
+        dialogueLines.length > 0
+          ? `- Transkrip Dialog:\n${dialogueLines.map((l) => `  ${l.speaker || ''}: ${l.text || ''}`).join('\n')}\n`
+          : ''
+      }- Instruksi (promptSub): ${String(q.promptSub || '(kosong)')}
+- Teks Soal (prompt): ${String(q.prompt || '')}
+- Pilihan:
+${qChoices.map((c, i) => `  [${i}] ${c}${i === qAnswerIndex ? ' <-- KUNCI AI SAAT INI' : ''}`).join('\n')}
+- Pembahasan AI saat ini: ${String(q.explanationId || '')}
+
+Balas HANYA 1 JSON valid tanpa markdown:
+{"verdict":"confirmed-flawed|answer-key-corrected|question-valid","verdictTitleId":"...","auditSummaryId":"...","specificIssuesId":["..."],"repairedQuestion":{"prompt":"...","promptSub":"...","passageText":"","choices":["...","...","...","..."],"answerIndex":0,"explanationId":"...","canonicalFormat":"${expectedFormat}"}}`;
+
+      const {
+        result: { text },
+        usedKeyLabel,
+      } = await executeWithKeyPoolFailover(cred.keys, (apiKey) =>
+        callGeminiWithFallback(
+          apiKey,
+          {
+            contents: [{ role: 'user', parts: [{ text: auditPrompt }] }],
+            generationConfig: {
+              thinkingConfig: { thinkingLevel: 'MEDIUM' },
+              responseMimeType: 'application/json',
+            },
+          },
+          ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
+          30_000
+        )
+      );
+
+      const parsed = parseJsonSafe<Record<string, unknown>>(text);
+      if (!parsed || !String(parsed.auditSummaryId ?? '').trim()) {
+        return jsonResponse(
+          { error: 'Auditor AI belum mengembalikan hasil pemeriksaan yang lengkap. Coba kirim ulang.' },
+          502
+        );
+      }
+
+      const rawV = String(parsed.verdict ?? '').trim().toLowerCase();
+      const verdict =
+        rawV === 'confirmed-flawed'
+          ? 'confirmed-flawed'
+          : rawV === 'answer-key-corrected'
+          ? 'answer-key-corrected'
+          : 'question-valid';
+
+      const normC = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase();
+      let repairedQuestion: Record<string, unknown> | undefined;
+      if (verdict !== 'question-valid' && parsed.repairedQuestion && typeof parsed.repairedQuestion === 'object') {
+        const rep = parsed.repairedQuestion as Record<string, unknown>;
+        const rp = String(rep.prompt ?? '').trim();
+        const rc = Array.isArray(rep.choices)
+          ? rep.choices.map((c) => String(c ?? '').trim()).filter(Boolean)
+          : [];
+        const ra = Number(rep.answerIndex);
+        const re = String(rep.explanationId ?? '').trim();
+        if (
+          rp &&
+          re &&
+          rc.length === 4 &&
+          new Set(rc.map(normC)).size === 4 &&
+          Number.isInteger(ra) &&
+          ra >= 0 &&
+          ra <= 3
+        ) {
+          repairedQuestion = {
+            prompt: rp,
+            promptSub: String(rep.promptSub ?? '').trim() || String(q.promptSub ?? '').trim() || undefined,
+            passageText: String(rep.passageText ?? '').trim() || String(q.passageText ?? '').trim() || undefined,
+            choices: rc,
+            answerIndex: ra,
+            explanationId: re,
+            canonicalFormat: String(rep.canonicalFormat ?? '').trim() || String(q.canonicalFormat ?? '').trim() || undefined,
+          };
+        }
+      }
+
+      const usageToday = await recordUsage(serviceClient, auth.user.id, 'explain');
+      return jsonResponse({
+        verdict,
+        verdictTitleId:
+          String(parsed.verdictTitleId ?? '').trim() ||
+          (verdict === 'confirmed-flawed'
+            ? 'Laporan Dikonfirmasi — Soal AI Bermasalah & Sudah Diperbaiki'
+            : verdict === 'answer-key-corrected'
+            ? 'Kunci Jawaban Dikoreksi oleh Auditor AI'
+            : 'Soal Terverifikasi Valid oleh Auditor AI'),
+        auditSummaryId: String(parsed.auditSummaryId ?? '').trim(),
+        specificIssuesId: Array.isArray(parsed.specificIssuesId)
+          ? parsed.specificIssuesId.map((s) => String(s ?? '').trim()).filter(Boolean).slice(0, 5)
+          : [],
+        repairedQuestion,
         usedKeyLabel,
         usageToday,
       });

@@ -25,8 +25,10 @@ import {
   type DialogueAudioSource,
   type HybridDialoguePlaybackHandle,
 } from '../utils/hybridDialoguePlayer';
+import type { RepairedAiQuestionPayload } from '../lib/aiTutor';
 import { ActiveSpeakerStage } from './ActiveSpeakerStage';
 import { AiExplainButton } from './AiExplainButton';
+import { AiQuestionComplaintPanel } from './AiQuestionComplaintPanel';
 import { ExamFormattedText, ExamPromptRenderer, getExamChoiceBadge } from './ExamPromptRenderer';
 
 interface TopicDrillSessionStageProps {
@@ -62,11 +64,17 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
   onStartFreshBatch,
   onRetryWrongQuestions,
 }) => {
-  const { state, recordTopicDrillSession } = useApp();
+  const { state, recordTopicDrillSession, updateAiQuestionInBank, removeAiQuestionFromBank } =
+    useApp();
   const isArabic = entry.language === 'ar';
   const [showHarakat, setShowHarakat] = useState<boolean>(
     state.settings.arabicShowHarakat !== false
   );
+
+  const [sessionQuestions, setSessionQuestions] = useState<AiGeneratedQuestionItem[]>(questions);
+  useEffect(() => {
+    setSessionQuestions(questions);
+  }, [questions]);
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -75,7 +83,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong'>('all');
 
   // Timer state (used in 'timed' mode)
-  const totalBudgetSec = Math.max(60, questions.length * entry.targetSecPerItem);
+  const totalBudgetSec = Math.max(60, sessionQuestions.length * entry.targetSecPerItem);
   const [remainingSec, setRemainingSec] = useState<number>(totalBudgetSec);
   const questionStartRef = useRef<number>(Date.now());
   const recordedRef = useRef<boolean>(false);
@@ -89,7 +97,49 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
   const [showTranscript, setShowTranscript] = useState(false);
   const audioHandleRef = useRef<HybridDialoguePlaybackHandle | null>(null);
 
-  const currentQuestion = questions[currentIdx];
+  const currentQuestion = sessionQuestions[currentIdx];
+
+  const handleApplyQuestionRepair = (
+    questionId: string,
+    repaired: RepairedAiQuestionPayload,
+    resetAnswerForRetry: boolean
+  ) => {
+    const patch: Partial<AiGeneratedQuestionItem> = {
+      prompt: repaired.prompt,
+      promptSub: repaired.promptSub,
+      passageText: repaired.passageText,
+      choices: repaired.choices,
+      answerIndex: repaired.answerIndex,
+      explanationId: repaired.explanationId,
+      canonicalFormat: repaired.canonicalFormat,
+    };
+    setSessionQuestions((prev) =>
+      prev.map((item) => (item.id === questionId ? { ...item, ...patch } : item))
+    );
+    updateAiQuestionInBank(questionId, patch);
+    if (resetAnswerForRetry) {
+      setAnswers((prev) => {
+        if (!(questionId in prev)) return prev;
+        const next = { ...prev };
+        delete next[questionId];
+        return next;
+      });
+      questionStartRef.current = Date.now();
+    }
+  };
+
+  const handleDeleteQuestion = (questionId: string) => {
+    removeAiQuestionFromBank(questionId);
+    setSessionQuestions((prev) => {
+      const next = prev.filter((item) => item.id !== questionId);
+      if (next.length === 0 && !finished) {
+        onExitToSetup();
+      } else if (currentIdx >= next.length) {
+        setCurrentIdx(Math.max(0, next.length - 1));
+      }
+      return next;
+    });
+  };
 
   const stopAudio = () => {
     if (audioHandleRef.current) {
@@ -128,7 +178,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
     recordedRef.current = true;
     const ansMap = finalAnswers ?? answers;
     const timeMap = finalTimes ?? itemTimes;
-    const outcomes = questions.map((q) => ({
+    const outcomes = sessionQuestions.map((q) => ({
       questionId: q.id,
       correct: ansMap[q.id] === q.answerIndex,
       elapsedSec: Math.max(2, timeMap[q.id] ?? Math.round(entry.targetSecPerItem * 0.7)),
@@ -183,7 +233,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
   };
 
   const handleNextOrFinish = () => {
-    if (currentIdx + 1 < questions.length) {
+    if (currentIdx + 1 < sessionQuestions.length) {
       setCurrentIdx((i) => i + 1);
     } else {
       finishSession();
@@ -247,16 +297,16 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
   // POST-SESSION EVALUATION SUMMARY
   // =========================================================================
   if (finished) {
-    const correctCount = questions.filter((q) => answers[q.id] === q.answerIndex).length;
+    const correctCount = sessionQuestions.filter((q) => answers[q.id] === q.answerIndex).length;
     const scorePct =
-      questions.length > 0 ? Math.round((correctCount / questions.length) * 100) : 0;
-    const wrongQuestions = questions.filter((q) => answers[q.id] !== q.answerIndex);
-    const totalSecUsed = questions.reduce(
+      sessionQuestions.length > 0 ? Math.round((correctCount / sessionQuestions.length) * 100) : 0;
+    const wrongQuestions = sessionQuestions.filter((q) => answers[q.id] !== q.answerIndex);
+    const totalSecUsed = sessionQuestions.reduce(
       (acc, q) => acc + Math.max(1, itemTimes[q.id] ?? 0),
       0
     );
     const avgSec =
-      questions.length > 0 ? Math.max(1, Math.round(totalSecUsed / questions.length)) : 0;
+      sessionQuestions.length > 0 ? Math.max(1, Math.round(totalSecUsed / sessionQuestions.length)) : 0;
     const paceStatus =
       avgSec <= entry.targetSecPerItem
         ? {
@@ -273,7 +323,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
             tone: 'text-rose-700 dark:text-rose-400',
           };
 
-    const reviewList = reviewFilter === 'wrong' ? wrongQuestions : questions;
+    const reviewList = reviewFilter === 'wrong' ? wrongQuestions : sessionQuestions;
 
     return (
       <div className="space-y-6">
@@ -350,7 +400,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
                 {scorePct}%
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400 font-mono-num">
-                {correctCount} dari {questions.length} benar
+                {correctCount} dari {sessionQuestions.length} benar
               </div>
             </div>
 
@@ -404,7 +454,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                Semua ({questions.length})
+                Semua ({sessionQuestions.length})
               </button>
               <button
                 type="button"
@@ -427,7 +477,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
           ) : (
             <div className="space-y-4">
               {reviewList.map((q) => {
-                const origIndex = questions.findIndex((item) => item.id === q.id);
+                const origIndex = sessionQuestions.findIndex((item) => item.id === q.id);
                 const chosen = answers[q.id];
                 const isRight = chosen === q.answerIndex;
                 const correctChoice = q.choices[q.answerIndex] ?? '';
@@ -526,28 +576,44 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
                       <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                         {q.explanationId}
                       </p>
-                      <AiExplainButton
-                        key={`rev-${q.id}`}
-                        language={entry.language}
-                        examContext={`Drilling Topik · ${entry.title} (${entry.blueprint.formatLabel})`}
-                        content={[
-                          q.passageText ? `Wacana:\n${q.passageText}` : '',
-                          q.dialogueLines?.length
-                            ? `Transkrip Audio:\n${q.dialogueLines
-                                .map((l) => `${l.speaker}: ${l.text}`)
-                                .join('\n')}`
-                            : '',
-                          q.prompt,
-                          q.promptSub || '',
-                        ]
-                          .filter(Boolean)
-                          .join('\n')}
-                        choices={q.choices}
-                        correctAnswer={correctChoice}
-                        userAnswer={userChoice}
-                        existingNote={q.explanationId}
-                        compact
-                      />
+                      <div className="space-y-2.5">
+                        <AiExplainButton
+                          key={`rev-${q.id}`}
+                          language={entry.language}
+                          examContext={`Drilling Topik · ${entry.title} (${entry.blueprint.formatLabel})`}
+                          content={[
+                            q.passageText ? `Wacana:\n${q.passageText}` : '',
+                            q.dialogueLines?.length
+                              ? `Transkrip Audio:\n${q.dialogueLines
+                                  .map((l) => `${l.speaker}: ${l.text}`)
+                                  .join('\n')}`
+                              : '',
+                            q.prompt,
+                            q.promptSub || '',
+                          ]
+                            .filter(Boolean)
+                            .join('\n')}
+                          choices={q.choices}
+                          correctAnswer={correctChoice}
+                          userAnswer={userChoice}
+                          existingNote={q.explanationId}
+                          compact
+                        />
+                        <AiQuestionComplaintPanel
+                          key={`rev-cmp-${q.id}`}
+                          language={entry.language}
+                          examContext={`Drilling Topik · ${entry.title} (${entry.blueprint.formatLabel})`}
+                          expectedFormat={entry.blueprint.canonicalFormat}
+                          questionId={q.id}
+                          question={q}
+                          userSelectedIndex={chosen ?? null}
+                          onApplyRepair={(repaired) =>
+                            handleApplyQuestionRepair(q.id, repaired, false)
+                          }
+                          onDeleteQuestion={() => handleDeleteQuestion(q.id)}
+                          compact
+                        />
+                      </div>
                     </div>
                   </article>
                 );
@@ -757,28 +823,44 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             {currentQuestion.explanationId}
           </p>
-          <AiExplainButton
-            key={currentQuestion.id}
-            language={entry.language}
-            examContext={`Drilling Topik · ${entry.title} (${entry.blueprint.formatLabel})`}
-            content={[
-              currentQuestion.passageText ? `Wacana:\n${currentQuestion.passageText}` : '',
-              currentQuestion.dialogueLines?.length
-                ? `Transkrip Audio:\n${currentQuestion.dialogueLines
-                    .map((l) => `${l.speaker}: ${l.text}`)
-                    .join('\n')}`
-                : '',
-              currentQuestion.prompt,
-              currentQuestion.promptSub || '',
-            ]
-              .filter(Boolean)
-              .join('\n')}
-            choices={currentQuestion.choices}
-            correctAnswer={correctChoiceText}
-            userAnswer={currentQuestion.choices[chosenIdx]}
-            existingNote={currentQuestion.explanationId}
-            compact
-          />
+          <div className="space-y-2.5">
+            <AiExplainButton
+              key={currentQuestion.id}
+              language={entry.language}
+              examContext={`Drilling Topik · ${entry.title} (${entry.blueprint.formatLabel})`}
+              content={[
+                currentQuestion.passageText ? `Wacana:\n${currentQuestion.passageText}` : '',
+                currentQuestion.dialogueLines?.length
+                  ? `Transkrip Audio:\n${currentQuestion.dialogueLines
+                      .map((l) => `${l.speaker}: ${l.text}`)
+                      .join('\n')}`
+                  : '',
+                currentQuestion.prompt,
+                currentQuestion.promptSub || '',
+              ]
+                .filter(Boolean)
+                .join('\n')}
+              choices={currentQuestion.choices}
+              correctAnswer={correctChoiceText}
+              userAnswer={currentQuestion.choices[chosenIdx]}
+              existingNote={currentQuestion.explanationId}
+              compact
+            />
+            <AiQuestionComplaintPanel
+              key={`cmp-${currentQuestion.id}`}
+              language={entry.language}
+              examContext={`Drilling Topik · ${entry.title} (${entry.blueprint.formatLabel})`}
+              expectedFormat={entry.blueprint.canonicalFormat}
+              questionId={currentQuestion.id}
+              question={currentQuestion}
+              userSelectedIndex={chosenIdx}
+              onApplyRepair={(repaired) =>
+                handleApplyQuestionRepair(currentQuestion.id, repaired, true)
+              }
+              onDeleteQuestion={() => handleDeleteQuestion(currentQuestion.id)}
+              compact
+            />
+          </div>
         </div>
       )}
     </div>
@@ -834,7 +916,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
             )}
 
             <span className="font-mono-num text-xs font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
-              Soal {currentIdx + 1} / {questions.length}
+              Soal {currentIdx + 1} / {sessionQuestions.length}
             </span>
 
             {mode === 'timed' && (
@@ -861,7 +943,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
               transform: `scaleX(${Math.max(
                 0.04,
                 (mode === 'timed' ? answeredCount : currentIdx + (isAnswered ? 1 : 0)) /
-                  Math.max(1, questions.length)
+                  Math.max(1, sessionQuestions.length)
               )})`,
             }}
           />
@@ -870,7 +952,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
         {/* Timed Mode Question Number Navigator */}
         {mode === 'timed' && (
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            {questions.map((q, idx) => {
+            {sessionQuestions.map((q, idx) => {
               const hasAns = answers[q.id] !== undefined;
               const isCur = idx === currentIdx;
               return (
@@ -932,7 +1014,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
       >
         <div className="text-xs text-slate-500 dark:text-slate-400 font-mono-num">
           {mode === 'timed'
-            ? `Terjawab ${answeredCount} dari ${questions.length} soal`
+            ? `Terjawab ${answeredCount} dari ${sessionQuestions.length} soal`
             : isAnswered
             ? 'Jawaban terkunci · lanjut ke soal berikutnya'
             : 'Pilih satu jawaban yang paling tepat'}
@@ -950,14 +1032,14 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
             </button>
           )}
 
-          {mode === 'timed' && currentIdx + 1 === questions.length ? (
+          {mode === 'timed' && currentIdx + 1 === sessionQuestions.length ? (
             <button
               type="button"
               onClick={() => finishSession()}
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap"
             >
               <CheckCircle2 className="w-4 h-4" />
-              Selesaikan & Nilai ({answeredCount}/{questions.length})
+              Selesaikan & Nilai ({answeredCount}/{sessionQuestions.length})
             </button>
           ) : (
             <button
@@ -966,7 +1048,7 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
               onClick={handleNextOrFinish}
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-lg bg-sky-600 hover:bg-sky-700 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap"
             >
-              {currentIdx + 1 < questions.length ? 'Soal Berikutnya' : 'Lihat Hasil & Evaluasi'}
+              {currentIdx + 1 < sessionQuestions.length ? 'Soal Berikutnya' : 'Lihat Hasil & Evaluasi'}
               <ArrowRight className="w-4 h-4" />
             </button>
           )}

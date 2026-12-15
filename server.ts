@@ -21,8 +21,12 @@ import {
   type ServerSpeakerRole,
 } from './server/dialogueTts';
 import {
+  buildQuestionAuditPrompt,
   buildVerifiedQuestionGenPrompt,
   sanitizeAndVerifyGeneratedQuestions,
+  sanitizeQuestionAuditResponse,
+  type QuestionAuditInput,
+  type QuestionComplaintCategory,
 } from './src/utils/aiQuestionValidator';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -2429,6 +2433,151 @@ ${existingNote ? `\nKonteks topik & catatan singkat: ${existingNote}` : ''}`;
       });
     } catch (err) {
       handleApiError(res, err, 'Gagal membuat soal segar dengan Gemini API akun Anda.');
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // 4a-2. POST /api/ai/review-question — Auditor Komplain & Perbaikan Soal AI
+  // ---------------------------------------------------------------------------
+  app.post('/api/ai/review-question', async (req: Request, res: Response) => {
+    try {
+      const auth = await verifySupabaseBearerUser(req);
+      if (!auth.ok) {
+        res.status(auth.status).json({ error: auth.error, code: auth.code });
+        return;
+      }
+
+      const cred = await resolvePerAccountKeyPool(auth.user.id);
+      if (!cred.ok) {
+        res.status(cred.status).json({ error: cred.error, code: cred.code });
+        return;
+      }
+
+      const body = req.body as Partial<QuestionAuditInput>;
+      const rawLang = String(body.language || 'en');
+      const safeLang: 'ja' | 'en' | 'ar' | 'ko' =
+        rawLang === 'ja' || rawLang === 'ar' || rawLang === 'ko' ? rawLang : 'en';
+
+      const q = body.question;
+      if (
+        !q ||
+        typeof q !== 'object' ||
+        !String(q.prompt || '').trim() ||
+        !Array.isArray(q.choices) ||
+        q.choices.length < 2
+      ) {
+        res.status(400).json({ error: 'Data soal yang akan diperiksa ulang tidak lengkap.' });
+        return;
+      }
+
+      const validCats = new Set<QuestionComplaintCategory>([
+        'all-correct-or-no-error',
+        'wrong-answer-key',
+        'multiple-correct-answers',
+        'wrong-format-or-instruction',
+        'ambiguous-or-unnatural',
+        'other',
+      ]);
+      const complaintCategory: QuestionComplaintCategory = validCats.has(
+        body.complaintCategory as QuestionComplaintCategory
+      )
+        ? (body.complaintCategory as QuestionComplaintCategory)
+        : 'other';
+
+      const auditInput: QuestionAuditInput = {
+        language: safeLang,
+        examContext: String(body.examContext || '').trim().slice(0, 200) || undefined,
+        expectedFormat: String(body.expectedFormat || '').trim().slice(0, 60) || undefined,
+        complaintCategory,
+        complaintNote: String(body.complaintNote || '').trim().slice(0, 600) || undefined,
+        userSelectedIndex:
+          typeof body.userSelectedIndex === 'number' ? body.userSelectedIndex : null,
+        question: {
+          prompt: String(q.prompt || '').trim(),
+          promptSub: String(q.promptSub || '').trim() || undefined,
+          passageTitle: String(q.passageTitle || '').trim() || undefined,
+          passageText: String(q.passageText || '').trim() || undefined,
+          dialogueLines: Array.isArray(q.dialogueLines) ? q.dialogueLines.slice(0, 8) : undefined,
+          choices: q.choices.map((c) => String(c ?? '').trim()).slice(0, 4),
+          answerIndex: Number.isInteger(q.answerIndex) ? Number(q.answerIndex) : 0,
+          explanationId: String(q.explanationId || '').trim(),
+          canonicalFormat: String(q.canonicalFormat || '').trim() || undefined,
+        },
+      };
+
+      const prompt = buildQuestionAuditPrompt(auditInput);
+
+      const { result: response, usedKeyLabel } = await executeWithAccountKeyFailover(
+        cred.keys,
+        (ai) =>
+          generateWithFallback(ai, {
+            models: ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
+            contents: prompt,
+            config: {
+              thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: Type.OBJECT,
+                properties: {
+                  verdict: {
+                    type: Type.STRING,
+                    description: 'confirmed-flawed | answer-key-corrected | question-valid',
+                  },
+                  verdictTitleId: {
+                    type: Type.STRING,
+                    description: 'Judul singkat keputusan audit dalam Bahasa Indonesia.',
+                  },
+                  auditSummaryId: {
+                    type: Type.STRING,
+                    description:
+                      'Analisis audit tata bahasa 2-4 kalimat Bahasa Indonesia yang objektif dan jujur.',
+                  },
+                  specificIssuesId: {
+                    type: Type.ARRAY,
+                    items: { type: Type.STRING },
+                    description: 'Daftar 1-4 temuan konkret per opsi atau bukti validasi.',
+                  },
+                  repairedQuestion: {
+                    type: Type.OBJECT,
+                    description:
+                      'Wajib diisi lengkap jika verdict adalah confirmed-flawed atau answer-key-corrected.',
+                    properties: {
+                      prompt: { type: Type.STRING },
+                      promptSub: { type: Type.STRING },
+                      passageText: { type: Type.STRING },
+                      choices: {
+                        type: Type.ARRAY,
+                        items: { type: Type.STRING },
+                      },
+                      answerIndex: { type: Type.INTEGER },
+                      explanationId: { type: Type.STRING },
+                      canonicalFormat: { type: Type.STRING },
+                    },
+                  },
+                },
+                required: ['verdict', 'verdictTitleId', 'auditSummaryId', 'specificIssuesId'],
+              },
+            },
+          })
+      );
+
+      const parsedRaw = JSON.parse((response.text ?? '{}').trim());
+      const sanitized = sanitizeQuestionAuditResponse(parsedRaw, auditInput.question);
+      if (!sanitized) {
+        res.status(502).json({
+          error: 'Auditor AI belum mengembalikan hasil pemeriksaan yang lengkap. Coba kirim ulang.',
+        });
+        return;
+      }
+
+      const usageToday = await recordAccountAiUsage(auth.user.id, 'explain');
+      res.json({
+        ...sanitized,
+        usedKeyLabel,
+        usageToday,
+      });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memeriksa ulang soal dengan Auditor AI.');
     }
   });
 

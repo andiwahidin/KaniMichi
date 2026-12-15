@@ -356,6 +356,10 @@ interface AppContextValue {
     newAiQuestions?: AiGeneratedQuestionItem[]
   ) => void;
   addAiQuestionsToBank: (items: AiGeneratedQuestionItem[]) => number;
+  updateAiQuestionInBank: (
+    questionId: string,
+    patch: Partial<AiGeneratedQuestionItem>
+  ) => void;
   removeAiQuestionFromBank: (questionId: string) => void;
   clearAiQuestionBankForVariant: (variantId: ExamVariantId) => void;
   recordProficiencySnapshotNow: (
@@ -3473,12 +3477,55 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return added || items.length;
   };
 
-  const removeAiQuestionFromBank = (questionId: string) => {
+  const pruneQuestionFromWrongLists = (
+    progressMap: Record<string, TopicDrillProgressRecord> | undefined,
+    questionId: string
+  ): Record<string, TopicDrillProgressRecord> | undefined => {
+    if (!progressMap) return progressMap;
+    let changed = false;
+    const nextMap: Record<string, TopicDrillProgressRecord> = {};
+    for (const [key, rec] of Object.entries(progressMap)) {
+      if (rec.wrongQuestionIds && rec.wrongQuestionIds.includes(questionId)) {
+        changed = true;
+        nextMap[key] = {
+          ...rec,
+          wrongQuestionIds: rec.wrongQuestionIds.filter((id) => id !== questionId),
+        };
+      } else {
+        nextMap[key] = rec;
+      }
+    }
+    return changed ? nextMap : progressMap;
+  };
+
+  const updateAiQuestionInBank = (
+    questionId: string,
+    patch: Partial<AiGeneratedQuestionItem>
+  ) => {
     setState((prev) => {
-      if (!prev || !prev.aiQuestionBank) return prev;
+      if (!prev) return prev;
+      const bank = prev.aiQuestionBank ?? [];
+      const found = bank.some((q) => q.id === questionId);
+      const nextBank = found
+        ? bank.map((q) => (q.id === questionId ? { ...q, ...patch } : q))
+        : bank;
+      const nextDrillProgress = pruneQuestionFromWrongLists(prev.topicDrillProgress, questionId);
+      if (!found && nextDrillProgress === prev.topicDrillProgress) return prev;
       return {
         ...prev,
-        aiQuestionBank: prev.aiQuestionBank.filter((q) => q.id !== questionId),
+        aiQuestionBank: nextBank,
+        topicDrillProgress: nextDrillProgress,
+      };
+    });
+  };
+
+  const removeAiQuestionFromBank = (questionId: string) => {
+    setState((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        aiQuestionBank: (prev.aiQuestionBank ?? []).filter((q) => q.id !== questionId),
+        topicDrillProgress: pruneQuestionFromWrongLists(prev.topicDrillProgress, questionId),
       };
     });
   };
@@ -4300,6 +4347,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         toggleDailyMissionDone,
         recordAdaptivePlacement,
         addAiQuestionsToBank,
+        updateAiQuestionInBank,
         removeAiQuestionFromBank,
         clearAiQuestionBankForVariant,
         recordProficiencySnapshotNow,
