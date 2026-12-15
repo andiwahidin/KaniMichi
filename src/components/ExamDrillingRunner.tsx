@@ -352,6 +352,29 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
       : [];
   }, [catalogStructure, selectedSectionId]);
 
+  // Auto-reset stale section/sub-type when switching sourceFilter (e.g. Paket Resmi <-> Bank AI)
+  useEffect(() => {
+    if (loading) return;
+    if (
+      selectedSectionId !== 'all' &&
+      !catalogStructure.some((s) => s.id === selectedSectionId)
+    ) {
+      setSelectedSectionId('all');
+      setSelectedSubTypeId('all');
+      return;
+    }
+    if (
+      selectedSubTypeId !== 'all' &&
+      !visibleSubTypes.some((st) => st.id === selectedSubTypeId)
+    ) {
+      setSelectedSubTypeId('all');
+    }
+  }, [catalogStructure, loading, selectedSectionId, selectedSubTypeId, visibleSubTypes]);
+
+  useEffect(() => {
+    setAiGenError(null);
+  }, [sourceFilter, selectedSectionId, selectedSubTypeId]);
+
   useEffect(() => {
     if (!generatingAiBank) {
       setGenElapsedSec(0);
@@ -384,13 +407,18 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
     setAiGenNotice(null);
     try {
       const includeListening =
-        selectedSectionId === 'all' || /listen|chokai|istima/i.test(selectedSectionId);
+        selectedSectionId === 'all' || /listen|chokai|choukai|istima|masmu/i.test(selectedSectionId);
+      const selectedSubMeta =
+        selectedSubTypeId !== 'all'
+          ? visibleSubTypes.find((st) => st.id === selectedSubTypeId)
+          : undefined;
       const res = await generateExamQuestionsWithUserAi({
         mode: 'drilling-batch',
         language: variantMeta.language,
         variantId,
         sectionId: selectedSectionId === 'all' ? undefined : selectedSectionId,
         subTypeId: selectedSubTypeId === 'all' ? undefined : selectedSubTypeId,
+        subTypeLabel: selectedSubMeta?.label,
         count: 8,
         includeListening,
         signal: controller.signal,
@@ -447,7 +475,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
         limit: sessionSize,
       });
 
-      // Fallback to 'all' if 'wrong' or 'unattempted' returned empty
+      // Fallback 1: relax priority filter ('wrong'/'unattempted' -> 'all')
       if (pool.length === 0 && filt !== 'all') {
         pool = buildDrillingQuestionPool(activePackages, {
           sectionId: secId,
@@ -459,8 +487,43 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
         });
       }
 
+      // Fallback 2: if a specific sub-type has no items in this source (e.g. Bank AI), drill the whole section
+      if (pool.length === 0 && stId !== 'all') {
+        pool = buildDrillingQuestionPool(activePackages, {
+          sectionId: secId,
+          subTypeId: 'all',
+          filter: 'all',
+          wrongIds,
+          attemptedIds,
+          limit: sessionSize,
+        });
+        if (pool.length > 0) {
+          setSelectedSubTypeId('all');
+        }
+      }
+
+      // Fallback 3: if a specific section has no items in this source, drill all available sections in activePackages
+      if (pool.length === 0 && secId !== 'all') {
+        pool = buildDrillingQuestionPool(activePackages, {
+          sectionId: 'all',
+          subTypeId: 'all',
+          filter: 'all',
+          wrongIds,
+          attemptedIds,
+          limit: sessionSize,
+        });
+        if (pool.length > 0) {
+          setSelectedSectionId('all');
+          setSelectedSubTypeId('all');
+        }
+      }
+
       if (pool.length === 0) {
-        setAiGenError('Belum ada soal yang cocok dengan kombinasi seksi dan filter sumber ini.');
+        setAiGenError(
+          sourceFilter === 'ai-bank'
+            ? 'Bank Soal AI untuk ujian ini masih kosong. Klik "Buat 8 Soal Segar AI" atau pilih sumber "Semua Sumber".'
+            : 'Belum ada soal yang cocok dengan kombinasi seksi dan filter sumber ini.'
+        );
         return;
       }
 

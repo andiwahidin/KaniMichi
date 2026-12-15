@@ -1191,6 +1191,128 @@ export function simulateProficiencyTrajectory(params: {
 //    so ExamDrillingRunner drills AI questions seamlessly with Neural TTS!
 // ---------------------------------------------------------------------------
 
+function normalizeAiSectionForVariant(
+  variantId: ExamVariantId,
+  rawSectionId: string,
+  rawSubTypeId: string,
+  isListening: boolean,
+  hasPassage: boolean
+): { sectionId: string; sectionTitle: string; isListening: boolean } {
+  const hint = `${rawSectionId} ${rawSubTypeId}`.toLowerCase();
+  const listenHint =
+    isListening ||
+    /listen|choukai|chokai|istima|masmu|hiwar|muhadharah|topik\d?-l|part[1-4]/.test(hint);
+
+  if (variantId === 'jlpt-n5' || variantId === 'jlpt-n4' || variantId === 'jlpt-n3') {
+    if (listenHint) {
+      return { sectionId: 'choukai', sectionTitle: 'Menyimak (Choukai)', isListening: true };
+    }
+    if (/moji|goi|kanji|vocab|synonym|context/.test(hint) && !/bunpou|dokkai|reading|grammar/.test(hint)) {
+      return {
+        sectionId: 'moji-goi',
+        sectionTitle: 'Pengetahuan Bahasa (Moji・Goi)',
+        isListening: false,
+      };
+    }
+    return {
+      sectionId: 'bunpou-dokkai',
+      sectionTitle: 'Tata Bahasa & Membaca (Bunpou・Dokkai)',
+      isListening: false,
+    };
+  }
+
+  if (variantId === 'jlpt-n2' || variantId === 'jlpt-n1') {
+    if (listenHint) {
+      return { sectionId: 'choukai', sectionTitle: 'Menyimak (Choukai)', isListening: true };
+    }
+    return {
+      sectionId: 'gengo-dokkai',
+      sectionTitle: 'Pengetahuan Bahasa & Membaca (Gengo・Dokkai)',
+      isListening: false,
+    };
+  }
+
+  if (variantId === 'toefl-itp') {
+    if (listenHint) {
+      return { sectionId: 'listening', sectionTitle: 'Listening Comprehension', isListening: true };
+    }
+    if (hasPassage || /reading|passage|inference|main|detail|ref/.test(hint)) {
+      return { sectionId: 'reading', sectionTitle: 'Reading Comprehension', isListening: false };
+    }
+    return {
+      sectionId: 'structure',
+      sectionTitle: 'Structure & Written Expression',
+      isListening: false,
+    };
+  }
+
+  if (variantId === 'toefl-ibt') {
+    if (listenHint) {
+      return { sectionId: 'ibt-listening', sectionTitle: 'Listening', isListening: true };
+    }
+    if (/speak/.test(hint)) {
+      return { sectionId: 'ibt-speaking', sectionTitle: 'Speaking', isListening: false };
+    }
+    if (/writ/.test(hint)) {
+      return { sectionId: 'ibt-writing', sectionTitle: 'Writing', isListening: false };
+    }
+    return { sectionId: 'ibt-reading', sectionTitle: 'Reading', isListening: false };
+  }
+
+  if (variantId === 'ielts') {
+    if (listenHint) {
+      return { sectionId: 'ielts-listening', sectionTitle: 'Listening', isListening: true };
+    }
+    if (/speak/.test(hint)) {
+      return { sectionId: 'ielts-speaking', sectionTitle: 'Speaking', isListening: false };
+    }
+    if (/writ/.test(hint)) {
+      return { sectionId: 'ielts-writing', sectionTitle: 'Writing', isListening: false };
+    }
+    return { sectionId: 'ielts-reading', sectionTitle: 'Reading', isListening: false };
+  }
+
+  if (variantId === 'toeic') {
+    if (listenHint) {
+      return { sectionId: 'toeic-listening', sectionTitle: 'Listening (Parts 1–4)', isListening: true };
+    }
+    return { sectionId: 'toeic-reading', sectionTitle: 'Reading (Parts 5–7)', isListening: false };
+  }
+
+  if (variantId === 'toafl') {
+    if (listenHint) {
+      return { sectionId: 'fahm-masmu', sectionTitle: "Fahm al-Masmu' (Istima')", isListening: true };
+    }
+    if (hasPassage || /qiraah|maqru|reading/.test(hint)) {
+      return { sectionId: 'fahm-maqru', sectionTitle: "Fahm al-Maqru' (Qira'ah)", isListening: false };
+    }
+    return { sectionId: 'tarakib', sectionTitle: "Al-Tarakib wa al-Qawa'id", isListening: false };
+  }
+
+  if (variantId === 'topik-1') {
+    if (listenHint) {
+      return { sectionId: 'topik1-listening', sectionTitle: '듣기 (Listening)', isListening: true };
+    }
+    return { sectionId: 'topik1-reading', sectionTitle: '읽기 (Reading)', isListening: false };
+  }
+
+  if (variantId === 'topik-2') {
+    if (listenHint) {
+      return { sectionId: 'topik2-listening', sectionTitle: '듣기 (Listening)', isListening: true };
+    }
+    if (/writ|쓰기|-w-/.test(hint)) {
+      return { sectionId: 'topik2-writing', sectionTitle: '쓰기 (Writing)', isListening: false };
+    }
+    return { sectionId: 'topik2-reading', sectionTitle: '읽기 (Reading)', isListening: false };
+  }
+
+  return {
+    sectionId: rawSectionId || (listenHint ? 'ai-listening' : 'ai-practice'),
+    sectionTitle: listenHint ? 'Listening (AI Bank)' : 'Latihan (AI Bank)',
+    isListening: listenHint,
+  };
+}
+
 export function buildVirtualAiBankPackage(
   variantId: ExamVariantId,
   bankItems: AiGeneratedQuestionItem[]
@@ -1212,13 +1334,21 @@ export function buildVirtualAiBankPackage(
   >();
 
   matching.forEach((item, idx) => {
-    const bucketKey = item.sectionId || (item.isListening ? 'ai-listening' : 'ai-practice');
+    const hasPassage = Boolean(item.passageText && item.passageText.trim().length > 0);
+    const normalized = normalizeAiSectionForVariant(
+      variantId,
+      item.sectionId || '',
+      item.subTypeId || '',
+      Boolean(item.isListening),
+      hasPassage
+    );
+    const bucketKey = normalized.sectionId;
     let bucket = sectionBuckets.get(bucketKey);
     if (!bucket) {
       bucket = {
-        sectionId: bucketKey,
-        sectionTitle: item.sectionTitle || (item.isListening ? 'Listening (AI Bank)' : 'Latihan (AI Bank)'),
-        isListening: item.isListening,
+        sectionId: normalized.sectionId,
+        sectionTitle: normalized.sectionTitle,
+        isListening: normalized.isListening,
         stimuli: [],
         questions: [],
         subTypeMap: new Map<string, ExamSectionSubTypeMeta>(),
