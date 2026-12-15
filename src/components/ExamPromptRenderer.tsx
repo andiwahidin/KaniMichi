@@ -1,19 +1,41 @@
 import React from 'react';
 import type { ExamPackageQuestion, ExamStarTemplate } from '../types/examPackage';
 
+const CHOICE_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+const TOPIK_CIRCLED = ['①', '②', '③', '④', '⑤'];
+
+/**
+ * Returns authentic exam option numbering:
+ * - JLPT (ja): 1, 2, 3, 4
+ * - TOPIK (ko): ①, ②, ③, ④
+ * - TOEFL / IELTS / TOEIC / TOAFL (en / ar): A, B, C, D (or 1..3 for TFNG)
+ */
+export function getExamChoiceBadge(
+  language: string | undefined,
+  index: number,
+  format?: string
+): string {
+  if (format === 'tfng') return String(index + 1);
+  if (language === 'ja') return String(index + 1);
+  if (language === 'ko') return TOPIK_CIRCLED[index] ?? String(index + 1);
+  return CHOICE_LETTERS[index] ?? String(index + 1);
+}
+
 interface ExamFormattedTextProps {
   text: string;
   /** Optional explicit phrase to underline when text lacks explicit <u>...</u> markup */
   autoUnderlineTarget?: string | null;
   /** Optional transformer (e.g. Arabic harakat toggle) applied to plain text runs */
   transformText?: (raw: string) => string;
+  /** When true (e.g. JLPT rubric "＿＿＿のことば..."), render ＿＿＿ as a compact underline cue instead of a fill-in-the-blank gap */
+  compactRubric?: boolean;
 }
 
 const UNDERLINE_CUE_RE =
   /garis\s*bawah|digaris\s*bawah|bergaris|underlin|밑줄|下線|تحته\s*خط|تحتها\s*خط|読み方|漢字で書|意味に最も近い|closest in meaning|مرادف|تعبير/i;
 
 const INSTRUCTION_START_RE =
-  /^(pilihlah|pilih\b|tentukan|lengkapilah|lengkapi\b|identifikasi|cari\b|temukan|susunlah|susun\b|baca\b|bacalah|dengarkan|simaklah|jawablah|arti kata\s*:|makna kata\s*:|choose\b|select\b|identify\b|complete\b|read\b|listen\b|find\b|determine\b|次の|文を聞いて|（\s*）に入れ|\(\s*\)에|다음을|밑줄|اختر|اقرأ|استمع)/i;
+  /^(pilihlah|pilih\b|tentukan|lengkapilah|lengkapi\b|identifikasi|cari\b|temukan|susunlah|susun\b|baca\b|bacalah|dengarkan|simaklah|jawablah|arti kata\s*:|makna kata\s*:|choose\b|select\b|identify\b|complete\b|read\b|listen\b|find\b|determine\b|次の|文を聞いて|[＿_]{2,}のことば|（\s*）に入れ|\(\s*\)에|다음을|밑줄|اختر|اقرأ|استمع)/i;
 
 /**
  * Extracts a quoted or parenthesized target word/phrase from an instruction
@@ -122,6 +144,7 @@ export const ExamFormattedText: React.FC<ExamFormattedTextProps> = ({
   text,
   autoUnderlineTarget,
   transformText,
+  compactRubric = false,
 }) => {
   const safeTransform = transformText ?? ((s: string) => s);
   const { text: processed } = applyAutoUnderline(text, autoUnderlineTarget);
@@ -251,8 +274,12 @@ export const ExamFormattedText: React.FC<ExamFormattedTextProps> = ({
       nodes.push(
         <span
           key={`ublank-${tokenIdx++}`}
-          aria-label="bagian kosong"
-          className="inline-block min-w-[4.5rem] mx-1.5 border-b-2 border-slate-700 dark:border-slate-300 align-baseline select-none"
+          aria-label="bagian bergaris bawah"
+          className={
+            compactRubric
+              ? 'inline-block w-8 mx-0.5 border-b-2 border-slate-700 dark:border-sky-400 align-baseline select-none'
+              : 'inline-block min-w-[4.5rem] mx-1.5 border-b-2 border-slate-700 dark:border-slate-300 align-baseline select-none'
+          }
         >
           &nbsp;
         </span>
@@ -361,17 +388,30 @@ export const ExamPromptRenderer: React.FC<ExamPromptRendererProps> = ({
 
   const subIsGloss = /^arti kata\s*:|^makna kata\s*:/i.test(trimmedSub);
 
+  const hasSeparateSentenceBox =
+    Boolean(trimmedSub && !subIsGloss) ||
+    Boolean(format === 'error-id' && errorSentenceParts) ||
+    Boolean(format === 'star-order' && starTemplate);
+  const promptIsRubric = hasSeparateSentenceBox && INSTRUCTION_START_RE.test(trimmedPrompt);
+
   return (
     <div dir={isArabic ? 'rtl' : 'ltr'} className="space-y-3 min-w-0">
       <p
-        className={`font-bold text-slate-900 dark:text-white leading-loose break-words whitespace-pre-line ${
-          isArabic ? 'font-arabic text-lg sm:text-xl' : 'text-sm sm:text-base'
+        className={`leading-relaxed break-words whitespace-pre-line ${
+          promptIsRubric
+            ? isArabic
+              ? 'font-arabic text-base font-medium text-slate-600 dark:text-slate-300'
+              : 'text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300'
+            : isArabic
+            ? 'font-arabic text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-loose'
+            : 'text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-loose'
         }`}
       >
         <ExamFormattedText
           text={trimmedPrompt}
           autoUnderlineTarget={promptAutoUnderline}
           transformText={safeTransform}
+          compactRubric={promptIsRubric}
         />
       </p>
 
@@ -403,7 +443,7 @@ export const ExamPromptRenderer: React.FC<ExamPromptRendererProps> = ({
       )}
 
       {format === 'star-order' && starTemplate && (
-        <div className="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-base sm:text-lg font-medium text-slate-900 dark:text-white leading-loose flex flex-wrap items-center gap-1.5 break-words">
+        <div className="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-base sm:text-xl font-semibold tracking-wide text-slate-900 dark:text-white leading-loose flex flex-wrap items-center gap-1.5 break-words">
           <span>{starTemplate.before}</span>
           {[0, 1, 2, 3].map((slot) => (
             <span
@@ -432,8 +472,10 @@ export const ExamPromptRenderer: React.FC<ExamPromptRendererProps> = ({
         ) : (
           <div
             dir={isArabic ? 'rtl' : 'ltr'}
-            className={`p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 leading-loose break-words whitespace-pre-line ${
-              isArabic ? 'font-arabic text-xl text-right' : 'text-base sm:text-lg font-medium'
+            className={`p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white leading-loose break-words whitespace-pre-line ${
+              isArabic
+                ? 'font-arabic text-xl sm:text-2xl text-right'
+                : 'text-base sm:text-xl font-semibold tracking-wide'
             }`}
           >
             <ExamFormattedText

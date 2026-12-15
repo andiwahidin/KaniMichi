@@ -35,6 +35,7 @@ import type {
 } from '../types/examGuide';
 import type { ExamVariantId } from '../types/examPackage';
 import type { SupportedLanguageId } from '../types/language';
+import { ExamFormattedText } from './ExamPromptRenderer';
 
 interface ExamGuideViewProps {
   mode?: 'standalone' | 'embedded';
@@ -830,8 +831,8 @@ export const ExamGuideView: React.FC<ExamGuideViewProps> = ({
                         <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           Contoh Soal &amp; Bedah Taktik Nyata
                         </p>
-                        <p className="text-sm font-semibold text-slate-900 dark:text-white leading-relaxed whitespace-pre-line">
-                          {qt.workedExample.prompt}
+                        <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-loose whitespace-pre-line">
+                          <ExamFormattedText text={qt.workedExample.prompt} />
                         </p>
                         {qt.workedExample.choices && qt.workedExample.choices.length > 0 && (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

@@ -58,7 +58,7 @@ import {
   prefetchHybridDialogue,
   stopHybridDialogue,
 } from '../utils/hybridDialoguePlayer';
-import { ExamPromptRenderer } from './ExamPromptRenderer';
+import { ExamPromptRenderer, getExamChoiceBadge } from './ExamPromptRenderer';
 import { ActiveSpeakerStage } from './ActiveSpeakerStage';
 import { AiExplainButton } from './AiExplainButton';
 import {
@@ -2069,9 +2069,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                         }`}
                       >
-                        {currentQuestion.format === 'tfng'
-                          ? cIdx + 1
-                          : CHOICE_LETTERS[cIdx] ?? cIdx + 1}
+                        {getExamChoiceBadge(examPackage.language, cIdx, currentQuestion.format)}
                       </span>
                       <span className="text-sm text-slate-900 dark:text-slate-100 leading-relaxed min-w-0 break-words flex-1">
                         {renderArabicSafe(choice)}

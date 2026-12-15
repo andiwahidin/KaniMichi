@@ -35,7 +35,11 @@ import {
   generateExamQuestionsWithUserAi,
 } from '../lib/aiTutor';
 import { buildVirtualAiBankPackage } from '../utils/proficiencyEngine';
-import { ExamFormattedText, ExamPromptRenderer } from './ExamPromptRenderer';
+import {
+  ExamFormattedText,
+  ExamPromptRenderer,
+  getExamChoiceBadge,
+} from './ExamPromptRenderer';
 import type {
   AiProductiveTaskGrade,
   DrillingSessionRecord,
@@ -1177,7 +1181,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                       } ${cls}`}
                     >
                       <span className="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold font-mono-num bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-                        {q.format === 'tfng' ? cIdx + 1 : CHOICE_LETTERS[cIdx] ?? cIdx + 1}
+                        {getExamChoiceBadge(variantMeta.language, cIdx, q.format)}
                       </span>
                       <span className="text-sm text-slate-900 dark:text-slate-100 leading-relaxed flex-1">
                         {renderArabicSafe(choice)}

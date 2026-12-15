@@ -47,7 +47,11 @@ import {
   resolveTierFromIndex,
 } from '../utils/proficiencyEngine';
 import { ActiveSpeakerStage } from './ActiveSpeakerStage';
-import { ExamFormattedText, ExamPromptRenderer } from './ExamPromptRenderer';
+import {
+  ExamFormattedText,
+  ExamPromptRenderer,
+  getExamChoiceBadge,
+} from './ExamPromptRenderer';
 
 interface AdaptivePlacementRunnerProps {
   language: SupportedLanguageId;
@@ -1133,7 +1137,7 @@ export const AdaptivePlacementRunner: React.FC<AdaptivePlacementRunnerProps> = (
               className={`p-3.5 rounded-xl border text-left transition flex items-start gap-3 cursor-pointer disabled:cursor-default ${stateClasses}`}
             >
               <span className="shrink-0 w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono-num text-xs font-bold text-slate-700 dark:text-slate-200">
-                {CHOICE_LETTERS[idx]}
+                {getExamChoiceBadge(language, idx)}
               </span>
               <span
                 dir={isArabic ? 'rtl' : 'ltr'}
