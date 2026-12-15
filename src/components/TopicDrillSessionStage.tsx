@@ -4,6 +4,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
+  Database,
   Eye,
   EyeOff,
   Loader2,
@@ -35,8 +36,10 @@ interface TopicDrillSessionStageProps {
   entry: TopicDrillCatalogEntry;
   questions: AiGeneratedQuestionItem[];
   mode: TopicDrillMode;
+  sessionOrigin?: 'official-bank' | 'saved-bank' | 'ai-fresh';
   newlyGeneratedCount: number;
   onExitToSetup: () => void;
+  onStartNextBankBatch?: () => void;
   onStartFreshBatch: () => void;
   onRetryWrongQuestions: (wrongQuestions: AiGeneratedQuestionItem[]) => void;
 }
@@ -59,8 +62,10 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
   entry,
   questions,
   mode,
+  sessionOrigin = 'official-bank',
   newlyGeneratedCount,
   onExitToSetup,
+  onStartNextBankBatch,
   onStartFreshBatch,
   onRetryWrongQuestions,
 }) => {
@@ -373,13 +378,27 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
                   Ulangi {wrongQuestions.length} Soal Salah
                 </button>
               )}
+              {onStartNextBankBatch && (
+                <button
+                  type="button"
+                  onClick={onStartNextBankBatch}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer whitespace-nowrap"
+                >
+                  <Database className="w-3.5 h-3.5" />
+                  Batch Berikutnya (Bank Soal)
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onStartFreshBatch}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer whitespace-nowrap"
+                className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap ${
+                  onStartNextBankBatch
+                    ? 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700'
+                    : 'bg-sky-600 hover:bg-sky-700 text-white'
+                }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                Buat Batch Segar AI Baru
+                Buat Batch AI
               </button>
             </div>
           </div>
@@ -425,14 +444,16 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
             </div>
 
             <div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">Bank Soal Topik</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">Sumber Latihan</div>
               <div className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
                 {newlyGeneratedCount > 0
-                  ? `+${newlyGeneratedCount} soal otomatis disimpan`
-                  : 'Statistik bank diperbarui'}
+                  ? `+${newlyGeneratedCount} soal AI disimpan`
+                  : sessionOrigin === 'official-bank'
+                  ? 'Bank Soal Resmi'
+                  : 'Bank Soal Topik'}
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400">
-                Siap diulang instan kapan saja
+                Statistik penguasaan diperbarui
               </div>
             </div>
           </div>
@@ -599,20 +620,22 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
                           existingNote={q.explanationId}
                           compact
                         />
-                        <AiQuestionComplaintPanel
-                          key={`rev-cmp-${q.id}`}
-                          language={entry.language}
-                          examContext={`Drilling Topik · ${entry.title} (${entry.blueprint.formatLabel})`}
-                          expectedFormat={entry.blueprint.canonicalFormat}
-                          questionId={q.id}
-                          question={q}
-                          userSelectedIndex={chosen ?? null}
-                          onApplyRepair={(repaired) =>
-                            handleApplyQuestionRepair(q.id, repaired, false)
-                          }
-                          onDeleteQuestion={() => handleDeleteQuestion(q.id)}
-                          compact
-                        />
+                        {q.id.startsWith('aiq-') && (
+                          <AiQuestionComplaintPanel
+                            key={`rev-cmp-${q.id}`}
+                            language={entry.language}
+                            examContext={`Drilling Topik · ${entry.title} (${entry.blueprint.formatLabel})`}
+                            expectedFormat={entry.blueprint.canonicalFormat}
+                            questionId={q.id}
+                            question={q}
+                            userSelectedIndex={chosen ?? null}
+                            onApplyRepair={(repaired) =>
+                              handleApplyQuestionRepair(q.id, repaired, false)
+                            }
+                            onDeleteQuestion={() => handleDeleteQuestion(q.id)}
+                            compact
+                          />
+                        )}
                       </div>
                     </div>
                   </article>
@@ -846,20 +869,22 @@ export const TopicDrillSessionStage: React.FC<TopicDrillSessionStageProps> = ({
               existingNote={currentQuestion.explanationId}
               compact
             />
-            <AiQuestionComplaintPanel
-              key={`cmp-${currentQuestion.id}`}
-              language={entry.language}
-              examContext={`Drilling Topik · ${entry.title} (${entry.blueprint.formatLabel})`}
-              expectedFormat={entry.blueprint.canonicalFormat}
-              questionId={currentQuestion.id}
-              question={currentQuestion}
-              userSelectedIndex={chosenIdx}
-              onApplyRepair={(repaired) =>
-                handleApplyQuestionRepair(currentQuestion.id, repaired, true)
-              }
-              onDeleteQuestion={() => handleDeleteQuestion(currentQuestion.id)}
-              compact
-            />
+            {currentQuestion.id.startsWith('aiq-') && (
+              <AiQuestionComplaintPanel
+                key={`cmp-${currentQuestion.id}`}
+                language={entry.language}
+                examContext={`Drilling Topik · ${entry.title} (${entry.blueprint.formatLabel})`}
+                expectedFormat={entry.blueprint.canonicalFormat}
+                questionId={currentQuestion.id}
+                question={currentQuestion}
+                userSelectedIndex={chosenIdx}
+                onApplyRepair={(repaired) =>
+                  handleApplyQuestionRepair(currentQuestion.id, repaired, true)
+                }
+                onDeleteQuestion={() => handleDeleteQuestion(currentQuestion.id)}
+                compact
+              />
+            )}
           </div>
         </div>
       )}

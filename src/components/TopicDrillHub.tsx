@@ -10,7 +10,6 @@ import {
   Headphones,
   Loader2,
   Play,
-  RotateCcw,
   Search,
   Sparkles,
   Target,
@@ -18,6 +17,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { loadExamPackageManifest } from '../data/examPackageLoader';
 import {
   getSyncTopicDrillCatalog,
   loadUnifiedTopicDrillCatalog,
@@ -25,6 +25,7 @@ import {
 } from '../data/topicDrillCatalog';
 import { generateExamQuestionsWithUserAi } from '../lib/aiTutor';
 import type { ActiveView } from '../types/curriculum';
+import type { ExamPackageManifest } from '../types/examPackage';
 import type { SupportedLanguageId } from '../types/language';
 import type { AiGeneratedQuestionItem } from '../types/proficiency';
 import type {
@@ -36,6 +37,13 @@ import type {
 } from '../types/topicDrill';
 import { formatArabicDisplay, hasArabicScript } from '../utils/arabic';
 import { speakText } from '../utils/audio';
+import {
+  estimateOfficialBankCountFromManifest,
+  getTotalOfficialQuestionsInManifest,
+  loadOfficialBankQuestionsForTopic,
+  pickOfficialBankBatch,
+  type OfficialBankTopicPool,
+} from '../utils/topicDrillBankLoader';
 import { ExamFormattedText, ExamPromptRenderer, getExamChoiceBadge } from './ExamPromptRenderer';
 import { TopicDrillSessionStage } from './TopicDrillSessionStage';
 
@@ -103,6 +111,7 @@ export const TopicDrillHub: React.FC = () => {
     return activeLanguage === 'all' ? sync : sync.filter((e) => e.language === activeLanguage);
   });
   const [loadingCatalog, setLoadingCatalog] = useState(true);
+  const [examManifest, setExamManifest] = useState<ExamPackageManifest | null>(null);
 
   // Filter controls
   const [searchQuery, setSearchQuery] = useState('');
@@ -118,11 +127,14 @@ export const TopicDrillHub: React.FC = () => {
   const [returnTarget, setReturnTarget] = useState<{ view: ActiveView; label: string } | null>(
     null
   );
+  const [officialPool, setOfficialPool] = useState<OfficialBankTopicPool | null>(null);
+  const [loadingOfficialPool, setLoadingOfficialPool] = useState(false);
+  const recentBankIdsRef = useRef<Map<string, Set<string>>>(new Map());
 
-  // Setup configuration
+  // Setup configuration — default to instant Official Question Bank (0ms, zero timeout)
   const [drillMode, setDrillMode] = useState<TopicDrillMode>('relaxed');
-  const [questionCount, setQuestionCount] = useState<5 | 8 | 10>(5);
-  const [questionSource, setQuestionSource] = useState<TopicDrillQuestionSource>('ai-fresh');
+  const [questionCount, setQuestionCount] = useState<5 | 8 | 10 | 15>(10);
+  const [questionSource, setQuestionSource] = useState<TopicDrillQuestionSource>('official-bank');
   const [confirmClearBank, setConfirmClearBank] = useState(false);
 
   // Generation & active session state
@@ -135,8 +147,24 @@ export const TopicDrillHub: React.FC = () => {
     entry: TopicDrillCatalogEntry;
     questions: AiGeneratedQuestionItem[];
     mode: TopicDrillMode;
+    sessionOrigin: 'official-bank' | 'saved-bank' | 'ai-fresh';
     newlyGeneratedCount: number;
   } | null>(null);
+
+  // Load official exam package manifest once for fast catalog counts
+  useEffect(() => {
+    let cancelled = false;
+    void loadExamPackageManifest()
+      .then((m) => {
+        if (!cancelled) setExamManifest(m);
+      })
+      .catch(() => {
+        // Non-fatal
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Sync top-level activeLanguage when changed in header
   useEffect(() => {
@@ -156,6 +184,31 @@ export const TopicDrillHub: React.FC = () => {
       cancelled = true;
     };
   }, [scopeLang]);
+
+  // Preload Official Question Bank pool whenever a topic is opened
+  useEffect(() => {
+    if (!activeEntry) {
+      setOfficialPool(null);
+      setLoadingOfficialPool(false);
+      return;
+    }
+    let cancelled = false;
+    setLoadingOfficialPool(true);
+    void loadOfficialBankQuestionsForTopic(activeEntry)
+      .then((pool) => {
+        if (cancelled) return;
+        setOfficialPool(pool);
+        setLoadingOfficialPool(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setOfficialPool({ questions: [], exactMatchCount: 0, sameFormatCount: 0, totalAvailable: 0 });
+        setLoadingOfficialPool(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeEntry]);
 
   // Consume deep-link intent from SkillTopicClassroom / GrammarHub / LanguageGrammarHub / ExamGuideView
   useEffect(() => {
@@ -208,18 +261,42 @@ export const TopicDrillHub: React.FC = () => {
 
   const progressMap = state.topicDrillProgress ?? {};
 
-  // Keep source choice valid when switching activeEntry
+  // Keep source choice valid when switching activeEntry or loading official pool
   useEffect(() => {
     if (!activeEntry) return;
     const saved = savedQuestionsByTopic.get(activeEntry.drillTopicKey) ?? [];
+    const officialQs = officialPool?.questions ?? [];
     const wrongIds = new Set(progressMap[activeEntry.drillTopicKey]?.wrongQuestionIds ?? []);
-    const wrongCount = saved.filter((q) => wrongIds.has(q.id)).length;
+    const wrongCount =
+      saved.filter((q) => wrongIds.has(q.id)).length +
+      officialQs.filter((q) => wrongIds.has(q.id)).length;
+
     if (questionSource === 'saved-bank' && saved.length === 0) {
-      setQuestionSource('ai-fresh');
+      setQuestionSource(officialQs.length > 0 || loadingOfficialPool ? 'official-bank' : 'ai-fresh');
     } else if (questionSource === 'wrong-only' && wrongCount === 0) {
+      setQuestionSource(
+        officialQs.length > 0 || loadingOfficialPool
+          ? 'official-bank'
+          : saved.length > 0
+          ? 'saved-bank'
+          : 'ai-fresh'
+      );
+    } else if (
+      questionSource === 'official-bank' &&
+      !loadingOfficialPool &&
+      officialPool &&
+      officialPool.totalAvailable === 0
+    ) {
       setQuestionSource(saved.length > 0 ? 'saved-bank' : 'ai-fresh');
     }
-  }, [activeEntry, savedQuestionsByTopic, progressMap, questionSource]);
+  }, [activeEntry, savedQuestionsByTopic, progressMap, questionSource, officialPool, loadingOfficialPool]);
+
+  // Clamp AI-fresh count to max 10 when switching to AI generation
+  useEffect(() => {
+    if ((questionSource === 'ai-fresh' || questionSource === 'mixed') && questionCount > 10) {
+      setQuestionCount(10);
+    }
+  }, [questionSource, questionCount]);
 
   // Aggregate summary metrics for header strip
   const catalogStats = useMemo(() => {
@@ -239,11 +316,12 @@ export const TopicDrillHub: React.FC = () => {
     }
     return {
       totalTopics: catalog.length,
+      totalOfficialQuestions: getTotalOfficialQuestionsInManifest(examManifest, scopeLang),
       mastered,
       totalSaved,
       avgAccuracyPct: accCount > 0 ? Math.round(accSum / accCount) : null,
     };
-  }, [catalog, savedQuestionsByTopic, progressMap]);
+  }, [catalog, savedQuestionsByTopic, progressMap, examManifest, scopeLang]);
 
   const filteredCatalog = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -290,19 +368,57 @@ export const TopicDrillHub: React.FC = () => {
   const launchDrillSession = async (
     entry: TopicDrillCatalogEntry,
     requestedSource: TopicDrillQuestionSource,
-    requestedCount: 5 | 8 | 10,
+    requestedCount: 5 | 8 | 10 | 15,
     requestedMode: TopicDrillMode
   ) => {
     setGenError(null);
     const saved = savedQuestionsByTopic.get(entry.drillTopicKey) ?? [];
     const rec = progressMap[entry.drillTopicKey];
     const wrongIdSet = new Set(rec?.wrongQuestionIds ?? []);
-    const wrongPool = saved.filter((q) => wrongIdSet.has(q.id));
 
-    // Fast path: purely from saved bank or wrong-only queue
+    // Fast path 1: Official Question Bank (0ms, zero timeout!)
+    if (requestedSource === 'official-bank') {
+      const pool =
+        officialPool && activeEntry?.drillTopicKey === entry.drillTopicKey
+          ? officialPool
+          : await loadOfficialBankQuestionsForTopic(entry);
+      if (pool.questions.length === 0) {
+        setGenError(
+          'Bank soal resmi untuk topik ini belum tersedia. Pilih "Buat Batch Segar AI" di bawah.'
+        );
+        return;
+      }
+
+      const seenSet = recentBankIdsRef.current.get(entry.drillTopicKey) ?? new Set<string>();
+      const picked = pickOfficialBankBatch(pool.questions, requestedCount, {
+        excludeIds: seenSet,
+        prioritizeIds: wrongIdSet,
+      });
+
+      // Remember served IDs so "Batch Berikutnya" rotates smoothly through the bank
+      const nextSeen = new Set(seenSet);
+      for (const q of picked) nextSeen.add(q.id);
+      if (nextSeen.size >= pool.questions.length) {
+        nextSeen.clear();
+        for (const q of picked) nextSeen.add(q.id);
+      }
+      recentBankIdsRef.current.set(entry.drillTopicKey, nextSeen);
+
+      setActiveSession({
+        sessionId: Date.now(),
+        entry,
+        questions: picked,
+        mode: requestedMode,
+        sessionOrigin: 'official-bank',
+        newlyGeneratedCount: 0,
+      });
+      return;
+    }
+
+    // Fast path 2: Saved AI bank
     if (requestedSource === 'saved-bank') {
       if (saved.length === 0) {
-        setGenError('Belum ada soal tersimpan untuk topik ini. Pilih "Buat Batch Segar AI".');
+        setGenError('Belum ada soal AI tersimpan untuk topik ini. Pilih "Bank Soal Resmi" atau "Buat Batch Segar AI".');
         return;
       }
       const picked = shuffleItems(saved).slice(0, Math.min(requestedCount, saved.length));
@@ -311,10 +427,24 @@ export const TopicDrillHub: React.FC = () => {
         entry,
         questions: picked,
         mode: requestedMode,
+        sessionOrigin: 'saved-bank',
         newlyGeneratedCount: 0,
       });
       return;
     }
+
+    // Fast path 3: Wrong-only queue (pulls missed questions from BOTH Official Bank and Saved AI Bank)
+    const officialForWrong =
+      officialPool && activeEntry?.drillTopicKey === entry.drillTopicKey
+        ? officialPool.questions
+        : (await loadOfficialBankQuestionsForTopic(entry)).questions;
+    const wrongById = new Map<string, AiGeneratedQuestionItem>();
+    for (const q of [...officialForWrong, ...saved]) {
+      if (wrongIdSet.has(q.id) && !wrongById.has(q.id)) {
+        wrongById.set(q.id, q);
+      }
+    }
+    const wrongPool = Array.from(wrongById.values());
 
     if (requestedSource === 'wrong-only') {
       if (wrongPool.length === 0) {
@@ -327,17 +457,19 @@ export const TopicDrillHub: React.FC = () => {
         entry,
         questions: picked,
         mode: requestedMode,
+        sessionOrigin: 'official-bank',
         newlyGeneratedCount: 0,
       });
       return;
     }
 
-    // Mixed mode: take up to half from wrong pool, generate the rest fresh
+    // Mixed mode or AI Fresh Generation (cap fresh AI batch at 10 for reliability)
+    const aiBatchCap = Math.min(requestedCount, 10);
     const carryOverWrong =
       requestedSource === 'mixed'
-        ? shuffleItems(wrongPool).slice(0, Math.min(Math.floor(requestedCount / 2), wrongPool.length))
+        ? shuffleItems(wrongPool).slice(0, Math.min(Math.floor(aiBatchCap / 2), wrongPool.length))
         : [];
-    const needFreshCount = Math.max(1, requestedCount - carryOverWrong.length);
+    const needFreshCount = Math.max(1, aiBatchCap - carryOverWrong.length);
 
     if (abortRef.current) abortRef.current.abort();
     const controller = new AbortController();
@@ -393,10 +525,10 @@ export const TopicDrillHub: React.FC = () => {
 
       // Auto-save freshly verified questions into the topic bank immediately
       const addedCount = addAiQuestionsToBank(taggedFresh);
-      const sessionQuestions = [...carryOverWrong, ...taggedFresh].slice(0, requestedCount);
+      const sessionQuestions = [...carryOverWrong, ...taggedFresh].slice(0, aiBatchCap);
 
       if (sessionQuestions.length === 0) {
-        setGenError('AI belum menghasilkan soal yang lolos verifikasi format. Silakan coba lagi.');
+        setGenError('AI belum menghasilkan soal yang lolos verifikasi format. Anda bisa langsung berlatih dari Bank Soal Resmi di bawah.');
         return;
       }
 
@@ -405,6 +537,7 @@ export const TopicDrillHub: React.FC = () => {
         entry,
         questions: sessionQuestions,
         mode: requestedMode,
+        sessionOrigin: 'ai-fresh',
         newlyGeneratedCount: addedCount,
       });
     } catch (err) {
@@ -412,7 +545,7 @@ export const TopicDrillHub: React.FC = () => {
       setGenError(
         err instanceof Error
           ? err.message
-          : 'Gagal membuat soal drilling AI. Pastikan koneksi internet & Gemini API Key aktif.'
+          : 'Gagal membuat soal drilling AI. Anda bisa langsung berlatih dari Bank Soal Resmi tanpa menunggu.'
       );
     } finally {
       window.clearTimeout(stageTimer);
@@ -433,14 +566,31 @@ export const TopicDrillHub: React.FC = () => {
           entry={activeSession.entry}
           questions={activeSession.questions}
           mode={activeSession.mode}
+          sessionOrigin={activeSession.sessionOrigin}
           newlyGeneratedCount={activeSession.newlyGeneratedCount}
           onExitToSetup={() => setActiveSession(null)}
+          onStartNextBankBatch={
+            (officialPool?.totalAvailable ?? 0) > 0
+              ? () => {
+                  const target = activeSession.entry;
+                  const currentMode = activeSession.mode;
+                  setActiveSession(null);
+                  setQuestionSource('official-bank');
+                  void launchDrillSession(target, 'official-bank', questionCount, currentMode);
+                }
+              : undefined
+          }
           onStartFreshBatch={() => {
             const target = activeSession.entry;
             const currentMode = activeSession.mode;
             setActiveSession(null);
             setQuestionSource('ai-fresh');
-            void launchDrillSession(target, 'ai-fresh', questionCount, currentMode);
+            void launchDrillSession(
+              target,
+              'ai-fresh',
+              questionCount > 10 ? 10 : questionCount,
+              currentMode
+            );
           }}
           onRetryWrongQuestions={(wrongList) => {
             setActiveSession({
@@ -448,6 +598,7 @@ export const TopicDrillHub: React.FC = () => {
               entry: activeSession.entry,
               questions: wrongList,
               mode: activeSession.mode,
+              sessionOrigin: activeSession.sessionOrigin,
               newlyGeneratedCount: 0,
             });
           }}
@@ -463,13 +614,21 @@ export const TopicDrillHub: React.FC = () => {
     const bp = activeEntry.blueprint;
     const isArabic = activeEntry.language === 'ar';
     const savedForTopic = savedQuestionsByTopic.get(activeEntry.drillTopicKey) ?? [];
+    const officialQuestions = officialPool?.questions ?? [];
+    const officialAvailable = officialPool?.totalAvailable ?? 0;
     const rec = progressMap[activeEntry.drillTopicKey];
     const wrongIds = new Set(rec?.wrongQuestionIds ?? []);
-    const wrongCount = savedForTopic.filter((q) => wrongIds.has(q.id)).length;
+    const wrongCount =
+      savedForTopic.filter((q) => wrongIds.has(q.id)).length +
+      officialQuestions.filter((q) => wrongIds.has(q.id)).length;
     const estimatedTimerSec = questionCount * activeEntry.targetSecPerItem;
     const showHarakat = state.settings.arabicShowHarakat !== false;
     const renderRefText = (raw: string) =>
       isArabic || hasArabicScript(raw) ? formatArabicDisplay(raw, showHarakat) : raw;
+    const countChoices: (5 | 8 | 10 | 15)[] =
+      questionSource === 'ai-fresh' || questionSource === 'mixed'
+        ? [5, 8, 10]
+        : [5, 8, 10, 15];
 
     return (
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
@@ -539,7 +698,7 @@ export const TopicDrillHub: React.FC = () => {
             <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-slate-900 dark:text-white">
-                  Contoh Rujukan Asli Materi (Ditiru 1:1 oleh AI)
+                  Contoh Rujukan Asli Materi & Format Resmi
                 </span>
                 {bp.referenceExample.dialogueLines &&
                   bp.referenceExample.dialogueLines.length > 0 && (
@@ -667,44 +826,30 @@ export const TopicDrillHub: React.FC = () => {
                 Sumber Soal
               </div>
               <div className="grid grid-cols-1 gap-2">
+                {/* Primary Default: Official Question Bank (Instant, Zero Timeout) */}
                 <button
                   type="button"
-                  onClick={() => setQuestionSource('ai-fresh')}
-                  className={`text-left px-3.5 py-2.5 rounded-lg border transition-colors cursor-pointer ${
-                    questionSource === 'ai-fresh'
-                      ? 'border-sky-600 dark:border-sky-400 bg-sky-50/70 dark:bg-sky-950/40'
-                      : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-900 dark:text-white">
-                    <span>Buat Batch Segar AI</span>
-                    <Sparkles className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
-                  </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Soal baru sesuai cetak biru, otomatis tersimpan ke bank topik.
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  disabled={savedForTopic.length === 0}
-                  onClick={() => setQuestionSource('saved-bank')}
+                  disabled={!loadingOfficialPool && officialAvailable === 0}
+                  onClick={() => setQuestionSource('official-bank')}
                   className={`text-left px-3.5 py-2.5 rounded-lg border transition-colors ${
-                    savedForTopic.length === 0
+                    !loadingOfficialPool && officialAvailable === 0
                       ? 'opacity-50 cursor-not-allowed border-slate-200 dark:border-slate-800'
-                      : questionSource === 'saved-bank'
+                      : questionSource === 'official-bank'
                       ? 'border-sky-600 dark:border-sky-400 bg-sky-50/70 dark:bg-sky-950/40 cursor-pointer'
                       : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-900 dark:text-white">
-                    <span>Latih dari Bank Tersimpan</span>
-                    <span className="font-mono-num text-slate-600 dark:text-slate-300">
-                      {savedForTopic.length} soal
+                    <span className="inline-flex items-center gap-1.5">
+                      <Database className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+                      Bank Soal Resmi (Instan)
+                    </span>
+                    <span className="font-mono-num text-sky-700 dark:text-sky-400 shrink-0">
+                      {loadingOfficialPool ? 'Memuat...' : `${officialAvailable} soal`}
                     </span>
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Mulai instan tanpa menunggu AI dari koleksi soal topik ini.
+                    Langsung mulai tanpa menunggu AI · format resmi terverifikasi.
                   </div>
                 </button>
 
@@ -725,30 +870,50 @@ export const TopicDrillHub: React.FC = () => {
                       </span>
                     </div>
                     <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      Antrean khusus butir yang masih keliru pada percobaan sebelumnya.
+                      Antrean khusus butir yang masih keliru pada sesi sebelumnya.
                     </div>
                   </button>
                 )}
 
-                {wrongCount > 0 && (
+                {savedForTopic.length > 0 && (
                   <button
                     type="button"
-                    onClick={() => setQuestionSource('mixed')}
+                    onClick={() => setQuestionSource('saved-bank')}
                     className={`text-left px-3.5 py-2.5 rounded-lg border transition-colors cursor-pointer ${
-                      questionSource === 'mixed'
+                      questionSource === 'saved-bank'
                         ? 'border-sky-600 dark:border-sky-400 bg-sky-50/70 dark:bg-sky-950/40'
                         : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-900 dark:text-white">
-                      <span>Campur (Ulang Salah + Segar AI)</span>
-                      <RotateCcw className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                      <span>Bank AI Tersimpan</span>
+                      <span className="font-mono-num text-slate-600 dark:text-slate-300">
+                        {savedForTopic.length} soal
+                      </span>
                     </div>
                     <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      Gabungkan butir yang salah dengan soal AI segar dalam 1 sesi.
+                      Mulai instan dari koleksi soal AI yang sudah tersimpan untuk topik ini.
                     </div>
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  onClick={() => setQuestionSource('ai-fresh')}
+                  className={`text-left px-3.5 py-2.5 rounded-lg border transition-colors cursor-pointer ${
+                    questionSource === 'ai-fresh'
+                      ? 'border-sky-600 dark:border-sky-400 bg-sky-50/70 dark:bg-sky-950/40'
+                      : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-900 dark:text-white">
+                    <span>Buat Batch Segar AI (Opsional)</span>
+                    <Sparkles className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+                  </div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Buat variasi baru dengan Gemini sesuai cetak biru, otomatis tersimpan.
+                  </div>
+                </button>
               </div>
             </div>
 
@@ -757,8 +922,12 @@ export const TopicDrillHub: React.FC = () => {
               <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Jumlah Soal per Sesi
               </div>
-              <div className="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                {([5, 8, 10] as const).map((cnt) => (
+              <div
+                className={`grid ${
+                  countChoices.length === 4 ? 'grid-cols-4' : 'grid-cols-3'
+                } gap-1.5 p-1 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800`}
+              >
+                {countChoices.map((cnt) => (
                   <button
                     key={cnt}
                     type="button"
@@ -818,25 +987,40 @@ export const TopicDrillHub: React.FC = () => {
               </div>
             </div>
 
-            {/* Error State */}
+            {/* Error State with 1-click Instant Official Bank Fallback */}
             {genError && (
-              <div className="p-3.5 rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50/70 dark:bg-rose-950/35 space-y-2 text-xs text-rose-700 dark:text-rose-300">
+              <div className="p-3.5 rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50/70 dark:bg-rose-950/35 space-y-2.5 text-xs text-rose-700 dark:text-rose-300">
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{genError}</span>
                 </div>
-                {savedForTopic.length > 0 && questionSource !== 'saved-bank' && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuestionSource('saved-bank');
-                      void launchDrillSession(activeEntry, 'saved-bank', questionCount, drillMode);
-                    }}
-                    className="font-bold underline cursor-pointer"
-                  >
-                    Gunakan {savedForTopic.length} soal dari Bank Tersimpan
-                  </button>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {officialAvailable > 0 && questionSource !== 'official-bank' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuestionSource('official-bank');
+                        void launchDrillSession(activeEntry, 'official-bank', questionCount, drillMode);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold cursor-pointer"
+                    >
+                      <Database className="w-3.5 h-3.5" />
+                      Mulai Instan dari Bank Soal ({officialAvailable} soal)
+                    </button>
+                  )}
+                  {savedForTopic.length > 0 && questionSource !== 'saved-bank' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuestionSource('saved-bank');
+                        void launchDrillSession(activeEntry, 'saved-bank', questionCount, drillMode);
+                      }}
+                      className="font-bold underline cursor-pointer"
+                    >
+                      Atau gunakan {savedForTopic.length} soal AI tersimpan
+                    </button>
+                  )}
+                </div>
               </div>
             )}
 
@@ -847,28 +1031,55 @@ export const TopicDrillHub: React.FC = () => {
                   <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                   <span>{genStageText || 'Menyiapkan soal AI sesuai cetak biru...'}</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={cancelGeneration}
-                  className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:underline cursor-pointer"
-                >
-                  Batalkan Pembuatan
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={cancelGeneration}
+                    className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:underline cursor-pointer"
+                  >
+                    Batalkan Pembuatan
+                  </button>
+                  {officialAvailable > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        cancelGeneration();
+                        setQuestionSource('official-bank');
+                        void launchDrillSession(activeEntry, 'official-bank', questionCount, drillMode);
+                      }}
+                      className="text-xs font-bold text-sky-700 dark:text-sky-400 hover:underline cursor-pointer"
+                    >
+                      Langsung Pakai Bank Soal ({officialAvailable} soal) →
+                    </button>
+                  )}
+                </div>
               </div>
             ) : (
               <button
                 type="button"
+                disabled={questionSource === 'official-bank' && loadingOfficialPool}
                 onClick={() =>
                   void launchDrillSession(activeEntry, questionSource, questionCount, drillMode)
                 }
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold cursor-pointer whitespace-nowrap transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white text-sm font-bold cursor-pointer whitespace-nowrap transition-colors"
               >
-                <Play className="w-4 h-4" />
-                {questionSource === 'saved-bank'
-                  ? `Mulai Drill dari Bank (${Math.min(questionCount, savedForTopic.length)} Soal)`
-                  : questionSource === 'wrong-only'
-                  ? `Ulangi Soal Salah (${Math.min(questionCount, wrongCount)} Soal)`
-                  : `Mulai Drilling AI (${questionCount} Soal)`}
+                {questionSource === 'official-bank' && loadingOfficialPool ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Menyiapkan Bank Soal...
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-4 h-4" />
+                    {questionSource === 'official-bank'
+                      ? `Mulai Instan dari Bank Soal (${Math.min(questionCount, officialAvailable)} Soal)`
+                      : questionSource === 'saved-bank'
+                      ? `Mulai dari Bank AI (${Math.min(questionCount, savedForTopic.length)} Soal)`
+                      : questionSource === 'wrong-only'
+                      ? `Ulangi Soal Salah (${Math.min(questionCount, wrongCount)} Soal)`
+                      : `Buat & Mulai Drilling AI (${Math.min(questionCount, 10)} Soal)`}
+                  </>
+                )}
               </button>
             )}
 
@@ -906,9 +1117,9 @@ export const TopicDrillHub: React.FC = () => {
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500 dark:text-slate-400">Bank Topik</div>
+                  <div className="text-slate-500 dark:text-slate-400">Bank Tersedia</div>
                   <div className="font-mono-num font-bold text-slate-900 dark:text-white mt-0.5">
-                    {savedForTopic.length} soal
+                    {officialAvailable + savedForTopic.length} soal
                   </div>
                 </div>
               </div>
@@ -969,25 +1180,27 @@ export const TopicDrillHub: React.FC = () => {
       <header className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
         <div className="space-y-1.5 max-w-2xl">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white [text-wrap:balance]">
-            Drilling Topik AI Berbasis Format Ujian Resmi
+            Drilling Topik Berbasis Bank Soal Resmi &amp; AI
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Pilih topik skill, kaidah tata bahasa, atau tipe soal resmi untuk melatih soal AI yang
-            meniru persis format contoh pembahasan materi.
+            Latih topik skill, kaidah tata bahasa, atau tipe soal ujian secara instan dari ribuan
+            butir Bank Soal Resmi terverifikasi, atau buat variasi tambahan dengan AI kapan saja.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600 dark:text-slate-300 font-mono-num">
           <span>
-            <strong className="text-slate-900 dark:text-white">{catalogStats.totalTopics}</strong>{' '}
-            topik siap
+            <strong className="text-sky-700 dark:text-sky-400">
+              {catalogStats.totalOfficialQuestions.toLocaleString('id-ID')}
+            </strong>{' '}
+            soal bank resmi
           </span>
           <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
             ·
           </span>
           <span>
-            <strong className="text-slate-900 dark:text-white">{catalogStats.totalSaved}</strong>{' '}
-            soal tersimpan
+            <strong className="text-slate-900 dark:text-white">{catalogStats.totalTopics}</strong>{' '}
+            topik siap
           </span>
           <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
             ·
@@ -1165,6 +1378,7 @@ export const TopicDrillHub: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {visibleEntries.map((entry) => {
               const saved = savedQuestionsByTopic.get(entry.drillTopicKey) ?? [];
+              const bankCount = estimateOfficialBankCountFromManifest(examManifest, entry);
               const rec = progressMap[entry.drillTopicKey];
               const wrongCount = rec?.wrongQuestionIds?.length ?? 0;
               const sourceLabel =
@@ -1221,13 +1435,13 @@ export const TopicDrillHub: React.FC = () => {
                         <span className="font-mono-num">
                           Terbaik {rec.bestScorePct}%{wrongCount > 0 ? ` · ${wrongCount} salah` : ''}
                         </span>
-                      ) : saved.length > 0 ? (
-                        <span className="inline-flex items-center gap-1 font-mono-num">
-                          <Database className="w-3 h-3 shrink-0" />
-                          {saved.length} soal di bank
+                      ) : bankCount > 0 || saved.length > 0 ? (
+                        <span className="inline-flex items-center gap-1 font-mono-num text-slate-600 dark:text-slate-300">
+                          <Database className="w-3 h-3 shrink-0 text-sky-600 dark:text-sky-400" />
+                          {bankCount + saved.length} soal siap
                         </span>
                       ) : (
-                        <span>Belum dilatih</span>
+                        <span>Siap dilatih</span>
                       )}
                     </div>
 

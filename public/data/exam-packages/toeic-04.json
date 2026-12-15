@@ -1,0 +1,586 @@
+{
+  "id": "toeic-04",
+  "variantId": "toeic",
+  "language": "en",
+  "packageNumber": 4,
+  "title": "TOEIC L&R — Paket 4 (Bank Ekspansi)",
+  "subtitle": "Bank Soal Bisnis Tambahan TOEIC (Part 2 · Part 5 · Part 6 · Part 7)",
+  "difficultyLabel": "TOEIC Bisnis Internasional (Target ≥ 785)",
+  "totalQuestions": 25,
+  "totalDurationSec": 2700,
+  "officialScaleLabel": "Skala 10–990",
+  "passingBenchmarkLabel": "Target ≥ 785 (Profesional)",
+  "sections": [
+    {
+      "id": "toeic-listening",
+      "order": 1,
+      "title": "Listening Comprehension (Part 2)",
+      "timeLimitSec": 600,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Listen to each business question or statement and select the most natural response.",
+      "subTypes": [
+        {
+          "id": "toeic-part2",
+          "label": "Part 2: Question-Response",
+          "count": 3
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toeic-04-aud-1",
+          "kind": "audio",
+          "title": "TOEIC Part 2 · Question-Response #1",
+          "audioLocale": "en-US",
+          "audioRate": 0.98,
+          "audioAccentLabel": "International Business English",
+          "audioSpeedLabel": "Tempo Resmi TOEIC (0.98×)",
+          "audioLines": [
+            {
+              "speaker": "Speaker A",
+              "role": "female",
+              "text": "Has the graphic designer sent over the revised brochure proofs yet?",
+              "pauseAfterMs": 400
+            }
+          ]
+        },
+        {
+          "id": "toeic-04-aud-2",
+          "kind": "audio",
+          "title": "TOEIC Part 2 · Question-Response #2",
+          "audioLocale": "en-US",
+          "audioRate": 0.98,
+          "audioAccentLabel": "International Business English",
+          "audioSpeedLabel": "Tempo Resmi TOEIC (0.98×)",
+          "audioLines": [
+            {
+              "speaker": "Speaker A",
+              "role": "male",
+              "text": "Why was the client kickoff meeting moved to Conference Room B?",
+              "pauseAfterMs": 400
+            }
+          ]
+        },
+        {
+          "id": "toeic-04-aud-3",
+          "kind": "audio",
+          "title": "TOEIC Part 2 · Question-Response #3",
+          "audioLocale": "en-US",
+          "audioRate": 0.98,
+          "audioAccentLabel": "International Business English",
+          "audioSpeedLabel": "Tempo Resmi TOEIC (0.98×)",
+          "audioLines": [
+            {
+              "speaker": "Speaker A",
+              "role": "female",
+              "text": "Would you prefer to review the budget draft today or wait until Thursday?",
+              "pauseAfterMs": 400
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toeic-04-q1",
+          "number": 1,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part2",
+          "subTypeLabel": "Part 2: Question-Response",
+          "format": "mcq",
+          "stimulusId": "toeic-04-aud-1",
+          "prompt": "Choose the most appropriate response.",
+          "choices": [
+            "About two hundred copies per box.",
+            "The printing press is on the second floor.",
+            "No, I haven’t visited the design museum.",
+            "Yes, they arrived in my inbox ten minutes ago."
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pertanyaan Yes/No tentang pengiriman draf brosur dijawab langsung dan relevan."
+        },
+        {
+          "id": "toeic-04-q2",
+          "number": 2,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part2",
+          "subTypeLabel": "Part 2: Question-Response",
+          "format": "mcq",
+          "stimulusId": "toeic-04-aud-2",
+          "prompt": "Choose the most appropriate response.",
+          "choices": [
+            "Yes, the client confirmed at nine o’clock.",
+            "Because the projector in Room A stopped working.",
+            "Conference Room B seats twenty people.",
+            "We moved our headquarters last summer."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pertanyaan \"Why\" dijawab dengan alasan perpindahan ruangan."
+        },
+        {
+          "id": "toeic-04-q3",
+          "number": 3,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part2",
+          "subTypeLabel": "Part 2: Question-Response",
+          "format": "mcq",
+          "stimulusId": "toeic-04-aud-3",
+          "prompt": "Choose the most appropriate response.",
+          "choices": [
+            "Let’s go over it today while the numbers are fresh.",
+            "Yes, I really prefer the new accounting software.",
+            "The budget was approved last quarter.",
+            "Thursday is the fourth day of the week."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Alternative question dijawab dengan memilih salah satu waktu secara natural."
+        }
+      ]
+    },
+    {
+      "id": "toeic-reading",
+      "order": 2,
+      "title": "Reading Comprehension (Part 5–7)",
+      "timeLimitSec": 2100,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Complete business sentences, internal memos, and vendor notices.",
+      "subTypes": [
+        {
+          "id": "toeic-part5",
+          "label": "Part 5: Incomplete Sentences",
+          "count": 18
+        },
+        {
+          "id": "toeic-part6",
+          "label": "Part 6: Text Completion",
+          "count": 2
+        },
+        {
+          "id": "toeic-part7-single",
+          "label": "Part 7: Single Passage",
+          "count": 2
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toeic-04-p6-1",
+          "kind": "notice",
+          "title": "Internal Memo: Office Relocation Schedule",
+          "paragraphs": [
+            "To: All Product Engineering Staff\nFrom: Operations Management\nSubject: Floor 7 Renovation and Temporary Seating",
+            "Beginning Monday, October 14, the seventh-floor workspace will undergo electrical upgrades and acoustic paneling installation. [1] ______ the renovation lasts approximately three weeks, engineering teams will relocate to the newly outfitted Annex Building on Floor 3.",
+            "IT specialists will move desktop monitors over the weekend; however, employees are asked to label their docking stations clearly before leaving on Friday. [2] ______. Updated keycard access for the Annex Building has already been activated on all staff badges."
+          ]
+        },
+        {
+          "id": "toeic-04-p7-2",
+          "kind": "notice",
+          "title": "Vendor Notice: Scheduled Cloud Maintenance",
+          "paragraphs": [
+            "NOTICE TO ENTERPRISE SUBSCRIBERS — HarborGrid Cloud Services",
+            "To improve database redundancy, HarborGrid will perform scheduled maintenance on Saturday, November 9, from 01:00 to 04:30 UTC. During this window, the billing dashboard and automated report exports will be temporarily unavailable, although core API endpoints will remain operational without interruption.",
+            "Subscribers who schedule automated overnight exports are advised to adjust their cron jobs to run after 05:00 UTC. If your organization requires real-time status updates, please subscribe to alerts at status.harborgrid.example."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toeic-04-q4",
+          "number": 4,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "All reimbursement receipts must be submitted to the accounting department ______ five business days of returning from a trip.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "among",
+            "during",
+            "within",
+            "between"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Untuk batas waktu maksimal (\"dalam kurun 5 hari kerja\"), preposisi baku adalah \"within\"."
+        },
+        {
+          "id": "toeic-04-q5",
+          "number": 5,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Ms. Takahashi was promoted to regional director largely because of her ______ record in expanding client retention.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "impress",
+            "impressively",
+            "impression",
+            "impressive"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Posisi sebelum nomina \"record\" membutuhkan kata sifat (adjective) → \"impressive\"."
+        },
+        {
+          "id": "toeic-04-q6",
+          "number": 6,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "______ the temporary warehouse closure in Rotterdam, all European orders will be fulfilled from the Antwerp hub.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "Although",
+            "Due to",
+            "Because",
+            "Unless"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Diikuti frasa nomina, sehingga diperlukan preposisi sebab \"Due to\" (bukan konjungsi \"Because\")."
+        },
+        {
+          "id": "toeic-04-q7",
+          "number": 7,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "The software update will install ______ once employees restart their workstations at the end of the shift.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "automation",
+            "automatically",
+            "automatic",
+            "automate"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Memodifikasi kata kerja \"will install\" membutuhkan adverbia → \"automatically\"."
+        },
+        {
+          "id": "toeic-04-q8",
+          "number": 8,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Please notify the facilities desk immediately ______ you notice any fluctuation in the server room temperature.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "should",
+            "despite",
+            "whether",
+            "whereas"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Inverted First Conditional formal bisnis: \"should you notice...\" (= if you notice...)."
+        },
+        {
+          "id": "toeic-04-q9",
+          "number": 9,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "The quarterly audit revealed that logistics expenses were ______ lower than projected in January.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "significant",
+            "significance",
+            "signify",
+            "significantly"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Adverbia \"significantly\" memodifikasi kata sifat komparatif \"lower\"."
+        },
+        {
+          "id": "toeic-04-q10",
+          "number": 10,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Customers who renew their annual maintenance contract before June 30 will receive a complimentary hardware ______.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "inspecting",
+            "inspected",
+            "inspection",
+            "inspect"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Setelah adjektiva \"complimentary\" + modifier \"hardware\", dibutuhkan nomina → \"inspection\"."
+        },
+        {
+          "id": "toeic-04-q11",
+          "number": 11,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Neither of the two logistics vendors ______ able to guarantee overnight cold-chain delivery to remote islands.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "were",
+            "have been",
+            "was",
+            "are"
+          ],
+          "answerIndex": 2,
+          "explanationId": "\"Neither of + plural noun\" mengambil kata kerja tunggal → \"was\"."
+        },
+        {
+          "id": "toeic-04-q12",
+          "number": 12,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "The board agreed to postpone the factory expansion ______ supplier pricing stabilizes in the third quarter.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "during",
+            "despite",
+            "until",
+            "since"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Menunda ekspansi hingga (until) harga pemasok stabil."
+        },
+        {
+          "id": "toeic-04-q13",
+          "number": 13,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Every participant in the leadership workshop will receive a binder containing both the case studies and ______ worksheets.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "correspondence",
+            "corresponded",
+            "correspond",
+            "corresponding"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Participle adjective \"corresponding\" menerangkan nomina \"worksheets\"."
+        },
+        {
+          "id": "toeic-04-q14",
+          "number": 14,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Before signing the lease agreement, the legal team carefully reviewed every clause to protect the company’s ______.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "interestingly",
+            "interests",
+            "interesting",
+            "interested"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Setelah bentuk posesif \"the company’s\", dibutuhkan nomina → \"interests\"."
+        },
+        {
+          "id": "toeic-04-q15",
+          "number": 15,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Although the prototype performed reliably in dry conditions, it required additional waterproofing ______ maritime deployment.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "in addition",
+            "even though",
+            "prior to",
+            "instead"
+          ],
+          "answerIndex": 2,
+          "explanationId": "\"Prior to\" (= sebelum) diikuti frasa nomina \"maritime deployment\"."
+        },
+        {
+          "id": "toeic-04-q16",
+          "number": 16,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "To avoid customs delays, shippers must attach a commercial invoice ______ every international parcel.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "to",
+            "of",
+            "by",
+            "at"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kolokasi kerja baku adalah \"attach A to B\"."
+        },
+        {
+          "id": "toeic-04-q17",
+          "number": 17,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "The human resources team is seeking a bilingual coordinator who is ______ in both Japanese and English.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "proficiencies",
+            "proficiency",
+            "proficiently",
+            "proficient"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Setelah linking verb \"is\", dibutuhkan kata sifat \"proficient\" (mahir)."
+        },
+        {
+          "id": "toeic-04-q18",
+          "number": 18,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "All visitors entering the cleanroom facility are required to wear protective garments ______ all times.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "at",
+            "for",
+            "on",
+            "in"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Ungkapan idiomatik baku bisnis adalah \"at all times\" (setiap saat)."
+        },
+        {
+          "id": "toeic-04-q19",
+          "number": 19,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Although the quarterly sales target seemed ambitious, the Osaka branch exceeded it by a wide ______.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "margin",
+            "marginal",
+            "margins",
+            "marginally"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Artikel \"a\" + adjektiva \"wide\" membutuhkan nomina tunggal \"margin\" (\"by a wide margin\")."
+        },
+        {
+          "id": "toeic-04-q20",
+          "number": 20,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "The chief financial officer will present the revised forecast ______ the board convenes on Thursday afternoon.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "when",
+            "because of",
+            "despite",
+            "during"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Menghubungkan dua klausa lengkap secara kronologis memakai konjungsi \"when\"."
+        },
+        {
+          "id": "toeic-04-q21",
+          "number": 21,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Thank you for your prompt ______ to our inquiry regarding bulk shipment insurance.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "responsive",
+            "respond",
+            "responsively",
+            "response"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Setelah posesif + adjektiva (\"your prompt\"), dibutuhkan nomina \"response\"."
+        },
+        {
+          "id": "toeic-04-q22",
+          "number": 22,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part6",
+          "subTypeLabel": "Part 6: Text Completion",
+          "format": "cloze",
+          "stimulusId": "toeic-04-p6-1",
+          "prompt": "Choose the best word to fill blank [1] in the memo.",
+          "choices": [
+            "During",
+            "While",
+            "Despite",
+            "Unless"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Diikuti klausa lengkap (\"the renovation lasts...\"), sehingga wajib konjungsi \"While\"."
+        },
+        {
+          "id": "toeic-04-q23",
+          "number": 23,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part6",
+          "subTypeLabel": "Part 6: Text Completion",
+          "format": "cloze",
+          "stimulusId": "toeic-04-p6-1",
+          "prompt": "Choose the best sentence to fill blank [2] in the memo.",
+          "choices": [
+            "Personal items and laptops should be taken home over the weekend for safekeeping.",
+            "New interns are required to attend orientation on the first Tuesday of the month.",
+            "The annual holiday banquet will be held at the Grand Harbor Hotel in December.",
+            "Last year’s sales revenue exceeded projections in the Asia-Pacific division."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Koherensi paragraf: setelah melabeli docking station hari Jumat, barang pribadi dan laptop sebaiknya dibawa pulang akhir pekan."
+        },
+        {
+          "id": "toeic-04-q24",
+          "number": 24,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Single Passage",
+          "format": "mcq",
+          "stimulusId": "toeic-04-p7-2",
+          "prompt": "Which service will continue functioning normally during the maintenance window?",
+          "choices": [
+            "Account password resets",
+            "Core API endpoints",
+            "Automated report exports",
+            "The billing dashboard"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pengumuman menyatakan core API endpoints tetap berjalan tanpa gangguan."
+        },
+        {
+          "id": "toeic-04-q25",
+          "number": 25,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Single Passage",
+          "format": "mcq",
+          "stimulusId": "toeic-04-p7-2",
+          "prompt": "What are subscribers with automated overnight exports advised to do?",
+          "choices": [
+            "Cancel their subscriptions before Saturday",
+            "Contact technical support to download reports manually",
+            "Disable core API endpoints until Sunday morning",
+            "Reschedule their export tasks to run after 05:00 UTC"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pelanggan disarankan menjadwalkan ulang tugas ekspor otomatis setelah 05:00 UTC."
+        }
+      ]
+    }
+  ]
+}

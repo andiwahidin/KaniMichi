@@ -1,0 +1,626 @@
+{
+  "id": "jlpt-n1-04",
+  "variantId": "jlpt-n1",
+  "language": "ja",
+  "packageNumber": 4,
+  "title": "JLPT N1 — Paket 4 (Bank Ekspansi)",
+  "subtitle": "Bank Soal Tambahan Resmi N1 (Moji-Goi · Bunpō · ★ · Dokkai · Chōkai)",
+  "difficultyLabel": "JLPT N1 (Mahir · Lulus ≥ 100/180)",
+  "totalQuestions": 28,
+  "totalDurationSec": 4800,
+  "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
+  "passingBenchmarkLabel": "Lulus ≥ 100/180 (Cutoff 19/60 tiap seksi)",
+  "sections": [
+    {
+      "id": "gengo-dokkai",
+      "order": 1,
+      "title": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+      "nativeTitle": "言語知識・読解",
+      "timeLimitSec": 3600,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Jawab seluruh butir Moji-Goi, Bunpou, Susun Kalimat ★, dan Dokkai sesuai format kertas ujian JLPT resmi.",
+      "subTypes": [
+        {
+          "id": "moji-kanji-read",
+          "label": "Cara Baca Kanji (漢字読み)",
+          "count": 8
+        },
+        {
+          "id": "moji-kanji-write",
+          "label": "Penulisan Kanji (表記)",
+          "count": 3
+        },
+        {
+          "id": "moji-context",
+          "label": "Kosakata Kontekstual (文脈規定)",
+          "count": 3
+        },
+        {
+          "id": "moji-synonym",
+          "label": "Sinonim & Makna (言い換え類義)",
+          "count": 2
+        },
+        {
+          "id": "bunpou-sentence",
+          "label": "Tata Bahasa Kalimat (文の文法)",
+          "count": 8
+        },
+        {
+          "id": "bunpou-star",
+          "label": "Susun Kalimat ★ (文の組み立て)",
+          "count": 2
+        },
+        {
+          "id": "dokkai-short",
+          "label": "Membaca Pendek (短文読解)",
+          "count": 1
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "jlpt-n1-04-read-1",
+          "kind": "passage",
+          "title": "短文読解：専門知と市民の対話",
+          "paragraphs": [
+            "科学技術の高度な専門化が進む現代において、専門家が導き出した最適解が必ずしも社会の合意を得られるとは限らない。重要なのは、専門知を一方的に提示することではなく、不確実性も含めて丁寧に共有し、市民とともに意思決定の過程を築く姿勢である。"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jlpt-n1-04-q1",
+          "number": 1,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "両国の外交関係は依然として<u>緊迫</u>した状況にある。",
+          "choices": [
+            "かんぱく",
+            "けいはく",
+            "きんぱく",
+            "きんはく"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「緊迫」 (tegang/genting) dibaca 「きんぱく」."
+        },
+        {
+          "id": "jlpt-n1-04-q2",
+          "number": 2,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "伝統工芸の技術を次世代へ<u>継承</u>する取り組みが進んでいる。",
+          "choices": [
+            "けいしょう",
+            "けいぞう",
+            "きょうしょう",
+            "けいじょう"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「継承」 (mewariskan/melestarikan) dibaca 「けいしょう」."
+        },
+        {
+          "id": "jlpt-n1-04-q3",
+          "number": 3,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "データに<u>齟齬</u>がないか、公開前に精査しなければならない。",
+          "choices": [
+            "そご",
+            "ざご",
+            "しょご",
+            "そぐ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「齟齬」 (ketidaksesuaian/inkonsistensi) dibaca 「そご」."
+        },
+        {
+          "id": "jlpt-n1-04-q4",
+          "number": 4,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼の議論は論理が<u>緻密</u>で、反論の余地がない。",
+          "choices": [
+            "じみつ",
+            "しみつ",
+            "ていみつ",
+            "ちみつ"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「緻密」 (cermat/detail/teliti) dibaca 「ちみつ」."
+        },
+        {
+          "id": "jlpt-n1-04-q5",
+          "number": 5,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "新規事業の立ち上げには多大な困難が<u>伴う</u>。",
+          "choices": [
+            "まかなう",
+            "ともなう",
+            "つちかう",
+            "になう"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「伴う」 (disertai/mengiringi) dibaca 「ともなう」."
+        },
+        {
+          "id": "jlpt-n1-04-q6",
+          "number": 6,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "審議会は法案の修正案を全会一致で<u>可決</u>した。",
+          "choices": [
+            "こけつ",
+            "かっけつ",
+            "かけつ",
+            "がけつ"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「可決」 (mengesahkan/menyetujui RUU) dibaca 「かけつ」."
+        },
+        {
+          "id": "jlpt-n1-04-q7",
+          "number": 7,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "老朽化した橋梁の<u>修繕</u>工事が急務となっている。",
+          "choices": [
+            "しゅうせん",
+            "しゅぜん",
+            "しゅうぜん",
+            "そうぜん"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「修繕」 (perbaikan/renovasi struktur) dibaca 「しゅうぜん」."
+        },
+        {
+          "id": "jlpt-n1-04-q8",
+          "number": 8,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼の説明は核心を<u>突いて</u>おり、聴衆を納得させた。",
+          "choices": [
+            "ひいて",
+            "おして",
+            "さいて",
+            "ついて"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Idiom 「核心を突く」 (tepat mengenai inti persoalan) dibaca 「つく」 → 「ついて」."
+        },
+        {
+          "id": "jlpt-n1-04-q9",
+          "number": 9,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "委員会は関係者の責任を厳しく<u>ついきゅう</u>した。",
+          "choices": [
+            "追及",
+            "追求",
+            "探究",
+            "研究"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「追及」 berarti menuntut/mengusut pertanggungjawaban, sedangkan 「追求」 berarti mengejar cita-cita/kebenaran."
+        },
+        {
+          "id": "jlpt-n1-04-q10",
+          "number": 10,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "長年の対立を乗り越え、歴史的な和解が<u>じつげん</u>した。",
+          "choices": [
+            "実施",
+            "実演",
+            "実現",
+            "実践"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「じつげん」 (terwujud) ditulis 「実現」."
+        },
+        {
+          "id": "jlpt-n1-04-q11",
+          "number": 11,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "根拠のない噂に<u>まどわされて</u>はならない。",
+          "choices": [
+            "悩まされて",
+            "惑わされて",
+            "驚かされて",
+            "脅かされて"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「まどわされる」 (terkecoh/terhasut) ditulis 「惑わされる」."
+        },
+        {
+          "id": "jlpt-n1-04-q12",
+          "number": 12,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この法案の是非をめぐり、与野党の意見は真っ向から（　　　）している。",
+          "choices": [
+            "均衡",
+            "対立",
+            "調和",
+            "妥結"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kolokasi 「真っ向から対立する」 berarti bertentangan secara langsung/frontal."
+        },
+        {
+          "id": "jlpt-n1-04-q13",
+          "number": 13,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "証拠が不十分なまま結論を下すのは（　　　）と言うほかない。",
+          "choices": [
+            "周到",
+            "的確",
+            "妥当",
+            "早計"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「早計」 berarti tergesa-gesa / terlalu dini mengambil kesimpulan."
+        },
+        {
+          "id": "jlpt-n1-04-q14",
+          "number": 14,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "歴史的建造物の保存と都市開発の（　　　）を図ることが求められている。",
+          "choices": [
+            "対立",
+            "両立",
+            "孤立",
+            "独立"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「両立を図る」 berarti mengupayakan keseimbangan agar kedua hal berjalan beriringan."
+        },
+        {
+          "id": "jlpt-n1-04-q15",
+          "number": 15,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼女の功績は<u>枚挙にいとまがない</u>。",
+          "choices": [
+            "数え切れないほど多い",
+            "ほとんど知られていない",
+            "過大に評価されている",
+            "わずかに認められる"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Idiom N1 「枚挙にいとまがない」 berarti terlalu banyak untuk disebutkan satu per satu."
+        },
+        {
+          "id": "jlpt-n1-04-q16",
+          "number": 16,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "計画の欠陥が<u>露呈</u>した。",
+          "choices": [
+            "巧みに隠された",
+            "完全に修復された",
+            "明らかになって表に出た",
+            "未然に防がれた"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「露呈する」 berarti terungkap/terbongkar ke permukaan."
+        },
+        {
+          "id": "jlpt-n1-04-q17",
+          "number": 17,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "いかなる困難が待ち受けていよう（　　　）、初志を貫く覚悟だ。",
+          "choices": [
+            "ばかりに",
+            "とて",
+            "ものの",
+            "とも"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pola N1 「Vようとも」 (\"bagaimanapun kesulitan yang menanti, tetap...\")."
+        },
+        {
+          "id": "jlpt-n1-04-q18",
+          "number": 18,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "その知らせを聞く（　　　）、彼は席を立って会場へ向かった。",
+          "choices": [
+            "がてら",
+            "や否や",
+            "かたがた",
+            "そばから"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「V辞書形 + や否や」 berarti \"begitu mendengar..., seketika itu juga...\"."
+        },
+        {
+          "id": "jlpt-n1-04-q19",
+          "number": 19,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "多忙を極める（　　　）、彼は毎週末ボランティア活動を欠かさない。",
+          "choices": [
+            "ゆえに",
+            "傍ら",
+            "あまり",
+            "あげく"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「〜傍ら」 berarti \"di sela-sela / sambil menjalankan aktivitas utama\"."
+        },
+        {
+          "id": "jlpt-n1-04-q20",
+          "number": 20,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "現場の状況を無視した計画など、成功する（　　　）。",
+          "choices": [
+            "わけにはいかない",
+            "にたえない",
+            "べくもない",
+            "はずがない"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「V辞書形 + べくもない」 (N1) berarti \"mustahil / tidak mungkin bisa diharapkan\"."
+        },
+        {
+          "id": "jlpt-n1-04-q21",
+          "number": 21,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼の誠実な人柄を（　　　）、今回の誤解もすぐに解けるだろう。",
+          "choices": [
+            "思えばこそ",
+            "よそに",
+            "皮切りに",
+            "もってすれば"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「〜をもってすれば」 berarti \"dengan berbekal/mengandalkan (kepribadiannya yang tulus)...\"."
+        },
+        {
+          "id": "jlpt-n1-04-q22",
+          "number": 22,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この歴史的資料は、当時の庶民の暮らしを知るうえで貴重な手がかり（　　　）ならない。",
+          "choices": [
+            "にほかならない",
+            "におよばない",
+            "にとどまらない",
+            "にたえない"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「〜にほかならない」 (N1) berarti \"tidak lain adalah...\" (penegasan mutlak)."
+        },
+        {
+          "id": "jlpt-n1-04-q23",
+          "number": 23,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "地域経済の活性化は、観光業の振興（　　　）語れない。",
+          "choices": [
+            "をよそに",
+            "なくしては",
+            "ともなると",
+            "をおいて"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「〜なくしては〜ない」 berarti \"tanpa (pengembangan pariwisata), mustahil membicarakan revitalisasi ekonomi daerah\"."
+        },
+        {
+          "id": "jlpt-n1-04-q24",
+          "number": 24,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼は長年の研究の成果をまとめた論文を発表する（　　　）、国際会議の基調講演に招かれた。",
+          "choices": [
+            "とあって",
+            "かたわら",
+            "べく",
+            "や否や"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「〜や否や」 berarti \"begitu mempublikasikan makalahnya, segera diundang menjadi pembicara utama\"."
+        },
+        {
+          "id": "jlpt-n1-04-q25",
+          "number": 25,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "どれほど技術が進歩　＿＿　＿＿　★　＿＿　代替できない領域がある。",
+          "starTemplate": {
+            "before": "どれほど技術が進歩",
+            "after": "代替できない領域がある。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "しようとも",
+            "創造性だけは",
+            "完全には",
+            "人間の"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Urutan tepat: しようとも → 人間の → ★創造性だけは → 完全には (Sebesar apa pun teknologi maju, ada ranah kreativitas manusia yang tidak sepenuhnya tergantikan)."
+        },
+        {
+          "id": "jlpt-n1-04-q26",
+          "number": 26,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "国際社会の協調　＿＿　★　＿＿　＿＿　地球規模の課題は解決できない。",
+          "starTemplate": {
+            "before": "国際社会の協調",
+            "after": "地球規模の課題は解決できない。",
+            "starSlotIndex": 1
+          },
+          "choices": [
+            "一国の",
+            "このような",
+            "なくして",
+            "努力だけでは"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Urutan tepat: なくして → ★一国の → 努力だけでは → このような (Tanpa kerja sama komunitas internasional, masalah berskala global semacam ini tak dapat diselesaikan oleh upaya satu negara saja)."
+        },
+        {
+          "id": "jlpt-n1-04-q27",
+          "number": 27,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04-read-1",
+          "prompt": "筆者が最も重要だと述べていることは何か。",
+          "choices": [
+            "科学技術の専門化そのものを制限すること",
+            "不確実な情報は市民に公開しないこと",
+            "不確実性も含めて情報を共有し、市民とともに合意形成を行うこと",
+            "専門家が最も効率的な結論を単独で決定すること"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penulis menegaskan hal terpenting adalah berbagi informasi termasuk ketidakpastiannya dan membangun proses pengambilan keputusan bersama warga."
+        }
+      ]
+    },
+    {
+      "id": "choukai",
+      "order": 2,
+      "title": "Menyimak (Choukai)",
+      "nativeTitle": "聴解",
+      "timeLimitSec": 1200,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Dengarkan rekaman dialog bahasa Jepang dengan saksama lalu pilih jawaban paling tepat.",
+      "subTypes": [
+        {
+          "id": "choukai-gaiyou",
+          "label": "Pemahaman Garis Besar (概要理解)",
+          "count": 1
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "jlpt-n1-04-aud-1",
+          "kind": "audio",
+          "title": "Chōkai N1 · Komentar Ekonomi Regional",
+          "audioLocale": "ja-JP",
+          "audioRate": 1.06,
+          "audioAccentLabel": "Jepang Standar (Tokyo · ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT-N1 (1.06×)",
+          "audioLines": [
+            {
+              "speaker": "専門家",
+              "role": "narrator",
+              "text": "地方創生というと、とかく外部から大企業を誘致することばかりが注目されがちですが、真に持続可能な活性化には、地域に根ざした中小企業が独自の資源を活かして付加価値を高める仕組みづくりが不可欠です。",
+              "pauseAfterMs": 420
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jlpt-n1-04-q28",
+          "number": 28,
+          "sectionId": "choukai",
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04-aud-1",
+          "prompt": "専門家が地方活性化に不可欠だと述べていることは何か。",
+          "choices": [
+            "外部から大企業を誘致することだけに集中する政策",
+            "地域の伝統産業をすべてデジタル企業に転換すること",
+            "補助金を増やして一時的な観光客を呼び込むこと",
+            "地元の中小企業が地域資源を活かして価値を高める仕組み"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pakar menekankan perlunya ekosistem agar UKM lokal memanfaatkan sumber daya daerah guna meningkatkan nilai tambah secara berkelanjutan."
+        }
+      ]
+    }
+  ]
+}

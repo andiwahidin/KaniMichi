@@ -1,0 +1,244 @@
+{
+  "id": "ielts-04",
+  "variantId": "ielts",
+  "language": "en",
+  "packageNumber": 4,
+  "title": "IELTS Academic — Paket 4 (Bank Ekspansi)",
+  "subtitle": "Bank Soal Tambahan IELTS Academic (Listening · TFNG · Reading Comprehension)",
+  "difficultyLabel": "IELTS Academic (Target Band ≥ 6.5)",
+  "totalQuestions": 6,
+  "totalDurationSec": 1800,
+  "officialScaleLabel": "Band 0.0–9.0",
+  "passingBenchmarkLabel": "Target Band ≥ 6.5",
+  "sections": [
+    {
+      "id": "ielts-listening",
+      "order": 1,
+      "title": "Listening (Academic & Everyday)",
+      "timeLimitSec": 600,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Listen carefully once and choose the correct answer.",
+      "subTypes": [
+        {
+          "id": "ielts-listen-p1",
+          "label": "Part 1: Transaksi Sehari-hari",
+          "count": 1
+        },
+        {
+          "id": "ielts-listen-p3",
+          "label": "Part 3: Diskusi Akademik",
+          "count": 1
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "ielts-04-aud-1",
+          "kind": "audio",
+          "title": "IELTS Listening Part 1 · Community Sports Pass",
+          "audioLocale": "en-GB",
+          "audioRate": 0.96,
+          "audioAccentLabel": "UK Academic (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Receptionist",
+              "role": "female",
+              "text": "Good morning, Riverside Leisure Centre. How can I help you?",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Caller",
+              "role": "male",
+              "text": "Hi, I’d like to sign up for the off-peak swimming pass. Is it still thirty-two pounds a month?",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Receptionist",
+              "role": "female",
+              "text": "It went up slightly in April to thirty-five pounds, though students get a five-pound discount. Off-peak covers weekdays between nine a.m. and four p.m.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Caller",
+              "role": "male",
+              "text": "Great, I’m a postgraduate student, so I’ll bring my student card this afternoon.",
+              "pauseAfterMs": 400
+            }
+          ]
+        },
+        {
+          "id": "ielts-04-aud-2",
+          "kind": "audio",
+          "title": "IELTS Listening Part 3 · Urban Noise Dissertation",
+          "audioLocale": "en-GB",
+          "audioRate": 0.96,
+          "audioAccentLabel": "UK Academic (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Tutor",
+              "role": "female",
+              "text": "Have you finalized the methodology for your urban noise survey, Daniel?",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Daniel",
+              "role": "male",
+              "text": "I originally planned to interview fifty commuters at bus stops, but after our last tutorial I realized decibel sensors at six intersections would give more objective baseline data.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Tutor",
+              "role": "female",
+              "text": "Sensible pivot. Just make sure you log weather conditions too, since rain noticeably raises road-surface noise.",
+              "pauseAfterMs": 400
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "ielts-04-q1",
+          "number": 1,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Part 1: Transaksi Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-04-aud-1",
+          "prompt": "How much will the caller pay per month for the off-peak swimming pass?",
+          "choices": [
+            "£30",
+            "£32",
+            "£35",
+            "£40"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Tarif baru £35 per bulan dikurangi diskon mahasiswa £5 = £30."
+        },
+        {
+          "id": "ielts-04-q2",
+          "number": 2,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04-aud-2",
+          "prompt": "What change did Daniel make to his dissertation methodology?",
+          "choices": [
+            "He relocated his study from city intersections to rural highways.",
+            "He switched from commuter interviews to installing decibel sensors.",
+            "He increased his commuter interview sample from fifty to one hundred.",
+            "He decided to conduct the survey exclusively during rainy weekends."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Daniel beralih dari wawancara penumpang ke pemasangan sensor desibel di enam persimpangan."
+        }
+      ]
+    },
+    {
+      "id": "ielts-reading",
+      "order": 2,
+      "title": "Academic Reading (TFNG & Detail)",
+      "timeLimitSec": 1200,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Evaluate statements as TRUE, FALSE, or NOT GIVEN and answer detail questions.",
+      "subTypes": [
+        {
+          "id": "ielts-reading-tfng",
+          "label": "True / False / Not Given",
+          "count": 3
+        },
+        {
+          "id": "ielts-reading-detail",
+          "label": "Pemahaman Detail (MCQ)",
+          "count": 1
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "ielts-04-read-1",
+          "kind": "passage",
+          "title": "Vertical Farming and Urban Food Resilience",
+          "paragraphs": [
+            "Vertical farming—the practice of cultivating crops in vertically stacked layers inside climate-controlled buildings—has gained momentum in densely populated cities seeking to shorten food supply chains. By utilizing hydroponic or aeroponic nutrient delivery systems, vertical farms can reduce water consumption by up to ninety-five percent compared with conventional open-field agriculture and eliminate agricultural pesticide runoff entirely.",
+            "Despite these resource efficiencies, commercial viability remains constrained by electricity demand. Artificial LED lighting and continuous HVAC regulation account for more than half of operating costs in most indoor facilities. Consequently, vertical farms currently excel at producing fast-growing, high-margin leafy greens and culinary herbs rather than calorie-dense staple crops such as wheat, rice, or maize.",
+            "Proponents argue that integrating indoor farms with surplus renewable power—such as off-peak wind energy or waste heat from nearby data centers—could gradually lower energy expenses. Nevertheless, agricultural economists caution that vertical farming should be viewed as a complement to, rather than a wholesale replacement for, soil-based farming."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "ielts-04-q3",
+          "number": 3,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-04-read-1",
+          "prompt": "Vertical farms use significantly less water than traditional open-field agriculture.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 0,
+          "explanationId": "TRUE — Paragraf 1 menegaskan vertical farms dapat mengurangi konsumsi air hingga 95%."
+        },
+        {
+          "id": "ielts-04-q4",
+          "number": 4,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-04-read-1",
+          "prompt": "Wheat and rice are currently the most profitable crops grown in commercial vertical farms.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "explanationId": "FALSE — Paragraf 2 menyatakan vertical farms unggul pada sayuran daun dan herba, bukan gandum/beras."
+        },
+        {
+          "id": "ielts-04-q5",
+          "number": 5,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-04-read-1",
+          "prompt": "Consumers generally report that hydroponic herbs taste fresher than field-grown herbs.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 2,
+          "explanationId": "NOT GIVEN — Teks tidak membahas perbandingan rasa menurut konsumen."
+        },
+        {
+          "id": "ielts-04-q6",
+          "number": 6,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Pemahaman Detail (MCQ)",
+          "format": "mcq",
+          "stimulusId": "ielts-04-read-1",
+          "prompt": "What is identified as the primary financial obstacle for commercial vertical farms?",
+          "choices": [
+            "High electricity costs for lighting and climate control",
+            "Difficulty recruiting agricultural economists",
+            "Shortages of hydroponic water pipelines in cities",
+            "Strict government bans on indoor pesticide usage"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Listrik untuk LED dan HVAC menyumbang lebih dari separuh biaya operasional."
+        }
+      ]
+    }
+  ]
+}

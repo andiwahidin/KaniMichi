@@ -1,0 +1,1477 @@
+{
+  "id": "jlpt-n5-05",
+  "variantId": "jlpt-n5",
+  "language": "ja",
+  "packageNumber": 5,
+  "title": "JLPT N5 — Paket 5 (Bank Ekspansi)",
+  "subtitle": "Bank Soal Tambahan Resmi N5 (Kanji · Kosakata · Bunpō · ★ · Dokkai · Chōkai)",
+  "difficultyLabel": "JLPT N5 (Dasar · Lulus ≥ 80/180)",
+  "totalQuestions": 67,
+  "totalDurationSec": 4800,
+  "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
+  "passingBenchmarkLabel": "Lulus ≥ 80/180 (Cutoff 38/120 & 19/60)",
+  "sections": [
+    {
+      "id": "moji-goi",
+      "order": 1,
+      "title": "Pengetahuan Bahasa (Moji・Goi)",
+      "nativeTitle": "言語知識（文字・語彙）",
+      "timeLimitSec": 1200,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Pilih cara baca kanji, penulisan kanji, kosakata kontekstual, atau sinonim yang paling tepat.",
+      "subTypes": [
+        {
+          "id": "moji-kanji-read",
+          "label": "Cara Baca Kanji (漢字読み)",
+          "count": 16
+        },
+        {
+          "id": "moji-kanji-write",
+          "label": "Penulisan Kanji (表記)",
+          "count": 12
+        },
+        {
+          "id": "moji-context",
+          "label": "Kosakata Kontekstual (文脈規定)",
+          "count": 6
+        },
+        {
+          "id": "moji-synonym",
+          "label": "Sinonim & Makna (言い換え類義)",
+          "count": 4
+        }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "id": "jlpt-n5-05-q1",
+          "number": 1,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "毎朝六時に<u>起きます</u>。",
+          "choices": [
+            "きます",
+            "おきます",
+            "いきます",
+            "ねます"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「起きる」 berarti bangun tidur, dibaca 「おきます」."
+        },
+        {
+          "id": "jlpt-n5-05-q2",
+          "number": 2,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "駅の近くに新しい<u>銀行</u>ができました。",
+          "choices": [
+            "がっこう",
+            "びょういん",
+            "ゆうびん",
+            "ぎんこう"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「銀行」 berarti bank, dibaca 「ぎんこう」."
+        },
+        {
+          "id": "jlpt-n5-05-q3",
+          "number": 3,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この<u>料理</u>はとてもおいしいです。",
+          "choices": [
+            "りょうり",
+            "れんしゅう",
+            "りゅうがく",
+            "りょこう"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「料理」 berarti masakan, dibaca 「りょうり」."
+        },
+        {
+          "id": "jlpt-n5-05-q4",
+          "number": 4,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "夏休みに<u>海</u>へ行きたいです。",
+          "choices": [
+            "いけ",
+            "うみ",
+            "やま",
+            "かわ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「海」 berarti laut, dibaca 「うみ」."
+        },
+        {
+          "id": "jlpt-n5-05-q5",
+          "number": 5,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "教室の<u>電気</u>をつけてください。",
+          "choices": [
+            "でんわ",
+            "でんき",
+            "げんき",
+            "てんき"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「電気」 (listrik/lampu) dibaca 「でんき」, sedangkan 「天気」 (cuaca) dibaca 「てんき」."
+        },
+        {
+          "id": "jlpt-n5-05-q6",
+          "number": 6,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "きのう友達と<u>映画</u>を見ました。",
+          "choices": [
+            "おんがく",
+            "しゃしん",
+            "えいご",
+            "えいが"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「映画」 berarti film, dibaca 「えいが」."
+        },
+        {
+          "id": "jlpt-n5-05-q7",
+          "number": 7,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "田中さんの<u>家族</u>は五人です。",
+          "choices": [
+            "かぞく",
+            "がいこく",
+            "かぜ",
+            "かさ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「家族」 berarti keluarga, dibaca 「かぞく」."
+        },
+        {
+          "id": "jlpt-n5-05-q8",
+          "number": 8,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この道は夜とても<u>暗い</u>です。",
+          "choices": [
+            "せまい",
+            "くらい",
+            "あかるい",
+            "ひろい"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「暗い」 berarti gelap, dibaca 「くらい」."
+        },
+        {
+          "id": "jlpt-n5-05-q9",
+          "number": 9,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "図書館で日本語の<u>辞書</u>を借りました。",
+          "choices": [
+            "てがみ",
+            "しんぶん",
+            "じしょ",
+            "ざっし"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「辞書」 berarti kamus, dibaca 「じしょ」."
+        },
+        {
+          "id": "jlpt-n5-05-q10",
+          "number": 10,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "日曜日に公園を<u>散歩</u>しました。",
+          "choices": [
+            "しごと",
+            "かいもの",
+            "べんきょう",
+            "さんぽ"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「散歩」 berarti jalan-jalan santai, dibaca 「さんぽ」."
+        },
+        {
+          "id": "jlpt-n5-05-q11",
+          "number": 11,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "きのう<u>新しい</u>シャツを買いました。",
+          "choices": [
+            "ながい",
+            "あたらしい",
+            "ふるい",
+            "みじかい"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「新しい」 (baru) dibaca 「あたらしい」."
+        },
+        {
+          "id": "jlpt-n5-05-q12",
+          "number": 12,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "毎晩十一時に<u>寝ます</u>。",
+          "choices": [
+            "おきます",
+            "みます",
+            "ねます",
+            "たべます"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「寝る」 (tidur) dibaca 「ねます」."
+        },
+        {
+          "id": "jlpt-n5-05-q13",
+          "number": 13,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この<u>図書館</u>には本がたくさんあります。",
+          "choices": [
+            "びじゅつかん",
+            "たいいくかん",
+            "としょかん",
+            "えいがかん"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「図書館」 (perpustakaan) dibaca 「としょかん」."
+        },
+        {
+          "id": "jlpt-n5-05-q14",
+          "number": 14,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "父は<u>会社</u>で働いています。",
+          "choices": [
+            "こうじょう",
+            "しゃかい",
+            "ぎんこう",
+            "かいしゃ"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「会社」 (perusahaan) dibaca 「かいしゃ」."
+        },
+        {
+          "id": "jlpt-n5-05-q15",
+          "number": 15,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "あしたは<u>友達</u>と買い物に行きます。",
+          "choices": [
+            "きょうだい",
+            "ともだち",
+            "せんせい",
+            "かぞく"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「友達」 (teman) dibaca 「ともだち」."
+        },
+        {
+          "id": "jlpt-n5-05-q16",
+          "number": 16,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "<u>来年</u>の春、日本へ留学します。",
+          "choices": [
+            "きょねん",
+            "らいねん",
+            "まいねん",
+            "ことし"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「来年」 (tahun depan) dibaca 「らいねん」."
+        },
+        {
+          "id": "jlpt-n5-05-q17",
+          "number": 17,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "あしたは<u>にちようび</u>ですから、休みです。",
+          "choices": [
+            "火曜日",
+            "土曜日",
+            "日曜日",
+            "月曜日"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「にちようび」 (hari Minggu) ditulis 「日曜日」."
+        },
+        {
+          "id": "jlpt-n5-05-q18",
+          "number": 18,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "デパートで白い<u>くつ</u>を買いました。",
+          "choices": [
+            "鞄",
+            "服",
+            "傘",
+            "靴"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「くつ」 (sepatu) ditulis 「靴」."
+        },
+        {
+          "id": "jlpt-n5-05-q19",
+          "number": 19,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "このテストは少し<u>むずかしい</u>です。",
+          "choices": [
+            "易しい",
+            "難しい",
+            "新しい",
+            "楽しい"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「むずかしい」 (sulit) ditulis 「難しい」."
+        },
+        {
+          "id": "jlpt-n5-05-q20",
+          "number": 20,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "窓から<u>そと</u>を見てください。",
+          "choices": [
+            "外",
+            "上",
+            "中",
+            "下"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「そと」 (luar) ditulis 「外」."
+        },
+        {
+          "id": "jlpt-n5-05-q21",
+          "number": 21,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "弟は毎日<u>じてんしゃ</u>で学校へ行きます。",
+          "choices": [
+            "自動車",
+            "自転車",
+            "飛行機",
+            "電車"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「じてんしゃ」 (sepeda) ditulis 「自転車」."
+        },
+        {
+          "id": "jlpt-n5-05-q22",
+          "number": 22,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "すみません、<u>みず</u>を一杯ください。",
+          "choices": [
+            "茶",
+            "氷",
+            "酒",
+            "水"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「みず」 (air) ditulis 「水」."
+        },
+        {
+          "id": "jlpt-n5-05-q23",
+          "number": 23,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "テーブルの上に<u>はな</u>が飾ってあります。",
+          "choices": [
+            "花",
+            "木",
+            "森",
+            "草"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「はな」 (bunga) ditulis 「花」."
+        },
+        {
+          "id": "jlpt-n5-05-q24",
+          "number": 24,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "母は台所で<u>ばんごはん</u>を作っています。",
+          "choices": [
+            "お菓子",
+            "晩ご飯",
+            "昼ご飯",
+            "朝ご飯"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「ばんごはん」 (makan malam) ditulis 「晩ご飯」."
+        },
+        {
+          "id": "jlpt-n5-05-q25",
+          "number": 25,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "ここに<u>なまえ</u>を書いてください。",
+          "choices": [
+            "住所",
+            "名前",
+            "年齢",
+            "番号"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「なまえ」 (nama) ditulis 「名前」."
+        },
+        {
+          "id": "jlpt-n5-05-q26",
+          "number": 26,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "きょうは<u>てんき</u>がとてもいいですね。",
+          "choices": [
+            "電気",
+            "天気",
+            "元気",
+            "人気"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「てんき」 (cuaca) ditulis 「天気」."
+        },
+        {
+          "id": "jlpt-n5-05-q27",
+          "number": 27,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "駅の<u>まえ</u>で待っています。",
+          "choices": [
+            "後",
+            "右",
+            "左",
+            "前"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「まえ」 (depan) ditulis 「前」."
+        },
+        {
+          "id": "jlpt-n5-05-q28",
+          "number": 28,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "この<u>みせ</u>のパンはおいしいです。",
+          "choices": [
+            "道",
+            "店",
+            "家",
+            "駅"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「みせ」 (toko) ditulis 「店」."
+        },
+        {
+          "id": "jlpt-n5-05-q29",
+          "number": 29,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "雨が降っていますから、（　　　）を持って行きましょう。",
+          "choices": [
+            "かさ",
+            "めがね",
+            "ぼうし",
+            "かばん"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Saat hujan (雨が降っています), barang yang dibawa adalah payung (かさ)."
+        },
+        {
+          "id": "jlpt-n5-05-q30",
+          "number": 30,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "のどがかわきましたから、冷たいお茶を（　　　）たいです。",
+          "choices": [
+            "きき",
+            "よみ",
+            "のみ",
+            "たべ"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Untuk teh dingin (冷たいお茶) saat haus, kata kerja yang tepat adalah 「のみたい」 (ingin minum)."
+        },
+        {
+          "id": "jlpt-n5-05-q31",
+          "number": 31,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "テストの前に、もう一度ノートをよく（　　　）。",
+          "choices": [
+            "歩きます",
+            "泳ぎます",
+            "聞きます",
+            "見ます"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Melihat/memeriksa catatan sebelum ujian memakai 「見ます」."
+        },
+        {
+          "id": "jlpt-n5-05-q32",
+          "number": 32,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この荷物はとても（　　　）から、一人で持てません。",
+          "choices": [
+            "かるい",
+            "おもい",
+            "やすい",
+            "ひくい"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Karena tidak bisa diangkat sendiri (一人で持てません), barang tersebut berat (おもい)."
+        },
+        {
+          "id": "jlpt-n5-05-q33",
+          "number": 33,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "郵便局で切手を三枚（　　　）ました。",
+          "choices": [
+            "かり",
+            "おり",
+            "かい",
+            "かし"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Membeli perangko di kantor pos memakai 「かいました」 (買いました)."
+        },
+        {
+          "id": "jlpt-n5-05-q34",
+          "number": 34,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "部屋が暑いですから、エアコンを（　　　）ください。",
+          "choices": [
+            "つけて",
+            "けして",
+            "あけて",
+            "しめて"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Menyalakan AC memakai 「つけてください」."
+        },
+        {
+          "id": "jlpt-n5-05-q35",
+          "number": 35,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "きのうのパーティーはとても<u>にぎやか</u>でした。",
+          "choices": [
+            "静かで暗かった",
+            "小さくて狭かった",
+            "寒くてつらかった",
+            "人が多くて楽しかった"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「にぎやか」 berarti ramai dan meriah (人が多くて楽しかった)."
+        },
+        {
+          "id": "jlpt-n5-05-q36",
+          "number": 36,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "山田さんは<u>いつも</u>朝七時に会社へ来ます。",
+          "choices": [
+            "ぜんぜん",
+            "あまり",
+            "毎日同じように",
+            "ときどき"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「いつも」 berarti selalu / setiap hari dengan konsisten."
+        },
+        {
+          "id": "jlpt-n5-05-q37",
+          "number": 37,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "ここは<u>じょうぶ</u>な机ですね。",
+          "choices": [
+            "高くて買えない",
+            "強くて壊れにくい",
+            "軽くて小さい",
+            "古くて汚い"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「じょうぶ」 (丈夫) berarti kuat dan tahan lama (強くて壊れにくい)."
+        },
+        {
+          "id": "jlpt-n5-05-q38",
+          "number": 38,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "そろそろ<u>帰りましょう</u>。",
+          "choices": [
+            "家へ戻りましょう",
+            "休みましょう",
+            "働きましょう",
+            "出かけましょう"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「帰る」 (pulang) bermakna sama dengan 「家へ戻る」 (kembali ke rumah)."
+        }
+      ]
+    },
+    {
+      "id": "bunpou-dokkai",
+      "order": 2,
+      "title": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+      "nativeTitle": "言語知識（文法）・読解",
+      "timeLimitSec": 2400,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Lengkapi kalimat rumpang, susun pola bintang ★, dan jawab pertanyaan bacaan.",
+      "subTypes": [
+        {
+          "id": "bunpou-sentence",
+          "label": "Tata Bahasa Kalimat (文の文法)",
+          "count": 15
+        },
+        {
+          "id": "bunpou-star",
+          "label": "Susun Kalimat ★ (文の組み立て)",
+          "count": 7
+        },
+        {
+          "id": "dokkai-short",
+          "label": "Membaca Pendek (短文読解)",
+          "count": 3
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "jlpt-n5-05-read-1",
+          "kind": "passage",
+          "title": "メモ：会議の時間変更",
+          "paragraphs": [
+            "みなさんへ",
+            "あしたの日本語クラブの会議は、午後三時から四時までですが、教室が変更になりました。二階の201号室ではなく、三階の305号室で行います。ノートとペンを忘れないでください。",
+            "リーダー　佐藤"
+          ]
+        },
+        {
+          "id": "jlpt-n5-05-read-2",
+          "kind": "passage",
+          "title": "メール：週末の予定",
+          "paragraphs": [
+            "リナさん、こんにちは。ケンです。今週の土曜日は雨が降るそうですから、ハイキングはやめましょう。代わりに、駅の近くの新しい美術館へ行きませんか。午前十時に駅の東口で会いましょう。"
+          ]
+        },
+        {
+          "id": "jlpt-n5-05-read-3",
+          "kind": "passage",
+          "title": "お知らせ：図書館の休み",
+          "paragraphs": [
+            "市民図書館からのお知らせです。来週の月曜日は祝日なので開いていますが、火曜日は本の整理のためお休みします。水曜日からはいつものように午前九時から午後八時まで開きます。"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jlpt-n5-05-q39",
+          "number": 39,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "わたしはバス（　　　）大学へ行きます。",
+          "choices": [
+            "が",
+            "を",
+            "に",
+            "で"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Partikel 「で」 menandai sarana/alat transportasi (dengan bus)."
+        },
+        {
+          "id": "jlpt-n5-05-q40",
+          "number": 40,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "きのうは風邪をひいた（　　　）、学校を休みました。",
+          "choices": [
+            "ながら",
+            "でも",
+            "から",
+            "けど"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「から」 menyatakan sebab-akibat (karena masuk angin, saya libur sekolah)."
+        },
+        {
+          "id": "jlpt-n5-05-q41",
+          "number": 41,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "ここで写真を（　　　）もいいですか。",
+          "choices": [
+            "とって",
+            "とらない",
+            "とる",
+            "とった"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pola izin menggunakan bentuk-て + 「もいいですか」 → 「とってもいいですか」."
+        },
+        {
+          "id": "jlpt-n5-05-q42",
+          "number": 42,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "テーブルの上にりんごとみかん（　　　）あります。",
+          "choices": [
+            "を",
+            "が",
+            "で",
+            "へ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Keberadaan benda dengan 「あります」 menandai subjek dengan partikel 「が」."
+        },
+        {
+          "id": "jlpt-n5-05-q43",
+          "number": 43,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "姉はピアノを弾くこと（　　　）できます。",
+          "choices": [
+            "を",
+            "で",
+            "に",
+            "が"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pola kemampuan 「〜ことができる」 selalu menggunakan partikel 「が」."
+        },
+        {
+          "id": "jlpt-n5-05-q44",
+          "number": 44,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "日本へ来て（　　　）、毎日日本語を話しています。",
+          "choices": [
+            "から",
+            "より",
+            "ほど",
+            "まで"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「〜てから」 berarti \"sejak/setelah melakukan ~\"."
+        },
+        {
+          "id": "jlpt-n5-05-q45",
+          "number": 45,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "このかばんはあのかばん（　　　）大きいです。",
+          "choices": [
+            "ほど",
+            "より",
+            "から",
+            "まで"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Perbandingan \"A lebih ... daripada B\" memakai pola 「Aは Bより Kata Sifat」."
+        },
+        {
+          "id": "jlpt-n5-05-q46",
+          "number": 46,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "図書館では大きい声で（　　　）ください。",
+          "choices": [
+            "話して",
+            "話さないで",
+            "話す",
+            "話した"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Larangan sopan \"tolong jangan...\" memakai bentuk-ない + 「でください」."
+        },
+        {
+          "id": "jlpt-n5-05-q47",
+          "number": 47,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "日曜日は掃除を（　　　）、洗濯をしたりします。",
+          "choices": [
+            "する",
+            "した",
+            "して",
+            "したり"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pola menyebutkan beberapa contoh kegiatan memakai 「〜たり〜たりします」."
+        },
+        {
+          "id": "jlpt-n5-05-q48",
+          "number": 48,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "わたしはまだ北海道へ（　　　）ことがありません。",
+          "choices": [
+            "行って",
+            "行った",
+            "行かない",
+            "行く"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Menyatakan pengalaman menggunakan bentuk lampau (た) + 「ことがあります/ありません」."
+        },
+        {
+          "id": "jlpt-n5-05-q49",
+          "number": 49,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "今、部屋で音楽を（　　　）います。",
+          "choices": [
+            "聞いて",
+            "聞く",
+            "聞かない",
+            "聞いた"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Sedang melakukan sesuatu memakai bentuk-て + 「います」 → 「聞いています」."
+        },
+        {
+          "id": "jlpt-n5-05-q50",
+          "number": 50,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "東京は大阪（　　　）人が多いです。",
+          "choices": [
+            "まで",
+            "より",
+            "しか",
+            "から"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Perbandingan memakai 「Aは Bより ...」 (\"Tokyo lebih banyak penduduknya daripada Osaka\")."
+        },
+        {
+          "id": "jlpt-n5-05-q51",
+          "number": 51,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "きのうは雨が降りました（　　　）、あまり寒くなかったです。",
+          "choices": [
+            "と",
+            "ので",
+            "から",
+            "が"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Partikel penghubung kontras \"hujan turun, tetapi tidak terlalu dingin\" adalah 「が」."
+        },
+        {
+          "id": "jlpt-n5-05-q52",
+          "number": 52,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "わたしは毎朝コーヒーを飲んで（　　　）会社へ行きます。",
+          "choices": [
+            "から",
+            "まで",
+            "より",
+            "など"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Urutan aktivitas \"setelah minum kopi, pergi ke kantor\" memakai 「〜てから」."
+        },
+        {
+          "id": "jlpt-n5-05-q53",
+          "number": 53,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "すみません、ここでたばこを（　　　）はいけません。",
+          "choices": [
+            "吸って",
+            "吸わない",
+            "吸う",
+            "吸った"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Larangan tegas memakai pola 「〜てはいけません」."
+        },
+        {
+          "id": "jlpt-n5-05-q54",
+          "number": 54,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "わたしは　＿＿　＿＿　★　＿＿　買いました。",
+          "starTemplate": {
+            "before": "わたしは",
+            "after": "買いました。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "スーパーで",
+            "りんごを",
+            "きのう",
+            "五つ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Urutan tepat: きのう → スーパーで → ★りんごを → 五つ (Kemarin saya membeli lima apel di supermarket)."
+        },
+        {
+          "id": "jlpt-n5-05-q55",
+          "number": 55,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "あした友達と　＿＿　★　＿＿　＿＿　行きます。",
+          "starTemplate": {
+            "before": "あした友達と",
+            "after": "行きます。",
+            "starSlotIndex": 1
+          },
+          "choices": [
+            "新しい",
+            "新宿へ",
+            "映画を",
+            "見に"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Urutan tepat: 新宿へ → ★新しい → 映画を → 見に (Besok saya pergi ke Shinjuku bersama teman untuk menonton film baru)."
+        },
+        {
+          "id": "jlpt-n5-05-q56",
+          "number": 56,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "これは父が　＿＿　＿＿　★　＿＿　時計です。",
+          "starTemplate": {
+            "before": "これは父が",
+            "after": "時計です。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "わたしに",
+            "くれた",
+            "誕生日に",
+            "去年の"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Urutan tepat: 去年の → 誕生日に → ★わたしに → くれた (Ini jam yang diberikan ayah kepadaku pada ulang tahun tahun lalu)."
+        },
+        {
+          "id": "jlpt-n5-05-q57",
+          "number": 57,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "夏休みに　＿＿　★　＿＿　＿＿　思っています。",
+          "starTemplate": {
+            "before": "夏休みに",
+            "after": "思っています。",
+            "starSlotIndex": 1
+          },
+          "choices": [
+            "国へ",
+            "帰ろう",
+            "家族に会いに",
+            "と"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Urutan tepat: 家族に会いに → ★国へ → 帰ろう → と (Pada liburan musim panas saya berniat pulang ke negara asal untuk menemui keluarga)."
+        },
+        {
+          "id": "jlpt-n5-05-q58",
+          "number": 58,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "毎朝駅まで　＿＿　＿＿　★　＿＿　かかります。",
+          "starTemplate": {
+            "before": "毎朝駅まで",
+            "after": "かかります。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "家から",
+            "歩いて",
+            "十五分",
+            "ぐらい"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Urutan tepat: 家から → 歩いて → ★十五分 → ぐらい (Setiap pagi berjalan kaki dari rumah ke stasiun memakan waktu sekitar 15 menit)."
+        },
+        {
+          "id": "jlpt-n5-05-q59",
+          "number": 59,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "きのう　＿＿　＿＿　★　＿＿　見ました。",
+          "starTemplate": {
+            "before": "きのう",
+            "after": "見ました。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "サッカーの",
+            "試合を",
+            "おもしろい",
+            "テレビで"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Urutan tepat: テレビで → おもしろい → ★サッカーの → 試合を (Kemarin di TV saya menonton pertandingan sepak bola yang menarik)."
+        },
+        {
+          "id": "jlpt-n5-05-q60",
+          "number": 60,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "この漢字は　＿＿　★　＿＿　＿＿　分かりません。",
+          "starTemplate": {
+            "before": "この漢字は",
+            "after": "分かりません。",
+            "starSlotIndex": 1
+          },
+          "choices": [
+            "どうやって",
+            "か",
+            "の",
+            "読む"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Urutan tepat: どうやって → ★読む → の → か (Saya tidak tahu bagaimana cara membaca kanji ini)."
+        },
+        {
+          "id": "jlpt-n5-05-q61",
+          "number": 61,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n5-05-read-1",
+          "prompt": "あしたの会議はどこで行いますか。",
+          "choices": [
+            "図書館の会議室",
+            "一階の食堂",
+            "三階の305号室",
+            "二階の201号室"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Memo menyatakan ruang diubah bukan lagi 201 di lantai 2, melainkan ruang 305 di lantai 3 (三階の305号室)."
+        },
+        {
+          "id": "jlpt-n5-05-q62",
+          "number": 62,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n5-05-read-2",
+          "prompt": "二人は土曜日に何をする予定ですか。",
+          "choices": [
+            "美術館へ行く",
+            "山へハイキングに行く",
+            "家で映画を見る",
+            "レストランで働く"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Karena diperkirakan hujan, hiking dibatalkan dan sebagai gantinya Ken mengajak pergi ke museum seni baru dekat stasiun (美術館)."
+        },
+        {
+          "id": "jlpt-n5-05-q63",
+          "number": 63,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n5-05-read-3",
+          "prompt": "来週、図書館が休みの日はいつですか。",
+          "choices": [
+            "水曜日",
+            "月曜日",
+            "日曜日",
+            "火曜日"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Hari Senin tetap buka meski hari libur nasional, sedangkan hari Selasa (火曜日) tutup untuk penataan buku."
+        }
+      ]
+    },
+    {
+      "id": "choukai",
+      "order": 3,
+      "title": "Menyimak (Choukai)",
+      "nativeTitle": "聴解",
+      "timeLimitSec": 1200,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Dengarkan percakapan bahasa Jepang lalu pilih jawaban paling tepat.",
+      "subTypes": [
+        {
+          "id": "choukai-kadai",
+          "label": "Pemahaman Tugas (課題理解)",
+          "count": 1
+        },
+        {
+          "id": "choukai-point",
+          "label": "Pemahaman Poin Kunci (ポイント理解)",
+          "count": 1
+        },
+        {
+          "id": "choukai-quick",
+          "label": "Respons Cepat (即時応答)",
+          "count": 2
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "jlpt-n5-05-aud-1",
+          "kind": "audio",
+          "title": "Chōkai N5 · Meminjam Buku",
+          "audioLocale": "ja-JP",
+          "audioRate": 0.8,
+          "audioAccentLabel": "Jepang Standar (Tokyo · ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT-N5 (0.80×)",
+          "audioLines": [
+            {
+              "speaker": "女の人",
+              "role": "female",
+              "text": "すみません、この本を借りたいんですが。",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "男の人",
+              "role": "male",
+              "text": "はい、図書館のカードはお持ちですか。",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "女の人",
+              "role": "female",
+              "text": "あ、まだ作っていません。",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "男の人",
+              "role": "male",
+              "text": "では、まずこの紙にお名前と住所を書いてください。そのあとでカードを作ります。",
+              "pauseAfterMs": 420
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n5-05-aud-2",
+          "kind": "audio",
+          "title": "Chōkai N5 · Jadwal Kereta",
+          "audioLocale": "ja-JP",
+          "audioRate": 0.8,
+          "audioAccentLabel": "Jepang Standar (Tokyo · ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT-N5 (0.80×)",
+          "audioLines": [
+            {
+              "speaker": "男の人",
+              "role": "male",
+              "text": "次の京都行きの電車は何時ですか。",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "女の人",
+              "role": "female",
+              "text": "十時十分の急行がありますが、各駅停車なら十時五分に出ますよ。急行のほうが早いです。",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "男の人",
+              "role": "male",
+              "text": "じゃあ、早いほうに乗ります。",
+              "pauseAfterMs": 420
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n5-05-aud-3",
+          "kind": "audio",
+          "title": "Chōkai N5 · Respons Cepat #1",
+          "audioLocale": "ja-JP",
+          "audioRate": 0.8,
+          "audioAccentLabel": "Jepang Standar (Tokyo · ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT-N5 (0.80×)",
+          "audioLines": [
+            {
+              "speaker": "女の人",
+              "role": "female",
+              "text": "すみません、ちょっと手伝ってくれませんか。",
+              "pauseAfterMs": 420
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n5-05-aud-4",
+          "kind": "audio",
+          "title": "Chōkai N5 · Respons Cepat #2",
+          "audioLocale": "ja-JP",
+          "audioRate": 0.8,
+          "audioAccentLabel": "Jepang Standar (Tokyo · ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT-N5 (0.80×)",
+          "audioLines": [
+            {
+              "speaker": "男の人",
+              "role": "male",
+              "text": "お先に失礼します。",
+              "pauseAfterMs": 420
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jlpt-n5-05-q64",
+          "number": 64,
+          "sectionId": "choukai",
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n5-05-aud-1",
+          "prompt": "女の人はまず何をしますか。",
+          "choices": [
+            "お金を払う",
+            "図書館の外で待つ",
+            "紙に名前と住所を書く",
+            "すぐ本を持って帰る"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Petugas meminta wanita itu terlebih dahulu (まず) menulis nama dan alamat di formulir sebelum kartu dibuat."
+        },
+        {
+          "id": "jlpt-n5-05-q65",
+          "number": 65,
+          "sectionId": "choukai",
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n5-05-aud-2",
+          "prompt": "男の人は何時の電車に乗りますか。",
+          "choices": [
+            "十時五分",
+            "九時五十分",
+            "十時十分",
+            "十時十五分"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pria itu memilih kereta yang lebih cepat (早いほう), yaitu kereta ekspres pukul 10:10 (十時十分)."
+        },
+        {
+          "id": "jlpt-n5-05-q66",
+          "number": 66,
+          "sectionId": "choukai",
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n5-05-aud-3",
+          "prompt": "女の人の言葉に対する最もよい返事はどれですか。",
+          "choices": [
+            "こちらこそ、お願いします。",
+            "ええ、いいですよ。何をしましょうか。",
+            "いいえ、どういたしまして。",
+            "はい、手伝いました。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Saat dimintai tolong 「手伝ってくれませんか」, jawaban natural untuk menyanggupi adalah 「ええ、いいですよ。何をしましょうか。」."
+        },
+        {
+          "id": "jlpt-n5-05-q67",
+          "number": 67,
+          "sectionId": "choukai",
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n5-05-aud-4",
+          "prompt": "男の人の言葉に対する最もよい返事はどれですか。",
+          "choices": [
+            "はじめまして。",
+            "いらっしゃいませ。",
+            "いただきます。",
+            "お疲れさまでした。"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Ucapan pamit pulang kerja 「お先に失礼します」 dibalas dengan 「お疲れさまでした」."
+        }
+      ]
+    }
+  ]
+}

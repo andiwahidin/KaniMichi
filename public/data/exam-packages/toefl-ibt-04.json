@@ -1,0 +1,210 @@
+{
+  "id": "toefl-ibt-04",
+  "variantId": "toefl-ibt",
+  "language": "en",
+  "packageNumber": 4,
+  "title": "TOEFL iBT — Paket 4 (Bank Ekspansi)",
+  "subtitle": "Bank Soal Akademik Tambahan TOEFL iBT (Reading & Listening)",
+  "difficultyLabel": "TOEFL iBT Akademik (Target ≥ 90/120)",
+  "totalQuestions": 5,
+  "totalDurationSec": 1800,
+  "officialScaleLabel": "Skala 0–120",
+  "passingBenchmarkLabel": "Target ≥ 90 / 120",
+  "sections": [
+    {
+      "id": "ibt-reading",
+      "order": 1,
+      "title": "Reading Section",
+      "timeLimitSec": 900,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Read the academic passage and answer each comprehension question.",
+      "subTypes": [
+        {
+          "id": "ibt-reading-detail",
+          "label": "Factual Detail",
+          "count": 1
+        },
+        {
+          "id": "ibt-reading-vocab",
+          "label": "Vocabulary in Context",
+          "count": 1
+        },
+        {
+          "id": "ibt-reading-inference",
+          "label": "Inference",
+          "count": 1
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toefl-ibt-04-read-1",
+          "kind": "passage",
+          "title": "Acoustic Communication in Savanna Elephants",
+          "paragraphs": [
+            "Beyond the familiar trumpeting audible to human ears, African savanna elephants communicate over distances exceeding several kilometers using infrasound—low-frequency vocalizations below twenty hertz. Because long-wavelength sound waves scatter far less around vegetation and uneven terrain than high-frequency calls, infrasonic rumbles allow dispersed family herds to coordinate movements toward seasonal waterholes.",
+            "Remarkably, elephants perceive these distant signals not only through their ears but also through their feet. Low-frequency rumbles generate seismic Rayleigh waves that travel along the ground surface. Specialized pressure-sensitive nerve endings called Pacinian corpuscles are densely packed in the fatty pads of elephant feet, transmitting ground vibrations up through the limb bones to the inner ear via bone conduction.",
+            "Field playback experiments using buried seismic transducers demonstrated that herds frequently freeze, lean forward onto their front feet, and align their bodies perpendicular to an incoming vibration—behaviors that help them triangulate the direction of an approaching thunderstorm or a warning call from another group."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-ibt-04-q1",
+          "number": 1,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Factual Detail",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04-read-1",
+          "prompt": "Why are infrasonic calls especially effective across savanna landscapes?",
+          "choices": [
+            "They can only be detected during seasonal thunderstorms.",
+            "Their long wavelengths are less disrupted by plants and uneven ground.",
+            "They require less lung capacity than high-pitched trumpeting.",
+            "They travel faster through dry air than through solid soil."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Gelombang panjang infrasonik jauh lebih sedikit terhambur oleh vegetasi dan kontur tanah."
+        },
+        {
+          "id": "toefl-ibt-04-q2",
+          "number": 2,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-vocab",
+          "subTypeLabel": "Vocabulary in Context",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04-read-1",
+          "prompt": "The word \"triangulate\" in paragraph 3 is closest in meaning to ______.",
+          "choices": [
+            "imitate the frequency of",
+            "amplify the volume of",
+            "block out the source of",
+            "determine the exact direction of"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Konteks \"align their bodies ... to triangulate the direction\" bermakna menentukan arah secara presisi."
+        },
+        {
+          "id": "toefl-ibt-04-q3",
+          "number": 3,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-inference",
+          "subTypeLabel": "Inference",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04-read-1",
+          "prompt": "What does the experiment with buried seismic transducers confirm?",
+          "choices": [
+            "Bone conduction functions only in juvenile elephants.",
+            "Elephants ignore warning calls unless they are accompanied by thunder.",
+            "Elephants can detect and respond to ground-borne vibrations alone.",
+            "Rayleigh waves cannot pass through sandy savanna soil."
+          ],
+          "answerIndex": 2,
+          "explanationId": "Eksperimen dengan transduser seismik membuktikan gajah bereaksi langsung terhadap getaran tanah."
+        }
+      ]
+    },
+    {
+      "id": "ibt-listening",
+      "order": 2,
+      "title": "Listening Section",
+      "timeLimitSec": 900,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Listen to the academic lecture and campus conversation, then choose the best answer.",
+      "subTypes": [
+        {
+          "id": "ibt-listen-lecture",
+          "label": "Academic Lecture",
+          "count": 1
+        },
+        {
+          "id": "ibt-listen-convo",
+          "label": "Campus Conversation",
+          "count": 1
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toefl-ibt-04-aud-1",
+          "kind": "audio",
+          "title": "TOEFL iBT Lecture · Mycorrhizal Fungal Networks",
+          "audioLocale": "en-US",
+          "audioRate": 0.98,
+          "audioAccentLabel": "North American Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT (0.98×)",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "When we walk through a temperate forest, we tend to view individual trees as isolated competitors for sunlight and water. Yet beneath the forest floor lies an intricate web of mycorrhizal fungi that colonize tree roots. In a mutualistic exchange, trees supply the fungi with carbon-rich sugars produced via photosynthesis, while the fine fungal threads—called hyphae—extend far beyond the root zone to absorb phosphorus and nitrogen that trees cannot reach alone.",
+              "pauseAfterMs": 420
+            }
+          ]
+        },
+        {
+          "id": "toefl-ibt-04-aud-2",
+          "kind": "audio",
+          "title": "TOEFL iBT Conversation · Undergraduate Research Grant",
+          "audioLocale": "en-US",
+          "audioRate": 0.98,
+          "audioAccentLabel": "North American Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT (0.98×)",
+          "audioLines": [
+            {
+              "speaker": "Student",
+              "role": "female",
+              "text": "Hi Dr. Patel, I’m applying for the summer fieldwork stipend, and the form asks for an itemized equipment budget. Should I include software licenses?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "Advisor",
+              "role": "male",
+              "text": "Actually, the department already holds a campus-wide GIS license, so you don’t need to budget for that. Focus your line items on soil sampling kits and transit passes to the watershed site.",
+              "pauseAfterMs": 420
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-ibt-04-q4",
+          "number": 4,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04-aud-1",
+          "prompt": "What does the professor emphasize about the relationship between trees and mycorrhizal fungi?",
+          "choices": [
+            "Fungi drain carbon from tree roots without offering nutritional support.",
+            "Both organisms benefit by exchanging sugars for hard-to-reach soil minerals.",
+            "Mycorrhizal networks occur only in desert ecosystems lacking phosphorus.",
+            "Trees rely on fungal hyphae primarily to absorb direct sunlight."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Hubungan mutualisme: pohon memberi gula karbon, sedangkan hifa jamur menyerap fosfor dan nitrogen."
+        },
+        {
+          "id": "toefl-ibt-04-q5",
+          "number": 5,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04-aud-2",
+          "prompt": "Why does the advisor tell the student not to include software licenses in her budget?",
+          "choices": [
+            "Software expenses are not permitted under university grant rules.",
+            "The student will not need GIS software for her watershed project.",
+            "The department already provides access to the required software.",
+            "The grant deadline has already passed for digital equipment."
+          ],
+          "answerIndex": 2,
+          "explanationId": "Departemen sudah memiliki lisensi GIS tingkat kampus sehingga tidak perlu dimasukkan ke anggaran."
+        }
+      ]
+    }
+  ]
+}

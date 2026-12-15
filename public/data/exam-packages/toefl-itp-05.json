@@ -1,0 +1,1730 @@
+{
+  "id": "toefl-itp-05",
+  "variantId": "toefl-itp",
+  "language": "en",
+  "packageNumber": 5,
+  "title": "TOEFL ITP — Paket 5 (Bank Ekspansi)",
+  "subtitle": "Bank Soal Tambahan Resmi TOEFL ITP (Listening · Structure & Written Expression · Reading)",
+  "difficultyLabel": "TOEFL ITP Akademik (Target ≥ 550)",
+  "totalQuestions": 52,
+  "totalDurationSec": 3600,
+  "officialScaleLabel": "Skala 310–677",
+  "passingBenchmarkLabel": "Target ≥ 550 (S2 / Beasiswa)",
+  "sections": [
+    {
+      "id": "listening",
+      "order": 1,
+      "title": "Section 1: Listening Comprehension",
+      "timeLimitSec": 900,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Listen to the short campus dialogues and select the best answer.",
+      "subTypes": [
+        {
+          "id": "listening-part-a",
+          "label": "Part A: Dialog Singkat",
+          "count": 4
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toefl-itp-05-aud-1",
+          "kind": "audio",
+          "title": "Part A · Library Reserve Desk",
+          "audioLocale": "en-US",
+          "audioRate": 0.96,
+          "audioAccentLabel": "US Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL ITP (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Did you manage to check out the econometrics textbook before the midterm?",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "All the circulating copies were gone, so I had to read the reserve copy in the basement for three hours.",
+              "pauseAfterMs": 400
+            }
+          ]
+        },
+        {
+          "id": "toefl-itp-05-aud-2",
+          "kind": "audio",
+          "title": "Part A · Lab Equipment Repair",
+          "audioLocale": "en-US",
+          "audioRate": 0.96,
+          "audioAccentLabel": "US Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL ITP (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "Are we still running the chromatography samples this afternoon?",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Not a chance. The technician won’t finish replacing the pressure valve until tomorrow morning.",
+              "pauseAfterMs": 400
+            }
+          ]
+        },
+        {
+          "id": "toefl-itp-05-aud-3",
+          "kind": "audio",
+          "title": "Part A · Campus Shuttle Schedule",
+          "audioLocale": "en-US",
+          "audioRate": 0.96,
+          "audioAccentLabel": "US Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL ITP (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "If we hurry, we can still catch the four-fifteen shuttle to the medical campus.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "Didn’t you see the email? They pushed the afternoon route back by twenty minutes during road construction.",
+              "pauseAfterMs": 400
+            }
+          ]
+        },
+        {
+          "id": "toefl-itp-05-aud-4",
+          "kind": "audio",
+          "title": "Part A · Seminar Presentation Feedback",
+          "audioLocale": "en-US",
+          "audioRate": 0.96,
+          "audioAccentLabel": "US Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL ITP (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "I was worried Professor Morales thought my literature review was too narrow.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "On the contrary, she told the whole class it was a model of focused analysis.",
+              "pauseAfterMs": 400
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-itp-05-q1",
+          "number": 1,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-a",
+          "subTypeLabel": "Part A: Dialog Singkat",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-aud-1",
+          "prompt": "What does the woman mean?",
+          "choices": [
+            "She bought a used copy of the textbook from the campus bookstore.",
+            "She failed to find any copy of the textbook anywhere on campus.",
+            "She lent her own textbook to another student for three hours.",
+            "She studied the textbook inside the library because she could not borrow it."
+          ],
+          "answerIndex": 3,
+          "explanationId": "Salinan pinjaman habis sehingga ia membaca salinan cadangan di perpustakaan."
+        },
+        {
+          "id": "toefl-itp-05-q2",
+          "number": 2,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-a",
+          "subTypeLabel": "Part A: Dialog Singkat",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-aud-2",
+          "prompt": "What does the man imply?",
+          "choices": [
+            "They will finish running the samples earlier than scheduled.",
+            "He plans to replace the pressure valve himself this afternoon.",
+            "They cannot run the samples until the equipment is fixed tomorrow.",
+            "The technician accidentally damaged the chromatography samples."
+          ],
+          "answerIndex": 2,
+          "explanationId": "Katup tekanan baru selesai diganti besok pagi sehingga pengujian ditunda."
+        },
+        {
+          "id": "toefl-itp-05-q3",
+          "number": 3,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-a",
+          "subTypeLabel": "Part A: Dialog Singkat",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-aud-3",
+          "prompt": "What does the woman mean?",
+          "choices": [
+            "The shuttle service to the medical campus has been canceled.",
+            "Road construction made the shuttle leave twenty minutes early.",
+            "The shuttle will depart at four thirty-five instead of four fifteen.",
+            "They have already missed the last shuttle of the afternoon."
+          ],
+          "answerIndex": 2,
+          "explanationId": "\"Pushed back by twenty minutes\" berarti keberangkatan diundur 20 menit menjadi 4:35."
+        },
+        {
+          "id": "toefl-itp-05-q4",
+          "number": 4,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-a",
+          "subTypeLabel": "Part A: Dialog Singkat",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-aud-4",
+          "prompt": "What does the man say about Professor Morales?",
+          "choices": [
+            "She praised the woman’s literature review as an excellent example.",
+            "She has not finished grading the seminar presentations yet.",
+            "She asked the woman to broaden her topic before Friday.",
+            "She disagreed with the conclusions of the woman’s review."
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"On the contrary\" membalik kekhawatiran; sang profesor memujinya sebagai contoh analisis terfokus."
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "order": 2,
+      "title": "Section 2: Structure & Written Expression",
+      "timeLimitSec": 1500,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Complete sentences (Part A) and identify the one underlined error (Part B).",
+      "subTypes": [
+        {
+          "id": "structure-completion",
+          "label": "Structure: Sentence Completion",
+          "count": 23
+        },
+        {
+          "id": "written-expression",
+          "label": "Written Expression: Error Identification",
+          "count": 18
+        }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "id": "toefl-itp-05-q5",
+          "number": 5,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Rarely ______ such rapid glacial retreat in the southern Andes before the twenty-first century.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "climatologists documented",
+            "did climatologists documented",
+            "climatologists have documented",
+            "have climatologists documented"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Negative adverbial inversion: \"Rarely\" di awal kalimat mewajibkan pola Aux + S + V (\"have climatologists documented\")."
+        },
+        {
+          "id": "toefl-itp-05-q6",
+          "number": 6,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "______ the oldest surviving suspension bridge in the valley, the iron span still carries commuter trains daily.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "Widely regarding as",
+            "Widely regarded as",
+            "Because widely regarded",
+            "It is widely regarded as"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Reduced passive participle phrase (\"Widely regarded as...\") menerangkan subjek klausa utama \"the iron span\"."
+        },
+        {
+          "id": "toefl-itp-05-q7",
+          "number": 7,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Not until the archives were digitized in 2019 ______ the missing correspondence between the two architects.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "historians did uncover",
+            "historians uncovered",
+            "did historians uncover",
+            "were historians uncover"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Klausa pembatas negatif \"Not until ...\" di awal kalimat memicu inversi pada klausa utama (\"did historians uncover\")."
+        },
+        {
+          "id": "toefl-itp-05-q8",
+          "number": 8,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "The botanist insisted that every specimen ______ cataloged before being transferred to the cold vault.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "was",
+            "be",
+            "being",
+            "is"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Mandative subjunctive setelah \"insist that\" wajib menggunakan bare infinitive (\"be cataloged\")."
+        },
+        {
+          "id": "toefl-itp-05-q9",
+          "number": 9,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "No matter ______ complex the acoustic geometry of a concert hall appears, resonance depends on surface absorption.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "that",
+            "which",
+            "what",
+            "how"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Sebelum kata sifat \"complex\", konektor konsesif yang tepat adalah \"No matter how + adjective\"."
+        },
+        {
+          "id": "toefl-itp-05-q10",
+          "number": 10,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Had the municipal council approved the drainage canal earlier, the coastal district ______ severe flooding last autumn.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "would have avoided",
+            "will avoid",
+            "had avoided",
+            "would avoid"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Inverted Third Conditional (\"Had + S + V3\") berpasangan dengan \"would have + V3\" (\"would have avoided\")."
+        },
+        {
+          "id": "toefl-itp-05-q11",
+          "number": 11,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Coral reefs, ______ cover less than one percent of the ocean floor, support nearly a quarter of all marine species.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "where",
+            "which",
+            "what",
+            "that"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Non-restrictive relative clause (diapit koma) untuk benda wajib memakai \"which\", tidak boleh \"that\"."
+        },
+        {
+          "id": "toefl-itp-05-q12",
+          "number": 12,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "The greater the altitude at which water is boiled, ______ the temperature required to reach its boiling point.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "is the lower",
+            "lower than",
+            "the lowest",
+            "the lower"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Double comparative: \"The + comparative ..., the + comparative ...\" → \"The greater ..., the lower ...\"."
+        },
+        {
+          "id": "toefl-itp-05-q13",
+          "number": 13,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Neither the chief engineer nor the safety inspectors ______ willing to authorize the launch during high crosswinds.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "is",
+            "was",
+            "were",
+            "has been"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pada korelatif \"Neither A nor B\", kata kerja mengikuti subjek terdekat \"safety inspectors\" (jamak) → \"were\"."
+        },
+        {
+          "id": "toefl-itp-05-q14",
+          "number": 14,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "______ enables migratory birds to navigate across featureless oceans remains a subject of active sensory research.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "Because",
+            "That",
+            "What",
+            "Which"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Noun clause sebagai subjek yang tidak memiliki antecedent memakai \"What\" (= the thing that)."
+        },
+        {
+          "id": "toefl-itp-05-q15",
+          "number": 15,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Built during the late fourteenth century, the astronomical clock in Prague operates ______ a series of interlocking gears.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "by means of",
+            "regardless of",
+            "as well as",
+            "in spite of"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Frasa preposisi \"by means of\" berarti \"melalui / dengan perantaraan (serangkaian roda gigi)\"."
+        },
+        {
+          "id": "toefl-itp-05-q16",
+          "number": 16,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Although titanium is almost as strong as steel, it is roughly forty-five percent ______.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "lightest",
+            "as light",
+            "more light",
+            "lighter"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Kata sifat satu suku kata \"light\" membentuk komparatif dengan akhiran \"-er\" (\"lighter\")."
+        },
+        {
+          "id": "toefl-itp-05-q17",
+          "number": 17,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "The documentary examined not only how urban wetlands filter stormwater ______ how they moderate summer heat.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "and also",
+            "as well",
+            "but also",
+            "or else"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Konjungsi korelatif baku adalah \"not only ... but also ...\"."
+        },
+        {
+          "id": "toefl-itp-05-q18",
+          "number": 18,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Only after reviewing three decades of seismic logs ______ a recurring fault-line pattern.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "did the geophysicists detect",
+            "were the geophysicists detect",
+            "the geophysicists detected",
+            "detected the geophysicists"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Frasa \"Only after ...\" di awal kalimat memicu inversi Auxiliary + Subject + Base Verb (\"did the geophysicists detect\")."
+        },
+        {
+          "id": "toefl-itp-05-q19",
+          "number": 19,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "By the time the orbital telescope completes its fifth year of service, it ______ over ten thousand spectral maps.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "transmitted",
+            "will have transmitted",
+            "is transmitting",
+            "has transmitted"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"By the time + Present Simple\" untuk target masa depan selalu berpasangan dengan Future Perfect (\"will have transmitted\")."
+        },
+        {
+          "id": "toefl-itp-05-q20",
+          "number": 20,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Seldom ______ a symphony orchestra perform an entire Mahler cycle within a single weekend.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "does",
+            "has been",
+            "is",
+            "will be"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Inversi negatif setelah \"Seldom\" untuk verb dasar \"perform\" + subjek tunggal \"a symphony orchestra\" memakai \"does\"."
+        },
+        {
+          "id": "toefl-itp-05-q21",
+          "number": 21,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "The geologist’s report confirmed that the basalt plateau ______ by successive fissure eruptions millions of years ago.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "forming",
+            "was forming",
+            "had been formed",
+            "has formed"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kalimat pasif lampau yang mendahului \"confirmed\" memerlukan Past Perfect Passive (\"had been formed\")."
+        },
+        {
+          "id": "toefl-itp-05-q22",
+          "number": 22,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "______ the delicate pigment on the frescoes fade under bright flashes, the gallery strictly prohibits flash photography.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "Despite",
+            "Because of",
+            "Unless",
+            "Lest"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Konjungsi formal \"Lest + S + bare infinitive (fade)\" bermakna \"agar jangan sampai...\" (pola klasik TOEFL ITP)."
+        },
+        {
+          "id": "toefl-itp-05-q23",
+          "number": 23,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "So dense ______ the fog along the northern strait that ferry crossings were suspended until noon.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "it was",
+            "had",
+            "was",
+            "were"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Inversi \"So + Adjective + V + S + that\": subjek tunggal \"the fog\" membutuhkan \"was\"."
+        },
+        {
+          "id": "toefl-itp-05-q24",
+          "number": 24,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "A consortium of coastal universities is funding a buoy network designed ______ ocean acidification in real time.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "to monitor",
+            "monitoring",
+            "for monitor",
+            "monitored"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Frasa \"designed + to-infinitive\" (\"designed to monitor\") menyatakan tujuan perancangan."
+        },
+        {
+          "id": "toefl-itp-05-q25",
+          "number": 25,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Unlike terrestrial mammals, cetaceans sleep with only one hemisphere of the brain at a time, ______ them to surface for air.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "allow",
+            "which allowing",
+            "allowing",
+            "allowed"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Participial result clause setelah koma memakai present participle aktif \"allowing\"."
+        },
+        {
+          "id": "toefl-itp-05-q26",
+          "number": 26,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Were the municipality ______ a dedicated bus rapid-transit lane, peak commuter delays could drop by thirty percent.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "constructed",
+            "constructing",
+            "constructs",
+            "to construct"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Inverted Second Conditional: \"Were + S + to-infinitive\" (= If the municipality were to construct...)."
+        },
+        {
+          "id": "toefl-itp-05-q27",
+          "number": 27,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "The manuscript, together with its marginal annotations, ______ preserved in a nitrogen-filled display case.",
+          "promptSub": "Choose the word or phrase that best completes the sentence.",
+          "choices": [
+            "is",
+            "were",
+            "have been",
+            "are"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Frasa \"together with ...\" tidak mengubah jumlah subjek utama \"The manuscript\" (tunggal) → \"is\"."
+        },
+        {
+          "id": "toefl-itp-05-q28",
+          "number": 28,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "The number of postgraduate fellowships <u>awarded</u> (A) to renewable-energy researchers <u>have risen</u> (B) steadily <u>over</u> (C) the past <u>decade</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "The number of postgraduate fellowships "
+            },
+            {
+              "text": "awarded",
+              "segment": "A"
+            },
+            {
+              "text": " to renewable-energy researchers "
+            },
+            {
+              "text": "have risen",
+              "segment": "B"
+            },
+            {
+              "text": " steadily "
+            },
+            {
+              "text": "over",
+              "segment": "C"
+            },
+            {
+              "text": " the past "
+            },
+            {
+              "text": "decade",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) awarded",
+            "(B) have risen",
+            "(C) over",
+            "(D) decade"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Subjek \"The number of ...\" selalu tunggal, sehingga kata kerjanya harus \"has risen\" (bukan \"have risen\")."
+        },
+        {
+          "id": "toefl-itp-05-q29",
+          "number": 29,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Because <u>of</u> (A) its high thermal conductivity, copper <u>is used</u> (B) extensively in heat exchangers, electrical wiring, and <u>to manufacture</u> (C) precision <u>cookware</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "Because "
+            },
+            {
+              "text": "of",
+              "segment": "A"
+            },
+            {
+              "text": " its high thermal conductivity, copper "
+            },
+            {
+              "text": "is used",
+              "segment": "B"
+            },
+            {
+              "text": " extensively in heat exchangers, electrical wiring, and "
+            },
+            {
+              "text": "to manufacture",
+              "segment": "C"
+            },
+            {
+              "text": " precision "
+            },
+            {
+              "text": "cookware",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) of",
+            "(B) is used",
+            "(C) to manufacture",
+            "(D) cookware"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Paralelisme: deretan nomina menuntut gerund/nomina (\"manufacturing\"), bukan infinitif \"to manufacture\"."
+        },
+        {
+          "id": "toefl-itp-05-q30",
+          "number": 30,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Despite <u>she had</u> (A) limited funding at the start of the expedition, the marine archaeologist <u>managed</u> (B) to map three sunken merchant <u>vessels</u> (C) off the <u>coast</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "Despite "
+            },
+            {
+              "text": "she had",
+              "segment": "A"
+            },
+            {
+              "text": " limited funding at the start of the expedition, the marine archaeologist "
+            },
+            {
+              "text": "managed",
+              "segment": "B"
+            },
+            {
+              "text": " to map three sunken merchant "
+            },
+            {
+              "text": "vessels",
+              "segment": "C"
+            },
+            {
+              "text": " off the "
+            },
+            {
+              "text": "coast",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) she had",
+            "(B) managed",
+            "(C) vessels",
+            "(D) coast"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"Despite\" adalah preposisi dan tidak boleh diikuti klausa (S+V). Seharusnya \"Although she had\" atau \"Despite having\"."
+        },
+        {
+          "id": "toefl-itp-05-q31",
+          "number": 31,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Each of the laboratory microscopes <u>require</u> (A) optical calibration <u>before</u> (B) students begin <u>examining</u> (C) cellular <u>slides</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "Each of the laboratory microscopes "
+            },
+            {
+              "text": "require",
+              "segment": "A"
+            },
+            {
+              "text": " optical calibration "
+            },
+            {
+              "text": "before",
+              "segment": "B"
+            },
+            {
+              "text": " students begin "
+            },
+            {
+              "text": "examining",
+              "segment": "C"
+            },
+            {
+              "text": " cellular "
+            },
+            {
+              "text": "slides",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) require",
+            "(B) before",
+            "(C) examining",
+            "(D) slides"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Subjek \"Each of + plural noun\" selalu tunggal, sehingga kata kerjanya wajib \"requires\" (bukan \"require\")."
+        },
+        {
+          "id": "toefl-itp-05-q32",
+          "number": 32,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "The curator explained that the ceramic vase was <u>far more older</u> (A) than any other <u>artifact</u> (B) discovered in the northern <u>excavation</u> (C)<u> trench</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "The curator explained that the ceramic vase was "
+            },
+            {
+              "text": "far more older",
+              "segment": "A"
+            },
+            {
+              "text": " than any other "
+            },
+            {
+              "text": "artifact",
+              "segment": "B"
+            },
+            {
+              "text": " discovered in the northern "
+            },
+            {
+              "text": "excavation",
+              "segment": "C"
+            },
+            {
+              "text": " trench",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) far more older",
+            "(B) artifact",
+            "(C) excavation",
+            "(D)  trench"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Double comparative tidak gramatikal: \"more older\" salah, seharusnya cukup \"far older\"."
+        },
+        {
+          "id": "toefl-itp-05-q33",
+          "number": 33,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "During the nineteenth century, steam-powered locomotives <u>transformed</u> (A) regional commerce by <u>dramatic</u> (B) reducing the cost of <u>shipping</u> (C) grain across <u>continents</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "During the nineteenth century, steam-powered locomotives "
+            },
+            {
+              "text": "transformed",
+              "segment": "A"
+            },
+            {
+              "text": " regional commerce by "
+            },
+            {
+              "text": "dramatic",
+              "segment": "B"
+            },
+            {
+              "text": " reducing the cost of "
+            },
+            {
+              "text": "shipping",
+              "segment": "C"
+            },
+            {
+              "text": " grain across "
+            },
+            {
+              "text": "continents",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) transformed",
+            "(B) dramatic",
+            "(C) shipping",
+            "(D) continents"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Untuk memodifikasi gerund \"reducing\", diperlukan adverbia \"dramatically\", bukan adjektiva \"dramatic\"."
+        },
+        {
+          "id": "toefl-itp-05-q34",
+          "number": 34,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "A large <u>amount of</u> (A) independent bookstores <u>have</u> (B) expanded their community reading programs <u>to attract</u> (C) younger <u>audiences</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "A large "
+            },
+            {
+              "text": "amount of",
+              "segment": "A"
+            },
+            {
+              "text": " independent bookstores "
+            },
+            {
+              "text": "have",
+              "segment": "B"
+            },
+            {
+              "text": " expanded their community reading programs "
+            },
+            {
+              "text": "to attract",
+              "segment": "C"
+            },
+            {
+              "text": " younger "
+            },
+            {
+              "text": "audiences",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) amount of",
+            "(B) have",
+            "(C) to attract",
+            "(D) audiences"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"Bookstores\" adalah kata benda terhitung (countable plural), sehingga wajib memakai \"number of\", bukan \"amount of\"."
+        },
+        {
+          "id": "toefl-itp-05-q35",
+          "number": 35,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Neither the archival maps <u>or</u> (A) the captain’s logbook <u>indicated</u> (B) the exact cove <u>where</u> (C) the ship anchored <u>overnight</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "Neither the archival maps "
+            },
+            {
+              "text": "or",
+              "segment": "A"
+            },
+            {
+              "text": " the captain’s logbook "
+            },
+            {
+              "text": "indicated",
+              "segment": "B"
+            },
+            {
+              "text": " the exact cove "
+            },
+            {
+              "text": "where",
+              "segment": "C"
+            },
+            {
+              "text": " the ship anchored "
+            },
+            {
+              "text": "overnight",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) or",
+            "(B) indicated",
+            "(C) where",
+            "(D) overnight"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pasangan korelatif wajib untuk \"Neither\" adalah \"nor\", bukan \"or\"."
+        },
+        {
+          "id": "toefl-itp-05-q36",
+          "number": 36,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "The committee recommended that the revised safety protocol <u>is implemented</u> (A) across all regional depots <u>prior to</u> (B) the winter <u>distribution</u> (C)<u> cycle</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "The committee recommended that the revised safety protocol "
+            },
+            {
+              "text": "is implemented",
+              "segment": "A"
+            },
+            {
+              "text": " across all regional depots "
+            },
+            {
+              "text": "prior to",
+              "segment": "B"
+            },
+            {
+              "text": " the winter "
+            },
+            {
+              "text": "distribution",
+              "segment": "C"
+            },
+            {
+              "text": " cycle",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) is implemented",
+            "(B) prior to",
+            "(C) distribution",
+            "(D)  cycle"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Subjunctive setelah \"recommended that\" wajib memakai bare infinitive \"be implemented\", bukan \"is implemented\"."
+        },
+        {
+          "id": "toefl-itp-05-q37",
+          "number": 37,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Unlike <u>most</u> (A) amphibians, which lay eggs in water, certain tropical frogs <u>carry</u> (B) <u>its</u> (C) tadpoles on their backs until <u>metamorphosis</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "Unlike "
+            },
+            {
+              "text": "most",
+              "segment": "A"
+            },
+            {
+              "text": " amphibians, which lay eggs in water, certain tropical frogs "
+            },
+            {
+              "text": "carry",
+              "segment": "B"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "its",
+              "segment": "C"
+            },
+            {
+              "text": " tadpoles on their backs until "
+            },
+            {
+              "text": "metamorphosis",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) most",
+            "(B) carry",
+            "(C) its",
+            "(D) metamorphosis"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pronoun agreement: antecedent \"certain tropical frogs\" berbentuk jamak, sehingga harus \"their\", bukan \"its\"."
+        },
+        {
+          "id": "toefl-itp-05-q38",
+          "number": 38,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "After <u>completing</u> (A) the acoustic survey, the engineers <u>discovered</u> (B) that the bridge cables <u>vibrated</u> (C) <u>excessive</u> (D) during gusts.",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "After "
+            },
+            {
+              "text": "completing",
+              "segment": "A"
+            },
+            {
+              "text": " the acoustic survey, the engineers "
+            },
+            {
+              "text": "discovered",
+              "segment": "B"
+            },
+            {
+              "text": " that the bridge cables "
+            },
+            {
+              "text": "vibrated",
+              "segment": "C"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "excessive",
+              "segment": "D"
+            },
+            {
+              "text": " during gusts."
+            }
+          ],
+          "choices": [
+            "(A) completing",
+            "(B) discovered",
+            "(C) vibrated",
+            "(D) excessive"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Kata kerja \"vibrated\" wajib dimodifikasi oleh adverbia \"excessively\", bukan kata sifat \"excessive\"."
+        },
+        {
+          "id": "toefl-itp-05-q39",
+          "number": 39,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "The symposium on urban forestry <u>attracted</u> (A) delegates from <u>more than</u> (B) forty countries, many of <u>them</u> (C) presented longitudinal cooling <u>studies</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "The symposium on urban forestry "
+            },
+            {
+              "text": "attracted",
+              "segment": "A"
+            },
+            {
+              "text": " delegates from "
+            },
+            {
+              "text": "more than",
+              "segment": "B"
+            },
+            {
+              "text": " forty countries, many of "
+            },
+            {
+              "text": "them",
+              "segment": "C"
+            },
+            {
+              "text": " presented longitudinal cooling "
+            },
+            {
+              "text": "studies",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) attracted",
+            "(B) more than",
+            "(C) them",
+            "(D) studies"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Comma splice: seharusnya relative pronoun \"many of whom\", bukan \"many of them\"."
+        },
+        {
+          "id": "toefl-itp-05-q40",
+          "number": 40,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "The professor <u>insisted</u> (A) that every graduate student <u>submits</u> (B) an annotated bibliography <u>prior to</u> (C) the thesis <u>defense</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "The professor "
+            },
+            {
+              "text": "insisted",
+              "segment": "A"
+            },
+            {
+              "text": " that every graduate student "
+            },
+            {
+              "text": "submits",
+              "segment": "B"
+            },
+            {
+              "text": " an annotated bibliography "
+            },
+            {
+              "text": "prior to",
+              "segment": "C"
+            },
+            {
+              "text": " the thesis "
+            },
+            {
+              "text": "defense",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) insisted",
+            "(B) submits",
+            "(C) prior to",
+            "(D) defense"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Subjunctive setelah \"insisted that\" menuntut bare infinitive \"submit\", bukan \"submits\"."
+        },
+        {
+          "id": "toefl-itp-05-q41",
+          "number": 41,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Between the two <u>proposed</u> (A) railway corridors, the coastal alignment is <u>the most</u> (B) <u>economical</u> (C) to maintain <u>long-term</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "Between the two "
+            },
+            {
+              "text": "proposed",
+              "segment": "A"
+            },
+            {
+              "text": " railway corridors, the coastal alignment is "
+            },
+            {
+              "text": "the most",
+              "segment": "B"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "economical",
+              "segment": "C"
+            },
+            {
+              "text": " to maintain "
+            },
+            {
+              "text": "long-term",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) proposed",
+            "(B) the most",
+            "(C) economical",
+            "(D) long-term"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Membandingkan tepat DUA objek (\"Between the two...\") wajib memakai komparatif \"the more economical\", bukan superlatif \"the most\"."
+        },
+        {
+          "id": "toefl-itp-05-q42",
+          "number": 42,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Not only <u>the new</u> (A) desalination plant supplies fresh water to island residents, <u>but</u> (B) it <u>also</u> (C) runs <u>entirely</u> (D) on solar power.",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "Not only "
+            },
+            {
+              "text": "the new",
+              "segment": "A"
+            },
+            {
+              "text": " desalination plant supplies fresh water to island residents, "
+            },
+            {
+              "text": "but",
+              "segment": "B"
+            },
+            {
+              "text": " it "
+            },
+            {
+              "text": "also",
+              "segment": "C"
+            },
+            {
+              "text": " runs "
+            },
+            {
+              "text": "entirely",
+              "segment": "D"
+            },
+            {
+              "text": " on solar power."
+            }
+          ],
+          "choices": [
+            "(A) the new",
+            "(B) but",
+            "(C) also",
+            "(D) entirely"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"Not only\" di awal kalimat mewajibkan inversi: seharusnya \"Not only does the new desalination plant supply...\"."
+        },
+        {
+          "id": "toefl-itp-05-q43",
+          "number": 43,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "The archival photographs <u>were</u> (A) so <u>fragile</u> (B) that the conservator handled <u>it</u> (C) only with cotton <u>gloves</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "The archival photographs "
+            },
+            {
+              "text": "were",
+              "segment": "A"
+            },
+            {
+              "text": " so "
+            },
+            {
+              "text": "fragile",
+              "segment": "B"
+            },
+            {
+              "text": " that the conservator handled "
+            },
+            {
+              "text": "it",
+              "segment": "C"
+            },
+            {
+              "text": " only with cotton "
+            },
+            {
+              "text": "gloves",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) were",
+            "(B) fragile",
+            "(C) it",
+            "(D) gloves"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pronoun agreement: antecedent \"photographs\" berbentuk jamak, sehingga objek kata ganti harus \"them\", bukan \"it\"."
+        },
+        {
+          "id": "toefl-itp-05-q44",
+          "number": 44,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Having <u>finish</u> (A) the atmospheric modeling, the team <u>published</u> (B) its <u>findings</u> (C) in a peer-reviewed <u>journal</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "Having "
+            },
+            {
+              "text": "finish",
+              "segment": "A"
+            },
+            {
+              "text": " the atmospheric modeling, the team "
+            },
+            {
+              "text": "published",
+              "segment": "B"
+            },
+            {
+              "text": " its "
+            },
+            {
+              "text": "findings",
+              "segment": "C"
+            },
+            {
+              "text": " in a peer-reviewed "
+            },
+            {
+              "text": "journal",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "choices": [
+            "(A) finish",
+            "(B) published",
+            "(C) findings",
+            "(D) journal"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Perfect participle membutuhkan \"Having + V3\" → \"Having finished\", bukan \"Having finish\"."
+        },
+        {
+          "id": "toefl-itp-05-q45",
+          "number": 45,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Despite <u>of</u> (A) severe winter storms, the supply convoy <u>reached</u> (B) the mountain observatory <u>ahead of</u> (C) its <u>scheduled</u> (D) deadline.",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            {
+              "text": "Despite "
+            },
+            {
+              "text": "of",
+              "segment": "A"
+            },
+            {
+              "text": " severe winter storms, the supply convoy "
+            },
+            {
+              "text": "reached",
+              "segment": "B"
+            },
+            {
+              "text": " the mountain observatory "
+            },
+            {
+              "text": "ahead of",
+              "segment": "C"
+            },
+            {
+              "text": " its "
+            },
+            {
+              "text": "scheduled",
+              "segment": "D"
+            },
+            {
+              "text": " deadline."
+            }
+          ],
+          "choices": [
+            "(A) of",
+            "(B) reached",
+            "(C) ahead of",
+            "(D) scheduled"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"Despite\" tidak pernah diikuti \"of\" (bandingkan: \"Despite severe winter storms\" atau \"In spite of severe winter storms\")."
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "order": 3,
+      "title": "Section 3: Reading Comprehension",
+      "timeLimitSec": 1200,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Read each academic passage carefully and answer the comprehension questions.",
+      "subTypes": [
+        {
+          "id": "reading-main",
+          "label": "Gagasan Utama (Main Idea)",
+          "count": 2
+        },
+        {
+          "id": "reading-detail",
+          "label": "Detail Faktual (Factual Detail)",
+          "count": 2
+        },
+        {
+          "id": "reading-vocab",
+          "label": "Kosakata Kontekstual (Vocabulary)",
+          "count": 2
+        },
+        {
+          "id": "reading-inference",
+          "label": "Inferensi (Inference)",
+          "count": 1
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toefl-itp-05-read-1",
+          "kind": "passage",
+          "title": "Bioluminescent Plankton and Coastal Ecology",
+          "paragraphs": [
+            "Along certain warm coastlines, breaking waves occasionally emit an electric-blue glow at night. This phenomenon is produced by dinoflagellates, microscopic single-celled plankton capable of bioluminescence. Inside each organism, a light-emitting molecule called luciferin reacts with oxygen in the presence of the enzyme luciferase whenever the cell membrane is mechanically disturbed by water movement.",
+            "Marine biologists long debated why tiny organisms invest metabolic energy in producing flashes of light. Experimental evidence now supports the \"burglar alarm\" hypothesis: when a nocturnal predator such as a small crustacean grazes on dinoflagellates, the sudden burst of blue light illuminates the grazer, making it visible to larger fish that prey upon crustaceans. Thus, bioluminescence acts as an indirect defense mechanism rather than a means of attracting mates.",
+            "Although visually striking, dense blooms of bioluminescent plankton can signal ecological stress. Excess nutrient runoff from coastal agriculture accelerates algal growth; when these massive blooms decay, bacteria consume dissolved oxygen in the surrounding water, occasionally creating hypoxic zones harmful to fish and benthic invertebrates."
+          ]
+        },
+        {
+          "id": "toefl-itp-05-read-2",
+          "kind": "passage",
+          "title": "The Roman Concrete Paradox",
+          "paragraphs": [
+            "Modern Portland cement structures exposed to seawater typically begin to deteriorate within a few decades as saltwater penetrates microscopic cracks and corrodes internal steel reinforcement. In striking contrast, ancient Roman harbor piers constructed over two thousand years ago have not only survived relentless wave action but have actually grown stronger over time.",
+            "Mineralogical imaging of core samples from Roman marine concrete revealed that Roman builders mixed volcanic ash from the Bay of Naples with quicklime and seawater. Rather than dissolving completely, tiny white flecks of lime clasts remained embedded in the mortar. When micro-cracks eventually form in the concrete, infiltrating seawater reacts with these lime deposits to form new interlocking crystals of tobermorite, effectively self-healing the fractures.",
+            "Materials scientists are now adapting this hot-mixing lime technique to design lower-carbon marine concretes. Because extending the service life of coastal infrastructure reduces the frequency of demolition and replacement, ancient engineering principles may help curb the substantial carbon footprint of contemporary construction."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-itp-05-q46",
+          "number": 46,
+          "sectionId": "reading",
+          "subTypeId": "reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-read-1",
+          "prompt": "What is the main topic of the passage?",
+          "choices": [
+            "The migratory habits of nocturnal crustaceans along warm coastlines",
+            "The chemical mechanism, defensive role, and ecological implications of bioluminescent dinoflagellates",
+            "Methods for preventing agricultural runoff from reaching tropical coral reefs",
+            "How deep-sea fish generate light to attract prey in total darkness"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 1 membahas mekanisme kimia, paragraf 2 peran pertahanan (\"burglar alarm\"), dan paragraf 3 dampak ekologis."
+        },
+        {
+          "id": "toefl-itp-05-q47",
+          "number": 47,
+          "sectionId": "reading",
+          "subTypeId": "reading-detail",
+          "subTypeLabel": "Detail Faktual (Factual Detail)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-read-1",
+          "prompt": "According to the \"burglar alarm\" hypothesis, how does bioluminescence help protect dinoflagellates?",
+          "choices": [
+            "By blinding larger fish before they approach the shoreline",
+            "By releasing toxins that paralyze grazing crustaceans",
+            "By warming the water enough to disperse predatory schools",
+            "By exposing small predators to larger fish that hunt them"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Paragraf 2 menjelaskan kilatan cahaya menerangi pemangsa kecil sehingga terlihat oleh ikan yang lebih besar."
+        },
+        {
+          "id": "toefl-itp-05-q48",
+          "number": 48,
+          "sectionId": "reading",
+          "subTypeId": "reading-vocab",
+          "subTypeLabel": "Kosakata Kontekstual (Vocabulary)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-read-1",
+          "prompt": "The word \"hypoxic\" in paragraph 3 is closest in meaning to ______.",
+          "choices": [
+            "overly illuminated",
+            "oxygen-depleted",
+            "nutrient-deficient",
+            "unusually cold"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Konteks \"bacteria consume dissolved oxygen ... creating hypoxic zones\" menunjukkan makna kekurangan oksigen."
+        },
+        {
+          "id": "toefl-itp-05-q49",
+          "number": 49,
+          "sectionId": "reading",
+          "subTypeId": "reading-inference",
+          "subTypeLabel": "Inferensi (Inference)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-read-1",
+          "prompt": "What can be inferred about dinoflagellates in completely still water?",
+          "choices": [
+            "They are unlikely to emit flashes of light without physical disturbance.",
+            "They stop performing photosynthesis altogether.",
+            "They immediately die from a lack of dissolved oxygen.",
+            "They shift from producing blue light to green light."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Reaksi terjadi saat membran sel terganggu secara mekanis oleh gerakan air, sehingga di air tenang mereka tidak berpendar."
+        },
+        {
+          "id": "toefl-itp-05-q50",
+          "number": 50,
+          "sectionId": "reading",
+          "subTypeId": "reading-detail",
+          "subTypeLabel": "Detail Faktual (Factual Detail)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-read-2",
+          "prompt": "What causes ancient Roman marine concrete to repair its own micro-cracks?",
+          "choices": [
+            "Marine algae secreting a waterproof mineral coating",
+            "Volcanic heat melting the outer layer of harbor piers",
+            "Seawater reacting with embedded lime clasts to form new crystals",
+            "Internal steel rods expanding to seal surface fractures"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Air laut yang meresap bereaksi dengan butiran kapur membentuk kristal tobermorite baru yang menutup retakan."
+        },
+        {
+          "id": "toefl-itp-05-q51",
+          "number": 51,
+          "sectionId": "reading",
+          "subTypeId": "reading-vocab",
+          "subTypeLabel": "Kosakata Kontekstual (Vocabulary)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-read-2",
+          "prompt": "The word \"curb\" in paragraph 3 is closest in meaning to ______.",
+          "choices": [
+            "accelerate",
+            "conceal",
+            "measure",
+            "reduce"
+          ],
+          "answerIndex": 3,
+          "explanationId": "\"Curb the substantial carbon footprint\" bermakna mengurangi/menekan (reduce)."
+        },
+        {
+          "id": "toefl-itp-05-q52",
+          "number": 52,
+          "sectionId": "reading",
+          "subTypeId": "reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-05-read-2",
+          "prompt": "Why are modern engineers studying Roman marine concrete?",
+          "choices": [
+            "To develop longer-lasting, lower-emission coastal construction materials",
+            "To speed up the drying time of residential sidewalks",
+            "To replace volcanic ash with recycled steel fibers",
+            "To locate submerged Roman ports along the Bay of Naples"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Ilmuwan mengadaptasi teknik Romawi untuk beton laut yang lebih tahan lama dan rendah emisi karbon."
+        }
+      ]
+    }
+  ]
+}

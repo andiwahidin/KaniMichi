@@ -1,0 +1,370 @@
+{
+  "id": "topik-2-03",
+  "variantId": "topik-2",
+  "language": "ko",
+  "packageNumber": 3,
+  "title": "TOPIK II — Paket 3 (Bank Ekspansi)",
+  "subtitle": "Simulasi & Bank Soal Baru TOPIK II (듣기 · 읽기 · Set C)",
+  "difficultyLabel": "Bahasa Korea Menengah–Mahir (3급 ≥ 120 · 4급 ≥ 150)",
+  "totalQuestions": 14,
+  "totalDurationSec": 3600,
+  "officialScaleLabel": "Skala 0–300 (듣기 · 읽기)",
+  "passingBenchmarkLabel": "Lulus 3급 ≥ 120 · 4급 GKS ≥ 150",
+  "sections": [
+    {
+      "id": "topik2-listening",
+      "order": 1,
+      "title": "Seksi 1: 듣기 (Menyimak Menengah–Lanjut)",
+      "nativeTitle": "듣기",
+      "timeLimitSec": 1200,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Dengarkan diskusi, berita, dan kuliah akademik bahasa Korea lalu pilih jawaban paling tepat.",
+      "subTypes": [
+        {
+          "id": "topik2-l-main",
+          "label": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "count": 2
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "topik-2-03-aud-1",
+          "kind": "audio",
+          "title": "듣기 #1 · Diskusi Ruang Kerja Bersama",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.96,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "최근 소규모 창업자들이 독립 사무실 대신 공유 오피스를 많이 선택한다고 하던데요.",
+              "pauseAfterMs": 440
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "네, 임대료 부담을 줄일 수 있을 뿐만 아니라 다른 분야의 창업자들과 자연스럽게 교류하며 협업 기회를 얻을 수 있기 때문입니다.",
+              "pauseAfterMs": 440
+            }
+          ]
+        },
+        {
+          "id": "topik-2-03-aud-2",
+          "kind": "audio",
+          "title": "듣기 #2 · Kuliah Ekologi Perkotaan",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.96,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "교수",
+              "role": "narrator",
+              "text": "도심 속에 조성된 작은 습지는 단순히 경관을 아름답게 만드는 데 그치지 않습니다. 집중 호우가 내릴 때 빗물을 일시적으로 저장해 침수 피해를 줄여 주고, 다양한 철새와 양서류의 서식지 역할을 수행함으로써 도시의 생물 다양성을 지키는 핵심 기반이 됩니다.",
+              "pauseAfterMs": 440
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "topik-2-03-q1",
+          "number": 1,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-03-aud-1",
+          "prompt": "소규모 창업자들이 공유 오피스를 선호하는 이유로 언급되지 않은 것은 무엇입니까?",
+          "choices": [
+            "정부의 세금 감면 혜택을 독점할 수 있기 때문이다.",
+            "임대료 부담을 줄일 수 있기 때문이다.",
+            "협업 기회를 얻을 수 있기 때문이다.",
+            "다른 분야 창업자들과 자연스럽게 교류할 수 있기 때문이다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Insentif pajak pemerintah tidak disebutkan dalam dialog."
+        },
+        {
+          "id": "topik-2-03-q2",
+          "number": 2,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-03-aud-2",
+          "prompt": "교수가 설명하는 도심 습지의 기능으로 알맞은 것은 무엇입니까?",
+          "choices": [
+            "빗물을 저장해 침수를 완화하고 생물 다양성을 보호한다.",
+            "집중 호우를 막기 위해 빗물을 지하로 전혀 흘려보내지 않는다.",
+            "철새의 도심 유입을 차단해 소음을 줄인다.",
+            "도심의 교통 혼잡을 해소하고 주차 공간을 제공한다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Lahan basah perkotaan menyimpan air hujan untuk meredam banjir dan menjaga keanekaragaman hayati."
+        }
+      ]
+    },
+    {
+      "id": "topik2-reading",
+      "order": 2,
+      "title": "Seksi 2: 읽기 (Membaca & Tata Bahasa Menengah–Lanjut)",
+      "nativeTitle": "읽기",
+      "timeLimitSec": 2400,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Lengkapi pola tata bahasa TOPIK II dan analisis gagasan utama wacana.",
+      "subTypes": [
+        {
+          "id": "topik2-r-grammar",
+          "label": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "count": 10
+        },
+        {
+          "id": "topik2-r-main",
+          "label": "Gagasan Utama & Analisis Wacana (읽기)",
+          "count": 2
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "topik-2-03-read-1",
+          "kind": "passage",
+          "title": "지역 도서관의 역할 변화",
+          "paragraphs": [
+            "과거의 도서관이 조용히 책을 빌리고 열람하는 공간에 머물렀다면, 오늘날의 지역 도서관은 주민들이 모여 토론하고 문화 강좌에 참여하는 복합 커뮤니티 공간으로 거듭나고 있다. 이러한 변화는 세대 간 소통을 촉진하고 지역 공동체의 결속력을 높이는 데 기여한다."
+          ]
+        },
+        {
+          "id": "topik-2-03-read-2",
+          "kind": "passage",
+          "title": "전통 발효 식품의 과학적 가치",
+          "paragraphs": [
+            "김치와 된장 같은 한국의 전통 발효 식품은 저장 기간을 늘리기 위한 선조들의 지혜에서 비롯되었다. 발효 과정에서 생성되는 유익한 유산균과 아미노산은 장 건강을 증진하고 면역력을 높이는 데 도움을 준다는 사실이 현대 과학을 통해 잇달아 입증되고 있다."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "topik-2-03-q3",
+          "number": 3,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "초기에는 반대가 거셌으나 지속적인 설득 (      ) 주민들의 동의를 이끌어 낼 수 있었다.",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "채로",
+            "김에",
+            "탓에",
+            "끝에"
+          ],
+          "answerIndex": 3,
+          "explanationId": "«N + 끝에» berarti setelah melalui proses panjang yang penuh usaha."
+        },
+        {
+          "id": "topik-2-03-q4",
+          "number": 4,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "인공지능 기술이 아무리 발전하더라도 인간의 공감 능력까지 완전히 대체하기는 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "마땅하다",
+            "수월하다",
+            "어렵다",
+            "불가피하다"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pola konsesif «아무리 -아/어도 ... -기는 어렵다»."
+        },
+        {
+          "id": "topik-2-03-q5",
+          "number": 5,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "그는 해외 근무를 하게 된 (      ) 현지 언어를 본격적으로 배우기 시작했다.",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "나머지",
+            "셈으로",
+            "계기로",
+            "바람에"
+          ],
+          "answerIndex": 2,
+          "explanationId": "«-을/를 계기로» berarti menjadikan sesuatu sebagai momentum."
+        },
+        {
+          "id": "topik-2-03-q6",
+          "number": 6,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "자료의 출처를 확인하지 않은 (      ) 보고서를 제출했다가 큰 실수를 저질렀다.",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "채",
+            "대로",
+            "만큼",
+            "덕분에"
+          ],
+          "answerIndex": 0,
+          "explanationId": "«-은/는 채(로)» berarti dalam keadaan masih (belum memverifikasi sumber)."
+        },
+        {
+          "id": "topik-2-03-q7",
+          "number": 7,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-03-read-1",
+          "prompt": "이 글의 내용과 일치하는 것은 무엇입니까?",
+          "choices": [
+            "현대 도서관에서는 책 대출 기능이 완전히 사라졌다.",
+            "도서관의 역할 변화로 인해 세대 간 갈등이 심화되고 있다.",
+            "과거의 도서관은 주로 문화 강좌와 토론회 중심으로 운영되었다.",
+            "오늘날 지역 도서관은 주민 교류와 문화 활동이 이루어지는 복합 공간으로 변화했다."
+          ],
+          "answerIndex": 3,
+          "explanationId": "Perpustakaan daerah kini menjadi ruang komunitas multifungsi untuk diskusi dan kegiatan budaya."
+        },
+        {
+          "id": "topik-2-03-q8",
+          "number": 8,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-03-read-2",
+          "prompt": "전통 발효 식품에 대한 설명으로 알맞은 것은 무엇입니까?",
+          "choices": [
+            "원래 저장 기간을 단축하기 위해 개발된 조리법이다.",
+            "아미노산은 발효가 끝난 뒤에 인위적으로 첨가하는 성분이다.",
+            "발효 중 생성되는 유산균 등이 장 건강과 면역력 향상에 도움을 준다.",
+            "현대 과학에서는 전통 발효 식품의 영양적 가치를 부정하고 있다."
+          ],
+          "answerIndex": 2,
+          "explanationId": "Bakteri asam laktat dan asam amino yang terbentuk saat fermentasi membantu kesehatan usus dan imunitas."
+        },
+        {
+          "id": "topik-2-03-q9",
+          "number": 9,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "오랜 논의 끝에 양측은 서로 조금씩 양보하기로 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "합의했다",
+            "외면했다",
+            "방치했다",
+            "거부했다"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Setelah diskusi panjang kedua pihak sepakat (합의했다) untuk saling mengalah sedikit."
+        },
+        {
+          "id": "topik-2-03-q10",
+          "number": 10,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "기온이 급격히 떨어지는 (      ) 농작물 냉해 피해가 잇따르고 있다.",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "바람에",
+            "김에",
+            "마당에",
+            "덕분에"
+          ],
+          "answerIndex": 0,
+          "explanationId": "«-는 바람에» menunjukkan sebab tak terduga (suhu turun drastis) yang memicu akibat negatif (kerusakan tanaman)."
+        },
+        {
+          "id": "topik-2-03-q11",
+          "number": 11,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "겉모습만 보고 사람을 쉽게 판단하는 것은 바람직하지 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "말다",
+            "없다",
+            "않다",
+            "못하다"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Bentuk negatif standar untuk adjektiva «바람직하다» adalah «바람직하지 않다»."
+        },
+        {
+          "id": "topik-2-03-q12",
+          "number": 12,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "그는 바쁜 일정 속에서도 매주 봉사 활동에 참여할 만큼 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "무관심하다",
+            "소극적이다",
+            "성실하다",
+            "태만하다"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Konteks tetap aktif menjadi relawan di tengah jadwal padat menggambarkan sifat tekun/tulus (성실하다)."
+        },
+        {
+          "id": "topik-2-03-q13",
+          "number": 13,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "이번 연구 결과는 기존의 학설을 뒤집을 (      ) 중요한 발견으로 평가받는다.",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "채한",
+            "듯한",
+            "뻔한",
+            "만한"
+          ],
+          "answerIndex": 3,
+          "explanationId": "«-(으)ㄹ 만하다» berarti \"layak/cukup berbobot untuk (mematahkan teori lama)\"."
+        },
+        {
+          "id": "topik-2-03-q14",
+          "number": 14,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "교통 체증을 해소하기 위해서는 대중교통 이용을 장려하는 정책이 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "무시된다",
+            "축소된다",
+            "요구된다",
+            "중단된다"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Untuk mengatasi kemacetan, kebijakan yang mendorong transportasi umum sangat diperlukan/dituntut (요구된다)."
+        }
+      ]
+    }
+  ]
+}

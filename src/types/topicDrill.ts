@@ -10,7 +10,12 @@ export type TopicDrillSkill = 'vocab' | 'grammar' | 'reading' | 'listening';
 
 export type TopicDrillMode = 'relaxed' | 'timed';
 
-export type TopicDrillQuestionSource = 'ai-fresh' | 'saved-bank' | 'wrong-only' | 'mixed';
+export type TopicDrillQuestionSource =
+  | 'official-bank'
+  | 'saved-bank'
+  | 'wrong-only'
+  | 'ai-fresh'
+  | 'mixed';
 
 export interface TopicDrillReferenceExample {
   title?: string;

@@ -4,6 +4,7 @@ import {
   BookmarkPlus,
   Check,
   CheckCircle2,
+  Database,
   Loader2,
   RotateCcw,
   Sparkles,
@@ -22,6 +23,7 @@ import type { SupportedLanguageId } from '../types/language';
 import type { AiGeneratedQuestionItem } from '../types/proficiency';
 import { formatArabicDisplay } from '../utils/arabic';
 import { speakText, stopSpeech } from '../utils/audio';
+import { loadOfficialBankQuestionsForPracticeTarget } from '../utils/topicDrillBankLoader';
 import { AiExplainButton } from './AiExplainButton';
 import { AiQuestionComplaintPanel } from './AiQuestionComplaintPanel';
 import {
@@ -58,6 +60,7 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
     useApp();
 
   const [questionCount, setQuestionCount] = useState<5 | 8>(target?.defaultCount ?? 5);
+  const [sourceMode, setSourceMode] = useState<'official-bank' | 'ai'>('official-bank');
   const [generating, setGenerating] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -101,12 +104,48 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
     return () => window.clearInterval(id);
   }, [generating]);
 
+  const runLoadOfficialBank = useCallback(
+    async (spec: AiTopicPracticeTarget, count: 5 | 8, avoidList: string[]) => {
+      abortRef.current?.abort();
+      setSourceMode('official-bank');
+      setGenerating(true);
+      setError(null);
+      setSavedToBank(false);
+      setUsedKeyLabel(undefined);
+
+      try {
+        const picked = await loadOfficialBankQuestionsForPracticeTarget(spec, count, avoidList);
+        if (picked.length === 0) {
+          setError('Bank soal resmi belum memiliki butir untuk topik ini. Gunakan "Buat Soal AI".');
+          setQuestions([]);
+          return;
+        }
+        seenPromptsRef.current = [
+          ...seenPromptsRef.current,
+          ...picked.map((q) => q.prompt.replace(/<\/?u>/gi, '').slice(0, 80)),
+        ].slice(-30);
+        setQuestions(picked);
+        setQIdx(0);
+        setSelectedChoice(null);
+        setSubmitted(false);
+        setScore({ correct: 0, total: 0 });
+        setDone(false);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Gagal memuat Bank Soal Resmi.');
+      } finally {
+        setGenerating(false);
+      }
+    },
+    []
+  );
+
   const runGenerate = useCallback(
     async (spec: AiTopicPracticeTarget, count: 5 | 8, avoidList: string[]) => {
       abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
 
+      setSourceMode('ai');
       setGenerating(true);
       setElapsedSec(0);
       setError(null);
@@ -143,7 +182,7 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
         });
 
         if (!res.questions || res.questions.length === 0) {
-          throw new Error('Model AI belum menghasilkan soal yang lolos validasi. Silakan coba lagi.');
+          throw new Error('Model AI belum menghasilkan soal yang lolos validasi. Gunakan Bank Soal Resmi atau coba lagi.');
         }
 
         const stamped = res.questions.map((q) => ({
@@ -169,7 +208,7 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
           setError(
             err instanceof Error
               ? err.message
-              : 'Gagal membuat soal AI. Pastikan Anda masuk akun dan sudah menautkan Gemini API Key di Pengaturan.'
+              : 'Gagal membuat soal AI. Anda dapat langsung berlatih dari Bank Soal Resmi.'
           );
         }
       } finally {
@@ -182,7 +221,7 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
     []
   );
 
-  // Auto-generate when target opens
+  // Instant-start from Official Question Bank when modal opens (0ms, zero timeout!)
   useEffect(() => {
     if (!target) return;
     const initialCount = target.defaultCount ?? 5;
@@ -192,13 +231,13 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
     setDone(false);
     setSavedToBank(false);
     seenPromptsRef.current = [];
-    void runGenerate(target, initialCount, []);
+    void runLoadOfficialBank(target, initialCount, []);
 
     return () => {
       abortRef.current?.abort();
       stopSpeech();
     };
-  }, [target, runGenerate]);
+  }, [target, runLoadOfficialBank]);
 
   if (!target) return null;
 
@@ -309,8 +348,16 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
         <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3 shrink-0">
           <div className="min-w-0 space-y-0.5">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Latihan Soal AI Khusus Topik</span>
+              {sourceMode === 'official-bank' ? (
+                <Database className="w-3.5 h-3.5" />
+              ) : (
+                <Sparkles className="w-3.5 h-3.5" />
+              )}
+              <span>
+                {sourceMode === 'official-bank'
+                  ? 'Latihan Bank Soal Resmi'
+                  : 'Latihan Soal AI Khusus Topik'}
+              </span>
               {target.subtitle && <span className="text-slate-400">· {target.subtitle}</span>}
             </div>
             <h2 className="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">
@@ -322,14 +369,42 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
               </p>
             )}
           </div>
-          <button
-            type="button"
-            onClick={handleClose}
-            aria-label="Tutup latihan AI"
-            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden sm:inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-900 text-[11px] font-bold">
+              <button
+                type="button"
+                disabled={generating}
+                onClick={() => void runLoadOfficialBank(target, questionCount, seenPromptsRef.current)}
+                className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
+                  sourceMode === 'official-bank'
+                    ? 'bg-sky-600 text-white'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                Bank Soal
+              </button>
+              <button
+                type="button"
+                disabled={generating}
+                onClick={() => void runGenerate(target, questionCount, seenPromptsRef.current)}
+                className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
+                  sourceMode === 'ai'
+                    ? 'bg-sky-600 text-white'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                Buat AI
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Tutup latihan"
+              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         {/* Body */}
@@ -340,23 +415,39 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
               <Loader2 className="w-8 h-8 animate-spin text-sky-500" />
               <div className="space-y-1">
                 <p className="text-sm font-bold text-slate-900 dark:text-white">
-                  Membuat {questionCount} soal segar khusus &ldquo;{target.topicTitle}&rdquo;... ({elapsedSec}d)
+                  {sourceMode === 'official-bank'
+                    ? `Memuat ${questionCount} soal Bank Resmi untuk "${target.topicTitle}"...`
+                    : `Membuat ${questionCount} soal segar AI khusus "${target.topicTitle}"... (${elapsedSec}d)`}
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Menggunakan kunci Gemini pribadi Anda dengan format soal ujian asli.
+                  {sourceMode === 'official-bank'
+                    ? 'Mengambil butir terverifikasi sesuai format ujian resmi.'
+                    : 'Menggunakan kunci Gemini pribadi Anda dengan format soal ujian asli.'}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={handleCancelGeneration}
-                className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer"
-              >
-                Batal
-              </button>
+              {sourceMode === 'ai' && (
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void runLoadOfficialBank(target, questionCount, seenPromptsRef.current)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
+                  >
+                    <Database className="w-3.5 h-3.5" />
+                    Mulai Instan dari Bank Soal
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCancelGeneration}
+                    className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
-          {/* Error State */}
+          {/* Error State with 1-Click Official Bank Fallback */}
           {!generating && error && (
             <div className="p-5 rounded-xl border border-rose-200 dark:border-rose-900/70 bg-rose-50/70 dark:bg-rose-950/30 space-y-4">
               <p className="text-sm font-medium text-rose-700 dark:text-rose-300 leading-relaxed">
@@ -381,11 +472,19 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
                 </div>
                 <button
                   type="button"
-                  onClick={() => void runGenerate(target, questionCount, seenPromptsRef.current)}
+                  onClick={() => void runLoadOfficialBank(target, questionCount, seenPromptsRef.current)}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
                 >
+                  <Database className="w-3.5 h-3.5" />
+                  Ambil Instan dari Bank Soal
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void runGenerate(target, questionCount, seenPromptsRef.current)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  Coba Buat Lagi
+                  Coba AI Lagi
                 </button>
               </div>
             </div>
@@ -403,7 +502,11 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {target.topicTitle}
-                  {usedKeyLabel ? ` · Kunci: ${usedKeyLabel}` : ''}
+                  {sourceMode === 'official-bank'
+                    ? ' · Bank Soal Resmi'
+                    : usedKeyLabel
+                    ? ` · Kunci: ${usedKeyLabel}`
+                    : ''}
                 </p>
               </div>
 
@@ -427,31 +530,42 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
 
                 <button
                   type="button"
-                  onClick={() => void runGenerate(target, questionCount, seenPromptsRef.current)}
+                  onClick={() => void runLoadOfficialBank(target, questionCount, seenPromptsRef.current)}
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Buat {questionCount} Soal Baru Lagi
+                  <Database className="w-3.5 h-3.5" />
+                  Latih {questionCount} Soal Bank Berikutnya
                 </button>
 
                 <button
                   type="button"
-                  disabled={savedToBank}
-                  onClick={handleSaveToBank}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-60 cursor-pointer"
+                  onClick={() => void runGenerate(target, questionCount, seenPromptsRef.current)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
                 >
-                  {savedToBank ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
-                      Tersimpan di Bank AI
-                    </>
-                  ) : (
-                    <>
-                      <BookmarkPlus className="w-3.5 h-3.5" />
-                      Simpan ke Bank Soal AI
-                    </>
-                  )}
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Buat {questionCount} Soal AI
                 </button>
+
+                {sourceMode === 'ai' && (
+                  <button
+                    type="button"
+                    disabled={savedToBank}
+                    onClick={handleSaveToBank}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-60 cursor-pointer"
+                  >
+                    {savedToBank ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-500" />
+                        Tersimpan di Bank AI
+                      </>
+                    ) : (
+                      <>
+                        <BookmarkPlus className="w-3.5 h-3.5" />
+                        Simpan ke Bank Soal AI
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -478,24 +592,26 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
                     <Volume2 className="w-3.5 h-3.5" />
                     Dengar
                   </button>
-                  <button
-                    type="button"
-                    disabled={savedToBank}
-                    onClick={handleSaveToBank}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 disabled:opacity-60 cursor-pointer"
-                  >
-                    {savedToBank ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-500" />
-                        Tersimpan
-                      </>
-                    ) : (
-                      <>
-                        <BookmarkPlus className="w-3.5 h-3.5" />
-                        Simpan Batch
-                      </>
-                    )}
-                  </button>
+                  {current.id.startsWith('aiq-') && (
+                    <button
+                      type="button"
+                      disabled={savedToBank}
+                      onClick={handleSaveToBank}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 disabled:opacity-60 cursor-pointer"
+                    >
+                      {savedToBank ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-500" />
+                          Tersimpan
+                        </>
+                      ) : (
+                        <>
+                          <BookmarkPlus className="w-3.5 h-3.5" />
+                          Simpan Batch
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -617,18 +733,20 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <AiQuestionComplaintPanel
-                      key={`modal-cmp-${current.id}`}
-                      language={target.language}
-                      examContext={`${target.variantId.toUpperCase()} · ${target.topicTitle}`}
-                      expectedFormat={current.canonicalFormat}
-                      questionId={current.id}
-                      question={current}
-                      userSelectedIndex={selectedChoice}
-                      onApplyRepair={handleApplyRepair}
-                      onDeleteQuestion={handleDeleteCurrentQuestion}
-                      compact
-                    />
+                    {current.id.startsWith('aiq-') && (
+                      <AiQuestionComplaintPanel
+                        key={`modal-cmp-${current.id}`}
+                        language={target.language}
+                        examContext={`${target.variantId.toUpperCase()} · ${target.topicTitle}`}
+                        expectedFormat={current.canonicalFormat}
+                        questionId={current.id}
+                        question={current}
+                        userSelectedIndex={selectedChoice}
+                        onApplyRepair={handleApplyRepair}
+                        onDeleteQuestion={handleDeleteCurrentQuestion}
+                        compact
+                      />
+                    )}
                   </div>
                 </div>
               )}

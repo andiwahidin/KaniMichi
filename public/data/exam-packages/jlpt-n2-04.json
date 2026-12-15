@@ -1,0 +1,721 @@
+{
+  "id": "jlpt-n2-04",
+  "variantId": "jlpt-n2",
+  "language": "ja",
+  "packageNumber": 4,
+  "title": "JLPT N2 — Paket 4 (Bank Ekspansi)",
+  "subtitle": "Bank Soal Tambahan Resmi N2 (Moji-Goi · Bunpō · ★ · Dokkai · Chōkai)",
+  "difficultyLabel": "JLPT N2 (Menengah-Atas · Lulus ≥ 90/180)",
+  "totalQuestions": 33,
+  "totalDurationSec": 4800,
+  "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
+  "passingBenchmarkLabel": "Lulus ≥ 90/180 (Cutoff 19/60 tiap seksi)",
+  "sections": [
+    {
+      "id": "gengo-dokkai",
+      "order": 1,
+      "title": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
+      "nativeTitle": "言語知識・読解",
+      "timeLimitSec": 3600,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Jawab seluruh butir Moji-Goi, Bunpou, Susun Kalimat ★, dan Dokkai sesuai format kertas ujian JLPT resmi.",
+      "subTypes": [
+        {
+          "id": "moji-kanji-read",
+          "label": "Cara Baca Kanji (漢字読み)",
+          "count": 9
+        },
+        {
+          "id": "moji-kanji-write",
+          "label": "Penulisan Kanji (表記)",
+          "count": 4
+        },
+        {
+          "id": "moji-context",
+          "label": "Kosakata Kontekstual (文脈規定)",
+          "count": 4
+        },
+        {
+          "id": "moji-synonym",
+          "label": "Sinonim & Makna (言い換え類義)",
+          "count": 2
+        },
+        {
+          "id": "bunpou-sentence",
+          "label": "Tata Bahasa Kalimat (文の文法)",
+          "count": 9
+        },
+        {
+          "id": "bunpou-star",
+          "label": "Susun Kalimat ★ (文の組み立て)",
+          "count": 3
+        },
+        {
+          "id": "dokkai-short",
+          "label": "Membaca Pendek (短文読解)",
+          "count": 1
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "jlpt-n2-04-read-1",
+          "kind": "passage",
+          "title": "短文読解：在宅勤務とコミュニケーション",
+          "paragraphs": [
+            "在宅勤務の定着により、通勤時間の削減や柔軟な働き方が実現した一方、社員同士の雑談が減り、新たなアイデアが生まれにくくなったという指摘もある。そのため、出社日を設けて対面での対話を促すハイブリッド型へ移行する企業が増えている。"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jlpt-n2-04-q1",
+          "number": 1,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "新しい制度の導入により、手続きが大幅に<u>簡略化</u>された。",
+          "choices": [
+            "かんりゃくか",
+            "かんたんか",
+            "けんりゃくか",
+            "かんやくか"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「簡略化」 (penyederhanaan) dibaca 「かんりゃくか」."
+        },
+        {
+          "id": "jlpt-n2-04-q2",
+          "number": 2,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "住民の意見を<u>把握</u>したうえで政策を決定する。",
+          "choices": [
+            "ひあく",
+            "はくあく",
+            "はあく",
+            "ばあく"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「把握」 (memahami/menguasai informasi) dibaca 「はあく」."
+        },
+        {
+          "id": "jlpt-n2-04-q3",
+          "number": 3,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この地域では少子高齢化が<u>深刻</u>な課題となっている。",
+          "choices": [
+            "しんこく",
+            "じんこく",
+            "しんごく",
+            "しんきょく"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「深刻」 (serius/parah) dibaca 「しんこく」."
+        },
+        {
+          "id": "jlpt-n2-04-q4",
+          "number": 4,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "商品の品質を<u>維持</u>するために検査を強化した。",
+          "choices": [
+            "ゆいじ",
+            "じじ",
+            "いし",
+            "いじ"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「維持」 (mempertahankan) dibaca 「いじ」."
+        },
+        {
+          "id": "jlpt-n2-04-q5",
+          "number": 5,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "長年の研究が実を結び、画期的な発見に<u>至った</u>。",
+          "choices": [
+            "むかった",
+            "いたった",
+            "とまった",
+            "おちいった"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「至る」 (mencapai titik) dibaca 「いたる」 → 「いたった」."
+        },
+        {
+          "id": "jlpt-n2-04-q6",
+          "number": 6,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "交渉は難航したが、双方の<u>妥協</u>によって合意に達した。",
+          "choices": [
+            "だきょう",
+            "たきょう",
+            "だっきょう",
+            "だごう"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「妥協」 (kompromi) dibaca 「だきょう」."
+        },
+        {
+          "id": "jlpt-n2-04-q7",
+          "number": 7,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "企業は顧客の個人情報を厳重に<u>管理</u>する義務がある。",
+          "choices": [
+            "かんとく",
+            "かんさつ",
+            "かんり",
+            "かんりょう"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「管理」 (pengelolaan) dibaca 「かんり」."
+        },
+        {
+          "id": "jlpt-n2-04-q8",
+          "number": 8,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "長引く不況により、多くの店舗が閉店を<u>余儀なく</u>された。",
+          "choices": [
+            "あまりぎなく",
+            "よけいなく",
+            "よぎなし",
+            "よぎなく"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「余儀なくされる」 (terpaksa) dibaca 「よぎなく」."
+        },
+        {
+          "id": "jlpt-n2-04-q9",
+          "number": 9,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この計画にはまだ検討すべき<u>課題</u>が山積している。",
+          "choices": [
+            "もんだい",
+            "かだい",
+            "だいざい",
+            "わだい"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「課題」 (tantangan/agenda) dibaca 「かだい」."
+        },
+        {
+          "id": "jlpt-n2-04-q10",
+          "number": 10,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "消費者のニーズに<u>おうじて</u>サービスを改善する。",
+          "choices": [
+            "比べて",
+            "沿って",
+            "従って",
+            "応じて"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「おうじて」 (sesuai dengan) ditulis 「応じて」."
+        },
+        {
+          "id": "jlpt-n2-04-q11",
+          "number": 11,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "事故の原因を徹底的に<u>ちょうさ</u>する必要がある。",
+          "choices": [
+            "審査",
+            "調査",
+            "検査",
+            "捜査"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「ちょうさ」 (penyelidikan/survei) ditulis 「調査」."
+        },
+        {
+          "id": "jlpt-n2-04-q12",
+          "number": 12,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "予算の<u>さくげん</u>により、一部事業が見直された。",
+          "choices": [
+            "削除",
+            "削減",
+            "縮小",
+            "減少"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「さくげん」 (pemangkasan anggaran) ditulis 「削減」."
+        },
+        {
+          "id": "jlpt-n2-04-q13",
+          "number": 13,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼の提案は現場の課題を的確に指摘しており、<u>きちょう</u>な意見だ。",
+          "choices": [
+            "尊重",
+            "貴重",
+            "厳重",
+            "慎重"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「きちょう」 (berharga) ditulis 「貴重」."
+        },
+        {
+          "id": "jlpt-n2-04-q14",
+          "number": 14,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "新しいプロジェクトを成功させるには、部署間の（　　　）が欠かせない。",
+          "choices": [
+            "連続",
+            "連想",
+            "連休",
+            "連携"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Koordinasi/kolaborasi antardepartemen memakai 「連携」 (れんけい)."
+        },
+        {
+          "id": "jlpt-n2-04-q15",
+          "number": 15,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この調査結果は、当初の仮説を（　　　）有力な証拠となった。",
+          "choices": [
+            "引き受ける",
+            "見送る",
+            "裏付ける",
+            "取り消す"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「裏付ける」 berarti mendukung/membuktikan kebenaran suatu hipotesis."
+        },
+        {
+          "id": "jlpt-n2-04-q16",
+          "number": 16,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "原料価格の高騰を（　　　）、来月から製品価格を改定いたします。",
+          "choices": [
+            "受けて",
+            "挟んで",
+            "避けて",
+            "越えて"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「〜を受けて」 dalam bahasa bisnis berarti \"menyikapi / sebagai respons atas...\"."
+        },
+        {
+          "id": "jlpt-n2-04-q17",
+          "number": 17,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "議論が白熱し、会議は予定時間を大幅に（　　　）した。",
+          "choices": [
+            "浸透",
+            "超過",
+            "経過",
+            "通過"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Melebihi batas waktu yang ditetapkan memakai 「超過」 (ちょうか)."
+        },
+        {
+          "id": "jlpt-n2-04-q18",
+          "number": 18,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼の説明は要点を押さえていて<u>簡潔</u>だった。",
+          "choices": [
+            "感情的で強い",
+            "曖昧でわかりにくい",
+            "長くて細かい",
+            "短くてわかりやすい"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「簡潔」 berarti ringkas, padat, dan jelas (短くてわかりやすい)."
+        },
+        {
+          "id": "jlpt-n2-04-q19",
+          "number": 19,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "今回の対策は<u>一時的</u>なものにすぎない。",
+          "choices": [
+            "永久的な",
+            "その場限りの",
+            "根本的な",
+            "計画的な"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「一時的」 berarti sementara / jangka pendek (その場限りの)."
+        },
+        {
+          "id": "jlpt-n2-04-q20",
+          "number": 20,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "人口の減少に（　　　）、地方の公共交通機関の維持が難しくなっている。",
+          "choices": [
+            "比べて",
+            "向けて",
+            "伴って",
+            "対して"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「〜に伴って」 berarti \"seiring dengan perubahan A, terjadi pula perubahan B\"."
+        },
+        {
+          "id": "jlpt-n2-04-q21",
+          "number": 21,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "このサービスは年齢や性別（　　　）、どなたでもご利用いただけます。",
+          "choices": [
+            "を問わず",
+            "に限らず",
+            "をめぐって",
+            "をもとに"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「〜を問わず」 berarti \"tanpa memandang / tidak mempersoalkan (usia/gender)\"."
+        },
+        {
+          "id": "jlpt-n2-04-q22",
+          "number": 22,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "何度も確認した（　　　）、重要な書類に誤字が見つかった。",
+          "choices": [
+            "だけあって",
+            "ことに",
+            "にもかかわらず",
+            "ばかりに"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「〜にもかかわらず」 menyatakan hasil yang bertolak belakang dengan upaya sebelumnya."
+        },
+        {
+          "id": "jlpt-n2-04-q23",
+          "number": 23,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼女はプロの料理人（　　　）、どんな食材でも美味しく仕上げる。",
+          "choices": [
+            "くせに",
+            "にしては",
+            "わりに",
+            "だけあって"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「〜だけあって」 memuji sesuatu yang memang sepadan dengan status/pengalamannya."
+        },
+        {
+          "id": "jlpt-n2-04-q24",
+          "number": 24,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "環境問題を解決するには、企業だけでなく消費者一人ひとりの意識を変え（　　　）。",
+          "choices": [
+            "かねない",
+            "ざるを得ない",
+            "っこない",
+            "ほかない"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「V辞書形 + ほかない」 (\"tidak ada jalan lain selain mengubah kesadaran...\")."
+        },
+        {
+          "id": "jlpt-n2-04-q25",
+          "number": 25,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この薬は効果が強い反面、飲み方を誤ると副作用が出（　　　）。",
+          "choices": [
+            "きれない",
+            "かねない",
+            "かねる",
+            "がたい"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「Vます + かねない」 menyatakan kemungkinan terjadinya hal negatif/berbahaya."
+        },
+        {
+          "id": "jlpt-n2-04-q26",
+          "number": 26,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この美術館では、展示室での写真撮影（　　　）、飲食も禁止されている。",
+          "choices": [
+            "に応じて",
+            "はもとより",
+            "にわたって",
+            "をめぐって"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「AはもとよりBも」 berarti \"jangankan A (sudah pasti), B pun juga (dilarang)\"."
+        },
+        {
+          "id": "jlpt-n2-04-q27",
+          "number": 27,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "新しいシステムの導入（　　　）、全社員向けの研修を実施します。",
+          "choices": [
+            "にかけて",
+            "に反して",
+            "を抜きにして",
+            "に先立って"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「〜に先立って」 berarti \"mendahului / sebelum pelaksanaan (penerapan sistem baru)\"."
+        },
+        {
+          "id": "jlpt-n2-04-q28",
+          "number": 28,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼は体調が悪い（　　　）、最後までマラソンを走り抜いた。",
+          "choices": [
+            "につれて",
+            "をもとに",
+            "にもかかわらず",
+            "だけあって"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「〜にもかかわらず」 menyatakan kontras kuat (\"meskipun kondisi badan buruk, tetap berlari sampai finis\")."
+        },
+        {
+          "id": "jlpt-n2-04-q29",
+          "number": 29,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "この地区の再開発計画　＿＿　★　＿＿　＿＿　議論が続いている。",
+          "starTemplate": {
+            "before": "この地区の再開発計画",
+            "after": "議論が続いている。",
+            "starSlotIndex": 1
+          },
+          "choices": [
+            "をめぐって",
+            "行政",
+            "住民と",
+            "の間で"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Urutan tepat: をめぐって → ★住民と → 行政 → の間で (Terkait rencana pembangunan ulang kawasan ini, perdebatan antara warga dan pemerintah masih berlanjut)."
+        },
+        {
+          "id": "jlpt-n2-04-q30",
+          "number": 30,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "彼女は地道な　＿＿　＿＿　★　＿＿　受賞することができた。",
+          "starTemplate": {
+            "before": "彼女は地道な",
+            "after": "受賞することができた。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "最優秀賞を",
+            "ついに",
+            "努力",
+            "の末に"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Urutan tepat: 努力 → の末に → ★ついに → 最優秀賞を (Berkat usaha gigihnya yang tekun, ia akhirnya berhasil meraih penghargaan terbaik)."
+        },
+        {
+          "id": "jlpt-n2-04-q31",
+          "number": 31,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "気温の上昇　＿＿　＿＿　★　＿＿　深刻化している。",
+          "starTemplate": {
+            "before": "気温の上昇",
+            "after": "深刻化している。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "に伴い",
+            "農作物への",
+            "被害が",
+            "各地で"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Urutan tepat: に伴い → 各地で → ★農作物への → 被害が (Seiring kenaikan suhu, kerusakan pada hasil pertanian di berbagai daerah makin parah)."
+        },
+        {
+          "id": "jlpt-n2-04-q32",
+          "number": 32,
+          "sectionId": "gengo-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04-read-1",
+          "prompt": "ハイブリッド型勤務へ移行する企業が増えている理由として最も適切なものはどれか。",
+          "choices": [
+            "通勤時間を増やして社員の健康を管理するため",
+            "在宅勤務の利点を保ちつつ、対面での交流不足を補うため",
+            "オフィスを完全に廃止するため",
+            "在宅勤務のコストが想定以上に高くなったため"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Perusahaan beralih ke sistem hibrida untuk mengatasi berkurangnya obrolan/ide tatap muka sambil mempertahankan fleksibilitas kerja jarak jauh."
+        }
+      ]
+    },
+    {
+      "id": "choukai",
+      "order": 2,
+      "title": "Menyimak (Choukai)",
+      "nativeTitle": "聴解",
+      "timeLimitSec": 1200,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Dengarkan rekaman dialog bahasa Jepang dengan saksama lalu pilih jawaban paling tepat.",
+      "subTypes": [
+        {
+          "id": "choukai-gaiyou",
+          "label": "Pemahaman Garis Besar (概要理解)",
+          "count": 1
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "jlpt-n2-04-aud-1",
+          "kind": "audio",
+          "title": "Chōkai N2 · Kuliah Desain Universal",
+          "audioLocale": "ja-JP",
+          "audioRate": 1,
+          "audioAccentLabel": "Jepang Standar (Tokyo · ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT-N2 (1.00×)",
+          "audioLines": [
+            {
+              "speaker": "講師",
+              "role": "narrator",
+              "text": "ユニバーサルデザインとは、年齢や障害の有無にかかわらず、最初からすべての人が使いやすいように製品や空間を設計する考え方です。特別な人のためだけに作るのではなく、誰にとっても快適であることを目指す点が特徴です。",
+              "pauseAfterMs": 420
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jlpt-n2-04-q33",
+          "number": 33,
+          "sectionId": "choukai",
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04-aud-1",
+          "prompt": "講師が説明しているユニバーサルデザインの特徴は何か。",
+          "choices": [
+            "デザインより製造コストの削減を最優先する点",
+            "障害の有無や年齢を問わず、誰もが使いやすい設計を目指す点",
+            "高齢者専用の特別な設備を後から追加する点",
+            "専門家だけが操作できる高機能な製品を作る点"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pembicara menegaskan inti desain universal adalah merancang sejak awal agar nyaman dipakai semua orang tanpa memandang usia atau disabilitas."
+        }
+      ]
+    }
+  ]
+}
