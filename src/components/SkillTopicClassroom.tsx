@@ -40,6 +40,11 @@ import {
 import { getPreVocabForTopic, getTopicExtraGlossary } from '../utils/wordGlossaryEngine';
 import { InteractiveGlossaryText } from './InteractiveGlossaryText';
 import { PreVocabBriefPanel, SentenceBreakdownPanel } from './PreVocabBriefPanel';
+import {
+  AiTopicPracticeModal,
+  type AiTopicPracticeTarget,
+} from './AiTopicPracticeModal';
+import type { ExamVariantId } from '../types/examPackage';
 
 interface SkillTopicClassroomProps {
   topic: SkillTopicUnit;
@@ -153,6 +158,49 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
   const [practiceSubmitted, setPracticeSubmitted] = useState<boolean>(false);
   const [lastScorePct, setLastScorePct] = useState<number | null>(null);
   const [revealedTranscripts, setRevealedTranscripts] = useState<Record<string, boolean>>({});
+  const [aiTopicTarget, setAiTopicTarget] = useState<AiTopicPracticeTarget | null>(null);
+
+  const openAiTopicPractice = () => {
+    stopAudio();
+    const fallbackVariant: ExamVariantId =
+      topic.language === 'ja'
+        ? 'jlpt-n5'
+        : topic.language === 'ar'
+        ? 'toafl'
+        : topic.language === 'ko'
+        ? 'topik-1'
+        : 'toefl-itp';
+    const resolvedVariant: ExamVariantId =
+      topic.practice.drillVariantId ?? topic.examTags?.[0] ?? fallbackVariant;
+
+    const formula = topic.concept.formulasOrTemplates?.slice(0, 2).join(' | ');
+    const explanationParts = [topic.concept.overview, topic.concept.whatExaminersTest].filter(Boolean);
+    const tipsParts = [
+      ...(topic.tipsAndTraps.timeSavingTips?.slice(0, 1) ?? []),
+      ...(topic.tipsAndTraps.commonTraps?.slice(0, 2) ?? []),
+    ];
+    const exampleSnippets = [
+      topic.workedExample.stimulusText || topic.workedExample.questionPrompt,
+      ...topic.practice.questions.slice(0, 2).map((q) => q.stimulusText || q.prompt),
+    ]
+      .filter((s): s is string => Boolean(s && s.trim()))
+      .slice(0, 3);
+
+    setAiTopicTarget({
+      language: topic.language,
+      variantId: resolvedVariant,
+      sectionId: topic.practice.drillSectionId,
+      subTypeId: topic.practice.drillSubTypeId,
+      topicTitle: `${topic.code} · ${topic.title}`,
+      subtitle: topic.subtitle,
+      formula: formula || undefined,
+      explanation: explanationParts.join(' '),
+      tips: tipsParts.join(' '),
+      examples: exampleSnippets,
+      includeListening: topic.skill === 'listening',
+      defaultCount: 5,
+    });
+  };
 
   // Audio playback state (works for both Stage 2 worked example and Stage 4 practice items)
   const [playingAudioKey, setPlayingAudioKey] = useState<string | null>(null);
@@ -193,6 +241,7 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
     setPracticeSubmitted(false);
     setLastScorePct(null);
     setRevealedTranscripts({});
+    setAiTopicTarget(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topic.id]);
 
@@ -1259,6 +1308,15 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
                       <span>Ulangi Latihan</span>
                     </button>
 
+                    <button
+                      type="button"
+                      onClick={() => openAiTopicPractice()}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 dark:bg-white px-4 py-2 text-xs font-bold text-white dark:text-slate-900 hover:opacity-90 whitespace-nowrap cursor-pointer"
+                    >
+                      <Sparkles className="h-3.5 w-3.5" />
+                      <span>Buat 5 Soal AI Topik Ini</span>
+                    </button>
+
                     {topic.practice.drillVariantId && (
                       <button
                         type="button"
@@ -1297,8 +1355,18 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
                       {topic.practice.instructions}
                     </p>
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
-                    Terjawab {Object.keys(practiceAnswers).length}/{practiceQuestions.length}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openAiTopicPractice()}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-bold text-white dark:text-slate-900 hover:opacity-90 whitespace-nowrap cursor-pointer"
+                    >
+                      <Sparkles className="h-3.5 w-3.5" />
+                      <span>Buat 5 Soal AI Topik Ini</span>
+                    </button>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+                      Terjawab {Object.keys(practiceAnswers).length}/{practiceQuestions.length}
+                    </div>
                   </div>
                 </div>
 
@@ -1702,6 +1770,11 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
           </div>
         </aside>
       </div>
+
+      <AiTopicPracticeModal
+        target={aiTopicTarget}
+        onClose={() => setAiTopicTarget(null)}
+      />
     </div>
   );
 };

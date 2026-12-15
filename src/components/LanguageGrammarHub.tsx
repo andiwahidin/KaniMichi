@@ -17,6 +17,12 @@ import { formatArabicDisplay } from '../utils/arabic';
 import { speakText, stopSpeech } from '../utils/audio';
 import { SRS_STAGE_NAMES, formatRelativeTime } from '../utils/srs';
 import { AiExplainButton } from './AiExplainButton';
+import {
+  AiTopicPracticeModal,
+  type AiTopicPracticeTarget,
+} from './AiTopicPracticeModal';
+import { ExamFormattedText, getExamChoiceBadge } from './ExamPromptRenderer';
+import type { ExamVariantId } from '../types/examPackage';
 
 type GrammarMode = 'browse' | 'review' | 'quiz';
 
@@ -52,6 +58,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
   const [outcomeNote, setOutcomeNote] = useState<string | null>(null);
   const [score, setScore] = useState({ correct: 0, total: 0 });
   const [done, setDone] = useState(false);
+  const [aiTopicTarget, setAiTopicTarget] = useState<AiTopicPracticeTarget | null>(null);
 
   const isAr = lang === 'ar';
   const isKo = lang === 'ko';
@@ -162,6 +169,75 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
     setMode('quiz');
   };
 
+  const resolveVariantForItem = (tracksList?: string[]): ExamVariantId => {
+    if (isAr) return 'toafl';
+    if (isKo) {
+      return tracksList?.some((t) => /topik-?2/i.test(t)) ? 'topik-2' : 'topik-1';
+    }
+    if (tracksList?.some((t) => /ielts/i.test(t))) return 'ielts';
+    if (tracksList?.some((t) => /toeic/i.test(t))) return 'toeic';
+    if (tracksList?.some((t) => /ibt/i.test(t))) return 'toefl-ibt';
+    return 'toefl-itp';
+  };
+
+  const resolveGrammarSectionId = (variantId: ExamVariantId): string => {
+    if (variantId === 'toafl') return 'tarakib';
+    if (variantId === 'topik-1') return 'topik1-reading';
+    if (variantId === 'topik-2') return 'topik2-reading';
+    if (variantId === 'toeic') return 'toeic-reading';
+    if (variantId === 'ielts') return 'ielts-reading';
+    if (variantId === 'toefl-ibt') return 'ibt-reading';
+    return 'structure';
+  };
+
+  const openAiPracticeForItem = (item: LangGrammarItem) => {
+    const vId = resolveVariantForItem(item.tracks);
+    setAiTopicTarget({
+      language: lang,
+      variantId: vId,
+      sectionId: resolveGrammarSectionId(vId),
+      topicTitle: item.title,
+      subtitle: item.category,
+      formula: item.formula,
+      explanation: item.explanationId,
+      tips: item.keyTip,
+      examples: item.examples.map((ex) => ex.sentence),
+      includeListening: false,
+      defaultCount: 5,
+    });
+  };
+
+  const openAiPracticeForCurrentFilter = () => {
+    const activePool = filteredItems.length > 0 ? filteredItems : items;
+    const sampleTracks =
+      trackFilter !== 'all' ? [trackFilter] : activePool[0]?.tracks ?? [];
+    const vId = resolveVariantForItem(sampleTracks);
+    const topicName =
+      categoryFilter !== 'all'
+        ? categoryFilter
+        : isAr
+        ? 'Qawaid Nahwu & Shorof TOAFL'
+        : isKo
+        ? 'Tata Bahasa Korea (문법 TOPIK)'
+        : 'Grammar, Structure & Written Expression';
+    const sampleTitles = activePool
+      .slice(0, 6)
+      .map((it) => `${it.title} (${it.formula})`)
+      .join('; ');
+    setAiTopicTarget({
+      language: lang,
+      variantId: vId,
+      sectionId: resolveGrammarSectionId(vId),
+      topicTitle: topicName,
+      subtitle: trackFilter !== 'all' ? trackFilter.toUpperCase() : undefined,
+      explanation: sampleTitles
+        ? `Cakup variasi kaidah dalam sub-bagian ini: ${sampleTitles}`
+        : undefined,
+      includeListening: false,
+      defaultCount: 5,
+    });
+  };
+
   const handleSelectAnswer = (choiceIdx: number) => {
     if (submitted) return;
     const current = queue[qIdx];
@@ -255,7 +331,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
                 </span>
               </p>
             </div>
-            <div className="flex items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setMode('browse')}
@@ -270,8 +346,31 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
               >
                 Latihan Lagi
               </button>
+              {queue.length === 1 && queue[0] ? (
+                <button
+                  type="button"
+                  onClick={() => openAiPracticeForItem(queue[0])}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  Buat 5 Soal AI Kaidah Ini
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={openAiPracticeForCurrentFilter}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  Buat 5 Soal AI Topik Ini
+                </button>
+              )}
             </div>
           </div>
+          <AiTopicPracticeModal
+            target={aiTopicTarget}
+            onClose={() => setAiTopicTarget(null)}
+          />
         </main>
       );
     }
@@ -287,7 +386,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
 
     return (
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => setMode('browse')}
@@ -296,8 +395,18 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
             <ArrowLeft className="w-4 h-4" />
             Kembali ke Daftar Kaidah
           </button>
-          <div className="text-xs font-semibold font-mono-num text-slate-500">
-            {mode === 'review' ? 'Ulasan SRS' : 'Kuis Struktur'} · {qIdx + 1} / {queue.length}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => openAiPracticeForItem(current)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              Buat 5 Soal AI Kaidah Ini
+            </button>
+            <div className="text-xs font-semibold font-mono-num text-slate-500">
+              {mode === 'review' ? 'Ulasan SRS' : 'Kuis Struktur'} · {qIdx + 1} / {queue.length}
+            </div>
           </div>
         </div>
 
@@ -313,11 +422,11 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
 
           <div
             dir={isAr ? 'rtl' : 'ltr'}
-            className={`p-4 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white ${
-              isAr ? 'font-ar text-2xl' : 'text-base font-medium leading-relaxed'
+            className={`p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white leading-loose ${
+              isAr ? 'font-ar text-2xl text-right' : 'text-base sm:text-lg font-medium'
             }`}
           >
-            {renderText(current.quiz.sentence)}
+            <ExamFormattedText text={current.quiz.sentence} transformText={renderText} />
           </div>
 
           <div className="space-y-2.5">
@@ -346,7 +455,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
                   className={`w-full text-left px-4 py-3 rounded-lg border text-sm font-medium transition-colors cursor-pointer disabled:cursor-default ${style}`}
                 >
                   <span className="font-mono-num font-bold mr-2.5">
-                    {String.fromCharCode(65 + cIdx)}.
+                    {getExamChoiceBadge(lang, cIdx)}.
                   </span>
                   <span dir={isAr ? 'rtl' : 'ltr'} className={isAr ? 'font-ar text-lg' : ''}>
                     {renderText(choice)}
@@ -398,7 +507,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
                 label="Jelaskan Lebih Sederhana & Beri Contoh Baru (AI)"
                 compact
               />
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={handleNext}
@@ -407,10 +516,22 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
                   {qIdx + 1 < queue.length ? 'Soal Berikutnya' : 'Lihat Ringkasan'}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
+                <button
+                  type="button"
+                  onClick={() => openAiPracticeForItem(current)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 hover:border-sky-500 cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-sky-500" />
+                  Latih Lagi dengan 5 Soal AI
+                </button>
               </div>
             </div>
           )}
         </div>
+        <AiTopicPracticeModal
+          target={aiTopicTarget}
+          onClose={() => setAiTopicTarget(null)}
+        />
       </main>
     );
   }
@@ -509,6 +630,15 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
               </option>
             ))}
           </select>
+
+          <button
+            type="button"
+            onClick={openAiPracticeForCurrentFilter}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            Soal AI Topik Ini
+          </button>
         </div>
       </section>
 
@@ -652,6 +782,14 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
                       )}
                       <button
                         type="button"
+                        onClick={() => openAiPracticeForItem(item)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 hover:border-sky-500 cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-sky-500" />
+                        Soal AI (5)
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => startPracticeQuiz([item])}
                         className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${accentBtnClass}`}
                       >
@@ -665,6 +803,11 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
           );
         })}
       </section>
+
+      <AiTopicPracticeModal
+        target={aiTopicTarget}
+        onClose={() => setAiTopicTarget(null)}
+      />
     </main>
   );
 };

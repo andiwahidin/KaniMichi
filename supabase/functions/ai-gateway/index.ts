@@ -2334,6 +2334,7 @@ ${inputLines}`;
       const subTypeId = String(body.subTypeId || '');
       const subTypeLabel = String(body.subTypeLabel || '');
       const sectionId = String(body.sectionId || '');
+      const topicContext = String(body.topicContext || '').trim().slice(0, 1200);
       const includeListening = body.includeListening !== false;
       const targetCount = Math.max(4, Math.min(16, Number(body.count) || (mode === 'adaptive-pack' ? 15 : 8)));
       const avoidPrompts = Array.isArray(body.avoidPrompts) ? body.avoidPrompts : [];
@@ -2344,6 +2345,9 @@ ${inputLines}`;
               .map((p: unknown) => String(p).slice(0, 80))
               .join('\n- ')}`
           : '';
+      const topicBlock = topicContext
+        ? `\nFOKUS MATERI / KAIDAH WAJIB (SELURUH ${targetCount} soal HARUS menguji topik/kaidah/pola spesifik ini dengan variasi konteks & pengecoh ujian asli — JANGAN melenceng ke topik lain):\n${topicContext}\n`
+        : '';
 
       const langSpec =
         safeLang === 'ja'
@@ -2403,7 +2407,7 @@ ${inputLines}`;
 ${modeInstructions}
 
 ${langSpec}
-${avoidBlock}
+${topicBlock}${avoidBlock}
 
 ATURAN KUALITAS & FORMAT SOAL ASLI WAJIB:
 1. Setiap soal HARUS memiliki tepat 4 pilihan jawaban (choices) yang semuanya unik dan HANYA 1 jawaban benar.

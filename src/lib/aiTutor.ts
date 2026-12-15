@@ -644,6 +644,7 @@ type GenerateQuestionsParams = {
   sectionId?: string;
   subTypeId?: string;
   subTypeLabel?: string;
+  topicContext?: string;
   includeListening?: boolean;
   count?: number;
   avoidPrompts?: string[];
@@ -732,9 +733,14 @@ function buildCompactQuestionGenPrompt(params: GenerateQuestionsParams): string 
       ? `Buat ${targetCount} soal adaptif lintas rank 1..5 (${includeListening ? '2 soal listening' : 'semua teks'}).`
       : `Buat ${targetCount} soal ${variantId}${sectionId && sectionId !== 'all' ? ` seksi ${sectionId}` : ''}${subTypeId && subTypeId !== 'all' ? ` tipe ${subTypeLabel || subTypeId}` : ''}. ${includeListening ? '1 soal listening.' : 'Semua teks.'}`;
 
+  const topicLine = params.topicContext?.trim()
+    ? `FOKUS WAJIB (semua soal HARUS menguji materi/kaidah ini): ${params.topicContext.trim().slice(0, 600)}`
+    : '';
+
   return [
     'MODE JSON RINGKAS: Balas HANYA 1 JSON valid tanpa markdown/teks lain.',
     `Target: ${langHint}. ${taskLine}`,
+    topicLine,
     avoidList ? `Hindari: ${avoidList}` : '',
     'Schema: {"q":[{"r":1,"s":"sectionId","st":"subTypeLabel","l":false,"t":"bacaan singkat jika perlu","d":[{"o":"f","x":"dialog"}],"p":"kalimat soal","ps":"instruksi singkat Indonesia","c":["A","B","C","D"],"a":0,"e":"penjelasan 1 kalimat Indonesia"}]}',
     'Aturan: c=4 pilihan unik, a=0..3 bervariasi, e=1 kalimat Indonesia singkat. Jika ada kata/kanji yang digarisbawahi, WAJIB bungkus dengan <u>...</u> di p/t (contoh: <u>今</u>、何時ですか。); untuk rumpang pakai （　　　） atau ______; untuk JLPT ★ pakai ＿＿ ＿＿ ★ ＿＿; untuk error-ID pakai <u>frasa</u> (A)..(D). Jika l:true isi d 2-3 baris (o:"f"|"m"|"n"); jika l:false kosongkan d:[].',

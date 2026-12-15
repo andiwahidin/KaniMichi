@@ -20,6 +20,11 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { AiExplainButton } from './AiExplainButton';
+import {
+  AiTopicPracticeModal,
+  type AiTopicPracticeTarget,
+} from './AiTopicPracticeModal';
+import type { ExamVariantId } from '../types/examPackage';
 import { useIsAudioPlaying } from '../hooks/useIsAudioPlaying';
 import { JLPT_LEVELS, loadGrammarDataset } from '../data/grammar';
 import {
@@ -104,6 +109,7 @@ export const GrammarHub: React.FC = () => {
   const [stageFilter, setStageFilter] = useState<StageFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [detailPoint, setDetailPoint] = useState<GrammarPoint | null>(null);
+  const [aiTopicTarget, setAiTopicTarget] = useState<AiTopicPracticeTarget | null>(null);
 
   // Active study session state
   const [mode, setMode] = useState<HubMode>('catalog');
@@ -364,6 +370,48 @@ export const GrammarHub: React.FC = () => {
     setSessionDone(false);
     resetQuestionUi();
     setMode('drill');
+  };
+
+  const openAiPracticeForPoint = (pt: GrammarPoint) => {
+    const vId = `jlpt-n${pt.jlpt}` as ExamVariantId;
+    const secId = pt.jlpt <= 2 ? 'gengo-dokkai' : 'bunpou-dokkai';
+    setDetailPoint(null);
+    setAiTopicTarget({
+      language: 'ja',
+      variantId: vId,
+      sectionId: secId,
+      subTypeId: 'bunpou-sentence',
+      topicTitle: `${pt.pattern} (${tId(pt.meaning)})`,
+      subtitle: `JLPT N${pt.jlpt} Bunpou`,
+      formula: pt.structure,
+      explanation: tId(pt.explanation),
+      tips: pt.confusableWith ? tId(pt.confusableWith) : undefined,
+      examples: pt.examples.map((ex) => ex.jp),
+      includeListening: false,
+      defaultCount: 5,
+    });
+  };
+
+  const openAiPracticeForLevel = () => {
+    const vId = `jlpt-n${selectedLevel}` as ExamVariantId;
+    const secId = selectedLevel <= 2 ? 'gengo-dokkai' : 'bunpou-dokkai';
+    const samplePatterns = filteredPoints
+      .slice(0, 8)
+      .map((pt) => `${pt.pattern} (${pt.structure})`)
+      .join('; ');
+    setAiTopicTarget({
+      language: 'ja',
+      variantId: vId,
+      sectionId: secId,
+      subTypeId: 'bunpou-sentence',
+      topicTitle: `Tata Bahasa JLPT N${selectedLevel} (Bunpou)`,
+      subtitle: searchQuery.trim() ? `Filter: "${searchQuery.trim()}"` : `Level N${selectedLevel}`,
+      explanation: samplePatterns
+        ? `Uji pola-pola tata bahasa JLPT N${selectedLevel} berikut dalam kalimat rumpang （　　　） dan susun kalimat ★: ${samplePatterns}`
+        : undefined,
+      includeListening: false,
+      defaultCount: 5,
+    });
   };
 
   const exitToCatalog = () => {
@@ -1416,7 +1464,15 @@ export const GrammarHub: React.FC = () => {
               </button>
             )}
 
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={openAiPracticeForLevel}
+                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-sky-500 text-xs sm:text-sm font-bold w-full sm:w-auto shrink-0 cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4 text-sky-500" />
+                Soal AI {activeLevelMeta.code}
+              </button>
               {allDuePoints.length > 0 ? (
                 <button
                   type="button"
@@ -1711,6 +1767,15 @@ export const GrammarHub: React.FC = () => {
                       <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"
+                          onClick={() => openAiPracticeForPoint(detailPoint)}
+                          className="min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 cursor-pointer"
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                          Soal AI Pola Ini (5)
+                        </button>
+
+                        <button
+                          type="button"
                           onClick={() => startDrillSession([detailPoint])}
                           className="min-h-[42px] px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
                         >
@@ -1750,6 +1815,11 @@ export const GrammarHub: React.FC = () => {
           </div>
         </div>
       )}
+
+      <AiTopicPracticeModal
+        target={aiTopicTarget}
+        onClose={() => setAiTopicTarget(null)}
+      />
     </main>
   );
 };

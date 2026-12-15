@@ -2188,6 +2188,7 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
         subTypeId = '',
         subTypeLabel = '',
         sectionId = '',
+        topicContext = '',
         includeListening = true,
         count = mode === 'adaptive-pack' ? 15 : 8,
         avoidPrompts = [],
@@ -2198,6 +2199,7 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
         subTypeId?: string;
         subTypeLabel?: string;
         sectionId?: string;
+        topicContext?: string;
         includeListening?: boolean;
         count?: number;
         avoidPrompts?: string[];
@@ -2206,6 +2208,10 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
       const safeLang: 'ja' | 'en' | 'ar' | 'ko' =
         language === 'en' || language === 'ar' || language === 'ko' ? language : 'ja';
       const targetCount = Math.max(4, Math.min(16, Number(count) || (mode === 'adaptive-pack' ? 15 : 8)));
+      const cleanTopicContext = String(topicContext || '').trim().slice(0, 1200);
+      const topicBlock = cleanTopicContext
+        ? `\nFOKUS MATERI / KAIDAH WAJIB (SELURUH ${targetCount} soal HARUS menguji topik/kaidah/pola spesifik ini dengan variasi konteks & pengecoh ujian asli — JANGAN melenceng ke topik lain):\n${cleanTopicContext}\n`
+        : '';
       const avoidBlock =
         Array.isArray(avoidPrompts) && avoidPrompts.length > 0
           ? `\nHindari mengulang topik/kalimat berikut:\n- ${avoidPrompts.slice(0, 12).map((p) => String(p).slice(0, 80)).join('\n- ')}`
@@ -2269,7 +2275,7 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
 ${modeInstructions}
 
 ${langSpec}
-${avoidBlock}
+${topicBlock}${avoidBlock}
 
 ATURAN KUALITAS & FORMAT SOAL ASLI WAJIB:
 1. Setiap soal HARUS memiliki tepat 4 pilihan jawaban (choices) yang semuanya unik, masuk akal sebagai pengecoh, dan HANYA 1 jawaban yang mutlak benar.
