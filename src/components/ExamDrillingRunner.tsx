@@ -1223,9 +1223,19 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                   {q.explanationId}
                 </p>
                 <AiExplainButton
+                  key={q.id}
                   language={variantMeta.language}
                   examContext={`Drilling ${variantMeta.label} · ${q.subTypeLabel}`}
-                  content={q.promptSub ? `${q.prompt}\n${q.promptSub}` : q.prompt}
+                  content={[
+                    stim?.paragraphs?.length ? `Wacana:\n${stim.paragraphs.join('\n')}` : '',
+                    stim?.audioLines?.length
+                      ? `Transkrip Audio:\n${stim.audioLines.map((l) => `${l.speaker}: ${l.text}`).join('\n')}`
+                      : '',
+                    q.prompt,
+                    q.promptSub || '',
+                  ]
+                    .filter(Boolean)
+                    .join('\n')}
                   choices={q.choices}
                   correctAnswer={correctText}
                   userAnswer={typeof userAnswer === 'string' ? userAnswer : q.choices[Number(userAnswer)]}

@@ -20,6 +20,10 @@ import {
   type ServerDialogueCueInput,
   type ServerSpeakerRole,
 } from './server/dialogueTts';
+import {
+  buildVerifiedQuestionGenPrompt,
+  sanitizeAndVerifyGeneratedQuestions,
+} from './src/utils/aiQuestionValidator';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -2108,21 +2112,27 @@ Berikan seluruh penjelasan, komentar, catatan pelafalan/kelancaran, perbandingan
         return;
       }
 
-      const prompt = `Kamu adalah Tutor Bahasa terbaik untuk pelajar Indonesia.
-Tugasmu: Terjemahkan dan jelaskan materi/soal berikut ke dalam Bahasa Indonesia yang alami, sangat mudah dipahami, dan membantu pelajar lulus ujian.
+      const prompt = `Kamu adalah Tutor Bahasa senior untuk pelajar Indonesia.
+Tugasmu: Terjemahkan dan jelaskan soal/materi bahasa berikut dalam Bahasa Indonesia yang akurat, jernih, dan langsung menjawab inti soal.
+
+ATURAN WAJIB:
+1. "translationId": WAJIB menerjemahkan kalimat/wacana bahasa target (${language.toUpperCase()}) yang sebenarnya secara alami ke Bahasa Indonesia (jika soal berbentuk rumpang atau susun kata ★, tuliskan dulu kalimat lengkapnya dengan jawaban benar lalu terjemahannya). JANGAN hanya menyalin rumus atau penjelasan tata bahasa ke field translationId!
+2. "explanationId": Jelaskan secara spesifik mengapa "${correctAnswer || 'jawaban benar'}" adalah satu-satunya pilihan yang tepat secara tata bahasa/kosakata/konteks pada soal ini.${userAnswer && correctAnswer && userAnswer !== correctAnswer ? ` Jelaskan singkat juga mengapa pilihan pelajar ("${userAnswer}") kurang tepat.` : ''}
+3. "keyPointsId": 2–3 poin ringkas kosakata/pola tata bahasa kunci yang muncul di soal ini (sertakan bacaan/romaji untuk Jepang/Korea atau harakat untuk Arab bila relevan).
+4. "examTipId": 1 tips taktis singkat agar pelajar cepat mengenali pola serupa saat ujian.
 
 Bahasa materi: ${language.toUpperCase()}
 Jenis materi: ${contextType}
-Isi materi / soal:
+Isi soal / teks target:
 ${content}
-${choices.length > 0 ? `\nPilihan jawaban: ${choices.join(' | ')}` : ''}
+${choices.length > 0 ? `\nPilihan jawaban:\n${choices.map((c, i) => `${i + 1}. ${c}`).join('\n')}` : ''}
 ${correctAnswer ? `\nJawaban benar: ${correctAnswer}` : ''}
 ${userAnswer ? `\nJawaban pelajar: ${userAnswer}` : ''}
-${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indonesia): ${existingNote}` : ''}`;
+${existingNote ? `\nKonteks topik & catatan singkat: ${existingNote}` : ''}`;
 
       const { result: response } = await executeWithAccountKeyFailover(cred.keys, (ai) =>
         generateWithFallback(ai, {
-          models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
+          models: ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
           contents: prompt,
           config: {
             responseMimeType: 'application/json',
@@ -2132,17 +2142,18 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
               properties: {
                 translationId: {
                   type: Type.STRING,
-                  description: 'Terjemahan Bahasa Indonesia yang akurat dan natural.',
+                  description:
+                    'Terjemahan Bahasa Indonesia yang akurat dan natural dari kalimat/wacana bahasa target pada soal (bukan deskripsi rumus).',
                 },
                 explanationId: {
                   type: Type.STRING,
                   description:
-                    'Penjelasan mudah dipahami mengapa jawaban tersebut benar atau bagaimana cara mengingat pola/kata ini.',
+                    'Penjelasan jelas mengapa jawaban benar tersebut tepat pada soal ini dan mengapa opsi salah tidak cocok.',
                 },
                 keyPointsId: {
                   type: Type.ARRAY,
                   items: { type: Type.STRING },
-                  description: '2-3 poin ringkas kosakata/tata bahasa kunci.',
+                  description: '2-3 poin ringkas kosakata/tata bahasa kunci dari soal ini.',
                 },
                 examTipId: {
                   type: Type.STRING,
@@ -2207,96 +2218,35 @@ ${existingNote ? `\nCatatan referensi (terjemahkan & sederhanakan ke Bahasa Indo
 
       const safeLang: 'ja' | 'en' | 'ar' | 'ko' =
         language === 'en' || language === 'ar' || language === 'ko' ? language : 'ja';
-      const targetCount = Math.max(4, Math.min(16, Number(count) || (mode === 'adaptive-pack' ? 15 : 8)));
-      const cleanTopicContext = String(topicContext || '').trim().slice(0, 1200);
-      const topicBlock = cleanTopicContext
-        ? `\nFOKUS MATERI / KAIDAH WAJIB (SELURUH ${targetCount} soal HARUS menguji topik/kaidah/pola spesifik ini dengan variasi konteks & pengecoh ujian asli — JANGAN melenceng ke topik lain):\n${cleanTopicContext}\n`
-        : '';
-      const avoidBlock =
-        Array.isArray(avoidPrompts) && avoidPrompts.length > 0
-          ? `\nHindari mengulang topik/kalimat berikut:\n- ${avoidPrompts.slice(0, 12).map((p) => String(p).slice(0, 80)).join('\n- ')}`
-          : '';
-
-      const langSpec =
-        safeLang === 'ja'
-          ? `BAHASA JEPANG — STANDAR RESMI JLPT N5–N1:
-- difficultyRank 1 = JLPT N5 (variantId: "jlpt-n5", difficultyTier: "N5")
-- difficultyRank 2 = JLPT N4 (variantId: "jlpt-n4", difficultyTier: "N4")
-- difficultyRank 3 = JLPT N3 (variantId: "jlpt-n3", difficultyTier: "N3")
-- difficultyRank 4 = JLPT N2 (variantId: "jlpt-n2", difficultyTier: "N2")
-- difficultyRank 5 = JLPT N1 (variantId: "jlpt-n1", difficultyTier: "N1")
-- Pastikan kanji, kosakata, dan pola tata bahasa BENAR-BENAR sesuai level JLPT masing-masing (N5 hanya kosakata/kanji dasar N5, N1 kosakata/bunpou mahir N1).
-- Gunakan format soal JLPT asli:
-  * sectionId "moji-goi" (subTypeId: "moji-kanji-read" | "moji-context" | "moji-synonym")
-  * sectionId "bunpou" (subTypeId: "bunpou-sentence" atau "bunpou-star" untuk soal susun kata ★)
-  * sectionId "dokkai" (subTypeId: "dokkai-short" dengan passageText Jepang singkat 2–4 kalimat)
-  * sectionId "choukai" (subTypeId: "choukai-point" | "choukai-kadai", isListening: true, dialogueLines 3–5 baris dialog alami pria/wanita/narator bahasa Jepang tanpa label pembicara di dalam field text).`
-          : safeLang === 'en'
-            ? `BAHASA INGGRIS — STANDAR RESMI CEFR A1–C1 & TOEFL/IELTS/TOEIC:
-- difficultyRank 1 = A1 ("A1"), 2 = A2 ("A2"), 3 = B1 ("B1"), 4 = B2 ("B2"), 5 = C1 ("C1")
-- Format soal ujian asli sesuai variantId (${variantId}):
-  * sectionId "structure" (subTypeId: "grammar-completion" | "error-identification" | "toeic-part5")
-  * sectionId "reading" (subTypeId: "reading-inference" | "ielts-tfng" | "reading-main-idea", sertakan passageText 2–4 kalimat autentik)
-  * sectionId "listening" (subTypeId: "listening-short-conv", isListening: true, dialogueLines 3–5 baris dialog alami berbahasa Inggris antara 2 pembicara pria/wanita tanpa menulis nama pembicara di dalam field text).`
-            : safeLang === 'ko'
-              ? `BAHASA KOREA — STANDAR RESMI TOPIK I (1–2급) & TOPIK II (3–6급):
-- difficultyRank 1 = TOPIK 1급 (variantId: "topik-1", difficultyTier: "TOPIK 1급")
-- difficultyRank 2 = TOPIK 2급 (variantId: "topik-1", difficultyTier: "TOPIK 2급")
-- difficultyRank 3 = TOPIK 3급 (variantId: "topik-2", difficultyTier: "TOPIK 3급")
-- difficultyRank 4 = TOPIK 4급 (variantId: "topik-2", difficultyTier: "TOPIK 4급")
-- difficultyRank 5 = TOPIK 5급–6급 (variantId: "topik-2", difficultyTier: "TOPIK 5급")
-- Gunakan Hangul alami sesuai level TOPIK I (dasar kehidupan sehari-hari) atau TOPIK II (menengah-mahir berita/akademik).
-- Format soal TOPIK asli:
-  * sectionId "reading" (subTypeId: "topik-vocab-grammar" | "topik-reading-topic" | "topik-reading-detail", sertakan passageText Hangul 2–4 kalimat untuk soal bacaan)
-  * sectionId "listening" (subTypeId: "topik-listening-response" | "topik-listening-detail", isListening: true, dialogueLines 3–5 baris percakapan alami Bahasa Korea pria/wanita/narator tanpa label nama pembicara di field text).`
-              : `BAHASA ARAB FUSHA — STANDAR RESMI CEFR A1–C1 & TOAFL:
-- difficultyRank 1 = A1 ("A1"), 2 = A2 ("A2"), 3 = B1 ("B1"), 4 = B2 ("B2"), 5 = C1 ("C1")
-- Gunakan Bahasa Arab Fusha berharakat rapi dan jelas.
-- Format soal TOAFL asli (variantId: "toafl"):
-  * sectionId "tarakib" (subTypeId: "tarakib-nahwu" | "tarakib-sharf" | "mufradat-context")
-  * sectionId "qiraah" (subTypeId: "qiraah-short", sertakan passageText Arab Fusha 2–4 kalimat)
-  * sectionId "istima" (subTypeId: "istima-dialog", isListening: true, dialogueLines 3–5 baris percakapan Arab Fusha berharakat antara 2 pembicara pria/wanita tanpa menulis nama pembicara di dalam field text).`;
-
-      const modeInstructions =
-        mode === 'adaptive-pack'
-          ? `BUAT PAKET TES PENEMPATAN ADAPTIF berisi TEPAT ${targetCount} soal segar berjenjang lintas 5 tingkat kesulitan (3 soal untuk setiap difficultyRank 1, 2, 3, 4, dan 5):
-- Di setiap difficultyRank (1..5), variasikan keterampilan: minimal mencakup Vocab/Grammar, Reading singkat, dan total ${includeListening ? '3 sampai 4' : '0'} soal Listening (isListening: true) tersebar di rank 1, 2, 3, dan 4 agar kemampuan menyimak juga terkalibrasi!`
-          : `BUAT BATCH SOAL LATIHAN DRILLING berisi TEPAT ${targetCount} soal segar untuk ujian "${variantId}"${
-              sectionId && sectionId !== 'all' ? ` pada seksi "${sectionId}"` : ''
-            }${
-              subTypeId && subTypeId !== 'all' ? ` dengan tipe soal "${subTypeLabel || subTypeId}"` : ''
-            }.${
-              includeListening
-                ? ' Sertakan minimal 2 soal Listening (isListening: true) dengan dialogueLines jika seksi mengizinkan atau jika diminta seksi Listening.'
-                : ' Fokus pada soal teks (isListening: false).'
-            }`;
-
-      const prompt = `Kamu adalah pembuat soal ujian sertifikasi bahasa profesional (JLPT / TOEFL / IELTS / TOEIC / TOAFL / TOPIK I & II).
-${modeInstructions}
-
-${langSpec}
-${topicBlock}${avoidBlock}
-
-ATURAN KUALITAS & FORMAT SOAL ASLI WAJIB:
-1. Setiap soal HARUS memiliki tepat 4 pilihan jawaban (choices) yang semuanya unik, masuk akal sebagai pengecoh, dan HANYA 1 jawaban yang mutlak benar.
-2. answerIndex adalah indeks 0, 1, 2, atau 3 yang menunjuk ke jawaban benar di array choices (variasikan posisi 0/1/2/3 secara merata!).
-3. explanationId HARUS ditulis dalam Bahasa Indonesia yang jelas, ringkas, dan menjelaskan mengapa jawaban benar serta mengapa pengecoh lain salah.
-4. promptSub adalah instruksi singkat dalam Bahasa Indonesia (seperti rubrik soal asli). JANGAN menuliskan ulang kata target di dalam tanda kurung pada promptSub bila sudah digarisbawahi dengan <u>...</u> di prompt.
-5. FORMAT VISUAL SEPERTI LEMBAR SOAL ASLI:
-   - Jika soal menanyakan kanji/kata/frasa yang digarisbawahi, WAJIB bungkus kata target di dalam prompt atau passageText dengan tag <u>...</u> (contoh: "<u>今</u>、何時ですか。").
-   - Untuk soal isian rumpang, gunakan （　　　） untuk Jepang/Korea atau ______ untuk Inggris/Arab.
-   - Untuk soal susun kalimat JLPT ★, gunakan format 4 slot: "＿＿ ＿＿ ★ ＿＿".
-   - Untuk soal Error Identification TOEFL ITP / TOAFL, tandai 4 segmen uji dengan format "<u>teks</u> (A) ... <u>teks</u> (B) ... <u>teks</u> (C) ... <u>teks</u> (D)".
-6. Jika isListening = true, WAJIB isi dialogueLines (3–5 baris percakapan dengan speaker, role: "female" | "male" | "narrator", dan text hanya berisi kalimat yang diucapkan) serta situationId (konteks singkat dalam Bahasa Indonesia). Jika isListening = false, kosongkan dialogueLines sebagai [].
-7. Jangan membuat soal ambigu atau memiliki dua jawaban benar.`;
+      const targetCount = Math.max(
+        4,
+        Math.min(16, Number(count) || (mode === 'adaptive-pack' ? 15 : 8))
+      );
+      const requestCount = Math.min(16, targetCount + (targetCount <= 8 ? 2 : 1));
+      const genSpec = {
+        mode: (mode === 'adaptive-pack' ? 'adaptive-pack' : 'drilling-batch') as
+          | 'adaptive-pack'
+          | 'drilling-batch',
+        language: safeLang,
+        variantId,
+        sectionId,
+        subTypeId,
+        subTypeLabel,
+        topicContext: String(topicContext || '').trim().slice(0, 1200),
+        includeListening: includeListening !== false,
+        count: targetCount,
+        avoidPrompts: Array.isArray(avoidPrompts) ? avoidPrompts : [],
+      };
+      const prompt = buildVerifiedQuestionGenPrompt(genSpec, requestCount);
 
       const { result: response, usedKeyLabel } = await executeWithAccountKeyFailover(
         cred.keys,
         (ai) =>
           generateWithFallback(ai, {
-            models: ['gemini-3.1-flash-lite', 'gemini-4-hydrogen'],
+            models: ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
             contents: prompt,
             config: {
+              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
               responseMimeType: 'application/json',
               responseSchema: {
                 type: Type.OBJECT,
@@ -2313,6 +2263,11 @@ ATURAN KUALITAS & FORMAT SOAL ASLI WAJIB:
                         sectionTitle: { type: Type.STRING },
                         subTypeId: { type: Type.STRING },
                         subTypeLabel: { type: Type.STRING },
+                        questionFormat: {
+                          type: Type.STRING,
+                          description:
+                            'fill-blank | underlined | error-id | star-order | comprehension | listening',
+                        },
                         isListening: { type: Type.BOOLEAN },
                         passageTitle: { type: Type.STRING },
                         passageText: { type: Type.STRING },
@@ -2329,14 +2284,44 @@ ATURAN KUALITAS & FORMAT SOAL ASLI WAJIB:
                             required: ['speaker', 'role', 'text'],
                           },
                         },
+                        completedSentence: {
+                          type: Type.STRING,
+                          description:
+                            'Kalimat lengkap yang 100% gramatikal dengan jawaban benar terisi (untuk verifikasi internal).',
+                        },
                         prompt: { type: Type.STRING },
                         promptSub: { type: Type.STRING },
+                        correctAnswer: {
+                          type: Type.STRING,
+                          description: 'Teks PERSIS satu-satunya jawaban yang mutlak benar.',
+                        },
+                        distractors: {
+                          type: Type.ARRAY,
+                          items: { type: Type.STRING },
+                          description:
+                            'Tepat 3 pilihan pengecoh yang unik & salah (untuk fill-blank, underlined, comprehension, listening).',
+                        },
                         choices: {
                           type: Type.ARRAY,
                           items: { type: Type.STRING },
+                          description:
+                            'Wajib 4 item berurutan (A)..(D) HANYA untuk format error-id.',
                         },
-                        answerIndex: { type: Type.INTEGER },
-                        explanationId: { type: Type.STRING },
+                        starOrderedParts: {
+                          type: Type.ARRAY,
+                          items: { type: Type.STRING },
+                          description:
+                            'HANYA untuk format star-order: 4 potongan frasa unik dalam urutan kalimat yang benar [slot1..slot4].',
+                        },
+                        starSlotIndex: {
+                          type: Type.INTEGER,
+                          description: 'HANYA untuk format star-order: indeks posisi ★ (0, 1, 2, atau 3).',
+                        },
+                        explanationId: {
+                          type: Type.STRING,
+                          description:
+                            'Penjelasan Bahasa Indonesia (2 kalimat) yang menerjemahkan kalimat lengkap dan menyebut correctAnswer (tanpa menyebut huruf/nomor pilihan kecuali error-id).',
+                        },
                       },
                       required: [
                         'variantId',
@@ -2346,10 +2331,11 @@ ATURAN KUALITAS & FORMAT SOAL ASLI WAJIB:
                         'sectionTitle',
                         'subTypeId',
                         'subTypeLabel',
+                        'questionFormat',
                         'isListening',
+                        'completedSentence',
                         'prompt',
-                        'choices',
-                        'answerIndex',
+                        'correctAnswer',
                         'explanationId',
                       ],
                     },
@@ -2362,126 +2348,7 @@ ATURAN KUALITAS & FORMAT SOAL ASLI WAJIB:
       );
 
       const raw = JSON.parse((response.text ?? '{"questions":[]}').trim());
-      const rawQuestions = Array.isArray(raw?.questions) ? raw.questions : [];
-      const nowStamp = Date.now();
-
-      const validVariants = new Set([
-        'jlpt-n5',
-        'jlpt-n4',
-        'jlpt-n3',
-        'jlpt-n2',
-        'jlpt-n1',
-        'toefl-itp',
-        'toefl-ibt',
-        'ielts',
-        'toeic',
-        'toafl',
-        'topik-1',
-        'topik-2',
-      ]);
-
-      const rankToTier = (r: number) => {
-        if (safeLang === 'ja') {
-          return (['N5', 'N4', 'N3', 'N2', 'N1'][Math.max(0, Math.min(4, r - 1))] || 'N5');
-        }
-        if (safeLang === 'ko') {
-          return (
-            ['TOPIK 1급', 'TOPIK 2급', 'TOPIK 3급', 'TOPIK 4급', 'TOPIK 5급'][
-              Math.max(0, Math.min(4, r - 1))
-            ] || 'TOPIK 1급'
-          );
-        }
-        return (['A1', 'A2', 'B1', 'B2', 'C1'][Math.max(0, Math.min(4, r - 1))] || 'B1');
-      };
-
-      const sanitized = rawQuestions
-        .map((q: Record<string, unknown>, idx: number) => {
-          const choices = Array.isArray(q.choices)
-            ? q.choices.map((c) => String(c ?? '').trim()).filter(Boolean)
-            : [];
-          const uniqueChoices = Array.from(new Set(choices));
-          const ansIdx = Number(q.answerIndex);
-          if (choices.length !== 4 || uniqueChoices.length !== 4) return null;
-          if (!Number.isInteger(ansIdx) || ansIdx < 0 || ansIdx > 3) return null;
-
-          const promptText = String(q.prompt ?? '').trim();
-          const explanationId = String(q.explanationId ?? '').trim();
-          if (!promptText || !explanationId) return null;
-
-          const rank = Math.max(1, Math.min(5, Math.round(Number(q.difficultyRank) || 2))) as
-            | 1
-            | 2
-            | 3
-            | 4
-            | 5;
-          const tier = rankToTier(rank);
-
-          const rawVar = String(q.variantId ?? variantId ?? '').trim().toLowerCase();
-          let resolvedVariant = validVariants.has(rawVar) ? rawVar : variantId;
-          if (safeLang === 'ja' && !resolvedVariant.startsWith('jlpt-')) {
-            resolvedVariant = `jlpt-n${6 - rank}`;
-          } else if (safeLang === 'ar') {
-            resolvedVariant = 'toafl';
-          } else if (safeLang === 'ko' && !resolvedVariant.startsWith('topik-')) {
-            resolvedVariant = rank <= 2 ? 'topik-1' : 'topik-2';
-          } else if (
-            safeLang === 'en' &&
-            (resolvedVariant.startsWith('jlpt-') ||
-              resolvedVariant === 'toafl' ||
-              resolvedVariant.startsWith('topik-'))
-          ) {
-            resolvedVariant = 'toefl-itp';
-          }
-
-          const rawLines = Array.isArray(q.dialogueLines)
-            ? q.dialogueLines
-                .map((ln: Record<string, unknown>) => {
-                  const text = String(ln?.text ?? '').trim();
-                  if (!text) return null;
-                  const roleRaw = String(ln?.role ?? 'narrator').toLowerCase();
-                  const role =
-                    roleRaw === 'female' || roleRaw === 'male' ? roleRaw : 'narrator';
-                  const speaker =
-                    String(ln?.speaker ?? '').trim() ||
-                    (role === 'female' ? 'Woman' : role === 'male' ? 'Man' : 'Narrator');
-                  return { speaker, role, text };
-                })
-                .filter(Boolean)
-            : [];
-
-          const isListening = Boolean(q.isListening) && rawLines.length > 0;
-
-          return {
-            id: `aiq-${safeLang}-${nowStamp}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
-            language: safeLang,
-            variantId: resolvedVariant,
-            difficultyRank: rank,
-            difficultyTier: tier,
-            sectionId: String(q.sectionId ?? (isListening ? 'listening' : 'general')).trim(),
-            sectionTitle: String(
-              q.sectionTitle ?? (isListening ? 'Listening' : 'Pengetahuan Bahasa')
-            ).trim(),
-            subTypeId: String(q.subTypeId ?? (subTypeId || 'ai-mixed')).trim(),
-            subTypeLabel: String(
-              q.subTypeLabel ?? (subTypeLabel || 'Soal Segar Ujian')
-            ).trim(),
-            isListening,
-            passageTitle: String(q.passageTitle ?? '').trim() || undefined,
-            passageText: String(q.passageText ?? '').trim() || undefined,
-            situationId: String(q.situationId ?? '').trim() || undefined,
-            dialogueLines: isListening ? rawLines : undefined,
-            prompt: promptText,
-            promptSub: String(q.promptSub ?? '').trim() || undefined,
-            choices,
-            answerIndex: ansIdx,
-            explanationId,
-            createdAt: nowStamp,
-            origin: mode === 'adaptive-pack' ? 'adaptive-placement' : 'drilling-generator',
-            timesPracticed: 0,
-            timesCorrect: 0,
-          };
-        })
-        .filter(Boolean);
+      const sanitized = sanitizeAndVerifyGeneratedQuestions(raw, genSpec);
 
       if (sanitized.length === 0) {
         res.status(502).json({

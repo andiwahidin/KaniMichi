@@ -407,7 +407,7 @@ export const GrammarHub: React.FC = () => {
       topicTitle: `Tata Bahasa JLPT N${selectedLevel} (Bunpou)`,
       subtitle: searchQuery.trim() ? `Filter: "${searchQuery.trim()}"` : `Level N${selectedLevel}`,
       explanation: samplePatterns
-        ? `Uji pola-pola tata bahasa JLPT N${selectedLevel} berikut dalam kalimat rumpang （　　　） dan susun kalimat ★: ${samplePatterns}`
+        ? `Uji pola-pola tata bahasa JLPT N${selectedLevel} berikut dalam kalimat isian rumpang （　　　）: ${samplePatterns}`
         : undefined,
       includeListening: false,
       defaultCount: 5,

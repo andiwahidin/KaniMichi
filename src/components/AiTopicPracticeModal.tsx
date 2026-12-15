@@ -535,9 +535,22 @@ export const AiTopicPracticeModal: React.FC<AiTopicPracticeModalProps> = ({
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <AiExplainButton
+                      key={current.id}
                       language={target.language}
-                      examContext={target.variantId.toUpperCase()}
-                      content={`Topik: ${target.topicTitle}\nPola: ${target.formula || '-'}\nSoal: ${current.prompt}\nJawaban benar: ${current.choices[current.answerIndex]}\nPembahasan: ${current.explanationId}`}
+                      examContext={`${target.variantId.toUpperCase()} · ${target.topicTitle}`}
+                      content={[
+                        current.passageText ? `Wacana:\n${current.passageText}` : '',
+                        current.prompt,
+                        current.promptSub ? `(${current.promptSub})` : '',
+                      ]
+                        .filter(Boolean)
+                        .join('\n')}
+                      choices={current.choices}
+                      correctAnswer={current.choices[current.answerIndex]}
+                      userAnswer={
+                        selectedChoice !== null ? current.choices[selectedChoice] : undefined
+                      }
+                      existingNote={`Topik: ${target.topicTitle}${target.formula ? ` · Pola: ${target.formula}` : ''}. Pembahasan: ${current.explanationId}`}
                       label="Bedah Lebih Dalam (AI)"
                       compact
                     />

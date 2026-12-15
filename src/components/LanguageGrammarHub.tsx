@@ -190,12 +190,28 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
     return 'structure';
   };
 
+  const resolveGrammarSubTypeId = (
+    variantId: ExamVariantId,
+    hintText?: string
+  ): string => {
+    const h = (hintText || '').toLowerCase();
+    const wantsErrorId = /error|written expression|khatha|kesalahan/i.test(h);
+    if (variantId === 'toafl') {
+      return wantsErrorId ? 'toafl-error-id' : 'toafl-ikmal';
+    }
+    if (variantId === 'topik-2') return 'topik2-r-grammar';
+    if (variantId === 'topik-1') return 'topik1-r-cloze';
+    if (variantId === 'toeic') return 'toeic-part5';
+    return wantsErrorId ? 'written-expression' : 'structure-completion';
+  };
+
   const openAiPracticeForItem = (item: LangGrammarItem) => {
     const vId = resolveVariantForItem(item.tracks);
     setAiTopicTarget({
       language: lang,
       variantId: vId,
       sectionId: resolveGrammarSectionId(vId),
+      subTypeId: resolveGrammarSubTypeId(vId, `${item.category} ${item.title}`),
       topicTitle: item.title,
       subtitle: item.category,
       formula: item.formula,
@@ -228,6 +244,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
       language: lang,
       variantId: vId,
       sectionId: resolveGrammarSectionId(vId),
+      subTypeId: resolveGrammarSubTypeId(vId, topicName),
       topicTitle: topicName,
       subtitle: trackFilter !== 'all' ? trackFilter.toUpperCase() : undefined,
       explanation: sampleTitles
