@@ -114,6 +114,8 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
   // Strict user-key AI Question Bank generator state
   const [userHasAiKey, setUserHasAiKey] = useState<boolean | null>(null);
   const [generatingAiBank, setGeneratingAiBank] = useState(false);
+  const [genElapsedSec, setGenElapsedSec] = useState(0);
+  const genAbortRef = useRef<AbortController | null>(null);
   const [aiGenNotice, setAiGenNotice] = useState<string | null>(null);
   const [aiGenError, setAiGenError] = useState<string | null>(null);
   const [confirmClearAiBank, setConfirmClearAiBank] = useState(false);
@@ -350,8 +352,34 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
       : [];
   }, [catalogStructure, selectedSectionId]);
 
+  useEffect(() => {
+    if (!generatingAiBank) {
+      setGenElapsedSec(0);
+      return;
+    }
+    const id = window.setInterval(() => {
+      setGenElapsedSec((s) => s + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [generatingAiBank]);
+
+  useEffect(() => {
+    return () => {
+      genAbortRef.current?.abort();
+    };
+  }, []);
+
+  const handleCancelAiGeneration = () => {
+    genAbortRef.current?.abort();
+    genAbortRef.current = null;
+  };
+
   const handleGenerateFreshAiQuestions = async () => {
+    genAbortRef.current?.abort();
+    const controller = new AbortController();
+    genAbortRef.current = controller;
     setGeneratingAiBank(true);
+    setGenElapsedSec(0);
     setAiGenError(null);
     setAiGenNotice(null);
     try {
@@ -365,6 +393,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
         subTypeId: selectedSubTypeId === 'all' ? undefined : selectedSubTypeId,
         count: 8,
         includeListening,
+        signal: controller.signal,
       });
       if (!res.questions || res.questions.length === 0) {
         throw new Error('Model AI belum mengembalikan soal valid. Coba ulangi beberapa saat lagi.');
@@ -376,14 +405,21 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
         }).`
       );
     } catch (err) {
-      const msg =
-        err instanceof AiApiError
-          ? err.message
-          : err instanceof Error
+      if (err instanceof AiApiError && err.code === 'REQUEST_ABORTED') {
+        setAiGenNotice('Pembuatan soal AI dibatalkan.');
+      } else {
+        const msg =
+          err instanceof AiApiError
             ? err.message
-            : 'Gagal membuat soal segar AI. Pastikan Anda login dan menautkan Gemini API Key pribadi di Pengaturan.';
-      setAiGenError(msg);
+            : err instanceof Error
+              ? err.message
+              : 'Gagal membuat soal segar AI. Pastikan Anda login dan menautkan Gemini API Key pribadi di Pengaturan.';
+        setAiGenError(msg);
+      }
     } finally {
+      if (genAbortRef.current === controller) {
+        genAbortRef.current = null;
+      }
       setGeneratingAiBank(false);
     }
   };
@@ -1361,7 +1397,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                 {generatingAiBank ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    Membuat 8 Soal...
+                    Membuat 8 Soal... ({genElapsedSec}d)
                   </>
                 ) : (
                   <>
@@ -1370,6 +1406,16 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                   </>
                 )}
               </button>
+
+              {generatingAiBank && (
+                <button
+                  type="button"
+                  onClick={handleCancelAiGeneration}
+                  className="inline-flex items-center justify-center px-3 py-2 min-h-[38px] rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 transition cursor-pointer"
+                >
+                  Batal
+                </button>
+              )}
 
               {aiBankItemsForVariant.length > 0 && !confirmClearAiBank && (
                 <button

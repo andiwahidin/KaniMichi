@@ -2283,11 +2283,10 @@ ATURAN KUALITAS WAJIB:
         cred.keys,
         (ai) =>
           generateWithFallback(ai, {
-            models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
+            models: ['gemini-3.1-flash-lite', 'gemini-4-hydrogen'],
             contents: prompt,
             config: {
               responseMimeType: 'application/json',
-              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
               responseSchema: {
                 type: Type.OBJECT,
                 properties: {

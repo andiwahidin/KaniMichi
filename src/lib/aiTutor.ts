@@ -261,8 +261,13 @@ async function getAuthHeaders(extraApikey?: string): Promise<Record<string, stri
   }
   if (supabase) {
     try {
-      const { data } = await supabase.auth.getSession();
-      const token = data.session?.access_token;
+      const sessionResult = await Promise.race([
+        supabase.auth.getSession(),
+        new Promise<{ data: { session: null } }>((resolve) =>
+          setTimeout(() => resolve({ data: { session: null } }), 5000)
+        ),
+      ]);
+      const token = sessionResult.data.session?.access_token;
       if (token) {
         headers.Authorization = `Bearer ${token}`;
       }
@@ -275,26 +280,83 @@ async function getAuthHeaders(extraApikey?: string): Promise<Record<string, stri
 
 let autoPreferEdgeGateway = false;
 
+function createTimeoutSignal(
+  timeoutMs: number,
+  externalSignal?: AbortSignal
+): {
+  signal: AbortSignal;
+  isTimedOut: () => boolean;
+  cleanup: () => void;
+} {
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  const onExternalAbort = () => {
+    controller.abort();
+  };
+
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      controller.abort();
+    } else {
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+  }
+
+  return {
+    signal: controller.signal,
+    isTimedOut: () => timedOut,
+    cleanup: () => {
+      clearTimeout(timer);
+      if (externalSignal) {
+        externalSignal.removeEventListener('abort', onExternalAbort);
+      }
+    },
+  };
+}
+
 async function callEdgeGatewayJson<T>(
   edge: ReturnType<typeof getEdgeGatewayConfig>,
   edgeAction: string,
-  body?: Record<string, unknown>
+  body?: Record<string, unknown>,
+  opts?: { timeoutMs?: number; signal?: AbortSignal }
 ): Promise<T> {
   const headers = await getAuthHeaders(edge.publishableKey);
+  const timeoutMs = opts?.timeoutMs ?? 45_000;
+  const startedAt = Date.now();
+  const guard = createTimeoutSignal(timeoutMs, opts?.signal);
   let res: Response;
   try {
     res = await fetch(edge.url, {
       method: 'POST',
       headers,
       body: JSON.stringify({ action: edgeAction, ...(body ?? {}) }),
+      signal: guard.signal,
     });
   } catch {
+    guard.cleanup();
+    if (opts?.signal?.aborted) {
+      throw new AiApiError('Permintaan AI dibatalkan.', 499, 'REQUEST_ABORTED');
+    }
+    const elapsedMs = Date.now() - startedAt;
+    if (guard.isTimedOut() || elapsedMs >= 15_000) {
+      throw new AiApiError(
+        'Permintaan ke Supabase ai-gateway melewati batas waktu (timeout). Pastikan versi terbaru supabase/functions/ai-gateway/index.ts sudah di-deploy lalu coba klik lagi.',
+        504,
+        'EDGE_GATEWAY_TIMEOUT'
+      );
+    }
     throw new AiApiError(
-      'Edge Function "ai-gateway" di Supabase belum aktif atau belum di-deploy. Deploy supabase/functions/ai-gateway/index.ts di Supabase Dashboard terlebih dahulu.',
+      'Tidak dapat terhubung ke Edge Function "ai-gateway" di Supabase. Periksa koneksi internet atau status deploy fungsi ai-gateway di Supabase Dashboard.',
       503,
       'EDGE_GATEWAY_UNREACHABLE'
     );
   }
+  guard.cleanup();
   const data = (await res.json().catch(() => ({}))) as T & {
     error?: string;
     message?: string;
@@ -327,6 +389,8 @@ async function requestJson<T>(
     method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
     body?: Record<string, unknown>;
     edgeAction?: string;
+    timeoutMs?: number;
+    signal?: AbortSignal;
   } = {}
 ): Promise<T> {
   const edge = getEdgeGatewayConfig();
@@ -334,15 +398,37 @@ async function requestJson<T>(
   const useEdge = (edge.enabled || autoPreferEdgeGateway) && Boolean(options.edgeAction);
 
   if (useEdge && options.edgeAction) {
-    return callEdgeGatewayJson<T>(edge, options.edgeAction, options.body);
+    return callEdgeGatewayJson<T>(edge, options.edgeAction, options.body, {
+      timeoutMs: options.timeoutMs,
+      signal: options.signal,
+    });
   }
 
   const headers = await getAuthHeaders(undefined);
-  const res = await fetch(url, {
-    method: options.method ?? 'POST',
-    headers,
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
+  const guard = createTimeoutSignal(options.timeoutMs ?? 45_000, options.signal);
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: options.method ?? 'POST',
+      headers,
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      signal: guard.signal,
+    });
+  } catch {
+    guard.cleanup();
+    if (options.signal?.aborted) {
+      throw new AiApiError('Permintaan AI dibatalkan.', 499, 'REQUEST_ABORTED');
+    }
+    if (guard.isTimedOut()) {
+      throw new AiApiError(
+        'Permintaan AI melewati batas waktu (timeout). Silakan coba klik lagi beberapa saat.',
+        504,
+        'REQUEST_TIMEOUT'
+      );
+    }
+    throw new AiApiError('Gagal terhubung ke server AI. Periksa koneksi internet Anda.', 503, 'NETWORK_ERROR');
+  }
+  guard.cleanup();
   const rawText = await res.text().catch(() => '');
   let isJson = false;
   let data = {} as T & {
@@ -375,7 +461,10 @@ async function requestJson<T>(
 
   if (canFallbackToEdge && options.edgeAction && shouldFallbackToEdge) {
     try {
-      const edgeRes = await callEdgeGatewayJson<T>(edge, options.edgeAction, options.body);
+      const edgeRes = await callEdgeGatewayJson<T>(edge, options.edgeAction, options.body, {
+        timeoutMs: options.timeoutMs,
+        signal: options.signal,
+      });
       autoPreferEdgeGateway = true;
       return edgeRes;
     } catch (edgeErr) {
@@ -558,6 +647,7 @@ type GenerateQuestionsParams = {
   includeListening?: boolean;
   count?: number;
   avoidPrompts?: string[];
+  signal?: AbortSignal;
 };
 
 const VALID_GENERATED_VARIANTS = new Set<string>([
@@ -622,33 +712,32 @@ function buildCompactQuestionGenPrompt(params: GenerateQuestionsParams): string 
       ? 'topik-1'
       : 'toefl-itp');
   const includeListening = params.includeListening !== false;
-  const targetCount = Math.max(4, Math.min(12, Number(params.count) || (mode === 'adaptive-pack' ? 12 : 8)));
+  const targetCount = Math.max(4, Math.min(8, Number(params.count) || 8));
   const avoidList = (params.avoidPrompts ?? [])
-    .slice(0, 6)
-    .map((p) => String(p).slice(0, 50))
+    .slice(0, 5)
+    .map((p) => String(p).slice(0, 40))
     .join(' | ');
 
   const langHint =
     language === 'ja'
-      ? 'Jepang JLPT (moji-goi/bunpou/dokkai/choukai; rank 1=N5..5=N1)'
+      ? 'Jepang JLPT (rank 1=N5..5=N1)'
       : language === 'en'
-      ? `Inggris ${variantId.toUpperCase()} (structure/reading/listening; rank 1=A1..5=C1)`
+      ? `Inggris ${variantId.toUpperCase()} (rank 1=A1..5=C1)`
       : language === 'ko'
-      ? 'Korea TOPIK I/II Hangul (reading/listening; rank 1=1급..5=5급)'
-      : 'Arab Fusha berharakat TOAFL (tarakib/qiraah/istima; rank 1=A1..5=C1)';
+      ? 'Korea TOPIK I/II Hangul (rank 1=1급..5=5급)'
+      : 'Arab Fusha berharakat TOAFL (rank 1=A1..5=C1)';
 
   const taskLine =
     mode === 'adaptive-pack'
-      ? `Buat TEPAT ${targetCount} soal penempatan adaptif lintas difficultyRank 1..5 (${includeListening ? 'sertakan 3 soal isListening:true' : 'semua isListening:false'}).`
-      : `Buat TEPAT ${targetCount} soal drilling baru untuk "${variantId}"${sectionId && sectionId !== 'all' ? ` seksi "${sectionId}"` : ''}${subTypeId && subTypeId !== 'all' ? ` tipe "${subTypeLabel || subTypeId}"` : ''}. ${includeListening ? 'Sertakan 1-2 soal isListening:true dengan dialogueLines.' : 'Semua isListening:false.'}`;
+      ? `Buat ${targetCount} soal adaptif lintas rank 1..5 (${includeListening ? '2 soal listening' : 'semua teks'}).`
+      : `Buat ${targetCount} soal ${variantId}${sectionId && sectionId !== 'all' ? ` seksi ${sectionId}` : ''}${subTypeId && subTypeId !== 'all' ? ` tipe ${subTypeLabel || subTypeId}` : ''}. ${includeListening ? '1 soal listening.' : 'Semua teks.'}`;
 
   return [
-    'INSTRUKSI KHUSUS MODE JSON: Abaikan format percakapan biasa. Balas HANYA satu objek JSON murni valid tanpa markdown, tanpa kata pembuka/penutup.',
-    `Bahasa & standar: ${langHint}.`,
-    taskLine,
-    avoidList ? `Hindari ulang: ${avoidList}` : '',
-    'Format JSON WAJIB: {"questions":[{"variantId":"string","difficultyRank":1,"difficultyTier":"string","sectionId":"string","sectionTitle":"string","subTypeId":"string","subTypeLabel":"string","isListening":false,"passageTitle":"","passageText":"","situationId":"","dialogueLines":[{"speaker":"Man","role":"male","text":"..."}],"prompt":"...","promptSub":"instruksi singkat Indonesia","choices":["A","B","C","D"],"answerIndex":0,"explanationId":"pembahasan singkat Indonesia"}]}',
-    'Aturan ketat: choices WAJIB 4 string unik, answerIndex integer 0..3 (variasikan posisi), explanationId wajib Bahasa Indonesia. Jika isListening:true isi dialogueLines 3-4 baris alami (role: female|male|narrator, text tanpa label nama); jika false isi dialogueLines:[].',
+    'MODE JSON RINGKAS: Balas HANYA 1 JSON valid tanpa markdown/teks lain.',
+    `Target: ${langHint}. ${taskLine}`,
+    avoidList ? `Hindari: ${avoidList}` : '',
+    'Schema: {"q":[{"r":1,"s":"sectionId","st":"subTypeLabel","l":false,"t":"bacaan singkat jika perlu","d":[{"o":"f","x":"dialog"}],"p":"pertanyaan","c":["A","B","C","D"],"a":0,"e":"penjelasan 1 kalimat Indonesia"}]}',
+    'Aturan: c=4 pilihan unik, a=0..3 bervariasi, e=1 kalimat Indonesia singkat. Jika l:true isi d 2-3 baris (o:"f"|"m"|"n"); jika l:false kosongkan d:[].',
   ]
     .filter(Boolean)
     .join('\n');
@@ -660,8 +749,12 @@ function sanitizeGeneratedQuestions(
 ): import('../types/proficiency').AiGeneratedQuestionItem[] {
   const rawQuestions: Record<string, unknown>[] = Array.isArray(rawPayload)
     ? (rawPayload as Record<string, unknown>[])
-    : rawPayload && typeof rawPayload === 'object' && Array.isArray((rawPayload as { questions?: unknown }).questions)
-    ? ((rawPayload as { questions: Record<string, unknown>[] }).questions)
+    : rawPayload && typeof rawPayload === 'object'
+    ? Array.isArray((rawPayload as { questions?: unknown }).questions)
+      ? ((rawPayload as { questions: Record<string, unknown>[] }).questions)
+      : Array.isArray((rawPayload as { q?: unknown }).q)
+      ? ((rawPayload as { q: Record<string, unknown>[] }).q)
+      : []
     : [];
 
   const safeLang = params.language;
@@ -689,19 +782,18 @@ function sanitizeGeneratedQuestions(
   const out: import('../types/proficiency').AiGeneratedQuestionItem[] = [];
   rawQuestions.forEach((q, idx) => {
     if (!q || typeof q !== 'object') return;
-    const choices = Array.isArray(q.choices)
-      ? q.choices.map((c) => String(c ?? '').trim()).filter(Boolean)
-      : [];
+    const rawChoices = Array.isArray(q.choices) ? q.choices : Array.isArray(q.c) ? q.c : [];
+    const choices = rawChoices.map((c) => String(c ?? '').trim()).filter(Boolean);
     const uniqueChoices = Array.from(new Set(choices));
-    const ansIdx = Number(q.answerIndex);
+    const ansIdx = Number(q.answerIndex ?? q.a);
     if (choices.length !== 4 || uniqueChoices.length !== 4) return;
     if (!Number.isInteger(ansIdx) || ansIdx < 0 || ansIdx > 3) return;
 
-    const promptVal = String(q.prompt ?? '').trim();
-    const explanationId = String(q.explanationId ?? '').trim();
+    const promptVal = String(q.prompt ?? q.p ?? '').trim();
+    const explanationId = String(q.explanationId ?? q.e ?? '').trim();
     if (!promptVal || !explanationId) return;
 
-    const rank = Math.max(1, Math.min(5, Math.round(Number(q.difficultyRank) || 2))) as 1 | 2 | 3 | 4 | 5;
+    const rank = Math.max(1, Math.min(5, Math.round(Number(q.difficultyRank ?? q.r) || 2))) as 1 | 2 | 3 | 4 | 5;
     const rawVar = String(q.variantId ?? fallbackVariant).trim().toLowerCase();
     let resolvedVariant = VALID_GENERATED_VARIANTS.has(rawVar) ? rawVar : fallbackVariant;
     if (safeLang === 'ja' && !resolvedVariant.startsWith('jlpt-')) {
@@ -719,38 +811,42 @@ function sanitizeGeneratedQuestions(
       resolvedVariant = 'toefl-itp';
     }
 
-    const rawLines = Array.isArray(q.dialogueLines)
-      ? q.dialogueLines
-          .map((ln: unknown) => {
-            if (!ln || typeof ln !== 'object') return null;
-            const row = ln as Record<string, unknown>;
-            const lineText = String(row.text ?? '').trim();
-            if (!lineText) return null;
-            const roleRaw = String(row.role ?? 'narrator').toLowerCase();
-            const role: 'female' | 'male' | 'narrator' =
-              roleRaw === 'female' || roleRaw === 'male' ? roleRaw : 'narrator';
-            const speaker =
-              String(row.speaker ?? '').trim() ||
-              (role === 'female' ? 'Woman' : role === 'male' ? 'Man' : 'Narrator');
-            return { speaker, role, text: lineText };
-          })
-          .filter((x): x is { speaker: string; role: 'female' | 'male' | 'narrator'; text: string } => x !== null)
-      : [];
+    const rawDialogueSrc = Array.isArray(q.dialogueLines) ? q.dialogueLines : Array.isArray(q.d) ? q.d : [];
+    const rawLines = rawDialogueSrc
+      .map((ln: unknown) => {
+        if (!ln || typeof ln !== 'object') return null;
+        const row = ln as Record<string, unknown>;
+        const lineText = String(row.text ?? row.x ?? '').trim();
+        if (!lineText) return null;
+        const roleRaw = String(row.role ?? row.o ?? 'narrator').toLowerCase();
+        const role: 'female' | 'male' | 'narrator' =
+          roleRaw === 'female' || roleRaw === 'f'
+            ? 'female'
+            : roleRaw === 'male' || roleRaw === 'm'
+            ? 'male'
+            : 'narrator';
+        const speaker =
+          String(row.speaker ?? '').trim() ||
+          (role === 'female' ? 'Woman' : role === 'male' ? 'Man' : 'Narrator');
+        return { speaker, role, text: lineText };
+      })
+      .filter((x): x is { speaker: string; role: 'female' | 'male' | 'narrator'; text: string } => x !== null);
 
-    const isListening = Boolean(q.isListening) && rawLines.length > 0;
+    const isListening = Boolean(q.isListening ?? q.l) && rawLines.length > 0;
+    const passageText = String(q.passageText ?? q.t ?? '').trim() || undefined;
     out.push({
       id: `aiq-${safeLang}-${nowStamp}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
       language: safeLang,
       variantId: resolvedVariant as import('../types/examPackage').ExamVariantId,
       difficultyRank: rank,
       difficultyTier: rankToTier(rank),
-      sectionId: String(q.sectionId ?? (isListening ? 'listening' : 'general')).trim(),
+      sectionId: String(q.sectionId ?? q.s ?? (isListening ? 'listening' : params.sectionId || 'general')).trim(),
       sectionTitle: String(q.sectionTitle ?? (isListening ? 'Listening' : 'Pengetahuan Bahasa')).trim(),
       subTypeId: String(q.subTypeId ?? (params.subTypeId || 'ai-mixed')).trim(),
-      subTypeLabel: String(q.subTypeLabel ?? (params.subTypeLabel || 'Soal Segar Ujian')).trim(),
+      subTypeLabel: String(q.subTypeLabel ?? q.st ?? (params.subTypeLabel || 'Soal Segar Ujian')).trim(),
       isListening,
       passageTitle: String(q.passageTitle ?? '').trim() || undefined,
-      passageText: String(q.passageText ?? '').trim() || undefined,
+      passageText,
       situationId: String(q.situationId ?? '').trim() || undefined,
       dialogueLines: isListening ? rawLines : undefined,
       prompt: promptVal,
@@ -777,6 +873,7 @@ export async function generateExamQuestionsWithUserAi(
   usedKeyLabel?: string;
   usageToday?: AiDailyUsageSummary;
 }> {
+  const { signal, ...bodyParams } = params;
   const runViaTutorFallback = async () => {
     const prompt = buildCompactQuestionGenPrompt(params);
     const tutorRes = await requestJson<{
@@ -786,6 +883,8 @@ export async function generateExamQuestionsWithUserAi(
     }>('/api/ai/tutor', {
       method: 'POST',
       edgeAction: 'tutor',
+      timeoutMs: 55_000,
+      signal,
       body: {
         language: params.language,
         examTarget: params.variantId,
@@ -796,7 +895,7 @@ export async function generateExamQuestionsWithUserAi(
     const sanitized = sanitizeGeneratedQuestions(parsed, params);
     if (sanitized.length === 0) {
       throw new AiApiError(
-        'AI belum mengembalikan format soal yang valid. Silakan coba klik ulang, atau deploy ulang Edge Function ai-gateway terbaru untuk mode terstruktur.',
+        'AI belum mengembalikan format soal yang valid. Silakan coba klik ulang.',
         502,
         'AI_QUESTION_PARSE_FAILED'
       );
@@ -820,7 +919,9 @@ export async function generateExamQuestionsWithUserAi(
     }>('/api/ai/generate-questions', {
       method: 'POST',
       edgeAction: 'generate-questions',
-      body: params,
+      timeoutMs: 55_000,
+      signal,
+      body: bodyParams,
     });
   } catch (err) {
     const isUnknownEdgeAction =

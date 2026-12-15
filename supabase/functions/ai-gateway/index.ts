@@ -715,21 +715,52 @@ async function recordUsage(
 async function callGeminiWithFallback(
   apiKey: string,
   payload: Record<string, unknown>,
-  models: string[] = TEXT_MODELS
+  models: string[] = TEXT_MODELS,
+  perModelTimeoutMs = 24_000
 ): Promise<{ text: string; model: string }> {
   let lastError = 'Layanan Gemini tidak merespons.';
   let lastStatus = 500;
 
   for (const model of models) {
-    const res = await fetch(`${GEMINI_API_BASE}/${model}:generateContent`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
-        'User-Agent': 'aistudio-build',
-      },
-      body: JSON.stringify(payload),
-    });
+    // Strip deprecated sampling params when calling gemini-4-* models
+    const reqPayload: Record<string, unknown> = { ...payload };
+    if (model.startsWith('gemini-4-') && reqPayload.generationConfig && typeof reqPayload.generationConfig === 'object') {
+      const cleanGenCfg = { ...(reqPayload.generationConfig as Record<string, unknown>) };
+      delete cleanGenCfg.temperature;
+      delete cleanGenCfg.topP;
+      delete cleanGenCfg.topK;
+      delete cleanGenCfg.candidateCount;
+      reqPayload.generationConfig = cleanGenCfg;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), perModelTimeoutMs);
+    let res: Response;
+    try {
+      res = await fetch(`${GEMINI_API_BASE}/${model}:generateContent`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+          'User-Agent': 'aistudio-build',
+        },
+        body: JSON.stringify(reqPayload),
+        signal: controller.signal,
+      });
+    } catch (fetchErr) {
+      clearTimeout(timer);
+      const isTimeout =
+        fetchErr instanceof Error &&
+        (fetchErr.name === 'AbortError' || /abort/i.test(fetchErr.message));
+      lastStatus = isTimeout ? 504 : 502;
+      lastError = isTimeout
+        ? `Model ${model} melewati batas waktu (${Math.round(perModelTimeoutMs / 1000)} detik).`
+        : fetchErr instanceof Error
+        ? fetchErr.message
+        : 'Koneksi ke Google Gemini gagal.';
+      continue;
+    }
+    clearTimeout(timer);
 
     const data = await res.json().catch(() => ({}));
     if (res.ok) {
@@ -763,6 +794,12 @@ async function callGeminiWithFallback(
     throw Object.assign(
       new Error('Kuota Gemini API akun Anda sedang penuh sementara. Tunggu beberapa saat lalu coba lagi.'),
       { status: 429 }
+    );
+  }
+  if (lastStatus === 504) {
+    throw Object.assign(
+      new Error('Respons Google Gemini terlalu lama (timeout). Silakan coba klik ulang beberapa saat lagi.'),
+      { status: 504 }
     );
   }
   throw Object.assign(new Error(`Gagal memanggil Google Gemini: ${lastError}`), { status: lastStatus || 502 });
@@ -2369,85 +2406,29 @@ ${langSpec}
 ${avoidBlock}
 
 ATURAN KUALITAS WAJIB:
-1. Setiap soal HARUS memiliki tepat 4 pilihan jawaban (choices) yang semuanya unik, masuk akal sebagai pengecoh, dan HANYA 1 jawaban yang mutlak benar.
-2. answerIndex adalah indeks 0, 1, 2, atau 3 yang menunjuk ke jawaban benar di array choices (variasikan posisi 0/1/2/3 secara merata!).
-3. explanationId HARUS ditulis dalam Bahasa Indonesia yang jelas, ringkas, dan menjelaskan mengapa jawaban benar serta mengapa pengecoh lain salah.
-4. promptSub adalah instruksi singkat dalam Bahasa Indonesia.
-5. Jika isListening = true, WAJIB isi dialogueLines (3–5 baris percakapan dengan speaker, role: "female" | "male" | "narrator", dan text hanya berisi kalimat yang diucapkan) serta situationId (konteks singkat dalam Bahasa Indonesia). Jika isListening = false, kosongkan dialogueLines sebagai [].
-6. Jangan membuat soal ambigu atau memiliki dua jawaban benar.`;
-
-      const responseSchema = {
-        type: 'OBJECT',
-        properties: {
-          questions: {
-            type: 'ARRAY',
-            items: {
-              type: 'OBJECT',
-              properties: {
-                variantId: { type: 'STRING' },
-                difficultyRank: { type: 'INTEGER' },
-                difficultyTier: { type: 'STRING' },
-                sectionId: { type: 'STRING' },
-                sectionTitle: { type: 'STRING' },
-                subTypeId: { type: 'STRING' },
-                subTypeLabel: { type: 'STRING' },
-                isListening: { type: 'BOOLEAN' },
-                passageTitle: { type: 'STRING' },
-                passageText: { type: 'STRING' },
-                situationId: { type: 'STRING' },
-                dialogueLines: {
-                  type: 'ARRAY',
-                  items: {
-                    type: 'OBJECT',
-                    properties: {
-                      speaker: { type: 'STRING' },
-                      role: { type: 'STRING' },
-                      text: { type: 'STRING' },
-                    },
-                    required: ['speaker', 'role', 'text'],
-                  },
-                },
-                prompt: { type: 'STRING' },
-                promptSub: { type: 'STRING' },
-                choices: {
-                  type: 'ARRAY',
-                  items: { type: 'STRING' },
-                },
-                answerIndex: { type: 'INTEGER' },
-                explanationId: { type: 'STRING' },
-              },
-              required: [
-                'variantId',
-                'difficultyRank',
-                'difficultyTier',
-                'sectionId',
-                'sectionTitle',
-                'subTypeId',
-                'subTypeLabel',
-                'isListening',
-                'prompt',
-                'choices',
-                'answerIndex',
-                'explanationId',
-              ],
-            },
-          },
-        },
-        required: ['questions'],
-      };
+1. Setiap soal HARUS memiliki tepat 4 pilihan jawaban (choices) yang semuanya unik dan HANYA 1 jawaban benar.
+2. answerIndex adalah integer 0, 1, 2, atau 3 (variasikan posisi secara merata).
+3. explanationId ditulis ringkas 1–2 kalimat dalam Bahasa Indonesia.
+4. promptSub adalah instruksi singkat 1 kalimat dalam Bahasa Indonesia.
+5. Jika isListening = true, WAJIB isi dialogueLines (2–4 baris percakapan dengan speaker, role: "female" | "male" | "narrator", dan text kalimat yang diucapkan) serta situationId singkat. Jika isListening = false, kosongkan dialogueLines sebagai [].
+6. Kembalikan HANYA JSON valid dengan format:
+{"questions":[{"variantId":"string","difficultyRank":1,"difficultyTier":"string","sectionId":"string","sectionTitle":"string","subTypeId":"string","subTypeLabel":"string","isListening":false,"passageTitle":"","passageText":"","situationId":"","dialogueLines":[],"prompt":"...","promptSub":"...","choices":["A","B","C","D"],"answerIndex":0,"explanationId":"..."}]}`;
 
       const {
         result: { text },
         usedKeyLabel,
       } = await executeWithKeyPoolFailover(cred.keys, (apiKey) =>
-        callGeminiWithFallback(apiKey, {
-          contents: [{ role: 'user', parts: [{ text: promptText }] }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema,
-            thinkingConfig: { thinkingLevel: 'LOW' },
+        callGeminiWithFallback(
+          apiKey,
+          {
+            contents: [{ role: 'user', parts: [{ text: promptText }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+            },
           },
-        })
+          ['gemini-3.1-flash-lite', 'gemini-4-hydrogen'],
+          24_000
+        )
       );
 
       const raw = parseJsonSafe<{ questions?: Record<string, unknown>[] }>(text);
