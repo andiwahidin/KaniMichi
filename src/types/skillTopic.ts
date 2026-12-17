@@ -80,6 +80,17 @@ export interface SkillTopicUnit {
   concept: {
     overview: string;
     whatExaminersTest: string;
+    beginnerFoundation?: {
+      intuition: string;
+      analogy?: string;
+      stepByStepSteps: string[];
+    };
+    masteryLadder?: {
+      level: 'Pemula' | 'Menengah' | 'Mahir & HOTS';
+      focus: string;
+      sample: string;
+      breakdown: string;
+    }[];
     corePoints: { heading: string; detail: string }[];
     formulasOrTemplates: string[];
     signalWords: { term: string; meaning: string }[];
@@ -92,6 +103,14 @@ export interface SkillTopicUnit {
   tipsAndTraps: {
     timeSavingTips: string[];
     commonTraps: string[];
+    hotsBreakdown?: {
+      trapName: string;
+      baitPattern: string;
+      whyItTraps: string;
+      counterStrategy: string;
+      miniCasePrompt?: string;
+      miniCaseResolution?: string;
+    }[];
     comprehensionCheck: TopicComprehensionCheckItem[];
   };
 

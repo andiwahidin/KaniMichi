@@ -1,17 +1,49 @@
 import type { ExamVariantId } from '../../types/examPackage';
 import type { SupportedLanguageId } from '../../types/language';
 import type { SkillTopicDomain, SkillTopicUnit } from '../../types/skillTopic';
+import { AR_EXTRA_SKILL_TOPICS } from './arExtraTopics';
 import { AR_SKILL_TOPICS } from './arTopics';
+import { EN_EXTRA_SKILL_TOPICS } from './enExtraTopics';
 import { EN_SKILL_TOPICS } from './enTopics';
+import { JA_EXTRA_SKILL_TOPICS } from './jaExtraTopics';
 import { JA_SKILL_TOPICS } from './jaTopics';
+import { KO_EXTRA_SKILL_TOPICS } from './koExtraTopics';
 import { KO_SKILL_TOPICS } from './koTopics';
+import { TOPIC_ENRICHMENTS_AR_KO } from './topicEnrichmentsArKo';
+import { TOPIC_ENRICHMENTS_JA_EN } from './topicEnrichmentsJaEn';
+
+const ALL_TOPIC_ENRICHMENTS = {
+  ...TOPIC_ENRICHMENTS_JA_EN,
+  ...TOPIC_ENRICHMENTS_AR_KO,
+};
+
+function enrichTopic(topic: SkillTopicUnit): SkillTopicUnit {
+  const extra = ALL_TOPIC_ENRICHMENTS[topic.id];
+  if (!extra) return topic;
+  return {
+    ...topic,
+    concept: {
+      ...topic.concept,
+      beginnerFoundation: topic.concept.beginnerFoundation ?? extra.beginnerFoundation,
+      masteryLadder: topic.concept.masteryLadder ?? extra.masteryLadder,
+    },
+    tipsAndTraps: {
+      ...topic.tipsAndTraps,
+      hotsBreakdown: topic.tipsAndTraps.hotsBreakdown ?? extra.hotsBreakdown,
+    },
+  };
+}
 
 export const ALL_SKILL_TOPICS: SkillTopicUnit[] = [
   ...EN_SKILL_TOPICS,
+  ...EN_EXTRA_SKILL_TOPICS,
   ...JA_SKILL_TOPICS,
+  ...JA_EXTRA_SKILL_TOPICS,
   ...AR_SKILL_TOPICS,
+  ...AR_EXTRA_SKILL_TOPICS,
   ...KO_SKILL_TOPICS,
-];
+  ...KO_EXTRA_SKILL_TOPICS,
+].map(enrichTopic);
 
 export const SKILL_TOPICS_BY_ID: Record<string, SkillTopicUnit> = Object.fromEntries(
   ALL_SKILL_TOPICS.map((topic) => [topic.id, topic])

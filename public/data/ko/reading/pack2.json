@@ -1,0 +1,222 @@
+{
+  "pack": 2,
+  "items": [
+    {
+      "id": "ko-r-007",
+      "lang": "ko",
+      "order": 7,
+      "title": "지역 도서관 야간 개방 안내 (Pengumuman Perpanjangan Jam Perpustakaan)",
+      "tracks": ["topik-1"],
+      "genre": "TOPIK I 읽기 · Pengumuman & Syarat Pengecualian",
+      "recommendedMinutes": 5,
+      "paragraphs": [
+        "한빛 구립 도서관은 직장인과 대학생들의 이용 편의를 높이기 위해 다음 달 1일부터 열람실 야간 개방을 실시합니다. 기존에는 오후 6시에 문을 닫았으나, 앞으로는 평일 밤 10시까지 이용할 수 있습니다.",
+        "단, 토요일과 일요일은 종전과 같이 오후 6시에 문을 닫으며, 매주 월요일은 정기 휴관일입니다. 도서 대출 및 반납 서비스는 밤 9시 30분에 마감되므로 책을 빌리실 분은 시간을 미리 확인하시기 바랍니다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "야간 개방", "meaningId": "buka malam hari" },
+        { "term": "종전과 같이", "meaningId": "sama seperti sebelumnya" },
+        { "term": "정기 휴관일", "meaningId": "hari tutup rutin" },
+        { "term": "대출 및 반납", "meaningId": "peminjaman dan pengembalian" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-007-q1",
+          "questionType": "detail",
+          "prompt": "위 안내문의 내용과 일치하는 것을 고르십시오.",
+          "choices": [
+            "주말에도 평일과 똑같이 밤 10시까지 문을 연다.",
+            "밤 9시 50분에도 책을 새로 빌릴 수 있다.",
+            "다음 달부터 평일 열람실 이용 시간이 4시간 늘어난다.",
+            "매주 수요일마다 도서관 전체가 쉰다."
+          ],
+          "correctIndex": 2,
+          "explanationId": "Sebelumnya tutup jam 6 sore (18:00), mulai bulan depan buka hingga jam 10 malam (22:00) pada hari kerja = bertambah 4 jam. Akhir pekan tetap jam 18:00, tutup rutin Senin, pinjam buku tutup 21:30."
+        }
+      ]
+    },
+    {
+      "id": "ko-r-008",
+      "lang": "ko",
+      "order": 8,
+      "title": "공공 자전거 대여제와 도시 생활 변화 (Sistem Sepeda Publik & Kehidupan Kota)",
+      "tracks": ["topik-1", "topik-2"],
+      "genre": "TOPIK I–II 읽기 · Urutan Logika & Ide Pokok",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "최근 여러 도시에서 스마트폰 앱 하나로 쉽게 빌려 탈 수 있는 공공 자전거 제도가 큰 인기를 얻고 있다. 지하철역이나 버스 정류장 주변에 대여소가 설치되어 있어 출퇴근 마지막 구간의 이동 시간을 크게 줄여 주기 때문이다.",
+        "하지만 이용자가 빠르게 늘면서 지정된 대여소가 아닌 인도 한복판에 자전거를 세워 두어 보행자의 통행을 방해하는 문제도 발생하고 있다. 따라서 이용 편의를 유지하면서도 올바른 반납 문화를 정착시키기 위한 시민 의식 개선이 함께 요구된다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "대여소", "meaningId": "stasiun penyewaan" },
+        { "term": "보행자", "meaningId": "pejalan kaki" },
+        { "term": "통행을 방해하다", "meaningId": "menghalangi jalan lewat" },
+        { "term": "정착시키다", "meaningId": "memapankan / membudayakan" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-008-q1",
+          "questionType": "mcq",
+          "prompt": "이 글의 중심 생각으로 가장 알맞은 것은 무엇입니까?",
+          "choices": [
+            "공공 자전거 대여소 숫자를 지금보다 대폭 줄여야 한다.",
+            "공공 자전거의 편리함을 살리려면 성숙한 반납 문화가 뒷받침되어야 한다.",
+            "스마트폰 앱 사용이 어려워 공공 자전거 이용률이 떨어지고 있다.",
+            "지하철역 주변에 자동차 주차장을 더 많이 건설해야 한다."
+          ],
+          "correctIndex": 1,
+          "explanationId": "Kalimat penutup («따라서 ... 올바른 반납 문화를 정착시키기 위한 시민 의식 개선이 함께 요구된다») menegaskan perlunya budaya pengembalian yang tertib untuk mendukung kepraktisan sepeda publik."
+        }
+      ]
+    },
+    {
+      "id": "ko-r-009",
+      "lang": "ko",
+      "order": 9,
+      "title": "지속 가능한 소비: '그린슈머'와 투명한 정보 (Konsumsi Berkelanjutan)",
+      "tracks": ["topik-2"],
+      "genre": "TOPIK II 읽기 · Ekonomi & Sikap Penulis",
+      "recommendedMinutes": 7,
+      "paragraphs": [
+        "가격과 품질만을 따지던 과거와 달리, 오늘날에는 제품이 환경과 사회에 미치는 영향을 고려해 지갑을 여는 이른바 '가치 소비'가 확산되고 있다. 소비자들이 기업의 친환경 포장 여부나 윤리적 생산 과정을 꼼꼼히 확인하게 되면서 기업들도 관련 경영 전환에 속도를 내고 있다.",
+        "그러나 일부 기업이 실제로는 환경 개선 노력을 거의 하지 않으면서 광고에만 '친환경'이라는 표현을 내세우는 '위장 환경주의(그린워싱)' 사례가 늘고 있어 소비자들의 혼란을 키운다. 단순히 문구만 보고 구매하기보다 공인 인증 마크와 구체적인 탄소 감축 수치를 검증하는 제도적 장치가 시급히 마련되어야 한다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "따지다", "meaningId": "memperhitungkan / meneliti" },
+        { "term": "위장 환경주의", "meaningId": "greenwashing / pencitraan hijau palsu" },
+        { "term": "공인 인증", "meaningId": "sertifikasi resmi terakreditasi" },
+        { "term": "시급히", "meaningId": "secara mendesak / segera" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-009-q1",
+          "questionType": "inference",
+          "prompt": "글쓴이가 지적하고 있는 문제점과 그에 대한 해결 방안으로 가장 적절한 것은?",
+          "choices": [
+            "가격 상승 문제를 막기 위해 가치 소비 캠페인을 중단해야 한다.",
+            "허위 친환경 광고에 현혹되지 않도록 객관적 인증과 수치 검증 장치가 필요하다.",
+            "모든 기업의 광고 문구 자체를 법으로 전면 금지해야 한다.",
+            "소비자들은 품질보다 포장재 디자인만 보고 제품을 선택해야 한다."
+          ],
+          "correctIndex": 1,
+          "explanationId": "Paragraf 2 menyorot masalah pencitraan hijau palsu (그린워싱) dan menyerukan perangkat verifikasi angka pengurangan karbon dan sertifikasi resmi (공인 인증 마크와 수치 검증)."
+        }
+      ]
+    },
+    {
+      "id": "ko-r-010",
+      "lang": "ko",
+      "order": 10,
+      "title": "인공지능 시대, 질문하는 힘의 중요성 (Era AI & Kemampuan Bertanya)",
+      "tracks": ["topik-2"],
+      "genre": "TOPIK II 읽기 · Sains & Pendidikan HOTS",
+      "recommendedMinutes": 7,
+      "paragraphs": [
+        "생성형 인공지능이 방대한 자료를 몇 초 만에 요약해 주는 시대가 열리면서, 정해진 정답을 빠르게 암기하는 능력의 가치는 점차 줄어들고 있다. 과거의 시험이 얼마나 많은 지식을 머릿속에 저장했는지를 측정했다면, 이제는 무수한 정보 속에서 진짜 핵심을 가려내는 안목이 훨씬 중요해졌다.",
+        "특히 인공지능은 사용자가 어떤 질문을 던지느냐에 따라 답변의 수준이 천차만별로 달라진다. 결국 문제의 본질을 꿰뚫어 보고 맥락에 맞는 질문을 설계하는 힘이야말로 기계가 대신할 수 없는 인간 고유의 경쟁력이라 할 수 있다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "방대하다", "meaningId": "sangat luas / masif" },
+        { "term": "가려내다", "meaningId": "menyaring / memilah" },
+        { "term": "천차만별", "meaningId": "sangat beragam / berbeda jauh" },
+        { "term": "꿰뚫어 보다", "meaningId": "menembus inti / memahami mendalam" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-010-q1",
+          "questionType": "inference",
+          "prompt": "이 글의 내용과 일치하지 않는 것을 고르십시오.",
+          "choices": [
+            "단순 암기 능력의 상대적 중요성은 AI 시대에 점차 감소하고 있다.",
+            "사용자가 던지는 질문의 질이 인공지능 답변의 수준을 좌우한다.",
+            "인공지능은 인간을 완전히 대신해 문제의 본질과 질문을 스스로 정의한다.",
+            "수많은 정보 가운데 핵심을 선별하는 눈이 더욱 중요해졌다."
+          ],
+          "correctIndex": 2,
+          "explanationId": "Soal menanyakan yang TIDAK sesuai (일치하지 않는 것). Kalimat terakhir justru menyatakan kemampuan merancang pertanyaan adalah daya saing unik manusia yang TIDAK bisa digantikan mesin (기계가 대신할 수 없는)."
+        }
+      ]
+    },
+    {
+      "id": "ko-r-011",
+      "lang": "ko",
+      "order": 11,
+      "title": "수면 부채와 낮잠의 역설 (Utang Tidur & Paradoks Tidur Siang)",
+      "tracks": ["topik-2"],
+      "genre": "TOPIK II 읽기 · Kesehatan & Psikologi",
+      "recommendedMinutes": 6,
+      "paragraphs": [
+        "평일에 부족했던 잠을 주말에 몰아서 자면 피로가 완전히 풀릴 것이라고 믿는 사람이 많다. 하지만 신경과학 연구에 따르면 주중에 누적된 '수면 부채'를 주말 늦잠으로 한꺼번에 갚으려 하면 오히려 생체 시계가 교란되어 월요일 아침 극심한 무기력증을 겪기 쉽다.",
+        "그렇다고 피곤한 몸을 억지로 버티라는 뜻은 아니다. 낮 시간대 20분 이내의 짧은 낮잠은 뇌의 각성도를 회복시키면서도 깊은 수면 단계에 빠지지 않게 해 주어 밤잠을 방해하지 않는다. 핵심은 불규칙한 몰아 자기보다 매일 일정한 기상 시각을 지키는 데 있다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "누적되다", "meaningId": "terakumulasi / menumpuk" },
+        { "term": "교란되다", "meaningId": "terganggu / kacau" },
+        { "term": "무기력증", "meaningId": "rasa lemas tak bertenaga" },
+        { "term": "각성도", "meaningId": "tingkat kesadaran / keterjagaan" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-011-q1",
+          "questionType": "mcq",
+          "prompt": "이 글에서 글쓴이가 권장하는 수면 관리 방법으로 가장 알맞은 것은?",
+          "choices": [
+            "주중에 부족한 잠은 일요일 정오까지 몰아서 보충한다.",
+            "점심 후 1시간 이상 깊은 낮잠을 잔다.",
+            "매일 일정한 시간에 일어나고, 필요하면 20분 이내의 짧은 낮잠을 활용한다.",
+            "낮 시간대에는 졸려도 절대 눈을 붙이지 않는다."
+          ],
+          "correctIndex": 2,
+          "explanationId": "Paragraf 2 menyarankan menjaga jam bangun konsisten tiap hari plus tidur siang singkat di bawah 20 menit (20분 이내의 짧은 낮잠)."
+        }
+      ]
+    },
+    {
+      "id": "ko-r-012",
+      "lang": "ko",
+      "order": 12,
+      "title": "전통 시장의 현대화: 보존과 변신 사이의 균형 (Modernisasi Pasar Tradisional)",
+      "tracks": ["topik-2"],
+      "genre": "TOPIK II 읽기 · Masyarakat & Budaya HOTS",
+      "recommendedMinutes": 8,
+      "paragraphs": [
+        "대형 마트와 온라인 쇼핑의 공세 속에서 전국의 전통 시장들이 생존을 위한 변신을 시도하고 있다. 아케이드 지붕을 설치해 비가 와도 쾌적하게 장을 볼 수 있게 하고, 모바일 결제 시스템을 도입하며 젊은 층의 발길을 끌어들이려는 노력이 이어진다.",
+        "그런데 일부 시장은 획일적인 인테리어와 프랜차이즈 매장 유치에 치중한 나머지 지역 고유의 특색과 정겨운 상인 문화를 잃어버렸다는 비판을 받기도 한다. 현대화는 시설을 백화점처럼 똑같이 꾸미는 데 그쳐서는 안 되며, 그 지역만의 먹거리와 이야기를 현대적 편의성과 조화롭게 엮어 낼 때 비로소 지속 가능한 경쟁력을 확보할 수 있다."
+      ],
+      "vocabularyGlossary": [
+        { "term": "공세", "meaningId": "gempuran / serangan gencar" },
+        { "term": "획일적이다", "meaningId": "seragam monoton / tanpa keunikan" },
+        { "term": "치중하다", "meaningId": "terlalu berat sebelah pada" },
+        { "term": "엮어 내다", "meaningId": "merajut / memadukan" }
+      ],
+      "questions": [
+        {
+          "id": "ko-r-012-q1",
+          "questionType": "inference",
+          "prompt": "일부 전통 시장의 현대화가 비판을 받는 주된 이유는 무엇입니까?",
+          "choices": [
+            "모바일 결제 도입을 전혀 시도하지 않았기 때문이다.",
+            "천편일률적인 시설 개선에 치우쳐 지역 특유의 개성과 정서를 잃었기 때문이다.",
+            "젊은 층이 전통 시장을 지나치게 많이 방문하기 때문이다.",
+            "지붕을 설치해 비 오는 날 장 보기가 불편해졌기 때문이다."
+          ],
+          "correctIndex": 1,
+          "explanationId": "Paragraf 2 mengkritik penataan seragam (획일적인 인테리어) yang mengorbankan keunikan lokal dan budaya pedagang setempat (지역 고유의 특색과 상인 문화를 잃어버렸다)."
+        },
+        {
+          "id": "ko-r-012-q2",
+          "questionType": "vocab",
+          "prompt": "글의 흐름상 '그 지역만의 먹거리와 이야기'를 현대적 편의성과 '조화롭게 엮어 낼 때'가 뜻하는 방향은?",
+          "choices": [
+            "전통적 정체성을 지키면서도 현대적 편의를 함께 결합하는 방향",
+            "모든 전통 상점을 철거하고 대형 백화점으로 대체하는 방향",
+            "편의 시설은 모두 없애고 옛날 방식만 고수하는 방향",
+            "온라인 판매를 전면 금지하고 현금만 받는 방향"
+          ],
+          "correctIndex": 0,
+          "explanationId": "Penekanan pada '조화롭게 엮어 내다' (memadukan secara harmonis) berarti menjaga identitas lokal sekaligus menambahkan kenyamanan modern."
+        }
+      ]
+    }
+  ]
+}

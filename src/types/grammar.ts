@@ -30,6 +30,12 @@ export interface GrammarPoint {
   structure: string;
   explanation: string;
   confusableWith?: string;
+  /** Penjelasan bahasa Indonesia ramah pemula dari nol */
+  beginnerNoteId?: string;
+  /** Perbandingan nuansa tingkat menengah-mahir */
+  usageNuanceId?: string;
+  /** Jebakan HOTS di soal JLPT asli */
+  hotsTrapId?: string;
   examples: GrammarExample[];
   quiz: GrammarQuiz;
 }

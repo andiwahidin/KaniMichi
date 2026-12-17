@@ -1,0 +1,176 @@
+{
+  "level": 2,
+  "pack": "n2-pack5",
+  "items": [
+    {
+      "id": "g-n2-hots-01",
+      "jlpt": 2,
+      "order": 51,
+      "pattern": "～にもかかわらず (Meskipun / Terlepas Dari)",
+      "reading": "～にもかかわらず",
+      "meaning": "despite; in spite of",
+      "structure": "Plain form (Noun / な-Adj tanpa だ) + にもかかわらず",
+      "explanation": "Menyatakan kontras tegas di luar dugaan antara kondisi depan dan akibat yang sebenarnya terjadi ('padahal sudah X, namun tetap saja Y'). Lebih formal daripada のに.",
+      "confusableWith": "Perhatikan penyambungannya: Kata Benda dan Kata Sifat な TIDAK memakai だ atau な di depan にもかかわらず ('雨にもかかわらず', bukan '雨なのにかかわらず').",
+      "beginnerNoteId": "Anggap ini versi resmi/berita dari ～のに ('padahal...'). Kalau mau menyambung dengan kata benda seperti 'hujan deras' atau kata sifat な seperti 'bahaya', langsung tempelkan saja kata itu ke にもかかわらず tanpa だ/な!",
+      "usageNuanceId": "Di tengah kalimat dapat berdiri sebagai konjungsi antar-kalimat 'それにもかかわらず' (namun demikian / terlepas dari hal itu), sangat sering keluar di soal menyusun bintang (★) dan tajuk berita JLPT N2.",
+      "hotsTrapId": "Jebakan Klasik HOTS JLPT N2: Soal menyisipkan jebakan partikel penghubung seperti '努力した＿＿＿、合格できなかった' vs '熱心＿＿＿かかわらず'. Ingat: kata benda/な-adj DILARANG pakai な/だ sebelum にもかかわらず (kecuali bentuk lampau だった/だったにもかかわらず)!",
+      "examples": [
+        {
+          "jp": "台風が近づいているにもかかわらず、多くの観光客が海岸に集まっていた。",
+          "reading": "たいふうがちかづいているにもかかわらず、おおくのかんこうきゃくがかいがんにあつまっていた。",
+          "en": "Meskipun topan sedang mendekat, banyak wisatawan tetap berkumpul di pantai."
+        },
+        {
+          "jp": "その映画は公開前の高い評判にもかかわらず、興行収入は伸びなかった。",
+          "reading": "そのえいがはこうかいまえのたかいひょうばんにもかかわらず、こうぎょうしゅうにゅうはのびなかった。",
+          "en": "Terlepas dari reputasi tingginya sebelum rilis, pendapatan box office film tersebut tidak tumbuh."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "何度も注意した",
+        "sentenceAfter": "、彼はまた同じミスを繰り返した。",
+        "en": "Meskipun sudah berkali-kali diperingatkan, ia mengulangi kesalahan yang sama lagi.",
+        "answer": "にもかかわらず",
+        "acceptedAnswers": ["にもかかわらず"],
+        "choices": ["にもかかわらず", "にしたがって", "をはじめとして", "をめぐって"]
+      }
+    },
+    {
+      "id": "g-n2-hots-02",
+      "jlpt": 2,
+      "order": 52,
+      "pattern": "～ざるを得ない (Mau Tidak Mau Terpaksa Harus)",
+      "reading": "～ざるを得ない",
+      "meaning": "cannot help but; have no choice but to",
+      "structure": "Verb (ない-stem) + ざるを得ない (khusus する → せざるを得ない)",
+      "explanation": "Mengungkapkan situasi ketika seseorang sebenarnya tidak menginginkan tindakan itu, namun keadaan memaksanya untuk tetap melakukannya karena tidak ada pilihan lain.",
+      "confusableWith": "Wajib hafal pengecualian paling sering diuji: する TIDAK menjadi しざる, melainkan せざるを得ない! Sedangkan 来る menjadi こざるを得ない.",
+      "beginnerNoteId": "Bentuknya memang terlihat klasik, tapi cara pakainya mudah: ambil akar kata kerja sebelum ない (contoh: 行く → 行か, 認める → 認め), lalu tempelkan ざるを得ない yang berarti 'terpaksa tidak punya pilihan selain...'. Satu pengecualian mutlak: する menjadi せざるを得ない.",
+      "usageNuanceId": "Berbeda dengan ～ないわけにはいかない yang sering didorong tanggung jawab sosial/etika pribadi, ～ざるを得ない lebih menekankan desakan kondisi objektif atau bukti logis.",
+      "hotsTrapId": "Jebakan HOTS N2 Nomor 1: Opsi jawaban selalu menaruh しざるを得ない berdampingan dengan せざるを得ない untuk menjebak peserta yang lupa konjugasi sastra lama する → せ!",
+      "examples": [
+        {
+          "jp": "予算が大幅に削減されたため、計画を見直さざるを得なくなった。",
+          "reading": "よさんがおおはばにさくげんされたため、けいかくをみなおさざるをえなくなった。",
+          "en": "Karena anggaran dipotong drastis, kami mau tidak mau terpaksa meninjau ulang rencana."
+        },
+        {
+          "jp": "これだけの証拠がそろっては、彼の主張を認めざるを得ない。",
+          "reading": "これだけのしょうこがそろっては、かれのしゅちょうをみとめざるをえない。",
+          "en": "Dengan terkumpulnya bukti sebanyak ini, mau tidak mau kita harus mengakui klaimnya."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "悪天候により安全が確保できないため、イベントを中止",
+        "sentenceAfter": "。",
+        "en": "Karena keselamatan tidak dapat dipastikan akibat cuaca buruk, kami terpaksa membatalkan acara.",
+        "answer": "せざるを得ない",
+        "acceptedAnswers": ["せざるを得ない", "せざるをえない"],
+        "choices": ["せざるを得ない", "しざるを得ない", "するざるを得ない", "せずにはいられない"]
+      }
+    },
+    {
+      "id": "g-n2-hots-03",
+      "jlpt": 2,
+      "order": 53,
+      "pattern": "～かねない (Berisiko / Bisa Jadi Berujung Buruk)",
+      "reading": "～かねない",
+      "meaning": "might (cause an undesirable result); liable to",
+      "structure": "Verb (ます-stem) + かねない",
+      "explanation": "Memperingatkan bahwa suatu situasi atau tindakan saat ini berpotensi menimbulkan akibat negatif yang berbahaya jika dibiarkan.",
+      "confusableWith": "Banyak pemula mengira akhiran ない membuat maknanya negatif ('tidak akan terjadi')! Justru terbalik: かねない = BISA SAJA TERJADI (risiko buruk), sedangkan かねる = tidak sanggup/menolak halus!",
+      "beginnerNoteId": "Hati-hati logika terbalik! Meskipun berakhiran ない, arti ～かねない adalah 'bisa-bisa kejadian lho!' (selalu hal buruk: terluka, bangkrut, salah paham). Jadi 事故を起こしかねない artinya 'berisiko tinggi menyebabkan kecelakaan'!",
+      "usageNuanceId": "Bandingkan dengan ～かねる ('お答えしかねます' = saya berat/tidak bisa menjawab) yang berbentuk positif tapi bermakna menolak halus.",
+      "hotsTrapId": "Jebakan HOTS Membaca & Tata Bahasa N2: Penguji menukar kalimat positif/negatif antara かねる dan かねない, atau menjebak dengan pilihan 'aman' saat konteks kalimat jelas memprediksi bahaya.",
+      "examples": [
+        {
+          "jp": "このような無責任な発言は、大きな誤解を招きかねない。",
+          "reading": "このようなむせきにんなはつげんは、おおきなごかいをまねきかねない。",
+          "en": "Pernyataan tidak bertanggung jawab seperti ini berisiko memicu kesalahpahaman besar."
+        },
+        {
+          "jp": "睡眠不足のまま運転を続けると、重大な事故を起こしかねません。",
+          "reading": "すいみんぶそくのままうんてんをつづけると、じゅうだいなじこをおこしかねません。",
+          "en": "Jika terus menyetir dalam keadaan kurang tidur, bisa-bisa menyebabkan kecelakaan fatal."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "機密情報の管理が甘いと、顧客からの信頼を",
+        "sentenceAfter": "。",
+        "en": "Jika pengelolaan informasi rahasia longgar, hal itu berisiko membuat kehilangan kepercayaan pelanggan.",
+        "answer": "失いかねない",
+        "acceptedAnswers": ["失いかねない", "うしないかねない"],
+        "choices": ["失いかねない", "失いかねる", "失うおそれない", "失いようがない"]
+      }
+    },
+    {
+      "id": "g-n2-hots-04",
+      "jlpt": 2,
+      "order": 54,
+      "pattern": "～わけにはいかない vs ～わけがない (Tidak Bisa Secara Moral vs Mustahil)",
+      "reading": "～わけにはいかない",
+      "meaning": "cannot afford to / ethically or practically unable to",
+      "structure": "Verb (Kamus / ない) + わけにはいかない",
+      "explanation": "Menyatakan secara akal atau kemampuan fisik sebenarnya bisa, namun karena tanggung jawab, posisi sosial, atau janji, pembicara tidak mungkin melakukannya.",
+      "confusableWith": "Jangan tertukar antara わけにはいかない (terhalang etika/tanggung jawab), わけがない (mustahil terjadi secara logika), dan わけではない (bukan berarti).",
+      "beginnerNoteId": "Bandingkan 3 pola わけ paling terkenal: (1) わけではない = 'bukan berarti...'; (2) わけがない = 'mana mungkin / mustahil!'; (3) わけにはいかない = 'saya tidak enak / tidak boleh berbuat begitu karena posisi atau tanggung jawab'. Jika digabung dengan ない ('～ないわけにはいかない'), artinya menjadi ganda positif: 'mau tidak mau harus lakukan!'",
+      "usageNuanceId": "Bentuk negatif ganda ～ないわけにはいかない sangat sering muncul di N2 untuk menunjukkan kewajiban sosial ('上司の誘いなので、行かないわけにはいかない').",
+      "hotsTrapId": "Jebakan HOTS N2: Soal menyandingkan keempat pola わけ sekaligus! Periksa subjeknya: bila konteksnya janji, pekerjaan, atau rasa malu sosial ('sudah jauh-jauh datang masa pulang tangan kosong'), jawabannya pasti わけにはいかない atau ないわけにはいかない.",
+      "examples": [
+        {
+          "jp": "自分が言い出した企画なので、途中で投げ出すわけにはいかない。",
+          "reading": "じぶんがいいだしたきかくなので、とちゅうでなげだすわけにはいかない。",
+          "en": "Karena ini proyek yang saya usulkan sendiri, saya tidak boleh menyerah di tengah jalan."
+        },
+        {
+          "jp": "大切な取引先の頼みだから、断らないわけにはいかない。",
+          "reading": "たいせつなとりひきさきのたのみだから、ことわらないわけにはいかない。",
+          "en": "Karena ini permintaan mitra bisnis penting, mau tidak mau saya tidak bisa menolaknya."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "せっかくここまで努力してきたのだから、今さら諦める",
+        "sentenceAfter": "。",
+        "en": "Sudah susah payah berjuang sampai sejauh ini, mana mungkin / tidak pantas rasanya menyerah sekarang.",
+        "answer": "わけにはいかない",
+        "acceptedAnswers": ["わけにはいかない"],
+        "choices": ["わけにはいかない", "わけではない", "わけがない", "はずはない"]
+      }
+    },
+    {
+      "id": "g-n2-hots-05",
+      "jlpt": 2,
+      "order": 55,
+      "pattern": "～に相違ない / ～に違いない (Pasti / Tanpa Ragu)",
+      "reading": "～にそういない",
+      "meaning": "must be; undoubtedly (formal written)",
+      "structure": "Plain form (Noun / な-Adj tanpa だ) + に相違ない / に違いない",
+      "explanation": "Mengungkapkan keyakinan kuat pembicara atau penulis berdasarkan deduksi logis dari bukti yang ada. ～に相違ない adalah versi tulisan formal dari ～に違いない.",
+      "confusableWith": "Jangan dipakai untuk tebakan murni tanpa bukti (itu tugas かもしれない) atau sekadar kebenaran moral/aturan (べきだ). Pada kata benda dan な-adj, TIDAK perlu だ.",
+      "beginnerNoteId": "Kalau di N3 kamu belajar ～に違いない ('pasti begitu'), di N2 kata kerja 違い ditulis dengan kanji resmi 相違 (そうい) menjadi ～に相違ない. Cara sambungnya sama persis dan maknanya sangat tegas dalam teks editorial atau laporan investigasi.",
+      "usageNuanceId": "Sering didahului frasa pendukung deduksi seperti きっと・必ず・状況から見て (dilihat dari situasinya).",
+      "hotsTrapId": "Jebakan HOTS N2: Penguji menyisipkan ～に過ぎない (hanya sekadar...) atau ～に違いない memakai bentuk sambung salah seperti だに相違ない.",
+      "examples": [
+        {
+          "jp": "現場の証拠から判断すると、犯人は内部の事情に詳しい人物に相違ない。",
+          "reading": "げんばのしょうこからはんだんすると、はんにんはないぶのじじょうにくわしいじんぶつにそういない。",
+          "en": "Menilai dari bukti di tempat kejadian, pelakunya pasti sosok yang sangat paham urusan internal."
+        },
+        {
+          "jp": "この新技術が今後の医療を大きく変えるに相違ない。",
+          "reading": "このしんぎじゅつがこんごのいりょうをおおきくかえるにそういない。",
+          "en": "Teknologi baru ini pasti akan mengubah dunia medis di masa depan secara besar-besaran."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "これほど精密な計画が成功したのだから、裏で優秀なチームが動いていた",
+        "sentenceAfter": "。",
+        "en": "Karena rencana sepresisi ini berhasil, pasti ada tim unggul yang bergerak di balik layar.",
+        "answer": "に相違ない",
+        "acceptedAnswers": ["に相違ない", "にそういない", "に違いない"],
+        "choices": ["に相違ない", "に過ぎない", "とは限らない", "どころではない"]
+      }
+    }
+  ]
+}

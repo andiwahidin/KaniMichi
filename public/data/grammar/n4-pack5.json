@@ -1,0 +1,176 @@
+{
+  "level": 4,
+  "pack": "n4-pack5",
+  "items": [
+    {
+      "id": "g-n4-hots-01",
+      "jlpt": 4,
+      "order": 53,
+      "pattern": "～てしまう (Selesai Tuntas / Penyesalan Tak Sengaja)",
+      "reading": "～てしまう",
+      "meaning": "finish completely / end up doing regrettably",
+      "structure": "Verb (て-form) + しまう / しまいました (kasual: ～ちゃう / ～じゃう)",
+      "explanation": "Memiliki dua makna utama yang sering membingungkan pemula: (1) menyelesaikan sesuatu sampai tuntas tanpa sisa, dan (2) kejadian yang tidak diinginkan atau di luar rencana (penyesalan/ketidaksengajaan).",
+      "confusableWith": "Jangan mengira ～てしまう selalu bermakna penyesalan; jika diikuti usaha sadar ('宿題を全部やってしまった'), maknanya adalah selesai tuntas dan lega.",
+      "beginnerNoteId": "Pemula cukup ingat dua rasa dari ～てしまう: rasa 'waduh, kebablasan/terlanjur!' (財布を忘れてしまった = waduh kelupaan dompet) dan rasa 'beres sampai tuntas!' (本を全部読んでしまった = sudah tamat baca seluruh buku).",
+      "usageNuanceId": "Dalam percakapan kasual harian, ～てしまう disingkat menjadi ～ちゃう dan ～でしまう menjadi ～じゃう ('忘れちゃった', '飲んじゃった'). Di konteks bisnis tetap pakai bentuk penuh ～てしまいました.",
+      "hotsTrapId": "Jebakan HOTS JLPT N4: Soal menanyakan makna/implikasi kalimat dengan ～てしまう di bacaan atau dialog. Cek konteks emosi pembicara: apakah ada kata penanda positif seperti もう・全部 (makna tuntas) atau うっかり・残念 (makna penyesalan).",
+      "examples": [
+        {
+          "jp": "大切なメモをゴミと一緒に捨ててしまいました。",
+          "reading": "たいせつなめもをごみといっしょにすててしまいました。",
+          "en": "Saya tidak sengaja membuang catatan penting bersama sampah."
+        },
+        {
+          "jp": "明日の会議の資料は、今日の夕方までに作ってしまいます。",
+          "reading": "あしたのかいぎのしりょうは、きょうのゆうがたまでにつくってしまいます。",
+          "en": "Materi rapat besok akan saya selesaikan tuntas sebelum sore hari ini."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "電車の中に傘を忘れて",
+        "sentenceAfter": "、雨に濡れて帰りました。",
+        "en": "Karena kelupaan payung di dalam kereta, saya pulang sambil kehujanan.",
+        "answer": "しまって",
+        "acceptedAnswers": ["しまって"],
+        "choices": ["しまって", "おいて", "みて", "あげて"]
+      }
+    },
+    {
+      "id": "g-n4-hots-02",
+      "jlpt": 4,
+      "order": 54,
+      "pattern": "～ば～ほど (Semakin ... semakin ...)",
+      "reading": "～ば～ほど",
+      "meaning": "the more ..., the more ...",
+      "structure": "Kondisional ば + Kata Sama (Kamus / い-Adj / な-Adj な) + ほど",
+      "explanation": "Menyatakan hubungan proporsional: semakin meningkat kondisi pertama, semakin kuat pula akibat atau tingkat sifat berikutnya.",
+      "confusableWith": "Pada kata sifat な dan kata benda, bagian sebelum ほど dapat memakai なら atau である, sementara pola paling umum N4–N3 mengulang verba atau adjektiva yang sama.",
+      "beginnerNoteId": "Polanya selalu berpasangan seperti dua sisi timbangan: bagian kiri pakai bentuk syarat ～ば ('kalau dibaca...'), bagian kanan pakai bentuk kamus + ほど ('...seberapa banyak pun, makin paham'). Contoh klasik: 読めば読むほどわかる (semakin dibaca, semakin mengerti).",
+      "usageNuanceId": "Di tingkat menengah, bentuk pertama bisa dihilangkan kalau konteks sudah jelas ('早ければ早いほどいい' boleh disingkat dalam percakapan cepat menjadi '早いほどいい', walau di soal tata bahasa JLPT bentuk lengkapnya yang diuji).",
+      "hotsTrapId": "Jebakan HOTS N4: Penguji memberi kata sifat い yang bentuk syaratnya sering salah diubah (安い → 安ければ安いほど, bukan 安いば), atau mengganti ほど dengan くらい / ばかり.",
+      "examples": [
+        {
+          "jp": "日本語は練習すればするほど、自然に話せるようになります。",
+          "reading": "にほんごはれんしゅうすればするほど、しぜんにはなせるようになります。",
+          "en": "Bahasa Jepang semakin dilatih, semakin bisa berbicara dengan alami."
+        },
+        {
+          "jp": "部屋の駅からの距離は、近ければ近いほど家賃が高くなります。",
+          "reading": "へやのえきからのきょりは、ちかければちかいほどやちんがたかくなります。",
+          "en": "Jarak kamar dari stasiun semakin dekat, semakin mahal pula biaya sewanya."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "この歌は聞けば",
+        "sentenceAfter": "、好きになります。",
+        "en": "Lagu ini semakin sering didengar, semakin disukai.",
+        "answer": "聞くほど",
+        "acceptedAnswers": ["聞くほど", "きくほど"],
+        "choices": ["聞くほど", "聞いたほど", "聞いてほど", "聞くくらい"]
+      }
+    },
+    {
+      "id": "g-n4-hots-03",
+      "jlpt": 4,
+      "order": 55,
+      "pattern": "～ておく (Melakukan Sebagai Persiapan / Membiarkan Tetap)",
+      "reading": "～ておく",
+      "meaning": "do in advance as preparation; leave as is",
+      "structure": "Verb (て-form) + おく / おきます (kasual: ～とく / ～どく)",
+      "explanation": "Mengungkapkan tindakan yang dilakukan lebih awal demi persiapan acara/keperluan berikutnya, atau sengaja membiarkan sesuatu tetap dalam kondisi tertentu.",
+      "confusableWith": "Bedakan dengan ～てある (menyorot hasil keadaan yang sudah tersedia saat ini), sedangkan ～ておく menyorot tindakan mempersiapkan.",
+      "beginnerNoteId": "Ingat kata kunci 'siapkan dulu sebelum kejadian': sebelum tamu datang, beli kue dulu (買っておく); sebelum kelas mulai, baca buku dulu (読んでおく).",
+      "usageNuanceId": "Di percakapan sehari-hari berubah menjadi ～とく ('予約しとくね' = kubooking dulu ya). Bisa juga bermakna membiarkan kondisi tetap demikian ('エアコンをつけておいてください' = biarkan AC-nya tetap menyala).",
+      "hotsTrapId": "Jebakan HOTS N4: Di kalimat seperti '客が来る前に窓を＿＿＿', baik 開けてある maupun 開けておく sekilas masuk akal. Kuncinya: jika subjek pelakunya jelas ('saya/kita melakukan aksi sebelum X'), wajib pakai 開けておきます; jika subjeknya benda itu sendiri ('窓が...'), pakai 開けてあります!",
+      "examples": [
+        {
+          "jp": "旅行の前に、ホテルの予約を確認しておいたほうがいいですよ。",
+          "reading": "りょこうのまえに、ほてるのよやくをかくにんしておいたほうがいいですよ。",
+          "en": "Sebelum bepergian, sebaiknya Anda mengecek reservasi hotel terlebih dahulu."
+        },
+        {
+          "jp": "次の人が使うので、電気は消さずにつけておいてください。",
+          "reading": "つぎのひとがつかうので、でんきはけさずにつけておいてください。",
+          "en": "Karena orang berikutnya akan memakai, tolong jangan dimatikan dan biarkan lampunya menyala."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "明日のプレゼンで困らないように、資料をもう一回読んで",
+        "sentenceAfter": "。",
+        "en": "Agar tidak kesulitan di presentasi besok, saya akan membaca materinya sekali lagi sebelumnya.",
+        "answer": "おきます",
+        "acceptedAnswers": ["おきます"],
+        "choices": ["おきます", "あります", "しまいます", "います"]
+      }
+    },
+    {
+      "id": "g-n4-hots-04",
+      "jlpt": 4,
+      "order": 56,
+      "pattern": "～ようにする vs ～ようになる (Usaha Kebiasaan vs Perubahan Kemampuan)",
+      "reading": "～ようにする・～ようになる",
+      "meaning": "make an effort to vs come to / become able to",
+      "structure": "Verb (Kamus / ない) + ようにする vs Verb (Potensial / Kamus) + ようになる",
+      "explanation": "～ようにする menekankan usaha sadar atau kebiasaan yang terus dijaga pelakunya, sedangkan ～ようになる menyatakan perubahan kondisi atau kemampuan dari sebelumnya tidak bisa/tidak terjadi menjadi bisa/terjadi.",
+      "confusableWith": "Jika kata kerjanya bentuk potensial (話せる・読める・起きられる), hampir selalu berpasangan dengan ようになる (perubahan kemampuan), bukan ようにする!",
+      "beginnerNoteId": "Bedakan pelaku dan hasilnya: する = saya SENGAJA berusaha ('saya membiasakan tidur jam 10' → 寝るようにしています); なる = hasilnya OTOMATIS berubah ('akhirnya saya jadi bisa membaca kanji' → 読めるようになりました).",
+      "usageNuanceId": "Untuk memberi saran kepada orang lain ('tolong biasakan berolahraga'), hanya ～ようにしてください yang gramatikal — tidak bisa menyuruh orang memakai ～ようになってください untuk kendali diri langsung.",
+      "hotsTrapId": "Jebakan HOTS Klasik JLPT N4–N3: Kalimat memakai bentuk potensial + ＿＿＿ ('毎日練習して、漢字が書ける＿＿＿'). Karena sudah ada '書ける' (bisa menulis = kemampuan yang berubah), jawabannya WAJIB ようになりました, bukan ようにしました!",
+      "examples": [
+        {
+          "jp": "健康のために、毎日三十分歩くようにしています。",
+          "reading": "けんこうのために、まいにちさんじゅっぷんあるくようにしています。",
+          "en": "Demi kesehatan, saya membiasakan diri berjalan kaki 30 menit setiap hari."
+        },
+        {
+          "jp": "一年間留学して、やっと日本のニュースが聞き取れるようになりました。",
+          "reading": "いちねんかんりゅうがくして、やっとにほんのにゅーすがききとれるようになりました。",
+          "en": "Setelah setahun belajar di luar negeri, akhirnya saya menjadi bisa menangkap berita Jepang."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "練習を続けたおかげで、難しい曲も弾ける",
+        "sentenceAfter": "。",
+        "en": "Berkat terus berlatih, saya menjadi bisa memainkan lagu yang sulit sekalipun.",
+        "answer": "ようになりました",
+        "acceptedAnswers": ["ようになりました"],
+        "choices": ["ようになりました", "ようにしました", "ことになりました", "ことにしました"]
+      }
+    },
+    {
+      "id": "g-n4-hots-05",
+      "jlpt": 4,
+      "order": 57,
+      "pattern": "～てばかりいる vs ～がちだ (Melulu Melakukan vs Cenderung)",
+      "reading": "～てばかりいる",
+      "meaning": "do nothing but ... (criticism)",
+      "structure": "Verb (て-form) + ばかり + いる",
+      "explanation": "Mengkritik seseorang (atau diri sendiri) yang terus-menerus melakukan satu hal yang sama hingga mengabaikan hal lain.",
+      "confusableWith": "Jangan tertukar letak ばかり: setelah kata benda letaknya [Noun + ばかり + Verb] ('漫画ばかり読んでいる'), sedangkan setelah kata kerja letaknya [Verb-て + ばかり + いる] ('遊んでばかりいる').",
+      "beginnerNoteId": "Bayangkan orang tua mengomel: 'Kerjamu main HP melulu!' Dalam bahasa Jepang: スマホを見てばかりいる. Nada kalimatnya selalu mengeluh atau mengkritik karena terlalu berat sebelah.",
+      "usageNuanceId": "Jika menyambung ke klausa sebab, berubah menjadi ～てばかりいて atau ～てばかりいるから ('寝てばかりいると太りますよ'). Berbeda dengan ～がちだ (N3) yang berarti kecenderungan alami tidak disengaja seperti mudah sakit.",
+      "hotsTrapId": "Jebakan HOTS N4: Penguji menaruh ばかり di tengah kalimat dengan pola salah (遊ぶばかりている atau 遊んでばかりする). Ingat pasangan wajibnya adalah て-form + ばかり + いる (bukan する!).",
+      "examples": [
+        {
+          "jp": "弟は勉強しないで、ゲームをしてばかりいます。",
+          "reading": "おとうとはべんきょうしないで、げーむをしてばかりいます。",
+          "en": "Adik laki-laki saya tidak belajar dan hanya main gim melulu."
+        },
+        {
+          "jp": "最近は忙しいからといって、外食ばかりしてはいけません。",
+          "reading": "さいきんはいそがしいからといって、がいしょくばかりしてはいけません。",
+          "en": "Hanya karena akhir-akhir ini sibuk, tidak boleh makan di luar melulu."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "雨の日が続いて、洗濯物が乾かず困って",
+        "sentenceAfter": "姉は文句を言っている。",
+        "en": "Hari hujan berlanjut, cucian tidak kering-kering hingga kakak terus saja mengeluh (melakukan aksi yang sama berulang).",
+        "answer": "ばかりいる",
+        "acceptedAnswers": ["ばかりいる"],
+        "choices": ["ばかりいる", "ばかりする", "ばかりある", "ばかりなる"]
+      }
+    }
+  ]
+}

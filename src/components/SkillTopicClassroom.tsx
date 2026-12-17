@@ -7,12 +7,14 @@ import {
   BookOpen,
   CalendarDays,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Clock,
   Compass,
   Eye,
   EyeOff,
   HelpCircle,
+  Layers,
   Lightbulb,
   Loader2,
   Lock,
@@ -176,6 +178,11 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
   // Arabic harakat toggle (defaults to voweled for studying, user can switch to Gundul exam mode)
   const [showHarakat, setShowHarakat] = useState<boolean>(true);
 
+  // Stage 1 & Stage 3 progressive mastery UI states
+  const [activeLadderIdx, setActiveLadderIdx] = useState<number>(0);
+  const [showBeginnerFoundation, setShowBeginnerFoundation] = useState<boolean>(true);
+  const [expandedTrapIdx, setExpandedTrapIdx] = useState<number | null>(0);
+
   // Stage 2: progressive walkthrough step reveal
   const [revealedSteps, setRevealedSteps] = useState<number>(1);
   const [showExampleTranslation, setShowExampleTranslation] = useState<boolean>(false);
@@ -266,6 +273,9 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
     );
     setRevealedSteps(1);
     setShowExampleTranslation(false);
+    setActiveLadderIdx(0);
+    setShowBeginnerFoundation(true);
+    setExpandedTrapIdx(0);
     setCheckAnswers({});
     setCheckSubmitted(false);
     setPracticeAnswers({});
@@ -683,6 +693,136 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
                   {topic.concept.whatExaminersTest}
                 </p>
               </div>
+
+              {/* Beginner Foundation (From Zero) */}
+              {topic.concept.beginnerFoundation && (
+                <div className="rounded-xl border border-emerald-200/90 dark:border-emerald-900/70 bg-emerald-50/45 dark:bg-emerald-950/20 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setShowBeginnerFoundation((v) => !v)}
+                    className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-emerald-100/40 dark:hover:bg-emerald-900/20 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                      <Compass className="h-4 w-4 shrink-0" />
+                      <span>Pondasi Pemula (Mulai dari Nol)</span>
+                    </div>
+                    <ChevronDown
+                      className={`h-4 w-4 text-emerald-700 dark:text-emerald-300 transition-transform ${
+                        showBeginnerFoundation ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {showBeginnerFoundation && (
+                    <div className="px-4 pb-4 pt-1 space-y-3 border-t border-emerald-200/70 dark:border-emerald-900/60">
+                      <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                        {formatText(topic.concept.beginnerFoundation.intuition)}
+                      </p>
+                      {topic.concept.beginnerFoundation.analogy && (
+                        <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/80 bg-white/80 dark:bg-slate-900/60 px-3.5 py-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                          <span className="font-bold text-emerald-700 dark:text-emerald-300">
+                            Analogi Cepat:{' '}
+                          </span>
+                          {formatText(topic.concept.beginnerFoundation.analogy)}
+                        </div>
+                      )}
+                      {topic.concept.beginnerFoundation.stepByStepSteps.length > 0 && (
+                        <ol className="space-y-2 pt-1">
+                          {topic.concept.beginnerFoundation.stepByStepSteps.map((step, sIdx) => (
+                            <li
+                              key={sIdx}
+                              className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"
+                            >
+                              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-emerald-600 text-[11px] font-bold text-white tabular-nums mt-0.5">
+                                {sIdx + 1}
+                              </span>
+                              <span>{formatText(step)}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Interactive 3-Tier Mastery Ladder (Pemula -> Menengah -> Mahir & HOTS) */}
+              {topic.concept.masteryLadder && topic.concept.masteryLadder.length > 0 && (
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-4 space-y-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                      <Layers className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                      <span>Tangga Penguasaan (Pemula hingga HOTS)</span>
+                    </div>
+                    <div
+                      role="tablist"
+                      aria-label="Pilih jenjang penguasaan"
+                      className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 p-1"
+                    >
+                      {topic.concept.masteryLadder.map((tier, tIdx) => {
+                        const isSelected = activeLadderIdx === tIdx;
+                        return (
+                          <button
+                            key={tier.level}
+                            type="button"
+                            role="tab"
+                            aria-selected={isSelected}
+                            onClick={() => setActiveLadderIdx(tIdx)}
+                            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              isSelected
+                                ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                            }`}
+                          >
+                            {tier.level}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  {(() => {
+                    const currentTier =
+                      topic.concept.masteryLadder?.[activeLadderIdx] ??
+                      topic.concept.masteryLadder?.[0];
+                    if (!currentTier) return null;
+                    const sampleIsArabic =
+                      topic.language === 'ar' || hasArabicScript(currentTier.sample);
+                    return (
+                      <div className="rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-4 space-y-2.5">
+                        <div className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                          Fokus Level {currentTier.level}: {currentTier.focus}
+                        </div>
+                        <div className="flex items-start justify-between gap-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 px-3.5 py-2.5">
+                          <p
+                            dir={sampleIsArabic ? 'rtl' : 'ltr'}
+                            className={`text-sm font-semibold text-slate-900 dark:text-white leading-relaxed ${
+                              sampleIsArabic ? 'font-arabic text-base flex-1' : 'flex-1'
+                            }`}
+                          >
+                            {formatText(currentTier.sample)}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              speakText(
+                                currentTier.sample,
+                                getDefaultAudioLang(topic.language),
+                                audioRate
+                              )
+                            }
+                            aria-label="Putar audio contoh level"
+                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 shrink-0 cursor-pointer"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                          {formatText(currentTier.breakdown)}
+                        </p>
+                      </div>
+                    );
+                  })()}
+                </div>
+              )}
 
               {/* Core Points */}
               <div className="space-y-3">
@@ -1103,6 +1243,107 @@ export const SkillTopicClassroom: React.FC<SkillTopicClassroomProps> = ({
                   </ul>
                 </div>
               </div>
+
+              {/* Interactive HOTS Trap Anatomy (Bedah Soal HOTS Ujian Asli) */}
+              {topic.tipsAndTraps.hotsBreakdown && topic.tipsAndTraps.hotsBreakdown.length > 0 && (
+                <div className="rounded-2xl border border-amber-200 dark:border-amber-900/70 bg-amber-50/40 dark:bg-amber-950/20 p-4 sm:p-5 space-y-3">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                      <AlertTriangle className="h-4 w-4 shrink-0" />
+                      <span>Bedah Anatomi Jebakan Soal HOTS Ujian Asli</span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                      Pilih tiap pola jebakan di bawah untuk melihat umpan penguji, alasan banyak peserta terkecoh, dan cara menangkisnya.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {topic.tipsAndTraps.hotsBreakdown.map((trap, tIdx) => {
+                      const isTrapOpen = expandedTrapIdx === tIdx;
+                      return (
+                        <div
+                          key={tIdx}
+                          className="rounded-xl border border-amber-200/90 dark:border-amber-800/70 bg-white dark:bg-slate-900 overflow-hidden"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setExpandedTrapIdx(isTrapOpen ? null : tIdx)}
+                            className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-amber-50/50 dark:hover:bg-amber-950/30 transition-colors cursor-pointer"
+                          >
+                            <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                              <span className="text-amber-700 dark:text-amber-400 tabular-nums mr-1.5">
+                                #{tIdx + 1}
+                              </span>
+                              {trap.trapName}
+                            </span>
+                            <ChevronDown
+                              className={`h-4 w-4 text-slate-500 shrink-0 transition-transform ${
+                                isTrapOpen ? 'rotate-180' : ''
+                              }`}
+                            />
+                          </button>
+
+                          {isTrapOpen && (
+                            <div className="px-4 pb-4 pt-2 border-t border-amber-100 dark:border-amber-900/50 space-y-2.5 text-xs sm:text-sm">
+                              <div className="rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-3">
+                                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
+                                  Pola Umpan Penguji
+                                </div>
+                                <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
+                                  {formatText(trap.baitPattern)}
+                                </p>
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div className="rounded-lg bg-rose-50/60 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-900/60 p-3">
+                                  <div className="text-[11px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 mb-0.5">
+                                    Mengapa Menjebak
+                                  </div>
+                                  <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                    {formatText(trap.whyItTraps)}
+                                  </p>
+                                </div>
+                                <div className="rounded-lg bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900/60 p-3">
+                                  <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">
+                                    Strategi Penangkis
+                                  </div>
+                                  <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                    {formatText(trap.counterStrategy)}
+                                  </p>
+                                </div>
+                              </div>
+                              {trap.miniCasePrompt && (
+                                <div className="rounded-lg border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/40 dark:bg-indigo-950/25 p-3 space-y-1.5">
+                                  <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                                    Contoh Mini HOTS
+                                  </div>
+                                  <p
+                                    dir={
+                                      topic.language === 'ar' || hasArabicScript(trap.miniCasePrompt)
+                                        ? 'rtl'
+                                        : 'ltr'
+                                    }
+                                    className="font-semibold text-slate-900 dark:text-white leading-relaxed"
+                                  >
+                                    {formatText(trap.miniCasePrompt)}
+                                  </p>
+                                  {trap.miniCaseResolution && (
+                                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                      <span className="font-bold text-indigo-700 dark:text-indigo-300">
+                                        Solusi:{' '}
+                                      </span>
+                                      {formatText(trap.miniCaseResolution)}
+                                    </p>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               {/* Interactive Comprehension Check Gate */}
               <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/35 dark:bg-indigo-950/20 p-4 sm:p-5 space-y-4">

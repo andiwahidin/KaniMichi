@@ -1,0 +1,176 @@
+{
+  "level": 1,
+  "pack": "n1-pack5",
+  "items": [
+    {
+      "id": "g-n1-hots-01",
+      "jlpt": 1,
+      "order": 51,
+      "pattern": "～を余儀なくされる (Terpaksa Mengalami / Diharuskan Kondisi)",
+      "reading": "～をよぎなくされる",
+      "meaning": "be forced to; have no alternative but to (formal)",
+      "structure": "Noun (aksi/keadaan) + を余儀なくされる / を余儀なくされた",
+      "explanation": "Bentuk pasif super-formal (biasanya dalam artikel berita, laporan ekonomi, atau sejarah) yang menyatakan seseorang atau organisasi terpaksa mengambil langkah berat akibat faktor eksternal yang tak terhindarkan.",
+      "confusableWith": "Hanya boleh ditempel pada KATA BENDA (seperti 変更・中止・撤退・閉鎖), TIDAK boleh langsung setelah kata kerja bentuk kamus! Untuk versi aktif kadang dipakai ～を余儀なくさせる.",
+      "beginnerNoteId": "Bandingkan dengan versi N2 yang sudah kamu tahu: ～ざるを得ない menyambung ke kata kerja ('terpaksa membatalkan' = 中止せざるを得ない), sedangkan versi koran N1 ini memakai KATA BENDA + を余儀なくされる ('terpaksa mengalami pembatalan' = 中止を余儀なくされた).",
+      "usageNuanceId": "Sangat produktif dengan kata benda aksi sino-Jepang (漢語名詞) seperti 変更を余儀なくされる (terpaksa diubah), 避難を余儀なくされる (terpaksa mengungsi).",
+      "hotsTrapId": "Jebakan HOTS N1: Di soal tata bahasa atau bacaan koran N1, pengecoh menaruh verba sebelum を余儀なくされる atau mengganti partikel を dengan に (余儀なくされる sudah mengandung sifat pasif dengan objek langsung を!).",
+      "examples": [
+        {
+          "jp": "急激な円安により、多くの輸入企業が事業計画の見直しを余儀なくされた。",
+          "reading": "きゅうげきなえんやすにより、おおくのゆにゅうきぎょうがじぎょうけいかくのみなおしをよぎなくされた。",
+          "en": "Akibat pelemahan yen yang tajam, banyak perusahaan impor terpaksa meninjau ulang rencana bisnis mereka."
+        },
+        {
+          "jp": "長引く干ばつのため、住民は故郷からの移住を余儀なくされている。",
+          "reading": "ながびくかんばつのため、じゅうみんはこきょうからのいじゅうをよぎなくされている。",
+          "en": "Karena kekeringan berkepanjangan, warga terpaksa mengungsi dari kampung halaman mereka."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "深刻な部品不足のため、工場は一時的な操業停止",
+        "sentenceAfter": "。",
+        "en": "Karena kekurangan suku cadang yang serius, pabrik terpaksa menghentikan operasional sementara.",
+        "answer": "を余儀なくされた",
+        "acceptedAnswers": ["を余儀なくされた", "をよぎなくされた"],
+        "choices": ["を余儀なくされた", "に余儀なくした", "を禁じ得なかった", "にとどまった"]
+      }
+    },
+    {
+      "id": "g-n1-hots-02",
+      "jlpt": 1,
+      "order": 52,
+      "pattern": "～極まりない / ～極まる (Sangat Luar Biasa / Tak Terkira)",
+      "reading": "～きわまりない",
+      "meaning": "extremely; utterly (boundless degree)",
+      "structure": "な-Adj (tanpa な) + 極まりない / 極まる",
+      "explanation": "Menekankan puncak tingkat sifat hingga tak ada batas lagi ('sangat keterlaluan / sangat berbahaya / sangat tidak sopan'). Dalam kalimat modern jauh lebih sering dipakai untuk kritik tajam atau ketegangan ekstrem.",
+      "confusableWith": "Jangan bingung dengan akhiran ない! Baik 極まる maupun 極まりない sama-sama bermakna positif penuh = 'sangat/puncak' (bukan bermakna 'tidak ekstrem'!). Sambungannya tanpa な atau だ.",
+      "beginnerNoteId": "Secara harfiah 極まりない berarti 'sampai tidak ada lagi batas ujungnya' (super ekstrem!). Contoh klasiknya: 失礼極まりない (sangat tidak sopan), 危険極まりない (sangat berbahaya sekali). Kata sifat い sangat jarang dipakai dengan pola ini kecuali sebagian kecil.",
+      "usageNuanceId": "Di N1 sejajar tingkatannya dengan ～この上ない (tiada bandingannya di atas ini), hanya saja ～極まりない lebih kuat dalam menyasar kata sifat な bernuansa kritis seperti 不愉快・無責任・危険.",
+      "hotsTrapId": "Jebakan HOTS JLPT N1: Penguji sering menyelipkan partikel な atau だ sebelum 極まりない (危険な極まりない SALAH) atau menguji lawan makna karena peserta mengira akhiran ない berarti 'tidak'.",
+      "examples": [
+        {
+          "jp": "深夜に大音量で音楽を流し続けるとは、近所迷惑極まりない行為だ。",
+          "reading": "しんやにだいおんりょうでおんがくをながしつづけるとは、きんじょめいわくきわまりないこういだ。",
+          "en": "Terus memutar musik dengan volume keras di tengah malam adalah tindakan yang sangat mengganggu tetangga."
+        },
+        {
+          "jp": "台風が直撃している最中に海へ近づくのは、危険極まりない。",
+          "reading": "たいふうがちょくげきしているさいちゅうにうみへちかづくのは、きけんきわまりない。",
+          "en": "Mendekati laut tepat saat topan menghantam langsung adalah hal yang luar biasa berbahaya."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "人の秘密を勝手にSNSで公開するとは、配慮に欠けた無責任",
+        "sentenceAfter": "振る舞いだ。",
+        "en": "Membocorkan rahasia orang lain sembarangan di media sosial adalah perilaku yang sangat keterlaluan tidak bertanggung jawab.",
+        "answer": "極まりない",
+        "acceptedAnswers": ["極まりない", "きわまりない"],
+        "choices": ["極まりない", "ない極まり", "な極まりない", "極まりある"]
+      }
+    },
+    {
+      "id": "g-n1-hots-03",
+      "jlpt": 1,
+      "order": 53,
+      "pattern": "～と相まって (Berpadu Bersama ... Menciptakan Efek Besar)",
+      "reading": "～とあいまって",
+      "meaning": "coupled with; combined with (producing stronger effect)",
+      "structure": "Noun A + と + Noun B + と相まって",
+      "explanation": "Menjelaskan bahwa ketika dua faktor berbeda (A dan B) saling bersinergi atau bertumpuk, keduanya menghasilkan dampak yang jauh lebih kuat daripada jika masing-masing berdiri sendiri.",
+      "confusableWith": "Wajib melibatkan minimal dua faktor yang bergabung (biasanya muncul pola AはBと相まって). Jangan tertukar dengan ～に伴って (seiring dengan satu perubahan) atau ～に応じて (disesuaikan dengan).",
+      "beginnerNoteId": "Bayangkan dua bahan kimia yang kalau dicampur efeknya berlipat ganda: 'Desain cantik + kualitas suara jernih (AとBと相まって) membuat produk ini laris manis'. Bisa untuk efek positif maupun krisis negatif yang saling memperparah.",
+      "usageNuanceId": "Sering muncul di soal susunan bintang (★) N1 karena strukturnya mengikat partikel と di depan dan koma sebelum hasil sinerginya.",
+      "hotsTrapId": "Jebakan HOTS N1: Di kalimat yang hanya menyebut satu penyebab tunggal atau hubungan sebab-akibat satu arah, ～と相まって tidak tepat; cari petunjuk dua faktor komplementer dalam kalimat.",
+      "examples": [
+        {
+          "jp": "歴史ある街並みの美しさと、地元の人々の温かいおもてなしと相まって、この町は多くのリピーターを惹きつけている。",
+          "reading": "れきしあるまちなみのうつくしさと、じもとのひとびとのあたたかいおもてなしとあいまって、このまちはおおくのりぴーたーをひきつけている。",
+          "en": "Keindahan kota bersejarah berpadu dengan keramahtamahan warga lokal membuat kota ini menarik banyak pengunjung berulang."
+        },
+        {
+          "jp": "円安の影響と原材料費の高騰と相まって、食品の価格が相次いで引き上げられた。",
+          "reading": "えんやすのえいきょうとげんざいりょうひのこうとうとあいまって、しょくひんのかかくがあいついでひきあげられた。",
+          "en": "Dampak pelemahan yen berpadu dengan lonjakan harga bahan baku menyebabkan harga pangan dinaikkan berturut-turut."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "革新的なデザインは、圧倒的な使いやすさ",
+        "sentenceAfter": "、発売直後から爆発的な人気を得た。",
+        "en": "Desain yang inovatif, berpadu dengan kemudahan penggunaan yang luar biasa, meraih popularitas eksplosif sejak diluncurkan.",
+        "answer": "と相まって",
+        "acceptedAnswers": ["と相まって", "とあいまって"],
+        "choices": ["と相まって", "をよそに", "にひきかえ", "を皮切りに"]
+      }
+    },
+    {
+      "id": "g-n1-hots-04",
+      "jlpt": 1,
+      "order": 54,
+      "pattern": "～にあって (Di Tengah Kondisi Khusus / Pada Posisi Tertentu)",
+      "reading": "～にあって",
+      "meaning": "in the midst of (a special era/situation/position)",
+      "structure": "Noun (masa/situasi krisis/jabatan) + にあって",
+      "explanation": "Bentuk sastrawi/resmi tingkat tinggi untuk menyatakan berada dalam suatu situasi, zaman, kondisi berat, atau kedudukan tertentu yang menuntut sikap luar biasa.",
+      "confusableWith": "Jangan dipakai untuk tempat biasa seperti 'kafe' atau 'taman' (公園にあって salah besar!). Kata benda di depannya harus berupa era, kondisi genting, atau posisi peran (戦時下にあって, 逆境にあって).",
+      "beginnerNoteId": "Secara makna ia adalah versi puitis/resmi dari 'di tengah situasi...' (dalam keadaan krisis, di era perubahan, sebagai pemimpin). Biasanya klausa belakangnya berisi tindakan mengagumkan atau kontras yang lahir dari situasi berat tersebut.",
+      "usageNuanceId": "Bisa diikuti も menjadi ～にあっても ('逆境にあっても希望を捨てなかった' = bahkan di tengah kesulitan pun tidak membuang harapan).",
+      "hotsTrapId": "Jebakan HOTS N1: Pilihan pengecoh meletakkan kata benda fisik biasa atau membandingkan ～にあって (berada di situasi/peran) dengan ～にあたって (menjelang/saat akan memulai suatu momentum resmi seperti pembukaan acara).",
+      "examples": [
+        {
+          "jp": "未曾有の危機にあっても、彼は冷静な判断力を失わなかった。",
+          "reading": "みぞうのききにあっても、かれはれいせいなはんだんりょくをうしなわなかった。",
+          "en": "Bahkan di tengah krisis yang belum pernah terjadi sebelumnya, ia tidak kehilangan daya nilai yang tenang."
+        },
+        {
+          "jp": "情報の真偽が見極めにくい現代社会にあって、メディアリテラシーは不可欠だ。",
+          "reading": "じょうほうのしんぎがみきわめにくいげんだいしゃかいにあって、めでぃありてらしーはふかけつだ。",
+          "en": "Di masyarakat modern saat kebenaran informasi sulit dipilah, literasi media sangatlah mutlak."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "チーム全体が動揺する厳しい状況",
+        "sentenceAfter": "、キャプテンだけは前を向き続けていた。",
+        "en": "Bahkan di tengah situasi berat saat seluruh tim terguncang, hanya sang kapten yang terus menatap ke depan.",
+        "answer": "にあっても",
+        "acceptedAnswers": ["にあっても", "にあって"],
+        "choices": ["にあっても", "にあたっても", "に即しても", "をめぐっても"]
+      }
+    },
+    {
+      "id": "g-n1-hots-05",
+      "jlpt": 1,
+      "order": 55,
+      "pattern": "～ないとも限らない (Bisa Saja Terjadi / Tidak Menutup Kemungkinan)",
+      "reading": "～ないとも限らない",
+      "meaning": "might possibly happen (cannot rule out the possibility)",
+      "structure": "Verb (ない-form) + とも限らない (atau い-Adj く + ないとも限らない)",
+      "explanation": "Mengungkapkan kewaspadaan atau pertimbangan bahwa suatu kemungkinan (sering kali hal yang tidak diduga atau tidak diharapkan) tetap ada dan tidak bisa dicoret 100%.",
+      "confusableWith": "Jangan tertukar dengan ～とは限らない (N3: 'belum tentu selalu begitu')! Perhatikan dua penanda penting: partikel も di とも dan bentuk negatif ない tepat di depan とも ('～ないとも限らない' = tidak tertutup kemungkinan akan terjadi).",
+      "beginnerNoteId": "Bandingkan N3 vs N1 ini agar anti-terjebak: N3 '必ずしも正しいとは限らない' = 'belum tentu selalu benar'; N1 '失敗しないとも限らない' = 'bukan mustahil gagal lho (bisa saja gagal)!'. Ada dua penyangkalan (ない + 限らない) yang kalau dikalikan artinya menjadi 'mungkin saja terjadi'.",
+      "usageNuanceId": "Di teks esai N1 sering berpasangan dengan いつ・どこで・誰にでも ('いつ自分の身にも起こらないとも限らない' = bisa saja kapan pun menimpa diri kita sendiri).",
+      "hotsTrapId": "Jebakan HOTS Utama JLPT N1: Soal menaruh kalimat jebakan dengan kata sifat atau kata benda yang butuh だ/でわない, atau menukar positif vs negatif di kepala pembaca agar memilih lawan arti pada soal pemahaman bacaan!",
+      "examples": [
+        {
+          "jp": "どれほど綿密に準備をしても、本番で思わぬトラブルが起きないとも限らない。",
+          "reading": "どれほどめんみつにじゅんびをしても、ほんばんでおもわぬとらぶるがおきないともかぎらない。",
+          "en": "Secermat apa pun persiapannya, bukan tidak mungkin masalah tak terduga terjadi saat hari H."
+        },
+        {
+          "jp": "今は順調に見える計画でも、将来的に頓挫しないとも限らない。",
+          "reading": "いまはじゅんちょうにみえるけいかくでも、しょうらいてきにとんざしないともかぎらない。",
+          "en": "Rencana yang sekarang tampak mulus pun, bisa saja di masa depan menemui jalan buntu."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "小さな油断から、大事故につながら",
+        "sentenceAfter": "ので、最後まで気を抜いてはいけない。",
+        "en": "Dari kelalaian kecil, bukan tidak mungkin berujung pada kecelakaan besar, jadi jangan lengah sampai akhir.",
+        "answer": "ないとも限らない",
+        "acceptedAnswers": ["ないとも限らない", "ないともかぎらない"],
+        "choices": ["ないとも限らない", "るに違いない", "はずがない", "ばかりではない"]
+      }
+    }
+  ]
+}

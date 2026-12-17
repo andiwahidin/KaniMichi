@@ -677,6 +677,17 @@ export const GrammarHub: React.FC = () => {
                 </div>
               </div>
 
+              {pt.beginnerNoteId && (
+                <div className="rounded-lg border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/60 dark:bg-emerald-950/25 p-4 space-y-1">
+                  <div className="text-xs font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+                    Panduan Pemula (Mulai dari Nol)
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                    {pt.beginnerNoteId}
+                  </p>
+                </div>
+              )}
+
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">
                   Penjelasan &amp; Nuansa
@@ -686,16 +697,34 @@ export const GrammarHub: React.FC = () => {
                 </p>
               </div>
 
-              {pt.confusableWith && (
+              {pt.usageNuanceId && (
+                <div className="rounded-lg border border-sky-200 dark:border-sky-900/70 bg-sky-50/60 dark:bg-sky-950/25 p-4 space-y-1">
+                  <div className="text-xs font-bold uppercase tracking-wide text-sky-800 dark:text-sky-300">
+                    Nuansa Menengah – Mahir
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                    {pt.usageNuanceId}
+                  </p>
+                </div>
+              )}
+
+              {(pt.confusableWith || pt.hotsTrapId) && (
                 <div className="rounded-lg border border-amber-200 dark:border-amber-900/70 bg-amber-50/70 dark:bg-amber-950/30 p-4 flex items-start gap-3">
                   <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                  <div className="min-w-0 space-y-0.5">
+                  <div className="min-w-0 space-y-1.5">
                     <div className="text-xs font-bold text-amber-900 dark:text-amber-200">
-                      Catatan Jebakan JLPT
+                      Catatan &amp; Jebakan HOTS JLPT
                     </div>
-                    <p className="text-xs sm:text-sm text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
-                      {tId(pt.confusableWith)}
-                    </p>
+                    {pt.confusableWith && (
+                      <p className="text-xs sm:text-sm text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
+                        {tId(pt.confusableWith)}
+                      </p>
+                    )}
+                    {pt.hotsTrapId && (
+                      <p className="text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed">
+                        {pt.hotsTrapId}
+                      </p>
+                    )}
                   </div>
                 </div>
               )}
@@ -1231,11 +1260,30 @@ export const GrammarHub: React.FC = () => {
                         {pt.structure}
                       </div>
                     </div>
-                    <p className="text-xs sm:text-sm leading-relaxed">{tId(pt.explanation)}</p>
-                    {pt.confusableWith && (
-                      <p className="text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 rounded-md px-3 py-2">
-                        <strong>Catatan JLPT:</strong> {tId(pt.confusableWith)}
+                    {pt.beginnerNoteId && (
+                      <p className="text-xs text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/30 rounded-md px-3 py-2 leading-relaxed">
+                        <strong>Panduan Pemula:</strong> {pt.beginnerNoteId}
                       </p>
+                    )}
+                    <p className="text-xs sm:text-sm leading-relaxed">{tId(pt.explanation)}</p>
+                    {pt.usageNuanceId && (
+                      <p className="text-xs text-sky-900 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/30 rounded-md px-3 py-2 leading-relaxed">
+                        <strong>Nuansa Lanjutan:</strong> {pt.usageNuanceId}
+                      </p>
+                    )}
+                    {(pt.confusableWith || pt.hotsTrapId) && (
+                      <div className="text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 rounded-md px-3 py-2 space-y-1">
+                        {pt.confusableWith && (
+                          <p>
+                            <strong>Catatan JLPT:</strong> {tId(pt.confusableWith)}
+                          </p>
+                        )}
+                        {pt.hotsTrapId && (
+                          <p>
+                            <strong>Jebakan HOTS:</strong> {pt.hotsTrapId}
+                          </p>
+                        )}
+                      </div>
                     )}
                   </div>
                 )}
@@ -1702,6 +1750,17 @@ export const GrammarHub: React.FC = () => {
                       </div>
                     </div>
 
+                    {detailPoint.beginnerNoteId && (
+                      <div className="rounded-lg border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/60 dark:bg-emerald-950/25 p-3.5 space-y-1">
+                        <div className="text-xs font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+                          Panduan Pemula (Mulai dari Nol)
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                          {detailPoint.beginnerNoteId}
+                        </p>
+                      </div>
+                    )}
+
                     <div>
                       <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">
                         Penjelasan &amp; Nuansa
@@ -1711,12 +1770,32 @@ export const GrammarHub: React.FC = () => {
                       </p>
                     </div>
 
-                    {detailPoint.confusableWith && (
+                    {detailPoint.usageNuanceId && (
+                      <div className="rounded-lg border border-sky-200 dark:border-sky-900/70 bg-sky-50/60 dark:bg-sky-950/25 p-3.5 space-y-1">
+                        <div className="text-xs font-bold uppercase tracking-wide text-sky-800 dark:text-sky-300">
+                          Nuansa Menengah – Mahir
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                          {detailPoint.usageNuanceId}
+                        </p>
+                      </div>
+                    )}
+
+                    {(detailPoint.confusableWith || detailPoint.hotsTrapId) && (
                       <div className="rounded-lg border border-amber-200 dark:border-amber-900/70 bg-amber-50/70 dark:bg-amber-950/30 p-3.5 flex items-start gap-2.5">
                         <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                        <p className="text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed">
-                          <strong>Catatan Jebakan JLPT:</strong> {tId(detailPoint.confusableWith)}
-                        </p>
+                        <div className="space-y-1 text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed">
+                          {detailPoint.confusableWith && (
+                            <p>
+                              <strong>Catatan Jebakan JLPT:</strong> {tId(detailPoint.confusableWith)}
+                            </p>
+                          )}
+                          {detailPoint.hotsTrapId && (
+                            <p>
+                              <strong>Bedah Jebakan HOTS:</strong> {detailPoint.hotsTrapId}
+                            </p>
+                          )}
+                        </div>
                       </div>
                     )}
 

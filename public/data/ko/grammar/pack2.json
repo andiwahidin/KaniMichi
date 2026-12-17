@@ -1,0 +1,1186 @@
+{
+  "pack": 2,
+  "items": [
+    {
+      "id": "ko-g-019",
+      "lang": "ko",
+      "order": 19,
+      "title": "Kalimat Tidak Langsung Pernyataan: -다고 하다 / -ㄴ/는다고 하다 (-대요)",
+      "nativeTitle": "-ㄴ/는다고 하다 · -다고 하다 · -(이)라고 하다",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Kalimat Tidak Langsung (간접 화법)",
+      "formula": "KK (kini): V + -ㄴ/는다고  |  KS (kini): A + -다고  |  Lampau: -았/었다고  |  KB: N + (이)라고",
+      "explanationId": "Digunakan untuk menyampaikan ulang pernyataan atau informasi yang didengar dari orang lain atau bacaan. Dalam percakapan sehari-hari sering disingkat menjadi -대요 (atau -(이)래요 untuk kata benda).",
+      "keyTip": "Kata sifat (예쁘다, 바쁘다) TIDAK pernah mendapat -ㄴ/는! Tulis 바쁘다고 했어요, jangan 바쁜다고 했어요.",
+      "beginnerGuideId": "Bayangkan Anda jadi 'kurir berita'. Untuk cerita biasa ('Dia bilang...'), tempelkan stiker '-다고' di ujung kata. Bedanya cuma satu: Kata Kerja masa kini minta sisipan '-ㄴ/는-' dulu (간다 → 간다고), sedangkan Kata Sifat langsung tempel '-다고' tanpa ㄴ/는!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Menyampaikan ucapan berita sederhana (-대요)",
+          "example": "친구가 내일 비가 온다고 했어요 (= 온대요).",
+          "translationId": "Teman bilang besok hujan turun."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Membedakan Kata Kerja (-ㄴ/는다고) vs Kata Sifat (-다고) & Kata Benda (-(이)라고)",
+          "example": "요즘 회사가 너무 바쁘다고 하고, 새 팀장님이 김철수 씨라고 해요.",
+          "translationId": "Katanya akhir-akhir ini kantor sangat sibuk, dan katanya ketua tim baru adalah Pak Kim Cheolsu."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Kutipan fakta umum & esai akademik TOPIK II (-다고 본다 / -(이)라는 것이다)",
+          "example": "전문가들은 초기 대응이 늦어진 것이 피해 확산의 원인이라고 분석한다.",
+          "translationId": "Para ahli menganalisis bahwa keterlambatan respons awal adalah penyebab meluasnya kerugian."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "바쁜다고 하다 / 학생다고 하다",
+        "wrongAssumption": "Menyamakan konjugasi Kata Sifat dengan Kata Kerja atau lupa copula 이 pada Kata Benda.",
+        "realRule": "Kata Sifat kini memakai -다고 tanpa ㄴ/는 (바쁘다고), sedangkan Kata Benda memakai -(이)라고 (학생이라고)."
+      },
+      "examples": [
+        {
+          "sentence": "언니가 다음 달에 서울로 이사한다고 했어요.",
+          "transliteration": "Eonniga daeum dare Seoullo isahandago haesseoyo.",
+          "translationId": "Kakak perempuan bilang bulan depan pindah ke Seoul."
+        },
+        {
+          "sentence": "이 가게 떡볶이가 아주 맛있대요.",
+          "transliteration": "I gage tteokbokkiga aju masitdaeyo.",
+          "translationId": "Katanya tteokbokki toko ini enak sekali."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk kutipan pernyataan yang paling tepat secara tata bahasa:",
+        "sentence": "민수 씨가 요즘 시험 때문에 아주 (      ) 했어요.",
+        "choices": ["바쁘다고", "바쁜다고", "바쁘라고", "바쁘자고"],
+        "correctIndex": 0,
+        "explanationId": "바쁘다 adalah Kata Sifat (sibuk), sehingga kutipan pernyataannya memakai -다고 tanpa ㄴ/는 → 바쁘다고."
+      }
+    },
+    {
+      "id": "ko-g-020",
+      "lang": "ko",
+      "order": 20,
+      "title": "Kalimat Tidak Langsung Pertanyaan, Ajakan & Perintah (-냐고 / -자고 / -(으)라고)",
+      "nativeTitle": "-냐고 하다 · -자고 하다 · -(으)라고 하다 · 달라고 vs 주라고",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Kalimat Tidak Langsung (간접 화법)",
+      "formula": "Tanya: V/A + -(으)냐고  |  Ajakan: V + -자고  |  Perintah: V + -(으)라고  |  Minta utk diri sendiri: 달라고",
+      "explanationId": "Setiap jenis kalimat langsung memiliki penanda kutipan masing-masing: pertanyaan memakai -냐고, ajakan ('yuk!') memakai -자고, dan perintah/permintaan memakai -(으)라고. Khusus permintaan 'berikan untuk saya/dirinya sendiri', wajib mengubah 주다 menjadi 달라고.",
+      "keyTip": "Kontraksi lisan: -냐고 해요 → -냬요; -자고 해요 → -재요; -(으)라고 해요 → -(으)래요.",
+      "beginnerGuideId": "Kalau kalimat aslinya berisi tanda tanya (?), pakai -냐고. Kalau ajakan 'Ayo!', pakai -자고. Kalau menyuruh 'Tolong lakukan!', pakai -(으)라고!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Mengutip ajakan & perintah sederhana",
+          "example": "친구가 같이 점심을 먹자고 했어요.",
+          "translationId": "Teman mengajak makan siang bersama."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Kaidah emas 달라고 하다 vs 주라고 하다",
+          "example": "동생이 나에게 물 좀 달라고 했다.  |  의사가 환자에게 약을 먹으라고 했다.",
+          "translationId": "Adik meminta diberi air untuk dirinya sendiri. | Dokter menyuruh pasien minum obat."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Pertanyaan tak langsung tertanam & negasi perintah (-지 말라고)",
+          "example": "선생님께서 시험 중에는 절대 떠들지 말라고 주의를 주셨다.",
+          "translationId": "Guru memberi peringatan agar sekali-kali tidak berisik selama ujian."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "나에게 돈을 주라고 했다 (salah) vs 달라고 했다 (benar)",
+        "wrongAssumption": "Memakai 주라고 ketika si pelaku meminta pemberian untuk dirinya sendiri.",
+        "realRule": "Bila penerima adalah si peminta sendiri (아이가 엄마에게 사탕을 달라고 했다), WAJIB memakai 달라고; 주라고 hanya untuk menyuruh memberi ke pihak ketiga."
+      },
+      "examples": [
+        {
+          "sentence": "동생이 엄마에게 용돈을 좀 달라고 했어요.",
+          "transliteration": "Dongsaengi eomma-ege yongdoneul jom dallago haesseoyo.",
+          "translationId": "Adik meminta uang saku kepada ibu."
+        },
+        {
+          "sentence": "선배가 내일 회의에 늦지 말래요.",
+          "transliteration": "Seonbaega naeil hoeuie neutji mallaeyo.",
+          "translationId": "Senior berpesan agar besok tidak terlambat rapat."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Lengkapi kalimat tidak langsung berikut dengan bentuk yang tepat:",
+        "sentence": "아이가 아빠에게 장난감을 사 (      ) 졸랐어요.",
+        "choices": ["달라고", "주라고", "사자고", "사냐고"],
+        "correctIndex": 0,
+        "explanationId": "Anak meminta ayah membelikan mainan untuk diri si anak sendiri → 사 달라고 (bukan 주라고)."
+      }
+    },
+    {
+      "id": "ko-g-021",
+      "lang": "ko",
+      "order": 21,
+      "title": "Hampir / Nyaris Terjadi (tak jadi kejadian): -(으)ㄹ 뻔하다",
+      "nativeTitle": "-(으)ㄹ 뻔했다 (하마터면)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Ekspresi Kondisi & Penyesalan",
+      "formula": "V + -(으)ㄹ 뻔했다 (sering ditemani kata keterangan 하마터면)",
+      "explanationId": "Menyatakan bahwa suatu peristiwa hampir saja terjadi di masa lalu namun pada detik terakhir berhasil terhindar dan TIDAK jadi terjadi.",
+      "keyTip": "Hanya digunakan dalam bentuk masa lalu (-뻔했다) dan umumnya untuk kejadian negatif/berisiko.",
+      "beginnerGuideId": "Pakai pola ini setiap kali Anda menghela napas lega ('Fiuh, hampir saja aku jatuh / hampir saja telat!'). Ingat kata pengantarnya: 하마터면 (nyaris saja)!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Kejadian nyaris celaka sehari-hari",
+          "example": "하마터면 지하철을 놓칠 뻔했어요.",
+          "translationId": "Aku nyaris saja ketinggalan kereta bawah tanah."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Menceritakan kesalahan kerja yang berhasil dicegah",
+          "example": "파일을 저장하지 않고 컴퓨터를 끌 뻔했다.",
+          "translationId": "Aku hampir saja mematikan komputer tanpa menyimpan berkas."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Membedakan -(으)ㄹ 뻔했다 (tidak jadi) vs -(으)ㄹ걸 그랬다 (menyesal tidak melakukan)",
+          "example": "비 덕분에 대형 산불로 번질 뻔한 화재가 진압되었다.",
+          "translationId": "Berkat hujan, kebakaran yang nyaris meluas menjadi kebakaran hutan besar berhasil dipadamkan."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Tertukar -(으)ㄹ 뻔했다 dengan -곤 했다 / -(으)ㄹ걸 그랬다",
+        "wrongAssumption": "Mengira -뻔했다 bermakna kebiasaan masa lalu atau harapan penyesalan.",
+        "realRule": "-(으)ㄹ 뻔했다 SELALU bermakna 'nyaris terjadi tetapi batal/selamat', berlawanan dengan -곤 했다 (sering terjadi dulu)."
+      },
+      "examples": [
+        {
+          "sentence": "눈길에 미끄러져서 넘어질 뻔했어요.",
+          "transliteration": "Nungire mikkeureojyeoseo neomeojil ppeonhaesseoyo.",
+          "translationId": "Aku terpeleset di jalan bersalju hingga nyaris terjatuh."
+        },
+        {
+          "sentence": "알람 소리를 못 들어서 시험에 지각할 뻔했다.",
+          "transliteration": "Allam sorireul mot deureoseo siheome jigakal ppeonhaetda.",
+          "translationId": "Karena tak mendengar bunyi alarm, aku hampir terlambat ujian."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih akhiran yang paling sesuai dengan kata petunjuk 하마터면:",
+        "sentence": "하마터면 중요한 약속을 잊어버릴 (      ).",
+        "choices": ["뻔했다", "곤 했다", "수밖에 없다", "줄 알았다"],
+        "correctIndex": 0,
+        "explanationId": "하마터면 (nyaris saja) berpasangan wajib dengan -(으)ㄹ 뻔했다."
+      }
+    },
+    {
+      "id": "ko-g-022",
+      "lang": "ko",
+      "order": 22,
+      "title": "Peringatan Akibat Buruk jika Diteruskan: -다가는",
+      "nativeTitle": "-다가는 / -았/었다가는",
+      "tracks": ["topik-2"],
+      "category": "Sebab & Syarat HOTS TOPIK II",
+      "formula": "V/A + -다가는 + [Konsekuensi negatif/berbahaya]",
+      "explanationId": "Menyatakan bahwa jika suatu tindakan atau kondisi saat ini dibiarkan berlanjut terus-menerus, maka hal buruk atau akibat yang tidak diinginkan hampir pasti terjadi di belakangnya.",
+      "keyTip": "Klausa kedua HARUS berupa akibat negatif, peringatan, atau kekhawatiran (sakit, rugi, gagal, dimarahi).",
+      "beginnerGuideId": "Kalau -(으)면 dipakai untuk semua 'jika', maka -다가는 khusus untuk ancaman atau peringatan ('Kalau terus begini terus, nanti bisa celaka lho!').",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Peringatan sederhana soal kesehatan/kebiasaan",
+          "example": "그렇게 과식을 계속하다가는 배탈이 날 거예요.",
+          "translationId": "Kalau terus makan berlebihan begitu, nanti sakit perut lho."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Peringatan keterlambatan atau kerugian kerja",
+          "example": "여기서 더 지체하다가는 막차를 놓치겠어요.",
+          "translationId": "Kalau berlama-lama lagi di sini, kita bakal ketinggalan kereta terakhir."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Analisis risiko kebijakan dalam bacaan/esai TOPIK II",
+          "example": "단기 성과에만 매달리다가는 기업의 장기 경쟁력을 잃기 십상이다.",
+          "translationId": "Jika terus hanya terpaku pada hasil jangka pendek, perusahaan sangat mudah kehilangan daya saing jangka panjang."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "열심히 공부하다가는 장학금을 받을 것이다 (Salah!)",
+        "wrongAssumption": "Menganggap -다가는 sama bebasnya dengan -(으)면 untuk hasil positif.",
+        "realRule": "Hasil di belakang -다가는 TIDAK BOLEH positif (seperti menerima beasiswa). Untuk akibat positif gunakan -(으)면 atau -다 보면."
+      },
+      "examples": [
+        {
+          "sentence": "밤늦게까지 스마트폰을 보다가는 눈이 나빠질 수 있어요.",
+          "transliteration": "Bamneutgekkaji seumateuponeul bodaganeun nuni nappajil su isseoyo.",
+          "translationId": "Kalau terus melihat ponsel sampai larut malam, mata bisa memburuk."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih penghubung peringatan paling tepat:",
+        "sentence": "계획 없이 돈을 계속 쓰(      ) 월말에 생활비가 부족할 겁니다.",
+        "choices": ["다가는", "더라도", "기 위해", "는 바람에"],
+        "correctIndex": 0,
+        "explanationId": "Peringatan bahwa perilaku berlanjut (terus boros tanpa rencana) akan memicu akibat buruk di akhir bulan tepat memakai -다가는."
+      }
+    },
+    {
+      "id": "ko-g-023",
+      "lang": "ko",
+      "order": 23,
+      "title": "Gara-Gara / Akibat Kejadian Tak Terduga: -는 바람에 & -는 탓에",
+      "nativeTitle": "-는 바람에 · -(으)ㄴ/는 탓에",
+      "tracks": ["topik-2"],
+      "category": "Sebab & Syarat HOTS TOPIK II",
+      "formula": "V + -는 바람에 + [Hasil buruk lampau]  |  V/A + -(으)ㄴ/는 탓에 + [Dampak negatif]",
+      "explanationId": "Keduanya menyatakan alasan atas hasil negatif. -는 바람에 menekankan sebab berupa peristiwa mendadak/tak terencana dengan akhir kalimat masa lalu (-았/었-), sedangkan -(으)ㄴ/는 탓에 menyalahkan suatu kondisi/kebiasaan secara umum.",
+      "keyTip": "Lawan mutlaknya adalah -(으)ㄴ 덕분에 (berkat — selalu hasil positif). Jangan pernah memakai -는 바람에 dengan kalimat perintah!",
+      "beginnerGuideId": "Kalau hasil akhirnya MENYENANGKAN (lulus, sehat, menang), pakai '덕분에' (berkat). Kalau hasil akhirnya MENYEBALKAN atau KACAU (telat, batal, rusak) karena kejadian mendadak, pakai '-는 바람에' (gara-gara)!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Kejadian mendadak penyebab keterlambatan",
+          "example": "갑자기 비가 오는 바람에 소풍이 취소됐어요.",
+          "translationId": "Gara-gara mendadak turun hujan, pikniknya batal."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Menjelaskan sebab masalah dengan -는 탓에 (mendukung kata sifat)",
+          "example": "경기가 어려운 탓에 취업 문이 더 좁아졌다.",
+          "translationId": "Karena/akibat kondisi ekonomi yang sulit, pintu lapangan kerja makin sempit."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Memilih di antara -는 바람에 vs -는 탓에 vs 덕분에 pada rumpang TOPIK II",
+          "example": "초기 대응이 늦어진 바람에 피해가 걷잡을 수 없이 커졌다.",
+          "translationId": "Gara-gara penanganan awal terlambat, kerusakan membesar tak terkendali."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "친구 덕분에 지각했다 / 늦잠을 자는 바람에 일찍 도착했다",
+        "wrongAssumption": "Mengabaikan muatan emosi positif (덕분에) vs negatif (-는 바람에) saat membaca cepat.",
+        "realRule": "-는 바람에 selalu membawa hasil negatif dan klausa belakang lampau; hanya menerima Kata Kerja (tidak bisa 예쁜 바람에, harus pakai 탓에 untuk kata sifat!)."
+      },
+      "examples": [
+        {
+          "sentence": "버스를 잘못 타는 바람에 약속 장소에 30분 늦었어요.",
+          "transliteration": "Beoseureul jalmot taneun barame yaksok jangso-e 30bun neujeosseoyo.",
+          "translationId": "Gara-gara salah naik bus, aku terlambat 30 menit ke tempat janji."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih penghubung sebab yang sesuai dengan hasil buruknya:",
+        "sentence": "출근길에 갑자기 교통사고가 (      ) 회사에 늦고 말았다.",
+        "choices": ["나는 바람에", "나는 덕분에", "나기 위해서", "나더라도"],
+        "correctIndex": 0,
+        "explanationId": "Kecelakaan lalu lintas mendadak mengakibatkan keterlambatan kerja → -는 바람에."
+      }
+    },
+    {
+      "id": "ko-g-024",
+      "lang": "ko",
+      "order": 24,
+      "title": "Wajar / Sudah Sewajarnya Terjadi: -기 마련이다 & -(으)ㄹ 수밖에 없다",
+      "nativeTitle": "-기 마련이다 · -(으)ㄹ 수밖에 없다",
+      "tracks": ["topik-2"],
+      "category": "Logika & Esai TOPIK II",
+      "formula": "V/A + -기 마련이다 (lumrah/wajar)  |  V/A + -(으)ㄹ 수밖에 없다 (mau tidak mau/tak ada pilihan lain)",
+      "explanationId": "-기 마련이다 menyatakan hukum alam atau kecenderungan umum yang wajar terjadi. Sementara -(으)ㄹ 수밖에 없다 menekankan bahwa dalam situasi tertentu hanya ada satu jalan yang tak terelakkan.",
+      "keyTip": "Dua pola ini sangat favorit muncul di soal esai No. 54 dan teks argumen TOPIK II 읽기 No. 13–50.",
+      "beginnerGuideId": "-기 마련이다 = 'namanya juga... ya pasti/wajar begitu'. -(으)ㄹ 수밖에 없다 = 'terpaksa / mau gimana lagi, cuma bisa begitu'.",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Keterpaksaan logis sehari-hari",
+          "example": "막차가 끊겨서 걸어갈 수밖에 없었어요.",
+          "translationId": "Karena kereta terakhir sudah putus, mau tak mau harus jalan kaki."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Menyatakan kebijaksanaan umum (-기 마련이다)",
+          "example": "누구나 처음에는 실수를 하기 마련이다.",
+          "translationId": "Siapa pun pada awalnya memang wajar melakukan kesalahan."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Argumen sebab-akibat ketat pada esai TOPIK II",
+          "example": "예방 교육이 부족하면 사고는 되풀이되기 마련이며, 결국 사회적 비용이 증가할 수밖에 없다.",
+          "translationId": "Jika edukasi pencegahan kurang, kecelakaan pasti berulang dan akhirnya biaya sosial mau tak mau meningkat."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Mengacaukan -(으)ㄹ 수밖에 없다 dengan -(으)ㄹ 리가 없다 (mustahil)",
+        "wrongAssumption": "Melihat kata 없다 di akhir keduanya dan mengira maknanya sama-sama mustahil.",
+        "realRule": "-(으)ㄹ 수밖에 없다 = PASTI/HARUS terjadi (tak ada alternatif lain); -(으)ㄹ 리가 없다 = MUSTAHIL terjadi!"
+      },
+      "examples": [
+        {
+          "sentence": "노력을 꾸준히 하면 실력이 늘기 마련입니다.",
+          "transliteration": "Noryeogeul kkujunhi hamyeon sillyeogi neulgi maryeonipnida.",
+          "translationId": "Jika berusaha konsisten, kemampuan memang wajar meningkat."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Lengkapi pernyataan umum esai TOPIK II berikut:",
+        "sentence": "무리하게 일을 계속하면 몸이 피곤해지(      ).",
+        "choices": ["기 마련이다", "ㄹ 리가 없다", "곤 했다", "던 참이다"],
+        "correctIndex": 0,
+        "explanationId": "Bekerja berlebihan secara alami pasti membuat tubuh lelah → -기 마련이다."
+      }
+    },
+    {
+      "id": "ko-g-025",
+      "lang": "ko",
+      "order": 25,
+      "title": "Sebaliknya / Kontras Sejajar & Konsesi Kuat: -는 반면에 & -(으)ㅁ에도 불구하고",
+      "nativeTitle": "-는 반면에 · -(으)ㅁ에도 불구하고 · -더라도",
+      "tracks": ["topik-2"],
+      "category": "Penghubung Kontras & Konsesi",
+      "formula": "V + -는 반면에 / A + -(으)ㄴ 반면에  |  KB + 에도 불구하고 / V/A + -(으)ㅁ에도 불구하고",
+      "explanationId": "-는 반면에 membandingkan dua sisi berlawanan secara seimbang (kelebihan vs kekurangan, kelompok A vs B). Sedangkan -에도 불구하고 berarti 'walaupun/meskipun demikian' untuk hasil yang tetap terjadi walau ada hambatan kuat.",
+      "keyTip": "Untuk bentuk kata benda sebelum -에도 불구하고, jangan pakai kata kerja mentah—ubah ke nomina atau bentuk -(으)ㅁ (contoh: 비가 많이 옴에도 불구하고).",
+      "beginnerGuideId": "Saat membahas 2 hal seperti 'Kota besar praktis, SEBALIKNYA sewa rumah mahal', pakai -는 반면에. Saat membahas rintangan tapi tetap sukses ('MESKIPUN hujan badai, acara tetap jalan'), pakai -에도 불구하고!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Membandingkan dua sisi hal yang sama",
+          "example": "온라인 강의는 편한 반면에 집중하기 어렵다.",
+          "translationId": "Kelas daring praktis, sebaliknya sulit untuk berkonsentrasi."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Konsesi formal pada berita dan pengumuman",
+          "example": "악천후에도 불구하고 많은 시민이 행사에 참여했다.",
+          "translationId": "Meskipun cuaca buruk, banyak warga berpartisipasi dalam acara."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Nominalisasi -(으)ㅁ에도 불구하고 pada teks akademik TOPIK II",
+          "example": "충분한 예산이 확보되었음에도 불구하고 사업 진척이 더디다.",
+          "translationId": "Meskipun anggaran yang memadai telah diamankan, kemajuan proyek tetap lambat."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "어렵다에도 불구하고 (Salah bentuk!) vs 어려움에도 불구하고 (Benar)",
+        "wrongAssumption": "Menempelkan -에도 불구하고 langsung ke bentuk kamus kata kerja/sifat.",
+        "realRule": "-에도 불구하고 hanya menempel pada Kata Benda atau kata kerja/sifat yang sudah dinominalkan dengan -(으)ㅁ (어려움, 많음, 노력했음)."
+      },
+      "examples": [
+        {
+          "sentence": "여름에는 관광객이 많은 반면에 겨울에는 방문객이 줄어든다.",
+          "transliteration": "Yeoreumeneun gwangwanggaegi maneun banmyeone gyeoureuneun bangmungaegi jureodeunda.",
+          "translationId": "Di musim panas banyak wisatawan, sebaliknya di musim dingin pengunjung berkurang."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk yang gramatikal untuk menempel pada -에도 불구하고:",
+        "sentence": "경기가 계속 (      ) 불구하고 자영업자들의 창업 열기는 식지 않았다.",
+        "choices": ["불황임에도", "불황에도가", "불황이기", "불황인다면"],
+        "correctIndex": 0,
+        "explanationId": "Kata benda 불황 + 이다 dinominalkan menjadi 불황임 + 에도 불구하고."
+      }
+    },
+    {
+      "id": "ko-g-026",
+      "lang": "ko",
+      "order": 26,
+      "title": "Alasan Formal Tertulis & Pengamatan Langsung: -(으)므로 · -기에 · -더니",
+      "nativeTitle": "-(으)므로 · -기에 · -더니 · -았/었더니",
+      "tracks": ["topik-2"],
+      "category": "Penghubung Formal & Nuansa Waktu",
+      "formula": "V/A + -(으)므로 (karena formal)  |  V/A + -기에 (mengingat/karena)  |  Subjek org ke-3 + -더니 (perubahan pengamatan)",
+      "explanationId": "-(으)므로 adalah 'karena' paling resmi untuk pengumuman, instruksi tertulis, dan esai. -더니 dipakai saat pembicara melaporkan perubahan atau akibat yang ia amati sendiri pada orang/benda lain (subjek klausa 1 orang ke-2/3).",
+      "keyTip": "Jebakan klasik: Jangan pakai -더니 untuk aksi diri sendiri di masa lalu jika tidak mengamati dampak—gunakan -았/었더니 ('Setelah saya melakukan X, ternyata terjadi Y').",
+      "beginnerGuideId": "Kalau melihat pengumuman resmi tertulis 'Karena jalan licin harap hati-hati', kata 'karena'-nya memakai -(으)므로! Kalau melihat teman tadinya rajin eh sekarang berubah malas, pakai -더니!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Alasan baku di papan pengumuman umum",
+          "example": "내일은 공휴일이므로 도서관이 휴관합니다.",
+          "translationId": "Karena besok hari libur nasional, perpustakaan tutup."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Membedakan -더니 (subjek org ke-3) vs -았/었더니 (subjek 'saya' mengamati hasil)",
+          "example": "동생이 아까까지 울더니 이제는 웃는다.  |  약을 먹었더니 열이 내렸다.",
+          "translationId": "Adik tadi terus menangis lalu kini tertawa. | Setelah saya minum obat, demamnya ternyata turun."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Jebakan pasangan -므로 (alasan) vs -ㅁ으로(써) (cara/sarana)",
+          "example": "규정을 준수함으로써 안전을 지킬 수 있다.  vs  규정을 준수하므로 안전하다.",
+          "translationId": "Dengan menaati aturan (sarana: -므로써) kita bisa menjaga keselamatan. | Karena menaati aturan (alasan: -므로) aman."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "열심히 공부함으로써 합격했다 (Sarana) vs 열심히 공부하므로 (Alasan) — ketukar 으므로 vs 음으로써!",
+        "wrongAssumption": "Mengira -므로 dan -ㅁ으로써 bunyinya sama sehingga fungsinya sama.",
+        "realRule": "-(으)므로 = SEBAB ('karena'); -(으)ㅁ으로써 = CARA/INSTRUMEN ('dengan jalan melakukan...')."
+      },
+      "examples": [
+        {
+          "sentence": "시간이 부족하므로 핵심 내용만 간단히 발표하겠습니다.",
+          "transliteration": "Sigani bujokameuro haeksim naeyongman gandanhi balpyohagetseupnida.",
+          "translationId": "Karena waktu terbatas, saya akan mempresentasikan poin inti saja secara singkat."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk yang tepat untuk menyatakan pengamatan perubahan orang lain:",
+        "sentence": "아침에는 하늘이 맑(      ) 오후 들어 갑자기 구름이 끼기 시작했다.",
+        "choices": ["더니", "었더니", "으므로", "기 마련이다"],
+        "correctIndex": 0,
+        "explanationId": "Mengamati perubahan kondisi langit (orang/benda ke-3) dari pagi cerah lalu berubah mendung di sore hari memakai -더니."
+      }
+    },
+    {
+      "id": "ko-g-027",
+      "lang": "ko",
+      "order": 27,
+      "title": "Membatasi Cakupan & Pengecualian Formal: -(으)ㄴ/는 데 반해 · -(으)ㄹ 뿐이다 · -기만 하다",
+      "nativeTitle": "-(으)ㄹ 뿐이다 · -기만 하다 · -에 불과하다",
+      "tracks": ["topik-2"],
+      "category": "Ekspresi Pembatasan & Penekanan",
+      "formula": "V/A + -(으)ㄹ 뿐이다 (hanya sekadar...)  |  N + 에 불과하다 (hanya sebatas/cuma...)  |  V + -기만 하다",
+      "explanationId": "Menyatakan bahwa suatu hal atau alasan tidak lebih dari batas tertentu. -(으)ㄹ 뿐이다 dan -에 불과하다 sangat sering digunakan dalam esai dan berita TOPIK II untuk merendahkan atau membatasi klaim angka/fakta.",
+      "keyTip": "-(으)ㄹ 뿐이다 di tengah kalimat (-(으)ㄹ 뿐 아니라...) berarti 'TIDAK HANYA X, melainkan juga Y'!",
+      "beginnerGuideId": "Kalau di belakangnya ditutup '뿐이다' = 'Cuma itu saja'. Tapi kalau ditutup '뿐 아니라' = 'Bukan cuma itu, masih ada tambahannya!'—bedanya 1 kata '아니라' membalik maknanya jadi luas!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Menyatakan 'hanya melakukan...' dengan -ㄹ 뿐이다",
+          "example": "저는 제 할 일을 했을 뿐입니다.",
+          "translationId": "Saya hanya melakukan tugas saya saja kok."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Menambah poin dengan -(으)ㄹ 뿐만 아니라 (tidak hanya... tetapi juga)",
+          "example": "이 도서관은 시설이 좋을 뿐만 아니라 직원들도 친절하다.",
+          "translationId": "Perpustakaan ini tidak hanya fasilitasnya bagus, tetapi stafnya juga ramah."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Nada kritis evaluatif dengan -에 불과하다 / -에 지나지 않는다",
+          "example": "실제 지원 금액은 전체 예산의 2퍼센트에 불과하다.",
+          "translationId": "Jumlah bantuan riilnya hanya sebesar 2 persen dari total anggaran."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Tertukar -ㄹ 뿐이다 (hanya) vs -ㄹ 뿐만 아니라 (tidak hanya)",
+        "wrongAssumption": "Melewatkan kata 아니라 setelah 뿐 dan menerjemahkan kalimat 'tidak hanya' menjadi 'hanya'.",
+        "realRule": "-뿐이다 = pembatasan sempit ('hanya'); -뿐만 아니라 = perluasan makna ('tidak hanya..., bahkan juga...')."
+      },
+      "examples": [
+        {
+          "sentence": "규정은 존재할 뿐 제대로 지켜지지 않고 있다.",
+          "transliteration": "Gyujeongeun jonjaehal ppun jedaero jikyeojiji anko itda.",
+          "translationId": "Aturannya hanya sekadar ada, tetapi tidak dipatuhi dengan semestinya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih akhiran yang tepat untuk nada kritis 'hanya sebatas angka kecil':",
+        "sentence": "이번 대책은 근본적인 해결책이 아니라 임시 조치(      ).",
+        "choices": ["에 불과하다", "일 뿐만 아니라", "기 마련이다", "는 바람에"],
+        "correctIndex": 0,
+        "explanationId": "Menekankan bahwa kebijakan tersebut hanyalah langkah sementara belaka (bukan solusi mendasar) tepat memakai -에 불과하다."
+      }
+    },
+    {
+      "id": "ko-g-028",
+      "lang": "ko",
+      "order": 28,
+      "title": "Kata Kerja Pasif (피동사) vs Kausatif (사동사) dalam Bahasa Korea",
+      "nativeTitle": "-이/히/리/기- (피동 · 사동) & -게 되다 / -아/어지다",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Pasif & Kausatif (피동·사동)",
+      "formula": "Pasif: Subjek (dikenai) + 이/가 + V-이/히/리/기  |  Kausatif: Subjek + 이/가 + Objek + 을/를 + V-이/히/리/기/우",
+      "explanationId": "Bahasa Korea memakai empat imbuhan kembar (-이/히/리/기-) baik untuk Pasif ('terlihat/ditangkap') maupun Kausatif ('membuat orang lain melihat/mengenakan'). Perbedaannya ditentukan oleh ada tidaknya Objek langsung (-을/를)!",
+      "keyTip": "Trik jitu membedakan Pasif vs Kausatif pada bentuk kembar (보이다, 들리다, 안기다, 잡히다): cek apakah ada OBJEK 을/를! Ada 을/를 = Kausatif (menyuruh/membuat); hanya ada Subjek 이/가 + pelaku 에게 = Pasif.",
+      "beginnerGuideId": "Kata `보이다` bisa berarti 'terlihat' (Pasif: Gunung terlihat = 산이 보여요) ATAU 'memperlihatkan' (Kausatif: Memperlihatkan foto ke teman = 친구에게 사진을 보여요). Jangan bingung—lihat saja apakah ada kata benda bertanda 을/를 di depannya!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Pasif kejadian otomatis -아/어지다 dan -게 되다",
+          "example": "한국어 실력이 점점 좋아졌어요.  |  다음 달에 서울에서 일하게 되었어요.",
+          "translationId": "Kemampuan bahasa Koreaku makin membaik. | Bulan depan aku jadi/berkesempatan bekerja di Seoul."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Pasif dengan pelaku berpartikel -에게/-에 의해 (잡히다, 읽히다, 열리다)",
+          "example": "도둑이 경찰에게 잡혔다.  |  그 소설은 전 세계 독자에게 널리 읽혔다.",
+          "translationId": "Pencuri tertangkap oleh polisi. | Novel itu dibaca luas oleh pembaca seluruh dunia."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Menghindari pasif ganda (이중 피동) yang menjadi jebakan penulisan TOPIK II",
+          "example": "SALAH: 잊혀지다 / 보여지다 / 쓰여지다  →  BENAR: 잊히다 / 보이다 / 쓰이다!",
+          "translationId": "Bentuk '보여지다' adalah pasif ganda tidak baku; bentuk bakunya cukup 보이다 atau 쓰이다."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "문제가 풀려지다 / 글씨가 쓰여지다 (이중 피동 — Pasif Ganda!)",
+        "wrongAssumption": "Menambahkan -아/어지다 di atas kata yang sudah berbentuk pasif (-리/히/기/이-).",
+        "realRule": "Dalam tata bahasa baku TOPIK II, kata kerja yang sudah mendapat akhiran pasif (-리다, -히다, -이다) TIDAK boleh ditambah -어지다 lagi!"
+      },
+      "examples": [
+        {
+          "sentence": "창문이 저절로 열려서 방 안이 추워졌다.",
+          "transliteration": "Changmuni jeojeollo yeollyeoseo bang ani chuwojeotda.",
+          "translationId": "Jendelanya terbuka sendiri sehingga di dalam kamar menjadi dingin."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih kalimat pasif baku yang BEBAS dari kesalahan pasif ganda:",
+        "sentence": "수수께끼의 해답이 마침내 (      ).",
+        "choices": ["풀렸다", "풀려졌다", "풀어졌다가 되었다", "풀게 잡혔다"],
+        "correctIndex": 0,
+        "explanationId": "풀다 (memecahkan) → pasif bakunya cukup 풀리다 (풀렸다). 풀려지다 adalah bentuk pasif ganda yang salah!"
+      }
+    },
+    {
+      "id": "ko-g-029",
+      "lang": "ko",
+      "order": 29,
+      "title": "Membayangkan Situasi / Seakan-akan: -(으)ㄴ/는 척하다 & -(으)ㄹ 듯이",
+      "nativeTitle": "-(으)ㄴ/는 척하다 · -기 십상이다 · -(으)ㄹ 뻔하다",
+      "tracks": ["topik-2"],
+      "category": "Ekspresi Nuansa & Sikap",
+      "formula": "V (kini): -는 척하다  |  V (lampau) / A: -(으)ㄴ 척하다  |  V + -기 십상이다 (gampang sekali terjadi hal buruk)",
+      "explanationId": "-는/-(으)ㄴ 척하다 berarti 'pura-pura melakukan/merasa sesuatu' (sering juga memakai -체하다). Sementara -기 십상이다 berarti 'sangat mudah/berisiko terjadi sesuatu (biasanya kurang baik)'.",
+      "keyTip": "Perhatikan bentuk tense di depan 척하다: Kata Kerja saat ini memakai -는 척하다 (자는 척하다 = pura-pura tidur), Kata Sifat selalu -(으)ㄴ 척하다 (잘난 척하다 = sok hebat).",
+      "beginnerGuideId": "Pura-pura sibuk? 바쁜 척해요! Pura-pura tidak tahu? 모르는 척해요! Ingat saja '척' = akting pura-pura!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Berpura-pura dalam interaksi sehari-hari",
+          "example": "민수는 알면서도 모르는 척했다.",
+          "translationId": "Meski tahu, Minsu pura-pura tidak tahu."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Kecenderungan mudah terjadi hal buruk dengan -기 십상이다",
+          "example": "환절기에는 감기에 걸리기 십상이다.",
+          "translationId": "Di musim pancaroba sangat mudah terserang flu."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Nuansa kecurigaan / ejekan halus terhadap perilaku munafik di bacaan sastra TOPIK II",
+          "example": "겉으로는 태연한 척했지만 속으로는 몹시 당황한 기색이 역력했다.",
+          "translationId": "Di luar dia pura-pura tenang, namun di dalam terlihat jelas rona sangat panik."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "모른 척하다 vs 모르는 척하다",
+        "wrongAssumption": "Mengira Kata Sifat dan Kata Kerja sekarang memiliki bentuk sambung identik.",
+        "realRule": "알다/모르다 (Kata Kerja): kini 아는 척하다 / 모르는 척하다, lampau 모른 척하다. Kata Sifat (아프다): 아픈 척하다."
+      },
+      "examples": [
+        {
+          "sentence": "밤에 잠이 안 와서 눈을 감고 자는 척했다.",
+          "transliteration": "Bame jami an waseo nuneul gamgo janeun cheokhaetda.",
+          "translationId": "Karena tak bisa tidur malam hari, aku memejamkan mata dan pura-pura tidur."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk tata bahasa yang tepat untuk 'pura-pura mengerti' saat sedang berbicara:",
+        "sentence": "그는 내용을 전혀 이해하지 못했으면서도 다 (      ) 고개를 끄덕였다.",
+        "choices": ["아는 척하며", "알 척하며", "알기 십상이며", "알았을 뻔하며"],
+        "correctIndex": 0,
+        "explanationId": "Pura-pura mengetahui/mengerti saat itu juga memakai kata kerja 알다 (ㄹ gugur di depan ㄴ) → 아는 척하다."
+      }
+    },
+    {
+      "id": "ko-g-030",
+      "lang": "ko",
+      "order": 30,
+      "title": "Pengandaian Masa Lalu & Penyesalan: -(으)ㄹ걸 그랬다 & -았/었더라면",
+      "nativeTitle": "-(으)ㄹ걸 그랬다 · -았/었더라면 -(으)ㄹ 텐데",
+      "tracks": ["topik-2"],
+      "category": "Kondisional & Penyesalan TOPIK II",
+      "formula": "V + -(으)ㄹ걸 (그랬다) [menyesal]  |  V/A + -았/었더라면 ... -았/었을 텐데 [andai dulu begitu, pasti akan...]",
+      "explanationId": "-(으)ㄹ걸 그랬다 dipakai ketika seseorang menyesali keputusan masa lalu ('Seharusnya aku melakukan X kemarin...'). Jika ada kalimat pengandaian masa lalu lengkap dengan akibat imajiner, pakai -았/었더라면 ... -았/었을 것이다/텐데.",
+      "keyTip": "Beda besar: `-(으)ㄹ걸 그랬다` = dulu TIDAK dilakukan lalu menyesal; `-지 말걸 그랬다` = dulu TERLANJUR dilakukan lalu menyesal!",
+      "beginnerGuideId": "Rumus anti-lupa: 'Seharusnya kemarin bawa payung!' → 우산을 가져올걸 그랬어요! Penyesalan selalu memakai ekor -(으)ㄹ걸 그랬다!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Penyesalan sehari-hari atas hal yang terlewat",
+          "example": "날씨가 이렇게 추울 줄 알았으면 코트를 입을걸 그랬어요.",
+          "translationId": "Tahu cuacanya sedingin ini, seharusnya tadi aku pakai mantel."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Penyesalan karena terlanjur melakukan (-지 말걸 그랬다)",
+          "example": "어제 야식을 먹지 말걸 그랬어요. 속이 불편해요.",
+          "translationId": "Seharusnya semalam aku tidak makan camilan malam. Perutku jadi tak nyaman."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Kondisional kontrafaktual masa lalu (-았/었더라면 ... -았/었을 텐데)",
+          "example": "당시 안전 점검을 철저히 했더라면 대형 사고를 막을 수 있었을 것이다.",
+          "translationId": "Andaikan saat itu inspeksi keselamatan dilakukan secara menyeluruh, kecelakaan besar pasti bisa dicegah."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Tertukar -(으)ㄹ걸 그랬다 (penyesalan diri) vs -(으)ㄹ걸요 (dugaan ringan ke orang lain)",
+        "wrongAssumption": "Mengira semua -ㄹ걸 bermakna penyesalan.",
+        "realRule": "-(으)ㄹ걸 그랬다 (selalu dengan 그랬다/lampau) = menyesal; -(으)ㄹ걸(요) (akhiran percakapan sekarang) = dugaan sopan ('Mungkin sekarang beliau sudah di rumah lho')."
+      },
+      "examples": [
+        {
+          "sentence": "조금만 더 일찍 출발했더라면 비행기를 타기에 충분했을 텐데 아쉽다.",
+          "transliteration": "Jogeumman deo iljjik chulbalhaetdeoramyeon bihaenggireul tagie chungbunhaesseul tende aswipda.",
+          "translationId": "Andai berangkat sedikit lebih awal, pasti sempat naik pesawat—sayang sekali."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk penyesalan masa lalu yang paling tepat:",
+        "sentence": "할인 기간에 미리 비행기 표를 예매해 (      ).",
+        "choices": ["둘걸 그랬다", "두는 바람에", "둘 뻔했다", "두고 나더니"],
+        "correctIndex": 0,
+        "explanationId": "Menyesali tidak memesan tiket lebih awal saat masa diskon memakai V-(으)ㄹ걸 그랬다 → 예매해 둘걸 그랬다."
+      }
+    },
+    {
+      "id": "ko-g-031",
+      "lang": "ko",
+      "order": 31,
+      "title": "Membuktikan Alasan / Penemuan Kebenaran: -거든요 · -(으)ㄴ/는 셈이다",
+      "nativeTitle": "-거든요 · -(으)ㄴ/는 셈이다 · -는 법이다",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Ekspresi Nuansa & Alasan",
+      "formula": "V/A + -거든요 (penjelasan latar belakang yg belum diketahui lawan bicara)  |  V/A + -(으)ㄴ/는 셈이다 (sama saja dengan / terhitung)",
+      "explanationId": "-거든요 digunakan dalam percakapan untuk memberi tahu alasan/informasi latar belakang yang dianggap belum diketahui pendengar. -(으)ㄴ/는 셈이다 digunakan untuk menyimpulkan hasil evaluasi yang secara praktis hampir setara dengan suatu keadaan.",
+      "keyTip": "Dalam esai formal TOPIK II No. 53–54 DILARANG memakai -거든요 karena bernuansa lisan; gunakan -(으)ㅁ / -기 때문이다!",
+      "beginnerGuideId": "-거든요 = 'Soalnya ... lho!' (sering dipakai menjawab kenapa). -(으)ㄴ 셈이다 = 'Boleh dibilang sama saja seperti / terhitung...'.",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Menjawab alasan santun dengan -거든요",
+          "example": "오늘은 일찍 갈게요. 내일 중요한 면접이 있거든요.",
+          "translationId": "Hari ini saya pulang cepat ya. Soalnya besok ada wawancara penting."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Evaluasi hasil praktis dengan -(으)ㄴ 셈이다",
+          "example": "할인을 받아서 거의 공짜로 산 셈이다.",
+          "translationId": "Karena dapat diskon, boleh dibilang hampir beli gratis."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Kejujuran retoris & perbandingan angka dalam teks berita TOPIK II",
+          "example": "실제로는 인건비가 절반 가까이 오른 셈이나 다름없다.",
+          "translationId": "Secara nyata hal itu tak ubahnya seperti biaya tenaga kerja naik hampir separuh."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Memakai -거든요 untuk perintah atau tulisan resmi esai",
+        "wrongAssumption": "Mengira semua akhiran bermakna 'karena' boleh dipakai di esai No. 54.",
+        "realRule": "-거든요 khusus bahasa lisan dialog; pada teks berita dan esai TOPIK II wajib memakai -기 때문이다 atau -(으)므로."
+      },
+      "examples": [
+        {
+          "sentence": "매일 30분씩 걸었으니 일주일에 세 시간 반 운동한 셈이다.",
+          "transliteration": "Maeil 30bunssik georeosseuni iljuire se sigan ban undonghan semida.",
+          "translationId": "Karena jalan kaki 30 menit tiap hari, terhitung berolahraga tiga setengah jam seminggu."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih akhiran yang tepat untuk menyimpulkan hitungan praktis ('terhitung hampir selesai'):",
+        "sentence": "핵심 자료 조사는 다 끝났으니 보고서 작성도 거의 마무리된 (      ).",
+        "choices": ["셈이다", "뿐이었다", "뻔했다", "바였다"],
+        "correctIndex": 0,
+        "explanationId": "Menyimpulkan hasil keadaan secara praktis setara selesai tepat memakai -(으)ㄴ 셈이다."
+      }
+    },
+    {
+      "id": "ko-g-032",
+      "lang": "ko",
+      "order": 32,
+      "title": "Standar & Ketergantungan Konteks: -기 나름이다 & -(으)ㄹ 따름이다",
+      "nativeTitle": "-기 나름이다 · -에 달려 있다 · -(으)ㄹ 따름이다",
+      "tracks": ["topik-2"],
+      "category": "Logika & Esai TOPIK II",
+      "formula": "V + -기 나름이다 (tergantung bagaimana melakukannya)  |  KB + 나름이다  |  V + -(으)ㄹ 따름이다 (hanya bisa... saja)",
+      "explanationId": "-기 나름이다 dan N + 나름이다 bermakna 'hasilnya tergantung cara atau usaha masing-masing pihak' (sepadan dengan -에 달려 있다). Sementara -(으)ㄹ 따름이다 mirip -(으)ㄹ 뿐이다 tetapi berregister lebih sastrawi/formal.",
+      "keyTip": "Dalam esai TOPIK II No. 54, kalimat seperti '기술이 독이 될지 약이 될지는 우리가 사용하기 나름이다' adalah kalimat penutup bernilai sangat tinggi!",
+      "beginnerGuideId": "사용하기 나름이에요 = 'Tergantung cara pakainya lho!' 마음먹기 나름이에요 = 'Tergantung niat/pola pikirnya!'",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Ungkapan motivasi sehari-hari (N + 나름이다)",
+          "example": "모든 일은 생각하기 나름입니다.",
+          "translationId": "Segala hal tergantung cara kita memikirkannya."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Variasi V + -기 나름이다 dalam artikel opini",
+          "example": "같은 재료라도 요리사가 어떻게 조리하기 나름으로 맛이 달라진다.",
+          "translationId": "Meski bahannya sama, rasanya berbeda tergantung cara koki mengolahnya."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Register tinggi -(으)ㄹ 따름이다 untuk kerendahan hati atau kepasrahan logis",
+          "example": "그동안 최선을 다했으니 이제는 겸허히 결과를 기다릴 따름이다.",
+          "translationId": "Karena selama ini sudah berusaha maksimal, kini tinggal menunggu hasilnya dengan rendah hati."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Tertukar -기 나름이다 (tergantung) dengan -기 마련이다 (pasti/wajar)",
+        "wrongAssumption": "Bentuknya amat mirip secara visual (sama-sama diawali -기 dan berakhiran -이다) sehingga dianggap sinonim.",
+        "realRule": "-기 마련이다 = kepastian/kecenderungan umum ('pasti begitu'); -기 나름이다 = variabilitas ('tergantung bagaimana usahanya'). Keduanya berlawanan fokus!"
+      },
+      "examples": [
+        {
+          "sentence": "인생의 가치는 얼마나 오래 사느냐보다 어떻게 살아가느냐에, 즉 각자가 만들기 나름이다.",
+          "transliteration": "Insaengui gachineun eolmana orae saneunyaboda eotteoke saraganeunya-e, jeuk gakjaga mandeulgi nareumida.",
+          "translationId": "Nilai hidup lebih bergantung pada cara kita menjalaninya daripada berapa lama kita hidup, yakni tergantung masing-masing membentuknya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih akhiran yang tepat untuk makna 'hasilnya tergantung cara memanfaatkan waktu':",
+        "sentence": "주어진 여가 시간을 유익하게 보내는 것은 결국 개인이 활용하(      ).",
+        "choices": ["기 나름이다", "기 마련이다", "는 바람에", "ㄹ 뻔했다"],
+        "correctIndex": 0,
+        "explanationId": "Karena subjek kalimat menekankan variasi cara masing-masing individu memanfaatkannya, gunakan -기 나름이다."
+      }
+    },
+    {
+      "id": "ko-g-033",
+      "lang": "ko",
+      "order": 33,
+      "title": "Syarat Mutlak & Pengecualian Keras: -지 않고서는 & -(으)면 몰라도",
+      "nativeTitle": "-지 않고서는 · -(으)ㄹ 턱이 없다 · -(으)면 몰라도",
+      "tracks": ["topik-2"],
+      "category": "Sebab & Syarat HOTS TOPIK II",
+      "formula": "V + -지 않고서는 + [불가능/어렵다]  |  V/A + -(으)면 몰라도 + [그렇지 않으면 안 된다]",
+      "explanationId": "-지 않고서는 berarti 'tanpa melakukan X terlebih dahulu, maka Y tidak mungkin terjadi' (hampir selalu diakhiri kalimat negatif seperti 어렵다, 불가능하다). -(으)면 몰라도 mengakui satu kemungkinan ekstrem ('Kalau X terjadi sih mungkin beda cerita, TAPI kalau tidak ya mustahil').",
+      "keyTip": "Begitu melihat -지 않고서는 di soal rumpang TOPIK II, pastikan klausa belakangnya bernada negatif/mustahil (어렵다, 힘들다, 할 수 없다).",
+      "beginnerGuideId": "-지 않고서는 = 'Kalau tidak lewat cara ini, mustahil bisa berhasil!'. Contoh: berusaha tanpa tidur cukup mustahil sehat = 충분히 자지 않고서는 건강하기 어렵다.",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Menekankan syarat wajib sehari-hari",
+          "example": "직접 가 보지 않고서는 그곳의 아름다움을 다 알 수 없다.",
+          "translationId": "Tanpa pergi melihat sendiri, tidak bisa tahu seluruh keindahan tempat itu."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Pengecualian bersyarat -(으)면 몰라도",
+          "example": "기적이 일어나면 몰라도 이번 주 안에 공사를 마치기는 어렵다.",
+          "translationId": "Kecuali jika terjadi keajaiban mungkin beda cerita, tapi sulit merampungkan konstruksi dalam minggu ini."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Penekanan syarat struktural dalam teks kebijakan TOPIK II",
+          "example": "현장의 목소리를 듣지 않고서는 실효성 있는 제도를 마련할 수 없다.",
+          "translationId": "Tanpa mendengar suara di lapangan, mustahil merancang sistem yang berdaya guna."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "공부하지 않고서는 반드시 합격한다 (Salah ekor!)",
+        "wrongAssumption": "Meletakkan hasil positif setelah pola syarat negatif -지 않고서는.",
+        "realRule": "Klausa hasil setelah -지 않고서는 WAJIB berbentuk negatif atau mustahil/sulit (없다, 어렵다, 못하다)."
+      },
+      "examples": [
+        {
+          "sentence": "기초를 튼튼히 다지지 않고서는 높은 수준에 오르기 어렵다.",
+          "transliteration": "Gichoreul teunteunhi dajiji ankoseoneun nopeun sujune oreugi eoryeopda.",
+          "translationId": "Tanpa mengokohkan fondasi dasar, sulit mencapai level yang tinggi."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Lengkapi kalimat syarat mutlak dengan ekor negatif berikut:",
+        "sentence": "서로 양보하(      ) 이 갈등을 원만하게 해결하기 힘들 것이다.",
+        "choices": ["지 않고서는", "는 바람에", "기 때문에", "더라도"],
+        "correctIndex": 0,
+        "explanationId": "'Tanpa saling mengalah, sulit menyelesaikan konflik ini dengan baik' → -지 않고서는 + 해결하기 힘들다."
+      }
+    },
+    {
+      "id": "ko-g-034",
+      "lang": "ko",
+      "order": 34,
+      "title": "Meskipun / Sekalipun Benar Adanya: -(으)ㄹ지라도 & -기는커녕",
+      "nativeTitle": "-(으)ㄹ지라도 · -기는커녕 · -는 고사하고",
+      "tracks": ["topik-2"],
+      "category": "Penghubung Kontras & Konsesi",
+      "formula": "V/A + -(으)ㄹ지라도 (meskipun sekalipun...)  |  N/V + -기는커녕 (jangankan A, bahkan B pun tidak!)",
+      "explanationId": "-(으)ㄹ지라도 adalah bentuk formal bertenaga dari -더라도 ('sekalipun... tetap saja'). Sementara -기는커녕 dan -는 고사하고 menampik level minimal: 'Jangankan mendapat hasil mewah A, hasil sederhana B saja tidak terjadi!'",
+      "keyTip": "Pasangan wajib: di depan -기는커녕 selalu hal yang lebih besar/ideal, dan di belakangnya kenyataan yang justru jauh lebih buruk (negatif).",
+      "beginnerGuideId": "-기는커녕 = 'Boro-boro A, B aja enggak!'. Misal: 'Boro-boro beli rumah, bayar kos aja pas-pasan!' → 집을 사기는커녕 월세 내기도 빠듯해요!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Ungkapan kontras ekstrem -기는커녕 dalam keseharian",
+          "example": "고맙다는 말은커녕 사과조차 하지 않았다.",
+          "translationId": "Jangankan ucapan terima kasih, minta maaf pun tidak."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Komitmen meski berat dengan -(으)ㄹ지라도",
+          "example": "비록 작은 힘일지라도 모이면 큰 변화를 만든다.",
+          "translationId": "Meskipun hanya kekuatan kecil, bila terkumpul akan menciptakan perubahan besar."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Pasangan -는 고사하고 (untuk kata benda) vs -기는커녕 dalam bacaan TOPIK II",
+          "example": "신규 채용은 고사하고 기존 인력 유지마저 버거운 실정이다.",
+          "translationId": "Jangankan merekrut pegawai baru, mempertahankan tenaga yang ada pun sudah berat."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Terbalik urutan A dan B pada -기는커녕",
+        "wrongAssumption": "Meletakkan kejadian ringan di depan -기는커녕 dan kejadian hebat di belakangnya.",
+        "realRule": "Di depan -기는커녕 taruh hal yang LEBIH TINGGI/DIHARAPKAN ('membeli mobil'), lalu di belakangnya taruh hal yang lebih rendah/buruk ('sepeda pun tak sanggup')."
+      },
+      "examples": [
+        {
+          "sentence": "요즘 너무 바빠서 여행은커녕 주말에 쉴 시간도 없다.",
+          "transliteration": "Yojeum neomu bappaseo yeohaengeunkeonyeong jumare swil sigando eopda.",
+          "translationId": "Akhir-akhir ini saking sibuknya, jangankan berwisata, waktu istirahat di akhir pekan pun tak ada."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih pola yang berarti 'jangankan naik pangkat, menjaga posisi sekarang saja sulit':",
+        "sentence": "실적이 부진해서 승진(      ) 제 자리를 지키기도 어렵다.",
+        "choices": ["은커녕", "기 마련이라", "는 덕분에", "기 위해서"],
+        "correctIndex": 0,
+        "explanationId": "Kata benda 승진 + 은커녕 (jangankan promosi, mempertahankan posisi sekarang pun sulit)."
+      }
+    },
+    {
+      "id": "ko-g-035",
+      "lang": "ko",
+      "order": 35,
+      "title": "Membayangkan Situasi / Penekanan Kebalikan: -기는 하지만 vs -(으)ㄴ/는 반면",
+      "nativeTitle": "-는 척하다 / -(으)ㄴ/는 편이다 · -기 십상이다",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Ekspresi Nuansa & Sikap",
+      "formula": "V + -는 편이다 / A + -(으)ㄴ 편이다 (tergolong cenderung...)  |  V/A + -기는 하지만 (memang sih..., tapi...)",
+      "explanationId": "-(으)ㄴ/는 편이다 melembutkan pernyataan agar terdengar objektif dan santun ('tergolong agak/cenderung...'). -기는 하지만 mengakui sisi awal sebelum mengajukan keberatan atau catatan penyeimbang di klausa kedua.",
+      "keyTip": "Dalam soal TOPIK II mendengar & membaca, pembicara yang berkata `맛있기는 하지만 좀 짜요` selalu memberi kritik sopan pada bagian setelah `하지만`!",
+      "beginnerGuideId": "Kalau mau bilang 'Aku lumayan suka / tergolong tinggi' tanpa terkesan menyombongkan diri secara mutlak, pakai -(으)ㄴ/는 편이에요! Contoh: 키가 큰 편이에요 (Saya tergolong tinggi).",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Mendeskripsikan kecenderungan diri secara santun (-(으)ㄴ 편이다)",
+          "example": "저는 매운 음식을 잘 먹는 편이에요.",
+          "translationId": "Saya tergolong cukup kuat makan makanan pedas."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Mengakui fakta lalu mengkritik sopan (-기는 하지만)",
+          "example": "방이 넓기는 하지만 햇빛이 잘 안 들어와요.",
+          "translationId": "Kamarnya memang luas sih, tapi cahaya matahari tidak masuk dengan baik."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Memahami penyangkalan pujian lisan (`-기는요!`)",
+          "example": "A: 한국어를 정말 잘하시네요.  →  B: 잘하기는요, 아직 멀었어요.",
+          "translationId": "A: Bahasa Koreanya pintar sekali! → B: Ah tidak juga kok, masih jauh sekali."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "잘하기는요 = menyetujui pujian (SALAH!)",
+        "wrongAssumption": "Mengira -기는요 memperkuat pernyataan lawan bicara.",
+        "realRule": "Akhiran pendek `-기는요` di dialog selalu berarti merendah / menyangkal sopan ('Ah, mana ada... tidak kok!')."
+      },
+      "examples": [
+        {
+          "sentence": "이 동네는 교통이 편리한 편이지만 집값이 다소 비싸다.",
+          "transliteration": "I dongneneun gyotongi pyeollihan pyeonijiman jipgapi daso bissada.",
+          "translationId": "Lingkungan ini tergolong nyaman transportasinya, meski harga rumahnya agak mahal."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih pola yang berarti 'tergolong cukup rajin' secara alami:",
+        "sentence": "우리 반 학생들은 전반적으로 숙제를 성실히 해 오(      ).",
+        "choices": ["는 편이다", "는 바람이다", "을 뻔했다", "기는커녕이다"],
+        "correctIndex": 0,
+        "explanationId": "Untuk menyatakan kecenderungan umum yang cukup baik tanpa mutlak, pakai Kata Kerja + -는 편이다."
+      }
+    },
+    {
+      "id": "ko-g-036",
+      "lang": "ko",
+      "order": 36,
+      "title": "Pengaruh & Akibat Langsung: -(으)로 인해(서) & -에 따라(서)",
+      "nativeTitle": "-(으)로 인해 · -에 따라 · -을/를 통해",
+      "tracks": ["topik-2"],
+      "category": "Penghubung Formal & Nuansa Waktu",
+      "formula": "KB + (으)로 인해(서) [akibat/karena formal]  |  KB + 에 따라(서) [seiring/tergantung]  |  KB + 을/를 통해(서) [melalui]",
+      "explanationId": "Tiga penghubung preposisional berbasis kata benda yang paling sering keluar di berita, laporan grafik No. 53, dan bacaan ilmiah TOPIK II.",
+      "keyTip": "-(으)로 인해 hampir selalu untuk sebab sebuah perubahan besar atau krisis dalam teks resmi; sedangkan -에 따라 menghubungkan variabel A yang berubah menyebabkan B ikut berubah.",
+      "beginnerGuideId": "Tiga kode berita Korea wajib hafal: `-(으)로 인해` = disebabkan oleh; `-에 따라` = seiring dengan / sesuai dengan; `-(으)ㄹ 통해` = lewat / melalui!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Menyebutkan cara/sarana dengan -을/를 통해",
+          "example": "신문을 통해 새로운 소식을 알게 되었습니다.",
+          "translationId": "Saya mengetahui berita baru melalui koran."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Menjelaskan penyebab fenomena berita (-(으)로 인해)",
+          "example": "지구 온난화로 인해 해수면이 상승하고 있다.",
+          "translationId": "Akibat pemanasan global, permukaan air laut sedang naik."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Membedakan -에 따라 (variasi/perubahan beriringan) vs -에 의하면 (menurut sumber)",
+          "example": "계절이 바뀜에 따라 소비자들의 구매 품목도 달라진다.",
+          "translationId": "Seiring bergantinya musim, barang belanjaan konsumen pun berubah."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Tertukar -에 따라 ('sesuai/tergantung/seiring') vs -에 따르면 ('menurut sumber data')",
+        "wrongAssumption": "Menganggap keduanya berasal dari kata 따라/따르다 yang sama sehingga fungsinya identik.",
+        "realRule": "Dalam No. 53 & berita: `조사에 따르면`(menurut survei) mengutip sumber laporan, sedangkan `상황에 따라`(tergantung situasi) menyatakan variasi bersyarat!"
+      },
+      "examples": [
+        {
+          "sentence": "소득 수준이 향상됨에 따라 여가 활동에 대한 관심도 높아졌다.",
+          "transliteration": "Sodeuk sujuni hyangsangdoem-e ttara yeoga hwaldong-e daehan gwansimdo nopajyeotda.",
+          "translationId": "Seiring meningkatnya taraf pendapatan, perhatian pada aktivitas waktu luang juga meningkat."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih preposisi kata benda yang tepat untuk pembuka kutipan laporan survei:",
+        "sentence": "최근 발표된 통계청 자료에 (      ) 국내 1인 가구 비율이 역대 최고치를 기록했다.",
+        "choices": ["따르면", "인해", "통해", "비해"],
+        "correctIndex": 0,
+        "explanationId": "'Menurut data Badan Statistik yang baru dirilis' memakai -에 따르면 (mengutip sumber resmi)."
+      }
+    },
+    {
+      "id": "ko-g-037",
+      "lang": "ko",
+      "order": 37,
+      "title": "Sejalan Waktu Semakin Berubah: -아/어 가다 & -다 보면",
+      "nativeTitle": "-아/어 가다 · -아/어 오다 · -다 보면",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Penghubung Formal & Nuansa Waktu",
+      "formula": "V + -아/어 오다 (berlanjut dr dulu sampai kini)  |  V + -아/어 가다 (semakin menuju ke depan/hampir selesai)  |  V + -다 보면",
+      "explanationId": "-아/어 오다 melacak proses yang terus berlangsung hingga masa kini ('selama ini telah...'), sedangkan -아/어 가다 menggambarkan perubahan yang mengarah ke masa depan atau mendekati selesai. -다 보면 berarti 'kalau terus melakukan sesuatu lama-kelamaan akan...'.",
+      "keyTip": "Hati-hati! Berbeda dengan -다가는 (hasil buruk!), pola -다 보면 bisa menghasilkan akibat BAIK maupun refleksi alami ('Kalau terus berlatih lama-lama jadi lancar!').",
+      "beginnerGuideId": "오다 = datang mendekati kita (dari MASA LALU sampai SEKARANG: telah kita jalani selama ini). 가다 = menjauh ke depan (mulai SEKARANG makin menuju ke MASA DEPAN)!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Menceritakan kebiasaan belajar bertahap (-다 보면)",
+          "example": "매일 듣다 보면 한국어가 자연스럽게 들릴 거예요.",
+          "translationId": "Kalau terus mendengarkan tiap hari, lama-kelamaan bahasa Korea akan terdengar alami."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Membedakan arah waktu -아/어 오다 (sampai kini) vs -아/어 가다 (ke depan)",
+          "example": "우리 팀은 지난 3년간 함께 노력해 왔고, 앞으로도 발전해 갈 것이다.",
+          "translationId": "Tim kami telah berusaha bersama selama 3 tahun terakhir, dan ke depannya pun akan terus berkembang."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Nuansa pengulangan tak terduga dengan -다 보니(까)",
+          "example": "정신없이 일하다 보니 벌써 퇴근 시간이 되어 있었다.",
+          "translationId": "Karena terus bekerja tanpa terasa, eh tahu-tahu sudah jam pulang kerja."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Tertukar -다 보면 (masa depan/umum) vs -다 보니 (pengamatan lampau yang terjadi tanpa sadar)",
+        "wrongAssumption": "Menganggap akhiran -면 dan -니 boleh ditukar seenaknya di akhir kalimat lampau.",
+        "realRule": "Jika ujung kalimatnya lampau penemuan ('tahu-tahu sudah jam 6 / ternyata saya jadi suka'), wajib pakai -다 보니(까)! Jika ujungnya saran/harapan masa depan ('pasti akan bisa'), pakai -다 보면!"
+      },
+      "examples": [
+        {
+          "sentence": "환경 보호를 위한 노력이 조금씩 자리를 잡아 가고 있다.",
+          "transliteration": "Hwangyeong bohoreul wihan noryeogi jogeumssik jarireul jaba gago itda.",
+          "translationId": "Upaya perlindungan lingkungan sedikit demi sedikit mulai mapan ke depannya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk yang tepat untuk penemuan hasil di masa lampau ('sambil terus melakukan X, ternyata jadi Y'):",
+        "sentence": "재미있게 책을 읽(      ) 어느새 새벽 두 시가 넘었다.",
+        "choices": ["다 보니", "다 보면", "다가는", "기 때문에"],
+        "correctIndex": 0,
+        "explanationId": "Akhir kalimat lampau「어느새 ~ 넘었다」(tahu-tahu sudah lewat jam 2 pagi) membutuhkan -다 보니 (penemuan hasil di masa lalu)."
+      }
+    },
+    {
+      "id": "ko-g-038",
+      "lang": "ko",
+      "order": 38,
+      "title": "Meskipun Mengakui / Walau Demikian: -더라도 & -(으)나 마나",
+      "nativeTitle": "-더라도 · -(으)나 마나 · -아/어 봤자",
+      "tracks": ["topik-2"],
+      "category": "Penghubung Kontras & Konsesi",
+      "formula": "V/A + -더라도 (meskipun andaikan...)  |  V + -(으)나 마나 (percuma dilakukan, hasilnya sama saja)  |  V + -아/어 봤자",
+      "explanationId": "-더라도 menyatakan pengandaian konsesif yang kuat ('sekalipun itu terjadi, hasilnya tetap...'). Sementara -(으)나 마나 dan -아/어 봤자 mengungkapkan ketidakbergunaan suatu usaha ('dicoba pun percuma/sama saja hasilnya').",
+      "keyTip": "-아/어 봤자 selalu diakhiri klausa bernada pesimis/sia-sia (소용없다, 안 된다, 마찬가지다).",
+      "beginnerGuideId": "-(으)나 마나 = 'Dilakukan atau tidak sama saja hasilnya—percuma!' Contoh: 말하나 마나 = tidak perlu dibilang pun sudah ketahuan hasilnya!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Tekad kuat meski ada rintangan (-더라도)",
+          "example": "아무리 바쁘더라도 아침 식사는 거르지 마세요.",
+          "translationId": "Sesibuk apa pun Anda, jangan lewatkan sarapan pagi."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Menyatakan hasil yang sudah ketebak sia-sia (-(으)나 마나)",
+          "example": "지금 출발해 봤자 차가 막혀서 제시간에 도착하기 어렵다.",
+          "translationId": "Berangkat sekarang pun percuma, macet sehingga sulit tiba tepat waktu."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Kombinasi kata tanya + 아무리 ~ -더라도 dalam esai argumentatif",
+          "example": "아무리 좋은 정책일지라도 국민적 공감대 없이는 정착하기 어렵다.",
+          "translationId": "Sebagus apa pun kebijakannya, tanpa konsensus publik sulit mengakar."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "아무리 어려워도 vs 아무리 어렵더라도 + -아/어 봤자 소용있다 (Salah ekor!)",
+        "wrongAssumption": "Memakai -아/어 봤자 dengan hasil yang berhasil/memuaskan.",
+        "realRule": "-아/어 봤자 selalu membawa nuansa 'usaha tidak akan membuahkan hasil yang diharapkan' (berakhir negatif atau sia-sia)."
+      },
+      "examples": [
+        {
+          "sentence": "그 식당은 점심시간에 줄이 너무 길어서 가 보나 마나 기다려야 한다.",
+          "transliteration": "Geu sikdangeun jeomsimsigane juri neomu gireoseo ga bona mana gidaryeoya handa.",
+          "translationId": "Restoran itu antreannya panjang saat makan siang; datang pun sudah pasti harus menunggu."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Lengkapi kalimat konsesif berikut:",
+        "sentence": "실패를 하(      ) 끝까지 포기하지 않고 도전하는 자세가 중요하다.",
+        "choices": ["더라도", "나 마나", "는 바람에", "ㄹ 뻔했다"],
+        "correctIndex": 0,
+        "explanationId": "'Meskipun gagal, sikap berani menantang tanpa menyerah hingga akhir itu penting' → -더라도."
+      }
+    },
+    {
+      "id": "ko-g-039",
+      "lang": "ko",
+      "order": 39,
+      "title": "Membantu Pembaca Membedakan Kata Kerja Penekanan: -아/어 놓다 vs -아/어 두다 vs -아/어 버리다",
+      "nativeTitle": "-아/어 놓다 · -아/어 두다 · -아/어 버리다",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Kata Kerja Bantu (보조 용언)",
+      "formula": "V + -아/어 놓다 / 두다 (melakukan dulu agar hasilnya terjaga/siap dipakai nanti)  |  V + -아/어 버리다 (tuntas selesai + rasa lega/menyesal)",
+      "explanationId": "-아/어 놓다 dan -아/어 두다 menyatakan tindakan persiapan agar keadaannya tetap dipertahankan untuk nanti (misal: 창문을 열어 놓다 = membuka jendela & membiarkannya terbuka). -아/어 버리다 menegaskan aksi selesai tuntas sekaligus emosi pembicara (bisa lega atau menyesal!).",
+      "keyTip": "Beda tipis: `놓다` lebih untuk keadaan jangka pendek/terlihat langsung ('nyalakan AC biar dingin'), `두다` lebih untuk persiapan jangka lebih panjang ('simpan dulu untuk masa depan').",
+      "beginnerGuideId": "Kalau Anda masak nasi dari pagi supaya siang tinggal makan, atau mencatat tanggal biar tidak lupa = pakai '-아/어 두다 / 놓다'! Kalau Anda tidak sengaja menghapus file atau lega berhasil menyelesaikan semua tugas = pakai '-아/어 버리다'!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Persiapan & keadaan yang dipertahankan (-아/어 놓다/두다)",
+          "example": "손님이 오시기 전에 방을 미리 치워 놓았어요.",
+          "translationId": "Sebelum tamu datang, saya sudah membereskan kamar lebih dulu."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Emosi tuntas/menyesal dengan -아/어 버리다",
+          "example": "실수로 중요한 이메일을 지워 버렸다.",
+          "translationId": "Tanpa sengaja aku terlanjur menghapus email penting itu habis-habisan."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Memahami arti tuntas-lega vs sesal -아/어 버리다 dalam dialog TOPIK II",
+          "example": "고민만 하지 말고 오늘 안에 다 결정해 버립시다!",
+          "translationId": "Jangan ragu terus—mari tuntaskan keputusannya semua hari ini saja!"
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Mengira -아/어 버리다 selalu berarti sedih/menyesal",
+        "wrongAssumption": "Membaca kata kerja + 버리다 (buang) hanya sebagai penyesalan buruk.",
+        "realRule": "-아/어 버리다 juga sering bermakna LEGA/PUAS ketika suatu beban berat berhasil diselesaikan tuntas ('다 먹어 버렸다!' = habis dimakan semua dengan lega!)."
+      },
+      "examples": [
+        {
+          "sentence": "잊어버리지 않게 수첩에 미리 적어 두세요.",
+          "transliteration": "Ijeobeoriji anke sucheobe miri jeogeo duseyo.",
+          "translationId": "Catatlah di buku saku lebih dulu supaya tidak lupa."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih kata kerja bantu yang tepat untuk 'menyiapkan lebih dulu agar aman nanti':",
+        "sentence": "날씨가 추워질 것에 대비해 따뜻한 외투를 미리 꺼내 (      ).",
+        "choices": ["두었다", "버렸다", "가는 편이다", "는 바람이다"],
+        "correctIndex": 0,
+        "explanationId": "Mengeluarkan jaket lebih dulu sebagai antisipasi agar siap dipakai nanti → -아/어 두었다."
+      }
+    },
+    {
+      "id": "ko-g-040",
+      "lang": "ko",
+      "order": 40,
+      "title": "Kejutan Kenyataan & Fakta Sejati: -기 일쑤다 · -는 법이다 · -던 참이다",
+      "nativeTitle": "-기 일쑤다 · -는 법이다 · -려던 참이다",
+      "tracks": ["topik-2"],
+      "category": "Ekspresi Nuansa & Sikap",
+      "formula": "V + -기 일쑤다 (sering sekali terjadi hal tak diinginkan)  |  V/A + -는 법이다 (memang begitulah aturannya)  |  V + -(으)려던 참이다 (baru saja pas mau...)",
+      "explanationId": "Tiga ekspresi tingkat lanjut yang sering menentukan nuansa dalam soal bacaan dan percakapan TOPIK II tingkat tinggi (Level 4–6).",
+      "keyTip": "-기 일쑤다 mirip -기 십상이다 ('mudah sekali terjadi hal negatif'), tetapi -기 일쑤다 menekankan kebiasaan yang sering BERULANG ('tiap kali X, pasti berakhir Y').",
+      "beginnerGuideId": "Pas teman baru mengetuk pintu pas Anda baru mau menelepon dia = '전화하려던 참이에요!' (Wah, kebetulan aku BARU AJA mau meneleponmu!).",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Kebetulan momen tepat di percakapan (-(으)려던 참이다)",
+          "example": "마침 지금 막 나가려던 참이었어요.",
+          "translationId": "Kebetulan sekali aku baru saja pas mau keluar sekarang."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Kebiasaan buruk yang berulang (-기 일쑤다)",
+          "example": "서두르다 보면 중요한 준비물을 빠뜨리기 일쑤다.",
+          "translationId": "Kalau terburu-buru, sering sekali perlengkapan penting ketinggalan."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Pernyataan prinsip umum atau hukum sosial (-는 법이다)",
+          "example": "원인이 있으면 반드시 결과가 따르는 법이다.",
+          "translationId": "Jika ada sebab, sudah pasti ada akibat yang mengikuti (memang begitu hukumnya)."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Ketukar -기 일쑤다 (sering terulang negatif) vs -곤 하다 (kebiasaan netral masa lalu/kini)",
+        "wrongAssumption": "Menganggap keduanya bisa dipakai untuk hobi menyenangkan.",
+        "realRule": "-기 일쑤다 HANYA untuk kejadian yang tidak diinginkan atau ceroboh yang sering berulang; untuk kebiasaan hobi positif gunakan -곤 하다."
+      },
+      "examples": [
+        {
+          "sentence": "거짓말이 반복되면 결국 신뢰를 잃기 일쑤다.",
+          "transliteration": "Geojitmari banbokdoemyeon gyeolguk silloereul ilki ilssuda.",
+          "translationId": "Jika kebohongan berulang, akhirnya sering sekali kehilangan kepercayaan."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih akhiran yang tepat untuk kebiasaan buruk yang sering berulang:",
+        "sentence": "피곤할 때 운전을 하면 집중력이 떨어져 사고가 나(      ).",
+        "choices": ["기 일쑤다", "려던 참이다", "을 뻔했다", "기는요"],
+        "correctIndex": 0,
+        "explanationId": "Menyatakan kejadian negatif (kecelakaan) yang amat sering terjadi jika mengemudi saat lelah → -기 일쑤다."
+      }
+    }
+  ]
+}

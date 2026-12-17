@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Layers,
   RotateCcw,
   Sparkles,
   Target,
@@ -52,6 +54,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [trackFilter, setTrackFilter] = useState('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [activeTierById, setActiveTierById] = useState<Record<string, number>>({});
 
   // Quiz / SRS Review state
   const [queue, setQueue] = useState<LangGrammarItem[]>([]);
@@ -86,6 +89,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
     setMode('browse');
     setCategoryFilter('all');
     setTrackFilter('all');
+    setActiveTierById({});
     stopSpeech();
 
     getLangGrammarLoader(lang)
@@ -520,6 +524,12 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
               <div className="text-xs text-slate-500 dark:text-slate-400">
                 Pola: <span className="font-semibold text-slate-800 dark:text-slate-200">{current.formula}</span>
               </div>
+              {current.hotsTrap && (
+                <div className="rounded-lg border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 p-3 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+                  <span className="font-bold">Jebakan HOTS ({current.hotsTrap.trapPattern}): </span>
+                  {current.hotsTrap.realRule}
+                </div>
+              )}
               <AiExplainButton
                 language={lang}
                 examContext={current.tracks.join(' / ').toUpperCase()}
@@ -728,6 +738,114 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
                     <span className={`font-bold ${accentTextClass}`}>Tips Ujian: </span>
                     {item.keyTip}
                   </div>
+
+                  {item.beginnerGuideId && (
+                    <div className="p-3.5 rounded-lg bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/70 space-y-1">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                        Panduan Dasar Pemula (Dari Nol)
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                        {item.beginnerGuideId}
+                      </p>
+                    </div>
+                  )}
+
+                  {item.masteryLevels && item.masteryLevels.length > 0 && (
+                    <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                          <Layers className="w-3.5 h-3.5" />
+                          <span>Jenjang Pemakaian (Pemula hingga HOTS)</span>
+                        </div>
+                        <div
+                          role="tablist"
+                          className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 p-0.5"
+                        >
+                          {item.masteryLevels.map((lvl, lIdx) => {
+                            const activeIdx = activeTierById[item.id] ?? 0;
+                            const isSelected = activeIdx === lIdx;
+                            return (
+                              <button
+                                key={lvl.tier}
+                                type="button"
+                                role="tab"
+                                aria-selected={isSelected}
+                                onClick={() =>
+                                  setActiveTierById((prev) => ({ ...prev, [item.id]: lIdx }))
+                                }
+                                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
+                                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                                }`}
+                              >
+                                {lvl.tier}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      {(() => {
+                        const activeIdx = activeTierById[item.id] ?? 0;
+                        const activeLevel = item.masteryLevels?.[activeIdx] ?? item.masteryLevels?.[0];
+                        if (!activeLevel) return null;
+                        return (
+                          <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                              <span className="font-bold text-slate-900 dark:text-white">
+                                Fungsi {activeLevel.tier}:{' '}
+                              </span>
+                              {activeLevel.usage}
+                            </p>
+                            <div className="flex items-start justify-between gap-3 pt-1 border-t border-slate-100 dark:border-slate-800">
+                              <div className="space-y-0.5 min-w-0 flex-1">
+                                <p
+                                  dir={isAr ? 'rtl' : 'ltr'}
+                                  className={
+                                    isAr
+                                      ? 'font-ar text-lg text-slate-900 dark:text-white'
+                                      : 'text-sm font-medium text-slate-900 dark:text-white'
+                                  }
+                                >
+                                  {renderText(activeLevel.example)}
+                                </p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                  {activeLevel.translationId}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  speakText(activeLevel.example, ttsLocale, isAr ? 0.88 : 0.94)
+                                }
+                                className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+                                aria-label="Putar audio contoh jenjang"
+                              >
+                                <Volume2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  )}
+
+                  {item.hotsTrap && (
+                    <div className="p-3.5 rounded-lg bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/70 space-y-1.5">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                        <span>Bedah Jebakan HOTS · {item.hotsTrap.trapPattern}</span>
+                      </div>
+                      <p className="text-xs text-rose-800 dark:text-rose-300 leading-relaxed">
+                        <span className="font-bold">Asumsi Menjebak: </span>
+                        {item.hotsTrap.wrongAssumption}
+                      </p>
+                      <p className="text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed">
+                        <span className="font-bold">Kaidah Sebenarnya: </span>
+                        {item.hotsTrap.realRule}
+                      </p>
+                    </div>
+                  )}
 
                   <div className="space-y-2.5">
                     <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">

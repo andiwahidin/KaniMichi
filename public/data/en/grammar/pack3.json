@@ -1,0 +1,804 @@
+{
+  "pack": 3,
+  "items": [
+    {
+      "id": "en-g-051",
+      "lang": "en",
+      "order": 51,
+      "title": "Negative Adverbial Inversion (HOTS Clause Fronting)",
+      "nativeTitle": "Never have I... / Not only did... / Rarely does...",
+      "tracks": ["toefl-itp", "ielts", "toefl-ibt"],
+      "category": "HOTS Advanced Syntax",
+      "formula": "[Negative / Restrictive Adverbial] + Auxiliary (do/did/has/can/were) + Subject + Main Verb",
+      "explanationId": "Ketika kata keterangan bermakna negatif atau pembatas ditaruh di awal kalimat untuk penekanan gaya akademik/ujian, kalimat berita wajib mengalami inversi layaknya kalimat tanya (Auxiliary mendahului Subject).",
+      "keyTip": "Hafalkan pasangan korrelatif tetap: Hardly/Scarcely ... WHEN ...; No sooner ... THAN ...; Not only ... BUT ALSO ...",
+      "beginnerGuideId": "Bayangkan kata negatif seperti 'Never' atau 'Seldom' punya magnet terbalik: jika ditaruh di tengah ('I have NEVER seen...'), urutannya biasa saja. Begitu ditarik ke kursi terdepan ('NEVER have I seen...'), kata bantunya ('have') ikut tersedot ke depan subjek!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Inversi dasar dengan Never, Seldom, Rarely",
+          "example": "Rarely have meteorologists observed such a rapid pressure drop.",
+          "translationId": "Jarang sekali para ahli meteorologi mengamati penurunan tekanan secepat itu."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Pasangan korrelatif No sooner... than & Hardly... when",
+          "example": "No sooner had the ferry docked than passengers rushed to the gangway.",
+          "translationId": "Baru saja feri bersandar, para penumpang bergegas ke tangga kapal."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Inversi tertunda setelah Only after / Not until / Only when",
+          "example": "Not until the audit was finalized did executives acknowledge the deficit.",
+          "translationId": "Baru setelah audit dirampungkan, para eksekutif mengakui defisit tersebut."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Only when did the bell ring everyone stood up (Inversi di klausa yang salah!)",
+        "wrongAssumption": "Membalik subjek dan verb tepat sesudah 'Only when / Not until'.",
+        "realRule": "Pada pola 'Only after / Only when / Not until + [sub-clause]', inversi TERJADI DI KLAUSA UTAMA SETELAHNYA: 'Only when the bell rang DID everyone stand up.'"
+      },
+      "examples": [
+        {
+          "sentence": "Under no circumstances should sensitive lab samples be stored above 4°C.",
+          "translationId": "Dalam keadaan apa pun, sampel lab sensitif tidak boleh disimpan di atas suhu 4°C."
+        },
+        {
+          "sentence": "Only after analyzing the sediment layers did geologists revise the timeline.",
+          "translationId": "Baru setelah menganalisis lapisan sedimen, para geolog merevisi garis waktunya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih struktur inversi yang paling tepat secara tata bahasa TOEFL:",
+        "sentence": "Not until the second sensor confirmed the anomaly ______ the reactor shutdown.",
+        "choices": [
+          "did engineers initiate",
+          "engineers initiated",
+          "initiated engineers",
+          "were engineers initiate"
+        ],
+        "correctIndex": 0,
+        "explanationId": "Pola 'Not until + klausa waktu' memicu inversi pada klausa utama setelahnya menggunakan auxiliary 'did' + subject + V1 → 'did engineers initiate'."
+      }
+    },
+    {
+      "id": "en-g-052",
+      "lang": "en",
+      "order": 52,
+      "title": "Mandative Subjunctive (Bare Infinitive After Verbs & Adjectives of Urgency)",
+      "nativeTitle": "insist that S + V1 / essential that S + be / (not) V1",
+      "tracks": ["toefl-itp", "ielts", "toeic"],
+      "category": "HOTS Advanced Syntax",
+      "formula": "[suggest / demand / insist / recommend / vital / imperative] + that + Subject + (not) + V1 / be",
+      "explanationId": "Dalam bahasa Inggris formal dan TOEFL/IELTS, kata kerja dan kata sifat yang menyatakan desakan, rekomendasi, atau keharusan menuntut klausa 'that' memakai bentuk kata kerja dasar (Bare Infinitive V1 atau 'be'), tanpa akhiran -s/-ed dan tanpa 'is/are/was'.",
+      "keyTip": "Untuk bentuk negatif subjunctive, cukup taruh 'not' sebelum V1 ('suggested that he NOT attend'), JANGAN pakai 'doesn't' atau 'didn't'!",
+      "beginnerGuideId": "Normalnya kita bilang 'He SUBMITS the report'. Tapi kalau didahului kata desakan seperti 'The boss insists that...', akhiran '-s' dan 'is/was' LANGSUNG RONTOK kembali ke bentuk asli kamus: 'The boss insists that he SUBMIT' atau 'that the report BE ready'!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Kata kerja rekomendasi umum (suggest, recommend, propose) + V1",
+          "example": "The physician recommended that the patient drink more water.",
+          "translationId": "Dokter menyarankan agar pasien tersebut minum lebih banyak air."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Subjunctive Pasif (be + V3) dan Negatif (not + V1)",
+          "example": "It is essential that every wire be inspected and not be left exposed.",
+          "translationId": "Sangat penting agar setiap kabel diperiksa dan tidak dibiarkan terbuka."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Nominalisasi kata desakan (The recommendation that... / It is imperative that...)",
+          "example": "There was a formal request that the committee reconsider its ruling.",
+          "translationId": "Ada permintaan resmi agar komite mempertimbangkan ulang keputusannya."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "The judge ordered that the witness IS sworn in immediately.",
+        "wrongAssumption": "Memakai 'is/was' karena subjeknya tunggal atau kalimat lampau ('ordered').",
+        "realRule": "Dalam Mandative Subjunctive, kata kerja to be wajib berbentuk 'be' tanpa memandang subjek tunggal/jamak atau tense lampau klausa utama."
+      },
+      "examples": [
+        {
+          "sentence": "The treaty stipulates that neither country deploy artillery near the border.",
+          "translationId": "Perjanjian tersebut menetapkan bahwa tak satu pun negara boleh menempatkan artileri di dekat perbatasan."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk Subjunctive pasif yang benar:",
+        "sentence": "The board demanded that the revised budget ______ before Friday's vote.",
+        "choices": ["be distributed", "is distributed", "was distributed", "distributes"],
+        "correctIndex": 0,
+        "explanationId": "'demanded that...' menuntut subjunctive bare infinitive passive → 'be distributed'."
+      }
+    },
+    {
+      "id": "en-g-053",
+      "lang": "en",
+      "order": 53,
+      "title": "Inverted Conditionals Without 'If' (Should / Were / Had)",
+      "nativeTitle": "Should you need... / Were it not for... / Had they known...",
+      "tracks": ["toefl-itp", "ielts", "toeic"],
+      "category": "HOTS Advanced Syntax",
+      "formula": "Tipe 1: Should S + V1  |  Tipe 2: Were S + (to V / Adj / Noun)  |  Tipe 3: Had S + V3",
+      "explanationId": "Kalimat pengandaian formal sering menghapus kata 'if' dan memindahkan auxiliary (Should, Were, atau Had) ke posisi awal kalimat. Bentuk ini sangat sering muncul di bacaan resmi, korespondensi bisnis TOEIC, dan esai IELTS Band 8+.",
+      "keyTip": "Untuk bentuk negatifnya, letakkan 'not' SETELAH subjek ('Had I NOT missed...'), JANGAN pernah memakai kontraksi 'Hadn't I' atau 'Weren't I' di posisi depan!",
+      "beginnerGuideId": "Aturannya seperti sulap: hapus 'If' dari depan, lalu dorong kata bantu ke kursi pertama! 'If you SHOULD need help' → 'SHOULD you need help'; 'If I WERE you' → 'WERE I you'; 'If he HAD studied' → 'HAD he studied'!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Inversi Tipe 1 sopan untuk email/instruksi TOEIC (Should + S + V1)",
+          "example": "Should any shipment arrive damaged, notify our warehouse within 24 hours.",
+          "translationId": "Apabila ada kiriman tiba dalam kondisi rusak, beri tahu gudang kami dalam 24 jam."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Inversi Tipe 2 & ungkapan 'Were it not for...' (Seandainya bukan karena...)",
+          "example": "Were it not for coastal wetlands, storm surges would flood downtown.",
+          "translationId": "Seandainya bukan karena rawa pesisir, gelombang pasang akan membanjiri pusat kota."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Mixed Conditional & Tipe 3 inversi negatif (Had + S + not + V3)",
+          "example": "Had the pilot not reacted within seconds, the landing would have failed.",
+          "translationId": "Andai pilot tidak bereaksi dalam hitungan detik, pendaratan itu pasti gagal."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Hadn't they intervened earlier... / If had they known...",
+        "wrongAssumption": "Menggabungkan 'If' dan inversi sekaligus, atau memakai singkatan 'Hadn't' di depan subjek.",
+        "realRule": "Hapus 'If' total saat memakai inversi, dan bentuk negatif wajib pisah: 'Had they NOT intervened...'."
+      },
+      "examples": [
+        {
+          "sentence": "Were the municipality to expand the tram line, commuter traffic would drop sharply.",
+          "translationId": "Andaikan pemerintah kota memperluas jalur trem, lalu lintas komuter akan turun drastis."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Lengkapi kalimat pengandaian inversi Tipe 3 berikut:",
+        "sentence": "______ the initial warning, the crew could have evacuated the cabin sooner.",
+        "choices": [
+          "Had the sensors triggered",
+          "If had the sensors triggered",
+          "Were the sensors trigger",
+          "Should the sensors have trigger"
+        ],
+        "correctIndex": 0,
+        "explanationId": "Hasil memakai 'could have evacuated' (Kondisional Tipe 3) → inversi tanpa 'If' yang tepat adalah 'Had + S + V3'."
+      }
+    },
+    {
+      "id": "en-g-054",
+      "lang": "en",
+      "order": 54,
+      "title": "Dangling & Misplaced Participles (Kesesuaian Subjek Klausa Partisip)",
+      "nativeTitle": "Walking / Built in 1920, [Matching Subject]...",
+      "tracks": ["toefl-itp", "ielts", "toefl-ibt"],
+      "category": "HOTS Error Recognition",
+      "formula": "[V-ing / V3 / Having V3 + ...], + [Subject yang logis melakukan/menerima aksi tsb] + Verb",
+      "explanationId": "Ketika kalimat diawali frasa partisip di depan koma ('Constructed from cedar wood,...'), kata benda pertama tepat sesudah koma HARUS merupakan subjek yang benar-benar melakukan (bila V-ing) atau dikenai (bila V3) tindakan pada partisip tersebut.",
+      "keyTip": "Ini adalah jebakan paling sering muncul di bagian Error Identification dan perbaikan kalimat akademik.",
+      "beginnerGuideId": "Uji kalimat seperti tes tebak gambar: kalau kalimat dibuka 'Covered in snow, ...' (Tertutup salju, ...), lalu di belakang koma tertulis '...we photographed the mountain', maka artinya 'KITA'-lah yang tertutup salju! Harusnya setelah koma ditulis '...the mountain looked majestic'!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Memastikan pelaku V-ing di depan koma cocok dengan subjek sesudah koma",
+          "example": "Reviewing the invoice, the accountant spotted a double charge.",
+          "translationId": "Sambil memeriksa faktur, akuntan itu menemukan tagihan ganda (benar: akuntan yg memeriksa)."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Past Participle pasif (V3) di awal kalimat",
+          "example": "Faced with shrinking margins, many retailers adopted automated checkouts.",
+          "translationId": "Dihadapkan pada margin menyusut, banyak peritel mengadopsi kasir otomatis."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Perfect Participle ('Having been V3') untuk aksi selesai lebih dulu",
+          "example": "Having been stored in damp vaults, the parchments required delicate restoration.",
+          "translationId": "Karena telah disimpan di ruang lembap, perkamen itu membutuhkan restorasi halus."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Published in 1905, Einstein reshaped modern physics with his paper.",
+        "wrongAssumption": "Menganggap kalimat sah karena pembaca paham yang terbit 1905 adalah makalahnya.",
+        "realRule": "Secara tata bahasa baku, subjek sesudah koma ('Einstein') berarti 'Einstein diterbitkan pada 1905'—salah! Harus: 'Published in 1905, Einstein's paper reshaped...'."
+      },
+      "examples": [
+        {
+          "sentence": "Designed to withstand earthquakes, the tower sways gently during strong winds.",
+          "translationId": "Dirancang untuk menahan gempa, menara tersebut bergoyang pelan saat angin kencang."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih lanjutan kalimat sesudah koma yang bebas dari Dangling Modifier:",
+        "sentence": "Having analyzed thousands of tree rings, ______.",
+        "choices": [
+          "researchers reconstructed three centuries of rainfall patterns",
+          "three centuries of rainfall patterns were reconstructed by researchers",
+          "the climate history became remarkably clear to historians",
+          "a clear picture of past droughts emerged immediately"
+        ],
+        "correctIndex": 0,
+        "explanationId": "'Having analyzed...' membutuhkan pelaku manusia tepat sesudah koma yang sanggup menganalisis lingkar pohon → 'researchers'."
+      }
+    },
+    {
+      "id": "en-g-055",
+      "lang": "en",
+      "order": 55,
+      "title": "Cleft Sentences & Fronted Emphasis (It is... that / What... is)",
+      "nativeTitle": "It was X that... / What matters most is...",
+      "tracks": ["ielts", "toefl-ibt", "toefl-itp"],
+      "category": "IELTS & TOEFL Academic",
+      "formula": "It + is/was + [Focused Element] + that/who + ...  |  What + S + V + is/was + [Noun/To V]",
+      "explanationId": "Kalimat belah (Cleft Sentence) membagi informasi menjadi dua klausa untuk menyorot satu unsur terpenting. Sangat berguna untuk IELTS Writing Band 8 dan sering diuji kesesuaian verb-nya pada TOEFL Structure.",
+      "keyTip": "Pada 'What-cleft' ('What puzzles linguists is...'), klausa 'What + S + V' berstatus TUNGGAL, sehingga verb utamanya umumnya 'is/was' (kecuali komplemen jamak diikuti penekanan jamak dalam gaya modern).",
+      "beginnerGuideId": "Alih-alih berkata datar 'Lack of sleep causes errors', kita belah kalimat untuk menyorot penyebabnya: 'It is LACK OF SLEEP that causes errors!' atau 'WHAT causes errors IS lack of sleep!'",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "It-cleft sederhana untuk menyorot waktu, tempat, atau pelaku",
+          "example": "It was in 1969 that humans first walked on the Moon.",
+          "translationId": "Pada tahun 1969-lah manusia pertama kali berjalan di Bulan."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "What-cleft (Nominal Wh-clause) sebagai subjek kalimat",
+          "example": "What distinguishes this vaccine is its stability at room temperature.",
+          "translationId": "Yang membedakan vaksin ini adalah kestabilannya di suhu ruang."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Cleft dengan kontras 'It is X, rather than Y, that...'",
+          "example": "It is consistent daily practice, rather than cramming, that builds lasting fluency.",
+          "translationId": "Latihan harian yang konsistenlah, alih-alih sistem kebut semalam, yang membangun kefasihan bertahan lama."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "It was her persistent doubts what forced the review (Memakai 'what' setelah It-cleft!)",
+        "wrongAssumption": "Mencampur pola 'What...' ke dalam 'It is/was...'.",
+        "realRule": "Pola 'It is/was X...' WAJIB memakai 'that' (atau 'who' untuk orang), TIDAK BOLEH memakai 'what' atau 'which'!"
+      },
+      "examples": [
+        {
+          "sentence": "It is precisely this thermal expansion that engineers must account for in bridge joints.",
+          "translationId": "Ekspansi termal inilah tepatnya yang harus diperhitungkan insinyur pada sambungan jembatan."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Lengkapi Cleft Sentence berikut dengan benar:",
+        "sentence": "It was the sudden drop in salinity, rather than water temperature, ______ triggered the coral bleaching.",
+        "choices": ["that", "what", "whom", "where"],
+        "correctIndex": 0,
+        "explanationId": "Dalam It-cleft ('It was [benda] ...'), penghubung yang sah adalah 'that' (bukan 'what')."
+      }
+    },
+    {
+      "id": "en-g-056",
+      "lang": "en",
+      "order": 56,
+      "title": "Preposition + Relative Pronoun (in which / whereby / of whom)",
+      "nativeTitle": "by which · whereby · most of whom · the process by which",
+      "tracks": ["toefl-itp", "ielts", "toefl-ibt"],
+      "category": "HOTS Advanced Syntax",
+      "formula": "Noun + [Preposition + which / whom / whose N]  |  Quantifier + of + which/whom",
+      "explanationId": "Struktur formal ini menggantikan 'where/that' dan mencegah kesalahan umum TOEFL (seperti memakai 'most of them' setelah koma tanpa kata sambung!).",
+      "keyTip": "Hukum 2 Kalimat Tanpa Konjungsi (Comma Splice): 'There are ten candidates, most of THEM hold PhDs' = SALAH! Ubah 'them' menjadi 'whom' ('most of WHOM hold PhDs')!",
+      "beginnerGuideId": "Kalau dua kalimat utuh cuma dipisahkan koma (tanpa 'and/but'), dilarang keras memakai 'them/it'! Ganti 'them' menjadi 'whom' (orang) atau 'it/them' menjadi 'which' (benda) setelah 'of / in / by'!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Memakai 'in which' / 'at which' menggantikan 'where'",
+          "example": "This is the laboratory in which the alloy was synthesized.",
+          "translationId": "Ini adalah laboratorium tempat logam paduan itu disintesis."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Quantifier + of + whom/which (some of which, many of whom)",
+          "example": "The archive holds 400 letters, nearly half of which remain untranslated.",
+          "translationId": "Arsip itu menyimpan 400 surat, hampir setengahnya belum diterjemahkan."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Memakai 'whereby' (= by which / melalui mekanisme itu) dalam proses ilmiah",
+          "example": "Photosynthesis is the process whereby plants convert light into chemical energy.",
+          "translationId": "Fotosintesis adalah proses yang melaluinya tumbuhan mengubah cahaya menjadi energi kimia."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "The survey polled 500 commuters, most of them preferred rail transit.",
+        "wrongAssumption": "Mengira 'most of them' sah mengikuti koma karena artinya lancar.",
+        "realRule": "Tanpa konjungsi 'and', dua klausa tidak boleh disambung dengan 'most of them' (Comma Splice). Harus 'most of whom' (atau pakai titik koma / 'and most of them')."
+      },
+      "examples": [
+        {
+          "sentence": "The firm interviewed twelve finalists, three of whom spoke four languages.",
+          "translationId": "Perusahaan mewawancarai dua belas finalis, tiga di antaranya berbicara empat bahasa."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih klausa penyambung yang terhindar dari kesalahan Comma Splice:",
+        "sentence": "The curator cataloged eighty medieval manuscripts, several ______ date back to the eleventh century.",
+        "choices": ["of which", "of them", "of that", "of whom"],
+        "correctIndex": 0,
+        "explanationId": "Karena tidak ada 'and', gunakan relative pronoun 'of which' (benda: manuscripts). 'of them' menyebabkan Comma Splice dan 'of that' tidak gramatikal."
+      }
+    },
+    {
+      "id": "en-g-057",
+      "lang": "en",
+      "order": 57,
+      "title": "Illicit & Logical Comparisons (that of / those of / the more..., the more...)",
+      "nativeTitle": "greater than that of... / The more..., the less...",
+      "tracks": ["toefl-itp", "ielts", "toeic"],
+      "category": "HOTS Error Recognition",
+      "formula": "Singular comparison: ... than THAT of + N  |  Plural comparison: ... than THOSE of + N  |  Double comparative: The + comp..., the + comp...",
+      "explanationId": "Dalam bahasa Inggris baku, hal yang dibandingkan di kedua sisi 'than' atau 'as... as' harus setara kategorinya. Gunakan 'that of' untuk menggantikan kata benda tunggal dan 'those of' untuk kata benda jamak.",
+      "keyTip": "Pada pola berbanding lurus 'The + comparative S + V, the + comparative S + V', kata 'the' harus ada di KEDUA sisi dan kata sifat/keterangan komparatif ditaruh tepat setelah 'the'!",
+      "beginnerGuideId": "Salah fatal bilang 'Gaji guru lebih tinggi daripada supir' jika yang Anda bandingkan sebenarnya gaji vs gaji! Tambahkan pengganti kata gaji: '...higher than THAT of drivers'. Jika jamak ('costs'), pakai '...higher than THOSE of...'!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Kesetaraan 'that of' (tunggal) vs 'those of' (jamak)",
+          "example": "The population of Tokyo exceeds that of Jakarta.",
+          "translationId": "Populasi Tokyo melampaui populasi Jakarta."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Double Comparative (The sooner..., the better...)",
+          "example": "The higher the altitude, the lower the atmospheric pressure.",
+          "translationId": "Semakin tinggi ketinggian, semakin rendah tekanan atmosfer."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Menjaga paralelisme 'unlike / compared with' dan menghindari double comparative (-er + more)",
+          "example": "Unlike the songs of tropical wrens, those of temperate species vary little by season.",
+          "translationId": "Tidak seperti nyanyian burung wren tropis, nyanyian spesies beriklim sedang sedikit bervariasi menurut musim."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "The emissions of modern hybrids are lower than conventional sedans.",
+        "wrongAssumption": "Membandingkan 'emissions' (emisi) langsung dengan 'conventional sedans' (mobilnya).",
+        "realRule": "Because 'emissions' is plural, insert 'those of': '...lower than THOSE of conventional sedans.'"
+      },
+      "examples": [
+        {
+          "sentence": "The durability of titanium alloys surpasses that of standard aluminum frames.",
+          "translationId": "Ketahanan paduan titanium melampaui ketahanan rangka aluminium standar."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Lengkapi perbandingan logis dengan kata ganti yang tepat:",
+        "sentence": "Solar cell efficiency ratings in 2026 are significantly higher than ______ panels manufactured ten years ago.",
+        "choices": ["those of", "that of", "them of", "what of"],
+        "correctIndex": 0,
+        "explanationId": "Unsur yang dibandingkan adalah 'ratings' (jamak), maka wajib digantikan dengan 'those of'."
+      }
+    },
+    {
+      "id": "en-g-058",
+      "lang": "en",
+      "order": 58,
+      "title": "Possessive with Gerunds (His arriving / The company's expanding)",
+      "nativeTitle": "appreciate your helping / despite the team's losing",
+      "tracks": ["toefl-itp", "toeic"],
+      "category": "HOTS Error Recognition",
+      "formula": "[Possessive Pron / Noun+'s] + V-ing (Gerund)",
+      "explanationId": "Dalam tata bahasa Inggris formal dan soal TOEFL ITP, ketika sebuah Gerund (V-ing berfungsi sebagai kata benda) didahului pelaku atau pemilik tindakan, bentuk bakunya menggunakan Possessive Adjective (my, your, his, her, our, their) atau Noun+'s.",
+      "keyTip": "Di TOEFL Structure, pilih 'his arriving on time' daripada 'him arriving on time' bila seluruh frasa V-ing menjadi objek kata kerja atau preposisi.",
+      "beginnerGuideId": "Anggap V-ing di sini bukan kata kerja, melainkan kata benda (seperti 'kedatangannya' = his arrival). Karena kata benda dimiliki oleh seseorang, kita pakai 'HIS' (kepunyaan), bukan 'HIM'!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Possessive pronoun sebelum V-ing setelah preposisi/verb",
+          "example": "We deeply appreciate your taking the time to mentor new interns.",
+          "translationId": "Kami sangat menghargai kesediaan Anda meluangkan waktu membimbing pemagang baru."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Noun+'s sebelum gerund sebagai subjek kalimat",
+          "example": "The director's resigning unexpectedly stalled the merger talks.",
+          "translationId": "Pengunduran diri sang direktur secara tak terduga menghentikan pembicaraan merger."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Membedakan fokus pada orang (Object + Participle) vs fokus pada peristiwa (Possessive + Gerund)",
+          "example": "I objected to his interrupting the speaker (keberatan pada aksi menyela-nya).",
+          "translationId": "Saya berkeberatan atas tindakannya menyela pembicara."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "The committee was surprised by him turning down the grant.",
+        "wrongAssumption": "Memakai 'him' setelah preposisi 'by' tanpa melihat bahwa inti objeknya adalah gerund 'turning down'.",
+        "realRule": "Yang membuat komite terkejut bukan 'dia', melainkan 'penolakannya' → 'by his turning down the grant'."
+      },
+      "examples": [
+        {
+          "sentence": "Despite the orchestra's rehearsing daily, the acoustics remained uneven.",
+          "translationId": "Meskipun orkestra berlatih setiap hari, akustiknya tetap tidak merata."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk formal paling tepat di hadapan Gerund:",
+        "sentence": "The dean was pleased by ______ winning the national robotics fellowship.",
+        "choices": ["their", "them", "they", "theirs"],
+        "correctIndex": 0,
+        "explanationId": "Sebelum gerund 'winning', bentuk posesif formal yang tepat adalah 'their'."
+      }
+    },
+    {
+      "id": "en-g-059",
+      "lang": "en",
+      "order": 59,
+      "title": "Academic Concession: Albeit, Notwithstanding, Much as, & Adjective + as/though",
+      "nativeTitle": "albeit slowly · Difficult though it was... · Notwithstanding",
+      "tracks": ["ielts", "toefl-ibt", "toefl-itp"],
+      "category": "IELTS & TOEFL Academic",
+      "formula": "Adj/Adv + as/though + S + V  |  albeit + [Adj/Adv/Prep Phrase tanpa verb penuh]  |  Notwithstanding + Noun",
+      "explanationId": "Ekspresi konsesi tingkat tinggi untuk menulis dan memahami teks C1–C2 tanpa selalu mengulang 'Although'. Sangat ampuh mendongkrak skor Lexical & Grammatical Range.",
+      "keyTip": "JANGAN menulis klausa S+V lengkap setelah 'albeit' ('albeit he was tired' = SALAH; cukup 'albeit tired' atau 'albeit slowly')!",
+      "beginnerGuideId": "Mau menulis 'Meskipun tugas ini sulit' dengan gaya keren Band 8+? Tarik kata sifatnya ke paling depan sebelum 'though/as': 'DIFFICULT though the task was, we finished on time!'",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Memakai 'albeit' dengan frasa singkat penyempurna makna",
+          "example": "Recovery has been steady, albeit slower than economists forecast.",
+          "translationId": "Pemulihan berjalan stabil, meskipun lebih lambat dari perkiraan ekonom."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Fronted Adjective + as/though + S + V",
+          "example": "Convincing as the model appears, its baseline assumptions remain untested.",
+          "translationId": "Meskipun model itu tampak meyakinkan, asumsi dasarnya masih belum teruji."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Formal prepositional concession 'Notwithstanding' di dokumen hukum/akademik",
+          "example": "Notwithstanding early budget cuts, the observatory captured unprecedented deep-space data.",
+          "translationId": "Terlepas dari pemotongan anggaran awal, observatorium itu merekam data luar angkasa yang belum pernah ada."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "The train arrived on time, albeit it departed ten minutes late.",
+        "wrongAssumption": "Menganggap 'albeit' sinonim langsung dari 'although' sehingga bisa diikuti S+V.",
+        "realRule": "'Albeit' hanya diikuti frasa sifat/keterangan/preposisi ('albeit ten minutes late' atau 'albeit at higher cost'), BUKAN subjek + kata kerja berwaktu."
+      },
+      "examples": [
+        {
+          "sentence": "Impressive though the prototype was, mass production proved uneconomical.",
+          "translationId": "Betapapun mengesankannya prototipe itu, produksi massal terbukti tidak ekonomis."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih kata penghubung konsesi yang sah sebelum frasa 'at a modest pace':",
+        "sentence": "Clean-tech adoption is accelerating across rural grids, ______ at a modest pace.",
+        "choices": ["albeit", "although", "whereas", "even though"],
+        "correctIndex": 0,
+        "explanationId": "'at a modest pace' adalah frasa preposisi tanpa subjek dan verb, sehingga tepat memakai 'albeit'."
+      }
+    },
+    {
+      "id": "en-g-060",
+      "lang": "en",
+      "order": 60,
+      "title": "Preposition Distinctions: Despite vs In spite of vs Despite the fact that",
+      "nativeTitle": "despite + NP · although + S+V · because vs because of · during vs while",
+      "tracks": ["toefl-itp", "toeic", "ielts"],
+      "category": "HOTS Error Recognition",
+      "formula": "Preposition (+ NP/V-ing): despite, in spite of, because of, due to, during  |  Conjunction (+ S+V): although, even though, because, while",
+      "explanationId": "Salah satu soal Error Identification paling klasik di TOEFL dan TOEIC: membedakan penghubung yang membutuhkan Kata Benda (Preposition) dari penghubung yang membutuhkan Kalimat Utuh S+V (Conjunction).",
+      "keyTip": "JANGAN PERNAH menulis 'despite OF'! Itu gabungan terlarang antara 'despite' dan 'in spite OF'.",
+      "beginnerGuideId": "Rumus cepat 1 detik: lihat kata sesudah titik-titik! Ada kata kerja ('it rained') → pilih CONJUNCTION ('although / because / while'). Cuma ada kata benda ('the rain') → pilih PREPOSITION ('despite / because of / during')!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Despite / In spite of vs Although; During vs While",
+          "example": "Despite the heavy fog, flights departed on time.  vs  While it was foggy, we waited.",
+          "translationId": "Meskipun kabut tebal, penerbangan berangkat tepat waktu."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Menyisipkan 'the fact that' saat perlu menggabungkan klausa S+V setelah preposisi",
+          "example": "Despite the fact that demand surged, retail prices held steady.",
+          "translationId": "Terlepas dari kenyataan bahwa permintaan melonjak, harga eceran tetap stabil."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Perbedaan 'due to' (sering sesudah be / modifikasi noun) vs 'because of' (modifikasi verb)",
+          "example": "The delay was due to icy tracks (after 'was').  vs  Trains stopped because of icy tracks.",
+          "translationId": "Keterlambatan itu disebabkan rel bersalju. | Kereta berhenti karena rel bersalju."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Despite of having limited funding, the lab published three papers.",
+        "wrongAssumption": "Menambahkan 'of' setelah 'despite' karena terpengaruh bunyi 'in spite of'.",
+        "realRule": "'Despite' berdiri sendiri tanpa 'of' ('Despite having...'); hanya 'in spite' yang memakai 'of' ('In spite of having...')."
+      },
+      "examples": [
+        {
+          "sentence": "Unlike some metals, aluminum resists deep corrosion due to its thin oxide film.",
+          "translationId": "Tidak seperti beberapa logam, aluminium tahan korosi dalam berkat lapisan oksida tipisnya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih konstruksi yang benar secara tata bahasa baku:",
+        "sentence": "______ the sensor calibration was delayed, the launch window remained intact.",
+        "choices": ["Even though", "Despite", "Despite of", "In spite of"],
+        "correctIndex": 0,
+        "explanationId": "'the sensor calibration was delayed' adalah klausa utuh S+V, sehingga harus diawali conjunction 'Even though' (bukan preposition 'Despite/In spite of')."
+      }
+    },
+    {
+      "id": "en-g-061",
+      "lang": "en",
+      "order": 61,
+      "title": "Plural Quantifiers & Collective Nouns (The number of / A number of / Each of)",
+      "nativeTitle": "The number of + N + IS vs A number of + N + ARE",
+      "tracks": ["toefl-itp", "toeic", "ielts"],
+      "category": "Subject-Verb Agreement HOTS",
+      "formula": "The number of + Plural N + Singular V  |  A number of + Plural N + Plural V  |  Each/Every/Neither of + Plural N + Singular V",
+      "explanationId": "Penguji menyembunyikan subjek tunggal di balik deretan kata benda jamak. Memahami kata inti ('The number', 'Each', 'One', 'Neither') menghindarkan Anda memilih verb jamak secara refleks.",
+      "keyTip": "Hati-hati dengan 'Neither A nor B' dan 'Not only A but also B': kata kerja mengikuti subjek yang PALING DEKAT dengannya (B)!",
+      "beginnerGuideId": "Bedakan 'THE number of students' (JUMLAH siswanya = angka itu SATU kesatuan → IS) dengan 'A number of students' (= SEJUMLAH / BANYAK siswa → ARE)!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Each / Every / One of + Plural Noun + Singular Verb",
+          "example": "Each of the three regional offices has its own compliance officer.",
+          "translationId": "Masing-masing dari ketiga kantor wilayah memiliki petugas kepatuhannya sendiri."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "The number of vs A number of",
+          "example": "The number of electric buses has tripled, and a number of routes are expanding.",
+          "translationId": "Jumlah bus listrik meningkat tiga kali lipat, dan sejumlah rute sedang diperluas."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Proximity Rule pada Neither...nor / Either...or & Pecahan (Two-thirds of...)",
+          "example": "Neither the manager nor the technicians were alerted; half of the archive was saved.",
+          "translationId": "Baik manajer maupun para teknisi tidak diperingatkan; separuh arsip berhasil diselamatkan."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Two-thirds of the forest WERE cleared vs Two-thirds of the trees WAS cut",
+        "wrongAssumption": "Mengira semua kata pecahan selalu tunggal atau selalu jamak.",
+        "realRule": "Pada pecahan/persen (half of, 40% of, most of), kata kerja MENGIKUTI kata benda sesudah 'of': 'forest' (uncountable) → was; 'trees' (plural) → were!"
+      },
+      "examples": [
+        {
+          "sentence": "A vast number of migrating songbirds rely on magnetic cues during night flights.",
+          "translationId": "Sejumlah besar burung kicau bermigrasi bergantung pada sinyal magnetik saat terbang malam."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih pasangan kata kerja yang tepat secara tata bahasa:",
+        "sentence": "Neither the lead architect nor her two assistants ______ aware of the zoning revision.",
+        "choices": ["were", "was", "is", "has been"],
+        "correctIndex": 0,
+        "explanationId": "Pada 'Neither A nor B', kata kerja mengikuti subjek terdekat (B = 'her two assistants', jamak) → 'were'."
+      }
+    },
+    {
+      "id": "en-g-062",
+      "lang": "en",
+      "order": 62,
+      "title": "Causative Verbs Nuance (make / have / get / let / help)",
+      "nativeTitle": "have someone DO vs have something DONE / get someone TO DO",
+      "tracks": ["toeic", "toefl-itp"],
+      "category": "Verb Patterns & Voice",
+      "formula": "Aktif: have/make + Org + V1  |  get + Org + TO V1  |  Pasif: have/get + Benda + V3",
+      "explanationId": "Pola kausatif sangat sering muncul di TOEIC Part 5–6 dan TOEFL Error-ID. Poin kuncinya ada dua: (1) apakah pelakunya aktif (orang melakukan) atau pasif (benda dikerjakan), dan (2) apakah memakai 'get' (butuh 'to' saat aktif!) atau 'have/make' (V1 murni!).",
+      "keyTip": "Ketika objeknya BENDA/HASIL ('had the roof ___'), baik 'have' maupun 'get' langsung diikuti V3 ('repaired'), bukan 'repaired by' atau 'repair'!",
+      "beginnerGuideId": "Rumus anti-salah: Kalau objeknya ORANG (disuruh beraksi): 'make/have' tidak suka 'to' ('have John CHECK'), sedangkan 'get' suka 'to' ('get John TO CHECK'). Kalau objeknya BENDA (dikerjakan teknisi): dua-duanya langsung V3 ('have/get the car CHECKED')!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Kausatif aktif dasar (make/let/have + someone + V1)",
+          "example": "The supervisor had the interns verify every barcode twice.",
+          "translationId": "Penyelia meminta para peserta magang memverifikasi setiap kode batang dua kali."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Kausatif pasif untuk jasa/perbaikan (have/get + something + V3)",
+          "example": "We need to get the HVAC filters replaced before July.",
+          "translationId": "Kita perlu mengganti filter AC sebelum Juli (dilakukan teknisi)."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Passive 'be made TO V1' (wajib munculkan 'to' saat kalimat diubah ke pasif!)",
+          "example": "Applicants were made to wait (bukan made wait) outside during the system update.",
+          "translationId": "Para pelamar diminta/diharuskan menunggu di luar selama pembaruan sistem."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Employees were made sign the confidentiality form.",
+        "wrongAssumption": "Menghilangkan 'to' di kalimat pasif karena di kalimat aktif memakai 'made them sign'.",
+        "realRule": "Saat 'make + O + V1' berubah menjadi PASIF ('be made ...'), partikel 'to' WAJIB muncul kembali: 'were made TO sign'!"
+      },
+      "examples": [
+        {
+          "sentence": "Please get the courier to confirm the delivery signature before leaving.",
+          "translationId": "Tolong minta kurir mengonfirmasi tanda tangan pengiriman sebelum pergi."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk kata kerja yang paling tepat:",
+        "sentence": "Before the auditorium reopens, management must have all emergency exits ______.",
+        "choices": ["inspected", "inspect", "to inspect", "inspecting"],
+        "correctIndex": 0,
+        "explanationId": "'all emergency exits' adalah objek pasif yang diperiksa oleh pihak lain → have + object + V3 ('inspected')."
+      }
+    },
+    {
+      "id": "en-g-063",
+      "lang": "en",
+      "order": 63,
+      "title": "Reduced Relative & Adverbial Clauses (Active V-ing vs Passive V3)",
+      "nativeTitle": "The policy affecting... vs The policy affected by...",
+      "tracks": ["toefl-itp", "ielts", "toeic"],
+      "category": "HOTS Advanced Syntax",
+      "formula": "Aktif: Noun + V-ing (= which/who + V)  |  Pasif: Noun + V3 (= which/who + be + V3)",
+      "explanationId": "Salah satu penghematan kalimat akademik paling khas adalah memangkas 'which is / who were' dari relative clause. Kuncinya memeriksa apakah kata benda sebelum partisip MELAKUKAN aksi (V-ing) atau DIKENAI aksi (V3).",
+      "keyTip": "Hati-hati dengan kata kerja intransitif seperti 'consist of / exist / happen / occur' — mereka TIDAK punya bentuk pasif V3, jadi bentuk reduksinya selalu 'consisting of', bukan 'consisted of'!",
+      "beginnerGuideId": "Tanyakan langsung ke kata bendanya: apakah 'The report ____ yesterday' menulis atau DITULIS? Karena ditulis (pasif), buang 'which was' dan sisakan V3 saja: 'The report WRITTEN yesterday'!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Reduksi aktif sederhana (Students studying... = Students who study...)",
+          "example": "Passengers carrying oversized bags must use the rear check-in desk.",
+          "translationId": "Penumpang yang membawa tas berukuran besar harus memakai meja check-in belakang."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Reduksi pasif vs aktif pada teks ilmiah (containing vs contained)",
+          "example": "Water samples containing high nitrate levels were quarantined immediately.",
+          "translationId": "Sampel air yang mengandung kadar nitrat tinggi langsung dikarantina."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Klausa adverbia tereduksi dengan preposisi waktu (Once tested / When exposed / While awaiting)",
+          "example": "Once calibrated, the spectrometer delivers readings within 0.01 nanometers.",
+          "translationId": "Setelah dikalibrasi, spektrometer menghasilkan pembacaan dalam akurasi 0,01 nanometer."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "A fleet consisted of forty cargo vessels / Results belonged to the control group.",
+        "wrongAssumption": "Memakai V3 untuk semua reduksi setelah kata benda.",
+        "realRule": "'consist of' dan 'belong to' adalah kata kerja non-pasif! Bentuk reduksi yang benar adalah V-ing aktif: 'A fleet consisting of forty cargo vessels'."
+      },
+      "examples": [
+        {
+          "sentence": "Laws enacted during the 1990s laid the groundwork for municipal recycling.",
+          "translationId": "Undang-undang yang disahkan selama tahun 1990-an meletakkan dasar bagi daur ulang kota."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk reduksi klausa yang gramatikal untuk 'consist':",
+        "sentence": "The expedition relied on a multidisciplinary team ______ geologists, divers, and cartographers.",
+        "choices": ["consisting of", "consisted of", "was consisting of", "to consisted of"],
+        "correctIndex": 0,
+        "explanationId": "'consist of' tidak pernah dipakai dalam bentuk pasif; reduksi aktif yang benar adalah 'consisting of'."
+      }
+    },
+    {
+      "id": "en-g-064",
+      "lang": "en",
+      "order": 64,
+      "title": "Subtle Word Class Traps (Rise vs Raise / Lie vs Lay / Affect vs Effect)",
+      "nativeTitle": "rise–rose–risen vs raise–raised | affect (V) vs effect (N)",
+      "tracks": ["toefl-itp", "toeic"],
+      "category": "HOTS Error Recognition",
+      "formula": "Intransitif (tanpa objek): rise, lie, sit, fall  |  Transitif (wajib objek): raise, lay, set, fell",
+      "explanationId": "Pasangan kata mirip ini terus-menerus muncul di soal Structure & Error Identification karena bunyi dan maknanya hampir sama, namun salah satunya membutuhkan objek langsung (Transitif) sedangkan yang lain tidak boleh diberi objek (Intransitif).",
+      "keyTip": "'Prices ROSE' (tak ada objek), 'The bank RAISED interest rates' (ada objek 'interest rates'). Untuk 'affect vs effect': Affect umumnya Kata Kerja, Effect umumnya Kata Benda ('have an effect on').",
+      "beginnerGuideId": "Cara ingat gampang: 'rAIse' punya huruf 'A-I' = butuh Objek ('rAIse your hand!'). 'rIse' tanpa huruf A = naik sendiri tanpa diangkat ('The sun rises!'). Begitu juga 'lAY' = meletakkan benda ('lay the book down'), 'lIE' = berbaring sendiri ('lie on the sofa')!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Membedakan rise (naik sendiri) vs raise (mengangkat/menaikkan sesuatu)",
+          "example": "Sea levels continue to rise, prompting officials to raise coastal levees.",
+          "translationId": "Permukaan laut terus naik, mendorong pejabat meninggikan tanggul pesisir."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Membedakan affect (verb: memengaruhi) vs effect (noun: dampak/efek)",
+          "example": "Sleep deprivation affects memory, producing a measurable effect on accuracy.",
+          "translationId": "Kurang tidur memengaruhi memori, menghasilkan dampak terukur pada ketepatan."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Pasangan jebakan lampau 'lie–lay–lain' (berbaring) vs 'lay–laid–laid' (meletakkan)",
+          "example": "Yesterday the manuscript lay untouched on the desk where the archivist had laid it.",
+          "translationId": "Kemarin manuskrip itu terbaring tak tersentuh di meja tempat petugas arsip meletakkannya."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "The ruins have laid untouched for centuries (Salah V3!)",
+        "wrongAssumption": "Mengira V3 dari 'lie' (berbaring/terletak) adalah 'laid'.",
+        "realRule": "Bila bermakna terbaring/terletak (intransitif): lie – lay – LAIN ('have LAIN untouched'). Hanya 'lay' (meletakkan objek) yang menjadi 'laid'."
+      },
+      "examples": [
+        {
+          "sentence": "Humidity can adversely affect sensitive optical lenses stored without silica gel.",
+          "translationId": "Kelembapan dapat memengaruhi lensa optik sensitif yang disimpan tanpa gel silika."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih kata kerja intransitif yang tepat tanpa objek sesudahnya:",
+        "sentence": "Over the past five quarters, shipping fuel costs have ______ by nearly eighteen percent.",
+        "choices": ["risen", "raised", "rose", "aroused"],
+        "correctIndex": 0,
+        "explanationId": "Setelah 'have' tanpa objek langsung sesudahnya ('by nearly...'), gunakan V3 intransitif dari 'rise' → 'risen'."
+      }
+    },
+    {
+      "id": "en-g-065",
+      "lang": "en",
+      "order": 65,
+      "title": "Academic Modals of Deduction in the Past (must have / might have / couldn't have)",
+      "nativeTitle": "must have V3 (pasti terjadi) vs should have V3 (seharusnya dulu)",
+      "tracks": ["ielts", "toefl-ibt", "toeic"],
+      "category": "IELTS & TOEFL Academic",
+      "formula": "Deduction masa lalu: [must / may / might / could not / cannot] + have + V3",
+      "explanationId": "Modal + have + V3 sering membingungkan peserta ujian karena tampak seperti Present Perfect, padahal fungsinya menebak sebab masa lalu berdasarkan bukti sekarang ('must have been') atau mengkritik tindakan masa lalu ('should have checked').",
+      "keyTip": "Lawan dari 'must have V3' (pasti dulunya terjadi) BUKAN 'mustn't have V3', melainkan 'can't have V3 / couldn't have V3' (mustahil dulunya terjadi)!",
+      "beginnerGuideId": "Kalau lihat lantai basah pagi ini, Anda menyimpulkan masa lalu: 'It MUST HAVE RAINED last night!' (Pasti tadi malam hujan!). Tapi kalau Anda lupa bawa payung dan basah kuyup, Anda menyesal: 'I SHOULD HAVE BROUGHT my umbrella!' (Seharusnya tadi bawa payung!).",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Penyesalan masa lalu ('should have V3') vs kepastian logis ('must have V3')",
+          "example": "The lab lights are still on; someone must have forgotten to switch them off.",
+          "translationId": "Lampu lab masih menyala; seseorang pasti lupa mematikannya."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Ketidakmungkinan logis di masa lalu ('couldn't have V3')",
+          "example": "He couldn't have signed the ledger on Friday—he was overseas all week.",
+          "translationId": "Mustahil dia menandatangani buku besar itu pada Jumat—dia di luar negeri sepanjang minggu."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Spekulasi arkeologi & ilmiah di IELTS/TOEFL ('may/might well have + V3')",
+          "example": "Polynesian navigators may well have used star paths centuries earlier than once thought.",
+          "translationId": "Para navigator Polinesia sangat mungkin telah memakai jalur bintang berabad-abad lebih awal dari dugaan."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Mengira 'needn't have V3' sama artinya dengan 'didn't need to V1'",
+        "wrongAssumption": "Keduanya berarti sesuatu tidak perlu dilakukan.",
+        "realRule": "'didn't need to buy' = tidak perlu beli (mungkin memang tidak beli); 'needn't have bought' = SUDAH TERLANJUR beli padahal ternyata tidak perlu!"
+      },
+      "examples": [
+        {
+          "sentence": "Given the wear marks on the stone tool, artisans must have used it to scrape hides.",
+          "translationId": "Melihat tanda aus pada alat batu itu, para perajin pasti memakainya untuk mengikis kulit."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih modal deduksi yang menyatakan ketidakmungkinan berdasarkan bukti:",
+        "sentence": "Because the safe remained sealed all weekend, the thief ______ entered through the vault door.",
+        "choices": ["couldn't have", "mustn't have", "shouldn't have", "oughtn't have"],
+        "correctIndex": 0,
+        "explanationId": "Untuk menyatakan 'mustahil telah terjadi di masa lalu berdasarkan bukti logis', bahasa Inggris memakai 'couldn't have / can't have + V3' (bukan 'mustn't have')."
+      }
+    }
+  ]
+}

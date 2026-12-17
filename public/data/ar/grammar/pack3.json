@@ -1,0 +1,805 @@
+{
+  "pack": 3,
+  "items": [
+    {
+      "id": "ar-g-046",
+      "lang": "ar",
+      "order": 46,
+      "title": "Al-Istitsna’ bi-Illa (المُسْتَثْنَى بِإِلَّا: التَّامُّ المُثْبَتُ، التَّامُّ المَنْفِيُّ، وَالمُفَرَّغُ)",
+      "nativeTitle": "حَضَرَ القَوْمُ إِلَّا زَيْدًا vs مَا حَضَرَ إِلَّا زَيْدٌ",
+      "tracks": ["toafl"],
+      "category": "Nahwu HOTS TOAFL",
+      "formula": "Positif Lengkap: إِلَّا + مَنْصُوبٌ  |  Negatif Lengkap: مَنْصُوبٌ / بَدَلٌ  |  Negatif Tanpa Induk (Mufarragh): Sesuai posisi asli!",
+      "explanationId": "I'rab kata benda setelah أَدَاةُ الِاسْتِثْنَاءِ (إِلَّا) bergantung pada tiga kondisi kalimat. Bila kalimat positif dan menyebut kelompok induk (Mustatsna Minhu), kata sesudah إِلَّا wajib Nashab. Bila kalimat negatif tanpa menyebut kelompok induk (Mufarragh), إِلَّا dianggap tidak beramal dan kata sesudahnya mengikuti posisi jabatan kalimat biasa.",
+      "keyTip": "Trik cepat Mufarragh: Tutup kata negasi (مَا/لَا/لَمْ) dan إِلَّا dengan jari! Jika kalimat sisanya bermakna utuh, i'rab kata setelah إِلَّا langsung mengikuti jabatan dalam kalimat itu.",
+      "beginnerGuideId": "Jangan hafalkan 'setelah إِلَّا selalu fathah'! Kalau kalimatnya diawali 'TIDAK ADA' (مَا/لَمْ) dan tidak menyebut kelompok besarnya ('Tidak ada yang datang kecuali Ali' = مَا حَضَرَ إِلَّا عَلِيٌّ), tutup مَا & إِلَّا sehingga tinggal حَضَرَ عَلِيٌّ (Ali subjek = dhammah!).",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Istitsna' kalimat positif lengkap (Tamm Mutsbat → wajib Nashab)",
+          "example": "نَجَحَ الطُّلَّابُ إِلَّا كَسْلَانًا.",
+          "translationId": "Para siswa lulus kecuali satu pemalas."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Istitsna' kalimat negatif lengkap (boleh Nashab atau ikut harakat induknya)",
+          "example": "لَمْ يَحْضُرِ الطُّلَّابُ إِلَّا طَالِبًا / طَالِبٌ.",
+          "translationId": "Para siswa tidak hadir kecuali seorang siswa."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Istitsna' Mufarragh pada Fa'il & Maf'ul Bih di soal Ikmal al-Jumlah TOAFL",
+          "example": "لَا يَعْلَمُ الغَيْبَ إِلَّا اللَّهُ.  |  مَا شَاهَدْتُ إِلَّا أَخَاكَ.",
+          "translationId": "Tidak ada yang mengetahui hal gaib kecuali Allah (Fa'il rafa'). | Aku tidak melihat kecuali saudaramu (Maf'ul manshub)."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "مَا فَازَ فِي المُسَابَقَةِ إِلَّا المُتَسَابِقِينَ (Salah rafa' vs nashab!)",
+        "wrongAssumption": "Memaksa kata setelah إِلَّا tetap nashab padahal tidak ada kelompok induk sebelumnya.",
+        "realRule": "Dalam مَا فَازَ إِلَّا..., siapa yang menang? Pelaku (Fa'il)! Jadi Jamak Mudzakkar Salim wajib Rafa': المُتَسَابِقُونَ!"
+      },
+      "examples": [
+        {
+          "sentence": "لَمْ يُكَرَّمْ فِي الِاحْتِفَالِ إِلَّا البَاحِثُونَ المُتَمَيِّزُونَ.",
+          "transliteration": "Lam yukarram fil-iḥtifāli illal-bāḥitsūnal-mutamayyizūn.",
+          "translationId": "Tidak ada yang diberi penghargaan dalam perayaan itu kecuali para peneliti unggul."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk i'rab yang tepat setelah إِلَّا:",
+        "sentence": "مَا أَثْنَى المُدِيرُ فِي اجْتِمَاعِهِ إِلَّا عَلَى (......) المُلْتَزِمِينَ.",
+        "choices": ["المُوَظَّفِينَ", "المُوَظَّفُونَ", "مُوَظَّفَانِ", "مُوَظَّفُونَ"],
+        "correctIndex": 0,
+        "explanationId": "Sebelum titik-titik ada huruf jar عَلَى pada kalimat Mufarragh, sehingga kata benda wajib Majrur dengan Ya' → المُوَظَّفِينَ."
+      }
+    },
+    {
+      "id": "ar-g-047",
+      "lang": "ar",
+      "order": 47,
+      "title": "La Nafiyah lil-Jins (لَا النَّافِيَةُ لِلْجِنْسِ)",
+      "nativeTitle": "لَا رَجُلَ فِي الدَّارِ · لَا شَكَّ فِي ذَلِكَ",
+      "tracks": ["toafl"],
+      "category": "Nahwu HOTS TOAFL",
+      "formula": "لَا + Isim Mufrad Nakirah (Fathah TANPA tanwin) + Khabar Rafa'  |  لَا + Mudhaf (Fathah/Manshub)",
+      "explanationId": "لَا Nafiyah lil-Jins menyangkal seluruh jenis kata benda secara mutlak ('tidak ada satu pun...'). Jika isim-nya tunggal dan bukan mudhaf, ia Mabni Fathah TANPA TANWIN (seperti لَا شَكَّ، لَا إِلَهَ، لَا خَيْرَ).",
+      "keyTip": "Syarat mutlaknya: Isim-nya wajib Nakirah (tanpa ال), menempel langsung setelah لَا (tanpa disela huruf jar), dan tidak diawali huruf jar بِـ sebelum لَا.",
+      "beginnerGuideId": "Kenapa ungkapan populer Arab berbunyi 'لَا شَكَّ' (fathah satu, bukan 'لَا شَكٌّ' dan bukan 'لَا شَكًّا')? Karena لَا yang berarti 'sama sekali tak ada jenis...' membuang tanwinnya sehingga berbunyi fathah bersih: لَا شَكَّ, لَا حَوْلَ, لَا بَأْسَ!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Ungkapan baku sehari-hari & teks akademik dengan لَا",
+          "example": "لَا شَكَّ أَنَّ الصِّدْقَ أَسَاسُ النَّجَاحِ.",
+          "translationId": "Tak ada keraguan sedikit pun bahwa kejujuran adalah dasar keberhasilan."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Isim لَا berbentuk Mudhaf (مَنْصُوبٌ) vs Mufrad (مَبْنِيٌّ عَلَى الفَتْحِ)",
+          "example": "لَا طَالِبَ عِلْمٍ مَذْمُومٌ.  |  لَا كَرِيمَ خُلُقٍ مَكْرُوهٌ.",
+          "translationId": "Tak ada satu pun penuntut ilmu yang tercela."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Pembatalan amal لَا jika Isim-nya Ma'rifat atau terpisah huruf jar",
+          "example": "لَا فِي البَيْتِ رَجُلٌ وَلَا امْرَأَةٌ.  |  وُفِّقَ الطَّالِبُ بِلَا رَيْبٍ.",
+          "translationId": "Tidak ada laki-laki di rumah tidak pula perempuan (Rafa' karena terpisah). | Ia sukses tanpa ragu (Majrur karena diawali بِـ)."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "لَا طَالِبًا فِي الفَصْلِ (memakai tanwin!) vs بِلَا شَكَّ (lupa efek huruf jar بِـ!)",
+        "wrongAssumption": "Memberi tanwin fathah pada isim mufrad setelah لَا atau mengabaikan huruf jar بِـ sebelumnya.",
+        "realRule": "Isim mufrad nakirah tepat sesudah لَا wajib tanpa tanwin (لَا طَالِبَ); namun jika ada بِـ sebelum لَا (بِلَا), huruf بِـ mengejarkan kata sesudahnya (بِلَا شَكٍّ)!"
+      },
+      "examples": [
+        {
+          "sentence": "لَا خَيْرَ فِي عِلْمٍ لَا يَنْفَعُ صَاحِبَهُ وَمُجْتَمَعَهُ.",
+          "transliteration": "Lā khaira fī 'ilmin lā yanfa'u ṣāḥibahū wa mujtama'ahū.",
+          "translationId": "Tidak ada kebaikan dalam ilmu yang tidak bermanfaat bagi pemilik dan masyarakatnya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih penulisan dan harakat yang sahih untuk kalimat berikut:",
+        "sentence": "تَحَقَّقَ الإِنْجَازُ الكَبِيرُ فِي المَشْرُوعِ (......).",
+        "choices": ["بِلَا رَيْبٍ", "بِلَا رَيْبَ", "لَا رَيْبًا", "بِلَا الرَّيْبَ"],
+        "correctIndex": 0,
+        "explanationId": "Karena diawali huruf jar بِـ pada ungkapan بِلَا, amal لَا batal dan kata رَيْبٍ menjadi majrur dengan kasratain."
+      }
+    },
+    {
+      "id": "ar-g-048",
+      "lang": "ar",
+      "order": 48,
+      "title": "Al-Munada (المُنَادَى: المُضَافُ، النَّكِرَةُ المَقْصُودَةُ، وَالنِّدَاءُ بِـ أَيُّهَا)",
+      "nativeTitle": "يَا طَالِبَ العِلْمِ vs يَا أَيُّهَا الطُّلَّابُ",
+      "tracks": ["toafl"],
+      "category": "Nahwu HOTS TOAFL",
+      "formula": "يَا + Mudhaf (Fathah/Nashab)  |  يَا + Nama Tunggal / Nakirah Maqshudah (Mabni Dhammah)  |  يَا + أَيُّهَا + الـ (Rafa')",
+      "explanationId": "Kaidah panggilan (Nida') sering diuji dalam TOAFL untuk membedakan kapan kata yang dipanggil dibaca Dhammah tanpa tanwin dan kapan wajib Nashab (Fathah / Ya'). Kata beralif-lam (ال) tidak boleh dipanggil langsung sesudah يَا, harus disisipi أَيُّهَا atau أَيَّتُهَا.",
+      "keyTip": "SALAH fatal menulis: يَا الطَّالِبُ! Wajib memakai penyambung: يَا أَيُّهَا الطَّالِبُ.",
+      "beginnerGuideId": "Kalau memanggil satu kata benda/nama sendirian ('يَا مُحَمَّدُ!' atau 'يَا أُسْتَاذُ!'), akhirnya DHAMMAH tanpa tanwin! Tapi kalau dua kata bergandeng Idhafah ('يَا طَالِبَ العِلْمِ!' atau 'يَا رَبَّنَا!'), kata pertamanya langsung berubah jadi FATHAH!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Memanggil nama tunggal & kata ganda Idhafah",
+          "example": "يَا خَالِدُ، اقْرَأِ النَّصَّ!  |  يَا عَبْدَ اللَّهِ، تَفَضَّلْ!",
+          "translationId": "Wahai Khalid, bacalah teks itu! | Wahai Abdullah (Idhafah → Fathah), silakan!"
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Memanggil kata ber-ال dengan يَا أَيُّهَا / يَا أَيَّتُهَا",
+          "example": "يَا أَيُّهَا المُشَارِكُونَ، التَزِمُوا بِالمَوْعِدِ!",
+          "translationId": "Wahai para peserta, patuhilah jadwal waktu!"
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Membedakan Nakirah Maqshudah (orang spesifik → Dhammah) vs Ghairu Maqshudah (umum → Fathah tanwin)",
+          "example": "يَا طَالِبُ، انْتَبِهْ (ke 1 siswa di depan mata)  vs  يَا غَافِلًا، تَنَبَّهْ (seruan umum ke siapa saja yg lalai).",
+          "translationId": "Wahai pelajar ini, perhatikanlah! vs Wahai siapa pun yang lalai, sadarlah!"
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "يَا المُسْلِمُونَ atau يَا مُسْلِمُو العَالَمِ (lupa ya' nashab pada jamak Idhafah!)",
+        "wrongAssumption": "Memakai يَا + ال langsung atau membiarkan Waw Rafa' pada Munada Mudhaf jamak.",
+        "realRule": "Kata ber-ال wajib lewat يَا أَيُّهَا; sedangkan Munada Mudhaf jamak mudzakkar salim wajib Nashab dengan Ya' (dan Nun dibuang karena Idhafah): يَا مُعَلِّمِي الأَجْيَالِ!"
+      },
+      "examples": [
+        {
+          "sentence": "يَا أَيَّتُهَا الطَّالِبَاتُ، ابْدَأْنَ بِحَلِّ التَّدْرِيبَاتِ.",
+          "transliteration": "Yā ayyatuhaṭ-ṭālibātu, ibda'na bi-ḥallit-tadrībāt.",
+          "translationId": "Wahai para mahasiswi, mulailah mengerjakan latihan-latihan."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk Munada Mudhaf yang tepat secara Nahwu:",
+        "sentence": "يَا (......) العِلْمِ، أَخْلِصُوا فِي نَشْرِ المَعْرِفَةِ!",
+        "choices": ["حَامِلِي", "حَامِلُو", "الحَامِلُونَ", "حَامِلُونَ"],
+        "correctIndex": 0,
+        "explanationId": "Munada Mudhaf (pembawa ilmu) wajib Nashab. Jamak mudzakkar salim saat nashab memakai Ya', dan Nun dibuang karena menjadi Mudhaf → حَامِلِي."
+      }
+    },
+    {
+      "id": "ar-g-049",
+      "lang": "ar",
+      "order": 49,
+      "title": "Al-Mamnu’ minash-Sharf (المَمْنُوعُ مِنَ الصَّرْفِ — Kata Benda Tanpa Tanwin & Jar Fathah)",
+      "nativeTitle": "مَسَاجِدَ · أَفْضَلَ · عُثْمَانَ · بَغْدَادَ",
+      "tracks": ["toafl"],
+      "category": "Nahwu HOTS TOAFL",
+      "formula": "Tanpa ال dan Tanpa Mudhaf: Rafa' (ـُ) | Nashab (ـَ) | JAR (ـَ Fathah!)  ||  Jika diberi ال / Mudhaf → Jar kembali KASRAH (ـِ)",
+      "explanationId": "Kelompok kata benda tertentu tidak menerima tanwin dan apabila berada di posisi Jar (setelah huruf jar atau menjadi Mudhaf Ilaih), tandanya adalah FATHAH—bukan kasrah! Namun keistimewaan jar fathah itu gugur jika kata tersebut diberi ال atau menjadi Mudhaf.",
+      "keyTip": "Lima pola terbanyak di TOAFL: (1) Jamak berpola مَفَاعِل / مَفَاعِيل (مَسَاجِد، مَدَارِس، مَفَاتِيح); (2) Isim Tafdhil/Warna أَفْعَل (أَكْبَر، أَحْمَر); (3) Nama kota/negara non-Arab atau muannats (مَكَّة، بَغْدَاد، لَنْدَن); (4) Nama berakhiran ـَان (عُثْمَان، رَمَضَان); (5) Akhiran Alif Ta'nits (صَحْرَاء، عُلَمَاء).",
+      "beginnerGuideId": "Pernah melihat tertulis 'صَلَّيْتُ فِي مَسَاجِدَ كَثِيرَةٍ' dan bertanya kenapa setelah 'فِي' malah FATHAH (`مَسَاجِدَ`) padahal kata sifat belakangnya KASRAH (`كَثِيرَةٍ`)? Karena pola مَفَاعِل ('m-s-a-j-d') itu anti-kasrah & anti-tanwin, KECUALI kalau dipasangi ال (`فِي المَسَاجِدِ`)!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Mengenali nama dan jamak tanpa tanwin dasar",
+          "example": "سَافَرْتُ إِلَى بَغْدَادَ فِي شَهْرِ رَمَضَانَ.",
+          "translationId": "Saya bepergian ke Baghdad pada bulan Ramadhan."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Hukum Jar Fathah pada Shighah Muntahal Jumu' & Na'at pengikutnya tetap Kasrah",
+          "example": "تَعَلَّمْتُ فِي مَدَارِسَ عَرِيقَةٍ وَقَرَأْتُ عَنْ عُلَمَاءَ كِبَارٍ.",
+          "translationId": "Saya belajar di sekolah-sekolah tua bergengsi dan membaca tentang para ulama besar."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Kembalinya Kasrah saat diberi ال atau menjadi Mudhaf",
+          "example": "صَلَّيْتُ فِي المَسَاجِدِ الأَثَرِيَّةِ  |  صَلَّيْتُ فِي مَسَاجِدِ المَدِينَةِ.",
+          "translationId": "Saya salat di masjid-masjid bersejarah | Saya salat di masjid-masjid kota (Kasrah karena memakai ال / menjadi Mudhaf!)."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "فِي مَنَاطِقٍ جَبَلِيَّةٍ (memberi tanwin!) vs فِي المَنَاطِقَ (memberi fathah padahal ada ال!)",
+        "wrongAssumption": "Lupa bahwa pola مَفَاعِل (مَنَاطِق، مَسَائِل، مَوَادّ) tidak bertanwin atau lupa bahwa ال mengembalikan kasrah.",
+        "realRule": "فِي مَنَاطِقَ جَبَلِيَّةٍ (tanpa ال → fathah tanpa tanwin); فِي المَنَاطِقِ الجَبَلِيَّةِ (memakai ال → kasrah biasa!)."
+      },
+      "examples": [
+        {
+          "sentence": "اعْتَمَدَ البَاحِثُ عَلَى مَصَادِرَ مُتَنَوِّعَةٍ فِي دِرَاسَتِهِ.",
+          "transliteration": "I'tamadal-bāḥitsu 'alā maṣādira mutanawwi'atin fī dirāsatih.",
+          "translationId": "Peneliti itu bersandar pada berbagai sumber dalam kajiannya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk dan harakat paling tepat setelah huruf jar بِـ:",
+        "sentence": "تَتَمَيَّزُ المَدِينَةُ بِـ(......) خَضْرَاءَ وَاسِعَةٍ.",
+        "choices": ["حَدَائِقَ", "حَدَائِقٍ", "حَدَائِقُ", "الحَدَائِقَ"],
+        "correctIndex": 0,
+        "explanationId": "حَدَائِق berpola مَفَاعِل (Mamnu' minash-Sharf) tanpa ال dan tanpa mudhaf, sehingga saat majrur oleh بِـ tandanya Fathah tanpa tanwin → حَدَائِقَ."
+      }
+    },
+    {
+      "id": "ar-g-050",
+      "lang": "ar",
+      "order": 50,
+      "title": "Al-Hal & Wa al-Hal (الحَالُ المُفْرَدَةُ وَالجُمْلَةُ — Menjelaskan Kondisi Pelaku)",
+      "nativeTitle": "جَاءَ الطَّالِبُ مُبْتَسِمًا · دَخَلَ وَهُوَ يَبْتَسِمُ",
+      "tracks": ["toafl"],
+      "category": "Manshubat & Pelengkap Kalimat",
+      "formula": "Shahibul Hal (Ma'rifat) + Hal Mufradah (Isim Sifat Nakirah MANSHUB)  |  atau  وَ + Dhamir + Predikat",
+      "explanationId": "Hal adalah keterangan tambahan yang menjelaskan kondisi/keadaan pelaku (Fa'il) atau objek (Maf'ul Bih) saat suatu kata kerja berlangsung. Hal tunggal wajib berbentuk Nakirah dan Manshub serta cocok jenis dan jumlahnya dengan kata ma'rifat yang dijelaskannya.",
+      "keyTip": "Hal menjawab pertanyaan 'كَيْفَ...؟' (Dalam keadaan bagaimana?). Bedakan dari Na'at: Na'at mengikuti Ma'rifat/Nakirah-nya, sedangkan Hal SELALU Nakirah Manshub sementara kata yang dijelaskan (Shahibul Hal) adalah Ma'rifat!",
+      "beginnerGuideId": "Lihat bedanya dua kalimat ini: 'جَاءَ الطَّالِبُ النَّشِيطُ' (keduanya pakai ال dan dhammah = Sifat/Na'at 'siswa yang rajin itu datang'). Tapi kalau 'جَاءَ الطَّالِبُ نَشِيطًا' (pertama pakai ال, kedua TANPA ال & Fathah tanwin = Hal 'siswa itu datang DALAM KEADAAN bersemangat')!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Hal tunggal untuk subjek tunggal & jamak",
+          "example": "عَادَ الفَرِيقُ مِنَ البُطُولَةِ فَرِحًا  |  خَرَجَ الفَائِزُونَ مُبْتَهِجِينَ.",
+          "translationId": "Tim kembali dari kejuaraan dalam keadaan gembira. | Para pemenang keluar dalam keadaan bersukacita."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Hal berbentuk Jumlah Ismiyah disertai Waw al-Hal (وَهُوَ / وَهُمْ)",
+          "example": "لَا تَتَكَلَّمْ وَأَنْتَ تَأْكُلُ.  |  بَدَأَ المُحَاضَرَةَ وَالحَاضِرُونَ مُنْصِتُونَ.",
+          "translationId": "Jangan berbicara saat kamu sedang makan. | Ia memulai ceramah dalam keadaan hadirin menyimak."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Membedakan Hal dengan Tamyiz & Maf'ul li-Ajlih pada soal struktur",
+          "example": "أَلْقَى الخَطِيبُ كَلِمَتَهُ وَاثِقًا (Hal = sifat pelaku)  vs  وَقَفَ تَقْدِيرًا (Maf'ul li-Ajlih = alasan masdar).",
+          "translationId": "Khatib menyampaikan pidatonya dengan percaya diri (Hal) vs berdiri sebagai bentuk penghargaan (Maf'ul li-Ajlih)."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "دَخَلَ الطَّالِبُ وَهُوَ مُسْرِعًا (Salah harakat setelah هُوَ!)",
+        "wrongAssumption": "Memanshubkan kata sifat di dalam Jumlah Haliyyah (وَهُوَ ...).",
+        "realRule": "Dalam struktur وَهُوَ مُسْرِعٌ, 'هُوَ' adalah Mubtada dan 'مُسْرِعٌ' adalah Khabarnya sehingga wajib RAFA' (مُسْرِعٌ), sementara KESELURUHAN kalimat 'وَهُوَ مُسْرِعٌ'-lah yang berposisi Nashab sebagai Hal!"
+      },
+      "examples": [
+        {
+          "sentence": "شَاهَدَ المُشَارِكُونَ العَرْضَ وَهُمْ مُعْجَبُونَ بِدِقَّتِهِ.",
+          "transliteration": "Syāhadal-musyārikūnal-'arḍa wa hum mu'jabūna bi-diqqatih.",
+          "translationId": "Para peserta menyaksikan presentasi tersebut sambil mengagumi ketelitiannya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk Hal Jamak yang benar sesuai kaidah Nahwu:",
+        "sentence": "غَادَرَ الطُّلَّابُ قَاعَةَ الِامْتِحَانِ (......) بِنَتَائِجِهِمْ.",
+        "choices": ["مَسْرُورِينَ", "مَسْرُورُونَ", "المَسْرُورِينَ", "مَسْرُورًا"],
+        "correctIndex": 0,
+        "explanationId": "Shahibul Hal adalah الطُّلَّابُ (jamak mudzakkar ma'rifat), maka Hal-nya harus nakirah jamak mudzakkar manshub (memakai Ya') → مَسْرُورِينَ."
+      }
+    },
+    {
+      "id": "ar-g-051",
+      "lang": "ar",
+      "order": 51,
+      "title": "At-Tamyiz (التَّمْيِيزُ: المَلْفُوظُ لِلْأَعْدَادِ وَالمَقَادِيرِ وَالمَلْحُوظُ بَعْدَ أَفْعَلَ)",
+      "nativeTitle": "أَكْثَرُ عِلْمًا · عِشْرُونَ كِتَابًا · ازْدَادَ ثِقَةً",
+      "tracks": ["toafl"],
+      "category": "Manshubat & Pelengkap Kalimat",
+      "formula": "أَفْعَلُ (Tafdhil) + نَكِرَةٌ مَنْصُوبَةٌ  |  الأَعْدَادُ (١١–٩٩) + مُفْرَدٌ مَنْصُوبٌ  |  ازْدَادَ / امْتَلَأَ + مَنْصُوبًا",
+      "explanationId": "Tamyiz adalah kata benda nakirah (biasanya jamid/masdar, bukan sifat pelaku) yang disebut untuk menghilangkan kesamaran makna pada ukuran, angka 11–99, kata perbandingan (Isim Tafdhil), atau kata kerja perubahan (ازْدَادَ، كَثُرَ، مَلَأَ).",
+      "keyTip": "Pembeda kilat antara Tamyiz vs Mudhaf Ilaih setelah أَفْعَلُ: bila kata benda sesudah أَفْعَلُ satu jenis dengan subjek ('Muhamad adalah SEBAIK-BAIK PELAJAR' → مُحَمَّدٌ أَفْضَلُ طَالِبٍ), itu Mudhaf Ilaih Kasrah! Bila menjelaskan sisi/aspek kelebihannya ('lebih baik APANYA? Akhlaknya!' → أَفْضَلُ خُلُقًا), itu Tamyiz Fathah!",
+      "beginnerGuideId": "Setiap kali melihat pola 'lebih banyak / lebih besar / bertambah...' (`أَكْثَرُ`, `أَفْضَلُ`, `ازْدَادَ`) lalu ada pertanyaan 'lebih apanya nih?', jawabannya ditaruh dalam bentuk tanwin fathah (`ـًا`): أَكْثَرُ خِبْرَةً (lebih banyak pengalamannya), أَشَدُّ حِرْصًا (lebih tinggi perhatiannya)!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Tamyiz setelah angka 11–99 (mufrad manshub)",
+          "example": "فِي القَاعَةِ خَمْسُونَ مُشَارِكًا وَثَلَاثُونَ كُرْسِيًّا.",
+          "translationId": "Di aula ada lima puluh peserta dan tiga puluh kursi."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Tamyiz setelah Isim Tafdhil & kata kerja perubahan (ازْدَادَ، طَابَ، نَعِمَ)",
+          "example": "ازْدَادَ القَارِئُ وُضُوحًا بَعْدَ هَذَا التَّفْسِيرِ.",
+          "translationId": "Pembaca semakin bertambah kejelasannya setelah penjelasan ini."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Membedakan Mudhaf Ilaih Majrur vs Tamyiz Manshub sesudah Isim Tafdhil (TOAFL HOTS)",
+          "example": "مَكَّةُ أَعْظَمُ مَدِينَةٍ (Mudhaf Ilaih = kota)  vs  هِيَ أَعْظَمُ مَكَانَةً (Tamyiz = dalam hal kedudukan).",
+          "translationId": "Mekkah adalah kota termulia (sejenis: kota) vs Ia paling agung kedudukannya (aspek: kedudukan)."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "بَغْدَادُ أَكْثَرُ عِلْمٍ (Salah kasrah!) vs الكُتُبُ الثَّلَاثُونَ طَالِبٍ",
+        "wrongAssumption": "Mengkasrahkan Tamyiz setelah أَكْثَرُ seperti Idhafah, atau menkasrahkan kata setelah bilangan puluhan 20–90.",
+        "realRule": "Aspek keunggulan ('ilmu') bukan sejenis dengan kota ('Baghdad'), sehingga wajib Nashab sebagai Tamyiz: أَكْثَرُ عِلْمًا. Setelah angka 11–99 wajib Mufrad Manshub!"
+      },
+      "examples": [
+        {
+          "sentence": "تُعَدُّ اللُّغَةُ العَرَبِيَّةُ أَغْنَى اللُّغَاتِ تَعْبِيرًا وَدِقَّةً.",
+          "transliteration": "Tu'addul-lughatul-'arabiyyatu aghnal-lughāti ta'bīran wa diqqatan.",
+          "translationId": "Bahasa Arab tergolong bahasa paling kaya dalam hal ungkapan dan ketelitiannya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk dan harakat Tamyiz yang paling tepat:",
+        "sentence": "كُلَّمَا قَرَأْتَ التَّارِيخَ ازْدَدْتَ (......) بِتَجَارِبِ الأُمَمِ.",
+        "choices": ["وَعْيًا", "وَعْيٍ", "الوَعْيُ", "وَاعِيًا"],
+        "correctIndex": 0,
+        "explanationId": "Setelah fi'il ازْدَادَ (bertambah), masdar nakirah yang menjelaskan aspek pertambahannya berkedudukan sebagai Tamyiz Manshub → وَعْيًا."
+      }
+    },
+    {
+      "id": "ar-g-052",
+      "lang": "ar",
+      "order": 52,
+      "title": "Maf’ul Muthlaq (المَفْعُولُ المُطْلَقُ: المُؤَكِّدُ، المُبَيِّنُ لِلنَّوْعِ، وَالنَّائِبُ عَنْهُ)",
+      "nativeTitle": "فَهِمَ فَهْمًا عَمِيقًا · دَافَعَ كُلَّ الدِّفَاعِ",
+      "tracks": ["toafl"],
+      "category": "Manshubat & Pelengkap Kalimat",
+      "formula": "Fi'il + Masdar berakar sama (Manshub)  |  atau  كَثِيرًا / جِدًّا / كُلَّ + Masdar (Naib 'anil Maf'ul Muthlaq)",
+      "explanationId": "Maf'ul Muthlaq adalah masdar manshub yang diturunkan dari kata kerja yang sama dalam satu kalimat untuk menguatkan makna ('benar-benar memahami'), menjelaskan jenis ('memahami secara mendalam'), atau menyatakan jumlah ('sekali/dua kali').",
+      "keyTip": "Dalam soal TOAFL, perhatikan Naib 'anil Maf'ul Muthlaq (pengganti Maf'ul Muthlaq): kata seperti كُلَّ، بَعْضَ sebelum masdar («نَجَحَ كُلَّ النَّجَاحِ») atau kata sifat masdar yang dibuang («تَطَوَّرَ سَرِيعًا» berasal dari تَطَوُّرًا سَرِيعًا)!",
+      "beginnerGuideId": "Kalau di bahasa Indonesia kita bilang 'Ia bekerja SANGAT KERAS', bahasa Arab suka mengulang akar kata kerjanya menjadi kata benda berakhiran '-an': عَمِلَ عَمَلًا جَادًّا ('bekerja dengan pekerjaan yang sungguh-sungguh') atau تَقَدَّمَ تَقَدُّمًا مَلْحُوظًا ('maju dengan kemajuan yang nyata')!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Maf'ul Muthlaq penguat dan penjelas jenis dalam tulisan Fusha",
+          "example": "أُقَدِّرُ جُهُودَكَ تَقْدِيرًا عَظِيمًا.",
+          "translationId": "Saya sangat menghargai jerih payahmu dengan penghargaan yang besar."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Menyamakan wazan masdar fi'il mazid (bukan wazan asal tsulatsi!)",
+          "example": "احْتَرَمَ الصَّغِيرُ الكَبِيرَ احْتِرَامًا (bukan حُرْمَةً!).  |  تَعَاوَنُوا تَعَاوُنًا مُثْمِرًا.",
+          "translationId": "Yang muda menghormati yang tua dengan penghormatan sejati."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Pengganti Maf'ul Muthlaq (النَّائِبُ عَنِ المَفْعُولِ المُطْلَقِ): كُلَّ/بَعْضَ + Masdar, Isim Isyarah, atau sifat",
+          "example": "اهْتَمَّتِ الدَّوْلَةُ بِالتَّعْلِيمِ كُلَّ الِاهْتِمَامِ / ذَلِكَ الِاهْتِمَامَ.",
+          "translationId": "Negara menaruh perhatian penuh pada pendidikan."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Memakai masdar wazan salah (contoh: سَاعَدَ مُسَاعَدًا atau أَكْرَمَ كَرَمًا sebagai Maf'ul Muthlaq)",
+        "wrongAssumption": "Asal memakai masdar apa saja dari akar yang sama.",
+        "realRule": "Maf'ul Muthlaq harus mengikuti wazan fi'ilnya (atau Naib sinonimnya secara sengaja); سَاعَدَ → مُسَاعَدَةً, أَكْرَمَ → إِكْرَامًا!"
+      },
+      "examples": [
+        {
+          "sentence": "شَهِدَ التَّعْلِيمُ الرَّقْمِيُّ تَطَوُّرًا مَلْحُوظًا فِي السَّنَوَاتِ الأَخِيرَةِ.",
+          "transliteration": "Syahidat-ta'līmur-raqmiyyu taṭawwuran malḥūẓan fis-sanawātil-akhīrah.",
+          "translationId": "Pendidikan digital menyaksikan perkembangan yang nyata dalam beberapa tahun terakhir."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Lengkapi Maf'ul Muthlaq yang sesuai dengan wazan kata kerja اِنْتَشَرَ:",
+        "sentence": "اِنْتَشَرَتِ القِرَاءَةُ الإِلِكْتُرُونِيَّةُ (......) وَاسِعًا بَيْنَ الطَّلَبَةِ.",
+        "choices": ["انْتِشَارًا", "نَشْرًا", "مُنْتَشِرًا", "تَنْشِيرًا"],
+        "correctIndex": 0,
+        "explanationId": "Fi'il اِنْتَشَرَ berwazan اِفْتَعَلَ → masdar bakunya untuk Maf'ul Muthlaq adalah انْتِشَارًا (انْفِعَال / اِفْتِعَال)."
+      }
+    },
+    {
+      "id": "ar-g-053",
+      "lang": "ar",
+      "order": 53,
+      "title": "Maf’ul li-Ajlih (المَفْعُولُ لِأَجْلِهِ — Menyatakan Tujuan/Motif Hati)",
+      "nativeTitle": "سَافَرَ طَلَبًا لِلْعِلْمِ · وَقَفَ احْتِرَامًا",
+      "tracks": ["toafl"],
+      "category": "Manshubat & Pelengkap Kalimat",
+      "formula": "Fi'il + Masdar Qalbi (perasaan/niat hati, nakirah manshub) + لِـ / فِي / مِنْ",
+      "explanationId": "Maf'ul li-Ajlih adalah masdar yang berasal dari perbuatan hati/pikiran (ingin, takut, hormat, syukur, cari) berharakat Nashab yang menjawab pertanyaan 'لِمَاذَا فَعَلَ ذَلِكَ؟' (Mengapa ia melakukannya?).",
+      "keyTip": "Syarat pentingnya: Masdar tersebut harus berkaitan dengan motivasi batin/niat ('طَلَبًا، رَغْبَةً، خَوْفًا، حِرْصًا، شُكْرًا') dan terjadi bersamaan waktunya serta satu pelaku dengan kata kerja utama!",
+      "beginnerGuideId": "Kalau ingin bilang 'karena takut', 'demi menghormati', atau 'untuk mencari...' dalam bahasa Arab formal tanpa memakai 'لِأَنَّهُ يَخَافُ', cukup pakai masdar tanwin fathah: خَوْفًا مِنْ (karena takut akan), احْتِرَامًا لِـ (demi menghormati), حِرْصًا عَلَى (demi menjaga)! Ringkas dan sangat elegan!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Ekspresi motivasi paling umum (حِرْصًا عَلَى, رَغْبَةً فِي, طَلَبًا لِـ)",
+          "example": "نَقْرَأُ الكُتُبَ طَلَبًا لِلْمَعْرِفَةِ وَتَوْسِيعًا لِلْآفَاقِ.",
+          "translationId": "Kita membaca buku demi mencari pengetahuan dan memperluas wawasan."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Maf'ul li-Ajlih di depan atau tengah kalimat berita resmi",
+          "example": "وَتَقْدِيرًا لِجُهُودِهِمْ، مَنَحَتْهُمُ الجَامِعَةُ شَهَادَاتِ شُكْرٍ.",
+          "translationId": "Sebagai bentuk penghargaan atas usaha mereka, universitas menganugerahkan sertifikat terima kasih."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Kapan wajib memakai huruf Jar لِـ daripada Nashab",
+          "example": "سَافَرْتُ لِلْعِلْمِ (bukan عِلْمًا karena عِلْم bukan masdar perasaan/tujuan aksi) vs سَافَرْتُ رَغْبَةً فِي العِلْمِ.",
+          "translationId": "Kata benda konkret atau non-qalbi wajib memakai huruf jar لِـ alih-alih dinashabkan sebagai Maf'ul li-Ajlih."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Tertukar Hal (مُحْتَرِمًا = sambil menghormati) vs Maf'ul li-Ajlih (احْتِرَامًا = demi/karena hormat)",
+        "wrongAssumption": "Mengira Isim Fa'il (سَعِيدًا / حَرِيصًا) dan Masdar (سَعَادَةً / حِرْصًا) sama-sama berfungsi menjelaskan alasan.",
+        "realRule": "Isim Sifat/Pelaku (حَرِيصًا، خَائِفًا) berkedudukan sebagai HAL ('dalam keadaan cemas/peduli'); hanya MASDAR Qalbi (حِرْصًا، خَوْفًا) yang menjadi Maf'ul li-Ajlih ('demi menjaga / karena takut')!"
+      },
+      "examples": [
+        {
+          "sentence": "حَضَرَ الجَمِيعُ مُبَكِّرِينَ حِرْصًا عَلَى نَجَاحِ المُلْتَقَى.",
+          "transliteration": "Ḥaḍaral-jamī'u mubakkirīna ḥirṣan 'alā najāḥil-multaqā.",
+          "translationId": "Semuanya hadir lebih awal demi menjaga kesuksesan pertemuan."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk Maf'ul li-Ajlih (masdar motif) yang tepat:",
+        "sentence": "تُلْتَزَمُ القَوَانِينُ المُرُورِيَّةُ (......) عَلَى سَلَامَةِ السَّائِقِينَ وَالمُشَاةِ.",
+        "choices": ["حِفَاظًا", "حَافِظًا", "مَحْفُوظًا", "حِفْظٌ"],
+        "correctIndex": 0,
+        "explanationId": "Kalimat butuh Maf'ul li-Ajlih (masdar manshub menyatakan tujuan) + عَلَى → حِفَاظًا عَلَى (demi menjaga)."
+      }
+    },
+    {
+      "id": "ar-g-054",
+      "lang": "ar",
+      "order": 54,
+      "title": "At-Tawabi’: Na’at, Badal, ‘Athaf & Taukid (التَّوَابِعُ الأَرْبَعَةُ)",
+      "nativeTitle": "النَّعْتُ · البَدَلُ · العَطْفُ · التَّوْكِيدُ (نَفْسُهُ / كِلَاهُمَا)",
+      "tracks": ["toafl"],
+      "category": "Nahwu HOTS TOAFL",
+      "formula": "Pengikut (التَّابِعُ) WAJIB mengikuti i'rab kata sebelumnya (المَتْبُوعُ) dalam Rafa', Nashab, maupun Jar!",
+      "explanationId": "Dalam Nahwu, ada 4 struktur yang harakat akhirnya 'mengekor' kata sebelumnya: Na'at (kata sifat), Badal (apositif/pengganti seperti 'Presiden Soeharto' atau الدُّكْتُورُ أَحْمَدُ), 'Athaf (dihubungkan وَ/أَوْ/ثُمَّ), dan Taukid (penegas seperti نَفْسُهُ، كُلُّهُمْ، جَمِيعُهُمْ، كِلَاهُمَا).",
+      "keyTip": "Taukid yang sering jadi jebakan di TOAFL adalah كِلَا (keduanya lk) dan كِلْتَا (keduanya pr)! Keduanya berharakat dhammah/alif (كِلَاهُمَا) bila Rafa', dan Ya' (كِلَيْهِمَا) bila Nashab/Jar HANYA jika bersambung dengan dhamir!",
+      "beginnerGuideId": "Tawabi' itu artinya 'pengikut setia'. Jika pemimpinnya Rafa' (ـُ), pengikutnya ikut Rafa'; jika pemimpinnya Jar (ـِ), pengikutnya ikut Jar! Contoh: قَرَأْتُ الكِتَابَ كُلَّهُ (Fathah karena الكِتَابَ fathah), tapi سَلَّمْتُ عَلَى الطَّالِبَيْنِ كِلَيْهِمَا (Ya' karena الطَّالِبَيْنِ majrur dengan Ya')!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Badal Muthabiq setelah gelar, jabatan, dan Isim Isyarah + ال",
+          "example": "هَذَا الكِتَابُ مُفِيدٌ.  |  رَأَيْتُ الأُسْتَاذَ سَعِيدًا.",
+          "translationId": "Buku ini bermanfaat (الْكِتَابُ Badal mengikuti هَذَا). | Aku melihat Profesor Said."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Taukid Ma'nawi (نَفْسُهُ / كُلُّهُ / جَمِيعُهُمْ / كِلَاهُمَا)",
+          "example": "جَاءَ الوَزِيرُ نَفْسُهُ.  |  قَرَأْتُ المَقَالَتَيْنِ كِلْتَيْهِمَا.",
+          "translationId": "Menteri itu sendiri datang. | Aku membaca kedua makalah itu kedua-duanya."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Perbedaan كِلَا + Dhamir (mengikuti i'rab Mutsanna: ا / ي) vs كِلَا + Kata Benda (selalu harakat muqaddarah tetap كِلَا!)",
+          "example": "كِلَا الطَّالِبَيْنِ مُجْتَهِدٌ (tetap كِلَا di awal!)  vs  حَضَرَ الطَّالِبَانِ كِلَاهُمَا / رَأَيْتُ الطَّالِبَيْنِ كِلَيْهِمَا.",
+          "translationId": "Kedua siswa itu rajin (mudhaf ke isim zhahir → tetap كِلَا) vs Taukid dengan dhamir berubah ا/ي."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "كِلَاهُمَا menggantikan tempat كِلَيْهِمَا setelah objek atau huruf jar",
+        "wrongAssumption": "Menganggap كِلَاهُمَا bentuk beku yang tidak berubah harakatnya.",
+        "realRule": "Jika bersambung dhamir هُمَا, كِلَا & كِلْتَا ber-i'rab seperti Mutsanna: Alif saat Rafa' (كِلَاهُمَا), Ya' saat Nashab/Jar (كِلَيْهِمَا / كِلْتَيْهِمَا)!"
+      },
+      "examples": [
+        {
+          "sentence": "شَارَكَ الجَامِعَتَانِ كِلْتَاهُمَا فِي المُلْتَقَى العِلْمِيِّ.",
+          "transliteration": "Syārakatil-jāmi'atāni kiltāhumā fil-multaqal-'ilmiyy.",
+          "translationId": "Kedua universitas itu sama-sama berpartisipasi dalam forum ilmiah."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk Taukid كِلَا yang sesuai i'rab kata sebelumnya:",
+        "sentence": "اطَّلَعَ المُحَكِّمُ عَلَى البَحْثَيْنِ (......) قَبْلَ إِعْلَانِ النَّتِيجَةِ.",
+        "choices": ["كِلَيْهِمَا", "كِلَاهُمَا", "كِلْتَيْهِمَا", "كِلْتَاهُمَا"],
+        "correctIndex": 0,
+        "explanationId": "البَحْثَيْنِ adalah mudzakkar (tunggalnya بَحْث) dalam posisi majrur oleh عَلَى, maka Taukid-nya menggunakan كِلَيْهِمَا."
+      }
+    },
+    {
+      "id": "ar-g-055",
+      "lang": "ar",
+      "order": 55,
+      "title": "Af’al al-Muqarabah, ar-Raja’ & asy-Syuru’ (كَادَ · عَسَى · بَدَأَ — Saudara Kana Khusus Fi’il)",
+      "nativeTitle": "كَادَ المَطَرُ يَهْطِلُ · عَسَى اللَّهُ أَنْ يَأْتِيَ · أَخَذَ يَكْتُبُ",
+      "tracks": ["toafl"],
+      "category": "Nawasikh & Kalimat Majemuk",
+      "formula": "كَادَ/عَسَى/بَدَأَ + Isim (Rafa') + Khabar WAJIB Fi'il Mudhari' (+ أَنْ)",
+      "explanationId": "Kelompok kata kerja ini bekerja persis seperti كَانَ (merafa'kan Isim-nya), TETAPI memiliki satu syarat ketat: Khabarnya HARUS berupa Jumlah Fi'liyah Fi'il Mudhari'! Mereka bermakna hampir (كَادَ، أَوْشَكَ), berharap/semoga (عَسَى), atau mulai melakukan (بَدَأَ، شَرَعَ، أَخَذَ، جَعَلَ).",
+      "keyTip": "Hukum penyertaan 'أَنْ' sebelum Mudhari': untuk Af'al asy-Syuru' ('mulai': بَدَأَ، أَخَذَ، شَرَعَ) DILARANG memakai أَنْ! Tulis: بَدَأَ الطَّالِبُ يَقْرَأُ (bukan أَنْ يَقْرَأَ!).",
+      "beginnerGuideId": "Kalau melihat kata 'كَادَ / أَوْشَكَ' = hampir saja; 'عَسَى' = semoga/kiranya; 'أَخَذَ / جَعَلَ' sebelum fi'il mudhari' = MULAI mengerjakan! Ingat: jangan terjemahkan 'أَخَذَ يَكْتُبُ' menjadi 'ia mengambil menulis', melainkan 'ia MULAI menulis'!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Memahami arti 'hampir' (كَادَ) dan 'mulai' (بَدَأَ/أَخَذَ) sebelum Fi'il Mudhari'",
+          "example": "أَخَذَتِ الأَوْرَاقُ تَتَسَاقَطُ فِي الخَرِيفِ.  |  كَادَ القِطَارُ يَفُوتُنِي.",
+          "translationId": "Dedaunan mulai berguguran di musim gugur. | Kereta nyaris meninggalkanku."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Hukum pemasangan أَنْ bersama كَادَ / أَوْشَكَ / عَسَى",
+          "example": "عَسَى الفَرَجُ أَنْ يَأْتِيَ قَرِيبًا.  |  يُوشِكُ المَشْرُوعُ أَنْ يَكْتَمِلَ.",
+          "translationId": "Semoga jalan keluar segera tiba. | Proyeknya hampir rampung."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Menentukan kapan أَخَذَ / جَعَلَ berfungsi sebagai Af'al asy-Syuru' vs Fi'il biasa (TOAFL HOTS)",
+          "example": "أَخَذَ الطَّالِبُ القَلَمَ (fi'il biasa = mengambil pena)  vs  أَخَذَ الطَّالِبُ يَرْسُمُ (mulai menggambar!).",
+          "translationId": "Bila sesudahnya hanya kata benda = mengambil; bila khabarnya Fi'il Mudhari' = mulai melakukan."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "شَرَعَ المُهَنْدِسُ أَنْ يُصَمِّمَ المَبْنَى (Memasang أَنْ setelah Af'al asy-Syuru'!)",
+        "wrongAssumption": "Menyamakan semua saudara كَادَ dalam kebolehan memakai أَنْ.",
+        "realRule": "Kata kerja bermakna MULAI (بَدَأَ، شَرَعَ، أَخَذَ، طَفِقَ، جَعَلَ) HARAM memakai أَنْ karena bermakna saat ini juga, bukan harapan masa depan → شَرَعَ يُصَمِّمُ."
+      },
+      "examples": [
+        {
+          "sentence": "بَدَأَتِ الجَامِعَةُ تُطَبِّقُ نِظَامَ التَّقْوِيمِ الإِلِكْتُرُونِيِّ.",
+          "transliteration": "Bada'atil-jāmi'atu tuṭabbiqu niẓāmat-taqwīmil-ilikturūniyy.",
+          "translationId": "Universitas telah mulai menerapkan sistem penilaian elektronik."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih lanjutan kalimat yang sahih secara Nahwu setelah Af'al asy-Syuru':",
+        "sentence": "بَعْدَ انْتِهَاءِ الأَمْطَارِ، أَخَذَتِ الشَّمْسُ (......) بَيْنَ السُّحُبِ.",
+        "choices": ["تَظْهَرُ", "أَنْ تَظْهَرَ", "ظَاهِرَةً", "ظَهَرَتْ"],
+        "correctIndex": 0,
+        "explanationId": "أَخَذَ di sini bermakna 'mulai' (Af'al asy-Syuru'), sehingga khabarnya wajib Fi'il Mudhari' TANPA أَنْ → تَظْهَرُ."
+      }
+    },
+    {
+      "id": "ar-g-056",
+      "lang": "ar",
+      "order": 56,
+      "title": "Adawat asy-Syart al-Jazimah (أَدَوَاتُ الشَّرْطِ الجَازِمَةُ: إِنْ · مَنْ · مَا · مَتَى · أَيْنَمَا)",
+      "nativeTitle": "مَنْ يَجْتَهِدْ يَنْجَحْ · إِنْ تَتَعَاوَنُوا تَفُوزُوا",
+      "tracks": ["toafl"],
+      "category": "I’rab Fi’il Lanjutan",
+      "formula": "Adat Syarat + Fi'il Syarat (Majzum) + Jawab Syarat (Majzum / berawalan فَـ bila Jumlah Ismiyah)",
+      "explanationId": "Huruf/isim syarat yang menjazmkan sekaligus memotong akhir DUA kata kerja: kata kerja syarat dan kata kerja jawabannya! Tanda jazmnya: Sukun (akhir shahih), membuang huruf illat (يَسْعَى → يَسْعَ), atau membuang huruf Nun pada Af'alul Khamsah (تَجْتَهِدُونَ → تَجْتَهِدُوا).",
+      "keyTip": "Waspadai kapan Jawab Syarat WAJIB disambungi huruf Fa' (فَاءُ الجَزَاءِ): bila jawabannya berupa kalimat benda (فَهُوَ نَاجِحٌ), perintah (فَاجْتَهِدْ), atau diawali سَـ/سَوْفَ/قَدْ/لَنْ (فَسَوْفَ يَنْجَحُ)!",
+      "beginnerGuideId": "Rumus pengandaian 'Barangsiapa... maka...': `مَنْ` atau `إِنْ` punya 2 gunting sekaligus! Kata kerja pertama dan kedua sama-sama digunting ujungnya: vokal akhir hilang jadi sukun (`يَعْمَلْ ... يَحْصُدْ`), huruf lemah di ujung hilang (`يَمْشِي` → `يَمْشِ`), dan Nun jamak hilang (`تَعْمَلُونَ` → `تَعْمَلُوا`)!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Dua fi'il mudhari' majzum berharakat sukun",
+          "example": "مَنْ يَزْرَعْ خَيْرًا يَحْصُدْ ثَمَرَتَهُ.",
+          "translationId": "Siapa pun menanam kebaikan pasti menuai hasilnya."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Pembuangan huruf illat & huruf tengah (يَقُولُ → يَقُلْ; يَسْعَى → يَسْعَ)",
+          "example": "مَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا.  |  إِنْ تَدْعُوا إِلَى الخَيْرِ تُؤْجَرُوا.",
+          "translationId": "Siapa bertakwa kepada Allah akan diberi jalan keluar (يَتَّقِ tanpa ي). | Jika kalian menyeru kebaikan, kalian diberi pahala."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Hukum penyertaan Fa'ul Jaza' (فَـ) ketika jawaban berupa Ismiyah/Amr/سَوْفَ",
+          "example": "إِنْ تَنْصُرُوا اللَّهَ فَسَوْفَ يُثَبِّتْ أَقْدَامَكُمْ → SALAH sukun setelah فَسَوْفَ! Harusnya: فَسَوْفَ يُثَبِّتُ (kembali Rafa'!).",
+          "translationId": "Bila Fa' + سَوْفَ masuk ke jawab syarat, fi'il sesudahnya kembali Rafa' (يُثَبِّتُ), bukan dijazmkan!"
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "مَنْ يَسْعَى فِي الخَيْرِ يَنَالُ الأَجْرَ (Lupa menghapus huruf illat dan memendekkan alif tengah يَنَالُ → يَنَلْ!)",
+        "wrongAssumption": "Membiarkan huruf illat akhir (ى/و/ي) tetap tertulis pada fi'il syarat atau jawab syarat.",
+        "realRule": "Pada posisi majzum: يَسْعَى wajib dibuang alifnya menjadi يَسْعَ; يَنَالُ wajib dibuang alif tengahnya karena pertemuan dua sukun menjadi يَنَلْ!"
+      },
+      "examples": [
+        {
+          "sentence": "مَتَى تَتَوَفَّرِ الفُرْصَةُ المُنَاسِبَةُ يَسْتَثْمِرْهَا العَاقِلُ.",
+          "transliteration": "Matā tatawaffaril-furṣatul-munāsibatu yastatsmirhal-'āqil.",
+          "translationId": "Kapan pun kesempatan yang tepat hadir, orang berakal akan memanfaatkannya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih pasangan dua fi'il syarat dan jawab syarat majzum yang sahih:",
+        "sentence": "مَنْ (......) فِي العِلْمِ بِإِخْلَاصٍ (......) احْتِرَامَ النَّاسِ.",
+        "choices": [
+          "يَسْعَ – يَنَلْ",
+          "يَسْعَى – يَنَالُ",
+          "يَسْعَ – يَنَالُ",
+          "يَسْعَى – يَنَلْ"
+        ],
+        "correctIndex": 0,
+        "explanationId": "Kedua fi'il dijazmkan oleh مَنْ: يَسْعَى membuang huruf illat menjadi يَسْعَ, dan يَنَالُ menjadi يَنَلْ (hindari iltiqa'us-sakinain)."
+      }
+    },
+    {
+      "id": "ar-g-057",
+      "lang": "ar",
+      "order": 57,
+      "title": "Isim Tafdhil & Pola Perbandingan (أَفْعَلُ التَّفْضِيلِ — Kapan Tetap Tunggal vs Ikut Gender)",
+      "nativeTitle": "أَكْبَرُ مِنْ · هُوَ الأَفْضَلُ · هِيَ الفُضْلَى",
+      "tracks": ["toafl"],
+      "category": "Shorof & Struktur Akademik",
+      "formula": "Tanpa ال + مِنْ / Mudhaf ke Nakirah → WAJIB Tunggal Mudzakkar!  ||  Pakai ال → WAJIB Ikut Gender & Jumlah!",
+      "explanationId": "Isim Tafdhil (أَفْعَلُ: أَكْبَرُ، أَفْضَلُ، أَحْسَنُ) punya aturan ketat yang sering mengecoh di Tarakib TOAFL. Selama ia tidak beralif-lam dan disertai مِنْ atau disandarkan ke kata nakirah, bentuknya selalu tunggal mudzakkar meskipun subjeknya perempuan atau jamak!",
+      "keyTip": "Hanya ketika memakai ال (الأَكْبَرُ / الكُبْرَى / الأَعْظَمُ / العُظْمَى) Isim Tafdhil berubah menyesuaikan subjek (misal: المَشْكِلَةُ الكُبْرَى, الدُّوَلُ العُظْمَى)!",
+      "beginnerGuideId": "Mau bilang 'Fatimah lebih pintar dari saudarinya'? Jangan ubah أَفْضَل menjadi فُضْلَى kalau masih pakai 'مِنْ'! Cukup: فَاطِمَةُ أَفْضَلُ مِنْ أُخْتِهَا. Baru jika pakai ال tanpa 'مِنْ', ia ikut perempuan: فَاطِمَةُ هِيَ الفُضْلَى / الطَّالِبَةُ الكُبْرَى!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Perbandingan dasar dengan مِنْ dan Idhafah ke Nakirah",
+          "example": "هَذِهِ المَدِينَةُ أَجْمَلُ مِنْ تِلْكَ.  |  هِيَ أَفْضَلُ طَالِبَةٍ فِي القِسْمِ.",
+          "translationId": "Kota ini lebih indah dari kota itu. | Dia mahasiswi terbaik di jurusan (tetap أَفْضَلُ)."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Isim Tafdhil beralif-lam (المُحَلَّى بِـ ال) menyesuaikan gender & jamak",
+          "example": "نَاقَشَتِ القِمَّةُ القَضَايَا الكُبْرَى وَالتَّحَدِّيَاتِ العُظْمَى.",
+          "translationId": "KTT itu membahas isu-isu terbesar dan tantangan-tantangan teragung (فُعْلَى untuk muannats/jamak tak berakal)."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Idhafah ke Ma'rifat (Boleh tunggal mudzakkar ATAU mengikuti subjek)",
+          "example": "هِنْدٌ أَفْضَلُ الطَّالِبَاتِ / فُضْلَى الطَّالِبَاتِ.",
+          "translationId": "Hindun adalah yang paling utama di antara para mahasiswi."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "الشَّمْسُ كُبْرَى مِنَ القَمَرِ (Memakai فُعْلَى bersama مِنْ!) atau القَضِيَّةُ الأَكْبَرُ",
+        "wrongAssumption": "Mengubah أَفْعَل ke فُعْلَى hanya karena subjeknya perempuan meski ada مِنْ, atau membiarkan الأَكْبَرُ untuk kata muannats beralif-lam.",
+        "realRule": "Jika ada مِنْ → wajib أَكْبَرُ مِنْ (selalu tunggal lk)! Jika pakai ال untuk benda muannats/jamak tak berakal → wajib فُعْلَى (القَضِيَّةُ الكُبْرَى)!"
+      },
+      "examples": [
+        {
+          "sentence": "تُعَدُّ الأُمِّيَّةُ مِنَ العَقَبَاتِ الكُبْرَى أَمَامَ التَّنْمِيَةِ.",
+          "transliteration": "Tu'addul-ummiyyatu minal-'aqabātil-kubrā amāmat-tanmiyah.",
+          "translationId": "Buta huruf tergolong salah satu rintangan terbesar di hadapan pembangunan."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih bentuk Isim Tafdhil yang tepat secara Nahwu:",
+        "sentence": "الدِّرَاسَةُ المُنَظَّمَةُ (......) مِنْ السَّهَرِ المُتَقَطِّعِ قَبْلَ الِامْتِحَانِ.",
+        "choices": ["أَنْفَعُ", "نُفْعَى", "الأَنْفَعُ", "نَافِعَتَانِ"],
+        "correctIndex": 0,
+        "explanationId": "Meskipun subjeknya muannats (الدِّرَاسَةُ), karena tanpa ال dan diikuti مِنْ, Isim Tafdhil wajib berbentuk tunggal mudzakkar → أَنْفَعُ."
+      }
+    },
+    {
+      "id": "ar-g-058",
+      "lang": "ar",
+      "order": 58,
+      "title": "Al-Mabni wal-Mu’rab (الْمَبْنِيُّ وَالْمُعْرَبُ: الأسماء الموصولة، الإشارة، والاستفهام)",
+      "nativeTitle": "هَذَا · هَؤُلَاءِ · الَّذِي · الَّذِينَ · هَذَانِ / هَذَيْنِ",
+      "tracks": ["toafl"],
+      "category": "Nahwu HOTS TOAFL",
+      "formula": "Sebagian besar Isim Isyarah & Maushul harakatnya TETAP (Mabni) — KECUALI bentuk Mutsanna (2): هَذَانِ/هَذَيْنِ, اللَّذَانِ/اللَّذَيْنِ!",
+      "explanationId": "Tidak semua kata tunjuk dan kata sambung berubah harakat akhir! هَذَا, هَذِهِ, هَؤُلَاءِ, الَّذِي, الَّتِي, الَّذِينَ tetap beku (Mabni) meski di posisi Rafa', Nashab, maupun Jar. Sebaliknya, bentuk dual-nya (Mutsanna) adalah Mu'rab yang berubah Alif/Ya'!",
+      "keyTip": "Hafalkan pasangan pengecualian tunggal: هَذَيْنِ (2 lk nashab/jar), هَاتَيْنِ (2 pr nashab/jar), اللَّذَيْنِ (2 lk yg nashab/jar), اللَّتَيْنِ (2 pr yg nashab/jar).",
+      "beginnerGuideId": "Kata 'الَّذِينَ' (para... yang) tidak pernah berubah jadi 'الَّذُونَ' kapan pun! Entah dia subjek, objek, atau setelah huruf jar, tulisannya tetap 'الَّذِينَ'. Yang berubah-ubah cuma versi ANGKA DUA (Mutsanna): اللَّذَانِ ↔ اللَّذَيْنِ dan هَذَانِ ↔ هَذَيْنِ!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Menjaga bentuk tetap pada Isim Maushul & Isyarah dasar",
+          "example": "هَؤُلَاءِ الطُّلَّابُ هُمُ الَّذِينَ فَازُوا.  |  كَرَّمْنَا الَّذِينَ فَازُوا.",
+          "translationId": "Para siswa ini adalah mereka yang menang (هَؤُلَاءِ & الَّذِينَ tetap sama di kedua posisi)."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Mengubah Isim Isyarah & Maushul Mutsanna sesuai i'rab",
+          "example": "هَذَانِ البَحْثَانِ مُهِمَّانِ.  |  قَرَأْتُ هَذَيْنِ البَحْثَيْنِ اللَّذَيْنِ نُشِرَا حَدِيثًا.",
+          "translationId": "Kedua riset ini penting. | Aku membaca kedua riset ini yang baru diterbitkan."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Ketepatan Maushul Musytarak (مَنْ untuk berakal, مَا untuk non-berakal) & 'Aid Dhamir",
+          "example": "احْتَرِمْ مَنْ يُعَلِّمُكَ، وَاخْتَرْ مَا يَنْفَعُكَ مِنْ الكُتُبِ.",
+          "translationId": "Hormati siapa pun yang mengajarimu (مَنْ), dan pilihlah apa yang bermanfaat bagimu (مَا)."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "جَاءَ الطَّالِبَانِ اللَّذَيْنِ نَجَحَا / سَلَّمْتُ عَلَى الطَّالِبَيْنِ اللَّذَانِ...",
+        "wrongAssumption": "Mengira اللَّذَانِ/اللَّذَيْنِ mabni seperti الَّذِي sehingga tidak disesuaikan i'rabnya.",
+        "realRule": "Mutsanna Isim Isyarah dan Maushul ber-i'rab Mu'rab: Rafa' memakai Alif (اللَّذَانِ، هَذَانِ), Nashab/Jar memakai Ya' (اللَّذَيْنِ، هَذَيْنِ)."
+      },
+      "examples": [
+        {
+          "sentence": "التَقَيْتُ بِالصَّدِيقَيْنِ اللَّذَيْنِ عَادَا مِنَ السَّفَرِ.",
+          "transliteration": "Iltaqaitu biṣ-ṣadīqainil-ladzaini 'ādā minas-safar.",
+          "translationId": "Saya bertemu kedua teman yang baru kembali dari perjalanan."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih Isim Maushul yang benar sesuai jenis dan posisi i'rab kata sebelumnya:",
+        "sentence": "فَازَتِ الطَّالِبَتَانِ (......) قَدَّمَتَا أَفْضَلَ مَشْرُوعٍ بَحْثِيٍّ.",
+        "choices": ["اللَّتَانِ", "اللَّتَيْنِ", "اللَّذَانِ", "اللَّاتِي"],
+        "correctIndex": 0,
+        "explanationId": "الطَّالِبَتَانِ adalah mutsanna muannats dalam posisi Fa'il Rafa', sehingga membutuhkan kata sambung mutsanna muannats rafa' → اللَّتَانِ."
+      }
+    },
+    {
+      "id": "ar-g-059",
+      "lang": "ar",
+      "order": 59,
+      "title": "Al-Ma’ani al-Majaziyah lil-Huruf & Adawat ar-Rabth (أَدَوَاتُ الرَّبْطِ الأَكَادِيمِيَّةُ)",
+      "nativeTitle": "إِذْ · حَيْثُ · بَيْدَ أَنَّ · فَضْلًا عَنْ · بِالنَّظَرِ إِلَى",
+      "tracks": ["toafl"],
+      "category": "Shorof & Struktur Akademik",
+      "formula": "إِذْ (sebab/karena penjelas) | حَيْثُ (mengingat/di mana) | بَيْدَ أَنَّ (namun demikian) | رَيْثَمَا (sementara menunggu)",
+      "explanationId": "Teks akademik Fusha dan soal Qira'ah/Tarakib TOAFL dipenuhi kata penghubung logis klasik-modern (Adawat ar-Rabth). Salah memahami 1 kata hubung seperti حَيْثُ atau بَيْدَ أَنَّ bisa membalikkan makna sebab-akibat maupun pertentangan.",
+      "keyTip": "Setelah حَيْثُ dalam gaya modern hampir selalu ditaruh kalimat penuh untuk menjelaskan alasan/konteks ('mengingat bahwa...'), dan harakat akhir حَيْثُ selalu dhammah mabni!",
+      "beginnerGuideId": "Daftar jembatan baca cepat teks Arab: `إِذْ` di tengah teks = 'sebab/karena'; `بَيْدَ أَنَّ / غَيْرَ أَنَّ` = 'akan tetapi'; `فَضْلًا عَنْ` = 'di samping itu / apalagi'; `عَلَى النَّقِيضِ مِنْ` = 'berkebalikan dari'!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Penghubung alasan & tambahan baku dalam esai",
+          "example": "زَادَ الإِقْبَالُ عَلَى الدَّوْرَةِ، نَظَرًا لِأَهَمِّيَّتِهَا المِهَنِيَّةِ.",
+          "translationId": "Minat pada kursus meningkat, mengingat pentingnya secara profesional."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Menggunakan بَيْدَ أَنَّ / إِلَّا أَنَّ dan لَا سِيَّمَا (terlebih lagi)",
+          "example": "الفِكْرَةُ جَيِّدَةٌ، بَيْدَ أَنَّ تَنْفِيذَهَا يَحْتَاجُ إِلَى تَمْوِيلٍ، لَا سِيَّمَا فِي المَرْحَلَةِ الأُولَى.",
+          "translationId": "Idenya bagus, namun pelaksanaannya butuh pendanaan, terlebih lagi pada tahap pertama."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Kaidah kasrah/fathah Hamzah إِنَّ setelah حَيْثُ dan إِذْ (TOAFL HOTS)",
+          "example": "أُقَدِّرُكَ حَيْثُ إِنَّكَ مُجْتَهِدٌ (WAJIB kasrah إِنَّ setelah حَيْثُ dan إِذْ!).",
+          "translationId": "Sesudah حَيْثُ dan إِذْ, hamzah إِنَّ wajib dibaca kasrah (إِنَّ), bukan fathah (أَنَّ)!"
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "حَيْثُ أَنَّ المَوْضُوعَ مُهِمٌّ (Salah fathah hamzah أَنَّ!)",
+        "wrongAssumption": "Menganggap semua 'bahwa' di tengah kalimat dibaca أَنَّ.",
+        "realRule": "Dalam Nahwu baku setelah حَيْثُ dan إِذْ, hamzah wajib dikasrahkan menjadi حَيْثُ إِنَّ (dan sesudah kata kerja قَالَ menjadi قَالَ إِنَّ!)."
+      },
+      "examples": [
+        {
+          "sentence": "يَجِبُ الِاهْتِمَامُ بِالمَهَارَاتِ اللُّغَوِيَّةِ، لَا سِيَّمَا مَهَارَةُ الفَهْمِ وَالِاسْتِنْبَاطِ.",
+          "transliteration": "Yajibul-ihtimāmu bil-mahārātil-lughawiyyati, lā siyyamā mahāratul-fahmi wal-istinbāṭ.",
+          "translationId": "Keterampilan bahasa harus diperhatikan, terutama keterampilan memahami dan menyimpulkan."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih penghubung logis yang bermakna kontras ('akan tetapi'):",
+        "sentence": "الحَاسُوبُ يُسَرِّعُ الأَعْمَالَ الكِتَابِيَّةَ، (......) لَا يُغْنِي عَنِ التَّفْكِيرِ النَّقْدِيِّ.",
+        "choices": ["بَيْدَ أَنَّهُ", "نَظَرًا لِأَنَّهُ", "فَضْلًا عَنْ أَنَّهُ", "لِكَيْ"],
+        "correctIndex": 0,
+        "explanationId": "Kalimat menuntut pertentangan antara mempercepat kerja tulis namun tidak menggantikan berpikir kritis → بَيْدَ أَنَّهُ."
+      }
+    },
+    {
+      "id": "ar-g-060",
+      "lang": "ar",
+      "order": 60,
+      "title": "Kaidah Penulisan Hamzah Mutawassithah & Mutatharrifah (الهَمْزَةُ المُتَوَسِّطَةُ وَالمُتَطَرِّفَةُ)",
+      "nativeTitle": "مَسْأَلَة · مَسْؤُول · قَارِئ · تَكَافُؤ · سَمَاء",
+      "tracks": ["toafl"],
+      "category": "Imla & Kaidah Baku TOAFL",
+      "formula": "Tangga Kekuatan Harakat (tengah kata): 1. Kasrah (ـئـ) > 2. Dhammah (ؤ) > 3. Fathah (أ) > 4. Sukun!",
+      "explanationId": "Kesalahan penulisan kursi huruf Hamzah di tengah (مُتَوَسِّطَة) dan akhir kata (مُتَطَرِّفَة) sering diuji di Tahlil al-Khatha' dan Insya'. Penulisan Hamzah di tengah ditentukan oleh harakat yang PALING KUAT antara harakat Hamzah sendiri dan huruf tepat sebelumnya!",
+      "keyTip": "Untuk Hamzah di akhir kata (Mutatharrifah), abaikan harakat hamzahnya—LIHAT HANYA harakat huruf sebelum akhir: kasrah → ئ (شَاطِئ), dhammah → ؤ (لُؤْلُؤ / تَكَافُؤ), fathah → أ (قَرَأَ / مَبْدَأ), sukun/mad → ء di garis dasar (جُزْء / سَمَاء)!",
+      "beginnerGuideId": "Ingat ranking 'juara gulat harakat' untuk Hamzah di tengah kata: Juara 1 KASRAH (paling kuat → kursi نَبِرَة/ئـ), Juara 2 DHAMMAH (kursi ؤ), Juara 3 FATHAH (kursi أ), dan paling lemah SUKUN! Bandingkan dua harakat yang bertemu, pemenangnya menentukan bentuk kursi Hamzah!",
+      "masteryLevels": [
+        {
+          "tier": "Pemula",
+          "usage": "Hamzah di ujung kata berdasar huruf sebelumnya",
+          "example": "قَرَأَ (sebelumnya fathah → أ) | يُبْطِئُ (kasrah → ئ) | تَنَبُّؤ (dhammah → ؤ) | شَيْء / عِبْء (sukun → ء)",
+          "translationId": "Aturan 4 kursi Hamzah Mutatharrifah."
+        },
+        {
+          "tier": "Menengah",
+          "usage": "Hamzah tengah dengan tangga kekuatan (Kasrah > Dhammah > Fathah > Sukun)",
+          "example": "بِئْر (sukun + kasrah = ئـ) | سُؤَال (fathah + dhammah = ؤ) | مَسْأَلَة (fathah + sukun = أ)",
+          "translationId": "Menang kasrah jadi ئـ; menang dhammah jadi ؤ; menang fathah jadi أ."
+        },
+        {
+          "tier": "Mahir & HOTS",
+          "usage": "Pengecualian Hamzah Fathah setelah Alif/Waw sukun (قِرَاءَة، تَفَاؤُل، مَسْؤُولِيَّة / مَسْئُولِيَّة)",
+          "example": "عَبَاءَة، قِرَاءَة، مُرُوءَة (Hamzah berharakat fathah setelah huruf mad ا/و ditulis di garis dasar ء tanpa kursi!)",
+          "translationId": "Kata seperti قِرَاءَة dan عَبَاءَة meletakkan hamzah sendirian di atas garis."
+        }
+      ],
+      "hotsTrap": {
+        "trapPattern": "Menulis شَيْئًا tanpa alif atau menulis جُزْءٌ sebagai جُزْئٌ / مَسْأَلَة sebagai مَسْئَلَة",
+        "wrongAssumption": "Meletakkan kursi ي pada hamzah sukun/akhir atau menyambung hamzah tengah sembarangan.",
+        "realRule": "Pada مَسْأَلَة, س sukun + أ fathah → fathah menang sehingga kursinya Alif (مَسْأَلَة). Pada جُزْء setelah huruf ز yang tidak menyambung, tetap ء di garis saat rafa'/jar, namun saat tanwin fathah ditulis جُزْءًا (berbeda dengan شَيْئًا karena huruf ي bisa menyambung sehingga jadi شَيْئًا)!"
+      },
+      "examples": [
+        {
+          "sentence": "تُعَدُّ القِرَاءَةُ الوَاعِيَةُ رَكِيزَةً لِتَكَافُؤِ الفُرَصِ الثَّقَافِيَّةِ.",
+          "transliteration": "Tu'addul-qirā'atul-wā'iyatu rakīzatan li-takāfu'il-furaṣits-tsaqāfiyyah.",
+          "translationId": "Membaca secara sadar merupakan pilar bagi kesetaraan peluang budaya."
+        }
+      ],
+      "quiz": {
+        "questionType": "cloze",
+        "prompt": "Pilih penulisan imla Hamzah yang tepat untuk kata bermakna 'taman/lingkungan' dan 'keberanian/kehormatan':",
+        "sentence": "يَنْمُو الإِبْدَاعُ فِي (......) تَحْتَرِمُ تَنَوُّعَ الآرَاءِ وَأَصَالَةَ المَبَادِئِ.",
+        "choices": ["بِيئَةٍ", "بِيأَةٍ", "بِيؤَةٍ", "بِيءَةٍ"],
+        "correctIndex": 0,
+        "explanationId": "Pada kata بِيئَة, hamzah didahului oleh ي mad (yang setara kekuatan kasrah dalam Imla), sehingga wajib ditulis di atas nabirah/ya' → بِيئَة."
+      }
+    }
+  ]
+}

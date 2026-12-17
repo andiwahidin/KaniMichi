@@ -1,0 +1,176 @@
+{
+  "level": 3,
+  "pack": "n3-pack5",
+  "items": [
+    {
+      "id": "g-n3-hots-01",
+      "jlpt": 3,
+      "order": 53,
+      "pattern": "～わけではない (Bukan Berarti ...)",
+      "reading": "～わけではない",
+      "meaning": "it does not mean that ... (partial negation)",
+      "structure": "Plain form (な-Adj な / Noun な・の) + わけではない",
+      "explanation": "Menyangkal kesimpulan ekstrem yang mungkin ditarik pendengar dari fakta sebelumnya ('memang benar X, tetapi bukan berarti Y').",
+      "confusableWith": "Jangan tertukar dengan ～はずがない (mustahil terjadi) atau ～とは限らない (belum tentu selalu begitu secara umum).",
+      "beginnerNoteId": "Gunakan ini saat meluruskan salah paham secara halus: 'Saya jarang ikut pesta, bukan berarti saya membenci kalian lho!' (嫌いなわけではありません). Bagian depan biasanya didahului konteks penjelas seperti 別に・決して.",
+      "usageNuanceId": "Di bacaan N3/N2, ～というわけではない sering muncul di paragraf opini untuk menandai sikap penulis yang tidak setuju secara mutlak ('賛成できないわけではないが…' = bukan berarti tidak setuju, hanya saja...).",
+      "hotsTrapId": "Jebakan HOTS Bacaan & Tata Bahasa N3: Banyak peserta menafsirkan '嫌いなわけではない' sebagai 'benci sekali' karena fokus ke kata 嫌い. Padahal gabungan ganda (～ないわけではない) sering berarti 'agak / sedikit ya' ('行きたくないわけではない' = sebenarnya mau saja pergi, kok).",
+      "examples": [
+        {
+          "jp": "甘いものが嫌いなわけではありませんが、健康のために控えています。",
+          "reading": "あまいものがきらいなわけではありませんが、けんこうのためにひかえています。",
+          "en": "Bukannya saya tidak suka makanan manis, hanya saja saya menguranginya demi kesehatan."
+        },
+        {
+          "jp": "お金がたくさんあれば、必ず幸せになれるというわけではない。",
+          "reading": "おかねがたくさんあれば、かならずしあわせになれるというわけではない。",
+          "en": "Jika punya banyak uang, bukan berarti pasti bisa menjadi bahagia."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "毎日残業しているからといって、仕事が遅い",
+        "sentenceAfter": "。",
+        "en": "Hanya karena lembur setiap hari, bukan berarti kerjanya lambat.",
+        "answer": "わけではない",
+        "acceptedAnswers": ["わけではない", "わけではありません"],
+        "choices": ["わけではない", "はずがない", "に違いない", "しかない"]
+      }
+    },
+    {
+      "id": "g-n3-hots-02",
+      "jlpt": 3,
+      "order": 54,
+      "pattern": "～うちに (Selagi Masih ... / Sebelum Berubah)",
+      "reading": "～うちに",
+      "meaning": "while ... (before the condition changes)",
+      "structure": "Verb (ている/ない/Kamus) / い-Adj / な-Adj な / Noun の + うちに",
+      "explanation": "Memiliki dua fungsi penting: (A) lakukan tindakan mumpung kondisi sekarang belum hilang ('selagi masih hangat/muda'), dan (B) selama proses berlangsung terjadi perubahan tanpa disadari ('selagi mendengarkan, tertidur').",
+      "confusableWith": "Bedakan ketat dengan ～間に (pada rentang waktu tertentu yang jelas awal-akhirnya). Jika ada nuansa 'mumpung belum berubah/terlambat' atau memakai ～ない ('雨が降らないうちに'), WAJIB うちに!",
+      "beginnerNoteId": "Anggap うちに sebagai 'mumpung'. Kalimat klasik pemula: 温かいうちに食べてください (silakan makan selagi masih hangat — karena kalau ditunggu nanti dingin!) atau 忘れないうちにメモしよう (mumpung belum lupa, catat dulu!).",
+      "usageNuanceId": "Saat digunakan dengan kata kerja berdurasi tanpa kontrol di akhir seperti '話しているうちに、すっかり仲良くなった', bermakna 'selagi mengobrol, tanpa terasa jadi akrab'.",
+      "hotsTrapId": "Jebakan HOTS JLPT N3: Jika klausa depan memakai bentuk negatif ～ない (contoh: 暗くならない＿＿＿帰ろう = pulang selagi belum gelap), ～間に salah secara tata bahasa — satu-satunya jawaban benar adalah うちに!",
+      "examples": [
+        {
+          "jp": "忘れないうちに、会議の予定をカレンダーに書き込んでおこう。",
+          "reading": "わすれないうちに、かいぎのよていをかれんだーにかきこんでおこう。",
+          "en": "Mumpung belum lupa, mari kita tulis jadwal rapat ke kalender dulu."
+        },
+        {
+          "jp": "日本語の小説を何冊も読んでいるうちに、読むスピードが速くなった。",
+          "reading": "にほんごのしょうせつをなんさつもよんでいるうちに、よむすぴーどがはやくなった。",
+          "en": "Selagi terus membaca beberapa novel Jepang, tanpa terasa kecepatan baca saya meningkat."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "雨がひどくならない",
+        "sentenceAfter": "、駅まで急いで帰りましょう。",
+        "en": "Selagi hujannya belum menjadi deras, mari segera pulang ke stasiun.",
+        "answer": "うちに",
+        "acceptedAnswers": ["うちに"],
+        "choices": ["うちに", "あいだに", "あいだ", "たびに"]
+      }
+    },
+    {
+      "id": "g-n3-hots-03",
+      "jlpt": 3,
+      "order": 55,
+      "pattern": "～にしたがって / ～につれて (Seiring dengan Perubahan)",
+      "reading": "～にしたがって",
+      "meaning": "as ... changes, ... changes proportionally",
+      "structure": "Verb (Kamus) / Noun (perubahan) + にしたがって / につれて",
+      "explanation": "Menggambarkan satu perubahan progresif yang otomatis memicu perubahan lain secara bertahap (selalu satu arah dan tidak mendadak).",
+      "confusableWith": "Jangan dipakai untuk kegiatan santai dua orang atau kemauan mendadak ('電車が着くにしたがって降りましょう' salah). Predikat di belakang wajib berupa perubahan bertahap.",
+      "beginnerNoteId": "Bayangkan dua grafik yang bergerak berbarengan naik atau turun secara perlahan: 'Seiring bertambahnya usia (年を取るにつれて), ingatan melemah' atau 'Seiring naiknya ke puncak gunung (登るにしたがって), udara makin dingin'.",
+      "usageNuanceId": "～につれて lebih sering untuk perubahan alami/perasaan pribadi, sedangkan ～にしたがって lebih formal dan bisa juga bermakna 'mengikuti aturan/instruksi' apabila memakai kata benda seperti 指示にしたがって.",
+      "hotsTrapId": "Jebakan HOTS N3: Opsi pengecoh sering menyertakan ～によって (karena/tergantung/oleh) atau ～に対して (terhadap/berbanding terbalik). Cek apakah kedua klausa bergerak sejajar bertahap!",
+      "examples": [
+        {
+          "jp": "時代が進むにしたがって、私たちの働き方も大きく変わってきた。",
+          "reading": "じだいがすすむにしたがって、わたしたちのはたらきかたもおおきくかわってきた。",
+          "en": "Seiring majunya zaman, cara kerja kita pun telah berubah drastis."
+        },
+        {
+          "jp": "高度が上がるにつれて、気温が急に下がっていった。",
+          "reading": "こうどがあがるにつれて、きおんがきゅうにさがっていった。",
+          "en": "Seiring bertambahnya ketinggian, suhu udara terus turun dengan tajam."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "都市の人口が増える",
+        "sentenceAfter": "、交通渋滞が深刻になっている。",
+        "en": "Seiring bertambahnya populasi kota, kemacetan lalu lintas semakin parah.",
+        "answer": "にしたがって",
+        "acceptedAnswers": ["にしたがって", "につれて"],
+        "choices": ["にしたがって", "に対して", "にとって", "について"]
+      }
+    },
+    {
+      "id": "g-n3-hots-04",
+      "jlpt": 3,
+      "order": 56,
+      "pattern": "～ことにする vs ～ことになる (Keputusan Pribadi vs Ketetapan Luar)",
+      "reading": "～ことにする・～ことになる",
+      "meaning": "decide on one's own vs it has been decided (by company/circumstance)",
+      "structure": "Verb (Kamus / ない) + ことにする vs ことになる",
+      "explanation": "Membedakan sumber keputusan: ことにする berarti pembicara memilih/memutuskan sendiri; ことになる berarti aturan, jadwal perusahaan, atau keadaan luar yang menetapkan keputusan itu.",
+      "confusableWith": "Jika melaporkan kepindahan tugas kantor ('来月大阪へ転勤する＿＿＿'), memakai ことにした terdengar seolah-olah karyawan yang memutuskan sendiri — secara sopan & alami wajib pakai ことになった / ことになりました.",
+      "beginnerNoteId": "Ingat rumus N4→N3 ini: する = SAYA putuskan sendiri ('saya memutuskan mulai diet besok' → ダイエットすることにした); なる = KEADAAN/ORANG LAIN yang menentukan ('diputuskan rapat diundur' → 延期することになった).",
+      "usageNuanceId": "Bentuk berlanjut ～ことにしている berarti 'saya punya prinsip/kebiasaan pribadi untuk selalu...', sedangkan ～ことになっている berarti 'sudah menjadi peraturan resmi/jadwal di sini bahwa...'.",
+      "hotsTrapId": "Jebakan HOTS Percakapan Bisnis & Tata Bahasa: Di soal Keigo/Konteks Kantor JLPT N3, peserta sering memilih ことにしました karena merasa pelakunya 'saya'. Cek konteksnya: promosi, dinas luar kota, aturan sekolah, dan pengunduran jadwal selalu memakai ことになりました!",
+      "examples": [
+        {
+          "jp": "来月から東京本社で働くことになりました。",
+          "reading": "らいげつからとうきょうほんしゃではたらくことになりました。",
+          "en": "Sudah diputuskan bahwa mulai bulan depan saya akan bekerja di kantor pusat Tokyo."
+        },
+        {
+          "jp": "このマンションでは、ゴミは朝八時までに出すことになっている。",
+          "reading": "このまんしょんでは、ごみはあさはちじまでにだすことになっている。",
+          "en": "Di apartemen ini, sudah menjadi aturan bahwa sampah dibuang sebelum jam 8 pagi."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "会社の指示で、来週から新しいプロジェクトを担当する",
+        "sentenceAfter": "。",
+        "en": "Atas instruksi perusahaan, diputuskan bahwa mulai minggu depan saya menangani proyek baru.",
+        "answer": "ことになりました",
+        "acceptedAnswers": ["ことになりました", "ことになった"],
+        "choices": ["ことになりました", "ことにしました", "ようになりました", "ようにしました"]
+      }
+    },
+    {
+      "id": "g-n3-hots-05",
+      "jlpt": 3,
+      "order": 57,
+      "pattern": "～がちだ (Cenderung / Mudah Terjadi Hal Negatif)",
+      "reading": "～がちだ",
+      "meaning": "tend to; apt to (often undesirable)",
+      "structure": "Verb (ます-stem) / Noun + がちだ (がちの + Noun)",
+      "explanation": "Mengungkapkan kecenderungan yang sering berulang di luar keinginan kita, hampir selalu untuk hal negatif seperti mudah sakit, sering lupa, atau sering terlambat.",
+      "confusableWith": "Jangan dipakai untuk hal positif seperti 勝ちがち atau 合格しがち; untuk kecenderungan netral/statistik umum lebih tepat pakai ～傾向がある.",
+      "beginnerNoteId": "Bentuknya ringkas: ambil akar ます lalu tempelkan がちだ (例: 忘れ + がちだ = 忘れがちだ 'pelupa'; 休む → 休みがちだ 'sering absen'). Dengan kata benda langsung tempel: 病気がち (sakit-sakitan), 雨天がち / 曇りがち (cenderung mendung).",
+      "usageNuanceId": "Saat memodifikasi kata benda setelahnya, gunakan がちな atau がちの ('一人暮らしは栄養が偏りがちな食事になりやすい').",
+      "hotsTrapId": "Jebakan HOTS JLPT N3: Penguji menaruh akar kata kerja salah (忘れるがち vs 忘れがち) atau menyandingkannya dengan kalimat positif. Selalu pastikan kata kerjanya sudah dipotong ます-nya dan nuansanya bermasalah/rentan!",
+      "examples": [
+        {
+          "jp": "季節の変わり目は風邪をひきがちなので、気をつけてください。",
+          "reading": "きせつのかわりめはかぜをひきがちなので、きをつけてください。",
+          "en": "Pergantian musim cenderung membuat mudah masuk angin, jadi harap berhati-hati."
+        },
+        {
+          "jp": "忙しいと、つい朝ごはんを抜いてしまいがちだ。",
+          "reading": "いそがしいと、ついあさごはんをぬいてしまいがちだ。",
+          "en": "Kalau sedang sibuk, tanpa sadar saya cenderung melewatkan sarapan."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "最近、約束の時間をうっかり",
+        "sentenceAfter": "なので、スマホに通知を入れている。",
+        "en": "Akhir-akhir ini saya cenderung tidak sengaja melupakan jam janji, jadi saya memasang pengingat di ponsel.",
+        "answer": "忘れがち",
+        "acceptedAnswers": ["忘れがち", "わすれがち"],
+        "choices": ["忘れがち", "忘れるがち", "忘れたがち", "忘れてがち"]
+      }
+    }
+  ]
+}

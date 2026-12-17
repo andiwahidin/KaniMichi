@@ -108,6 +108,21 @@ export interface LangGrammarItem {
   formula: string;
   explanationId: string;
   keyTip: string;
+  /** Penjelasan dasar ramah pemula dari nol + analogi sederhana */
+  beginnerGuideId?: string;
+  /** Jenjang penerapan Pemula -> Menengah -> Mahir & HOTS */
+  masteryLevels?: {
+    tier: 'Pemula' | 'Menengah' | 'Mahir & HOTS';
+    usage: string;
+    example: string;
+    translationId: string;
+  }[];
+  /** Anatomi jebakan HOTS yang sering menipu peserta ujian */
+  hotsTrap?: {
+    trapPattern: string;
+    wrongAssumption: string;
+    realRule: string;
+  };
   examples: LangGrammarExample[];
   quiz: LangGrammarQuiz;
 }

@@ -1,0 +1,176 @@
+{
+  "level": 5,
+  "pack": "n5-pack5",
+  "items": [
+    {
+      "id": "g-n5-hots-01",
+      "jlpt": 5,
+      "order": 51,
+      "pattern": "は vs が (Topik vs Subjek Baru / Fokus)",
+      "reading": "は・が",
+      "meaning": "topic marker vs subject/focus marker",
+      "structure": "Topik + は + Keterangan / Subjek + が + Predikat",
+      "explanation": "は menandai topik yang sudah diketahui bersama dan memberi sorotan pada predikat setelahnya, sedangkan が menandai subjek baru, jawaban atas kata tanya (だれが・なにが), atau objek kata sifat/potensi (好き・上手・わかる).",
+      "confusableWith": "Pada kalimat tanya dengan だれ / なに / どれ, selalu pakai が (だれが来ましたか), bukan は.",
+      "beginnerNoteId": "Bayangkan は seperti menunjuk panggung: 'Kalau bicara soal si A, ceritanya begini...'. Sedangkan が seperti lampu sorot yang menyorot pelaku: 'Si B-lah yang melakukannya!'. Untuk pemula, ingat dua aturan emas: (1) dengan kata sifat suka/bisa (好き・わかる・できる), hampir selalu pakai が; (2) setelah kata tanya だれ/なに sebagai subjek, wajib pakai が.",
+      "usageNuanceId": "Di level menengah, は juga dipakai untuk kontras ('コーヒーは飲みますが、紅茶は飲みません'), sedangkan が dipakai dalam klausa relatif pendek ('私が昨日買った本') dan fenomena langsung yang dilihat ('あ、雨が降ってきた！').",
+      "hotsTrapId": "Jebakan JLPT N5: Soal memancing peserta memilih は hanya karena berada di awal kalimat, padahal subjeknya adalah kata tanya (だれ＿＿来ましたか) atau predikatnya kata kerja keadaan/kemampuan (日本語＿＿わかります). Cek selalu kata sebelum dan sesudah partikel!",
+      "examples": [
+        {
+          "jp": "だれが今日の一番の発表をしますか。",
+          "reading": "だれがきょうのいちばんのはっぴょうをしますか。",
+          "en": "Siapa yang akan melakukan presentasi pertama hari ini?"
+        },
+        {
+          "jp": "私は肉はあまり食べませんが、魚はよく食べます。",
+          "reading": "わたしはにくはあまりたべませんが、さかなはよくたべます。",
+          "en": "Saya tidak terlalu makan daging, tetapi ikan sering makan (は kontras)."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "すみません、この中でだれ",
+        "sentenceAfter": "日本語を話すことができますか。",
+        "en": "Permisi, di antara ini siapa yang bisa berbicara bahasa Jepang?",
+        "answer": "が",
+        "acceptedAnswers": ["が"],
+        "choices": ["が", "は", "を", "に"]
+      }
+    },
+    {
+      "id": "g-n5-hots-02",
+      "jlpt": 5,
+      "order": 52,
+      "pattern": "に vs で (Lokasi Keberadaan vs Lokasi Aksi)",
+      "reading": "に・で",
+      "meaning": "location of existence vs location of action",
+      "structure": "Tempat + に (いる/ある/住む) / Tempat + で (Aksi aktif)",
+      "explanation": "に dipakai untuk menyatakan letak keberadaan benda/orang (ある・いる) serta titik tujuan atau tempat menetap, sedangkan で menyatakan tempat berlangsungnya sebuah aktivitas dinamis.",
+      "confusableWith": "Hati-hati dengan kata kerja 働く (bekerja) atau 待つ (menunggu): walaupun terasa statis, tetap memakai で (会社で働く), kecuali menyatakan keberadaan murni (会社にいる).",
+      "beginnerNoteId": "Anggap に seperti pin lokasi di peta ('ada di mana?') untuk kata kerja diam/keberadaan (いる, ある, 住む). Anggap で seperti panggung pertunjukan ('melakukan kegiatan di mana?') untuk kata kerja aktif (食べる, 勉強する, 遊ぶ, 待つ).",
+      "usageNuanceId": "Beberapa kata kerja seperti 住む (tinggal), 勤める (bertugas), dan 座る (duduk) memilih に karena menyorot titik penempatan hasil akhir, sedangkan 開催する (diadakan) untuk acara besar memakai で ('東京でオリンピックが開かれる').",
+      "hotsTrapId": "Jebakan HOTS N5: Soal memadukan kata benda lokasi + kata kerja 待つ (menunggu) atau 会う (bertemu). Di Indonesia kita bilang 'tunggu di stasiun' atau 'ketemu di taman', yang dalam bahasa Jepang memakai で ('駅で待つ', '公園で友達に会う'), bukan に!",
+      "examples": [
+        {
+          "jp": "駅の南口で五分間待ってください。",
+          "reading": "えきのみなみぐちでごふんかんまってください。",
+          "en": "Tolong tunggu lima menit di pintu selatan stasiun."
+        },
+        {
+          "jp": "あそこのベンチに大きな白い猫がいます。",
+          "reading": "あそこのべんちにおおきなしろいねこがいます。",
+          "en": "Di bangku sebelah sana ada kucing putih besar."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "きのう図書館の前のカフェ",
+        "sentenceAfter": "三時間レポートを書きました。",
+        "en": "Kemarin saya menulis laporan selama tiga jam di kafe depan perpustakaan.",
+        "answer": "で",
+        "acceptedAnswers": ["で"],
+        "choices": ["で", "に", "へ", "を"]
+      }
+    },
+    {
+      "id": "g-n5-hots-03",
+      "jlpt": 5,
+      "order": 53,
+      "pattern": "～てみる (Mencoba Melakukan)",
+      "reading": "～てみる",
+      "meaning": "try doing something (to see how it goes)",
+      "structure": "Verb (て-form) + みる / みます / みた",
+      "explanation": "Menyatakan mencoba melakukan suatu tindakan untuk mengetahui hasil, rasa, atau pengalamannya.",
+      "confusableWith": "Jangan tertukar antara Bentuk-て + みる (mencoba melakukan) dengan Bentuk Kamus + とする (berusaha keras hampir berhasil/gagal).",
+      "beginnerNoteId": "Secara harfiah berarti 'lakukan lalu lihat hasilnya'. Kalau mau bilang 'coba makan sushi ini', ubah 食べる menjadi 食べて lalu tempelkan みる/みてください menjadi 食べてみてください.",
+      "usageNuanceId": "Saat merangkai dengan keinginan (～たい), menjadi ～てみたい ('一度日本へ行ってみたいです' = ingin mencoba pergi ke Jepang sekali). Sangat halus dipakai saat meminta orang lain memeriksa sesuatu ('聞いてみます').",
+      "hotsTrapId": "Jebakan JLPT: Penguji menyelipkan pilihan 見る memakai kanji di antara pilihan hiragana atau menyisipkan kata kerja bentuk kamus 食べるみる. Dalam tata bahasa bantu, みる wajib ditulis hiragana dan kata kerja sebelumnya wajib berbentuk て.",
+      "examples": [
+        {
+          "jp": "この新しい抹茶アイスクリームを食べてみてください。",
+          "reading": "このあたらしいまっちゃあいすくりーむをたべてみてください。",
+          "en": "Silakan coba makan es krim matcha baru ini."
+        },
+        {
+          "jp": "サイズが合うかどうか、一度着てみます。",
+          "reading": "さいずがあうかどうか、いちどきてみます。",
+          "en": "Saya akan coba pakai sekali untuk melihat apakah ukurannya pas."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "わからない漢字があったので、辞書で",
+        "sentenceAfter": "。",
+        "en": "Karena ada kanji yang tidak saya tahu, saya mencoba mencarinya di kamus.",
+        "answer": "調べてみました",
+        "acceptedAnswers": ["調べてみました", "しらべてみました"],
+        "choices": ["調べてみました", "調べるみました", "調べましたみる", "調べてありました"]
+      }
+    },
+    {
+      "id": "g-n5-hots-04",
+      "jlpt": 5,
+      "order": 54,
+      "pattern": "～たり～たりする (Melakukan A, B, dan sebagainya)",
+      "reading": "～たり～たりする",
+      "meaning": "do things like A and B (non-exhaustive list)",
+      "structure": "Verb (た-form) + り + Verb (た-form) + り + する",
+      "explanation": "Menyebutkan beberapa contoh aktivitas secara tidak berurutan (seperti 'kadang membaca, kadang menonton film, dan lain-lain'). Bentuk kala lampau atau sopan hanya diletakkan di kata する di akhir.",
+      "confusableWith": "Jangan mengubah kata kerja pertama/kedua menjadi しました; penanda waktu dan kesopanan (します/しました/したい) hanya menempel pada する terakhir.",
+      "beginnerNoteId": "Cara buatnya gampang sekali: ambil bentuk lampau kasual た/だ (misal 読んだ, 見た), tambahkan り (読んだり, 見たり), lalu tutup dengan します atau しました di ujung kalimat.",
+      "usageNuanceId": "Bisa juga digunakan untuk dua kata kerja berlawanan guna menggambarkan naik-turun/bolak-balik ('電車に乗ったり降りたりする', '泣いたり笑ったりする') serta dengan kata sifat ('暑かったり寒かったりします').",
+      "hotsTrapId": "Jebakan HOTS N5/N4: Pilihan pengecoh meletakkan bentuk lampau pada dua tempat sekaligus ('読んだり見たりしました' vs '読みたり見たりした' vs '読んだり見たりしたです'). Ingat: bentuk kamus-たり salah, dan bentuk akhir cukup する/します/しました tanpa です!",
+      "examples": [
+        {
+          "jp": "週末は部屋を掃除したり、音楽を聞いたりします。",
+          "reading": "しゅうまつはへやをそうじしたり、おんがくをきいたりします。",
+          "en": "Di akhir pekan saya melakukan hal-hal seperti membersihkan kamar dan mendengarkan musik."
+        },
+        {
+          "jp": "最近は暖かかったり寒かったりして、体調管理が大変です。",
+          "reading": "さいきんはあたたかかったりさむかったりして、たいちょうかんりがたいへんです。",
+          "en": "Akhir-akhir ini cuaca kadang hangat kadang dingin, jadi menjaga kondisi tubuh itu berat."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "きのうの休みは家で本を",
+        "sentenceAfter": "しました。",
+        "en": "Libur kemarin saya di rumah melakukan hal seperti membaca buku dan tidur.",
+        "answer": "読んだり寝たり",
+        "acceptedAnswers": ["読んだり寝たり", "よんだりねたり"],
+        "choices": ["読んだり寝たり", "読みたり寝たり", "読んで寝て", "読んだし寝たし"]
+      }
+    },
+    {
+      "id": "g-n5-hots-05",
+      "jlpt": 5,
+      "order": 55,
+      "pattern": "～すぎる (Terlalu ...)",
+      "reading": "～すぎる",
+      "meaning": "too much; excessively",
+      "structure": "Verb (ます-stem) / い-Adj (tanpa い) / な-Adj (tanpa な) + すぎる",
+      "explanation": "Menunjukkan kadar suatu sifat atau tindakan yang melampaui batas wajar (biasanya bernuansa negatif atau merepotkan).",
+      "confusableWith": "Untuk kata sifat い, huruf い harus dibuang (大きい → 大きすぎる), sedangkan untuk kata kerja diambil akar ます tanpa ます (食べる → 食べすぎる).",
+      "beginnerNoteId": "Kalau mau bilang 'terlalu mahal' atau 'terlalu banyak makan', cukup potong bagian belakang kata: 高い → 高 + すぎる = 高すぎる; 食べます → 食べ + すぎる = 食べすぎる. Satu pengecualian wajib hafal: いい (bagus) berubah menjadi よすぎる!",
+      "usageNuanceId": "Hasil gabungan すぎる berlaku sebagai kata kerja Ichidan (Golongan 2), sehingga bentuk lampaunya adalah すぎました dan bentuk alasannya adalah すぎて ('辛すぎて食べられません' = terlalu pedas sampai tidak bisa dimakan).",
+      "hotsTrapId": "Jebakan HOTS: Kata sifat berakhiran い seperti きれい (yang aslinya な-Adj!) tidak boleh dibuang い-nya, tetapi langsung きれいすぎる; sebaliknya いい harus berubah jadi よすぎる (bukan いすぎる!).",
+      "examples": [
+        {
+          "jp": "昨夜ゲームをしすぎて、今朝なかなか起きられませんでした。",
+          "reading": "さくやげーむをしすぎて、けさなかなかおきられませんでした。",
+          "en": "Semalam terlalu banyak main gim, jadi tadi pagi susah sekali bangun."
+        },
+        {
+          "jp": "この部屋は私たち二人には広すぎます。",
+          "reading": "このへやはわたしたちふたりにはひろすぎます。",
+          "en": "Kamar ini terlalu luas untuk kami berdua."
+        }
+      ],
+      "quiz": {
+        "sentenceBefore": "コーヒーに砂糖を入れ",
+        "sentenceAfter": "、甘くなりすぎました。",
+        "en": "Karena terlalu banyak memasukkan gula ke kopi, jadi terlalu manis.",
+        "answer": "すぎて",
+        "acceptedAnswers": ["すぎて"],
+        "choices": ["すぎて", "すぎるて", "すぎった", "すぎに"]
+      }
+    }
+  ]
+}
