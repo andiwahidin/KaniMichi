@@ -1,0 +1,424 @@
+{
+  "pack": "pack2",
+  "items": [
+    {
+      "id": "ko-l-007",
+      "lang": "ko",
+      "order": 7,
+      "title": "도서관 좌석 예약 (Memesan Kursi Perpustakaan)",
+      "tracks": ["topik-1"],
+      "formatLabel": "TOPIK I 듣기 · Dialog Layanan (No. 5–10)",
+      "introText": "다음을 듣고 이어질 알맞은 말을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "저기요, 열람실 자리를 예약하려고 하는데 학생증이 꼭 필요해요?",
+          "translationId": "Permisi, saya mau memesan kursi ruang baca, apakah harus memakai kartu mahasiswa?"
+        },
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "아니요, 학생증이 없으시면 도서관 모바일 앱으로 로그인해서 좌석을 선택하실 수 있습니다.",
+          "translationId": "Tidak, kalau tidak membawa kartu mahasiswa, Anda bisa masuk lewat aplikasi seluler perpustakaan untuk memilih kursi."
+        }
+      ],
+      "questionPrompt": "남자가 열람실 자리를 예약하려면 어떻게 해야 합니까?",
+      "choices": [
+        "도서관 모바일 앱으로 로그인해서 선택한다.",
+        "집에 가서 학생증을 다시 가져온다.",
+        "내일 아침까지 기다렸다가 신청한다.",
+        "안내 데스크에 보증금을 낸다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Petugas menjelaskan bahwa tanpa kartu mahasiswa pun kursi dapat dipilih melalui aplikasi seluler perpustakaan."
+    },
+    {
+      "id": "ko-l-008",
+      "lang": "ko",
+      "order": 8,
+      "title": "병원 진료 접수 (Mendaftar Periksa di Klinik)",
+      "tracks": ["topik-1"],
+      "formatLabel": "TOPIK I 듣기 · Lokasi & Konteks (No. 11–16)",
+      "introText": "여기는 어디입니까? 알맞은 것을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "어제부터 목이 너무 아프고 열도 조금 나는 것 같아요.",
+          "translationId": "Sejak kemarin tenggorokan saya sangat sakit dan sepertinya agak demam juga."
+        },
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "그럼 먼저 신분증을 주시고 이 접수표에 이름과 연락처를 써 주세요. 십 분쯤 기다리시면 의사 선생님이 부르실 겁니다.",
+          "translationId": "Kalau begitu serahkan kartu identitas dulu lalu tulis nama dan nomor kontak di formulir pendaftaran ini. Tunggu sekitar sepuluh menit, dokter akan memanggil."
+        }
+      ],
+      "questionPrompt": "여기는 어디입니까?",
+      "choices": ["병원", "약국", "서점", "은행"],
+      "correctIndex": 0,
+      "explanationId": "Kata kunci 신분증, 접수표 (formulir pendaftaran), dan 의사 선생님 (dokter) menunjukkan lokasi di klinik/rumah sakit (병원)."
+    },
+    {
+      "id": "ko-l-009",
+      "lang": "ko",
+      "order": 9,
+      "title": "지하철 갈아타기 (Transit Subway)",
+      "tracks": ["topik-1"],
+      "formatLabel": "TOPIK I 듣기 · Arah & Transportasi (No. 11–18)",
+      "introText": "다음을 듣고 두 사람이 무엇을 하고 있는지 고르십시오.",
+      "lines": [
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "민수 씨, 여기서 내리면 안 돼요. 다음 역인 시청역에서 내려서 1호선으로 갈아타야 해요.",
+          "translationId": "Minsu, jangan turun di sini. Kita harus turun di stasiun berikutnya, Stasiun Balai Kota, lalu transit ke jalur 1."
+        },
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "아, 그렇군요! 노선도를 잘못 봤네요. 고마워요.",
+          "translationId": "Oh, begitu! Saya salah melihat peta jalur. Terima kasih."
+        }
+      ],
+      "questionPrompt": "두 사람은 지금 무엇을 하고 있습니까?",
+      "choices": [
+        "지하철을 타고 이동하고 있다.",
+        "버스 정류장에서 버스를 기다리고 있다.",
+        "기차역에서 표를 예매하고 있다.",
+        "택시를 타고 집으로 돌아가고 있다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Penyebutan 시청역 (stasiun), 1호선 (jalur 1), 갈아타다 (transit), dan 노선도 (peta jalur) menandakan mereka sedang naik subway."
+    },
+    {
+      "id": "ko-l-010",
+      "lang": "ko",
+      "order": 10,
+      "title": "주말 등산 계획 변경 (Perubahan Rencana Naik Gunung)",
+      "tracks": ["topik-1"],
+      "formatLabel": "TOPIK I 듣기 · Tindakan Lanjutan (No. 17–24)",
+      "introText": "대화를 듣고 여자가 주말에 무엇을 할지 고르십시오.",
+      "lines": [
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "지연 씨, 이번 토요일에 같이 산에 가기로 했잖아요. 그런데 일기 예보에서 주말 내내 비가 온대요.",
+          "translationId": "Jiyeon, kita janji naik gunung Sabtu ini kan. Tapi prakiraan cuaca bilang akan hujan sepanjang akhir pekan."
+        },
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "비 오는 날 산에 가면 위험하니까 다음 주로 미루고, 이번 주말에는 실내 미술관에 가는 게 어때요?",
+          "translationId": "Kalau hujan naik gunung berbahaya, jadi bagaimana kalau kita tunda minggu depan dan akhir pekan ini pergi ke museum seni dalam ruangan?"
+        },
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "좋은 생각이에요. 그럼 토요일 오후에 미술관 앞에서 만나요.",
+          "translationId": "Ide bagus. Kalau begitu kita bertemu di depan museum seni Sabtu sore."
+        }
+      ],
+      "questionPrompt": "두 사람은 이번 토요일에 무엇을 하겠습니까?",
+      "choices": [
+        "미술관에 갈 것이다.",
+        "비가 와도 산에 오를 것이다.",
+        "집에서 일기 예보를 볼 것이다.",
+        "다음 주까지 연락하지 않을 것이다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Naik gunung ditunda minggu depan karena hujan, lalu keduanya sepakat bertemu di depan museum seni (미술관) Sabtu sore."
+    },
+    {
+      "id": "ko-l-011",
+      "lang": "ko",
+      "order": 11,
+      "title": "백화점 상품 교환 (Menukar Barang di Department Store)",
+      "tracks": ["topik-1"],
+      "formatLabel": "TOPIK I 듣기 · Percakapan Belanja (No. 18–25)",
+      "introText": "대화를 듣고 내용과 같은 것을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "어제 여기서 산 셔츠가 생각보다 좀 작아서 한 치수 큰 것으로 바꾸고 싶은데요.",
+          "translationId": "Kemeja yang saya beli di sini kemarin agak lebih kecil dari dugaan, saya ingin menukarnya dengan satu ukuran lebih besar."
+        },
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "네, 손님. 영수증을 가지고 오셨나요? 상표가 그대로 붙어 있으면 바로 교환해 드립니다.",
+          "translationId": "Baik, Pak. Apakah Bapak membawa struknya? Jika label harga masih terpasang, langsung kami tukarkan."
+        },
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "여기 영수증 있고, 입어 보지도 않아서 상표도 그대로 있어요.",
+          "translationId": "Ini struknya ada, dan belum dicoba pakai jadi labelnya juga masih utuh."
+        }
+      ],
+      "questionPrompt": "들은 내용과 같은 것은 무엇입니까?",
+      "choices": [
+        "남자는 셔츠를 더 큰 치수로 교환할 수 있다.",
+        "남자는 영수증을 집에 두고 왔다.",
+        "남자는 어제 산 바지를 환불하려고 한다.",
+        "셔츠의 상표가 이미 떨어져서 교환이 어렵다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Pria membawa struk (영수증) dan label masih utuh sehingga kemeja dapat langsung ditukar ke ukuran lebih besar."
+    },
+    {
+      "id": "ko-l-012",
+      "lang": "ko",
+      "order": 12,
+      "title": "기차역 방송 안내 (Pengumuman Stasiun Kereta)",
+      "tracks": ["topik-1"],
+      "formatLabel": "TOPIK I 듣기 · Pengumuman Publik (No. 26–30)",
+      "introText": "안내 방송을 잘 듣고 물음에 답하십시오.",
+      "lines": [
+        {
+          "speaker": "안내원",
+          "role": "female",
+          "text": "승객 여러분께 안내 말씀 드립니다. 오전 10시 20분에 대전으로 출발할 예정이었던 무궁화호 열차가 선로 점검으로 인해 15분 지연되어 10시 35분에 출발하겠습니다. 이용에 불편을 드려 죄송합니다.",
+          "translationId": "Pengumuman bagi para penumpang. Kereta Mugunghwa tujuan Daejeon yang dijadwalkan berangkat pukul 10.20 pagi tertunda 15 menit karena pemeriksaan rel dan akan berangkat pukul 10.35."
+        }
+      ],
+      "questionPrompt": "이 열차는 왜 늦게 출발합니까?",
+      "choices": [
+        "선로를 점검하고 있기 때문에",
+        "승객이 아직 다 타지 않아서",
+        "눈이 많이 내려서",
+        "목적지가 대전에서 부산으로 바뀌어서"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Pengumuman menyebutkan '선로 점검으로 인해' (akibat pemeriksaan rel kereta)."
+    },
+    {
+      "id": "ko-l-013",
+      "lang": "ko",
+      "order": 13,
+      "title": "환경 캠페인 안내 (Pengumuman Kampanye Lingkungan)",
+      "tracks": ["topik-2"],
+      "formatLabel": "TOPIK II 듣기 · Monolog Pengumuman (No. 9–16)",
+      "introText": "다음을 듣고 남자의 중심 생각을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "카페에서 일회용 컵 대신 개인 텀블러를 사용하면 환경 보호에 도움이 된다는 건 누구나 압니다. 하지만 막상 출근길에 텀블러를 챙겨 나오는 게 번거로워서 포기하는 분이 많지요. 그래서 저희 구청에서는 관내 카페들과 협력해 매장에 비치된 다회용 컵을 빌려 쓰고 반납할 수 있는 제도를 도입했습니다.",
+          "translationId": "Semua orang tahu memakai tumbler pribadi di kafe membantu menjaga lingkungan. Namun banyak yang menyerah karena repot membawanya saat berangkat kerja. Karena itu kantor distrik kami bekerja sama dengan kafe sekitar untuk menghadirkan sistem pinjam-kembali gelas pakai ulang yang disediakan langsung di kedai."
+        }
+      ],
+      "questionPrompt": "구청이 다회용 컵 대여 제도를 도입한 목적은 무엇입니까?",
+      "choices": [
+        "개인이 텀블러를 휴대하는 번거로움을 줄여 일회용품 사용을 감소시키기 위해",
+        "카페의 커피 가격을 전국적으로 인상하기 위해",
+        "개인 텀블러의 판매량을 크게 늘리기 위해",
+        "출근 시간 카페 영업을 제한하기 위해"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Kebijakan ini dibuat karena banyak warga merasa repot membawa tumbler sendiri, sehingga disediakan gelas pakai ulang yang bisa dipinjam dan dikembalikan."
+    },
+    {
+      "id": "ko-l-014",
+      "lang": "ko",
+      "order": 14,
+      "title": "직장 내 비대면 회의 (Rapat Daring di Kantor)",
+      "tracks": ["topik-2"],
+      "formatLabel": "TOPIK II 듣기 · Diskusi Bisnis (No. 17–24)",
+      "introText": "대화를 듣고 여자의 태도로 가장 알맞은 것을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "팀장님, 다음 달 지사 회의를 전부 화상 회의로 진행하면 출장비도 아끼고 효율적이지 않을까요?",
+          "translationId": "Ketua tim, kalau rapat cabang bulan depan seluruhnya dilakukan lewat video call, bukankah hemat biaya perjalanan dinas dan efisien?"
+        },
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "단순 정보 공유나 보고는 화상 회의가 훨씬 효율적이지요. 다만 이해관계가 복잡한 예산 협상까지 화면으로만 진행하면 미묘한 의사를 놓치기 쉬우니 대면과 병행하는 게 좋겠습니다.",
+          "translationId": "Untuk berbagi informasi sederhana rapat video memang jauh lebih efisien. Namun jika negosiasi anggaran yang kompleks pun hanya lewat layar, nuansa halus mudah terlewat, jadi sebaiknya dipadukan dengan tatap muka."
+        }
+      ],
+      "questionPrompt": "여자의 의견으로 가장 알맞은 것은 무엇입니까?",
+      "choices": [
+        "회의의 성격에 따라 대면 회의와 화상 회의를 적절히 병행해야 한다.",
+        "모든 사내 회의는 무조건 대면으로만 진행해야 한다.",
+        "출장비를 줄이기 위해 지사 회의를 아예 폐지해야 한다.",
+        "예산 협상은 화상 회의로 할 때 가장 정확하다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Ketua tim menyetujui rapat video untuk laporan rutin, namun menyarankan kombinasi tatap muka (병행) untuk negosiasi anggaran yang rumit."
+    },
+    {
+      "id": "ko-l-015",
+      "lang": "ko",
+      "order": 15,
+      "title": "대중교통 무인 안내기 (Kios Informasi Transportasi Publik)",
+      "tracks": ["topik-2"],
+      "formatLabel": "TOPIK II 듣기 · Masalah Sosial (No. 21–28)",
+      "introText": "대화를 듣고 두 사람이 공통으로 지적하는 문제점을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "여자",
+          "role": "female",
+          "text": "요즘 식당이나 터미널마다 무인 주문기가 늘어서 줄이 짧아진 건 편한데, 고령층 어르신들이 화면 조작을 어려워하시는 모습을 자주 봐요.",
+          "translationId": "Akhir-akhir ini kios pemesanan mandiri bertambah di restoran dan terminal sehingga antrean pendek itu praktis, tapi saya sering melihat lansia kesulitan mengoperasikan layarnya."
+        },
+        {
+          "speaker": "남자",
+          "role": "male",
+          "text": "맞아요. 글씨 크기도 작고 영어가 섞여 있어서 처음 쓰는 사람은 당황하기 쉽죠. 큰 글씨 모드나 음성 안내 기능을 기본으로 넣어야 합니다.",
+          "translationId": "Benar sekali. Ukuran hurufnya kecil dan bercampur bahasa Inggris sehingga pemula mudah panik. Seharusnya mode huruf besar atau panduan suara dijadikan fitur standar."
+        }
+      ],
+      "questionPrompt": "두 사람이 무인 주문기와 관련해 개선이 필요하다고 보는 점은 무엇입니까?",
+      "choices": [
+        "고령층도 쉽게 이용할 수 있도록 화면과 안내 방식을 배려하는 것",
+        "식당에서 무인 주문기를 전면 철수하는 것",
+        "이용 요금을 현금으로만 결제하도록 바꾸는 것",
+        "줄이 길어지지 않도록 주문 시간을 1분으로 제한하는 것"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Kedua pembicara menyoroti kesulitan lansia dan mengusulkan mode huruf besar serta panduan suara agar ramah semua kalangan."
+    },
+    {
+      "id": "ko-l-016",
+      "lang": "ko",
+      "order": 16,
+      "title": "도시 열섬 현상 완화 (Mengurangi Urban Heat Island)",
+      "tracks": ["topik-2"],
+      "formatLabel": "TOPIK II 듣기 · Kuliah Sains/Lingkungan (No. 29–36)",
+      "introText": "강연을 듣고 질문에 답하십시오.",
+      "lines": [
+        {
+          "speaker": "강연자",
+          "role": "narrator",
+          "text": "여름철 대도시의 기온이 주변 농촌보다 유독 높게 나타나는 이유 중 하나는 아스팔트 도로와 콘크리트 건물이 낮 동안 열을 흡수했다가 밤에도 식지 않고 방출하기 때문입니다. 최근에는 건물 옥상에 흙과 식물을 덮는 옥상 녹화나 햇빛을 반사하는 차열 도료를 도로에 칠하는 방식이 주목받고 있습니다. 실제로 이러한 조치를 적용한 구역에서는 한낮 노면 온도가 최대 10도 가까이 낮아지는 효과가 확인되었습니다.",
+          "translationId": "Salah satu alasan suhu kota besar lebih tinggi daripada pedesaan di musim panas adalah aspal dan beton menyerap panas siang hari lalu melepaskannya di malam hari. Belakangan metode penghijauan atap (옥상 녹화) dan cat pemantul panas di jalan mulai diminati, terbukti menurunkan suhu permukaan jalan hingga hampir 10 derajat."
+        }
+      ],
+      "questionPrompt": "강연의 내용과 일치하는 것은 무엇입니까?",
+      "choices": [
+        "옥상 녹화와 차열 도료는 도시 표면 온도를 낮추는 데 실질적인 효과가 있다.",
+        "아스팔트 도로는 낮에 흡수한 열을 즉시 사라지게 만든다.",
+        "농촌 지역은 콘크리트 건물이 많아 도시보다 밤에 더 덥다.",
+        "차열 도료를 칠하면 겨울철 난방비가 크게 증가한다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Pembicara menyebut penelitian membuktikan penghijauan atap dan cat reflektif menurunkan suhu permukaan jalan hingga hampir 10 derajat."
+    },
+    {
+      "id": "ko-l-017",
+      "lang": "ko",
+      "order": 17,
+      "title": "독서 습관과 뇌 과학 (Kebiasaan Membaca & Ilmu Saraf)",
+      "tracks": ["topik-2"],
+      "formatLabel": "TOPIK II 듣기 · Wawancara Peneliti (No. 33–40)",
+      "introText": "대담을 듣고 질문에 답하십시오.",
+      "lines": [
+        {
+          "speaker": "진행자",
+          "role": "female",
+          "text": "박사님, 짧은 영상 콘텐츠에 익숙해진 요즘 세대에게 종이책 읽기가 여전히 중요한 이유가 있을까요?",
+          "translationId": "Doktor, apakah membaca buku cetak masih penting bagi generasi masa kini yang terbiasa dengan konten video pendek?"
+        },
+        {
+          "speaker": "박사",
+          "role": "male",
+          "text": "물론입니다. 영상은 자극이 빠르고 수동적으로 받아들이기 쉽지만, 긴 글은 독자가 스스로 문맥을 연결하고 앞뒤 논리를 추론해야 합니다. 이 과정에서 전두엽의 집중력과 비판적 사고 회로가 깊게 활성화되기 때문에 하루 20분이라도 긴 호흡의 독서를 유지하는 것이 좋습니다.",
+          "translationId": "Tentu saja. Video memberi rangsangan cepat yang mudah diterima secara pasif, sedangkan teks panjang menuntut pembaca menghubungkan konteks dan menalar logika secara aktif. Proses ini mengaktifkan konsentrasi dan sirkuit berpikir kritis di lobus frontal."
+        }
+      ],
+      "questionPrompt": "박사가 긴 글 읽기를 권장하는 핵심 근거는 무엇입니까?",
+      "choices": [
+        "맥락을 스스로 추론하는 과정에서 집중력과 비판적 사고력이 강화되기 때문에",
+        "종이책이 영상 콘텐츠보다 제작 비용이 훨씬 저렴하기 때문에",
+        "짧은 영상을 보면 시력이 즉시 저하되기 때문에",
+        "하루 20분 이상 읽지 않으면 정보를 기억할 수 없기 때문에"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Peneliti menekankan bahwa teks panjang melatih penarikan kesimpulan konteks secara aktif, yang memperkuat fokus dan berpikir kritis."
+    },
+    {
+      "id": "ko-l-018",
+      "lang": "ko",
+      "order": 18,
+      "title": "전통 시장의 디지털 전환 (Transformasi Digital Pasar Tradisional)",
+      "tracks": ["topik-2"],
+      "formatLabel": "TOPIK II 듣기 · Laporan Ekonomi (No. 37–44)",
+      "introText": "다음을 듣고 질문에 답하십시오.",
+      "lines": [
+        {
+          "speaker": "기자",
+          "role": "female",
+          "text": "대형 마트와 온라인 쇼핑에 밀려 침체되었던 한 전통 시장이 최근 젊은 고객들로 북적이고 있습니다. 상인들이 공동으로 모바일 배송 앱에 입점해 두 시간 내 근거리 배달을 시작하고, 시장 고유의 수제 반찬과 신선 식재료를 소량 포장해 1인 가구의 수요를 정확히 겨냥했기 때문입니다.",
+          "translationId": "Sebuah pasar tradisional yang sempat lesu akibat supermarket besar dan belanja daring kini ramai pengunjung muda. Para pedagang bergabung bersama di aplikasi pengiriman untuk pengantaran jarak dekat dua jam, serta mengemas lauk buatan tangan dan bahan segar dalam porsi kecil khusus menyasar rumah tangga satu orang."
+        }
+      ],
+      "questionPrompt": "이 전통 시장이 다시 활기를 되찾은 요인으로 알맞은 것은 무엇입니까?",
+      "choices": [
+        "온라인 근거리 배송과 1인 가구 맞춤형 소포장을 도입한 점",
+        "모든 상점이 대형 마트 건물 안으로 이전한 점",
+        "젊은 고객에게 모든 식재료를 무료로 배포한 점",
+        "오프라인 매장을 닫고 전화 주문만 받은 점"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Kebangkitan pasar didorong pengiriman jarak dekat lewat aplikasi (근거리 배달) dan kemasan kecil untuk rumah tangga tunggal (소량 포장)."
+    },
+    {
+      "id": "ko-l-019",
+      "lang": "ko",
+      "order": 19,
+      "title": "박물관 관람 예절 안내 (Pengumuman Museum)",
+      "tracks": ["topik-1"],
+      "formatLabel": "TOPIK I 듣기 · Aturan & Larangan (No. 25–30)",
+      "introText": "안내 말씀을 듣고 지켜야 할 규칙을 고르십시오.",
+      "lines": [
+        {
+          "speaker": "안내원",
+          "role": "male",
+          "text": "관람객 여러분, 지금 보시는 조선 시대 도자기는 매우 오래되고 귀중한 유물입니다. 사진 촬영은 가능하지만 유물 보호를 위해 카메라의 플래시는 반드시 꺼 주시고, 전시 유리창을 손으로 만지지 말아 주시기 바랍니다.",
+          "translationId": "Para pengunjung, keramik era Joseon yang sedang Anda lihat ini adalah peninggalan sangat tua dan berharga. Mengambil foto diperbolehkan, tetapi demi melindungi artefak harap matikan lampu kilat kamera dan jangan menyentuh kaca etalase dengan tangan."
+        }
+      ],
+      "questionPrompt": "관람객이 이 전시실에서 할 수 있는 행동은 무엇입니까?",
+      "choices": [
+        "플래시를 끄고 사진을 찍는다.",
+        "유물 옆 유리창을 만지며 감상한다.",
+        "플래시를 켜서 도자기를 밝게 찍는다.",
+        "도자기를 꺼내어 무게를 들어 본다."
+      ],
+      "correctIndex": 0,
+      "explanationId": "Pengumuman mengatakan foto boleh diambil asalkan lampu kilat dimatikan (플래시는 반드시 꺼 주시고)."
+    },
+    {
+      "id": "ko-l-020",
+      "lang": "ko",
+      "order": 20,
+      "title": "수면의 질과 빛 공해 (Kualitas Tidur & Polusi Cahaya)",
+      "tracks": ["topik-2"],
+      "formatLabel": "TOPIK II 듣기 · Kuliah Kesehatan (No. 41–50)",
+      "introText": "강연을 듣고 강연자의 견해를 고르십시오.",
+      "lines": [
+        {
+          "speaker": "교수",
+          "role": "male",
+          "text": "수면 부족을 겪는 현대인 중에는 잠자는 시간의 총량만 늘리면 피로가 풀릴 거라고 생각하는 분이 많습니다. 그러나 수면의 질을 결정짓는 핵심 호르몬인 멜라토닌은 잠들기 직전 노출되는 스마트폰의 푸른 빛에 극도로 민감합니다. 아무리 일찍 자리에 누워도 침대 위에서 화면을 오래 본다면 깊은 수면 단계에 진입하기 어렵다는 점을 잊지 말아야 합니다.",
+          "translationId": "Banyak orang modern yang kurang tidur mengira menambah total jam tidur saja akan menghilangkan lelah. Namun melatonin, hormon penentu kualitas tidur, sangat sensitif terhadap cahaya biru ponsel tepat sebelum tidur. Seawal apa pun berbaring, bila lama menatap layar di tempat tidur, sulit masuk ke fase tidur lelap."
+        }
+      ],
+      "questionPrompt": "교수가 강조하는 깊은 수면을 위한 핵심 조건은 무엇입니까?",
+      "choices": [
+        "잠들기 직전 스마트폰 화면의 푸른 빛 노출을 줄이는 것",
+        "잠자는 시간의 길이만 무조건 10시간 이상으로 늘리는 것",
+        "침대 위에서 밝은 조명을 켜 두고 독서하는 것",
+        "아침보다 밤늦게 격렬한 운동을 하는 것"
+      ],
+      "correctIndex": 0,
+      "explanationId": "Profesor menegaskan cahaya biru ponsel tepat sebelum tidur mengganggu hormon melatonin dan menghalangi tidur dalam."
+    }
+  ]
+}

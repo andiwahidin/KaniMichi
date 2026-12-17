@@ -1,0 +1,650 @@
+{
+  "pack": "pack2",
+  "items": [
+    {
+      "id": "ko-v-031",
+      "lang": "ko",
+      "order": 31,
+      "term": "경험",
+      "phonetic": "gyeong-heom",
+      "partOfSpeech": "kata benda (명사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Aktivitas & Kehidupan",
+      "meaningId": "pengalaman",
+      "definition": "Hal yang pernah dialami atau dijalani langsung (Hanja: 經驗).",
+      "collocations": ["경험이 많다 (banyak pengalaman)", "경험을 쌓다 (mengumpulkan pengalaman)"],
+      "exampleSentence": "한국에서 자원봉사를 한 경험이 취업에 큰 도움이 되었습니다.",
+      "exampleTranslationId": "Pengalaman menjadi sukarelawan di Korea sangat membantu saat mencari kerja.",
+      "quiz": {
+        "prompt": "Kata yang tepat untuk melengkapi «새로운 ______을/를 쌓다» (menambah pengalaman baru) adalah:",
+        "choices": ["경험", "가격", "날짜", "계절"],
+        "correctIndex": 0,
+        "explanationId": "Kolokasi baku TOPIK: 경험을 쌓다 (menimba/mengumpulkan pengalaman)."
+      }
+    },
+    {
+      "id": "ko-v-032",
+      "lang": "ko",
+      "order": 32,
+      "term": "비교하다",
+      "phonetic": "bi-gyo-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Akademik & Analisis",
+      "meaningId": "membandingkan",
+      "definition": "Memeriksa persamaan atau perbedaan antara dua hal atau lebih (Hanja: 比較).",
+      "collocations": ["가격을 비교하다", "서로 비교하다"],
+      "exampleSentence": "물건을 사기 전에 여러 가게의 가격을 비교해 보는 것이 좋습니다.",
+      "exampleTranslationId": "Sebelum membeli barang, sebaiknya membandingkan harga di beberapa toko.",
+      "quiz": {
+        "prompt": "Arti kata «비교하다» dalam kalimat «두 제품의 성능을 비교하다» adalah:",
+        "choices": ["membandingkan performa dua produk", "memperbaiki performa dua produk", "menjual dua produk", "menyembunyikan dua produk"],
+        "correctIndex": 0,
+        "explanationId": "비교하다 berarti membandingkan."
+      }
+    },
+    {
+      "id": "ko-v-033",
+      "lang": "ko",
+      "order": 33,
+      "term": "선택하다",
+      "phonetic": "seon-taek-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Keputusan & Rencana",
+      "meaningId": "memilih",
+      "definition": "Menentukan satu pilihan dari beberapa opsi yang tersedia (Hanja: 選擇).",
+      "collocations": ["직업을 선택하다", "선택의 폭이 넓다"],
+      "exampleSentence": "적성에 맞는 전공을 신중하게 선택해야 합니다.",
+      "exampleTranslationId": "Kita harus memilih jurusan yang sesuai bakat dengan hati-hati.",
+      "quiz": {
+        "prompt": "Sinonim yang paling dekat maknanya dengan «고르다» (memilih) dalam gaya formal adalah:",
+        "choices": ["선택하다", "포기하다", "대답하다", "기다리다"],
+        "correctIndex": 0,
+        "explanationId": "선택하다 adalah padanan Sino-Korea resmi dari 고르다 (memilih)."
+      }
+    },
+    {
+      "id": "ko-v-034",
+      "lang": "ko",
+      "order": 34,
+      "term": "예매하다",
+      "phonetic": "ye-mae-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-1"],
+      "category": "Transportasi & Layanan",
+      "meaningId": "memesan tiket di muka",
+      "definition": "Membeli tiket konser, film, atau kereta lebih awal sebelum hari H (Hanja: 豫買).",
+      "collocations": ["표를 예매하다", "인터넷으로 예매하다"],
+      "exampleSentence": "연휴 기간에는 기차표가 빨리 매진되니 미리 예매하세요.",
+      "exampleTranslationId": "Selama masa libur panjang tiket kereta cepat habis terjual, jadi pesanlah lebih awal.",
+      "quiz": {
+        "prompt": "Pasangan kata yang tepat untuk membeli tiket lebih awal di internet adalah:",
+        "choices": ["표를 예매하다", "표를 반납하다", "표를 잃어버리다", "표를 복사하다"],
+        "correctIndex": 0,
+        "explanationId": "표를 예매하다 berarti memesan/membeli tiket di muka."
+      }
+    },
+    {
+      "id": "ko-v-035",
+      "lang": "ko",
+      "order": 35,
+      "term": "참석하다",
+      "phonetic": "cham-seok-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Pendidikan & Pekerjaan",
+      "meaningId": "menghadiri",
+      "definition": "Hadir secara langsung pada rapat, acara, atau upacara (Hanja: 參席).",
+      "collocations": ["회의에 참석하다", "결혼식에 참석하다"],
+      "exampleSentence": "내일 열리는 신제품 발표회에 모든 팀원이 참석해야 합니다.",
+      "exampleTranslationId": "Semua anggota tim wajib menghadiri acara peluncuran produk baru besok.",
+      "quiz": {
+        "prompt": "Partikel yang biasa menyertai tempat acara pada «회의___ 참석하다» adalah:",
+        "choices": ["에", "을", "에서", "부터"],
+        "correctIndex": 0,
+        "explanationId": "Kata kerja 참석하다 (hadir di acara) selalu berpasangan dengan partikel 에 (회의에 참석하다)."
+      }
+    },
+    {
+      "id": "ko-v-036",
+      "lang": "ko",
+      "order": 36,
+      "term": "유지하다",
+      "phonetic": "yu-ji-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-2"],
+      "category": "Akademik & Sosial",
+      "meaningId": "mempertahankan, menjaga kestabilan",
+      "definition": "Menjaga kondisi atau keadaan agar tetap berlangsung tanpa menurun (Hanja: 維持).",
+      "collocations": ["건강을 유지하다", "질서를 유지하다", "관계를 유지하다"],
+      "exampleSentence": "규칙적인 운동과 균형 잡힌 식사는 건강을 유지하는 비결입니다.",
+      "exampleTranslationId": "Olahraga teratur dan pola makan seimbang adalah rahasia mempertahankan kesehatan.",
+      "quiz": {
+        "prompt": "Kata yang tepat untuk «건강을 ______(mempertahankan kesehatan)» adalah:",
+        "choices": ["유지하다", "포기하다", "오해하다", "방해하다"],
+        "correctIndex": 0,
+        "explanationId": "건강을 유지하다 berarti menjaga/mempertahankan kesehatan."
+      }
+    },
+    {
+      "id": "ko-v-037",
+      "lang": "ko",
+      "order": 37,
+      "term": "개선하다",
+      "phonetic": "gae-seon-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-2"],
+      "category": "Kebijakan & Solusi",
+      "meaningId": "memperbaiki, meningkatkan mutu",
+      "definition": "Mengubah kondisi atau sistem yang kurang baik menjadi lebih baik (Hanja: 改善).",
+      "collocations": ["문제를 개선하다", "근무 환경을 개선하다"],
+      "exampleSentence": "회사는 직원들의 복지와 근무 환경을 대폭 개선하기로 결정했습니다.",
+      "exampleTranslationId": "Perusahaan memutuskan untuk memperbaiki kesejahteraan dan lingkungan kerja karyawan secara besar-besaran.",
+      "quiz": {
+        "prompt": "Dalam esai TOPIK II, frasa «문제점을 ______» untuk 'memperbaiki kekurangan' memakai kata:",
+        "choices": ["개선하다", "악화하다", "거절하다", "생략하다"],
+        "correctIndex": 0,
+        "explanationId": "개선하다 berarti memperbaiki mutu sistem/masalah agar lebih baik (lawan dari 악화하다)."
+      }
+    },
+    {
+      "id": "ko-v-038",
+      "lang": "ko",
+      "order": 38,
+      "term": "증가하다",
+      "phonetic": "jeung-ga-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-2"],
+      "category": "Grafik & Statistik (쓰기 53)",
+      "meaningId": "meningkat, bertambah",
+      "definition": "Jumlah atau angka mengalami kenaikan (Hanja: 增加). Antonim: 감소하다.",
+      "collocations": ["인구가 증가하다", "꾸준히 증가하다", "급격히 증가하다"],
+      "exampleSentence": "최근 5년간 1인 가구의 비율이 꾸준히 증가하고 있습니다.",
+      "exampleTranslationId": "Selama 5 tahun terakhir proporsi rumah tangga satu orang terus meningkat secara konsisten.",
+      "quiz": {
+        "prompt": "Lawan kata (antonim) dari «증가하다» pada soal grafik TOPIK II No. 53 adalah:",
+        "choices": ["감소하다", "유지되다", "발생하다", "참여하다"],
+        "correctIndex": 0,
+        "explanationId": "증가하다 (meningkat) berlawanan arti dengan 감소하다 (menurun)."
+      }
+    },
+    {
+      "id": "ko-v-039",
+      "lang": "ko",
+      "order": 39,
+      "term": "감소하다",
+      "phonetic": "gam-so-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-2"],
+      "category": "Grafik & Statistik (쓰기 53)",
+      "meaningId": "menurun, berkurang",
+      "definition": "Jumlah atau proporsi angka menyusut atau turun (Hanja: 減少).",
+      "collocations": ["매출이 감소하다", "점차 감소하다", "출생률이 감소하다"],
+      "exampleSentence": "저출산 현상으로 인해 학령 인구가 해마다 감소하는 추세입니다.",
+      "exampleTranslationId": "Akibat fenomena angka kelahiran rendah, jumlah penduduk usia sekolah cenderung menurun setiap tahun.",
+      "quiz": {
+        "prompt": "Arti kalimat «종이 신문 구독자 수가 감소했다» adalah:",
+        "choices": [
+          "Jumlah pelanggan koran cetak menurun.",
+          "Jumlah pelanggan koran cetak berlipat ganda.",
+          "Harga koran cetak menjadi sangat mahal.",
+          "Pelanggan koran cetak tetap tidak berubah."
+        ],
+        "correctIndex": 0,
+        "explanationId": "구독자 수 (jumlah pelanggan) + 감소했다 (telah menurun)."
+      }
+    },
+    {
+      "id": "ko-v-040",
+      "lang": "ko",
+      "order": 40,
+      "term": "효과적",
+      "phonetic": "hyo-gwa-jeok",
+      "partOfSpeech": "kata benda/sifat (명사·관형사)",
+      "tracks": ["topik-2"],
+      "category": "Akademik & Esai",
+      "meaningId": "efektif",
+      "definition": "Menghasilkan dampak atau tujuan yang diharapkan dengan baik (Hanja: 效果的).",
+      "collocations": ["효과적인 방법", "효과적으로 해결하다"],
+      "exampleSentence": "단어를 외울 때는 문맥 속에서 반복해 읽는 것이 가장 효과적입니다.",
+      "exampleTranslationId": "Saat menghafal kosakata, membaca berulang dalam konteks kalimat adalah yang paling efektif.",
+      "quiz": {
+        "prompt": "Kata yang tepat untuk «시간을 가장 ______(secara paling efektif) 활용하다» adalah:",
+        "choices": ["효과적으로", "무조건적으로", "우연히", "억지로"],
+        "correctIndex": 0,
+        "explanationId": "효과적으로 berarti 'secara efektif'."
+      }
+    },
+    {
+      "id": "ko-v-041",
+      "lang": "ko",
+      "order": 41,
+      "term": "부작용",
+      "phonetic": "bu-ja-gyong",
+      "partOfSpeech": "kata benda (명사)",
+      "tracks": ["topik-2"],
+      "category": "Kesehatan & Sosial",
+      "meaningId": "efek samping / dampak negatif tak diinginkan",
+      "definition": "Akibat buruk tambahan dari obat atau suatu kebijakan (Hanja: 副作用).",
+      "collocations": ["부작용이 생기다", "부작용을 최소화하다"],
+      "exampleSentence": "새로운 정책을 시행하기 전에 예상되는 부작용을 꼼꼼히 검토해야 합니다.",
+      "exampleTranslationId": "Sebelum menerapkan kebijakan baru, efek samping yang diperkirakan harus ditinjau dengan cermat.",
+      "quiz": {
+        "prompt": "Arti kata «부작용» adalah:",
+        "choices": ["efek samping / dampak negatif", "keuntungan utama", "peraturan resmi", "biaya tambahan"],
+        "correctIndex": 0,
+        "explanationId": "부작용 (副作用) berarti efek samping atau dampak negatif tidak diinginkan."
+      }
+    },
+    {
+      "id": "ko-v-042",
+      "lang": "ko",
+      "order": 42,
+      "term": "해결하다",
+      "phonetic": "hae-gyeol-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Kebijakan & Solusi",
+      "meaningId": "menyelesaikan (masalah), memecahkan",
+      "definition": "Menemukan jalan keluar dan menuntaskan persoalan atau konflik (Hanja: 解決).",
+      "collocations": ["문제를 해결하다", "갈등을 해결하다", "원만히 해결하다"],
+      "exampleSentence": "대화만이 두 세대 간의 오해를 원만하게 해결할 수 있는 방법입니다.",
+      "exampleTranslationId": "Hanya dialog yang menjadi cara untuk menyelesaikan kesalahpahaman antargenerasi secara damai.",
+      "quiz": {
+        "prompt": "Kata kerja baku untuk menuntaskan konflik dalam «갈등을 ______» adalah:",
+        "choices": ["해결하다", "발생하다", "유발하다", "악화시키다"],
+        "correctIndex": 0,
+        "explanationId": "갈등을 해결하다 = menyelesaikan konflik."
+      }
+    },
+    {
+      "id": "ko-v-043",
+      "lang": "ko",
+      "order": 43,
+      "term": "원인",
+      "phonetic": "won-in",
+      "partOfSpeech": "kata benda (명사)",
+      "tracks": ["topik-2"],
+      "category": "Akademik & Analisis",
+      "meaningId": "penyebab, akar masalah",
+      "definition": "Faktor utama yang memicu timbulnya suatu kejadian atau masalah (Hanja: 原因). Antonim: 결과.",
+      "collocations": ["원인을 분석하다", "원인을 밝히다", "주요 원인"],
+      "exampleSentence": "전문가들은 이번 사고의 정확한 원인을 조사하고 있습니다.",
+      "exampleTranslationId": "Para ahli sedang menyelidiki penyebab pasti kecelakaan kali ini.",
+      "quiz": {
+        "prompt": "Lawan kata dari «원인» (penyebab) adalah:",
+        "choices": ["결과", "과정", "목적", "수단"],
+        "correctIndex": 0,
+        "explanationId": "원인 (penyebab) berpasangan kontras dengan 결과 (akibat/hasil)."
+      }
+    },
+    {
+      "id": "ko-v-044",
+      "lang": "ko",
+      "order": 44,
+      "term": "비판적",
+      "phonetic": "bi-pan-jeok",
+      "partOfSpeech": "kata sifat/keterangan (명사·관형사)",
+      "tracks": ["topik-2"],
+      "category": "Akademik & Media",
+      "meaningId": "kritis (evaluatif, tidak langsung percaya)",
+      "definition": "Menilai kebenaran dan nilai suatu informasi secara objektif sebelum menerima (Hanja: 批判的).",
+      "collocations": ["비판적 사고", "비판적으로 바라보다"],
+      "exampleSentence": "인터넷 기사를 읽을 때는 사실과 의견을 구분하며 비판적으로 읽어야 합니다.",
+      "exampleTranslationId": "Saat membaca berita internet, kita harus membacanya secara kritis dengan membedakan fakta dan opini.",
+      "quiz": {
+        "prompt": "Makna «비판적 사고» dalam teks TOPIK II adalah:",
+        "choices": ["berpikir kritis dan evaluatif", "berpikir lambat", "setuju tanpa membaca", "berpikir emosional"],
+        "correctIndex": 0,
+        "explanationId": "비판적 사고 = critical thinking (berpikir kritis)."
+      }
+    },
+    {
+      "id": "ko-v-045",
+      "lang": "ko",
+      "order": 45,
+      "term": "절약하다",
+      "phonetic": "jeol-yak-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Ekonomi & Lingkungan",
+      "meaningId": "menghemat",
+      "definition": "Menggunakan uang, waktu, atau energi secukupnya tanpa pemborosan (Hanja: 節約). Antonim: 낭비하다.",
+      "collocations": ["에너지를 절약하다", "비용을 절약하다", "시간을 절약하다"],
+      "exampleSentence": "사용하지 않는 전자 제품의 전원을 끄면 전기를 많이 절약할 수 있습니다.",
+      "exampleTranslationId": "Mematikan daya alat elektronik yang tidak digunakan dapat menghemat banyak listrik.",
+      "quiz": {
+        "prompt": "Antonim dari «낭비하다» (memboroskan) adalah:",
+        "choices": ["절약하다", "소비하다", "구입하다", "지출하다"],
+        "correctIndex": 0,
+        "explanationId": "절약하다 (menghemat) adalah lawan kata langsung dari 낭비하다 (memboroskan)."
+      }
+    },
+    {
+      "id": "ko-v-046",
+      "lang": "ko",
+      "order": 46,
+      "term": "장점",
+      "phonetic": "jang-jeom",
+      "partOfSpeech": "kata benda (명사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Evaluasi & Esai",
+      "meaningId": "kelebihan, poin positif",
+      "definition": "Sisi unggul atau hal baik yang dimiliki seseorang atau sesuatu (Hanja: 長點). Antonim: 단점.",
+      "collocations": ["장점을 살리다", "장단점을 비교하다"],
+      "exampleSentence": "이 프로그램의 가장 큰 장점은 누구나 무료로 이용할 수 있다는 것입니다.",
+      "exampleTranslationId": "Kelebihan terbesar program ini adalah siapa pun dapat menggunakannya secara gratis.",
+      "quiz": {
+        "prompt": "Pasangan lawan kata yang tepat untuk «장점» adalah:",
+        "choices": ["단점", "특징", "목표", "조건"],
+        "correctIndex": 0,
+        "explanationId": "장점 (kelebihan) ↔ 단점 (kekurangan); digabung menjadi 장단점."
+      }
+    },
+    {
+      "id": "ko-v-047",
+      "lang": "ko",
+      "order": 47,
+      "term": "표현하다",
+      "phonetic": "pyo-hyeon-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Komunikasi & Budaya",
+      "meaningId": "mengungkapkan, mengekspresikan",
+      "definition": "Menyampaikan perasaan atau gagasan lewat kata, tulisan, atau tindakan (Hanja: 表現).",
+      "collocations": ["감정을 표현하다", "의견을 표현하다"],
+      "exampleSentence": "고마운 마음을 말로 표현하기 어려울 때는 짧은 손편지를 써 보세요.",
+      "exampleTranslationId": "Saat sulit mengungkapkan rasa terima kasih lewat ucapan, cobalah menulis surat tangan singkat.",
+      "quiz": {
+        "prompt": "Arti kata «감정을 표현하다» adalah:",
+        "choices": ["mengekspresikan perasaan", "menyembunyikan kesalahan", "mengukur jarak", "menghitung biaya"],
+        "correctIndex": 0,
+        "explanationId": "감정 (perasaan) + 표현하다 (mengungkapkan)."
+      }
+    },
+    {
+      "id": "ko-v-048",
+      "lang": "ko",
+      "order": 48,
+      "term": "전통",
+      "phonetic": "jeon-tong",
+      "partOfSpeech": "kata benda (명사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Budaya & Sejarah",
+      "meaningId": "tradisi, warisan turun-temurun",
+      "definition": "Budaya atau adat yang diwariskan dari generasi terdahulu hingga kini (Hanja: 傳統).",
+      "collocations": ["전통을 계승하다", "전통 문화", "전통 음식"],
+      "exampleSentence": "현대의 기술과 전통 문화를 조화롭게 결합하려는 시도가 늘고 있습니다.",
+      "exampleTranslationId": "Upaya memadukan teknologi modern dan budaya tradisional secara harmonis kian meningkat.",
+      "quiz": {
+        "prompt": "Kolokasi «전통을 ______(melestarikan/mewarisi tradisi)» memakai kata kerja:",
+        "choices": ["계승하다", "포기하다", "중단하다", "거부하다"],
+        "correctIndex": 0,
+        "explanationId": "전통을 계승하다 adalah kolokasi baku TOPIK II untuk mewarisi/melestarikan tradisi."
+      }
+    },
+    {
+      "id": "ko-v-049",
+      "lang": "ko",
+      "order": 49,
+      "term": "기여하다",
+      "phonetic": "gi-yeo-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-2"],
+      "category": "Akademik & Sosial",
+      "meaningId": "berkontribusi, berperan membangun",
+      "definition": "Memberikan sumbangsih nyata terhadap perkembangan atau kemajuan suatu hal (Hanja: 寄與).",
+      "collocations": ["사회에 기여하다", "발전에 기여하다"],
+      "exampleSentence": "지역 도서관은 주민들의 평생 교육 확대에 크게 기여하고 있습니다.",
+      "exampleTranslationId": "Perpustakaan daerah berkontribusi besar terhadap perluasan pendidikan sepanjang hayat bagi warga.",
+      "quiz": {
+        "prompt": "Sinonim yang paling dekat dengan «이바지하다» atau 'berkontribusi pada kemajuan' adalah:",
+        "choices": ["기여하다", "반대하다", "지연시키다", "제외하다"],
+        "correctIndex": 0,
+        "explanationId": "기여하다 bersinonim langsung dengan 이바지하다 dan selalu memakai partikel 에/하는 데."
+      }
+    },
+    {
+      "id": "ko-v-050",
+      "lang": "ko",
+      "order": 50,
+      "term": "초래하다",
+      "phonetic": "cho-rae-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-2"],
+      "category": "Akademik & Analisis",
+      "meaningId": "menimbulkan akibat (biasanya negatif), berujung pada",
+      "definition": "Mengakibatkan munculnya suatu konsekuensi serius atau masalah (Hanja: 招來).",
+      "collocations": ["혼란을 초래하다", "심각한 결과를 초래하다"],
+      "exampleSentence": "검증되지 않은 정보의 확산은 사회적 혼란을 초래할 수 있습니다.",
+      "exampleTranslationId": "Penyebaran informasi yang tidak terverifikasi dapat menimbulkan kekacauan sosial.",
+      "quiz": {
+        "prompt": "Dalam kalimat «이 정책은 예상치 못한 부작용을 ______», kata yang paling tepat adalah:",
+        "choices": ["초래했다", "예방했다", "해소했다", "축소했다"],
+        "correctIndex": 0,
+        "explanationId": "부작용을 초래하다 = mengakibatkan timbulnya efek samping."
+      }
+    },
+    {
+      "id": "ko-v-051",
+      "lang": "ko",
+      "order": 51,
+      "term": "우선",
+      "phonetic": "u-seon",
+      "partOfSpeech": "kata keterangan (부사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Penghubung Wacana",
+      "meaningId": "pertama-tama, terlebih dahulu",
+      "definition": "Mengawali urutan langkah atau hal paling mendesak yang perlu didahulukan (Hanja: 優先).",
+      "collocations": ["우선적으로", "무엇보다 우선"],
+      "exampleSentence": "장거리 여행을 떠나기 전에 우선 차량의 안전 점검부터 해야 합니다.",
+      "exampleTranslationId": "Sebelum berangkat perjalanan jauh, pertama-tama harus melakukan pemeriksaan keamanan kendaraan dulu.",
+      "quiz": {
+        "prompt": "Kata keterangan untuk mengawali langkah pertama yang setara dengan «먼저» adalah:",
+        "choices": ["우선", "결국", "마침내", "반면"],
+        "correctIndex": 0,
+        "explanationId": "우선 (terlebih dahulu / pertama-tama) bersinonim erat dengan 먼저."
+      }
+    },
+    {
+      "id": "ko-v-052",
+      "lang": "ko",
+      "order": 52,
+      "term": "불과하다",
+      "phonetic": "bul-gwa-ha-da",
+      "partOfSpeech": "kata sifat (형용사)",
+      "tracks": ["topik-2"],
+      "category": "Grafik & Statistik (쓰기 53)",
+      "meaningId": "hanya sekadar, tidak lebih dari",
+      "definition": "Menekankan bahwa suatu jumlah atau tingkat tergolong kecil/sedikit (Hanja: 不過).",
+      "collocations": ["10%에 불과하다", "일시적 현상에 불과하다"],
+      "exampleSentence": "조사 결과, 응답자 중 정기적으로 운동하는 사람은 18%에 불과했다.",
+      "exampleTranslationId": "Hasil survei menunjukkan bahwa di antara responden, orang yang berolahraga secara teratur hanya 18% saja.",
+      "quiz": {
+        "prompt": "Pada kalimat «성인 독서율이 20%___ 불과했다», partikel wajib sebelum 불과하다 adalah:",
+        "choices": ["에", "로", "를", "와"],
+        "correctIndex": 0,
+        "explanationId": "Ekspresi wajib TOPIK II: [Angka/Kata Benda] + 에 불과하다 (hanya sekadar ...)."
+      }
+    },
+    {
+      "id": "ko-v-053",
+      "lang": "ko",
+      "order": 53,
+      "term": "극복하다",
+      "phonetic": "geuk-bok-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-2"],
+      "category": "Motivasi & Sosial",
+      "meaningId": "mengatasi, menaklukkan kesulitan",
+      "definition": "Berhasil melewati rintangan berat, krisis, atau ketakutan (Hanja: 克服).",
+      "collocations": ["어려움을 극복하다", "위기를 극복하다", "한계를 극복하다"],
+      "exampleSentence": "우리 팀은 여러 차례의 실패를 극복하고 마침내 신기술 개발에 성공했습니다.",
+      "exampleTranslationId": "Tim kami berhasil mengatasi beberapa kali kegagalan dan akhirnya sukses mengembangkan teknologi baru.",
+      "quiz": {
+        "prompt": "Kata kerja yang paling cocok untuk «경제 위기를 ______(mengatasi krisis ekonomi)» adalah:",
+        "choices": ["극복하다", "포기하다", "외면하다", "확대하다"],
+        "correctIndex": 0,
+        "explanationId": "위기를 극복하다 = mengatasi krisis."
+      }
+    },
+    {
+      "id": "ko-v-054",
+      "lang": "ko",
+      "order": 54,
+      "term": "소통하다",
+      "phonetic": "so-tong-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Komunikasi & Budaya",
+      "meaningId": "berkomunikasi dengan lancar, saling memahami",
+      "definition": "Bertukar pikiran secara terbuka tanpa hambatan antara dua pihak (Hanja: 疏通).",
+      "collocations": ["원활하게 소통하다", "세대 간 소통"],
+      "exampleSentence": "서로의 다름을 인정할 때 비로소 진정한 소통이 시작됩니다.",
+      "exampleTranslationId": "Saat saling mengakui perbedaan, barulah komunikasi sejati dimulai.",
+      "quiz": {
+        "prompt": "Arti kata «소통이 부족하다» adalah:",
+        "choices": ["kurangnya komunikasi", "kelebihan waktu", "kekurangan dana", "kurangnya pengalaman"],
+        "correctIndex": 0,
+        "explanationId": "소통 (komunikasi/saling paham) + 부족하다 (kurang)."
+      }
+    },
+    {
+      "id": "ko-v-055",
+      "lang": "ko",
+      "order": 55,
+      "term": "대책",
+      "phonetic": "dae-chaek",
+      "partOfSpeech": "kata benda (명사)",
+      "tracks": ["topik-2"],
+      "category": "Kebijakan & Solusi",
+      "meaningId": "langkah penanggulangan, solusi kebijakan",
+      "definition": "Rencana atau tindakan konkret untuk menghadapi suatu masalah atau bencana (Hanja: 對策).",
+      "collocations": ["대책을 마련하다", "근본적인 대책", "대책을 세우다"],
+      "exampleSentence": "정부는 심각해지는 미세먼지 문제를 해결하기 위한 종합 대책을 발표했습니다.",
+      "exampleTranslationId": "Pemerintah mengumumkan langkah penanggulangan komprehensif untuk mengatasi masalah debu halus yang memburuk.",
+      "quiz": {
+        "prompt": "Kata kerja yang paling alami berpasangan dengan «대책을 ______(menyiapkan langkah solusi)» adalah:",
+        "choices": ["마련하다", "비판하다", "방치하다", "거절하다"],
+        "correctIndex": 0,
+        "explanationId": "Kolokasi sangat sering di TOPIK II: 대책을 마련하다 / 대책을 세우다."
+      }
+    },
+    {
+      "id": "ko-v-056",
+      "lang": "ko",
+      "order": 56,
+      "term": "존중하다",
+      "phonetic": "jon-jung-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-2"],
+      "category": "Komunikasi & Budaya",
+      "meaningId": "menghormati, menghargai",
+      "definition": "Menghargai hak, pendapat, atau martabat orang lain (Hanja: 尊重).",
+      "collocations": ["의견을 존중하다", "다양성을 존중하다", "인권을 존중하다"],
+      "exampleSentence": "다문화 사회에서는 서로의 문화적 배경을 존중하는 태도가 필요합니다.",
+      "exampleTranslationId": "Dalam masyarakat multikultural diperlukan sikap saling menghargai latar belakang budaya masing-masing.",
+      "quiz": {
+        "prompt": "Dalam kalimat «상대방의 의견을 ______», kata yang berarti 'menghargai pendapat lawan bicara' adalah:",
+        "choices": ["존중하다", "무시하다", "강요하다", "통제하다"],
+        "correctIndex": 0,
+        "explanationId": "존중하다 = menghormati/menghargai (lawan kata 무시하다 = mengabaikan)."
+      }
+    },
+    {
+      "id": "ko-v-057",
+      "lang": "ko",
+      "order": 57,
+      "term": "미루다",
+      "phonetic": "mi-ru-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-1", "topik-2"],
+      "category": "Keputusan & Rencana",
+      "meaningId": "menunda",
+      "definition": "Menggeser waktu pelaksanaan rencana atau pekerjaan ke nanti.",
+      "collocations": ["일정을 미루다", "약속을 미루다", "결정을 미루다"],
+      "exampleSentence": "오늘 해야 할 일을 내일로 자꾸 미루면 나중에 더 힘들어집니다.",
+      "exampleTranslationId": "Jika terus menunda pekerjaan hari ini ke besok, nanti akan makin berat.",
+      "quiz": {
+        "prompt": "Sinonim formal dari «미루다» (menunda) adalah:",
+        "choices": ["연기하다", "앞당기다", "완료하다", "시작하다"],
+        "correctIndex": 0,
+        "explanationId": "미루다 = 연기하다 (menunda jadwal/tenggat); lawannya 앞당기다 (memajukan jadwal)."
+      }
+    },
+    {
+      "id": "ko-v-058",
+      "lang": "ko",
+      "order": 58,
+      "term": "대체로",
+      "phonetic": "dae-che-ro",
+      "partOfSpeech": "kata keterangan (부사)",
+      "tracks": ["topik-2"],
+      "category": "Penghubung Wacana",
+      "meaningId": "pada umumnya, secara garis besar",
+      "definition": "Menunjukkan kecenderungan umum meski ada sedikit pengecualian (Hanja: 大體).",
+      "collocations": ["대체로 맑다", "대체로 만족하다"],
+      "exampleSentence": "이번 학기 강의에 대해 학생들은 대체로 만족한다는 반응을 보였습니다.",
+      "exampleTranslationId": "Terhadap perkuliahan semester ini, para mahasiswa menunjukkan respons puas secara umum.",
+      "quiz": {
+        "prompt": "Kata keterangan yang tepat untuk «이번 주말 날씨는 ______(pada umumnya) 따뜻할 전망입니다» adalah:",
+        "choices": ["대체로", "전혀", "절대로", "차마"],
+        "correctIndex": 0,
+        "explanationId": "대체로 berarti 'pada umumnya / secara keseluruhan'."
+      }
+    },
+    {
+      "id": "ko-v-059",
+      "lang": "ko",
+      "order": 59,
+      "term": "의존하다",
+      "phonetic": "ui-jon-ha-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-2"],
+      "category": "Akademik & Sosial",
+      "meaningId": "bergantung pada",
+      "definition": "Mengandalkan pihak atau benda lain untuk bertahan atau bekerja (Hanja: 依存).",
+      "collocations": ["스마트폰에 의존하다", "수입에 의존하다"],
+      "exampleSentence": "기억력 대신 검색 엔진에만 지나치게 의존하는 습관은 바람직하지 않습니다.",
+      "exampleTranslationId": "Kebiasaan bergantung berlebihan hanya pada mesin pencari alih-alih daya ingat tidaklah ideal.",
+      "quiz": {
+        "prompt": "Arti frasa «화석 연료에 과도하게 의존하다» adalah:",
+        "choices": [
+          "bergantung secara berlebihan pada bahan bakar fosil",
+          "melarang total penggunaan bahan bakar fosil",
+          "menghasilkan bahan bakar fosil secara mandiri",
+          "mengurangi ekspor bahan bakar fosil"
+        ],
+        "correctIndex": 0,
+        "explanationId": "과도하게 (secara berlebihan) + 의존하다 (bergantung pada)."
+      }
+    },
+    {
+      "id": "ko-v-060",
+      "lang": "ko",
+      "order": 60,
+      "term": "확산되다",
+      "phonetic": "hwak-san-doe-da",
+      "partOfSpeech": "kata kerja (동사)",
+      "tracks": ["topik-2"],
+      "category": "Akademik & Media",
+      "meaningId": "menyebar luas, meluas",
+      "definition": "Suatu tren, informasi, atau fenomena menjangkau area atau masyarakat yang lebih luas (Hanja: 擴散).",
+      "collocations": ["문화가 확산되다", "급속히 확산되다", "인식이 확산되다"],
+      "exampleSentence": "친환경 소비에 대한 긍정적인 인식이 사회 전반으로 빠르게 확산되고 있습니다.",
+      "exampleTranslationId": "Kesadaran positif tentang konsumsi ramah lingkungan menyebar dengan cepat ke seluruh masyarakat.",
+      "quiz": {
+        "prompt": "Makna «소셜 미디어를 통해 새로운 문화가 확산되다» adalah:",
+        "choices": [
+          "Budaya baru menyebar luas melalui media sosial.",
+          "Budaya baru dilarang di media sosial.",
+          "Budaya baru menghilang dari media sosial.",
+          "Budaya baru hanya dinikmati di pedesaan."
+        ],
+        "correctIndex": 0,
+        "explanationId": "확산되다 berarti menyebar atau meluas ke khalayak ramai."
+      }
+    }
+  ]
+}

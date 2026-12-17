@@ -1,0 +1,717 @@
+{
+  "id": "jlpt-n1-05",
+  "variantId": "jlpt-n1",
+  "language": "ja",
+  "packageNumber": 5,
+  "title": "JLPT N1 — Paket 5 (Bank Ekspansi)",
+  "subtitle": "Bank Soal Tambahan Resmi N1 (Moji・Goi · Bunpō · ★ · Dokkai · Chōkai · Set E)",
+  "difficultyLabel": "JLPT N1 (Mahir · Lulus ≥ 100/180)",
+  "totalQuestions": 40,
+  "totalDurationSec": 5400,
+  "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
+  "passingBenchmarkLabel": "Lulus ≥ 100/180 (Cutoff 19/60 tiap seksi)",
+  "sections": [
+    {
+      "id": "moji-goi",
+      "order": 1,
+      "title": "Pengetahuan Bahasa (Moji・Goi)",
+      "nativeTitle": "言語知識（文字・語彙）",
+      "timeLimitSec": 1200,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Pilih bacaan kanji, kosakata tingkat N1, sinonim, dan pemakaian tepat dalam kalimat.",
+      "subTypes": [
+        { "id": "moji-kanji-read", "label": "Cara Baca Kanji (漢字読み)", "count": 6 },
+        { "id": "moji-kanji-write", "label": "Penulisan Kanji (表記)", "count": 4 },
+        { "id": "moji-context", "label": "Kosakata Kontekstual (文脈規定)", "count": 4 },
+        { "id": "moji-synonym", "label": "Sinonim & Makna (言い換え類義)", "count": 2 }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "id": "jlpt-n1-05-q1",
+          "number": 1,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この問題は社会全体の根幹を<u>揺るがす</u>深刻な課題だ。",
+          "choices": ["ゆるがす", "ゆらがす", "さわがす", "おびやかす"],
+          "answerIndex": 0,
+          "explanationId": "「揺るがす」 (mengguncang fondasi) dibaca 「ゆるがす」."
+        },
+        {
+          "id": "jlpt-n1-05-q2",
+          "number": 2,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "新薬の有効性を示す決定的な証拠は<u>乏しい</u>。",
+          "choices": ["とぼしい", "おしい", "まずしい", "けわしい"],
+          "answerIndex": 0,
+          "explanationId": "「乏しい」 (kurang/minim bukti atau sumber daya) dibaca 「とぼしい」."
+        },
+        {
+          "id": "jlpt-n1-05-q3",
+          "number": 3,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "両国の首脳は経済連携の強化で<u>合意</u>した。",
+          "choices": ["ごうい", "がいち", "こうい", "あいぎ"],
+          "answerIndex": 0,
+          "explanationId": "「合意」 (kesepakatan bersama) dibaca 「ごうい」."
+        },
+        {
+          "id": "jlpt-n1-05-q4",
+          "number": 4,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "委員会は不正の再発を防ぐための<u>措置</u>を講じた。",
+          "choices": ["そち", "しょち", "さくち", "こうち"],
+          "answerIndex": 0,
+          "explanationId": "「措置」 (langkah tindakan resmi) dibaca 「そち」 (jangan tertukar dengan 「処置」 = しょち)."
+        },
+        {
+          "id": "jlpt-n1-05-q5",
+          "number": 5,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼は周囲の批判にも動じない<u>頑強</u>な意志の持ち主だ。",
+          "choices": ["がんきょう", "げんきょう", "がんごう", "けんごう"],
+          "answerIndex": 0,
+          "explanationId": "「頑強」 (kokoh/teguh) dibaca 「がんきょう」."
+        },
+        {
+          "id": "jlpt-n1-05-q6",
+          "number": 6,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "長時間の議論を経て、ようやく妥協点を見出す<u>兆し</u>が見えた。",
+          "choices": ["きざし", "あかし", "ながし", "めざし"],
+          "answerIndex": 0,
+          "explanationId": "「兆し」 (pertanda/gejala awal) dibaca 「きざし」."
+        },
+        {
+          "id": "jlpt-n1-05-q7",
+          "number": 7,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "歴史的な史料に基づいて当時の生活実態を<u>かいめい</u>する。",
+          "choices": ["解明", "開明", "改名", "会盟"],
+          "answerIndex": 0,
+          "explanationId": "「かいめい」 (mengungkap/menjelaskan misteri atau fakta) ditulis 「解明」."
+        },
+        {
+          "id": "jlpt-n1-05-q8",
+          "number": 8,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "情報の正確さを確認しないまま<u>あんいに</u>拡散すべきではない。",
+          "choices": ["安易に", "簡易に", "容易に", "平易に"],
+          "answerIndex": 0,
+          "explanationId": "「あんいに」 (secara gegabah / terlalu menggampangkan) ditulis 「安易に」."
+        },
+        {
+          "id": "jlpt-n1-05-q9",
+          "number": 9,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "急速な少子化に歯止めをかける<u>きって</u>となる政策が待たれる。",
+          "choices": ["切り札", "切手", "切符", "切羽"],
+          "answerIndex": 0,
+          "explanationId": "「きりふだ」 (kartu truf/jurus andalan) ditulis 「切り札」."
+        },
+        {
+          "id": "jlpt-n1-05-q10",
+          "number": 10,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "promptSub": "災害時には正確な情報を<u>じんそくに</u>伝える体制が不可欠だ。",
+          "choices": ["迅速に", "尋速に", "尽速に", "神速に"],
+          "answerIndex": 0,
+          "explanationId": "「じんそくに」 (secara cepat dan tanggap) ditulis 「迅速に」."
+        },
+        {
+          "id": "jlpt-n1-05-q11",
+          "number": 11,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "新社長は従来の慣習にとらわれず、大胆な改革を（　　　）した。",
+          "choices": ["断行", "委縮", "黙認", "敬遠"],
+          "answerIndex": 0,
+          "explanationId": "「改革を断行する」 berarti mengeksekusi reformasi secara tegas tanpa ragu."
+        },
+        {
+          "id": "jlpt-n1-05-q12",
+          "number": 12,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "目先の利益にとらわれて本質を（　　　）ようでは、長期的な発展は望めない。",
+          "choices": ["見失う", "見抜く", "見据える", "見計らう"],
+          "answerIndex": 0,
+          "explanationId": "「本質を見失う」 berarti kehilangan pandangan terhadap esensi utama."
+        },
+        {
+          "id": "jlpt-n1-05-q13",
+          "number": 13,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "緻密な調査を（　　　）して発表された報告書は、専門家からも高く評価された。",
+          "choices": ["網羅", "淘汰", "誇張", "放棄"],
+          "answerIndex": 0,
+          "explanationId": "「網羅する」 (もうらする) berarti mencakup secara menyeluruh tanpa ada yang tertinggal."
+        },
+        {
+          "id": "jlpt-n1-05-q14",
+          "number": 14,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この問題は賛否両論があり、一朝一夕に結論を出せるほど（　　　）ではない。",
+          "choices": ["単純", "綿密", "潔白", "頑固"],
+          "answerIndex": 0,
+          "explanationId": "「一朝一夕に結論を出せるほど単純ではない」 berarti tidak sesederhana itu untuk diputuskan dalam semalam."
+        },
+        {
+          "id": "jlpt-n1-05-q15",
+          "number": 15,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "その小説の結末は読者の予想を完全に<u>裏切る</u>ものだった。",
+          "choices": ["覆す", "補う", "踏まえる", "引き継ぐ"],
+          "answerIndex": 0,
+          "explanationId": "「予想を裏切る」 dalam konteks alur cerita bersinonim dengan 「予想を覆す」 (membalikkan dugaan)."
+        },
+        {
+          "id": "jlpt-n1-05-q16",
+          "number": 16,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼はどんな批判を受けても自説を<u>曲げる</u>ことはなかった。",
+          "choices": ["撤回する", "普及させる", "確立する", "支持する"],
+          "answerIndex": 0,
+          "explanationId": "「自説を曲げる」 (membelokkan/mengubah pendirian sendiri) paling dekat dengan 「撤回する」 (menarik kembali)."
+        }
+      ]
+    },
+    {
+      "id": "bunpou-dokkai",
+      "order": 2,
+      "title": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
+      "nativeTitle": "言語知識（文法）・読解",
+      "timeLimitSec": 3000,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Selesaikan soal tata bahasa N1, susun kalimat ★, dan analisis wacana esai akademik.",
+      "subTypes": [
+        { "id": "bunpou-sentence", "label": "Tata Bahasa Kalimat (文の文法)", "count": 9 },
+        { "id": "bunpou-star", "label": "Susun Kalimat ★ (文の組み立て)", "count": 5 },
+        { "id": "dokkai-short", "label": "Membaca Pendek (短文読解)", "count": 6 }
+      ],
+      "stimuli": [
+        {
+          "id": "jlpt-n1-05-read-1",
+          "kind": "passage",
+          "title": "専門知の細分化と「翻訳者」の必要性",
+          "paragraphs": [
+            "現代の学術研究は高度に細分化され、同じ分野であっても専門領域がわずかに異なれば論文の前提すら共有しがたい状況にある。研究の深化という点では必然的な流れだが、その一方で社会全体の課題に対して分野横断的な知見を統合する力は弱まりつつある。",
+            "いま求められているのは、各専門領域の成果を平易かつ正確な言葉へと編み直し、異なる分野や一般市民との対話を媒介する「知の翻訳者」の存在にほかならない。"
+          ]
+        },
+        {
+          "id": "jlpt-n1-05-read-2",
+          "kind": "passage",
+          "title": "「わかる」ことと「割り切る」ことの違い",
+          "paragraphs": [
+            "物事を論理的に理解するとは、複雑な事象に一定の秩序を見出し、腑に落ちる形へと整理することである。しかし、世の中にはどれほど理屈を尽くしても完全には割り切れない曖昧さや矛盾が残る領域がある。",
+            "その曖昧さを性急に切り捨てて白黒をつけようとするとき、思考はかえって硬直化する。理解の網からこぼれ落ちるものを「未解明の余地」として抱え続ける柔軟さこそ、成熟した知性の証左と言えよう。"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jlpt-n1-05-q17",
+          "number": 17,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "長年培ってきた伝統工芸の技が後継者不足で絶えようとしているのは、惜しんで（　　　）ある。",
+          "choices": ["余り", "ばかり", "どころ", "きり"],
+          "answerIndex": 0,
+          "explanationId": "Ekspresi N1: 「Vて + 余りある」 berarti 'sangat disayangkan hingga berlebih/tak terkira'."
+        },
+        {
+          "id": "jlpt-n1-05-q18",
+          "number": 18,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼は経験が浅い（　　　）、大舞台でも堂々とした発表を披露した。",
+          "choices": ["わりには", "ものなら", "こととて", "ともあろうものが"],
+          "answerIndex": 0,
+          "explanationId": "「〜わりには」 berarti 'dibanding pengalamannya yang masih dangkal, presentasinya tetap gagah'."
+        },
+        {
+          "id": "jlpt-n1-05-q19",
+          "number": 19,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "どれほど誠実に謝罪した（　　　）、一度失われた信頼がすぐには戻らない。",
+          "choices": ["ところで", "からには", "ものの", "だけに"],
+          "answerIndex": 0,
+          "explanationId": "「たとえ/どれほど〜たところで」 menyatakan tindakan tersebut tidak akan membawa hasil yang diharapkan ('meski meminta maaf setulus apa pun, tak langsung kembali')."
+        },
+        {
+          "id": "jlpt-n1-05-q20",
+          "number": 20,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "現場の安全を軽視した経営陣の責任は重いと言わ（　　　）。",
+          "choices": ["ざるを得ない", "ないでもない", "かねない", "ばかりだ"],
+          "answerIndex": 0,
+          "explanationId": "「言わざるを得ない」 berarti 'mau tidak mau harus dikatakan bahwa tanggung jawab manajemen berat'."
+        },
+        {
+          "id": "jlpt-n1-05-q21",
+          "number": 21,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "景気回復の兆しが見えた（　　　）、再び物価上昇への懸念が強まった。",
+          "choices": ["かと思うと", "といっても", "からには", "とすれば"],
+          "answerIndex": 0,
+          "explanationId": "「〜たかと思うと」 menyatakan kejadian baru berbalik segera setelah tanda awal baru saja muncul."
+        },
+        {
+          "id": "jlpt-n1-05-q22",
+          "number": 22,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "被災地の一日も早い復興を願って（　　　）。",
+          "choices": ["やまない", "かねる", "にすぎない", "にたえない"],
+          "answerIndex": 0,
+          "explanationId": "Ekspresi N1: 「〜てやまない」 berarti 'terus berharap/mendoakan dengan tulus tanpa henti'."
+        },
+        {
+          "id": "jlpt-n1-05-q23",
+          "number": 23,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この問題は個人の努力（　　　）解決できる次元を超えている。",
+          "choices": ["ごときで", "なみに", "あっての", "をおいて"],
+          "answerIndex": 0,
+          "explanationId": "「〜ごときで」 bernuansa meremehkan kecukupan skala ('hal sekecil upaya individu saja tidak sanggup mengatasi')."
+        },
+        {
+          "id": "jlpt-n1-05-q24",
+          "number": 24,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "双方が一歩も譲らず何時間も議論を重ねた（　　　）、結局合意には至らなかった。",
+          "choices": ["あげく", "とあって", "が早いか", "ながらに"],
+          "answerIndex": 0,
+          "explanationId": "「〜たあげく」 menyatakan hasil akhir (sering kali negatif atau tidak membuahkan kesepakatan) setelah proses panjang yang melelahkan."
+        },
+        {
+          "id": "jlpt-n1-05-q25",
+          "number": 25,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "法の下の平等は、いかなる時代（　　　）守られるべき原則である。",
+          "choices": ["にあっても", "にあたっても", "にそくしても", "をよそにしても"],
+          "answerIndex": 0,
+          "explanationId": "「いかなる時代にあっても」 berarti 'di zaman mana pun tetap harus dijaga'."
+        },
+        {
+          "id": "jlpt-n1-05-q26",
+          "number": 26,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "彼の主張は　＿＿　＿＿　★　＿＿　説得力に欠ける。",
+          "starTemplate": { "before": "彼の主張は", "after": "説得力に欠ける。", "starSlotIndex": 2 },
+          "choices": ["実証的な", "欠いている", "点で", "根拠を"],
+          "answerIndex": 1,
+          "explanationId": "Urutan tepat: 実証的な → 根拠を → ★欠いている → 点で (Argumennya kurang meyakinkan dalam hal kekurangan bukti empiris)."
+        },
+        {
+          "id": "jlpt-n1-05-q27",
+          "number": 27,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "環境保全の観点から　＿＿　★　＿＿　＿＿　言わざるを得ない。",
+          "starTemplate": { "before": "環境保全の観点から", "after": "言わざるを得ない。", "starSlotIndex": 1 },
+          "choices": ["不可避と", "見直しは", "現行計画の", "抜本的な"],
+          "answerIndex": 3,
+          "explanationId": "Urutan tepat: 現行計画の → ★抜本的な → 見直しは → 不可避と (Peninjauan mendasar atas rencana saat ini tak terhindarkan)."
+        },
+        {
+          "id": "jlpt-n1-05-q28",
+          "number": 28,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "歴史を学ぶ意義は　＿＿　＿＿　★　＿＿　ある。",
+          "starTemplate": { "before": "歴史を学ぶ意義は", "after": "ある。", "starSlotIndex": 2 },
+          "choices": ["単なる知識として", "現代を問い直す", "暗記することではなく", "点に"],
+          "answerIndex": 1,
+          "explanationId": "Urutan tepat: 単なる知識として → 暗記することではなく → ★現代を問い直す → 点に (Makna belajar sejarah bukan menghafalnya sebagai pengetahuan semata, melainkan pada titik mempertanyakan kembali masa kini)."
+        },
+        {
+          "id": "jlpt-n1-05-q29",
+          "number": 29,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "彼女は　＿＿　＿＿　★　＿＿　成し遂げた。",
+          "starTemplate": { "before": "彼女は", "after": "成し遂げた。", "starSlotIndex": 2 },
+          "choices": ["周囲の反対を", "自らの信念を", "貫き通して", "ものともせず"],
+          "answerIndex": 1,
+          "explanationId": "Urutan tepat: 周囲の反対を → ものともせず → ★自らの信念を → 貫き通して (Tanpa memedulikan tentangan sekitar, ia berpegang teguh pada keyakinannya hingga berhasil)."
+        },
+        {
+          "id": "jlpt-n1-05-q30",
+          "number": 30,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
+          "promptSub": "この問題は　＿＿　★　＿＿　＿＿　ものではない。",
+          "starTemplate": { "before": "この問題は", "after": "ものではない。", "starSlotIndex": 1 },
+          "choices": ["一朝一夕に", "対症療法で", "表面的な", "解決できるような"],
+          "answerIndex": 1,
+          "explanationId": "Urutan tepat: 表面的な → ★対症療法で → 一朝一夕に → 解決できるような (Masalah ini bukanlah hal yang dapat diselesaikan dalam semalam hanya dengan penanganan sementara di permukaan)."
+        },
+        {
+          "id": "jlpt-n1-05-q31",
+          "number": 31,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-05-read-1",
+          "prompt": "筆者が指摘する現代の学術研究の問題点は何か。",
+          "choices": [
+            "専門分化が進みすぎて分野を超えた知見の統合力が弱まっている点",
+            "研究者の数が不足して新しい論文が書かれなくなっている点",
+            "一般市民の関心が低いため研究成果がすべて機密になっている点",
+            "同じ専門領域内でも論文の体裁が統一されていない点"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menyebutkan spesialisasi ekstrem melemahkan kemampuan mengintegrasikan pengetahuan lintas disiplin bagi tantangan sosial."
+        },
+        {
+          "id": "jlpt-n1-05-q32",
+          "number": 32,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-05-read-1",
+          "prompt": "本文における「知の翻訳者」の役割として最も適切なものはどれか。",
+          "choices": [
+            "専門成果を分かりやすく編み直し、異分野や市民との対話を媒介すること",
+            "外国語で書かれた学術書を逐語訳して出版すること",
+            "専門用語をさらに難解にして研究の権威を高めること",
+            "社会全体の課題よりも単一の専門領域だけを深掘りすること"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 mendefinisikan 'penerjemah pengetahuan' sebagai perantara dialog yang meramu hasil riset menjadi bahasa akurat yang mudah dipahami."
+        },
+        {
+          "id": "jlpt-n1-05-q33",
+          "number": 33,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-05-read-1",
+          "prompt": "筆者の「研究の深化」に対する評価として正しいものはどれか。",
+          "choices": [
+            "それ自体は必然的な流れだが、同時に統合の視点も補う必要がある。",
+            "社会課題を悪化させるだけの無意味な傾向である。",
+            "専門領域が異なっても論文の前提は常に完全に共有されている。",
+            "研究を深めること自体を今すぐ停止すべきである。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penulis mengakui pendalaman riset adalah arus wajar (必然的な流れ), namun mengingatkan perlunya peran penghubung."
+        },
+        {
+          "id": "jlpt-n1-05-q34",
+          "number": 34,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-05-read-2",
+          "prompt": "筆者が「思考の硬直化」を招くと述べている態度はどれか。",
+          "choices": [
+            "割り切れない曖昧さを性急に切り捨てて白黒をつけようとする態度",
+            "複雑な事象に一定の秩序を見出して整理しようとする態度",
+            "未解明の余地をそのまま抱え続けようとする柔軟な態度",
+            "論理的な理解を放棄して直感だけに頼ろうとする態度"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menyebut membuang ambiguitas secara tergesa-gesa demi memaksakan hitam-putih justru membuat pemikiran kaku."
+        },
+        {
+          "id": "jlpt-n1-05-q35",
+          "number": 35,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-05-read-2",
+          "prompt": "筆者が「成熟した知性の証左」と考えるものは何か。",
+          "choices": [
+            "理解しきれない部分を未解明の余地として受け止め続ける柔軟さ",
+            "世の中のあらゆる事象を理屈だけで完全に説明しきる能力",
+            "曖昧な現象を一切認めず即座に結論を下す決断力",
+            "一度整理した秩序を二度と見直さない一貫性"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kalimat penutup secara eksplisit mendefinisikan kelenturan menampung ruang yang belum terpecahkan sebagai bukti kecerdasan matang."
+        },
+        {
+          "id": "jlpt-n1-05-q36",
+          "number": 36,
+          "sectionId": "bunpou-dokkai",
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-05-read-2",
+          "prompt": "この文章の全体の主旨として最も適切なものはどれか。",
+          "choices": [
+            "論理的整理だけでなく、割り切れない曖昧さを受け入れる姿勢も知性には重要だ。",
+            "理解できない曖昧さは論理の欠陥なので徹底的に排除すべきである。",
+            "物事の本質は言葉や理屈では一切整理できない。",
+            "成熟した知性とは常に最短時間で白黒の判断を下す力である。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Inti teks menyeimbangkan keteraturan logis dengan kerendahan hati menerima ambiguitas."
+        }
+      ]
+    },
+    {
+      "id": "choukai",
+      "order": 3,
+      "title": "Menyimak (Chōkai)",
+      "nativeTitle": "聴解",
+      "timeLimitSec": 1200,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Dengarkan dialog tingkat lanjut, kuliah singkat, dan respons cepat N1.",
+      "subTypes": [
+        { "id": "choukai-kadai", "label": "Pemahaman Tugas (課題理解)", "count": 1 },
+        { "id": "choukai-point", "label": "Pemahaman Poin Kunci (ポイント理解)", "count": 1 },
+        { "id": "choukai-gaiyou", "label": "Pemahaman Garis Besar (概要理解)", "count": 1 },
+        { "id": "choukai-quick", "label": "Respons Cepat (即時応答)", "count": 1 }
+      ],
+      "stimuli": [
+        {
+          "id": "jlpt-n1-05-aud-1",
+          "kind": "audio",
+          "title": "課題理解 · Revisi Proposal Penelitian",
+          "audioLocale": "ja-JP",
+          "audioRate": 1.08,
+          "audioAccentLabel": "Jepang Standar (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 (1.08×)",
+          "audioLines": [
+            { "speaker": "教授", "role": "male", "text": "中村さん、研究助成金の申請書を見せてもらいました。とてもよく書けていますよ。", "pauseAfterMs": 360 },
+            { "speaker": "中村", "role": "female", "text": "ありがとうございます。このまま提出してよろしいでしょうか。", "pauseAfterMs": 360 },
+            { "speaker": "教授", "role": "male", "text": "あ、一点だけ。先行研究の欄がやや簡潔すぎるので、去年の国際学会の論文を二本ほど追記してから、事務室に提出してください。予算書はこのままで結構です。", "pauseAfterMs": 360 }
+          ]
+        },
+        {
+          "id": "jlpt-n1-05-aud-2",
+          "kind": "audio",
+          "title": "ポイント理解 · Alasan Menunda Peluncuran Fitur",
+          "audioLocale": "ja-JP",
+          "audioRate": 1.08,
+          "audioAccentLabel": "Jepang Standar (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 (1.08×)",
+          "audioLines": [
+            { "speaker": "男の人", "role": "male", "text": "開発チームは機能自体ほぼ完成していると言っていましたが、どうして公開を一か月延ばしたんですか。", "pauseAfterMs": 360 },
+            { "speaker": "女の人", "role": "female", "text": "テスト自体は順調だったんですが、万が一アクセスが集中した際のサーバー負荷に不安が残ったんです。公開直後の障害は信頼問題に直結しますからね。", "pauseAfterMs": 360 }
+          ]
+        },
+        {
+          "id": "jlpt-n1-05-aud-3",
+          "kind": "audio",
+          "title": "概要理解 · Peran Arsip Digital Lokal",
+          "audioLocale": "ja-JP",
+          "audioRate": 1.08,
+          "audioAccentLabel": "Jepang Standar (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 (1.08×)",
+          "audioLines": [
+            { "speaker": "評論家", "role": "narrator", "text": "地域の古い写真や手記をデジタル化して保存する取り組みが広がっています。単に資料を劣化から守るだけでなく、住民自身が当時の記憶を語り直し、次の世代へ地域のアイデンティティを継承する生きた場として機能している点にこそ真の価値があると言えます。", "pauseAfterMs": 360 }
+          ]
+        },
+        {
+          "id": "jlpt-n1-05-aud-4",
+          "kind": "audio",
+          "title": "即時応答 · Respons Cepat",
+          "audioLocale": "ja-JP",
+          "audioRate": 1.08,
+          "audioAccentLabel": "Jepang Standar (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 (1.08×)",
+          "audioLines": [
+            { "speaker": "女の人", "role": "female", "text": "この案、実現できれば画期的ですが、コスト面で役員を納得させられるでしょうか。", "pauseAfterMs": 360 }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jlpt-n1-05-q37",
+          "number": 37,
+          "sectionId": "choukai",
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-05-aud-1",
+          "prompt": "中村さんはこのあとまず何をしなければなりませんか。",
+          "choices": [
+            "申請書に先行研究の論文を追記する",
+            "研究予算書の数値をすべて書き直す",
+            "そのまま申請書を事務室に提出する",
+            "去年の国際学会へ参加申し込みをする"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Dosen meminta menambahkan dua makalah penelitian terdahulu sebelum menyerahkan berkas ke kantor administrasi."
+        },
+        {
+          "id": "jlpt-n1-05-q38",
+          "number": 38,
+          "sectionId": "choukai",
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-05-aud-2",
+          "prompt": "新機能の公開を延期した主な理由は何ですか。",
+          "choices": [
+            "アクセス集中時のサーバー負荷への懸念があったから",
+            "機能の主要プログラムがまだ完成していなかったから",
+            "開発チームの人員が急に減ってしまったから",
+            "利用予定者からの要望が少なかったから"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Peluncuran ditunda karena kekhawatiran beban server saat lonjakan akses guna menjaga kepercayaan pengguna."
+        },
+        {
+          "id": "jlpt-n1-05-q39",
+          "number": 39,
+          "sectionId": "choukai",
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-05-aud-3",
+          "prompt": "評論家が考える地域デジタルアーカイブの真の価値とは何か。",
+          "choices": [
+            "住民が記憶を語り直し次世代へ地域のアイデンティティを継承する場になる点",
+            "古い写真を高値で販売して自治体の収益を増やす点",
+            "紙の資料をデジタル化したら元の実物をすべて廃棄できる点",
+            "観光客向けに娯楽イベントだけを大量に開催できる点"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Nilai sejatinya bukan sekadar menyelamatkan arsip dari kerusakan, melainkan menjadi ruang hidup penuturan memori warga antar-generasi."
+        },
+        {
+          "id": "jlpt-n1-05-q40",
+          "number": 40,
+          "sectionId": "choukai",
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-05-aud-4",
+          "prompt": "女の人の言葉に対する返事として最もよいものを一つ選びなさい。",
+          "choices": [
+            "はい、三年以内の投資回収試算を示せば十分理解を得られるはずです。",
+            "いいえ、画期的すぎる案は誰にも思いつきませんでした。",
+            "そうですね、役員にはコストを知らせないでおきましょう。",
+            "ええ、実現できないことを前提に会議を進めます。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kekhawatiran meyakinkan direksi soal biaya ditanggapi logis dengan memaparkan hitungan balik modal dalam tiga tahun."
+        }
+      ]
+    }
+  ]
+}

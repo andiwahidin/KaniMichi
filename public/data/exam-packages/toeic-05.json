@@ -1,0 +1,981 @@
+{
+  "id": "toeic-05",
+  "variantId": "toeic",
+  "language": "en",
+  "packageNumber": 5,
+  "title": "TOEIC L&R — Paket 5 (Bank Ekspansi Lanjutan)",
+  "subtitle": "Bank Soal Bisnis Korporasi TOEIC (Listening Part 2–4 · Part 5–6 Cloze · Part 7 Business Reading)",
+  "difficultyLabel": "TOEIC Bisnis Korporasi (Target ≥ 820)",
+  "totalQuestions": 40,
+  "totalDurationSec": 3000,
+  "officialScaleLabel": "Skala 10–990",
+  "passingBenchmarkLabel": "Target ≥ 820 (Profesional Senior)",
+  "sections": [
+    {
+      "id": "toeic-listening",
+      "order": 1,
+      "title": "Listening Comprehension (Part 2–4)",
+      "timeLimitSec": 900,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Listen to workplace responses, conversations, and announcements, then select the best answer.",
+      "subTypes": [
+        {
+          "id": "toeic-part2",
+          "label": "Part 2: Question-Response",
+          "count": 4
+        },
+        {
+          "id": "toeic-part3",
+          "label": "Part 3: Workplace Conversations",
+          "count": 3
+        },
+        {
+          "id": "toeic-part4",
+          "label": "Part 4: Business Talks",
+          "count": 3
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toeic-05-aud-1",
+          "kind": "audio",
+          "title": "Part 2 · Question-Response #1",
+          "audioLocale": "en-US",
+          "audioRate": 0.98,
+          "audioAccentLabel": "US Business (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEIC (0.98×)",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "Who authorized the rush courier shipment to the Singapore branch?",
+              "pauseAfterMs": 400
+            }
+          ]
+        },
+        {
+          "id": "toeic-05-aud-2",
+          "kind": "audio",
+          "title": "Part 2 · Question-Response #2",
+          "audioLocale": "en-GB",
+          "audioRate": 0.98,
+          "audioAccentLabel": "UK Business (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi TOEIC (0.98×)",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "female",
+              "text": "Isn’t the quarterly compliance audit scheduled for this Thursday afternoon?",
+              "pauseAfterMs": 400
+            }
+          ]
+        },
+        {
+          "id": "toeic-05-aud-3",
+          "kind": "audio",
+          "title": "Part 2 · Question-Response #3",
+          "audioLocale": "en-CA",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Canadian Business (en-CA)",
+          "audioSpeedLabel": "Tempo Resmi TOEIC (0.98×)",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "How long will the elevator maintenance on the north wing take?",
+              "pauseAfterMs": 400
+            }
+          ]
+        },
+        {
+          "id": "toeic-05-aud-4",
+          "kind": "audio",
+          "title": "Part 2 · Question-Response #4",
+          "audioLocale": "en-AU",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Australian Business (en-AU)",
+          "audioSpeedLabel": "Tempo Resmi TOEIC (0.98×)",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "female",
+              "text": "Why don’t we move the supplier onboarding call to Tuesday morning?",
+              "pauseAfterMs": 400
+            }
+          ]
+        },
+        {
+          "id": "toeic-05-aud-5",
+          "kind": "audio",
+          "title": "Part 3 · Reordering Warehouse Packaging Labels",
+          "audioLocale": "en-US",
+          "audioRate": 1.0,
+          "audioAccentLabel": "Multi-Aksen US & UK",
+          "audioSpeedLabel": "Tempo Resmi TOEIC (1.00×)",
+          "audioLines": [
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "Marcus, our thermal barcode label stock in Packing Bay Four is down to twelve rolls.",
+              "localeOverride": "en-US",
+              "pauseAfterMs": 360
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Thanks for flagging that. Our usual paper vendor raised prices ten percent, though, so Procurement asked us to switch to Vertex Supply for this quarter.",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 360
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "Have you tested Vertex’s adhesive rolls on our chilled cartons yet? Last winter another discount supplier’s labels peeled off in cold storage.",
+              "localeOverride": "en-US",
+              "pauseAfterMs": 360
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Good catch—I will order two sample rolls first and run a freezer test overnight before placing the bulk purchase order.",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 360
+            }
+          ]
+        },
+        {
+          "id": "toeic-05-aud-6",
+          "kind": "audio",
+          "title": "Part 4 · Corporate Briefing: Travel Expense Policy Update",
+          "audioLocale": "en-US",
+          "audioRate": 1.0,
+          "audioAccentLabel": "US Corporate (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEIC (1.00×)",
+          "audioLines": [
+            {
+              "speaker": "Director",
+              "role": "female",
+              "text": "Good morning regional sales leads. Effective July first, all domestic airfare bookings over four hundred dollars must be reserved through our Meridian Travel portal rather than personal credit cards.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Director",
+              "role": "female",
+              "text": "Using the portal applies our corporate airline discount automatically and feeds ticket receipts straight into payroll reimbursement.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Director",
+              "role": "female",
+              "text": "If an urgent client visit requires booking within twenty-four hours of departure and the portal shows no seats, obtain brief email sign-off from your division vice president first.",
+              "pauseAfterMs": 380
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toeic-05-q1",
+          "number": 1,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part2",
+          "subTypeLabel": "Part 2: Question-Response",
+          "format": "mcq",
+          "stimulusId": "toeic-05-aud-1",
+          "prompt": "Choose the most appropriate response.",
+          "choices": [
+            "Actually, Ms. Kwon in Operations signed off on it.",
+            "Yes, the Singapore office opens at nine a.m.",
+            "By express air freight yesterday evening.",
+            "Because the shipping dock was freshly painted."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pertanyaan \"Who\" dijawab dengan menyebut penanggung jawab di Operations (\"Ms. Kwon in Operations\")."
+        },
+        {
+          "id": "toeic-05-q2",
+          "number": 2,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part2",
+          "subTypeLabel": "Part 2: Question-Response",
+          "format": "mcq",
+          "stimulusId": "toeic-05-aud-2",
+          "prompt": "Choose the most appropriate response.",
+          "choices": [
+            "No, the auditor pushed it back to next Monday.",
+            "In the fourth-floor legal library.",
+            "It costs two hundred pounds per binder.",
+            "Yes, I already ordered office stationery."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pertanyaan negatif konfirmasi jadwal dijawab langsung dengan pembaruan jadwal dari auditor."
+        },
+        {
+          "id": "toeic-05-q3",
+          "number": 3,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part2",
+          "subTypeLabel": "Part 2: Question-Response",
+          "format": "mcq",
+          "stimulusId": "toeic-05-aud-3",
+          "prompt": "Choose the most appropriate response.",
+          "choices": [
+            "The maintenance crew parked near the north gate.",
+            "Technicians expect it back in service by three o’clock.",
+            "Only the freight elevator goes to the basement.",
+            "Yes, the safety inspection passed last month."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pertanyaan \"How long\" dijawab dengan perkiraan waktu selesai pekerjaan teknisi."
+        },
+        {
+          "id": "toeic-05-q4",
+          "number": 4,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part2",
+          "subTypeLabel": "Part 2: Question-Response",
+          "format": "mcq",
+          "stimulusId": "toeic-05-aud-4",
+          "prompt": "Choose the most appropriate response.",
+          "choices": [
+            "She called from the reception desk.",
+            "That works better—our purchasing lead will be back by then.",
+            "Yes, the new supplier delivered twelve pallets.",
+            "We ordered fifty ergonomic chairs."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Saran \"Why don't we...\" dijawab dengan menyetujui dan memberi alasan operasional yang relevan."
+        },
+        {
+          "id": "toeic-05-q5",
+          "number": 5,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part3",
+          "subTypeLabel": "Part 3: Workplace Conversations",
+          "format": "mcq",
+          "stimulusId": "toeic-05-aud-5",
+          "prompt": "Why does Procurement want to switch label suppliers?",
+          "choices": [
+            "The previous vendor stopped producing thermal paper.",
+            "The current supplier increased its prices by ten percent.",
+            "Vertex Supply is located next to Packing Bay Four.",
+            "The warehouse is switching from barcode to QR tags."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pria menyebutkan vendor lama menaikkan harga 10% sehingga Procurement meminta beralih ke Vertex Supply."
+        },
+        {
+          "id": "toeic-05-q6",
+          "number": 6,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part3",
+          "subTypeLabel": "Part 3: Workplace Conversations",
+          "format": "mcq",
+          "stimulusId": "toeic-05-aud-5",
+          "prompt": "What concern does the woman raise about switching to Vertex Supply?",
+          "choices": [
+            "Delivery trucks cannot enter the chilled warehouse.",
+            "Rolls may peel off refrigerated cartons if the adhesive is weak.",
+            "The sample shipment will take over three weeks.",
+            "Vertex Supply only sells bulk orders of one thousand rolls."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Wanita khawatir label dari pemasok diskon sebelumnya terlepas saat dipakai di ruang pendingin."
+        },
+        {
+          "id": "toeic-05-q7",
+          "number": 7,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part3",
+          "subTypeLabel": "Part 3: Workplace Conversations",
+          "format": "mcq",
+          "stimulusId": "toeic-05-aud-5",
+          "prompt": "What will the man do next?",
+          "choices": [
+            "Renew the contract with the original vendor immediately",
+            "Order two sample rolls to test them in a freezer overnight",
+            "Move the barcode printer out of Packing Bay Four",
+            "Send an urgent complaint to the Procurement manager"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pria memutuskan memesan dua gulung sampel terlebih dahulu untuk diuji di freezer semalaman sebelum pemesanan besar."
+        },
+        {
+          "id": "toeic-05-q8",
+          "number": 8,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part4",
+          "subTypeLabel": "Part 4: Business Talks",
+          "format": "mcq",
+          "stimulusId": "toeic-05-aud-6",
+          "prompt": "When does the new Meridian Travel portal rule apply?",
+          "choices": [
+            "For any hotel reservation exceeding two nights",
+            "For domestic flights costing more than four hundred dollars starting July 1",
+            "Only for international travel by vice presidents",
+            "Whenever staff book rental cars on personal cards"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Mulai 1 Juli, pemesanan tiket pesawat domestik di atas $400 wajib lewat portal Meridian Travel."
+        },
+        {
+          "id": "toeic-05-q9",
+          "number": 9,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part4",
+          "subTypeLabel": "Part 4: Business Talks",
+          "format": "mcq",
+          "stimulusId": "toeic-05-aud-6",
+          "prompt": "What is one benefit of booking through the Meridian Travel portal?",
+          "choices": [
+            "Employees earn double personal credit card miles.",
+            "Corporate airline discounts and payroll receipts are handled automatically.",
+            "Unused tickets can be transferred to family members.",
+            "Vice presidents no longer review travel budgets."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Portal otomatis menerapkan diskon maskapai korporat dan mengirim bukti tiket langsung ke penggantian biaya gaji."
+        },
+        {
+          "id": "toeic-05-q10",
+          "number": 10,
+          "sectionId": "toeic-listening",
+          "subTypeId": "toeic-part4",
+          "subTypeLabel": "Part 4: Business Talks",
+          "format": "mcq",
+          "stimulusId": "toeic-05-aud-6",
+          "prompt": "What should an employee do if an urgent trip within 24 hours has no seats on the portal?",
+          "choices": [
+            "Cancel the client visit until next quarter",
+            "Get brief email approval from their division vice president",
+            "Submit a paper invoice thirty days later",
+            "Ask the client to purchase the airline ticket"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Dalam kondisi darurat < 24 jam tanpa kursi di portal, karyawan perlu persetujuan email singkat dari wakil presiden divisi."
+        }
+      ]
+    },
+    {
+      "id": "toeic-reading",
+      "order": 2,
+      "title": "Reading Comprehension (Part 5–7)",
+      "timeLimitSec": 2100,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Complete business sentences, office memos, and corporate reading passages accurately.",
+      "subTypes": [
+        {
+          "id": "toeic-part5",
+          "label": "Part 5: Incomplete Sentences",
+          "count": 12
+        },
+        {
+          "id": "toeic-part6",
+          "label": "Part 6: Text Completion",
+          "count": 3
+        },
+        {
+          "id": "toeic-part7-single",
+          "label": "Part 7: Business Reading",
+          "count": 15
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toeic-05-p6-1",
+          "kind": "notice",
+          "title": "Internal Email: Annual Inventory Reconciliation",
+          "paragraphs": [
+            "To: All Store Supervisors\nFrom: Finance & Operations\nSubject: Q4 Inventory Count Procedures",
+            "To prepare for our year-end financial audit, every retail location must complete a physical inventory count before 8:00 p.m. on Sunday, December 15. [1] ______ barcode scanners have already been shipped to each store, regional IT coordinators remain on standby to troubleshoot pairing issues.",
+            "Supervisors should verify that clearance merchandise is separated from regular stock [2] ______ uploading batch totals to the central ledger. [3] ______. Completed sign-off sheets are due to the district controller by noon on Monday."
+          ]
+        },
+        {
+          "id": "toeic-05-p7-1",
+          "kind": "notice",
+          "title": "Customer Notice: Automated Parcel Locker Upgrade",
+          "paragraphs": [
+            "CRESTLINE LOGISTICS — SERVICE UPDATE FOR RESIDENTIAL BUILDINGS",
+            "Crestline Logistics is upgrading all smart parcel lockers across Metro District apartment lobbies between May 12 and May 16. Each locker bank will be offline for approximately four hours while technicians replace touchscreen keypads and install backup cellular modems.",
+            "During your building’s four-hour maintenance window, couriers will leave parcels at your concierge desk or hold deliveries at the nearest Crestline Pickup Point on Oak Avenue for three business days at no extra cost. Residents who have already received a six-digit pickup code prior to maintenance may retrieve their items as soon as power is restored—no second code is required."
+          ]
+        },
+        {
+          "id": "toeic-05-p7-2",
+          "kind": "notice",
+          "title": "Press Release: HarborView Hotel Solar Microgrid",
+          "paragraphs": [
+            "VICTORIA, BC — HarborView Hotel announced today that its newly commissioned rooftop solar-plus-battery microgrid generated 42 percent of the property’s electricity during its first quarter of operation, trimming monthly utility costs by nearly $18,000.",
+            "Developed in partnership with Pacific CleanTech, the installation pairs 680 high-efficiency photovoltaic panels with lithium-iron-phosphate battery cabinets located in the hotel’s sub-basement. By storing midday solar output and discharging it during evening peak tariff hours between 5:00 p.m. and 9:00 p.m., HarborView avoided utility demand surcharges without affecting guest room climate control or kitchen equipment.",
+            "General Manager Nadia Farouk noted that the capital investment is projected to pay for itself within four and a half years, after which the hotel will redirect energy savings toward renovating its conference wing."
+          ]
+        },
+        {
+          "id": "toeic-05-p7-3",
+          "kind": "notice",
+          "title": "Corporate Policy: Remote Equipment Stipend",
+          "paragraphs": [
+            "NORTHSTAR ANALYTICS — HYBRID WORKPLACE EQUIPMENT POLICY (REVISED)",
+            "Full-time staff working remotely at least two days per week are eligible for an annual $500 ergonomic and connectivity stipend. Eligible purchases include external monitors, ergonomic chairs, desk lamps, surge protectors, and high-speed router upgrades. Recurring monthly internet bills and decorative office items are not covered under this allowance.",
+            "To claim reimbursement, upload itemized PDF receipts to the PeopleOps portal within thirty calendar days of purchase. Receipts dated in December must be submitted no later than January 10 to count toward the prior fiscal year’s budget. Unspent balances do not roll over into the next calendar year."
+          ]
+        },
+        {
+          "id": "toeic-05-p7-4",
+          "kind": "notice",
+          "title": "Internal Correspondence: Product Recall & Firmware Patch",
+          "paragraphs": [
+            "MEMO TO: Customer Support & Authorized Service Centers\nFROM: Quality Engineering, AuraSound Audio\nSUBJECT: AuraPod Pro Charging Case Firmware v2.4",
+            "Quality testing has identified a rare firmware bug in Batch #AP-409 through #AP-425 of the AuraPod Pro wireless earbuds where the charging case LED stays amber even after reaching 100 percent battery capacity. The hardware battery cells themselves pose no safety risk and retain full charging lifespan.",
+            "Affected owners do not need to return units for physical replacement. Instead, direct customers to open the AuraSound Companion mobile app while their earbuds are inside the case to install Firmware Update v2.4 over Bluetooth. The three-minute update resolves the LED indicator glitch completely. If a customer’s phone cannot pair over Bluetooth, service desks may apply the wired USB-C patch free of charge."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toeic-05-q11",
+          "number": 11,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Ms. Ortiz delivered the keynote presentation so ______ that even skeptical investors requested follow-up briefings.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "persuade",
+            "persuasive",
+            "persuasively",
+            "persuasion"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Memodifikasi kata kerja \"delivered\" setelah \"so\" memerlukan adverbia → \"persuasively\"."
+        },
+        {
+          "id": "toeic-05-q12",
+          "number": 12,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Every newly hired safety inspector is required to ______ a three-day calibration workshop before entering plant floors.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "attend",
+            "attendance",
+            "attentive",
+            "attending"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Setelah konstruksi \"required to\", dibutuhkan kata kerja dasar (bare infinitive) → \"attend\"."
+        },
+        {
+          "id": "toeic-05-q13",
+          "number": 13,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "______ the delays in customs clearance at Busan Port, our retail partners received their winter inventory ahead of the holiday sale.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "Even though",
+            "Notwithstanding",
+            "Whereas",
+            "Because"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Diikuti frasa nomina \"the delays...\" dengan makna konsesif (\"meskipun\"), preposisi formal yang tepat adalah \"Notwithstanding\"."
+        },
+        {
+          "id": "toeic-05-q14",
+          "number": 14,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "To avoid billing discrepancies, regional directors should sign off on contractor timesheets ______ by the fifteenth of each month.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "promptly",
+            "prompt",
+            "promptness",
+            "prompted"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Adverbia \"promptly\" memodifikasi frasa verba \"sign off\" untuk menyatakan ketepatan waktu."
+        },
+        {
+          "id": "toeic-05-q15",
+          "number": 15,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "The updated compliance handbook outlines several ______ procedures for reporting potential conflicts of interest.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "specify",
+            "specifically",
+            "specificity",
+            "specific"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Di antara \"several\" dan nomina jamak \"procedures\", diperlukan kata sifat → \"specific\"."
+        },
+        {
+          "id": "toeic-05-q16",
+          "number": 16,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Had the engineering team ______ the stress simulations earlier, the bracket redesign would have finished last quarter.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "completed",
+            "completing",
+            "complete",
+            "to complete"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Inverted Third Conditional: \"Had + Subject + V3 (past participle)\" → \"completed\"."
+        },
+        {
+          "id": "toeic-05-q17",
+          "number": 17,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Mr. Takahashi is widely regarded as one of the most ______ supply-chain strategists in the Asia-Pacific region.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "resourceful",
+            "resource",
+            "resources",
+            "resourcefully"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Superlatif \"the most + adjective + plural noun\" membutuhkan kata sifat → \"resourceful\"."
+        },
+        {
+          "id": "toeic-05-q18",
+          "number": 18,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Our customer service portal tracks each inquiry individually until ______ has been resolved to the client’s satisfaction.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "they",
+            "it",
+            "those",
+            "its"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kata ganti subjek untuk antiseden tunggal \"each inquiry\" adalah \"it\"."
+        },
+        {
+          "id": "toeic-05-q19",
+          "number": 19,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "The board requested a thorough ______ of operating margins before approving next year’s capital budget.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "evaluate",
+            "evaluated",
+            "evaluation",
+            "evaluative"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Setelah artikel + kata sifat \"a thorough\" sebelum \"of\", dibutuhkan nomina → \"evaluation\"."
+        },
+        {
+          "id": "toeic-05-q20",
+          "number": 20,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Hotel guests are welcome to use the fitness center ______ 6:00 a.m. and 10:00 p.m. free of charge.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "among",
+            "between",
+            "during",
+            "within"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pasangan korelatif rentang waktu \"... and ...\" memakai preposisi \"between\"."
+        },
+        {
+          "id": "toeic-05-q21",
+          "number": 21,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "By the time the merger integration concludes in October, both logistics networks ______ under a single tracking dashboard.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "operate",
+            "operated",
+            "will have unified",
+            "will be operating"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Future continuous \"will be operating\" sesuai makna aktif berkelanjutan \"under a single tracking dashboard\" pada titik waktu Oktober."
+        },
+        {
+          "id": "toeic-05-q22",
+          "number": 22,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part5",
+          "subTypeLabel": "Part 5: Incomplete Sentences",
+          "format": "mcq",
+          "prompt": "Applications submitted without two professional references will be considered ______ and returned for revision.",
+          "promptSub": "Select the best answer to complete the business sentence.",
+          "choices": [
+            "incompletely",
+            "incomplete",
+            "incompleteness",
+            "completing"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Setelah verba \"will be considered\" (linking/passive perception), dibutuhkan komplemen kata sifat → \"incomplete\"."
+        },
+        {
+          "id": "toeic-05-q23",
+          "number": 23,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part6",
+          "subTypeLabel": "Part 6: Text Completion",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p6-1",
+          "prompt": "Choose the word or phrase that best fills blank [1].",
+          "choices": [
+            "Although",
+            "Therefore",
+            "In addition to",
+            "Provided that"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Menunjukkan kontras logis: meskipun pemindai sudah dikirim ke tiap toko, koordinator IT tetap siaga membantu kendala."
+        },
+        {
+          "id": "toeic-05-q24",
+          "number": 24,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part6",
+          "subTypeLabel": "Part 6: Text Completion",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p6-1",
+          "prompt": "Choose the word or phrase that best fills blank [2].",
+          "choices": [
+            "prior to",
+            "regardless of",
+            "as soon as",
+            "in spite of"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Diikuti gerund \"uploading\" dengan makna urutan sebelum mengunggah total data → \"prior to\"."
+        },
+        {
+          "id": "toeic-05-q25",
+          "number": 25,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part6",
+          "subTypeLabel": "Part 6: Text Completion",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p6-1",
+          "prompt": "Choose the sentence that best fits blank [3].",
+          "choices": [
+            "Please do not schedule any store deliveries after Friday afternoon so floor counts remain accurate.",
+            "Our new winter catalog was printed in three languages last autumn.",
+            "Store supervisors usually attend a summer leadership retreat in June.",
+            "Barcode labels are available in yellow and white rolls from the supply closet."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kalimat kohesif: melarang pengiriman baru setelah Jumat sore agar perhitungan stok fisik tetap akurat."
+        },
+        {
+          "id": "toeic-05-q26",
+          "number": 26,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-1",
+          "prompt": "What is the purpose of the four-hour locker outage?",
+          "choices": [
+            "To demolish old lobby mailboxes",
+            "To upgrade touchscreen keypads and install backup cellular modems",
+            "To relocate residential lockers to Oak Avenue",
+            "To test building fire alarms across Metro District"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pemberitahuan menyatakan teknisi mengganti keypad layar sentuh dan memasang modem seluler cadangan."
+        },
+        {
+          "id": "toeic-05-q27",
+          "number": 27,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-1",
+          "prompt": "What happens to parcels if the concierge desk is unavailable during maintenance?",
+          "choices": [
+            "They are returned immediately to the sender.",
+            "They are held at the Crestline Pickup Point on Oak Avenue for three business days free of charge.",
+            "Couriers reschedule delivery for the following month.",
+            "Residents are charged a standard locker storage fee."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paket dapat dititipkan di meja resepsionis atau ditahan gratis selama 3 hari kerja di Crestline Pickup Point di Oak Avenue."
+        },
+        {
+          "id": "toeic-05-q28",
+          "number": 28,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-1",
+          "prompt": "What should residents who already possess a six-digit code do once maintenance finishes?",
+          "choices": [
+            "Wait for a technician to deliver a paper voucher",
+            "Use their existing code after power is restored",
+            "Request a fresh confirmation code by phone",
+            "Pick up packages only after 5:00 p.m."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menyatakan penghuni yang sudah punya kode 6 digit langsung menggunakannya begitu listrik menyala—tidak butuh kode kedua."
+        },
+        {
+          "id": "toeic-05-q29",
+          "number": 29,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-2",
+          "prompt": "How much did HarborView Hotel save monthly on utilities during its first quarter?",
+          "choices": [
+            "Nearly $4,200",
+            "Nearly $18,000",
+            "Nearly $68,000",
+            "Over $42,000"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 1 menyebutkan penghematan tagihan listrik bulanan mencapai hampir $18,000."
+        },
+        {
+          "id": "toeic-05-q30",
+          "number": 30,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-2",
+          "prompt": "Why does the hotel discharge stored battery power between 5:00 p.m. and 9:00 p.m.?",
+          "choices": [
+            "Solar panels require battery discharge to cool down overnight.",
+            "To avoid expensive evening peak utility demand surcharges",
+            "Because local regulations forbid drawing grid power after sunset",
+            "To power construction crews renovating the conference wing"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menjelaskan baterai melepas daya saat tarif puncak malam (17:00–21:00) untuk menghindari biaya beban puncak."
+        },
+        {
+          "id": "toeic-05-q31",
+          "number": 31,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-2",
+          "prompt": "How does management plan to allocate energy savings once the initial investment is paid off?",
+          "choices": [
+            "By reducing overnight room rates by 42 percent",
+            "By opening a second hotel in Victoria",
+            "By funding renovations for the conference wing",
+            "By replacing lithium batteries with diesel generators"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Paragraf 3 menyatakan penghematan akan dialihkan untuk merenovasi sayap ruang konferensi hotel."
+        },
+        {
+          "id": "toeic-05-q32",
+          "number": 32,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-3",
+          "prompt": "Who qualifies for Northstar Analytics’ $500 annual stipend?",
+          "choices": [
+            "All summer interns working from headquarters",
+            "Part-time contractors hired for fewer than thirty days",
+            "Full-time employees working remotely at least two days a week",
+            "Regional vice presidents traveling internationally"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Karyawan penuh waktu yang bekerja jarak jauh minimal dua hari per minggu berhak menerima tunjangan $500/tahun."
+        },
+        {
+          "id": "toeic-05-q33",
+          "number": 33,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-3",
+          "prompt": "Which expense is NOT eligible for reimbursement under the revised policy?",
+          "choices": [
+            "An external computer monitor",
+            "An ergonomic desk chair",
+            "A high-speed home router upgrade",
+            "A monthly residential internet subscription bill"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Kebijakan secara eksplisit mengecualikan tagihan internet bulanan rutin (\"Recurring monthly internet bills\")."
+        },
+        {
+          "id": "toeic-05-q34",
+          "number": 34,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-3",
+          "prompt": "What happens to unused stipend funds at the end of the calendar year?",
+          "choices": [
+            "They are paid out as a cash bonus in January.",
+            "They roll over automatically into the following year.",
+            "They expire without rolling over into the next year.",
+            "They are transferred to the employee’s travel wallet."
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kalimat terakhir menyebutkan saldo yang tidak terpakai tidak diteruskan (\"do not roll over\") ke tahun berikutnya."
+        },
+        {
+          "id": "toeic-05-q35",
+          "number": 35,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-3",
+          "prompt": "By when must receipts dated in December be uploaded to count toward the prior fiscal year?",
+          "choices": [
+            "December 15",
+            "December 31",
+            "January 10",
+            "February 1"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kwitansi bertanggal Desember wajib diunggah paling lambat 10 Januari."
+        },
+        {
+          "id": "toeic-05-q36",
+          "number": 36,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-4",
+          "prompt": "What issue affects AuraPod Pro units in Batches #AP-409 through #AP-425?",
+          "choices": [
+            "The battery cells overheat after thirty minutes of playback.",
+            "The case LED stays amber even when fully charged.",
+            "Bluetooth pairing stops functioning permanently.",
+            "The USB-C port fails to accept power cables."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bug firmware membuat lampu LED tetap berwarna kuning/amber meskipun baterai sudah penuh 100%."
+        },
+        {
+          "id": "toeic-05-q37",
+          "number": 37,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-4",
+          "prompt": "Why does the memo state that hardware replacement is unnecessary?",
+          "choices": [
+            "The batteries remain safe and keep their full charging lifespan.",
+            "Authorized service centers lack replacement inventory until next year.",
+            "The LED indicator is disabled on all newer models anyway.",
+            "Customers prefer amber indicator lights over green ones."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Sel baterai fisiknya tidak memiliki risiko keamanan dan tetap mempertahankan masa pakai penuh; pembaruan firmware v2.4 mengatasi indikator LED."
+        },
+        {
+          "id": "toeic-05-q38",
+          "number": 38,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-4",
+          "prompt": "How can most customers resolve the LED indicator issue?",
+          "choices": [
+            "Mail the charging case back to Quality Engineering",
+            "Install Firmware Update v2.4 through the AuraSound Companion mobile app",
+            "Purchase a new USB-C wall adapter",
+            "Drain the battery completely three times in a row"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pelanggan diminta memasang pembaruan Firmware v2.4 selama 3 menit lewat aplikasi seluler AuraSound Companion."
+        },
+        {
+          "id": "toeic-05-q39",
+          "number": 39,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-4",
+          "prompt": "What option is available if a customer’s phone cannot pair over Bluetooth?",
+          "choices": [
+            "Authorized service desks can install the patch via USB-C free of charge.",
+            "They must buy a replacement charging case at half price.",
+            "Customer support will mail a diagnostic laptop.",
+            "They should wait for Firmware v3.0 next autumn."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Jika ponsel gagal tersambung Bluetooth, meja layanan dapat memasang patch lewat kabel USB-C secara gratis."
+        },
+        {
+          "id": "toeic-05-q40",
+          "number": 40,
+          "sectionId": "toeic-reading",
+          "subTypeId": "toeic-part7-single",
+          "subTypeLabel": "Part 7: Business Reading",
+          "format": "mcq",
+          "stimulusId": "toeic-05-p7-2",
+          "prompt": "In paragraph 2 of the HarborView press release, the word \"commissioning\" / \"commissioned\" refers to ______.",
+          "choices": [
+            "officially putting the solar microgrid into active operation",
+            "canceling a utility contract due to storms",
+            "designing guest room lighting fixtures",
+            "demolishing an unused conference hall"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"newly commissioned rooftop solar-plus-battery microgrid\" bermakna sistem tersebut baru resmi dioperasikan/difungsikan."
+        }
+      ]
+    }
+  ]
+}

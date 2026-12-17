@@ -1,0 +1,1139 @@
+{
+  "id": "toafl-05",
+  "variantId": "toafl",
+  "language": "ar",
+  "packageNumber": 5,
+  "title": "TOAFL — Paket 5 (Bank Ekspansi Lanjutan)",
+  "subtitle": "Bank Soal Akademik Lengkap Berharakat Penuh (Fahm al-Masmu’ · Tarakib & Tahlil al-Khatha’ · Fahm al-Maqru’)",
+  "difficultyLabel": "TOAFL Akademik Lanjutan (Target ≥ 550)",
+  "totalQuestions": 40,
+  "totalDurationSec": 3600,
+  "officialScaleLabel": "Skala 310–677",
+  "passingBenchmarkLabel": "Target ≥ 550 (S2 / Timur Tengah)",
+  "sections": [
+    {
+      "id": "fahm-masmu",
+      "order": 1,
+      "title": "Qism 1: Fahm al-Masmu’ (Menyimak)",
+      "nativeTitle": "فَهْمُ الْمَسْمُوعِ",
+      "timeLimitSec": 900,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Dengarkan dialog pendek dan kuliah akademik bahasa Arab fusha dengan cermat, lalu pilih jawaban yang paling tepat.",
+      "subTypes": [
+        {
+          "id": "toafl-hiwar-qashir",
+          "label": "Hiwar Qashir (Dialog Singkat)",
+          "count": 6
+        },
+        {
+          "id": "toafl-muhadharah",
+          "label": "Muhadharah (Kuliah Singkat)",
+          "count": 4
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toafl-05-aud-1",
+          "kind": "audio",
+          "title": "Hiwar Qashir · Penyerahan Draf Skripsi",
+          "audioLocale": "ar-SA",
+          "audioRate": 0.9,
+          "audioAccentLabel": "Arab Fusha Standar (ar-SA)",
+          "audioSpeedLabel": "Tempo Resmi TOAFL (0.90×)",
+          "audioLines": [
+            {
+              "speaker": "الطَّالِبُ",
+              "role": "male",
+              "text": "أُسْتَاذِي الْفَاضِلُ، هَلْ أُسَلِّمُ مُسَوَّدَةَ الْبَحْثِ الْيَوْمَ أَمْ غَدًا؟",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "الدُّكْتُورُ",
+              "role": "male",
+              "text": "أَرْسِلْهَا إِلَيَّ عَبْرَ الْبَرِيدِ الْإِلِكْتُرُونِيِّ قَبْلَ السَّاعَةِ الرَّابِعَةِ عَصْرًا حَتَّى أَتَمَكَّنَ مِنْ مُرَاجَعَتِهَا قَبْلَ الِاجْتِمَاعِ الصَّبَاحِيِّ غَدًا.",
+              "pauseAfterMs": 450
+            }
+          ]
+        },
+        {
+          "id": "toafl-05-aud-2",
+          "kind": "audio",
+          "title": "Hiwar Qashir · Jadwal Pemeliharaan Laboratorium Bahasa",
+          "audioLocale": "ar-SA",
+          "audioRate": 0.9,
+          "audioAccentLabel": "Arab Fusha Standar (ar-SA)",
+          "audioSpeedLabel": "Tempo Resmi TOAFL (0.90×)",
+          "audioLines": [
+            {
+              "speaker": "الطَّالِبَةُ",
+              "role": "female",
+              "text": "لِمَاذَا بَابُ مُخْتَبَرِ الصَّوْتِيَّاتِ مُغْلَقٌ هَذَا الصَّبَاحَ؟",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "الْمُشْرِفَةُ",
+              "role": "female",
+              "text": "نَحْنُ نَقُومُ بِتَحْدِيثِ أَجْهِزَةِ التَّسْجِيلِ الْيَوْمَ، وَسَيُفْتَحُ الْمُخْتَبَرُ مُجَدَّدًا صَبَاحَ يَوْمِ الْأَرْبِعَاءِ.",
+              "pauseAfterMs": 450
+            }
+          ]
+        },
+        {
+          "id": "toafl-05-aud-3",
+          "kind": "audio",
+          "title": "Hiwar Qashir · Perubahan Lokasi Kelas Tafsir",
+          "audioLocale": "ar-SA",
+          "audioRate": 0.9,
+          "audioAccentLabel": "Arab Fusha Standar (ar-SA)",
+          "audioSpeedLabel": "Tempo Resmi TOAFL (0.90×)",
+          "audioLines": [
+            {
+              "speaker": "سَامِي",
+              "role": "male",
+              "text": "هَلْ سَتُعْقَدُ مُحَاضَرَةُ التَّفْسِيرِ فِي الْقَاعَةِ الثَّالِثَةِ كَالْمُعْتَادِ؟",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "سَلْمَى",
+              "role": "female",
+              "text": "لَا، نُقِلَتْ إِلَى الْمُدَرَّجِ الْكَبِيرِ بِالطَّابَقِ الْأَرْضِيِّ بِسَبَبِ زِيَادَةِ عَدَدِ الطُّلَّابِ الْمُسَجَّلِينَ.",
+              "pauseAfterMs": 450
+            }
+          ]
+        },
+        {
+          "id": "toafl-05-aud-4",
+          "kind": "audio",
+          "title": "Hiwar Qashir · Syarat Beasiswa Pertukaran Mahasiswa",
+          "audioLocale": "ar-SA",
+          "audioRate": 0.9,
+          "audioAccentLabel": "Arab Fusha Standar (ar-SA)",
+          "audioSpeedLabel": "Tempo Resmi TOAFL (0.90×)",
+          "audioLines": [
+            {
+              "speaker": "الطَّالِبَةُ",
+              "role": "female",
+              "text": "هَلْ يَكْفِي كَشْفُ الدَّرَجَاتِ لِلتَّقْدِيمِ عَلَى مِنْحَةِ التَّبَادُلِ الثَّقَافِيِّ؟",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "الْمُوَظَّفُ",
+              "role": "male",
+              "text": "عَلَيْكِ إِرْفَاقُ شَهَادَةِ إِتْقَانِ اللُّغَةِ الْعَرَبِيَّةِ وَخِطَابَيْ تَوْصِيَةٍ مِنْ أُسْتَاذَيْنِ أَيْضًا قَبْلَ نِهَايَةِ الشَّهْرِ.",
+              "pauseAfterMs": 450
+            }
+          ]
+        },
+        {
+          "id": "toafl-05-aud-5",
+          "kind": "audio",
+          "title": "Hiwar Qashir · Peminjaman Manuskrip Kuno",
+          "audioLocale": "ar-SA",
+          "audioRate": 0.9,
+          "audioAccentLabel": "Arab Fusha Standar (ar-SA)",
+          "audioSpeedLabel": "Tempo Resmi TOAFL (0.90×)",
+          "audioLines": [
+            {
+              "speaker": "الْبَاحِثُ",
+              "role": "male",
+              "text": "هَلْ يُسْمَحُ لِي بِاسْتِعَارَةِ هَذِهِ الْمَخْطُوطَةِ النَّادِرَةِ لِلْمَنْزِلِ؟",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "أَمِينُ الْأَرْشِيفِ",
+              "role": "male",
+              "text": "عَفْوًا، الْمَخْطُوطَاتُ التُّرَاثِيَّةُ لَا تَخْرُجُ مِنَ الْقِسْمِ، وَلَكِنْ يُمْكِنُكَ الِاطِّلَاعُ عَلَيْهَا دَاخِلَ قَاعَةِ الْمُطَالَعَةِ أَوْ تَصْوِيرُ النُّسْخَةِ الرَّقْمِيَّةِ.",
+              "pauseAfterMs": 450
+            }
+          ]
+        },
+        {
+          "id": "toafl-05-aud-6",
+          "kind": "audio",
+          "title": "Hiwar Qashir · Persiapan Diskusi Panel Sastra",
+          "audioLocale": "ar-SA",
+          "audioRate": 0.9,
+          "audioAccentLabel": "Arab Fusha Standar (ar-SA)",
+          "audioSpeedLabel": "Tempo Resmi TOAFL (0.90×)",
+          "audioLines": [
+            {
+              "speaker": "مَرْيَمُ",
+              "role": "female",
+              "text": "أَلَمْ تَنْتَهِ مِنْ إِعْدَادِ الْعَرْضِ التَّقْدِيمِيِّ لِحَلْقَةِ النِّقَاشِ؟",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "خَالِدٌ",
+              "role": "male",
+              "text": "بَقِيَ لِي فَقَطْ تَنْسِيقُ الشَّرَائِحِ الْأَخِيرَةِ، وَسَأَكُونُ جَاهِزًا تَمَامًا قَبْلَ الِاسْتِرَاحَةِ.",
+              "pauseAfterMs": 450
+            }
+          ]
+        },
+        {
+          "id": "toafl-05-aud-7",
+          "kind": "audio",
+          "title": "Muhadharah · Sejarah Observatorium Astronomi Islam",
+          "audioLocale": "ar-SA",
+          "audioRate": 0.9,
+          "audioAccentLabel": "Arab Fusha Standar (ar-SA)",
+          "audioSpeedLabel": "Tempo Resmi TOAFL (0.90×)",
+          "audioLines": [
+            {
+              "speaker": "الْأُسْتَاذُ",
+              "role": "narrator",
+              "text": "بَنَى الْمُسْلِمُونَ فِي الْعُصُورِ الْوُسْطَى مَرَاصِدَ فَلَكِيَّةً مُتَطَوِّرَةً فِي بَغْدَادَ وَمَرَاغَةَ وَسَمَرْقَنْدَ، لَمْ تَكُنْ مُجَرَّدَ أَمَاكِنَ لِمُرَاقَبَةِ النُّجُومِ فَحَسْبُ، بَلْ مَعَاهِدَ عِلْمِيَّةً مُتَكَامِلَةً تَضُمُّ مَكْتَبَاتٍ وَوِرَشًا لِصِنَاعَةِ الْأَسْطُرْلَابِ الدَّقِيقِ.",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "الْأُسْتَاذُ",
+              "role": "narrator",
+              "text": "وَقَدِ اعْتَمَدَ الْفَلَكِيُّونَ فِيهَا عَلَى الرَّصْدِ الْمُسْتَمِرِّ لِسَنَوَاتٍ طَوِيلَةٍ لِإِعْدَادِ الزِّيجَاتِ أَيِ الْجَدَاوِلِ الْفَلَكِيَّةِ الَّتِي سَاعَدَتْ فِي تَحْدِيدِ الْمَوَاقِيتِ وَالْمِلَاحَةِ الْبَحْرِيَّةِ بِدِقَّةٍ فَائِقَةٍ.",
+              "pauseAfterMs": 450
+            }
+          ]
+        },
+        {
+          "id": "toafl-05-aud-8",
+          "kind": "audio",
+          "title": "Muhadharah · Pengaruh Bahasa Arab Terhadap Kosakata Ilmiah Global",
+          "audioLocale": "ar-SA",
+          "audioRate": 0.9,
+          "audioAccentLabel": "Arab Fusha Standar (ar-SA)",
+          "audioSpeedLabel": "Tempo Resmi TOAFL (0.90×)",
+          "audioLines": [
+            {
+              "speaker": "الدُّكْتُورَةُ",
+              "role": "narrator",
+              "text": "دَخَلَتْ مِئَاتُ الْمُصْطَلَحَاتِ الْعَرَبِيَّةِ إِلَى اللُّغَاتِ الْأُورُوبِّيَّةِ عَبْرَ تَرْجَمَةِ الْمُؤَلَّفَاتِ الْعِلْمِيَّةِ فِي الْأَنْدَلُسِ، وَلَا سِيَّمَا فِي مَجَالَاتِ الرِّيَاضِيَّاتِ وَالْكِيمْيَاءِ وَالطِّبِّ.",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "الدُّكْتُورَةُ",
+              "role": "narrator",
+              "text": "فَكَلِمَاتٌ شَائِعَةٌ مِثْلُ الْجَبْرِ وَالْخَوَارِزْمِيَّةِ وَالْكِيمْيَاءِ وَالصِّفْرِ تَعْكِسُ تَأْثِيرَ التَّأْلِيفِ الْعَرَبِيِّ الَّذِي وَفَّرَ لِلْعَالَمِ أَدَوَاتٍ مَفْهُومِيَّةً أَسْهَمَتْ فِي نَهْضَةِ الْعُلُومِ الْحَدِيثَةِ.",
+              "pauseAfterMs": 450
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toafl-05-q1",
+          "number": 1,
+          "sectionId": "fahm-masmu",
+          "subTypeId": "toafl-hiwar-qashir",
+          "subTypeLabel": "Hiwar Qashir (Dialog Singkat)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-aud-1",
+          "prompt": "مَتَى يَجِبُ عَلَى الطَّالِبِ إِرْسَالُ مُسَوَّدَةِ الْبَحْثِ؟",
+          "choices": [
+            "بَعْدَ الِاجْتِمَاعِ الصَّبَاحِيِّ غَدًا",
+            "الْيَوْمَ قَبْلَ السَّاعَةِ الرَّابِعَةِ عَصْرًا",
+            "فِي نِهَايَةِ الْأُسْبُوعِ الْمُقْبِلِ",
+            "صَبَاحَ يَوْمِ الْجُمُعَةِ الْقَادِمِ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Dosen meminta mahasiswa mengirim draf melalui surel sebelum pukul 16:00 hari ini agar sempat direview sebelum rapat besok pagi."
+        },
+        {
+          "id": "toafl-05-q2",
+          "number": 2,
+          "sectionId": "fahm-masmu",
+          "subTypeId": "toafl-hiwar-qashir",
+          "subTypeLabel": "Hiwar Qashir (Dialog Singkat)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-aud-2",
+          "prompt": "مَا سَبَبُ إِغْلَاقِ مُخْتَبَرِ الصَّوْتِيَّاتِ هَذَا الصَّبَاحَ؟",
+          "choices": [
+            "تَغْيِيرُ جَدْوَلِ الِامْتِحَانَاتِ النِّهَائِيَّةِ",
+            "تَعَطُّلُ شَبَكَةِ الْكَهْرَبَاءِ فِي الْكُلِّيَّةِ",
+            "تَحْدِيثُ أَجْهِزَةِ التَّسْجِيلِ الصَّوْتِيِّ",
+            "إِقَامَةُ حَفْلِ التَّخَرُّجِ دَاخِلَ الْقَاعَةِ"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pengawas menyatakan laboratorium ditutup hari ini karena pembaruan perangkat perekam suara dan buka lagi Rabu pagi."
+        },
+        {
+          "id": "toafl-05-q3",
+          "number": 3,
+          "sectionId": "fahm-masmu",
+          "subTypeId": "toafl-hiwar-qashir",
+          "subTypeLabel": "Hiwar Qashir (Dialog Singkat)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-aud-3",
+          "prompt": "لِمَاذَا نُقِلَتْ مُحَاضَرَةُ التَّفْسِيرِ إِلَى الْمُدَرَّجِ الْكَبِيرِ؟",
+          "choices": [
+            "لِأَنَّ الْقَاعَةَ الثَّالِثَةَ بَعِيدَةٌ عَنِ الْمَكْتَبَةِ",
+            "بِسَبَبِ زِيَادَةِ عَدَدِ الطُّلَّابِ الْمُسَجَّلِينَ",
+            "بِسَبَبِ انْقِطَاعِ التَّيَّارِ فِي الطَّابَقِ الْأَعْلَى",
+            "لِأَنَّ الْأُسْتَاذَ سَيَغِيبُ عَنِ الْمُحَاضَرَةِ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Salma menjelaskan kuliah dipindahkan ke auditorium lantai dasar karena bertambahnya jumlah mahasiswa terdaftar."
+        },
+        {
+          "id": "toafl-05-q4",
+          "number": 4,
+          "sectionId": "fahm-masmu",
+          "subTypeId": "toafl-hiwar-qashir",
+          "subTypeLabel": "Hiwar Qashir (Dialog Singkat)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-aud-4",
+          "prompt": "مَاذَا تَحْتَاجُ الطَّالِبَةُ إِضَافَةً إِلَى كَشْفِ الدَّرَجَاتِ؟",
+          "choices": [
+            "شَهَادَةَ إِتْقَانِ الْعَرَبِيَّةِ وَخِطَابَيْ تَوْصِيَةٍ",
+            "بِطَاقَةَ الْمَكْتَبَةِ وَتَقْرِيرًا طِبِّيًّا",
+            "رَسْمَ تَسْجِيلٍ لِلدَّوْرَةِ الصَّيْفِيَّةِ",
+            "جَوَازَ سَفَرٍ وَصُورَةً شَمْسِيَّةً فَقَطْ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Petugas meminta lampiran sertifikat kemahiran bahasa Arab dan dua surat rekomendasi dari dua dosen."
+        },
+        {
+          "id": "toafl-05-q5",
+          "number": 5,
+          "sectionId": "fahm-masmu",
+          "subTypeId": "toafl-hiwar-qashir",
+          "subTypeLabel": "Hiwar Qashir (Dialog Singkat)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-aud-5",
+          "prompt": "كَيْفَ يُمْكِنُ لِلْبَاحِثِ الِاسْتِفَادَةُ مِنَ الْمَخْطُوطَةِ النَّادِرَةِ؟",
+          "choices": [
+            "بِشِرَاءِ نُسْخَةٍ مَطْبُوعَةٍ مِنْ مَعْرِضِ الْكِتَابِ",
+            "بِاسْتِعَارَتِهَا إِلَى الْمَنْزِلِ لِمُدَّةِ ثَلَاثَةِ أَيَّامٍ",
+            "بِالِاطِّلَاعِ عَلَيْهَا فِي قَاعَةِ الْمُطَالَعَةِ أَوْ تَصْوِيرِ النُّسْخَةِ الرَّقْمِيَّةِ",
+            "بِطَلَبِ إِرْسَالِهَا عَبْرَ الْبَرِيدِ السَّرِيعِ"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Manuskrip warisan tidak boleh dibawa pulang, tetapi dapat ditelaah di ruang baca atau disalin dari versi digital."
+        },
+        {
+          "id": "toafl-05-q6",
+          "number": 6,
+          "sectionId": "fahm-masmu",
+          "subTypeId": "toafl-hiwar-qashir",
+          "subTypeLabel": "Hiwar Qashir (Dialog Singkat)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-aud-6",
+          "prompt": "مَا وَضْعُ خَالِدٍ فِي إِعْدَادِ الْعَرْضِ التَّقْدِيمِيِّ؟",
+          "choices": [
+            "انْتَهَى مِنْهُ تَمَامًا مُنْذُ لَيْلَةِ الْأَمْسِ",
+            "لَمْ يَبْدَأْ بَعْدُ بِسَبَبِ كَثْرَةِ الْأَعْمَالِ",
+            "قَرَّرَ إِلْغَاءَ مُشَارَكَتِهِ فِي حَلْقَةِ النِّقَاشِ",
+            "بَقِيَ لَهُ تَنْسِيقُ الشَّرَائِحِ الْأَخِيرَةِ فَقَطْ"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Khalid menyatakan ia hanya tinggal merapikan slide-slide terakhir dan akan siap sebelum jam istirahat."
+        },
+        {
+          "id": "toafl-05-q7",
+          "number": 7,
+          "sectionId": "fahm-masmu",
+          "subTypeId": "toafl-muhadharah",
+          "subTypeLabel": "Muhadharah (Kuliah Singkat)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-aud-7",
+          "prompt": "مَا الْمَقْصُودُ بِـ«الزِّيجَاتِ» فِي الْمُحَاضَرَةِ؟",
+          "choices": [
+            "الْقِبَابُ الْهَنْدَسِيَّةُ فَوْقَ الْمَسَاجِدِ",
+            "الْجَدَاوِلُ الْفَلَكِيَّةُ الْمَبْنِيَّةُ عَلَى الرَّصْدِ الْمُسْتَمِرِّ",
+            "السُّفُنُ التِّجَارِيَّةُ فِي الْمُحِيطِ الْهِنْدِيِّ",
+            "الْكُتُبُ الطِّبِّيَّةُ الْمُتَرْجَمَةُ عَنِ الْيُونَانِيَّةِ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Dosen mendefinisikan «الزِّيجَاتِ» secara langsung sebagai tabel astronomi («الْجَدَاوِلِ الْفَلَكِيَّةِ») hasil pengamatan bertahun-tahun."
+        },
+        {
+          "id": "toafl-05-q8",
+          "number": 8,
+          "sectionId": "fahm-masmu",
+          "subTypeId": "toafl-muhadharah",
+          "subTypeLabel": "Muhadharah (Kuliah Singkat)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-aud-7",
+          "prompt": "أَيُّ جِهَازٍ صُنِعَ فِي وِرَشِ الْمَرَاصِدِ الْإِسْلَامِيَّةِ وَفْقًا لِلنَّصِّ؟",
+          "choices": [
+            "الْمِجْهَرُ الضَّوْئِيُّ",
+            "الْبُوصَلَةُ الْكَهْرَبَائِيَّةُ",
+            "الْأَسْطُرْلَابُ الدَّقِيقُ",
+            "السَّاعَةُ الرَّقْمِيَّةُ"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kuliah menyebutkan lokakarya observatorium membuat astrolab presisi («الْأَسْطُرْلَابِ الدَّقِيقِ»)."
+        },
+        {
+          "id": "toafl-05-q9",
+          "number": 9,
+          "sectionId": "fahm-masmu",
+          "subTypeId": "toafl-muhadharah",
+          "subTypeLabel": "Muhadharah (Kuliah Singkat)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-aud-8",
+          "prompt": "عَبْرَ أَيِّ طَرِيقٍ دَخَلَتِ الْمُصْطَلَحَاتُ الْعَرَبِيَّةُ إِلَى اللُّغَاتِ الْأُورُوبِّيَّةِ؟",
+          "choices": [
+            "تَرْجَمَةُ الْمُؤَلَّفَاتِ الْعِلْمِيَّةِ فِي الْأَنْدَلُسِ",
+            "الْإِذَاعَةُ الْمَرْئِيَّةُ فِي الْقَرْنِ الْعِشْرِينَ",
+            "اتِّفَاقِيَّاتُ السِّيَاحَةِ الْحَدِيثَةِ",
+            "مَعَارِضُ الْفُنُونِ التَّشْكِيلِيَّةِ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pembicara menjelaskan ratusan istilah Arab masuk ke Eropa melalui penerjemahan karya ilmiah di Andalusia."
+        },
+        {
+          "id": "toafl-05-q10",
+          "number": 10,
+          "sectionId": "fahm-masmu",
+          "subTypeId": "toafl-muhadharah",
+          "subTypeLabel": "Muhadharah (Kuliah Singkat)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-aud-8",
+          "prompt": "مِنَ الْأَمْثِلَةِ الَّتِي ذَكَرَتْهَا الدُّكْتُورَةُ لِلْكَلِمَاتِ ذَاتِ الْأَصْلِ الْعَرَبِيِّ:",
+          "choices": [
+            "الْجَبْرُ وَالصِّفْرُ",
+            "التِّلِيفُونُ وَالرَّادِيُو",
+            "الْبِرْلَمَانُ وَالدِّبْلُومَاسِيَّةُ",
+            "الْأُوبِرَا وَالسِّينَمَا"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kuliah mencontohkan istilah aljabar («الْجَبْرِ»), algoritma («الْخَوَارِزْمِيَّةِ»), kimia, dan nol («الصِّفْرِ»)."
+        }
+      ]
+    },
+    {
+      "id": "tarakib",
+      "order": 2,
+      "title": "Qism 2: At-Tarakib wa at-Ta’birat (Nahwu & Sharf)",
+      "nativeTitle": "التَّرَاكِيبُ وَالتَّعْبِيرَاتُ",
+      "timeLimitSec": 1500,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Lengkapi kalimat dengan struktur i’rab yang tepat (Ikmal al-Jumlah) dan temukan tepat satu kesalahan nahwu/sharf pada bagian (A)–(D).",
+      "subTypes": [
+        {
+          "id": "toafl-ikmal",
+          "label": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "count": 10
+        },
+        {
+          "id": "toafl-error-id",
+          "label": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "count": 10
+        }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "id": "toafl-05-q11",
+          "number": 11,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-ikmal",
+          "subTypeLabel": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "format": "mcq",
+          "prompt": "رَأَيْتُ ______ يَحْمِلُ كُتُبًا كَثِيرَةً أَمَامَ بَوَّابَةِ الْجَامِعَةِ.",
+          "promptSub": "اخْتَرِ الْكَلِمَةَ أَوِ الْعِبَارَةَ الْمُنَاسِبَةَ لِإِكْمَالِ الْجُمْلَةِ التَّالِيَةِ.",
+          "choices": [
+            "أَخُوكَ",
+            "أَخِيكَ",
+            "أَخَاكَ",
+            "إِخْوَتُكَ"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Al-asma’ al-khamsah sebagai maf’ul bih (objek dari «رَأَيْتُ») wajib manshub dengan alif → «أَخَاكَ»."
+        },
+        {
+          "id": "toafl-05-q12",
+          "number": 12,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-ikmal",
+          "subTypeLabel": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "format": "mcq",
+          "prompt": "فِي الْمُؤْتَمَرِ خَمْسَةَ عَشَرَ ______ مِنْ مُخْتَلِفِ الْجَامِعَاتِ الدَّوْلِيَّةِ.",
+          "promptSub": "اخْتَرِ الْكَلِمَةَ أَوِ الْعِبَارَةَ الْمُنَاسِبَةَ لِإِكْمَالِ الْجُمْلَةِ التَّالِيَةِ.",
+          "choices": [
+            "بَاحِثًا",
+            "بَاحِثُونَ",
+            "بَاحِثٍ",
+            "بَاحِثِينَ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Tamyiz bilangan 11–99 («خَمْسَةَ عَشَرَ») wajib berupa isim mufrad manshub → «بَاحِثًا»."
+        },
+        {
+          "id": "toafl-05-q13",
+          "number": 13,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-ikmal",
+          "subTypeLabel": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "format": "mcq",
+          "prompt": "سَافَرَ الطُّلَّابُ إِلَى الْخَارِجِ ______ فِي التَّعَمُّقِ فِي الدِّرَاسَاتِ الْعُلْيَا.",
+          "promptSub": "اخْتَرِ الْكَلِمَةَ أَوِ الْعِبَارَةَ الْمُنَاسِبَةَ لِإِكْمَالِ الْجُمْلَةِ التَّالِيَةِ.",
+          "choices": [
+            "رَاغِبٌ",
+            "رَغْبَةً",
+            "رَغِبَ",
+            "رَغْبَةٍ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Maf’ul li-ajlih (alasan perbuatan, «كَرَغْبَةٍ/رَغْبَةً») berbentuk mashdar qalbi manshub → «رَغْبَةً»."
+        },
+        {
+          "id": "toafl-05-q14",
+          "number": 14,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-ikmal",
+          "subTypeLabel": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "format": "mcq",
+          "prompt": "عَادَ الْفَرِيقُ الْبَحْثِيُّ مِنَ الرِّحْلَةِ الْعِلْمِيَّةِ ______ بِالنَّتَائِجِ الْمُثْمِرَةِ.",
+          "promptSub": "اخْتَرِ الْكَلِمَةَ أَوِ الْعِبَارَةَ الْمُنَاسِبَةَ لِإِكْمَالِ الْجُمْلَةِ التَّالِيَةِ.",
+          "choices": [
+            "مَسْرُورًا",
+            "مَسْرُورُونَ",
+            "مَسْرُورٌ",
+            "مَسْرُورٍ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Hal (keadaan shahibul hal «الْفَرِيقُ» yang mufrad mudzakkar) wajib nakirah manshub → «مَسْرُورًا»."
+        },
+        {
+          "id": "toafl-05-q15",
+          "number": 15,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-ikmal",
+          "subTypeLabel": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "format": "mcq",
+          "prompt": "صَلَّيْتُ فِي ______ كَثِيرَةٍ أَثْنَاءَ زِيَارَتِي لِمَدِينَةِ الْقَاهِرَةِ.",
+          "promptSub": "اخْتَرِ الْكَلِمَةَ أَوِ الْعِبَارَةَ الْمُنَاسِبَةَ لِإِكْمَالِ الْجُمْلَةِ التَّالِيَةِ.",
+          "choices": [
+            "مَسَاجِدٍ",
+            "مَسَاجِدُ",
+            "مَسَاجِدًا",
+            "مَسَاجِدَ"
+          ],
+          "answerIndex": 3,
+          "explanationId": "«مَسَاجِدَ» adalah isim ghairu munsharif (shighah muntahal jumu’) tanpa ال atau idhafah, sehingga saat majrur ditandai fathah → «مَسَاجِدَ»."
+        },
+        {
+          "id": "toafl-05-q16",
+          "number": 16,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-ikmal",
+          "subTypeLabel": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "format": "mcq",
+          "prompt": "إِنْ تَتَعَاوَنُوا فِي إِنْجَازِ الْمَشْرُوعِ ______ ثِمَارَ النَّجَاحِ سَرِيعًا.",
+          "promptSub": "اخْتَرِ الْكَلِمَةَ أَوِ الْعِبَارَةَ الْمُنَاسِبَةَ لِإِكْمَالِ الْجُمْلَةِ التَّالِيَةِ.",
+          "choices": [
+            "تَحْصُدُونَ",
+            "تَحْصُدُوا",
+            "حَصَدْتُمُ",
+            "تَحْصُدْ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Huruf syarat jazim «إِنْ» menjazmkan fi’il syarat («تَتَعَاوَنُوا») dan jawab syarat af’alul khamsah dengan membuang nun → «تَحْصُدُوا»."
+        },
+        {
+          "id": "toafl-05-q17",
+          "number": 17,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-ikmal",
+          "subTypeLabel": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "format": "mcq",
+          "prompt": "اجْتَهَدَ الدَّارِسُ فِي حِفْظِ الْمُفْرَدَاتِ ______ عَظِيمًا.",
+          "promptSub": "اخْتَرِ الْكَلِمَةَ أَوِ الْعِبَارَةَ الْمُنَاسِبَةَ لِإِكْمَالِ الْجُمْلَةِ التَّالِيَةِ.",
+          "choices": [
+            "اجْتِهَادًا",
+            "اجْتِهَادٌ",
+            "اجْتِهَادٍ",
+            "مُجْتَهِدًا"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Maf’ul muthlaq mubayyin lin-nau’ dari fi’il «اجْتَهَدَ» memakai mashdar manshubnya → «اجْتِهَادًا»."
+        },
+        {
+          "id": "toafl-05-q18",
+          "number": 18,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-ikmal",
+          "subTypeLabel": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "format": "mcq",
+          "prompt": "مَا زَالَ ______ الْجَامِعَةِ يُوَلُّونَ اهْتِمَامًا بِالْبَحْثِ التَّطْبِيقِيِّ.",
+          "promptSub": "اخْتَرِ الْكَلِمَةَ أَوِ الْعِبَارَةَ الْمُنَاسِبَةَ لِإِكْمَالِ الْجُمْلَةِ التَّالِيَةِ.",
+          "choices": [
+            "أَسَاتِذَةُ",
+            "أَسَاتِذَةَ",
+            "أَسَاتِذَةٍ",
+            "أُسْتَاذًا"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Isim «مَا زَالَ» (saudara كَانَ) wajib marfu’ dengan dhammah tanpa tanwin karena menjadi mudhaf → «أَسَاتِذَةُ»."
+        },
+        {
+          "id": "toafl-05-q19",
+          "number": 19,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-ikmal",
+          "subTypeLabel": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "format": "mcq",
+          "prompt": "كَرَّمَتْ عَمَادَةُ الْكُلِّيَّةِ الطَّالِبَاتِ ______ حَصَلْنَ عَلَى الْمَرْكَزِ الْأَوَّلِ.",
+          "promptSub": "اخْتَرِ الْكَلِمَةَ أَوِ الْعِبَارَةَ الْمُنَاسِبَةَ لِإِكْمَالِ الْجُمْلَةِ التَّالِيَةِ.",
+          "choices": [
+            "الَّذِينَ",
+            "اللَّتَانِ",
+            "الَّتِي",
+            "اللَّاتِي"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Isim mawshul yang tepat untuk jamak mu’annats berakal «الطَّالِبَاتِ» adalah «اللَّاتِي»."
+        },
+        {
+          "id": "toafl-05-q20",
+          "number": 20,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-ikmal",
+          "subTypeLabel": "Ikmal al-Jumlah (Nahwu & Sharf)",
+          "format": "mcq",
+          "prompt": "لَعَلَّ اللَّجْنَةَ ______ بِإِصْدَارِ التَّقْرِيرِ السَّنَوِيِّ فِي مَوْعِدِهِ.",
+          "promptSub": "اخْتَرِ الْكَلِمَةَ أَوِ الْعِبَارَةَ الْمُنَاسِبَةَ لِإِكْمَالِ الْجُمْلَةِ التَّالِيَةِ.",
+          "choices": [
+            "مُلْتَزِمَةٍ",
+            "مُلْتَزِمَةٌ",
+            "مُلْتَزِمَةً",
+            "مُلْتَزِمُونَ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Khabar «لَعَلَّ» wajib marfu’ dan selaras mu’annats mufrad dengan «اللَّجْنَةَ» → «مُلْتَزِمَةٌ»."
+        },
+        {
+          "id": "toafl-05-q21",
+          "number": 21,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-error-id",
+          "subTypeLabel": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "format": "error-id",
+          "prompt": "حَضَرَ <u>ثَلَاثَةُ</u> (A) <u>طَالِبٍ</u> (B) إِلَى <u>الْمُخْتَبَرِ</u> (C) <u>مُبَكِّرِينَ</u> (D).",
+          "promptSub": "اخْتَرِ الْجُزْءَ الَّذِي تَحْتَهُ خَطٌّ وَيَحْتَوِي عَلَى خَطَأٍ نَحْوِيٍّ أَوْ صَرْفِيٍّ (A / B / C / D).",
+          "errorSentenceParts": [
+            { "text": "حَضَرَ " },
+            { "text": "ثَلَاثَةُ", "segment": "A" },
+            { "text": " " },
+            { "text": "طَالِبٍ", "segment": "B" },
+            { "text": " إِلَى " },
+            { "text": "الْمُخْتَبَرِ", "segment": "C" },
+            { "text": " " },
+            { "text": "مُبَكِّرِينَ", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) ثَلَاثَةُ",
+            "(B) طَالِبٍ",
+            "(C) الْمُخْتَبَرِ",
+            "(D) مُبَكِّرِينَ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bagian (B) salah: ma’dud setelah bilangan 3–10 («ثَلَاثَةُ») wajib berbentuk jamak majrur («طُلَّابٍ»), bukan mufrad «طَالِبٍ»."
+        },
+        {
+          "id": "toafl-05-q22",
+          "number": 22,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-error-id",
+          "subTypeLabel": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "format": "error-id",
+          "prompt": "<u>لَنْ</u> (A) <u>يَتَأَخَّرُ</u> (B) <u>الْمُتَفَوِّقُونَ</u> (C) عَنْ <u>مَوْعِدِ الْمُحَاضَرَةِ</u> (D).",
+          "promptSub": "اخْتَرِ الْجُزْءَ الَّذِي تَحْتَهُ خَطٌّ وَيَحْتَوِي عَلَى خَطَأٍ نَحْوِيٍّ أَوْ صَرْفِيٍّ (A / B / C / D).",
+          "errorSentenceParts": [
+            { "text": "لَنْ", "segment": "A" },
+            { "text": " " },
+            { "text": "يَتَأَخَّرُ", "segment": "B" },
+            { "text": " " },
+            { "text": "الْمُتَفَوِّقُونَ", "segment": "C" },
+            { "text": " عَنْ " },
+            { "text": "مَوْعِدِ الْمُحَاضَرَةِ", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) لَنْ",
+            "(B) يَتَأَخَّرُ",
+            "(C) الْمُتَفَوِّقُونَ",
+            "(D) مَوْعِدِ الْمُحَاضَرَةِ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bagian (B) salah: setelah huruf nashab «لَنْ», fi’il mudhari’ wajib manshub dengan fathah → «يَتَأَخَّرَ» bukan «يَتَأَخَّرُ»."
+        },
+        {
+          "id": "toafl-05-q23",
+          "number": 23,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-error-id",
+          "subTypeLabel": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "format": "error-id",
+          "prompt": "كَافَأَ <u>الْمُدِيرُ</u> (A) <u>الْمُوَظَّفُونَ</u> (B) <u>الْمُخْلِصِينَ</u> (C) فِي <u>عَمَلِهِمْ</u> (D).",
+          "promptSub": "اخْتَرِ الْجُزْءَ الَّذِي تَحْتَهُ خَطٌّ وَيَحْتَوِي عَلَى خَطَأٍ نَحْوِيٍّ أَوْ صَرْفِيٍّ (A / B / C / D).",
+          "errorSentenceParts": [
+            { "text": "كَافَأَ " },
+            { "text": "الْمُدِيرُ", "segment": "A" },
+            { "text": " " },
+            { "text": "الْمُوَظَّفُونَ", "segment": "B" },
+            { "text": " " },
+            { "text": "الْمُخْلِصِينَ", "segment": "C" },
+            { "text": " فِي " },
+            { "text": "عَمَلِهِمْ", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) الْمُدِيرُ",
+            "(B) الْمُوَظَّفُونَ",
+            "(C) الْمُخْلِصِينَ",
+            "(D) عَمَلِهِمْ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bagian (B) salah: maf’ul bih jamak mudzakkar salim wajib manshub dengan ya’ agar selaras dengan na’at «الْمُخْلِصِينَ» → seharusnya «الْمُوَظَّفِينَ»."
+        },
+        {
+          "id": "toafl-05-q24",
+          "number": 24,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-error-id",
+          "subTypeLabel": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "format": "error-id",
+          "prompt": "سَلَّمْتُ <u>عَلَى</u> (A) <u>أَبُوكَ</u> (B) أَمَامَ <u>بَابِ الْمَسْجِدِ</u> (C) <u>بَعْدَ الصَّلَاةِ</u> (D).",
+          "promptSub": "اخْتَرِ الْجُزْءَ الَّذِي تَحْتَهُ خَطٌّ وَيَحْتَوِي عَلَى خَطَأٍ نَحْوِيٍّ أَوْ صَرْفِيٍّ (A / B / C / D).",
+          "errorSentenceParts": [
+            { "text": "سَلَّمْتُ " },
+            { "text": "عَلَى", "segment": "A" },
+            { "text": " " },
+            { "text": "أَبُوكَ", "segment": "B" },
+            { "text": " أَمَامَ " },
+            { "text": "بَابِ الْمَسْجِدِ", "segment": "C" },
+            { "text": " " },
+            { "text": "بَعْدَ الصَّلَاةِ", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) عَلَى",
+            "(B) أَبُوكَ",
+            "(C) بَابِ الْمَسْجِدِ",
+            "(D) بَعْدَ الصَّلَاةِ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bagian (B) salah: al-asma’ al-khamsah setelah huruf jar «عَلَى» wajib majrur dengan ya’ → «أَبِيكَ» bukan «أَبُوكَ»."
+        },
+        {
+          "id": "toafl-05-q25",
+          "number": 25,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-error-id",
+          "subTypeLabel": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "format": "error-id",
+          "prompt": "<u>بَاتَتِ</u> (A) <u>الْمُمَرِّضَاتُ</u> (B) <u>سَاهِرَاتٌ</u> (C) لِرِعَايَةِ <u>الْمَرْضَى</u> (D).",
+          "promptSub": "اخْتَرِ الْجُزْءَ الَّذِي تَحْتَهُ خَطٌّ وَيَحْتَوِي عَلَى خَطَأٍ نَحْوِيٍّ أَوْ صَرْفِيٍّ (A / B / C / D).",
+          "errorSentenceParts": [
+            { "text": "بَاتَتِ", "segment": "A" },
+            { "text": " " },
+            { "text": "الْمُمَرِّضَاتُ", "segment": "B" },
+            { "text": " " },
+            { "text": "سَاهِرَاتٌ", "segment": "C" },
+            { "text": " لِرِعَايَةِ " },
+            { "text": "الْمَرْضَى", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) بَاتَتِ",
+            "(B) الْمُمَرِّضَاتُ",
+            "(C) سَاهِرَاتٌ",
+            "(D) الْمَرْضَى"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Bagian (C) salah: khabar «بَاتَ» (saudara كَانَ) untuk jamak mu’annats salim wajib manshub dengan kasrah → «سَاهِرَاتٍ» bukan dhammah."
+        },
+        {
+          "id": "toafl-05-q26",
+          "number": 26,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-error-id",
+          "subTypeLabel": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "format": "error-id",
+          "prompt": "<u>لَمْ</u> (A) <u>يُقَصِّرُونَ</u> (B) <u>الْعُلَمَاءُ</u> (C) فِي <u>خِدْمَةِ الْمَعْرِفَةِ</u> (D).",
+          "promptSub": "اخْتَرِ الْجُزْءَ الَّذِي تَحْتَهُ خَطٌّ وَيَحْتَوِي عَلَى خَطَأٍ نَحْوِيٍّ أَوْ صَرْفِيٍّ (A / B / C / D).",
+          "errorSentenceParts": [
+            { "text": "لَمْ", "segment": "A" },
+            { "text": " " },
+            { "text": "يُقَصِّرُونَ", "segment": "B" },
+            { "text": " " },
+            { "text": "الْعُلَمَاءُ", "segment": "C" },
+            { "text": " فِي " },
+            { "text": "خِدْمَةِ الْمَعْرِفَةِ", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) لَمْ",
+            "(B) يُقَصِّرُونَ",
+            "(C) الْعُلَمَاءُ",
+            "(D) خِدْمَةِ الْمَعْرِفَةِ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bagian (B) salah: fi’il yang mendahului fa’il zhahir («الْعُلَمَاءُ») wajib mufrad tanpa wawu jamak dan majzum setelah «لَمْ» → «يُقَصِّرِ»."
+        },
+        {
+          "id": "toafl-05-q27",
+          "number": 27,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-error-id",
+          "subTypeLabel": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "format": "error-id",
+          "prompt": "قَرَأْتُ <u>رِوَايَتَانِ</u> (A) <u>شَهِيرَتَيْنِ</u> (B) عَنِ <u>التَّارِيخِ</u> (C) <u>الْأَنْدَلُسِيِّ</u> (D).",
+          "promptSub": "اخْتَرِ الْجُزْءَ الَّذِي تَحْتَهُ خَطٌّ وَيَحْتَوِي عَلَى خَطَأٍ نَحْوِيٍّ أَوْ صَرْفِيٍّ (A / B / C / D).",
+          "errorSentenceParts": [
+            { "text": "قَرَأْتُ " },
+            { "text": "رِوَايَتَانِ", "segment": "A" },
+            { "text": " " },
+            { "text": "شَهِيرَتَيْنِ", "segment": "B" },
+            { "text": " عَنِ " },
+            { "text": "التَّارِيخِ", "segment": "C" },
+            { "text": " " },
+            { "text": "الْأَنْدَلُسِيِّ", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) رِوَايَتَانِ",
+            "(B) شَهِيرَتَيْنِ",
+            "(C) التَّارِيخِ",
+            "(D) الْأَنْدَلُسِيِّ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Bagian (A) salah: maf’ul bih mutsanna wajib manshub dengan ya’ agar selaras dengan na’at «شَهِيرَتَيْنِ» → «رِوَايَتَيْنِ»."
+        },
+        {
+          "id": "toafl-05-q28",
+          "number": 28,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-error-id",
+          "subTypeLabel": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "format": "error-id",
+          "prompt": "إِنَّ <u>لِلْقِرَاءَةِ</u> (A) الْيَوْمِيَّةِ <u>فَائِدَةٌ</u> (B) <u>كَبِيرَةً</u> (C) فِي <u>تَنْمِيَةِ الْعَقْلِ</u> (D).",
+          "promptSub": "اخْتَرِ الْجُزْءَ الَّذِي تَحْتَهُ خَطٌّ وَيَحْتَوِي عَلَى خَطَأٍ نَحْوِيٍّ أَوْ صَرْفِيٍّ (A / B / C / D).",
+          "errorSentenceParts": [
+            { "text": "إِنَّ " },
+            { "text": "لِلْقِرَاءَةِ", "segment": "A" },
+            { "text": " الْيَوْمِيَّةِ " },
+            { "text": "فَائِدَةٌ", "segment": "B" },
+            { "text": " " },
+            { "text": "كَبِيرَةً", "segment": "C" },
+            { "text": " فِي " },
+            { "text": "تَنْمِيَةِ الْعَقْلِ", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) لِلْقِرَاءَةِ",
+            "(B) فَائِدَةٌ",
+            "(C) كَبِيرَةً",
+            "(D) تَنْمِيَةِ الْعَقْلِ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bagian (B) salah: «فَائِدَةٌ» adalah isim «إِنَّ» mu’akhkhar yang wajib manshub (selaras na’at «كَبِيرَةً») → seharusnya «فَائِدَةً»."
+        },
+        {
+          "id": "toafl-05-q29",
+          "number": 29,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-error-id",
+          "subTypeLabel": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "format": "error-id",
+          "prompt": "<u>الْبَاحِثُ</u> (A) <u>الَّذِي</u> (B) <u>تَعْمَلُ</u> (C) فِي هَذَا الْمَشْرُوعِ <u>نَشِيطٌ</u> (D).",
+          "promptSub": "اخْتَرِ الْجُزْءَ الَّذِي تَحْتَهُ خَطٌّ وَيَحْتَوِي عَلَى خَطَأٍ نَحْوِيٍّ أَوْ صَرْفِيٍّ (A / B / C / D).",
+          "errorSentenceParts": [
+            { "text": "الْبَاحِثُ", "segment": "A" },
+            { "text": " " },
+            { "text": "الَّذِي", "segment": "B" },
+            { "text": " " },
+            { "text": "تَعْمَلُ", "segment": "C" },
+            { "text": " فِي هَذَا الْمَشْرُوعِ " },
+            { "text": "نَشِيطٌ", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) الْبَاحِثُ",
+            "(B) الَّذِي",
+            "(C) تَعْمَلُ",
+            "(D) نَشِيطٌ"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Bagian (C) salah: shilah maushul untuk mudzakkar «الْبَاحِثُ الَّذِي» harus memakai fi’il mudzakkar «يَعْمَلُ», bukan mu’annats «تَعْمَلُ»."
+        },
+        {
+          "id": "toafl-05-q30",
+          "number": 30,
+          "sectionId": "tarakib",
+          "subTypeId": "toafl-error-id",
+          "subTypeLabel": "Tahlil al-Khatha’ (Analisis Kesalahan)",
+          "format": "error-id",
+          "prompt": "أُعْجِبْتُ بِـ<u>قَصِيدَةٍ</u> (A) <u>نَظَمَهُ</u> (B) <u>الشَّاعِرُ</u> (C) فِي <u>الْحَفْلِ السَّنَوِيِّ</u> (D).",
+          "promptSub": "اخْتَرِ الْجُزْءَ الَّذِي تَحْتَهُ خَطٌّ وَيَحْتَوِي عَلَى خَطَأٍ نَحْوِيٍّ أَوْ صَرْفِيٍّ (A / B / C / D).",
+          "errorSentenceParts": [
+            { "text": "أُعْجِبْتُ بِـ" },
+            { "text": "قَصِيدَةٍ", "segment": "A" },
+            { "text": " " },
+            { "text": "نَظَمَهُ", "segment": "B" },
+            { "text": " " },
+            { "text": "الشَّاعِرُ", "segment": "C" },
+            { "text": " فِي " },
+            { "text": "الْحَفْلِ السَّنَوِيِّ", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) قَصِيدَةٍ",
+            "(B) نَظَمَهُ",
+            "(C) الشَّاعِرُ",
+            "(D) الْحَفْلِ السَّنَوِيِّ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bagian (B) salah: dhamir ‘a’id yang merujuk pada kata mu’annats «قَصِيدَةٍ» wajib mu’annats → «نَظَمَهَا» bukan «نَظَمَهُ»."
+        }
+      ]
+    },
+    {
+      "id": "fahm-maqru",
+      "order": 3,
+      "title": "Qism 3: Fahm al-Maqru’ (Membaca)",
+      "nativeTitle": "فَهْمُ الْمَقْرُوءِ",
+      "timeLimitSec": 1200,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Bacalah ketiga teks akademik bahasa Arab berikut dengan teliti, lalu jawab 10 pertanyaan pemahaman.",
+      "subTypes": [
+        {
+          "id": "toafl-reading-main",
+          "label": "Fikrah Ra’isiyyah (Gagasan Utama)",
+          "count": 3
+        },
+        {
+          "id": "toafl-reading-detail",
+          "label": "Tafashil (Detail Faktual)",
+          "count": 3
+        },
+        {
+          "id": "toafl-reading-vocab",
+          "label": "Mufradat (Kosakata Kontekstual)",
+          "count": 2
+        },
+        {
+          "id": "toafl-reading-inference",
+          "label": "Istintaj (Inferensi)",
+          "count": 2
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toafl-05-read-1",
+          "kind": "passage",
+          "title": "ابْنُ سِينَا وَكِتَابُ الْقَانُونِ فِي الطِّبِّ",
+          "paragraphs": [
+            "يُعَدُّ الْحُسَيْنُ بْنُ عَبْدِ اللَّهِ ابْنُ سِينَا مِنْ أَبْرَزِ الْأَطِبَّاءِ وَالْفَلَاسِفَةِ فِي الْحَضَارَةِ الْإِسْلَامِيَّةِ، حَيْثُ بَرَعَ فِي الْعُلُومِ الطَّبِيعِيَّةِ مُنْذُ صِغَرِهِ وَأَلَّفَ مِئَاتِ الرَّسَائِلِ وَالْكُتُبِ. وَيُعْتَبَرُ كِتَابُهُ الشَّهِيرُ «الْقَانُونُ فِي الطِّبِّ» مَوْسُوعَةً طِبِّيَّةً شَامِلَةً جَمَعَتْ بَيْنَ خُلَاصَةِ الطِّبِّ الْيُونَانِيِّ وَالْهِنْدِيِّ وَبَيْنَ مُلَاحَظَاتِهِ السَّرِيرِيَّةِ الدَّقِيقَةِ.",
+            "وَقَدْ تَمَيَّزَ مِنْهَجُ ابْنِ سِينَا بِاعْتِمَادِهِ عَلَى التَّجْرِبَةِ الْعَمَلِيَّةِ وَالِاخْتِبَارِ الْمُنَظَّمِ لِلْأَدْوِيَةِ قَبْلَ تَعْمِيمِهَا، كَمَا وَضَعَ شُرُوطًا صَارِمَةً لِلتَّأَكُّدِ مِنْ فَاعِلِيَّةِ الدَّوَاءِ وَخُلُوِّهِ مِنَ الْآثَارِ السَّامَّةِ. وَبِفَضْلِ دِقَّتِهِ وَتَنْظِيمِهِ، تُرْجِمَ هَذَا الْكِتَابُ إِلَى اللَّاتِينِيَّةِ وَظَلَّ مَرْجِعًا رَئِيسِيًّا فِي الْجَامِعَاتِ الْأُورُوبِّيَّةِ عِدَّةَ قُرُونٍ."
+          ]
+        },
+        {
+          "id": "toafl-05-read-2",
+          "kind": "passage",
+          "title": "أَهَمِّيَّةُ التَّرْجَمَةِ الْعِلْمِيَّةِ فِي الْعَصْرِ الرَّقْمِيِّ",
+          "paragraphs": [
+            "شَهِدَتِ السَّنَوَاتُ الْأَخِيرَةُ تَطَوُّرًا مُتَسَارِعًا فِي تَقْنِيَاتِ التَّرْجَمَةِ الْآلِيَّةِ الْمَدْعُومَةِ بِالذَّكَاءِ الِاصْطِنَاعِيِّ، مِمَّا سَهَّلَ الْوُصُولَ السَّرِيعَ إِلَى الْمَقَالَاتِ وَالْأَبْحَاثِ الْمَنْشُورَةِ بِلُغَاتٍ مُخْتَلِفَةٍ. وَمَعَ ذَلِكَ، فَإِنَّ النُّصُوصَ الْأَكَادِيمِيَّةَ وَالشَّرْعِيَّةَ الْمُتَخَصِّصَةَ لَا تَزَالُ تَحْتَاجُ إِلَى مُتَرْجِمٍ بَشَرِيٍّ مُتَمَكِّنٍ.",
+            "وَيَرْجِعُ ذَلِكَ إِلَى أَنَّ الدِّقَّةَ الْعِلْمِيَّةَ تَتَطَلَّبُ فَهْمًا عَمِيقًا لِلسِّيَاقِ الثَّقَافِيِّ وَالِاصْطِلَاحِيِّ، وَلَا تَكْتَفِي بِمُطَابَقَةِ الْمُفْرَدَاتِ ظَاهِرِيًّا. لِذَا يَحْرِصُ الْبَاحِثُونَ الْمُعَاصِرُونَ عَلَى تَوْظِيفِ الْأَدَوَاتِ الرَّقْمِيَّةِ كَوَسِيلَةٍ مُسَاعِدَةٍ تَخْضَعُ لِمُرَاجَعَةِ الْخُبَرَاءِ قَبْلَ الِاعْتِمَادِ النِّهَائِيِّ."
+          ]
+        },
+        {
+          "id": "toafl-05-read-3",
+          "kind": "passage",
+          "title": "الْأَمَانَةُ الْعِلْمِيَّةُ فِي إِعْدَادِ الْأَبْحَاثِ",
+          "paragraphs": [
+            "تُمَثِّلُ الْأَمَانَةُ الْعِلْمِيَّةُ الرَّكِيزَةَ الْأَسَاسِيَّةَ الَّتِي يَقُومُ عَلَيْهَا التَّقَدُّمُ الْأَكَادِيمِيُّ فِي مُخْتَلِفِ التَّخَصُّصَاتِ. وَتَعْنِي بِالْإِضَافَةِ إِلَى صِدْقِ الْبَيَانَاتِ الْمَيْدَانِيَّةِ نِسْبَةَ كُلِّ فِكْرَةٍ أَوِ اقْتِبَاسٍ إِلَى صَاحِبِهِ الْأَصْلِيِّ وَفْقَ أُصُولِ التَّوْثِيقِ الْمُعْتَمَدَةِ.",
+            "وَفِي الْمُقَابِلِ، يُعَدُّ الِانْتِحَالُ الْأَكَادِيمِيُّ أَوْ تَلْفِيقُ النَّتَائِجِ مُخَالَفَةً أَخْلَاقِيَّةً جَسِيمَةً تُفْقِدُ الدِّرَاسَةَ مَوْثُوقِيَّتَهَا وَتُعَرِّضُ مُرْتَكِبَهَا لِلْمُسَاءَلَةِ الْجَامِعِيَّةِ. لِذَا تُولِي الْمُؤَسَّسَاتُ التَّعْلِيمِيَّةُ اهْتِمَامًا مُتَزَايِدًا بِتَدْرِيبِ الطُّلَّابِ عَلَى مَهَارَاتِ إِعَادَةِ الصِّيَاغَةِ وَالتَّهْمِيشِ الصَّحِيحِ مُنْذُ السَّنَةِ الْأُولَى."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toafl-05-q31",
+          "number": 31,
+          "sectionId": "fahm-maqru",
+          "subTypeId": "toafl-reading-main",
+          "subTypeLabel": "Fikrah Ra’isiyyah (Gagasan Utama)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-read-1",
+          "prompt": "مَا الْمَوْضُوعُ الرَّئِيسِيُّ لِلنَّصِّ الْأَوَّلِ؟",
+          "choices": [
+            "قِيمَةُ كِتَابِ «الْقَانُونِ فِي الطِّبِّ» وَمِنْهَجُ ابْنِ سِينَا التَّجْرِيبِيُّ",
+            "أَسْبَابُ انْتِشَارِ الْأَمْرَاضِ الْمُعْدِيَةِ فِي أُورُوبَّا",
+            "سِيرَةُ الْخُلَفَاءِ الْعَبَّاسِيِّينَ فِي بَغْدَادَ",
+            "طُرُقُ زِرَاعَةِ النَّبَاتَاتِ الصَّحْرَاوِيَّةِ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks pertama membahas nilai ensiklopedis kitab Al-Qanun fi ath-Thibb dan metodologi eksperimental Ibnu Sina."
+        },
+        {
+          "id": "toafl-05-q32",
+          "number": 32,
+          "sectionId": "fahm-maqru",
+          "subTypeId": "toafl-reading-detail",
+          "subTypeLabel": "Tafashil (Detail Faktual)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-read-1",
+          "prompt": "عَلَامَ اعْتَمَدَ ابْنُ سِينَا قَبْلَ تَعْمِيمِ اسْتِخْدَامِ الْأَدْوِيَةِ؟",
+          "choices": [
+            "عَلَى التَّخْمِينِ النَّظَرِيِّ دُونَ فَحْصٍ",
+            "عَلَى التَّجْرِبَةِ الْعَمَلِيَّةِ وَالِاخْتِبَارِ الْمُنَظَّمِ",
+            "عَلَى تَرْجَمَةِ أَسْمَاءِ الْأَعْشَابِ فَقَطْ",
+            "عَلَى رَفْضِ جَمِيعِ الْمَعَارِفِ السَّابِقَةِ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menyebutkan Ibnu Sina mengandalkan eksperimen praktis dan pengujian terstruktur sebelum obat dipakai luas."
+        },
+        {
+          "id": "toafl-05-q33",
+          "number": 33,
+          "sectionId": "fahm-maqru",
+          "subTypeId": "toafl-reading-vocab",
+          "subTypeLabel": "Mufradat (Kosakata Kontekstual)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-read-1",
+          "prompt": "مَا مَعْنَى كَلِمَةِ «صَارِمَةً» فِي الْفِقْرَةِ الثَّانِيَةِ؟",
+          "choices": [
+            "مُتَسَاهِلَةً وَضَعِيفَةً",
+            "دَقِيقَةً وَشَدِيدَةَ الِانْضِبَاطِ",
+            "مُؤَقَّتَةً وَغَيْرَ ثَابِتَةٍ",
+            "مَجْهُولَةً وَغَامِضَةً"
+          ],
+          "answerIndex": 1,
+          "explanationId": "«شُرُوطًا صَارِمَةً» berarti syarat-syarat yang ketat dan disiplin tinggi untuk menjamin efektivitas serta keamanan obat."
+        },
+        {
+          "id": "toafl-05-q34",
+          "number": 34,
+          "sectionId": "fahm-maqru",
+          "subTypeId": "toafl-reading-inference",
+          "subTypeLabel": "Istintaj (Inferensi)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-read-1",
+          "prompt": "مَا الَّذِي يُفْهَمُ مِنْ بَقَاءِ «الْقَانُونِ» مَرْجِعًا فِي أُورُوبَّا عِدَّةَ قُرُونٍ؟",
+          "choices": [
+            "قُوَّةُ مِنْهَجِهِ الْعِلْمِيِّ وَتَأْثِيرُهُ الْعَالَمِيُّ الطَّوِيلُ",
+            "عَدَمُ وُجُودِ أَيِّ مُتَرْجِمِينَ لِلُّغَةِ اللَّاتِينِيَّةِ",
+            "اقْتِصَارُ قِرَاءَتِهِ عَلَى الشُّعَرَاءِ وَالْأُدَبَاءِ",
+            "سُهُولَةُ الِاسْتِغْنَاءِ عَنِ الْبَحْثِ الطِّبِّيِّ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Bertahannya kitab ini berabad-abad di universitas Eropa mencerminkan kekokohan metode ilmiah dan pengaruh globalnya."
+        },
+        {
+          "id": "toafl-05-q35",
+          "number": 35,
+          "sectionId": "fahm-maqru",
+          "subTypeId": "toafl-reading-main",
+          "subTypeLabel": "Fikrah Ra’isiyyah (Gagasan Utama)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-read-2",
+          "prompt": "أَيُّ عِبَارَةٍ تَلَخِّصُ الْفِكْرَةَ الرَّئِيسِيَّةَ لِلنَّصِّ الثَّانِي؟",
+          "choices": [
+            "التَّكَامُلُ بَيْنَ التَّرْجَمَةِ الْآلِيَّةِ وَخِبْرَةِ الْمُتَرْجِمِ الْبَشَرِيِّ لِضَمَانِ الدِّقَّةِ",
+            "إِلْغَاءُ دَوْرِ الْمُتَرْجِمِينَ الْبَشَرِيِّينَ بِسَبَبِ التَّطَوُّرِ التِّقْنِيِّ",
+            "مَنْعُ اسْتِخْدَامِ الْحَاسُوبِ فِي الْمُؤَسَّسَاتِ التَّعْلِيمِيَّةِ",
+            "تَوَقُّفُ نَشْرِ الْأَبْحَاثِ الْأَكَادِيمِيَّةِ بِاللُّغَاتِ الْأَجْنَبِيَّةِ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks kedua menegaskan peran pelengkap alat digital di bawah tinjauan ahli bahasa manusia demi akurasi kontekstual."
+        },
+        {
+          "id": "toafl-05-q36",
+          "number": 36,
+          "sectionId": "fahm-maqru",
+          "subTypeId": "toafl-reading-detail",
+          "subTypeLabel": "Tafashil (Detail Faktual)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-read-2",
+          "prompt": "لِمَاذَا لَا تَكْفِي التَّرْجَمَةُ الْآلِيَّةُ وَحْدَهَا فِي النُّصُوصِ الْمُتَخَصِّصَةِ؟",
+          "choices": [
+            "لِأَنَّ الدِّقَّةَ تَتَطَلَّبُ فَهْمًا عَمِيقًا لِلسِّيَاقِ الثَّقَافِيِّ وَالِاصْطِلَاحِيِّ",
+            "لِأَنَّهَا لَا تَعْمَلُ إِلَّا فِي فَتْرَةِ الصَّبَاحِ",
+            "لِأَنَّ الْمَقَالَاتِ الْعِلْمِيَّةَ تُكْتَبُ دَائِمًا دُونَ عَنَاوِينَ",
+            "لِأَنَّ الْمُتَرْجِمِينَ يَرْفُضُونَ قِرَاءَةَ الْحَوَاسِيبِ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menjelaskan akurasi ilmiah menuntut pemahaman mendalam konteks budaya dan istilah, tidak cukup padanan kata lahiriah."
+        },
+        {
+          "id": "toafl-05-q37",
+          "number": 37,
+          "sectionId": "fahm-maqru",
+          "subTypeId": "toafl-reading-inference",
+          "subTypeLabel": "Istintaj (Inferensi)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-read-2",
+          "prompt": "مَا الْمَوْقِفُ الَّذِي يَدْعُو إِلَيْهِ النَّصُّ تِجَاهَ تَقْنِيَاتِ الذَّكَاءِ الِاصْطِنَاعِيِّ فِي التَّرْجَمَةِ؟",
+          "choices": [
+            "تَوْظِيفُهَا كَوَسِيلَةٍ مُسَاعِدَةٍ تَخْضَعُ لِمُرَاجَعَةِ الْخُبَرَاءِ",
+            "الِاعْتِمَادُ عَلَيْهَا نِهَائِيًّا دُونَ أَيِّ تَدْقِيقٍ",
+            "تَجَاهُلُهَا تَمَامًا فِي جَمِيعِ الْمَجَالَاتِ",
+            "اسْتِبْدَالُ جَمِيعِ الْمَعَاجِمِ اللُّغَوِيَّةِ بِهَا"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penulis menganjurkan pemanfaatan alat digital sebagai sarana bantu yang tetap diperiksa oleh pakar sebelum diadopsi final."
+        },
+        {
+          "id": "toafl-05-q38",
+          "number": 38,
+          "sectionId": "fahm-maqru",
+          "subTypeId": "toafl-reading-main",
+          "subTypeLabel": "Fikrah Ra’isiyyah (Gagasan Utama)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-read-3",
+          "prompt": "مَا الْفِكْرَةُ الْمَرْكَزِيَّةُ فِي النَّصِّ الثَّالِثِ؟",
+          "choices": [
+            "دَوْرُ الْأَمَانَةِ الْعِلْمِيَّةِ وَالتَّوْثِيقِ السَّلِيمِ فِي حِمَايَةِ مَوْثُوقِيَّةِ الْبَحْثِ",
+            "كَيْفِيَّةُ طِبَاعَةِ الرَّسَائِلِ الْجَامِعِيَّةِ بِأَقَلِّ تَكْلِفَةٍ",
+            "تَارِيخُ تَأْسِيسِ الْمَكْتَبَاتِ الْوَطَنِيَّةِ الْكُبْرَى",
+            "طُرُقُ زِيَادَةِ عَدَدِ الصَّفَحَاتِ فِي الْمَجَلَّاتِ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks ketiga menekankan peran integritas ilmiah, kejujuran data, dan sitasi sumber dalam menjaga kredibilitas riset."
+        },
+        {
+          "id": "toafl-05-q39",
+          "number": 39,
+          "sectionId": "fahm-maqru",
+          "subTypeId": "toafl-reading-detail",
+          "subTypeLabel": "Tafashil (Detail Faktual)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-read-3",
+          "prompt": "كَيْفَ تَسْعَى الْمُؤَسَّسَاتُ التَّعْلِيمِيَّةُ لِلْحَدِّ مِنَ الِانْتِحَالِ الْأَكَادِيمِيِّ؟",
+          "choices": [
+            "بِتَدْرِيبِ الطُّلَّابِ عَلَى إِعَادَةِ الصِّيَاغَةِ وَالتَّهْمِيشِ الصَّحِيحِ مُبَكِّرًا",
+            "بِمَنْعِ الطُّلَّابِ مِنْ دُخُولِ الْمَكْتَبَةِ فِي السَّنَةِ الْأُولَى",
+            "بِإِلْغَاءِ كِتَابَةِ الْأَبْحَاثِ الْفَصْلِيَّةِ",
+            "بِقَبُولِ النُّصُوصِ الْمَنْقُولَةِ دُونَ ذِكْرِ الْمَصَادِرِ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menyatakan institusi pendidikan melatih mahasiswa keterampilan parafrase dan pengutipan/catatan kaki sejak tahun pertama."
+        },
+        {
+          "id": "toafl-05-q40",
+          "number": 40,
+          "sectionId": "fahm-maqru",
+          "subTypeId": "toafl-reading-vocab",
+          "subTypeLabel": "Mufradat (Kosakata Kontekstual)",
+          "format": "mcq",
+          "stimulusId": "toafl-05-read-3",
+          "prompt": "مَا مَعْنَى كَلِمَةِ «تَلْفِيقُ» فِي سِيَاقِ «تَلْفِيقُ النَّتَائِجِ»؟",
+          "choices": [
+            "اخْتِلَاقُهَا وَتَزْوِيرُهَا دُونَ حَقِيقَةٍ",
+            "مُرَاجَعَتُهَا وَتَدْقِيقُهَا بِعِنَايَةٍ",
+            "تَرْجَمَتُهَا إِلَى اللُّغَةِ الْعَرَبِيَّةِ",
+            "مُشَارَكَتُهَا مَعَ الزُّمَلَاءِ فِي النَّدْوَةِ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "«تَلْفِيقُ النَّتَائِجِ» berarti memalsukan atau mengada-ada hasil penelitian (fabrikasi data)."
+        }
+      ]
+    }
+  ]
+}

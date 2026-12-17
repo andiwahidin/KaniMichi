@@ -1,0 +1,1111 @@
+{
+  "id": "toefl-itp-06",
+  "variantId": "toefl-itp",
+  "language": "en",
+  "packageNumber": 6,
+  "title": "TOEFL ITP — Paket 6 (Bank Ekspansi II)",
+  "subtitle": "Simulasi Ekspansi Lengkap TOEFL ITP (Part A–C Listening · Structure & Written Expression · Academic Reading)",
+  "difficultyLabel": "TOEFL ITP Akademik (Target ≥ 575)",
+  "totalQuestions": 40,
+  "totalDurationSec": 2700,
+  "officialScaleLabel": "Skala 310–677",
+  "passingBenchmarkLabel": "Target ≥ 550 (Beasiswa / Pascasarjana)",
+  "sections": [
+    {
+      "id": "listening",
+      "order": 1,
+      "title": "Section 1: Listening Comprehension",
+      "timeLimitSec": 720,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Listen carefully to the short dialogues, extended conversation, and academic lecture, then choose the best answer.",
+      "subTypes": [
+        {
+          "id": "listening-part-a",
+          "label": "Part A: Dialog Singkat",
+          "count": 4
+        },
+        {
+          "id": "listening-part-b",
+          "label": "Part B: Percakapan Panjang",
+          "count": 3
+        },
+        {
+          "id": "listening-part-c",
+          "label": "Part C: Kuliah Akademik (Talks)",
+          "count": 3
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toefl-itp-06-aud-1",
+          "kind": "audio",
+          "title": "Part A · Advisor Office Hours",
+          "audioLocale": "en-US",
+          "audioRate": 0.96,
+          "audioAccentLabel": "US Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL ITP (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Are you still waiting to speak with Professor Delgado before she leaves for the conference?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "I would be, if she hadn’t just emailed to move all Friday advising sessions to Zoom.",
+              "pauseAfterMs": 420
+            }
+          ]
+        },
+        {
+          "id": "toefl-itp-06-aud-2",
+          "kind": "audio",
+          "title": "Part A · Greenhouse Experiment",
+          "audioLocale": "en-US",
+          "audioRate": 0.96,
+          "audioAccentLabel": "US Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL ITP (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "Do we have enough seedlings left in the botany greenhouse for a third control group?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Hardly—the frost damage last week wiped out half of the trays.",
+              "pauseAfterMs": 420
+            }
+          ]
+        },
+        {
+          "id": "toefl-itp-06-aud-3",
+          "kind": "audio",
+          "title": "Part A · Orchestra Rehearsal Venue",
+          "audioLocale": "en-US",
+          "audioRate": 0.96,
+          "audioAccentLabel": "US Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL ITP (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Why didn’t the percussion section show up at Recital Hall B for rehearsal?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "Didn’t you get the text from the conductor? Acoustic repairs forced us back into the basement studio.",
+              "pauseAfterMs": 420
+            }
+          ]
+        },
+        {
+          "id": "toefl-itp-06-aud-4",
+          "kind": "audio",
+          "title": "Part A · Grant Budget Revision",
+          "audioLocale": "en-US",
+          "audioRate": 0.96,
+          "audioAccentLabel": "US Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL ITP (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "The dean sounded pretty skeptical about funding our archival digitization travel costs.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Skeptical? She actually asked us to submit an expanded two-year proposal on Monday!",
+              "pauseAfterMs": 420
+            }
+          ]
+        },
+        {
+          "id": "toefl-itp-06-aud-5",
+          "kind": "audio",
+          "title": "Part B · Campus Museum Conservation Internship",
+          "audioLocale": "en-US",
+          "audioRate": 0.97,
+          "audioAccentLabel": "US Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL ITP (0.97×)",
+          "audioLines": [
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "Hi Dr. Patel, I saw the posting for the spring textile conservation internship at the campus museum.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "Curator",
+              "role": "female",
+              "text": "Great to hear, Daniel. Have you completed either organic chemistry or materials analysis yet?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "I took materials analysis last fall, though I’m mostly an art history major rather than a chemistry specialist.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "Curator",
+              "role": "female",
+              "text": "That actually works in your favor—half the role is archival cataloging, and our senior conservator handles any chemical solvent treatments anyway. Just attach two faculty references by November tenth.",
+              "pauseAfterMs": 420
+            }
+          ]
+        },
+        {
+          "id": "toefl-itp-06-aud-6",
+          "kind": "audio",
+          "title": "Part C · Ice-Core Paleoclimatology",
+          "audioLocale": "en-US",
+          "audioRate": 0.95,
+          "audioAccentLabel": "US Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL ITP (0.95×)",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "When climatologists drill deep ice cores in Antarctica, each annual snowfall layer traps tiny pockets of ancient atmosphere.",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Instead of measuring air bubbles alone, researchers examine the ratio of heavy oxygen-18 to lighter oxygen-16 isotopes frozen inside the water molecules themselves.",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "During colder glacial periods, water containing heavier oxygen-18 precipitates out earlier over the oceans before reaching polar interiors, leaving Antarctic snow depleted in oxygen-18.",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Meanwhile, spikes of volcanic sulfate ash preserved at matching depths act as time markers, letting teams align Antarctic records with Greenland cores down to a few decades.",
+              "pauseAfterMs": 450
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-itp-06-q1",
+          "number": 1,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-a",
+          "subTypeLabel": "Part A: Dialog Singkat",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-aud-1",
+          "prompt": "What does the woman mean?",
+          "choices": [
+            "She plans to meet Professor Delgado online rather than outside her office.",
+            "She already finished her advising meeting before Friday.",
+            "Professor Delgado canceled all advising appointments until next month.",
+            "She is still waiting in line outside the professor’s office."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kalimat kondisional \"I would be, if she hadn’t just emailed to move... to Zoom\" menyiratkan ia tidak menunggu secara langsung karena sesi pindah ke Zoom."
+        },
+        {
+          "id": "toefl-itp-06-q2",
+          "number": 2,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-a",
+          "subTypeLabel": "Part A: Dialog Singkat",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-aud-2",
+          "prompt": "What does the man imply about the seedlings?",
+          "choices": [
+            "They grew faster than expected after the frost.",
+            "There are probably too few left for another control group.",
+            "He moved half of the trays to another greenhouse.",
+            "The botany department just ordered fresh trays."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kata \"Hardly\" bermakna hampir tidak ada, diperkuat fakta bahwa embun beku merusak separuh baki bibit."
+        },
+        {
+          "id": "toefl-itp-06-q3",
+          "number": 3,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-a",
+          "subTypeLabel": "Part A: Dialog Singkat",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-aud-3",
+          "prompt": "Why is the rehearsal taking place in the basement studio?",
+          "choices": [
+            "Recital Hall B was double-booked by another ensemble.",
+            "The percussion instruments are too heavy to carry upstairs.",
+            "Maintenance work on acoustics prevented using Recital Hall B.",
+            "The conductor prefers the smaller basement studio."
+          ],
+          "answerIndex": 2,
+          "explanationId": "\"Acoustic repairs forced us back into the basement studio\" menjelaskan perpindahan ruang akibat perbaikan akustik."
+        },
+        {
+          "id": "toefl-itp-06-q4",
+          "number": 4,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-a",
+          "subTypeLabel": "Part A: Dialog Singkat",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-aud-4",
+          "prompt": "What does the man mean about the dean?",
+          "choices": [
+            "She rejected the travel budget immediately.",
+            "She was surprisingly supportive and invited a larger proposal.",
+            "She asked the team to postpone their travel until Monday.",
+            "She refused to discuss archival digitization funding."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pertanyaan retoris \"Skeptical?\" membalik kesan wanita tersebut: sang dekan justru meminta proposal 2 tahun yang diperluas."
+        },
+        {
+          "id": "toefl-itp-06-q5",
+          "number": 5,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-b",
+          "subTypeLabel": "Part B: Percakapan Panjang",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-aud-5",
+          "prompt": "Why does Daniel mention that he is an art history major?",
+          "choices": [
+            "To explain why he cannot start until next fall",
+            "To express concern that his chemistry background might be limited",
+            "To ask Dr. Patel to waive the faculty reference requirement",
+            "To request a transfer from materials analysis"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Daniel khawatir latar belakang utamanya sejarah seni bukan kimia, sebelum ditenangkan oleh kurator."
+        },
+        {
+          "id": "toefl-itp-06-q6",
+          "number": 6,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-b",
+          "subTypeLabel": "Part B: Percakapan Panjang",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-aud-5",
+          "prompt": "According to Dr. Patel, why is Daniel’s background suitable for the internship?",
+          "choices": [
+            "He will mostly handle chemical solvent experiments alone.",
+            "A large portion of the internship involves archival cataloging.",
+            "Art history majors receive priority museum funding.",
+            "The museum no longer uses chemical treatments."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Dr. Patel menegaskan separuh tugas berupa katalogisasi arsip dan perawatan pelarut kimia ditangani konservator senior."
+        },
+        {
+          "id": "toefl-itp-06-q7",
+          "number": 7,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-b",
+          "subTypeLabel": "Part B: Percakapan Panjang",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-aud-5",
+          "prompt": "What must Daniel submit by November tenth?",
+          "choices": [
+            "A sample organic chemistry lab report",
+            "A portfolio of restored textiles",
+            "Two recommendations from professors",
+            "Transcripts from two different universities"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Di akhir dialog kurator berpesan: \"Just attach two faculty references by November tenth.\""
+        },
+        {
+          "id": "toefl-itp-06-q8",
+          "number": 8,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-c",
+          "subTypeLabel": "Part C: Kuliah Akademik (Talks)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-aud-6",
+          "prompt": "What does a lower ratio of oxygen-18 in Antarctic ice indicate?",
+          "choices": [
+            "A warmer glacial period with heavy rainfall",
+            "A colder climate period when heavier isotopes fell earlier",
+            "Higher volcanic activity near polar coasts",
+            "Contamination by modern seawater"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pada periode glasial lebih dingin, oksigen-18 yang berat turun lebih awal sebagai hujan di lautan sehingga salju Antartika miskin O-18."
+        },
+        {
+          "id": "toefl-itp-06-q9",
+          "number": 9,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-c",
+          "subTypeLabel": "Part C: Kuliah Akademik (Talks)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-aud-6",
+          "prompt": "How do researchers synchronize ice-core timelines between Antarctica and Greenland?",
+          "choices": [
+            "By counting living bacteria inside trapped bubbles",
+            "By matching volcanic sulfate ash layers across both cores",
+            "By measuring coastal sea-level erosion",
+            "By comparing oxygen-16 evaporation rates near the equator"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Lonjakan abu sulfat vulkanik pada kedalaman yang cocok berfungsi sebagai penanda waktu (time markers) lintas kutub."
+        },
+        {
+          "id": "toefl-itp-06-q10",
+          "number": 10,
+          "sectionId": "listening",
+          "subTypeId": "listening-part-c",
+          "subTypeLabel": "Part C: Kuliah Akademik (Talks)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-aud-6",
+          "prompt": "What is the primary focus of the talk?",
+          "choices": [
+            "How ice cores reconstruct past climate and synchronize polar records",
+            "Why Antarctic snowfall has accelerated over the past century",
+            "Methods for extracting drinking water from deep glaciers",
+            "Dangers of drilling near active polar volcanoes"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kuliah memaparkan cara inti es merekonstruksi suhu purba via isotop oksigen dan menyinkronkan catatan lewat abu vulkanik."
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "order": 2,
+      "title": "Section 2: Structure & Written Expression",
+      "timeLimitSec": 900,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Choose the word or phrase that best completes the sentence (Items 11–20), or identify the one underlined word or phrase that must be changed (Items 21–30).",
+      "subTypes": [
+        {
+          "id": "structure-completion",
+          "label": "Structure: Sentence Completion",
+          "count": 10
+        },
+        {
+          "id": "written-expression",
+          "label": "Written Expression: Error Identification",
+          "count": 10
+        }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "id": "toefl-itp-06-q11",
+          "number": 11,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Rarely ______ such clear acoustic separation across an outdoor amphitheater.",
+          "choices": [
+            "have sound engineers achieved",
+            "sound engineers have achieved",
+            "achieved sound engineers",
+            "to achieve sound engineers"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Adverbia negatif \"Rarely\" di awal kalimat mewajibkan Subject-Auxiliary Inversion: \"Rarely have sound engineers achieved...\"."
+        },
+        {
+          "id": "toefl-itp-06-q12",
+          "number": 12,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "The migratory songbirds ______ across the Gulf of Mexico rely on earth’s magnetic field to orient themselves at night.",
+          "choices": [
+            "which flies",
+            "that flying",
+            "flying",
+            "they fly"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Participle phrase \"flying across the Gulf of Mexico\" memodifikasi subjek jamak \"The migratory songbirds\" (verba utama: \"rely\")."
+        },
+        {
+          "id": "toefl-itp-06-q13",
+          "number": 13,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "______ of its volcanic soil, the island supports lush coffee plantations even at high elevations.",
+          "choices": [
+            "Because",
+            "Although",
+            "Due to the richness",
+            "Despite it has rich"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Sebelum \"of its volcanic soil\" diperlukan frasa preposisional bermakna sebab-akibat: \"Due to the richness (of its volcanic soil)\"."
+        },
+        {
+          "id": "toefl-itp-06-q14",
+          "number": 14,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Glassmakers add trace amounts of cobalt oxide to molten silica ______ a deep sapphire hue.",
+          "choices": [
+            "in order to produce",
+            "for produce",
+            "so that producing",
+            "that it produces"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Untuk menyatakan tujuan diikuti objek benda, gunakan infinitif tujuan \"in order to produce\"."
+        },
+        {
+          "id": "toefl-itp-06-q15",
+          "number": 15,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "The university observatory, ______ in 1924 on a remote plateau, remains free from urban light pollution.",
+          "choices": [
+            "establishing",
+            "was established",
+            "established",
+            "which established"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Appositive reduced relative clause pasif (which was established -> established) untuk \"The university observatory\"."
+        },
+        {
+          "id": "toefl-itp-06-q16",
+          "number": 16,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "No one has yet determined precisely ______ triggered the sudden collapse of the Bronze Age trade network.",
+          "choices": [
+            "what",
+            "that",
+            "which it",
+            "how did"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Noun clause sebagai objek dari \"determined\" sekaligus subjek bagi \"triggered\" wajib memakai \"what\"."
+        },
+        {
+          "id": "toefl-itp-06-q17",
+          "number": 17,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "The more efficiently an urban transit system integrates bus and rail schedules, ______ commuters are to leave their private cars at home.",
+          "choices": [
+            "likely",
+            "more likely than",
+            "the more likely",
+            "most likely"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pola Double Comparative: \"The + comparative..., the + comparative...\" -> \"the more likely\"."
+        },
+        {
+          "id": "toefl-itp-06-q18",
+          "number": 18,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Neither the archived blueprints nor the contractor’s ledger ______ why the west wing staircase was widened.",
+          "choices": [
+            "explains",
+            "explain",
+            "are explaining",
+            "were explained"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pada \"Neither A nor B\", kata kerja mengikuti subjek terdekat (\"the contractor’s ledger\" tunggal) -> \"explains\"."
+        },
+        {
+          "id": "toefl-itp-06-q19",
+          "number": 19,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Only after researchers sequenced the coral’s symbiotic algae ______ why certain reefs resisted bleaching.",
+          "choices": [
+            "they understood",
+            "did they understand",
+            "understood they",
+            "had understood they"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Ungkapan pembatas \"Only after + clause\" di awal kalimat memicu inversi pada klausa utama: \"did they understand\"."
+        },
+        {
+          "id": "toefl-itp-06-q20",
+          "number": 20,
+          "sectionId": "structure",
+          "subTypeId": "structure-completion",
+          "subTypeLabel": "Structure: Sentence Completion",
+          "format": "mcq",
+          "prompt": "Botanists classify bananas not as trees ______ as giant herbaceous plants lacking woody trunks.",
+          "choices": [
+            "and",
+            "rather",
+            "but",
+            "instead"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pasangan korelatif kontras yang baku adalah \"not as A, but as B\"."
+        },
+        {
+          "id": "toefl-itp-06-q21",
+          "number": 21,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "A series of volcanic <u>eruptions</u> (A) in the Pacific Rim <u>have</u> (B) altered regional atmospheric temperatures <u>for</u> (C) several <u>months</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            { "text": "A series of volcanic " },
+            { "text": "eruptions", "segment": "A" },
+            { "text": " in the Pacific Rim " },
+            { "text": "have", "segment": "B" },
+            { "text": " altered regional atmospheric temperatures " },
+            { "text": "for", "segment": "C" },
+            { "text": " several " },
+            { "text": "months", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) eruptions",
+            "(B) have",
+            "(C) for",
+            "(D) months"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Subjek inti kalimat adalah \"A series\" (tunggal), sehingga verba bantu harus \"has\", bukan \"have\"."
+        },
+        {
+          "id": "toefl-itp-06-q22",
+          "number": 22,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "The curator insisted that each fragile manuscript <u>is stored</u> (A) in an acid-free folder <u>inside</u> (B) a climate-controlled <u>vault</u> (C) <u>at all times</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            { "text": "The curator insisted that each fragile manuscript " },
+            { "text": "is stored", "segment": "A" },
+            { "text": " in an acid-free folder " },
+            { "text": "inside", "segment": "B" },
+            { "text": " a climate-controlled " },
+            { "text": "vault", "segment": "C" },
+            { "text": " " },
+            { "text": "at all times", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) is stored",
+            "(B) inside",
+            "(C) vault",
+            "(D) at all times"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Mandative subjunctive setelah \"insisted that...\" wajib memakai bare infinitive pasif \"be stored\", bukan \"is stored\"."
+        },
+        {
+          "id": "toefl-itp-06-q23",
+          "number": 23,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Modern geothermal turbines convert underground steam <u>into</u> (A) electricity more <u>quiet</u> (B) and <u>consistently</u> (C) than wind <u>installations</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            { "text": "Modern geothermal turbines convert underground steam " },
+            { "text": "into", "segment": "A" },
+            { "text": " electricity more " },
+            { "text": "quiet", "segment": "B" },
+            { "text": " and " },
+            { "text": "consistently", "segment": "C" },
+            { "text": " than wind " },
+            { "text": "installations", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) into",
+            "(B) quiet",
+            "(C) consistently",
+            "(D) installations"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paralelisme adverbia cara untuk memodifikasi kata kerja \"convert\": seharusnya \"quietly\" sejajar dengan \"consistently\"."
+        },
+        {
+          "id": "toefl-itp-06-q24",
+          "number": 24,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Alike <u>their</u> (A) nocturnal relatives, desert tortoises <u>retreat</u> (B) into cool burrows <u>during</u> (C) the hottest <u>hours</u> (D) of midday.",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            { "text": "" },
+            { "text": "Alike their", "segment": "A" },
+            { "text": " nocturnal relatives, desert tortoises " },
+            { "text": "retreat", "segment": "B" },
+            { "text": " into cool burrows " },
+            { "text": "during", "segment": "C" },
+            { "text": " the hottest " },
+            { "text": "hours", "segment": "D" },
+            { "text": " of midday." }
+          ],
+          "choices": [
+            "(A) Alike their",
+            "(B) retreat",
+            "(C) during",
+            "(D) hours"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Sebelum nomina di awal kalimat harus memakai preposisi \"Like their...\", bukan \"Alike\" (alike hanya dipakai secara predikatif di akhir klausa)."
+        },
+        {
+          "id": "toefl-itp-06-q25",
+          "number": 25,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "The economic historian compiled <u>a large amount</u> (A) of medieval shipping <u>records</u> (B) to estimate <u>annual</u> (C) grain <u>imports</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            { "text": "The economic historian compiled " },
+            { "text": "a large amount", "segment": "A" },
+            { "text": " of medieval shipping " },
+            { "text": "records", "segment": "B" },
+            { "text": " to estimate " },
+            { "text": "annual", "segment": "C" },
+            { "text": " grain " },
+            { "text": "imports", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) a large amount",
+            "(B) records",
+            "(C) annual",
+            "(D) imports"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Nomina terhitung jamak \"records\" wajib memakai \"a large number of\", bukan \"a large amount of\"."
+        },
+        {
+          "id": "toefl-itp-06-q26",
+          "number": 26,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Founded in 1898, the coastal marine station <u>is</u> (A) one of the <u>oldest</u> (B) continuously operating <u>laboratory</u> (C) in North <u>America</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            { "text": "Founded in 1898, the coastal marine station " },
+            { "text": "is", "segment": "A" },
+            { "text": " one of the " },
+            { "text": "oldest", "segment": "B" },
+            { "text": " continuously operating " },
+            { "text": "laboratory", "segment": "C" },
+            { "text": " in North " },
+            { "text": "America", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) is",
+            "(B) oldest",
+            "(C) laboratory",
+            "(D) America"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pola \"one of the + superlative + plural noun\" mewajibkan bentuk jamak \"laboratories\"."
+        },
+        {
+          "id": "toefl-itp-06-q27",
+          "number": 27,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "<u>Because</u> (A) the copper alloy lacked sufficient tin, early bronze chisels bent <u>easy</u> (B) when workers struck <u>granite</u> (C) blocks with heavy <u>mallets</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            { "text": "" },
+            { "text": "Because", "segment": "A" },
+            { "text": " the copper alloy lacked sufficient tin, early bronze chisels bent " },
+            { "text": "easy", "segment": "B" },
+            { "text": " when workers struck " },
+            { "text": "granite", "segment": "C" },
+            { "text": " blocks with heavy " },
+            { "text": "mallets", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) Because",
+            "(B) easy",
+            "(C) granite",
+            "(D) mallets"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Untuk menerangkan kata kerja \"bent\", diperlukan kata keterangan \"easily\", bukan kata sifat \"easy\"."
+        },
+        {
+          "id": "toefl-itp-06-q28",
+          "number": 28,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "The telescope mirror must <u>be polished</u> (A) to microscopic smoothness so that incoming starlight <u>scatters</u> (B) <u>as few</u> (C) as <u>possible</u> (D).",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            { "text": "The telescope mirror must " },
+            { "text": "be polished", "segment": "A" },
+            { "text": " to microscopic smoothness so that incoming starlight " },
+            { "text": "scatters", "segment": "B" },
+            { "text": " " },
+            { "text": "as few", "segment": "C" },
+            { "text": " as " },
+            { "text": "possible", "segment": "D" },
+            { "text": "." }
+          ],
+          "choices": [
+            "(A) be polished",
+            "(B) scatters",
+            "(C) as few",
+            "(D) possible"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Mengukur intensitas hamburan cahaya (uncountable / adverbial degree) harus memakai \"as little as possible\", bukan \"as few\"."
+        },
+        {
+          "id": "toefl-itp-06-q29",
+          "number": 29,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "Astronomers <u>have</u> (A) discovered an exoplanet <u>whose</u> (B) dense atmosphere consists <u>primarily</u> (C) <u>with</u> (D) silicate vapor.",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            { "text": "Astronomers " },
+            { "text": "have", "segment": "A" },
+            { "text": " discovered an exoplanet " },
+            { "text": "whose", "segment": "B" },
+            { "text": " dense atmosphere consists " },
+            { "text": "primarily", "segment": "C" },
+            { "text": " " },
+            { "text": "with", "segment": "D" },
+            { "text": " silicate vapor." }
+          ],
+          "choices": [
+            "(A) have",
+            "(B) whose",
+            "(C) primarily",
+            "(D) with"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Kolokasi preposisi baku untuk menyatakan komposisi adalah \"consists of\", bukan \"consists with\"."
+        },
+        {
+          "id": "toefl-itp-06-q30",
+          "number": 30,
+          "sectionId": "structure",
+          "subTypeId": "written-expression",
+          "subTypeLabel": "Written Expression: Error Identification",
+          "format": "error-id",
+          "prompt": "<u>Had</u> (A) the irrigation canals <u>been maintained</u> (B) regularly, the oasis settlement <u>would not</u> (C) <u>abandon</u> (D) in the fourteenth century.",
+          "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
+          "errorSentenceParts": [
+            { "text": "" },
+            { "text": "Had", "segment": "A" },
+            { "text": " the irrigation canals " },
+            { "text": "been maintained", "segment": "B" },
+            { "text": " regularly, the oasis settlement " },
+            { "text": "would not", "segment": "C" },
+            { "text": " " },
+            { "text": "abandon", "segment": "D" },
+            { "text": " in the fourteenth century." }
+          ],
+          "choices": [
+            "(A) Had",
+            "(B) been maintained",
+            "(C) would not",
+            "(D) abandon"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Subjek \"the oasis settlement\" adalah objek yang ditinggalkan (pasif lampau Third Conditional), sehingga wajib \"would not have been abandoned\"."
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "order": 3,
+      "title": "Section 3: Reading Comprehension",
+      "timeLimitSec": 1080,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Read each academic passage carefully and choose the best answer to each comprehension question.",
+      "subTypes": [
+        {
+          "id": "reading-main",
+          "label": "Gagasan Utama (Main Idea)",
+          "count": 2
+        },
+        {
+          "id": "reading-detail",
+          "label": "Detail Faktual (Factual Detail)",
+          "count": 3
+        },
+        {
+          "id": "reading-vocab",
+          "label": "Kosakata Kontekstual (Vocabulary)",
+          "count": 2
+        },
+        {
+          "id": "reading-inference",
+          "label": "Inferensi (Inference)",
+          "count": 2
+        },
+        {
+          "id": "reading-ref",
+          "label": "Rujukan Kata Ganti (Reference)",
+          "count": 1
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toefl-itp-06-read-1",
+          "kind": "passage",
+          "title": "Biochar and Pre-Columbian Amazonian Soils",
+          "paragraphs": [
+            "Much of the Amazon Basin rests atop weathered, acidic oxisols whose nutrients leach away rapidly under intense tropical rainfall. Consequently, agronomists long assumed that pre-Columbian societies could never have sustained large, sedentary towns in the rainforest interior.",
+            "Archaeological surveys along river bluffs, however, uncovered extensive patches of jet-black, carbon-rich earth known locally as terra preta, or Amazonian Dark Earth. Unlike surrounding yellow clays, terra preta retains calcium, phosphorus, and potassium for centuries even under continuous cultivation. Radiocarbon dating reveals that indigenous communities deliberately manufactured this soil between 500 BCE and 1500 CE by incorporating charcoal from low-oxygen smoldering fires alongside bone fragments, ceramic shards, and organic kitchen refuse.",
+            "Under an electron microscope, ancient charcoal—now widely studied as biochar—resembles a rigid honeycomb riddled with microscopic pores. These cavities shelter beneficial soil microbes and carry negatively charged surfaces that bind positively charged mineral ions, preventing rainwater from washing fertility downstream. Modern soil scientists are attempting to replicate this charcoal amendment system to rehabilitate degraded tropical pastures while locking atmospheric carbon underground."
+          ]
+        },
+        {
+          "id": "toefl-itp-06-read-2",
+          "kind": "passage",
+          "title": "Thermoregulation in Bumblebee Flight",
+          "paragraphs": [
+            "Unlike honeybees, which become sluggish whenever spring mornings dip below ten degrees Celsius, bumblebees routinely forage across chilly alpine meadows and northern tundra. Physiologists discovered that a bumblebee accomplishes this feat through preflight shivering: by uncoupling its wings from its thorax flight muscles, the insect vibrates those dense muscle blocks rapidly in place until internal temperatures approach thirty-five degrees Celsius.",
+            "Once airborne, the bee faces the opposite hazard on sunny afternoons—overheating. Excess metabolic heat generated during flight is shunted away from the thorax by circulating hemolymph pumped into the abdomen, which acts as a biological radiator because its dark cuticle is thinly insulated compared with the furry thorax.",
+            "This dual thermal control enables bumblebees to pollinate early-blooming wildflowers and mountain berries weeks before other bees emerge. Agricultural ecologists warn, however, that rapid warming of high-altitude summers may shrink the cool microclimates these insulated insects require, exposing them to heat stress during peak midday foraging."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-itp-06-q31",
+          "number": 31,
+          "sectionId": "reading",
+          "subTypeId": "reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-read-1",
+          "prompt": "What is the main purpose of the passage?",
+          "choices": [
+            "To explain why tropical rainfall prevents agriculture across the entire Amazon",
+            "To describe the origin, properties, and modern relevance of fertile Amazonian dark earth",
+            "To trace the migration routes of pre-Columbian potters along South American rivers",
+            "To compare modern synthetic fertilizers with ancient river irrigation canals"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bacaan menguraikan latar belakang tanah Amazon, cara pembuatan terra preta oleh masyarakat purba, mekanisme biochar, dan relevansinya saat ini."
+        },
+        {
+          "id": "toefl-itp-06-q32",
+          "number": 32,
+          "sectionId": "reading",
+          "subTypeId": "reading-detail",
+          "subTypeLabel": "Detail Faktual (Factual Detail)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-read-1",
+          "prompt": "According to paragraph 2, how did indigenous Amazonians create terra preta?",
+          "choices": [
+            "By flooding river bluffs each spring with mineral silt",
+            "By mixing smoldered charcoal with bone, pottery fragments, and food waste",
+            "By clearing rainforest canopies and planting nitrogen-fixing legumes",
+            "By importing dark volcanic ash from the Andean highlands"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menyebutkan campuran arang pembakaran rendah oksigen, pecahan tulang, tembikar, dan limbah organik."
+        },
+        {
+          "id": "toefl-itp-06-q33",
+          "number": 33,
+          "sectionId": "reading",
+          "subTypeId": "reading-vocab",
+          "subTypeLabel": "Kosakata Kontekstual (Vocabulary)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-read-1",
+          "prompt": "The word \"leach\" in paragraph 1 is closest in meaning to ______.",
+          "choices": [
+            "harden",
+            "wash out",
+            "accumulate",
+            "evaporate"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Frasa \"leach away rapidly under intense tropical rainfall\" mengacu pada tercuci/hanyutnya nutrisi terbawa hujan (wash out)."
+        },
+        {
+          "id": "toefl-itp-06-q34",
+          "number": 34,
+          "sectionId": "reading",
+          "subTypeId": "reading-ref",
+          "subTypeLabel": "Rujukan Kata Ganti (Reference)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-read-1",
+          "prompt": "In paragraph 3, the phrase \"These cavities\" refers to ______.",
+          "choices": [
+            "tropical pastures",
+            "mineral ions",
+            "microscopic pores in charcoal",
+            "beneficial soil microbes"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kalimat sebelumnya menyebut \"resembles a rigid honeycomb riddled with microscopic pores\", yang dirujuk kembali oleh \"These cavities\"."
+        },
+        {
+          "id": "toefl-itp-06-q35",
+          "number": 35,
+          "sectionId": "reading",
+          "subTypeId": "reading-inference",
+          "subTypeLabel": "Inferensi (Inference)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-read-1",
+          "prompt": "What does the discovery of terra preta imply about earlier archaeological assumptions?",
+          "choices": [
+            "Pre-Columbian Amazonian settlements could support denser populations than scholars once believed.",
+            "Ancient communities abandoned farming completely before 500 BCE.",
+            "Natural river clay is always richer in phosphorus than charcoal-amended soil.",
+            "Electron microscopes are ineffective for studying ancient pottery."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menyebut anggapan lama bahwa kota besar tak mungkin bertahan; temuan terra preta mematahkan asumsi tersebut."
+        },
+        {
+          "id": "toefl-itp-06-q36",
+          "number": 36,
+          "sectionId": "reading",
+          "subTypeId": "reading-detail",
+          "subTypeLabel": "Detail Faktual (Factual Detail)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-read-2",
+          "prompt": "How does a bumblebee raise its body temperature before taking off in cold weather?",
+          "choices": [
+            "By basking motionless on dark alpine stones for an hour",
+            "By vibrating disconnected flight muscles inside its thorax",
+            "By pumping warm hemolymph from its abdomen into its wings",
+            "By clustering inside a hive with hundreds of honeybees"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 1 menjelaskan teknik \"preflight shivering\": melepas kopling sayap dan menggetarkan otot toraks."
+        },
+        {
+          "id": "toefl-itp-06-q37",
+          "number": 37,
+          "sectionId": "reading",
+          "subTypeId": "reading-vocab",
+          "subTypeLabel": "Kosakata Kontekstual (Vocabulary)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-read-2",
+          "prompt": "The word \"shunted\" in paragraph 2 is closest in meaning to ______.",
+          "choices": [
+            "redirected",
+            "trapped",
+            "frozen",
+            "multiplied"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Panas berlebih dialihkan/disalurkan (\"shunted away from the thorax... into the abdomen\") -> redirected."
+        },
+        {
+          "id": "toefl-itp-06-q38",
+          "number": 38,
+          "sectionId": "reading",
+          "subTypeId": "reading-detail",
+          "subTypeLabel": "Detail Faktual (Factual Detail)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-read-2",
+          "prompt": "Why does the bumblebee’s abdomen function effectively as a radiator?",
+          "choices": [
+            "It contains dense shivering flight muscles.",
+            "Its outer layer has less furry insulation than the thorax.",
+            "It detaches briefly during cold alpine mornings.",
+            "It reflects sunlight better than the wings."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menyatakan abdomen memiliki kutikula yang berinsulasi tipis dibandingkan toraks yang berbulu lebat."
+        },
+        {
+          "id": "toefl-itp-06-q39",
+          "number": 39,
+          "sectionId": "reading",
+          "subTypeId": "reading-inference",
+          "subTypeLabel": "Inferensi (Inference)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-read-2",
+          "prompt": "What can be inferred about alpine wildflowers if bumblebee populations decline due to summer heat stress?",
+          "choices": [
+            "Early-season pollination of those plants could decrease.",
+            "Honeybees will instantly double their cold-weather foraging speed.",
+            "Mountain berries will stop producing nectar in autumn.",
+            "Bumblebees will evolve hairless thoraxes within a single season."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Bumblebee menyerbuki bunga liar awal musim berminggu-minggu sebelum lebah lain keluar; penurunannya mengancam penyerbukan dini tersebut."
+        },
+        {
+          "id": "toefl-itp-06-q40",
+          "number": 40,
+          "sectionId": "reading",
+          "subTypeId": "reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "toefl-itp-06-read-2",
+          "prompt": "Which statement best summarizes the passage?",
+          "choices": [
+            "Honeybees outperform bumblebees in every mountain ecosystem.",
+            "Bumblebees regulate both warming and cooling to forage in cold habitats, though rising temperatures threaten them.",
+            "Hemolymph circulation prevents insects from ever flying above ten degrees Celsius.",
+            "Agricultural ecologists have relocated alpine wildflowers to tropical lowlands."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Ringkasan mencakup mekanisme pemanasan (preflight shivering), pendinginan (abdomen radiator), dan ancaman pemanasan iklim di akhir teks."
+        }
+      ]
+    }
+  ]
+}

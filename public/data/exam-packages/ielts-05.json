@@ -1,0 +1,837 @@
+{
+  "id": "ielts-05",
+  "variantId": "ielts",
+  "language": "en",
+  "packageNumber": 5,
+  "title": "IELTS Academic — Paket 5 (Bank Ekspansi Lanjutan)",
+  "subtitle": "Bank Soal Lengkap IELTS Academic (Listening Parts 1–4 · Reading TFNG, Detail, Vocab & Inference)",
+  "difficultyLabel": "IELTS Academic Lanjutan (Target Band ≥ 7.0)",
+  "totalQuestions": 35,
+  "totalDurationSec": 2700,
+  "officialScaleLabel": "Band 0.0–9.0",
+  "passingBenchmarkLabel": "Target Band ≥ 7.0",
+  "sections": [
+    {
+      "id": "ielts-listening",
+      "order": 1,
+      "title": "Listening (Parts 1–4 Academic & Everyday)",
+      "timeLimitSec": 900,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Listen to the four IELTS Listening recordings once and answer questions 1–12 carefully.",
+      "subTypes": [
+        {
+          "id": "ielts-listen-p1",
+          "label": "Part 1: Transaksi Sehari-hari",
+          "count": 3
+        },
+        {
+          "id": "ielts-listen-p2",
+          "label": "Part 2: Monolog Informasi Publik",
+          "count": 3
+        },
+        {
+          "id": "ielts-listen-p3",
+          "label": "Part 3: Diskusi Akademik",
+          "count": 3
+        },
+        {
+          "id": "ielts-listen-p4",
+          "label": "Part 4: Kuliah Akademik",
+          "count": 3
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "ielts-05-aud-1",
+          "kind": "audio",
+          "title": "Part 1 · Community Ceramic Studio Enrollment",
+          "audioLocale": "en-GB",
+          "audioRate": 0.96,
+          "audioAccentLabel": "UK Academic (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS (0.96×)",
+          "audioLines": [
+            {
+              "speaker": "Coordinator",
+              "role": "female",
+              "text": "Good morning, Kiln & Clay Community Studio. How can I help?",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Applicant",
+              "role": "male",
+              "text": "Hi, I’d like to join the beginners’ wheel-throwing course next Tuesday evening. Is the fee still one hundred twenty pounds?",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Coordinator",
+              "role": "female",
+              "text": "It’s one hundred thirty-five pounds for the six-week block now, though that includes clay and kiln firing—only aprons need to be brought from home. Actually, Tuesday is already full, so our next available beginners’ slot is Thursday at six-thirty p.m.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Applicant",
+              "role": "male",
+              "text": "Thursday at six-thirty works well. Should I reserve my spot online or pay a deposit here?",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Coordinator",
+              "role": "female",
+              "text": "You can pay a forty-pound deposit over the phone right now and settle the remainder at your first session.",
+              "pauseAfterMs": 380
+            }
+          ]
+        },
+        {
+          "id": "ielts-05-aud-2",
+          "kind": "audio",
+          "title": "Part 2 · Marshland Wildlife Sanctuary Orientation",
+          "audioLocale": "en-AU",
+          "audioRate": 0.97,
+          "audioAccentLabel": "Australian English (en-AU)",
+          "audioSpeedLabel": "Tempo Resmi IELTS (0.97×)",
+          "audioLines": [
+            {
+              "speaker": "Ranger",
+              "role": "male",
+              "text": "Welcome to the Pelican Point Wildlife Reserve. Before setting off along our boardwalks, please keep to the timber trail because sensitive saltmarsh grasses along the mudflats take years to recover if trampled.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Ranger",
+              "role": "male",
+              "text": "Our East Lagoon observation hide opens until four p.m. today—it’s the best spot to observe migratory spoonbills feeding at low tide. Binoculars can be hired free of charge from the visitor desk upon leaving a driver’s license or photo ID.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Ranger",
+              "role": "male",
+              "text": "Please carry all picnic wrappers back out in your backpack, as we have intentionally removed public rubbish bins along the outer loop to stop gulls from scavenging.",
+              "pauseAfterMs": 380
+            }
+          ]
+        },
+        {
+          "id": "ielts-05-aud-3",
+          "kind": "audio",
+          "title": "Part 3 · Architecture Tutorial: Timber Acoustic Design",
+          "audioLocale": "en-GB",
+          "audioRate": 1.0,
+          "audioAccentLabel": "Multi-Aksen UK & Canada",
+          "audioSpeedLabel": "Tempo Resmi IELTS (1.00×)",
+          "audioLines": [
+            {
+              "speaker": "Tutor",
+              "role": "female",
+              "text": "Maya and Ben, I read your draft proposal comparing acoustic diffusion panels for our concert-hall acoustics module.",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Ben",
+              "role": "male",
+              "text": "Thanks, Dr. Patel. We initially wanted to test curved plaster panels alongside slatted oak, but the workshop informed us casting curved plaster molds would take three weeks—well past our submission deadline.",
+              "localeOverride": "en-CA",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Maya",
+              "role": "female",
+              "text": "So we narrowed our physical testing to cedar versus birch slats spaced at varying depths, using the university’s reverberation chamber next Wednesday.",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Tutor",
+              "role": "female",
+              "text": "Practical adjustment. Just ensure your literature review still explains why historic European halls favored plaster geometry so your comparison retains strong theoretical context.",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 380
+            }
+          ]
+        },
+        {
+          "id": "ielts-05-aud-4",
+          "kind": "audio",
+          "title": "Part 4 · Lecture: Biochar and Tropical Soil Retention",
+          "audioLocale": "en-GB",
+          "audioRate": 1.0,
+          "audioAccentLabel": "UK Academic (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS (1.00×)",
+          "audioLines": [
+            {
+              "speaker": "Lecturer",
+              "role": "male",
+              "text": "In heavily weathered tropical soils, conventional chemical fertilizers often wash away during intense monsoon downpours before plant roots can absorb them. To address this nutrient leaching, agronomists have increasingly turned to biochar—a porous charcoal produced by heating agricultural crop residues such as rice husks in a low-oxygen kiln, a process termed pyrolysis.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Lecturer",
+              "role": "male",
+              "text": "Unlike ordinary compost that decomposes within a single growing season, biochar resists microbial breakdown for centuries, steadily locking carbon underground while acting like a microscopic sponge for water and dissolved nitrates. However, field trials show biochar does not work as an instant fertilizer on its own; freshly produced biochar can initially tie up soil nitrogen unless farmers pre-charge it by blending it with compost or manure prior to application.",
+              "pauseAfterMs": 380
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "ielts-05-q1",
+          "number": 1,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Part 1: Transaksi Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-1",
+          "prompt": "Which evening will the applicant attend the beginners’ pottery course?",
+          "choices": [
+            "Monday at 6:30 p.m.",
+            "Tuesday at 6:30 p.m.",
+            "Thursday at 6:30 p.m.",
+            "Saturday at 10:00 a.m."
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kelas Selasa sudah penuh; slot pemula terdekat yang tersedia adalah Kamis pukul 18:30."
+        },
+        {
+          "id": "ielts-05-q2",
+          "number": 2,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Part 1: Transaksi Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-1",
+          "prompt": "What item must the student bring from home?",
+          "choices": [
+            "Ceramic clay",
+            "An apron",
+            "Kiln shelves",
+            "A trimming knife"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Biaya £135 sudah termasuk tanah liat dan pembakaran tanur; hanya celemek (apron) yang wajib dibawa sendiri."
+        },
+        {
+          "id": "ielts-05-q3",
+          "number": 3,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Part 1: Transaksi Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-1",
+          "prompt": "How much deposit is required to secure a booking by phone?",
+          "choices": [
+            "£20",
+            "£40",
+            "£120",
+            "£135"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Koordinator meminta uang muka (deposit) sebesar £40 lewat telepon dan sisanya dilunasi saat sesi pertama."
+        },
+        {
+          "id": "ielts-05-q4",
+          "number": 4,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-2",
+          "prompt": "Why must visitors stay strictly on the timber boardwalks?",
+          "choices": [
+            "High tides submerge the mudflats every thirty minutes.",
+            "Saltmarsh grasses recover very slowly when stepped on.",
+            "Park rangers are repairing concrete railings.",
+            "Wild spoonbills nest directly beneath the benches."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Rumput rawa asin (saltmarsh grasses) membutuhkan bertahun-tahun untuk pulih jika terinjak."
+        },
+        {
+          "id": "ielts-05-q5",
+          "number": 5,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-2",
+          "prompt": "What must visitors leave as a deposit to borrow free binoculars?",
+          "choices": [
+            "A twenty-dollar cash deposit",
+            "Their car keys",
+            "A driver’s license or photo ID",
+            "A stamped park brochure"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Teropong dipinjam gratis di meja pengunjung dengan menitipkan SIM atau kartu identitas berfoto."
+        },
+        {
+          "id": "ielts-05-q6",
+          "number": 6,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-2",
+          "prompt": "Why were rubbish bins removed from the outer trail loop?",
+          "choices": [
+            "Because maintenance trucks cannot cross the timber bridge",
+            "To discourage gulls from scavenging around the trails",
+            "Because the reserve is testing biodegradable wrappers",
+            "To create wider seating areas near the lagoon"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Tempat sampah ditiadakan di jalur luar agar burung camar (gulls) tidak mengorek-orek sampah makanan."
+        },
+        {
+          "id": "ielts-05-q7",
+          "number": 7,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-3",
+          "prompt": "Why did Maya and Ben drop curved plaster panels from their physical experiments?",
+          "choices": [
+            "Curved plaster proved too heavy for concert-hall ceilings.",
+            "Casting the plaster molds would exceed their submission deadline.",
+            "The reverberation chamber is only certified for timber testing.",
+            "Dr. Patel advised them to examine steel diffusers instead."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bengkel kampus mengabarkan pencetakan cetakan plester lengkung memakan 3 minggu, melewati tenggat pengumpulan."
+        },
+        {
+          "id": "ielts-05-q8",
+          "number": 8,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-3",
+          "prompt": "What materials will the students physically test in the reverberation chamber?",
+          "choices": [
+            "Slatted oak and concrete panels",
+            "Cedar and birch wood slats at varied depths",
+            "Acoustic foam and pleated fabric curtains",
+            "Curved plaster and bamboo tiles"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Maya menjelaskan mereka mempersempit pengujian fisik ke bilah kayu cedar vs birch dengan kedalaman jarak berbeda."
+        },
+        {
+          "id": "ielts-05-q9",
+          "number": 9,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-3",
+          "prompt": "What does Dr. Patel advise them to keep in their literature review?",
+          "choices": [
+            "Cost estimates for renovating historic concert halls",
+            "Why traditional European halls relied on plaster geometry",
+            "Safety guidelines for operating workshop saws",
+            "Audience preference surveys from local theaters"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Tutor menyarankan kajian pustaka tetap menjelaskan alasan aula bersejarah Eropa memakai geometri plester demi konteks teoretis."
+        },
+        {
+          "id": "ielts-05-q10",
+          "number": 10,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-4",
+          "prompt": "How is biochar manufactured according to the lecturer?",
+          "choices": [
+            "By fermenting rice husks underwater for six months",
+            "By heating crop residues in a low-oxygen kiln",
+            "By grinding limestone mixed with monsoon clay",
+            "By composting forest bark in open sunlight"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Biochar diproduksi lewat pirolisis, yaitu memanaskan limbah pertanian seperti sekam padi di tungku minim oksigen."
+        },
+        {
+          "id": "ielts-05-q11",
+          "number": 11,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-4",
+          "prompt": "How does biochar differ from conventional organic compost over time?",
+          "choices": [
+            "Biochar dissolves rapidly after the first monsoon rain.",
+            "Biochar resists microbial decay and persists in soil for centuries.",
+            "Biochar eliminates the need for irrigation in arid deserts.",
+            "Biochar generates heat that warms winter seedlings."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kompos biasa terurai dalam satu musim tanam, sedangkan biochar tahan penguraian mikroba hingga berabad-abad."
+        },
+        {
+          "id": "ielts-05-q12",
+          "number": 12,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-05-aud-4",
+          "prompt": "Why should farmers blend freshly produced biochar with compost or manure before planting?",
+          "choices": [
+            "To prevent raw biochar from temporarily locking up soil nitrogen",
+            "To neutralize extreme acidity in rice-husk ash",
+            "To lighten the weight of biochar bags during shipping",
+            "To make the charcoal particles dissolve completely"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Biochar mentah awalnya justru mengikat nitrogen tanah kecuali diisi nutrisi lebih dulu dengan mencampurnya bersama kompos atau pupuk kandang."
+        }
+      ]
+    },
+    {
+      "id": "ielts-reading",
+      "order": 2,
+      "title": "Academic Reading (TFNG · Detail · Vocab · Inference)",
+      "timeLimitSec": 1800,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Read the three academic passages carefully and answer questions 13–35.",
+      "subTypes": [
+        {
+          "id": "ielts-reading-tfng",
+          "label": "True / False / Not Given",
+          "count": 9
+        },
+        {
+          "id": "ielts-reading-detail",
+          "label": "Factual Detail (MCQ)",
+          "count": 6
+        },
+        {
+          "id": "ielts-reading-vocab",
+          "label": "Vocabulary in Context",
+          "count": 3
+        },
+        {
+          "id": "ielts-reading-inference",
+          "label": "Inference & Writer’s View",
+          "count": 3
+        },
+        {
+          "id": "ielts-reading-main",
+          "label": "Main Idea & Heading",
+          "count": 2
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "ielts-05-read-1",
+          "kind": "passage",
+          "title": "Passage 1: Ancient Nabataean Water Engineering in Petra",
+          "paragraphs": [
+            "Carved directly into rose-red sandstone cliffs in southern Jordan, the ancient city of Petra flourished for centuries as a crossroads for frankincense and spice caravans despite receiving less than 150 millimeters of rainfall per year. Rather than relying on a single river, Nabataean engineers transformed flash-flood risks during rare winter cloudbursts into a reliable year-round urban water supply.",
+            "Archaeological surveys reveal an interconnected grid of terracotta pipelines, rock-cut channels, settling basins, and subterranean cisterns carved into surrounding canyons. Before mountain runoff ever entered city reservoirs, it passed through tiered silt traps that slowed torrential currents and filtered out heavy sand and gravel. In steep gorges like the Siq, engineers laid pressurized ceramic pipes anchored with lime mortar so water could maintain steady flow without eroding stone conduits.",
+            "Recent hydraulic modeling has challenged early twentieth-century assumptions that Petra’s monumental fountains and terraced gardens were purely wasteful royal luxuries. Scholars now demonstrate that abundant stored water enabled stable caravan provisioning, irrigated hillside orchards, and protected the city during prolonged dry spells—turning a hyper-arid canyon into a thriving regional hub."
+          ]
+        },
+        {
+          "id": "ielts-05-read-2",
+          "kind": "passage",
+          "title": "Passage 2: Why Sleep Spindles Matter for Memory Consolidation",
+          "paragraphs": [
+            "Sleep is far from a uniform period of neural shutdown. Across a typical eight-hour night, the human brain cycles roughly every ninety minutes between rapid-eye-movement (REM) sleep and non-REM stages. During deep non-REM sleep—specifically Stage N2 and slow-wave sleep—electroencephalogram (EEG) recordings reveal brief, half-second bursts of oscillatory brain activity at twelve to fifteen hertz known as sleep spindles.",
+            "Neuroscientists have discovered that sleep spindles act as coordinated relays between the hippocampus, which temporarily holds newly acquired facts and motor sequences, and the neocortex, where durable long-term memories are archived. When an individual learns a new vocabulary set or complex piano fingering before bed, the density of sleep spindles in subsequent N2 sleep correlates strongly with next-day recall accuracy.",
+            "Crucially, this dialogue operates selectively: neural replay strengthens emotionally relevant or intentionally practiced material while allowing trivial daytime clutter—such as where one parked at a supermarket three days earlier—to fade. Aging adults naturally exhibit fewer sleep spindles, a biological shift researchers suspect contributes partly to age-related declines in overnight memory retention, prompting clinical trials on gentle acoustic timing cues that amplify slow oscillations during deep rest."
+          ]
+        },
+        {
+          "id": "ielts-05-read-3",
+          "kind": "passage",
+          "title": "Passage 3: Rethinking Urban Tree Canopies and Heat-Island Equity",
+          "paragraphs": [
+            "As summer heatwaves intensify worldwide, satellite thermal imaging consistently exposes stark temperature disparities within single metropolitan areas. Treeless commercial corridors and high-density asphalt neighborhoods regularly measure five to seven degrees Celsius hotter during heat domes than leafy residential districts situated only a few kilometers away. Trees cool streets both by casting direct shade over heat-absorbing pavement and through evapotranspiration—releasing water vapor from leaves that draws ambient heat from surrounding air.",
+            "However, urban foresters emphasize that planting saplings indiscriminately along wide boulevards rarely yields durable cooling. In compacted urban soil beneath concrete sidewalks, young street trees frequently suffer root suffocation, road-salt runoff, and dehydration within five years unless engineers install structural soil cells and storm-water curb cuts that channel rain directly into tree pits.",
+            "Equally important is social equity in canopy planning. Studies across dozens of North American and European cities show that historic zoning and underinvestment left lower-income industrial districts with under half the tree cover of affluent suburbs. Targeting heat-mitigation budgets first toward vulnerable high-heat precincts—pairing street trees with reflective cool roofs and shaded transit shelters—delivers far greater public-health reductions in heatstroke admissions than uniform citywide tree giveaways."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "ielts-05-q13",
+          "number": 13,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-05-read-1",
+          "prompt": "Petra depended primarily on a perennial river flowing through the center of the city for its drinking water.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "answerIndex": 1,
+          "explanationId": "FALSE — Paragraf 1 menyatakan Petra TIDAK bergantung pada satu sungai, melainkan menangkap air limpasan hujan musiman lewat rekayasa hidrolik."
+        },
+        {
+          "id": "ielts-05-q14",
+          "number": 14,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-05-read-1",
+          "prompt": "Silt traps were built to filter sand and gravel out of runoff before water reached city storage tanks.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "answerIndex": 0,
+          "explanationId": "TRUE — Paragraf 2 menyebutkan air melewati tiered silt traps untuk memperlambat arus dan menyaring pasir serta kerikil sebelum masuk reservoir."
+        },
+        {
+          "id": "ielts-05-q15",
+          "number": 15,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-05-read-1",
+          "prompt": "Nabataean ceramic water pipes were imported from workshops located in northern Greece.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "answerIndex": 2,
+          "explanationId": "NOT GIVEN — Teks menyebut pipa terakota/keramik dipasang dengan mortar kapur, tetapi tidak membahas asal pembuatannya."
+        },
+        {
+          "id": "ielts-05-q16",
+          "number": 16,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Factual Detail (MCQ)",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-1",
+          "prompt": "How did modern hydraulic modeling alter scholars’ view of Petra’s fountains and gardens?",
+          "choices": [
+            "It showed they were decorative waterworks sustained by genuine year-round water storage that supported orchards and caravans.",
+            "It proved they only operated during three days of heavy rain each winter.",
+            "It revealed they were constructed centuries after the Nabataean era ended.",
+            "It confirmed they drained the city’s cisterns and caused Petra’s collapse."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pemodelan modern membantah anggapan bahwa air mancur dan taman itu sekadar pemborosan; pasokan air melimpah itu justru menopang kafilah dan irigasi."
+        },
+        {
+          "id": "ielts-05-q17",
+          "number": 17,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Vocabulary in Context",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-1",
+          "prompt": "The word \"prolonged\" in paragraph 3 is closest in meaning to ______.",
+          "choices": [
+            "sudden",
+            "extended",
+            "unpredictable",
+            "mild"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"prolonged dry spells\" berarti musim kemarau yang berkepanjangan (extended)."
+        },
+        {
+          "id": "ielts-05-q18",
+          "number": 18,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-inference",
+          "subTypeLabel": "Inference & Writer’s View",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-1",
+          "prompt": "Why did Nabataean engineers anchor terracotta pipes with lime mortar along the steep Siq gorge?",
+          "choices": [
+            "To prevent high-velocity water currents from eroding carved stone walls and disrupting steady flow",
+            "To cool drinking water below freezing temperatures overnight",
+            "To mark political boundaries between rival merchant guilds",
+            "To capture underground mineral springs beneath the road"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pipa bertekanan diikat mortar kapur agar aliran tetap stabil tanpa mengikis saluran batu akibat arus deras."
+        },
+        {
+          "id": "ielts-05-q19",
+          "number": 19,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-main",
+          "subTypeLabel": "Main Idea & Heading",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-1",
+          "prompt": "Which heading best summarizes Passage 1?",
+          "choices": [
+            "Capturing Rare Cloudbursts: Hydraulic Innovation in Ancient Petra",
+            "How Spice Caravans Triggered Deforestation Across Jordan",
+            "Comparing Greek and Roman Aqueduct Bridges",
+            "Why Terracotta Pottery Replaced Limestone Architecture"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Keseluruhan wacana membahas inovasi rekayasa air Nabataea dalam mengelola hujan kilat menjadi pasokan air perkotaan."
+        },
+        {
+          "id": "ielts-05-q20",
+          "number": 20,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-05-read-2",
+          "prompt": "Sleep spindles appear most prominently during rapid-eye-movement (REM) dream states.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "answerIndex": 1,
+          "explanationId": "FALSE — Paragraf 1 menegaskan sleep spindles muncul saat deep non-REM sleep (Stage N2 dan slow-wave sleep), bukan REM."
+        },
+        {
+          "id": "ielts-05-q21",
+          "number": 21,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-05-read-2",
+          "prompt": "Higher sleep-spindle density after practicing new skills is linked to better recall the next day.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "answerIndex": 0,
+          "explanationId": "TRUE — Paragraf 2 menyatakan kepadatan sleep spindles berkorelasi kuat dengan akurasi ingatan keesokan harinya."
+        },
+        {
+          "id": "ielts-05-q22",
+          "number": 22,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-05-read-2",
+          "prompt": "Listening to loud white noise all night doubles the frequency of sleep spindles in older patients.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "answerIndex": 2,
+          "explanationId": "NOT GIVEN — Teks hanya menyebut uji klinis memakai isyarat akustik lembut (gentle acoustic timing cues), tidak menyebut white noise keras atau pelipatgandaan ganda."
+        },
+        {
+          "id": "ielts-05-q23",
+          "number": 23,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Factual Detail (MCQ)",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-2",
+          "prompt": "What functional role do the hippocampus and neocortex play during sleep-spindle activity?",
+          "choices": [
+            "The hippocampus relays newly learned material to the neocortex for durable long-term storage.",
+            "The neocortex erases motor skills stored inside the hippocampus.",
+            "Both regions shut down completely to conserve metabolic glucose.",
+            "The hippocampus generates muscle twitches while the neocortex stays dormant."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Sleep spindles menjadi relai terkoordinasi dari hipokampus (penyimpanan sementara) ke neokorteks (arsip jangka panjang)."
+        },
+        {
+          "id": "ielts-05-q24",
+          "number": 24,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Factual Detail (MCQ)",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-2",
+          "prompt": "Why does the author mention remembering a supermarket parking spot from three days earlier?",
+          "choices": [
+            "To illustrate trivial daytime details that selective neural replay allows to fade",
+            "To show that spatial navigation requires eight hours of REM dreaming",
+            "To prove older adults remember errands better than vocabulary",
+            "To criticize people who park in crowded urban garages"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Contoh lokasi parkir di supermarket dipakai untuk mengilustrasikan detail sepele yang sengaja dibiarkan memudar oleh proses selektif otak."
+        },
+        {
+          "id": "ielts-05-q25",
+          "number": 25,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Vocabulary in Context",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-2",
+          "prompt": "The word \"durable\" in paragraph 2 is closest in meaning to ______.",
+          "choices": [
+            "lasting and stable",
+            "brief and fragile",
+            "confusing",
+            "unconscious"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"durable long-term memories\" bermakna ingatan jangka panjang yang tahan lama dan stabil (lasting and stable)."
+        },
+        {
+          "id": "ielts-05-q26",
+          "number": 26,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-inference",
+          "subTypeLabel": "Inference & Writer’s View",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-2",
+          "prompt": "What does paragraph 3 suggest about age-related decline in overnight memory consolidation?",
+          "choices": [
+            "A natural reduction in sleep spindles among older adults may contribute to weaker memory retention.",
+            "Older adults spend zero minutes in Stage N2 sleep each night.",
+            "Memorizing piano pieces stops working completely after age fifty.",
+            "Acoustic cues have already cured memory decline worldwide."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 3 menyatakan orang dewasa menua alami memiliki lebih sedikit sleep spindles, yang diduga turut menurunkan retensi memori semalam."
+        },
+        {
+          "id": "ielts-05-q27",
+          "number": 27,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-05-read-3",
+          "prompt": "Asphalt-heavy urban neighborhoods without trees can be up to five to seven degrees Celsius hotter than leafy districts nearby.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "answerIndex": 0,
+          "explanationId": "TRUE — Paragraf 1 menegaskan kawasan aspal padat tanpa pohon tercatat 5–7 °C lebih panas dibanding distrik hijau di dekatnya."
+        },
+        {
+          "id": "ielts-05-q28",
+          "number": 28,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-05-read-3",
+          "prompt": "Planting young saplings directly into compacted roadside soil beneath concrete usually ensures high survival rates without engineering support.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "answerIndex": 1,
+          "explanationId": "FALSE — Paragraf 2 menyatakan pohon muda di tanah padat di bawah trotoar justru sering mati lemas akar/dehidrasi dalam 5 tahun tanpa structural soil cells."
+        },
+        {
+          "id": "ielts-05-q29",
+          "number": 29,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-05-read-3",
+          "prompt": "Satellite thermal imaging maps are provided free of charge to municipal transit agencies in Europe.",
+          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "answerIndex": 2,
+          "explanationId": "NOT GIVEN — Teks menyebut citra termal satelit dan studi di Eropa/Amerika Utara, tetapi tidak menyinggung biaya akses data satelit."
+        },
+        {
+          "id": "ielts-05-q30",
+          "number": 30,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Factual Detail (MCQ)",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-3",
+          "prompt": "What are the two physical mechanisms by which urban trees reduce street temperatures?",
+          "choices": [
+            "Direct shading of dark pavement and evaporative cooling via evapotranspiration",
+            "Absorbing automobile exhaust and generating wind turbines",
+            "Reflecting ultraviolet rays off wooden bark and heating winter soil",
+            "Freezing rainwater runoff inside concrete storm drains"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menjelaskan dua mekanisme: naungan langsung pada aspal (direct shade) dan evapotranspirasi uap air dari daun."
+        },
+        {
+          "id": "ielts-05-q31",
+          "number": 31,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Factual Detail (MCQ)",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-3",
+          "prompt": "How do storm-water curb cuts help roadside trees survive in dense cities?",
+          "choices": [
+            "They channel rainwater runoff directly into tree root pits.",
+            "They block salt trucks from entering commercial boulevards.",
+            "They heat compacted soil during freezing winters.",
+            "They replace asphalt alleys with gravel parking lots."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Potongan trotoar (storm-water curb cuts) menyalurkan air hujan langsung ke lubang tanam pohon."
+        },
+        {
+          "id": "ielts-05-q32",
+          "number": 32,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Vocabulary in Context",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-3",
+          "prompt": "The word \"stark\" in paragraph 1 is closest in meaning to ______.",
+          "choices": [
+            "sharp and unmistakable",
+            "minor and temporary",
+            "evenly balanced",
+            "gradually fading"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"stark temperature disparities\" bermakna kesenjangan suhu yang sangat mencolok dan tajam (sharp and unmistakable)."
+        },
+        {
+          "id": "ielts-05-q33",
+          "number": 33,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-inference",
+          "subTypeLabel": "Inference & Writer’s View",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-3",
+          "prompt": "Why does the author advocate prioritizing vulnerable high-heat neighborhoods over uniform tree giveaways?",
+          "choices": [
+            "Because targeted cooling where canopy cover is lowest reduces heatstroke hospitalizations far more effectively",
+            "Because affluent suburbs refuse to maintain roadside shade trees",
+            "Because cool roofs cannot be installed on industrial buildings",
+            "Because trees in wealthy districts do not perform evapotranspiration"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 3 menekankan anggaran mitigasi panas yang diarahkan ke distrik rentan menurunkan angka rawat inap serangan panas jauh lebih besar."
+        },
+        {
+          "id": "ielts-05-q34",
+          "number": 34,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Factual Detail (MCQ)",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-3",
+          "prompt": "According to paragraph 3, what did studies across North American and European cities find about lower-income industrial districts?",
+          "choices": [
+            "They often have less than half the tree canopy cover of wealthier suburban districts.",
+            "They prohibit storm-water curb cuts along public transit stops.",
+            "They enjoy cooler night temperatures than leafy suburbs.",
+            "They allocate twice as much park land per resident."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Zonasi historis dan kurangnya investasi membuat distrik industri berpendapatan rendah memiliki tutupan kanopi kurang dari separuh pinggiran kota makmur."
+        },
+        {
+          "id": "ielts-05-q35",
+          "number": 35,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-main",
+          "subTypeLabel": "Main Idea & Heading",
+          "format": "mcq",
+          "stimulusId": "ielts-05-read-3",
+          "prompt": "What is the overall purpose of Passage 3?",
+          "choices": [
+            "To explain both the engineering conditions and equity priorities needed for effective urban cooling",
+            "To argue that asphalt roads should be banned from all European cities",
+            "To compare tree growth rates across tropical rainforests",
+            "To show that satellite thermal cameras overestimate summer temperatures"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Wacana memaparkan mekanisme pendinginan pohon, syarat teknis agar pohon jalan bertahan hidup, serta keadilan spasial mitigasi panas kota."
+        }
+      ]
+    }
+  ]
+}

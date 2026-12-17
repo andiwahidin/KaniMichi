@@ -1,0 +1,570 @@
+{
+  "id": "topik-2-05",
+  "variantId": "topik-2",
+  "language": "ko",
+  "packageNumber": 5,
+  "title": "TOPIK II — Paket 5 (Bank Ekspansi)",
+  "subtitle": "Bank Soal Tambahan TOPIK II (듣기 · 문법 · 읽기 · Set E · Budaya, Teknologi & Analisis)",
+  "difficultyLabel": "Bahasa Korea Menengah–Mahir (3급 ≥ 120 · 4급 ≥ 150 · 5급 ≥ 190)",
+  "totalQuestions": 24,
+  "totalDurationSec": 4200,
+  "officialScaleLabel": "Skala 0–300 (듣기 · 읽기)",
+  "passingBenchmarkLabel": "Lulus 3급 ≥ 120 · 4급 GKS ≥ 150 · 5급 ≥ 190",
+  "sections": [
+    {
+      "id": "topik2-listening",
+      "order": 1,
+      "title": "Seksi 1: 듣기 (Menyimak Menengah–Lanjut)",
+      "nativeTitle": "듣기",
+      "timeLimitSec": 1500,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Dengarkan dialog, berita, dan ceramah akademik tingkat lanjut lalu pilih jawaban paling tepat.",
+      "subTypes": [
+        { "id": "topik2-l-main", "label": "Pengumuman, Gagasan Utama & Kuliah (듣기)", "count": 8 }
+      ],
+      "stimuli": [
+        {
+          "id": "topik-2-05-aud-1",
+          "kind": "audio",
+          "title": "듣기 #1 · Efisiensi Rapat 30 Menit",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
+          "audioLines": [
+            { "speaker": "여자", "role": "female", "text": "박 대리님, 매주 진행하던 주간 회의 시간을 한 시간에서 30분으로 줄이고 자료를 전날 미리 공유해 보니 어떻던가요?", "pauseAfterMs": 420 },
+            { "speaker": "남자", "role": "male", "text": "처음엔 빠듯할 줄 알았는데, 안건을 사전에 읽고 오니까 불필요한 현황 설명 시간이 사라져서 오히려 핵심 결정이 훨씬 빨라졌습니다.", "pauseAfterMs": 420 }
+          ]
+        },
+        {
+          "id": "topik-2-05-aud-2",
+          "kind": "audio",
+          "title": "듣기 #2 · Layanan Perbaikan Barang Publik",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
+          "audioLines": [
+            { "speaker": "기자", "role": "female", "text": "한 자치구에서 운영하는 '생활 물품 수리 센터'가 주민들에게 큰 호응을 얻고 있습니다. 고장 난 우산이나 소형 가전제품을 버리는 대신 저렴한 부품비만 내고 고쳐 쓸 수 있어 폐기물 감축과 가계 절약이라는 일석이조의 효과를 내고 있습니다.", "pauseAfterMs": 420 }
+          ]
+        },
+        {
+          "id": "topik-2-05-aud-3",
+          "kind": "audio",
+          "title": "듣기 #3 · Penggunaan Kecerdasan Buatan di Kelas",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
+          "audioLines": [
+            { "speaker": "남자", "role": "male", "text": "학생들이 과제를 할 때 인공지능 도구를 활용하는 걸 전면 금지해야 하지 않을까요?", "pauseAfterMs": 420 },
+            { "speaker": "여자", "role": "female", "text": "무조건 막기보다는 정보의 진위를 스스로 검증하고 자기 논리로 재구성하는 법을 가르치는 편이 미래 역량을 기르는 데 더 현실적이라고 봅니다.", "pauseAfterMs": 420 }
+          ]
+        },
+        {
+          "id": "topik-2-05-aud-4",
+          "kind": "audio",
+          "title": "듣기 #4 · Kuliah Biologi Laut: Terumbu Karang",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
+          "audioLines": [
+            { "speaker": "교수", "role": "narrator", "text": "산호초는 전체 바다 면적의 1%도 차지하지 않지만, 해양 생물 종의 약 4분의 1이 살아가는 생명의 보고입니다. 그러나 바닷물 수온이 1도만 올라가도 산호가 하얗게 변하며 죽어 가는 백화 현상이 급속히 진행되어 연안 생태계 전체가 연쇄적인 위협을 받고 있습니다.", "pauseAfterMs": 420 }
+          ]
+        },
+        {
+          "id": "topik-2-05-aud-5",
+          "kind": "audio",
+          "title": "듣기 #5 · Wawancara Kurator Museum Malam",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
+          "audioLines": [
+            { "speaker": "진행자", "role": "male", "text": "금요일마다 박물관 개관 시간을 밤 10시까지 연장하신 뒤에 관람객 구성에 변화가 있었나요?", "pauseAfterMs": 420 },
+            { "speaker": "큐레이터", "role": "female", "text": "네, 낮에는 오기 힘들었던 직장인 관람객 비율이 두 배 이상 늘었고, 조용한 분위기 속에서 작품 설명을 깊이 듣는 야간 해설 프로그램이 특히 인기가 높습니다.", "pauseAfterMs": 420 }
+          ]
+        },
+        {
+          "id": "topik-2-05-aud-6",
+          "kind": "audio",
+          "title": "듣기 #6 · Fenomena 'Slow Reading' & Klub Buku",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
+          "audioLines": [
+            { "speaker": "강연자", "role": "male", "text": "일정한 분량을 정해 놓고 여럿이 함께 읽으며 생각을 나누는 '함께 읽기' 모임이 확산하고 있습니다. 혼자 읽을 때는 중도에 포기하기 쉬운 고전이나 두꺼운 인문학 서적도 동료들과 질문과 해석을 주고받다 보면 끝까지 완독하게 될 뿐 아니라 시야를 넓힐 수 있습니다.", "pauseAfterMs": 420 }
+          ]
+        },
+        {
+          "id": "topik-2-05-aud-7",
+          "kind": "audio",
+          "title": "듣기 #7 · Perencanaan Jalan Ramah Pejalan Kaki",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
+          "audioLines": [
+            { "speaker": "남자", "role": "male", "text": "상권 주변 차로를 줄이고 보도를 넓히면 자동차 진입이 어려워져 가게 매출이 떨어지지 않을까요?", "pauseAfterMs": 420 },
+            { "speaker": "여자", "role": "female", "text": "국내외 연구를 보면 오히려 걷기 편한 거리가 조성될수록 사람들의 체류 시간이 늘어나 상가 매출이 평균 15% 이상 증가한 사례가 많았습니다.", "pauseAfterMs": 420 }
+          ]
+        },
+        {
+          "id": "topik-2-05-aud-8",
+          "kind": "audio",
+          "title": "듣기 #8 · Etika Berkomunikasi di Ruang Kerja",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
+          "audioLines": [
+            { "speaker": "여자", "role": "female", "text": "업무 메신저를 쓸 때 급한 일이 아니더라도 '지금 괜찮으세요?'라는 짧은 말만 남기고 본론을 한참 뒤에 보내면 상대방은 불안해하며 기다리게 됩니다. 용건과 기한을 첫 메시지에 명확히 정리해 보내는 것이 서로의 집중 시간을 지켜 주는 배려입니다.", "pauseAfterMs": 420 }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "topik-2-05-q1",
+          "number": 1,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-aud-1",
+          "prompt": "회의 시간 단축 이후 나타난 긍정적 변화는 무엇입니까?",
+          "choices": [
+            "자료 사전 공유로 설명 시간이 줄고 핵심 결정이 빨라졌다.",
+            "직원들이 회의 자료를 읽지 않아도 되어서 편해졌다.",
+            "회의 횟수가 주 1회에서 매일 1회로 늘어났다.",
+            "30분이 지나면 안건을 다음 달로 모두 미루게 되었다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Materi dibagikan sehari sebelumnya sehingga penjelasan status yang tidak perlu hilang dan keputusan inti lebih cepat."
+        },
+        {
+          "id": "topik-2-05-q2",
+          "number": 2,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-aud-2",
+          "prompt": "생활 물품 수리 센터의 운영 효과로 알맞은 것은 무엇입니까?",
+          "choices": [
+            "쓰레기를 줄이고 주민들의 가계 지출도 절약해 준다.",
+            "고장 난 물건을 새 제품 가격으로 보상해 준다.",
+            "대형 가전제품의 생산 공장을 무료로 운영한다.",
+            "수리 비용이 비싸지만 하루 만에 신제품을 만든다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Berita menyebut efek ganda (일석이조): pengurangan limbah (폐기물 감축) sekaligus penghematan biaya rumah tangga."
+        },
+        {
+          "id": "topik-2-05-q3",
+          "number": 3,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-aud-3",
+          "prompt": "여자가 인공지능 도구 활용에 대해 주장하는 바는 무엇입니까?",
+          "choices": [
+            "전면 금지하기보다 정보를 검증하고 재구성하는 능력을 가르쳐야 한다.",
+            "모든 학생의 과제에서 인공지능 사용을 법적으로 처벌해야 한다.",
+            "인공지능이 작성한 답안을 검증 없이 그대로 제출하도록 허용해야 한다.",
+            "과제를 모두 없애고 구술 시험으로만 성적을 평가해야 한다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pembicara wanita berpendapat lebih realistis mengajari cara memverifikasi kebenaran info dan menyusunnya kembali dengan logika sendiri."
+        },
+        {
+          "id": "topik-2-05-q4",
+          "number": 4,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-aud-4",
+          "prompt": "강연 내용과 일치하는 것은 무엇입니까?",
+          "choices": [
+            "바닷물 온도가 1도만 올라도 산호 백화 현상이 빠르게 진행될 수 있다.",
+            "산호초는 전 세계 바다 면적의 약 4분의 1을 차지하고 있다.",
+            "산호가 하얗게 변하는 현상은 다른 해양 생물에는 영향을 주지 않는다.",
+            "수온 상승은 연안 생태계의 생물 다양성을 증가시키는 원인이 된다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Profesor menjelaskan kenaikan suhu air laut 1 derajat saja memicu pemutihan karang secara cepat (백화 현상)."
+        },
+        {
+          "id": "topik-2-05-q5",
+          "number": 5,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-aud-5",
+          "prompt": "야간 개관 확대 이후 나타난 변화로 알맞은 것은?",
+          "choices": [
+            "낮에 방문하기 어려웠던 직장인 관람객 비율이 두 배 이상 늘었다.",
+            "금요일 밤에는 전시 해설 프로그램이 운영되지 않는다.",
+            "주말 낮 관람객이 줄어들어 토요일 개관을 폐지했다.",
+            "박물관 입장료가 평일보다 세 배 비싸졌다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kurator menyatakan proporsi pengunjung pekerja kantoran meningkat lebih dari dua kali lipat."
+        },
+        {
+          "id": "topik-2-05-q6",
+          "number": 6,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-aud-6",
+          "prompt": "강연자가 설명하는 '함께 읽기' 모임의 장점이 아닌 것은?",
+          "choices": [
+            "전문가의 강의를 듣기만 하며 스스로 생각할 필요가 없다.",
+            "두꺼운 책이나 고전도 끝까지 완독하는 데 도움이 된다.",
+            "다른 사람과 질문과 해석을 주고받을 수 있다.",
+            "책을 바라보는 자신의 시야를 넓힐 수 있다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Dalam '함께 읽기', peserta justru aktif bertukar pertanyaan dan tafsiran untuk memperluas sudut pandang, bukan pasif tanpa berpikir."
+        },
+        {
+          "id": "topik-2-05-q7",
+          "number": 7,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-aud-7",
+          "prompt": "여자가 보도를 넓히는 정책에 긍정적인 이유는 무엇입니까?",
+          "choices": [
+            "보행자의 체류 시간이 길어져 상가 매출이 오른 사례가 많아서",
+            "차로를 줄이면 자동차 통행 속도가 훨씬 빨라지기 때문에",
+            "상점들이 매장 앞 도로에 물건을 쌓아 둘 수 있어서",
+            "외국인 관광객의 방문을 제한할 수 있어서"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penelitian menunjukkan jalan ramah pejalan kaki memperpanjang waktu tinggal pengunjung (체류 시간) dan menaikkan omzet toko."
+        },
+        {
+          "id": "topik-2-05-q8",
+          "number": 8,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-aud-8",
+          "prompt": "여자가 권장하는 업무 메신저 사용 예절은 무엇입니까?",
+          "choices": [
+            "첫 메시지에 핵심 용건과 기한을 명확히 적어 보내는 것",
+            "인사말만 먼저 보낸 뒤 답장이 올 때까지 기다리는 것",
+            "긴급하지 않은 일이라도 밤늦게 연속으로 연락하는 것",
+            "기한을 적지 않고 상대방이 스스로 추측하게 하는 것"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pembicara menyarankan menuliskan inti keperluan dan tenggat jelas di pesan pertama demi menghargai waktu fokus rekan kerja."
+        }
+      ]
+    },
+    {
+      "id": "topik2-reading",
+      "order": 2,
+      "title": "Seksi 2: 읽기 (Membaca & Tata Bahasa Menengah–Lanjut)",
+      "nativeTitle": "읽기",
+      "timeLimitSec": 2700,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Selesaikan soal tata bahasa formal, hubungan klausa, gagasan utama, dan penentuan sikap penulis.",
+      "subTypes": [
+        { "id": "topik2-r-grammar", "label": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)", "count": 10 },
+        { "id": "topik2-r-main", "label": "Gagasan Utama & Analisis Wacana (읽기)", "count": 6 }
+      ],
+      "stimuli": [
+        {
+          "id": "topik-2-05-read-1",
+          "kind": "passage",
+          "title": "실패를 데이터로 바라보는 조직 문화",
+          "paragraphs": [
+            "혁신적인 기술을 개발하는 과정에서 시행착오는 피할 수 없는 통과의례다. 그럼에도 많은 조직에서는 단 한 번의 실패라도 책임 추궁과 인사상 불이익으로 이어지기 때문에, 구성원들이 위험을 감수한 새로운 도전을 꺼리고 안전한 기존 방식만 답습하게 된다.",
+            "반면 실패의 원인을 개인의 무능이 아니라 다음 시도를 위한 귀중한 '데이터'로 기록하고 공유하는 문화를 정착시킨 기업에서는 실수가 반복되는 비율이 줄고 창의적 성과가 꾸준히 축적된다."
+          ]
+        },
+        {
+          "id": "topik-2-05-read-2",
+          "kind": "passage",
+          "title": "디지털 디톡스와 주의력 회복",
+          "paragraphs": [
+            "수시로 울리는 알림음과 끊임없이 갱신되는 뉴스 피드는 현대인의 주의력을 수십 초 단위로 잘게 쪼개 놓는다. 겉으로는 많은 정보를 빠르게 처리하는 것처럼 보이지만, 실제로는 한 가지 과제에 깊게 몰입하는 인지적 지구력이 서서히 약화되는 것이다.",
+            "하루 중 단 한 시간이라도 전자 기기를 시야에서 치우고 산책이나 명상처럼 자극이 적은 활동에 시간을 할애하면, 분산되었던 주의력이 회복되어 업무와 학업의 질이 눈에 띄게 높아진다."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "topik-2-05-q9",
+          "number": 9,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "cloze",
+          "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "promptSub": "아무리 훌륭한 정책이라 하더라도 현장의 목소리를 반영하지 않으면 실효성을 (      ).",
+          "choices": [
+            "거두기 어렵다",
+            "거둘 리가 없다",
+            "거둔 척하다",
+            "거두고 말았다"
+          ],
+          "answerIndex": 0,
+          "explanationId": "'아무리 ~더라도' (sebaik apa pun...) berpasangan logis dengan kesimpulan '실효성을 거두기 어렵다' (sulit membuahkan hasil nyata)."
+        },
+        {
+          "id": "topik-2-05-q10",
+          "number": 10,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "cloze",
+          "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "promptSub": "그녀는 극심한 슬럼프를 겪은 끝에 마침내 세계 선수권 대회에서 우승을 (      ).",
+          "choices": [
+            "차지하기에 이르렀다",
+            "차지할 뻔했다",
+            "차지할 바에야",
+            "차지하는 둥 마는 둥 했다"
+          ],
+          "answerIndex": 0,
+          "explanationId": "-기에 이르다 menandai pencapaian puncak atau kondisi akhir setelah proses panjang ('sampai akhirnya meraih gelar juara')."
+        },
+        {
+          "id": "topik-2-05-q11",
+          "number": 11,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "cloze",
+          "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "promptSub": "단기적인 이익에만 매달릴 것이 아니라 장기적인 신뢰 구축에 힘써야 할 (      ).",
+          "choices": ["때다", "탓이다", "나름이다", "뻔하다"],
+          "answerIndex": 0,
+          "explanationId": "-(으)ㄹ 때다 menyatakan 'kini sudah saatnya melakukan X'."
+        },
+        {
+          "id": "topik-2-05-q12",
+          "number": 12,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "cloze",
+          "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "promptSub": "타인의 비판을 무조건 공격으로 받아들이기 (      ), 자신을 돌아보는 기회로 삼는 태도가 중요하다.",
+          "choices": ["보다는", "마련이고", "수록", "더니"],
+          "answerIndex": 0,
+          "explanationId": "-기보다는 membandingkan dua sikap ('daripada menerima kritik sebagai serangan, lebih penting menjadikannya cermin diri')."
+        },
+        {
+          "id": "topik-2-05-q13",
+          "number": 13,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "cloze",
+          "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "promptSub": "이번 연구 결과는 기존의 학설을 뒤집을 만큼 학계에 큰 파장을 (      ).",
+          "choices": ["일으켰다", "따랐다", "멈추었다", "제외했다"],
+          "answerIndex": 0,
+          "explanationId": "Kolokasi baku: 파장을 일으키다 = menimbulkan guncangan/dampak besar."
+        },
+        {
+          "id": "topik-2-05-q14",
+          "number": 14,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "밑줄 친 부분과 의미가 비슷한 것을 고르십시오.",
+          "promptSub": "대중교통 요금이 인상되었음에도 불구하고 이용객 수는 좀처럼 줄어들지 <u>않고 있다</u>.",
+          "choices": [
+            "감소할 기미가 보이지 않는다",
+            "절반 가까이 감소하였다",
+            "이미 최저치를 기록하였다",
+            "이용객들이 대중교통을 외면하고 있다"
+          ],
+          "answerIndex": 0,
+          "explanationId": "'좀처럼 줄어들지 않고 있다' (hampir tidak berkurang) sejalan makna dengan '감소할 기미가 보이지 않는다' (belum terlihat tanda penurunan)."
+        },
+        {
+          "id": "topik-2-05-q15",
+          "number": 15,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "mcq",
+          "prompt": "밑줄 친 부분과 의미가 비슷한 것을 고르십시오.",
+          "promptSub": "그 제도는 취지가 아무리 좋더라도 막대한 예산이 소요된다는 점에서 현실성이 <u>떨어진다</u>.",
+          "choices": [
+            "실현 가능성이 낮다",
+            "즉각 도입할 수 있다",
+            "예산 절감 효과가 크다",
+            "모든 국민이 찬성한다"
+          ],
+          "answerIndex": 0,
+          "explanationId": "현실성이 떨어지다 (kurang realistis) berarti kemungkinan penerapannya rendah (실현 가능성이 낮다)."
+        },
+        {
+          "id": "topik-2-05-q16",
+          "number": 16,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "cloze",
+          "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "promptSub": "작은 오해가 쌓여 갈등이 깊어지기 전에 서로 솔직하게 대화할 필요가 (      ).",
+          "choices": ["대두되고 있다", "불과하다", "무색하다", "마땅하다"],
+          "answerIndex": 0,
+          "explanationId": "필요가 대두되다 = kebutuhan akan suatu hal mulai mengemuka/mendesak."
+        },
+        {
+          "id": "topik-2-05-q17",
+          "number": 17,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "cloze",
+          "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "promptSub": "그는 남들보다 출발이 늦었을 뿐이지, 실력만큼은 누구에게도 뒤지지 (      ).",
+          "choices": ["않는다", "못하다", "말았다", "없다"],
+          "answerIndex": 0,
+          "explanationId": "Kolokasi negatif baku: 누구에게도 뒤지지 않는다 (tidak kalah dari siapa pun)."
+        },
+        {
+          "id": "topik-2-05-q18",
+          "number": 18,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "format": "cloze",
+          "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "promptSub": "급변하는 사회 환경 속에서 과거의 성공 방식만을 고집한다면 도태될 (      ).",
+          "choices": ["수밖에 없다", "리가 없다", "척할 뿐이다", "나름이다"],
+          "answerIndex": 0,
+          "explanationId": "-(으)ㄹ 수밖에 없다 berarti 'mau tidak mau / pasti akan tersingkir' jika tetap bersikeras memakai cara lama."
+        },
+        {
+          "id": "topik-2-05-q19",
+          "number": 19,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-read-1",
+          "prompt": "조직 구성원들이 새로운 도전을 꺼리게 되는 주된 원인은 무엇입니까?",
+          "choices": [
+            "실패했을 때 책임 추궁과 인사상 불이익을 받기 때문에",
+            "기술 개발 과정에서 시행착오가 전혀 발생하지 않기 때문에",
+            "기존 방식이 언제나 가장 높은 수익을 보장하기 때문에",
+            "실패 사례를 데이터로 공유하는 프로그램이 너무 많기 때문에"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menyatakan ketika satu kegagalan berujung pada tuntutan tanggung jawab dan kerugian karier (불이익), anggota menghindari tantangan baru."
+        },
+        {
+          "id": "topik-2-05-q20",
+          "number": 20,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-read-1",
+          "prompt": "실패를 데이터로 공유하는 기업에서 나타나는 결과로 알맞은 것은?",
+          "choices": [
+            "같은 실수의 반복이 줄고 창의적 성과가 축적된다.",
+            "직원들의 도전 의식이 사라지고 이직률이 높아진다.",
+            "실패한 직원을 즉시 해고하여 비용을 절감한다.",
+            "기술 개발 속도가 기존보다 현저히 느려진다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menegaskan pengulangan kesalahan menurun dan hasil kreatif terus terakumulasi."
+        },
+        {
+          "id": "topik-2-05-q21",
+          "number": 21,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-read-1",
+          "prompt": "이 글의 주제로 가장 알맞은 것은 무엇입니까?",
+          "choices": [
+            "실패를 학습 자산으로 수용하는 조직 문화의 필요성",
+            "인사 평가 시 실패한 직원을 엄격히 징계하는 기준",
+            "기존의 안전한 업무 방식을 영구히 유지하는 방법",
+            "기술 개발 비용을 절감하기 위한 외주화 전략"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks menekankan perlunya budaya organisasi yang memandang kegagalan sebagai data belajar."
+        },
+        {
+          "id": "topik-2-05-q22",
+          "number": 22,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-read-2",
+          "prompt": "수시로 울리는 알림음이 현대인에게 미치는 부정적 영향은?",
+          "choices": [
+            "주의력을 잘게 쪼개어 한 과제에 깊게 몰입하는 힘을 약화시킨다.",
+            "뉴스 피드 속 정보를 전혀 읽지 못하게 만든다.",
+            "산책과 명상 시간을 지나치게 길게 늘린다.",
+            "컴퓨터의 처리 속도를 물리적으로 떨어뜨린다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menjelaskan notifikasi memecah konsentrasi hingga melemahkan daya tahan kognitif untuk mendalami satu tugas."
+        },
+        {
+          "id": "topik-2-05-q23",
+          "number": 23,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-read-2",
+          "prompt": "글쓴이가 주의력 회복을 위해 권하는 실천 방법은?",
+          "choices": [
+            "하루 한 시간이라도 기기를 치우고 저자극 활동에 시간을 쓰는 것",
+            "알림음 소리를 최대로 키워 중요한 뉴스를 놓치지 않는 것",
+            "업무와 학업을 동시에 여러 개 처리하며 속도를 높이는 것",
+            "전자 기기를 완전히 폐기하고 직장을 그만두는 것"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menyarankan menjauhkan perangkat minimal satu jam sehari dan melakukan aktivitas minim rangsangan seperti jalan santai atau meditasi."
+        },
+        {
+          "id": "topik-2-05-q24",
+          "number": 24,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "format": "mcq",
+          "stimulusId": "topik-2-05-read-2",
+          "prompt": "이 글의 내용과 일치하는 것은 무엇입니까?",
+          "choices": [
+            "일시적인 기기 거리 두기는 업무와 학업의 질 향상에 기여한다.",
+            "정보를 빠르게 훑어볼수록 깊은 몰입 능력이 자동으로 향상된다.",
+            "산책과 명상은 주의력을 더욱 분산시키는 원인이 된다.",
+            "하루 종일 기기를 보더라도 인지적 지구력은 변하지 않는다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kalimat terakhir menyatakan memulihkan perhatian yang tersebar meningkatkan kualitas kerja dan studi secara nyata."
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,15 @@ import {
   isProductiveQuestion,
 } from '../data/examPackageLoader';
 import { loadGrammarLevels } from '../data/grammar';
-import { getLangGrammarLoader } from '../data/langPackLoader';
+import {
+  getLangGrammarLoader,
+  getLangListeningLoader,
+  getLangReadingLoader,
+  getLangVocabLoader,
+} from '../data/langPackLoader';
+import { loadListeningLevels } from '../data/listening';
+import { loadReadingLevels, stripFuriganaMarkup } from '../data/reading';
+import { ALL_SKILL_TOPICS } from '../data/skillTopics';
 import type {
   ExamPackageManifest,
   ExamPackageQuestion,
@@ -14,7 +22,7 @@ import type {
   FullExamPackage,
 } from '../types/examPackage';
 import type { JlptLevel } from '../types/grammar';
-import type { SupportedLanguageId } from '../types/language';
+import type { NonJaLanguageId, SupportedLanguageId } from '../types/language';
 import type { AiGeneratedQuestionItem, ProficiencyTierCode } from '../types/proficiency';
 import type { TopicDrillCatalogEntry, TopicDrillSkill } from '../types/topicDrill';
 import {
@@ -183,10 +191,11 @@ function convertExamQuestionToDrillItem(
 
   const dialogueLines = stim?.audioLines?.map((l) => ({
     speaker: l.speaker,
-    role: (l.role === 'female' || l.role === 'male' ? l.role : 'narrator') as
-      | 'female'
-      | 'male'
-      | 'narrator',
+    role: (l.role === 'female' || l.role === 'female2'
+      ? 'female'
+      : l.role === 'male' || l.role === 'male2'
+        ? 'male'
+        : 'narrator') as 'female' | 'male' | 'narrator',
     text: l.text,
   }));
 
@@ -365,6 +374,375 @@ async function loadGrammarBankItems(
   return results;
 }
 
+function normalizeSpeakerRole(role?: string): 'female' | 'male' | 'narrator' {
+  if (role === 'female' || role === 'female2') return 'female';
+  if (role === 'male' || role === 'male2') return 'male';
+  return 'narrator';
+}
+
+function mapJaListeningSubType(taskType: string): string {
+  switch (taskType) {
+    case 'kadai':
+      return 'choukai-kadai';
+    case 'point':
+      return 'choukai-point';
+    case 'gaiyou':
+      return 'choukai-gaiyou';
+    case 'sokuji':
+      return 'choukai-quick';
+    case 'tougou':
+      return 'choukai-tougou';
+    default:
+      return 'choukai-point';
+  }
+}
+
+function mapLangReadingSubType(lang: NonJaLanguageId, qType: string): string {
+  if (lang === 'ar') {
+    if (qType === 'vocab') return 'toafl-reading-vocab';
+    if (qType === 'inference') return 'toafl-reading-inference';
+    if (qType === 'detail') return 'toafl-reading-detail';
+    return 'toafl-reading-main';
+  }
+  if (lang === 'ko') {
+    return qType === 'detail' ? 'topik-ilgi-detail' : 'topik-ilgi-main';
+  }
+  if (qType === 'tfng') return 'ielts-reading-tfng';
+  if (qType === 'vocab') return 'reading-vocab';
+  if (qType === 'inference') return 'reading-inference';
+  if (qType === 'detail') return 'reading-detail';
+  return 'reading-main';
+}
+
+async function loadStandaloneReadingBankItems(
+  language: SupportedLanguageId,
+  variantId: ExamVariantId,
+  targetVariants: Set<ExamVariantId>,
+  drillTopicKey?: string
+): Promise<{ item: AiGeneratedQuestionItem; variantMatch: boolean }[]> {
+  const results: { item: AiGeneratedQuestionItem; variantMatch: boolean }[] = [];
+  const diff = variantToDifficulty(variantId);
+
+  try {
+    if (language === 'ja') {
+      const primaryLevel = parseJlptLevelFromVariant(variantId);
+      const siblingLevels = ([5, 4, 3, 2, 1] as JlptLevel[]).filter((l) => l !== primaryLevel);
+      const dataset = await loadReadingLevels([primaryLevel, ...siblingLevels.slice(0, 2)]);
+      for (const p of dataset.passages) {
+        const passageParas = [
+          ...p.paragraphs.map(stripFuriganaMarkup),
+          ...(p.paragraphsB ? ['---', ...p.paragraphsB.map(stripFuriganaMarkup)] : []),
+        ];
+        const passageText = passageParas.join('\n\n');
+        const variantMatch = p.jlpt === primaryLevel;
+        for (const rq of p.questions) {
+          if (!Array.isArray(rq.choices) || rq.choices.length < 3) continue;
+          if (rq.answerIndex < 0 || rq.answerIndex >= rq.choices.length) continue;
+          results.push({
+            variantMatch,
+            item: {
+              id: `bank-read-ja-${p.id}-${rq.id}`,
+              language: 'ja',
+              variantId,
+              difficultyRank: diff.rank,
+              difficultyTier: diff.tier,
+              sectionId: 'bunpou-dokkai',
+              sectionTitle: `Dokkai JLPT N${p.jlpt}`,
+              subTypeId: p.passageType === 'comparison' ? 'dokkai-mid' : 'dokkai-short',
+              subTypeLabel: stripFuriganaMarkup(p.titleJp),
+              isListening: false,
+              passageTitle: stripFuriganaMarkup(p.titleJp),
+              passageText,
+              prompt: stripFuriganaMarkup(rq.promptJp),
+              choices: rq.choices.map(stripFuriganaMarkup),
+              answerIndex: rq.answerIndex,
+              explanationId: rq.explanationEn || p.contextEn,
+              createdAt: 0,
+              origin: 'topic-drilling',
+              drillTopicKey,
+              canonicalFormat: 'comprehension',
+              timesPracticed: 0,
+              timesCorrect: 0,
+            },
+          });
+        }
+      }
+    } else {
+      const passages = await getLangReadingLoader(language).loadAll();
+      for (const p of passages) {
+        const passageText = p.paragraphs.join('\n\n');
+        const variantMatch = p.tracks.some((tr) => targetVariants.has(tr as ExamVariantId));
+        for (const rq of p.questions) {
+          if (!Array.isArray(rq.choices) || rq.choices.length < 3) continue;
+          if (rq.correctIndex < 0 || rq.correctIndex >= rq.choices.length) continue;
+          results.push({
+            variantMatch,
+            item: {
+              id: `bank-read-${language}-${p.id}-${rq.id}`,
+              language,
+              variantId,
+              difficultyRank: diff.rank,
+              difficultyTier: diff.tier,
+              sectionId: 'reading',
+              sectionTitle: `${p.genre} · Reading`,
+              subTypeId: mapLangReadingSubType(language, rq.questionType),
+              subTypeLabel: p.title,
+              isListening: false,
+              passageTitle: p.title,
+              passageText,
+              prompt: rq.prompt,
+              choices: rq.choices,
+              answerIndex: rq.correctIndex,
+              explanationId: rq.explanationId || p.title,
+              createdAt: 0,
+              origin: 'topic-drilling',
+              drillTopicKey,
+              canonicalFormat: 'comprehension',
+              timesPracticed: 0,
+              timesCorrect: 0,
+            },
+          });
+        }
+      }
+    }
+  } catch {
+    // Non-fatal fallback
+  }
+
+  return results;
+}
+
+async function loadStandaloneListeningBankItems(
+  language: SupportedLanguageId,
+  variantId: ExamVariantId,
+  targetVariants: Set<ExamVariantId>,
+  drillTopicKey?: string
+): Promise<{ item: AiGeneratedQuestionItem; variantMatch: boolean }[]> {
+  const results: { item: AiGeneratedQuestionItem; variantMatch: boolean }[] = [];
+  const diff = variantToDifficulty(variantId);
+
+  try {
+    if (language === 'ja') {
+      const primaryLevel = parseJlptLevelFromVariant(variantId);
+      const siblingLevels = ([5, 4, 3, 2, 1] as JlptLevel[]).filter((l) => l !== primaryLevel);
+      const dataset = await loadListeningLevels([primaryLevel, ...siblingLevels.slice(0, 2)]);
+      for (const t of dataset.tracks) {
+        if (!Array.isArray(t.choices) || t.choices.length < 3) continue;
+        if (t.answerIndex < 0 || t.answerIndex >= t.choices.length) continue;
+        const dialogueLines = t.lines.map((l) => ({
+          speaker: l.speaker,
+          role: normalizeSpeakerRole(l.role),
+          text: stripFuriganaMarkup(l.jp),
+        }));
+        if (dialogueLines.length === 0) continue;
+        results.push({
+          variantMatch: t.jlpt === primaryLevel,
+          item: {
+            id: `bank-listen-ja-${t.id}`,
+            language: 'ja',
+            variantId,
+            difficultyRank: diff.rank,
+            difficultyTier: diff.tier,
+            sectionId: 'choukai',
+            sectionTitle: `Chōkai JLPT N${t.jlpt}`,
+            subTypeId: mapJaListeningSubType(t.taskType),
+            subTypeLabel: stripFuriganaMarkup(t.titleJp),
+            isListening: true,
+            dialogueLines,
+            situationId: t.situationEn || stripFuriganaMarkup(t.titleJp),
+            prompt: stripFuriganaMarkup(t.questionJp),
+            choices: t.choices.map(stripFuriganaMarkup),
+            answerIndex: t.answerIndex,
+            explanationId: t.explanationEn,
+            createdAt: 0,
+            origin: 'topic-drilling',
+            drillTopicKey,
+            canonicalFormat: 'listening',
+            timesPracticed: 0,
+            timesCorrect: 0,
+          },
+        });
+      }
+    } else {
+      const tracks = await getLangListeningLoader(language).loadAll();
+      for (const t of tracks) {
+        if (!Array.isArray(t.choices) || t.choices.length < 3) continue;
+        if (t.correctIndex < 0 || t.correctIndex >= t.choices.length) continue;
+        const dialogueLines = t.lines.map((l) => ({
+          speaker: l.speaker,
+          role: normalizeSpeakerRole(l.role),
+          text: l.text,
+        }));
+        if (dialogueLines.length === 0) continue;
+        const variantMatch = t.tracks.some((tr) => targetVariants.has(tr as ExamVariantId));
+        results.push({
+          variantMatch,
+          item: {
+            id: `bank-listen-${language}-${t.id}`,
+            language,
+            variantId,
+            difficultyRank: diff.rank,
+            difficultyTier: diff.tier,
+            sectionId: 'listening',
+            sectionTitle: t.formatLabel || 'Listening Comprehension',
+            subTypeId: 'listening-bank',
+            subTypeLabel: t.title,
+            isListening: true,
+            dialogueLines,
+            situationId: t.title,
+            prompt: t.questionPrompt,
+            choices: t.choices,
+            answerIndex: t.correctIndex,
+            explanationId: t.explanationId,
+            createdAt: 0,
+            origin: 'topic-drilling',
+            drillTopicKey,
+            canonicalFormat: 'listening',
+            timesPracticed: 0,
+            timesCorrect: 0,
+          },
+        });
+      }
+    }
+  } catch {
+    // Non-fatal fallback
+  }
+
+  return results;
+}
+
+async function loadStandaloneVocabBankItems(
+  language: SupportedLanguageId,
+  variantId: ExamVariantId,
+  targetVariants: Set<ExamVariantId>,
+  drillTopicKey?: string
+): Promise<{ item: AiGeneratedQuestionItem; variantMatch: boolean }[]> {
+  if (language === 'ja') return [];
+  const results: { item: AiGeneratedQuestionItem; variantMatch: boolean }[] = [];
+  const diff = variantToDifficulty(variantId);
+
+  try {
+    const vocabItems = await getLangVocabLoader(language).loadAll();
+    for (const v of vocabItems) {
+      if (!v.quiz || !Array.isArray(v.quiz.choices) || v.quiz.choices.length < 3) continue;
+      if (v.quiz.correctIndex < 0 || v.quiz.correctIndex >= v.quiz.choices.length) continue;
+      const variantMatch = v.tracks.some((tr) => targetVariants.has(tr as ExamVariantId));
+      results.push({
+        variantMatch,
+        item: {
+          id: `bank-vocab-${language}-${v.id}`,
+          language,
+          variantId,
+          difficultyRank: diff.rank,
+          difficultyTier: diff.tier,
+          sectionId: 'vocab',
+          sectionTitle: v.category,
+          subTypeId: language === 'ko' ? 'topik-vocab' : language === 'ar' ? 'toafl-vocab' : 'reading-vocab',
+          subTypeLabel: `${v.term} · ${v.meaningId}`,
+          isListening: false,
+          prompt: v.quiz.prompt,
+          promptSub: v.exampleSentence && !v.quiz.prompt.includes(v.exampleSentence) ? undefined : undefined,
+          choices: v.quiz.choices,
+          answerIndex: v.quiz.correctIndex,
+          explanationId: v.quiz.explanationId || `${v.term}: ${v.meaningId}`,
+          createdAt: 0,
+          origin: 'topic-drilling',
+          drillTopicKey,
+          canonicalFormat: 'fill-blank',
+          timesPracticed: 0,
+          timesCorrect: 0,
+        },
+      });
+    }
+  } catch {
+    // Non-fatal fallback
+  }
+
+  return results;
+}
+
+function loadCuratedSkillTopicBankItems(
+  language: SupportedLanguageId,
+  variantId: ExamVariantId,
+  wantListening: boolean,
+  preferredTopicId?: string,
+  targetSkill?: TopicDrillSkill,
+  drillTopicKey?: string
+): { item: AiGeneratedQuestionItem; exactTopicMatch: boolean; skillMatch: boolean }[] {
+  const results: { item: AiGeneratedQuestionItem; exactTopicMatch: boolean; skillMatch: boolean }[] = [];
+  const diff = variantToDifficulty(variantId);
+
+  for (const topic of ALL_SKILL_TOPICS) {
+    if (topic.isProductive || topic.language !== language) continue;
+    for (const q of topic.practice.questions) {
+      if (!Array.isArray(q.choices) || q.choices.length < 3) continue;
+      if (q.correctIndex < 0 || q.correctIndex >= q.choices.length) continue;
+
+      const hasDialogue = Boolean(q.dialogueLines && q.dialogueLines.length > 0);
+      const qIsListening = topic.skill === 'listening' || hasDialogue;
+      if (wantListening !== qIsListening) continue;
+
+      const rawText = `${q.prompt} ${q.stimulusText || ''}`;
+      let canonicalFormat: CanonicalQuestionFormat = 'fill-blank';
+      if (qIsListening) {
+        canonicalFormat = 'listening';
+      } else if (topic.skill === 'reading' && q.stimulusText) {
+        canonicalFormat = 'comprehension';
+      } else if (/[★☆]/.test(rawText)) {
+        canonicalFormat = 'star-order';
+      } else if (/\(A\)[\s\S]*\(B\)[\s\S]*\(C\)[\s\S]*\(D\)/i.test(rawText)) {
+        canonicalFormat = 'error-id';
+      } else if (/<u>[\s\S]+?<\/u>/i.test(rawText)) {
+        canonicalFormat = 'underlined';
+      } else if (q.stimulusText && q.stimulusText.length > 180) {
+        canonicalFormat = 'comprehension';
+      }
+
+      const isComprehension = canonicalFormat === 'comprehension' && Boolean(q.stimulusText);
+
+      results.push({
+        exactTopicMatch: Boolean(preferredTopicId && topic.id === preferredTopicId),
+        skillMatch: !targetSkill || topic.skill === targetSkill,
+        item: {
+          id: `bank-skill-${topic.id}-${q.id}`,
+          language,
+          variantId,
+          difficultyRank: diff.rank,
+          difficultyTier: diff.tier,
+          sectionId: topic.practice.drillSectionId || topic.skill,
+          sectionTitle: topic.title,
+          subTypeId: topic.practice.drillSubTypeId || topic.skill,
+          subTypeLabel: topic.title,
+          isListening: qIsListening,
+          passageTitle: isComprehension ? topic.title : undefined,
+          passageText: isComprehension ? q.stimulusText : undefined,
+          dialogueLines: hasDialogue
+            ? q.dialogueLines!.map((l) => ({
+                speaker: l.speaker,
+                role: normalizeSpeakerRole(l.role),
+                text: l.text,
+              }))
+            : undefined,
+          situationId: hasDialogue ? topic.title : undefined,
+          prompt: q.prompt,
+          promptSub: !isComprehension ? q.stimulusText : undefined,
+          choices: q.choices,
+          answerIndex: q.correctIndex,
+          explanationId: q.explanationId || 'Sesuai kaidah materi topik.',
+          createdAt: 0,
+          origin: 'topic-drilling',
+          drillTopicKey,
+          canonicalFormat,
+          timesPracticed: 0,
+          timesCorrect: 0,
+        },
+      });
+    }
+  }
+
+  return results;
+}
+
 /**
  * Fast, synchronous manifest-based estimate of how many Official Bank questions
  * are immediately ready for a TopicDrillCatalogEntry (zero extra network requests).
@@ -528,7 +906,7 @@ export async function loadOfficialBankQuestionsForTopic(
   for (const pkg of loadedPackages) ingestPackage(pkg);
 
   // Also add curated Grammar Bank items for grammar-point topics (or grammar skill)
-  if (entry.sourceKind === 'grammar-point' || entry.skill === 'grammar') {
+  if (!wantListening && (entry.sourceKind === 'grammar-point' || entry.skill === 'grammar')) {
     const gramItems = await loadGrammarBankItems(
       entry.language,
       entry.variantId,
@@ -536,7 +914,6 @@ export async function loadOfficialBankQuestionsForTopic(
       entry.drillTopicKey
     );
     for (const g of gramItems) {
-      if (wantListening) continue;
       const key = normalizeTextKey(g.item.prompt, g.item.promptSub);
       if (seenKeys.has(key)) continue;
       seenKeys.add(key);
@@ -547,6 +924,90 @@ export async function loadOfficialBankQuestionsForTopic(
       const tier = g.exactGrammarMatch ? 7 : formatMatches ? 5 : 3;
       scored.push({ item: g.item, tier, kwScore });
     }
+  }
+
+  // Standalone Listening Bank (Audio Chokai / EN / AR / KO)
+  if (wantListening) {
+    const listenItems = await loadStandaloneListeningBankItems(
+      entry.language,
+      entry.variantId,
+      targetVariants,
+      entry.drillTopicKey
+    );
+    for (const l of listenItems) {
+      const key = normalizeTextKey(l.item.prompt, l.item.dialogueLines?.[0]?.text);
+      if (seenKeys.has(key)) continue;
+      seenKeys.add(key);
+      const subMatches =
+        targetSub.length > 0 &&
+        (l.item.subTypeId.toLowerCase() === targetSub ||
+          l.item.subTypeId.toLowerCase().includes(targetSub));
+      const hay = `${l.item.subTypeLabel} ${l.item.prompt} ${l.item.explanationId}`;
+      const kwScore = scoreKeywordOverlap(keywords, hay);
+      const tier = l.variantMatch && subMatches ? 6 : l.variantMatch ? 5 : 3;
+      scored.push({ item: l.item, tier, kwScore });
+    }
+  }
+
+  // Standalone Reading Bank (Dokkai / EN / AR / KO)
+  if (!wantListening && entry.skill === 'reading') {
+    const readItems = await loadStandaloneReadingBankItems(
+      entry.language,
+      entry.variantId,
+      targetVariants,
+      entry.drillTopicKey
+    );
+    for (const r of readItems) {
+      const key = normalizeTextKey(r.item.prompt, r.item.passageTitle);
+      if (seenKeys.has(key)) continue;
+      seenKeys.add(key);
+      const rSub = r.item.subTypeId.toLowerCase();
+      const subMatches =
+        targetSub.length > 0 && (rSub === targetSub || rSub.includes(targetSub) || targetSub.includes(rSub));
+      const hay = `${r.item.passageTitle || ''} ${r.item.prompt} ${r.item.explanationId}`;
+      const kwScore = scoreKeywordOverlap(keywords, hay);
+      const tier = r.variantMatch && subMatches ? 6 : r.variantMatch ? 5 : 3;
+      scored.push({ item: r.item, tier, kwScore });
+    }
+  }
+
+  // Standalone Vocab Bank (EN / AR / KO)
+  if (!wantListening && entry.skill === 'vocab') {
+    const vocabItems = await loadStandaloneVocabBankItems(
+      entry.language,
+      entry.variantId,
+      targetVariants,
+      entry.drillTopicKey
+    );
+    for (const v of vocabItems) {
+      const key = normalizeTextKey(v.item.prompt, v.item.subTypeLabel);
+      if (seenKeys.has(key)) continue;
+      seenKeys.add(key);
+      const hay = `${v.item.subTypeLabel} ${v.item.prompt} ${v.item.explanationId}`;
+      const kwScore = scoreKeywordOverlap(keywords, hay);
+      const tier = v.variantMatch ? 5 : 3;
+      scored.push({ item: v.item, tier, kwScore });
+    }
+  }
+
+  // Curated SkillTopic Practice Bank (exact topic match prioritized!)
+  const skillItems = loadCuratedSkillTopicBankItems(
+    entry.language,
+    entry.variantId,
+    wantListening,
+    entry.sourceKind === 'skill-topic' ? entry.sourceId : undefined,
+    entry.skill,
+    entry.drillTopicKey
+  );
+  for (const s of skillItems) {
+    if (!s.exactTopicMatch && !s.skillMatch) continue;
+    const key = normalizeTextKey(s.item.prompt, s.item.promptSub || s.item.passageTitle);
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    const hay = `${s.item.subTypeLabel} ${s.item.prompt} ${s.item.promptSub || ''} ${s.item.explanationId}`;
+    const kwScore = scoreKeywordOverlap(keywords, hay);
+    const tier = s.exactTopicMatch ? 7 : s.item.canonicalFormat === targetFormat ? 5 : 3;
+    scored.push({ item: s.item, tier, kwScore });
   }
 
   // If primary variant had fewer than 20 strong matches, also pull from sibling packages of same language
@@ -645,6 +1106,8 @@ export async function loadOfficialBankQuestionsForPracticeTarget(
   const seenKeys = new Set<string>();
   const scored: { item: AiGeneratedQuestionItem; score: number }[] = [];
 
+  const targetSet = new Set<ExamVariantId>([target.variantId]);
+
   // 1. Check built-in Grammar Bank items first (especially exact title/pattern matches!)
   if (!wantListening) {
     const gramItems = await loadGrammarBankItems(target.language, target.variantId);
@@ -661,6 +1124,57 @@ export async function loadOfficialBankQuestionsForPracticeTarget(
       const score = (titleHit ? 20 : 4) + kwHits * 3;
       scored.push({ item: g.item, score });
     }
+
+    // 1b. Standalone Reading & Vocab Banks for practice modals
+    const [readItems, vocabItems] = await Promise.all([
+      loadStandaloneReadingBankItems(target.language, target.variantId, targetSet),
+      loadStandaloneVocabBankItems(target.language, target.variantId, targetSet),
+    ]);
+    for (const entryItem of [...readItems, ...vocabItems]) {
+      const key = normalizeTextKey(
+        entryItem.item.prompt,
+        entryItem.item.passageTitle || entryItem.item.subTypeLabel
+      );
+      if (seenKeys.has(key)) continue;
+      seenKeys.add(key);
+      const hay = `${entryItem.item.subTypeLabel} ${entryItem.item.prompt} ${entryItem.item.explanationId}`;
+      const kwHits = scoreKeywordOverlap(keywords, hay);
+      const score = (entryItem.variantMatch ? 6 : 2) + kwHits * 2;
+      scored.push({ item: entryItem.item, score });
+    }
+  } else {
+    // 1c. Standalone Listening Bank for listening practice modals
+    const listenItems = await loadStandaloneListeningBankItems(
+      target.language,
+      target.variantId,
+      targetSet
+    );
+    for (const l of listenItems) {
+      const key = normalizeTextKey(l.item.prompt, l.item.dialogueLines?.[0]?.text);
+      if (seenKeys.has(key)) continue;
+      seenKeys.add(key);
+      const hay = `${l.item.subTypeLabel} ${l.item.prompt} ${l.item.explanationId}`;
+      const kwHits = scoreKeywordOverlap(keywords, hay);
+      const score = (l.variantMatch ? 8 : 3) + kwHits * 2;
+      scored.push({ item: l.item, score });
+    }
+  }
+
+  // 1d. Curated SkillTopic practice items
+  for (const s of loadCuratedSkillTopicBankItems(
+    target.language,
+    target.variantId,
+    wantListening
+  )) {
+    const key = normalizeTextKey(s.item.prompt, s.item.promptSub || s.item.passageTitle);
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    const hay = `${s.item.subTypeLabel} ${s.item.prompt} ${s.item.promptSub || ''} ${s.item.explanationId}`;
+    const kwHits = scoreKeywordOverlap(keywords, hay);
+    const titleHit =
+      s.item.subTypeLabel.toLowerCase().includes(target.topicTitle.toLowerCase()) ||
+      target.topicTitle.toLowerCase().includes(s.item.subTypeLabel.toLowerCase());
+    scored.push({ item: s.item, score: (titleHit ? 18 : 3) + kwHits * 2 });
   }
 
   // 2. Scan official exam packages

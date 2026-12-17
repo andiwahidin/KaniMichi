@@ -1,0 +1,807 @@
+{
+  "id": "toefl-ibt-05",
+  "variantId": "toefl-ibt",
+  "language": "en",
+  "packageNumber": 5,
+  "title": "TOEFL iBT — Paket 5 (Bank Ekspansi Lanjutan)",
+  "subtitle": "Bank Soal Akademik Lengkap TOEFL iBT (Reading Akademik · Campus Conversation & University Lectures)",
+  "difficultyLabel": "TOEFL iBT Akademik (Target ≥ 95/120)",
+  "totalQuestions": 30,
+  "totalDurationSec": 2700,
+  "officialScaleLabel": "Skala 0–120",
+  "passingBenchmarkLabel": "Target ≥ 95 / 120",
+  "sections": [
+    {
+      "id": "ibt-reading",
+      "order": 1,
+      "title": "Section 1: Academic Reading",
+      "timeLimitSec": 1350,
+      "isListening": false,
+      "maxAudioPlays": 0,
+      "instructionsId": "Read the three academic passages carefully and answer questions 1–15.",
+      "subTypes": [
+        {
+          "id": "ibt-reading-main",
+          "label": "Gagasan Utama (Main Idea)",
+          "count": 3
+        },
+        {
+          "id": "ibt-reading-detail",
+          "label": "Factual Detail",
+          "count": 5
+        },
+        {
+          "id": "ibt-reading-vocab",
+          "label": "Vocabulary in Context",
+          "count": 3
+        },
+        {
+          "id": "ibt-reading-inference",
+          "label": "Inference",
+          "count": 2
+        },
+        {
+          "id": "ibt-reading-ref",
+          "label": "Rujukan Kata (Reference)",
+          "count": 2
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toefl-ibt-05-read-1",
+          "kind": "passage",
+          "title": "Atmospheric Rivers and Western Coastal Hydrology",
+          "paragraphs": [
+            "Every winter, narrow ribbons of concentrated water vapor—often measuring only a few hundred kilometers wide yet stretching thousands of kilometers across the Pacific Ocean—funnel tropical moisture directly toward the mountainous coasts of western North America. Meteorologists call these corridors atmospheric rivers, and a single intense system can transport more liquid-equivalent water per second than the average discharge at the mouth of the Amazon River.",
+            "When an atmospheric river encounters coastal mountain ranges such as the Sierra Nevada or the Cascades, steep topography forces the warm, humid air upward—a process known as orographic lift. As the air cools rapidly with altitude, vast amounts of water vapor condense into heavy rain at lower elevations and dense mountain snowpack near the peaks. In California, up to half of total annual precipitation arrives during just a handful of these winter events.",
+            "Hydrologists emphasize that atmospheric rivers play a paradoxical dual role. Moderate systems replenish reservoirs and build the spring snowpack essential for summer irrigation, effectively ending multiyear droughts within weeks. Conversely, warmer atmospheric rivers carrying rain rather than snow high onto steep slopes can rapidly melt existing snowpack, triggering catastrophic flooding and landslides."
+          ]
+        },
+        {
+          "id": "toefl-ibt-05-read-2",
+          "kind": "passage",
+          "title": "Roman Hydraulic Concrete and Marine Durability",
+          "paragraphs": [
+            "Modern Portland-cement piers exposed to seawater frequently begin cracking within decades as saltwater corrodes embedded steel reinforcement. Yet ancient Roman harbor breakwaters constructed two thousand years ago across the Mediterranean remain remarkably intact despite relentless wave impact. Materials scientists investigating Roman port ruins discovered that their secret lay in a reactive volcanic ash known as pozzolana.",
+            "By mixing slaked lime, seawater, and pozzolana sourced from volcanic beds near Mount Vesuvius, Roman builders created a mortar whose chemical reactions did not halt once the mixture hardened. Microscopic X-ray diffraction analysis shows that seawater percolating slowly through the concrete continually dissolves trace volcanic minerals, crystallizing interlocking plates of rare aluminum tobermorite inside tiny fissures.",
+            "Rather than weakening the harbor blocks, saltwater seepage actively heals micro-cracks and reinforces the stone-like matrix over centuries. Modern civil engineers are now experimenting with low-temperature volcanic-ash marine concretes inspired by this Roman chemistry to extend coastal sea-wall lifespans while sharply lowering carbon emissions compared with standard kiln-fired cement."
+          ]
+        },
+        {
+          "id": "toefl-ibt-05-read-3",
+          "kind": "passage",
+          "title": "Echolocation Clutter Control in Fishing Bats",
+          "paragraphs": [
+            "Nocturnal bulldog bats hunt small fish skimming just beneath the water surface of calm tropical lagoons. Unlike aerial bats tracking moths against open night sky, fishing bats face an acoustic hurdle: water surfaces behave like acoustic mirrors, bouncing outgoing ultrasonic clicks back only when emitted at steep angles, while ripples scatter echoes into confusing background noise.",
+            "High-speed infrared video paired with miniature microphone arrays revealed that fishing bats dynamically adjust both wingbeats and sonar pulse timing as they swoop low. In open flight over deep pools, bats emit wide-band calls spaced relatively far apart. The moment a bat detects the faint acoustic ripple of a surfacing minnow, it accelerates into a rapid \"feeding buzz\"—firing up to two hundred ultra-short ultrasonic pulses per second.",
+            "These brief, downward-sweeping chirps prevent outgoing signals from overlapping with returning surface echoes, allowing the bat’s auditory cortex to pinpoint a fish’s protruding dorsal fin within millimeters even in pitch darkness."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-ibt-05-q1",
+          "number": 1,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-1",
+          "prompt": "What is the main topic of Passage 1?",
+          "choices": [
+            "How atmospheric rivers form, release mountain precipitation, and create both water benefits and flood hazards",
+            "Why summer thunderstorms rarely form over the Pacific Ocean",
+            "Methods used by engineers to build dams across the Amazon River",
+            "Why California stopped relying on winter mountain snowpack"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks menjelaskan koridor uap air atmosfer (atmospheric rivers), pengangkatan orografis di pegunungan, serta peran gandanya mengisi waduk sekaligus memicu banjir."
+        },
+        {
+          "id": "toefl-ibt-05-q2",
+          "number": 2,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Factual Detail",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-1",
+          "prompt": "What triggers condensation when an atmospheric river strikes coastal mountain ranges?",
+          "choices": [
+            "Orographic lift cools the rising humid air rapidly at higher altitudes.",
+            "Dry desert winds absorb moisture before clouds reach the foothills.",
+            "Ocean currents chill the bottom of mountain valleys.",
+            "High summer temperatures evaporate coastal snowpacks."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menyatakan topografi curam memaksa udara hangat lembap naik (orographic lift) lalu mendingin cepat dan mengembun menjadi hujan/salju."
+        },
+        {
+          "id": "toefl-ibt-05-q3",
+          "number": 3,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-vocab",
+          "subTypeLabel": "Vocabulary in Context",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-1",
+          "prompt": "The word \"paradoxical\" in paragraph 3 is closest in meaning to ______.",
+          "choices": [
+            "seemingly contradictory",
+            "completely predictable",
+            "economically trivial",
+            "scientifically outdated"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"paradoxical dual role\" merujuk pada dua dampak yang tampak berlawanan: mengakhiri kekeringan sekaligus memicu banjir besar."
+        },
+        {
+          "id": "toefl-ibt-05-q4",
+          "number": 4,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-inference",
+          "subTypeLabel": "Inference",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-1",
+          "prompt": "What can be inferred about warmer atmospheric rivers compared with colder ones?",
+          "choices": [
+            "Warmer systems pose a higher flood hazard because rain falls on and melts mountain snowpack.",
+            "Warmer systems always evaporate before crossing coastal mountains.",
+            "Warmer systems add thicker layers of ice to summit glaciers.",
+            "Warmer systems carry less water vapor than cold systems."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 3 menyatakan sistem yang lebih hangat membawa hujan di lereng tinggi sehingga mencairkan tumpukan salju dan memicu banjir/longsor."
+        },
+        {
+          "id": "toefl-ibt-05-q5",
+          "number": 5,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Factual Detail",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-1",
+          "prompt": "According to paragraph 2, how significant are atmospheric rivers to California’s annual precipitation?",
+          "choices": [
+            "Up to half of total yearly precipitation comes from just a few winter events.",
+            "Less than five percent of winter rainfall originates over the Pacific.",
+            "They produce precipitation only during spring irrigation months.",
+            "They account for all summer fog along coastal highways."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Di California, hingga separuh curah hujan tahunan berasal hanya dari beberapa peristiwa atmospheric river musim dingin."
+        },
+        {
+          "id": "toefl-ibt-05-q6",
+          "number": 6,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-2",
+          "prompt": "Which statement best summarizes Passage 2?",
+          "choices": [
+            "Volcanic ash in Roman marine concrete reacts with seawater to self-heal cracks and inspire sustainable modern materials.",
+            "Modern steel-reinforced concrete outlasts ancient Mediterranean stone harbors.",
+            "Mount Vesuvius eruptions destroyed every Roman breakwater along the coast.",
+            "Ancient builders banned seawater from their mortar mixtures."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Wacana membedah abu vulkanik pozzolana dalam beton maritim Romawi yang bereaksi dengan air laut menumbuhkan kristal penguat celah serta menginspirasi teknik modern."
+        },
+        {
+          "id": "toefl-ibt-05-q7",
+          "number": 7,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Factual Detail",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-2",
+          "prompt": "What mineral crystallizes inside microscopic cracks when seawater percolates through Roman marine concrete?",
+          "choices": [
+            "Aluminum tobermorite",
+            "Portland limestone",
+            "Pure iron oxide",
+            "Volcanic obsidian"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Difraksi sinar-X menunjukkan air laut melarutkan mineral vulkanik dan mengkristalkan lempeng aluminum tobermorite di dalam retakan kecil."
+        },
+        {
+          "id": "toefl-ibt-05-q8",
+          "number": 8,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-vocab",
+          "subTypeLabel": "Vocabulary in Context",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-2",
+          "prompt": "The word \"relentless\" in paragraph 1 is closest in meaning to ______.",
+          "choices": [
+            "unceasing",
+            "gentle",
+            "occasional",
+            "predictable"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"relentless wave impact\" berarti hantaman ombak yang terus-menerus tanpa henti (unceasing)."
+        },
+        {
+          "id": "toefl-ibt-05-q9",
+          "number": 9,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-ref",
+          "subTypeLabel": "Rujukan Kata (Reference)",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-2",
+          "prompt": "In paragraph 2, the word \"whose\" in \"whose chemical reactions did not halt\" refers to ______.",
+          "choices": [
+            "a mortar created from lime, seawater, and pozzolana",
+            "Mount Vesuvius",
+            "modern Portland-cement piers",
+            "microscopic X-ray diffraction"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"created a mortar whose chemical reactions...\" merujuk langsung kepada adukan/mortar yang dibuat oleh pembangun Romawi."
+        },
+        {
+          "id": "toefl-ibt-05-q10",
+          "number": 10,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-inference",
+          "subTypeLabel": "Inference",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-2",
+          "prompt": "Why are modern civil engineers studying Roman volcanic-ash concrete recipes?",
+          "choices": [
+            "To build longer-lasting coastal barriers while producing lower carbon emissions than standard cement",
+            "To replace underwater steel cables with ancient wooden pilings",
+            "To prevent volcanic eruptions near Mediterranean harbors",
+            "To speed up cracking in temporary marine structures"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 3 menyebut insinyur modern menguji beton abu vulkanik guna memperpanjang umur tanggul laut dan menekan emisi karbon semen."
+        },
+        {
+          "id": "toefl-ibt-05-q11",
+          "number": 11,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-3",
+          "prompt": "What is Passage 3 primarily about?",
+          "choices": [
+            "How fishing bats adapt their ultrasonic echolocation signals to detect fish near reflective water surfaces",
+            "Why tropical lagoons attract fewer nocturnal insects than forests",
+            "How infrared cameras track underwater currents at night",
+            "Why minnows swim faster in dark mountain lakes"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks memaparkan cara kelelawar pemancing menyesuaikan pulsa ekolokasi ultrasoniknya agar mampu menangkap ikan di permukaan air."
+        },
+        {
+          "id": "toefl-ibt-05-q12",
+          "number": 12,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Factual Detail",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-3",
+          "prompt": "What makes hunting over water acoustically difficult for nocturnal fishing bats?",
+          "choices": [
+            "Flat water reflects outgoing clicks like a mirror while ripples scatter interfering noise.",
+            "Ultrasonic sounds cannot travel above calm lagoon water.",
+            "Small fish produce louder clicks than flying moths.",
+            "Bat wings generate echoes louder than mountain thunder."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menjelaskan permukaan air memantulkan suara layaknya cermin akustik sementara riak air memencarkan gema pengganggu."
+        },
+        {
+          "id": "toefl-ibt-05-q13",
+          "number": 13,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Factual Detail",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-3",
+          "prompt": "How many ultrasonic pulses per second can a fishing bat emit during a \"feeding buzz\"?",
+          "choices": [
+            "Up to twenty pulses per second",
+            "Up to two hundred pulses per second",
+            "Exactly five pulses per minute",
+            "Over two thousand pulses per second"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menyebutkan kelelawar dapat memancarkan hingga 200 pulsa ultrasonik ultra-pendek per detik saat fase feeding buzz."
+        },
+        {
+          "id": "toefl-ibt-05-q14",
+          "number": 14,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-vocab",
+          "subTypeLabel": "Vocabulary in Context",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-3",
+          "prompt": "The word \"pinpoint\" in paragraph 3 is closest in meaning to ______.",
+          "choices": [
+            "locate with extreme accuracy",
+            "frighten away noisily",
+            "ignore intentionally",
+            "chase underwater for hours"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"pinpoint a fish’s protruding dorsal fin within millimeters\" berarti melokalisasi posisi secara sangat akurat hingga hitungan milimeter."
+        },
+        {
+          "id": "toefl-ibt-05-q15",
+          "number": 15,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-ref",
+          "subTypeLabel": "Rujukan Kata (Reference)",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-read-3",
+          "prompt": "In paragraph 3, the phrase \"These brief, downward-sweeping chirps\" refers to ______.",
+          "choices": [
+            "the rapid ultrasonic pulses fired during the bat’s feeding buzz",
+            "the splashing sounds made by surfacing minnows",
+            "the high-speed infrared video beams",
+            "ripples formed by evening wind across lagoons"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Frasa tersebut merujuk kembali pada 200 pulsa ultrasonik singkat yang dipancarkan selama \"feeding buzz\" di akhir paragraf 2."
+        }
+      ]
+    },
+    {
+      "id": "ibt-listening",
+      "order": 2,
+      "title": "Section 2: Campus & Lecture Listening",
+      "timeLimitSec": 1350,
+      "isListening": true,
+      "maxAudioPlays": 1,
+      "instructionsId": "Listen to two campus conversations and three university lectures, then answer questions 16–30.",
+      "subTypes": [
+        {
+          "id": "ibt-listen-convo",
+          "label": "Campus Conversation",
+          "count": 6
+        },
+        {
+          "id": "ibt-listen-lecture",
+          "label": "Academic Lecture",
+          "count": 9
+        }
+      ],
+      "stimuli": [
+        {
+          "id": "toefl-ibt-05-aud-1",
+          "kind": "audio",
+          "title": "Campus Conversation 1 · Replacing a Lost Campus Keycard",
+          "audioLocale": "en-US",
+          "audioRate": 1.0,
+          "audioAccentLabel": "US Campus (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT (1.00×)",
+          "audioLines": [
+            {
+              "speaker": "Student",
+              "role": "female",
+              "text": "Excuse me, I dropped my student ID card somewhere between the science atrium and the shuttle stop, and now I cannot unlock the greenhouse lab for my five o’clock shift.",
+              "pauseAfterMs": 360
+            },
+            {
+              "speaker": "Staff",
+              "role": "male",
+              "text": "Let me deactivate your old card right away so nobody else can enter secured labs. Have you checked the Science Building lost-and-found bin yet?",
+              "pauseAfterMs": 360
+            },
+            {
+              "speaker": "Student",
+              "role": "female",
+              "text": "I checked twenty minutes ago, and nothing had been turned in. Can I get a temporary access pass for tonight?",
+              "pauseAfterMs": 360
+            },
+            {
+              "speaker": "Staff",
+              "role": "male",
+              "text": "Yes—if we issue a permanent replacement card now, there is a twenty-dollar fee, whereas a forty-eight-hour temporary pass is free while we wait to see if someone turns your original card in. Just note temporary cards grant building access only and do not work at dining halls.",
+              "pauseAfterMs": 360
+            }
+          ]
+        },
+        {
+          "id": "toefl-ibt-05-aud-2",
+          "kind": "audio",
+          "title": "Campus Conversation 2 · Independent Study Proposal",
+          "audioLocale": "en-US",
+          "audioRate": 1.0,
+          "audioAccentLabel": "US Campus (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT (1.00×)",
+          "audioLines": [
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "Professor Kim, I want to propose an independent study next semester analyzing archival letters written by nineteenth-century railway engineers.",
+              "pauseAfterMs": 360
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "That matches Special Collections’ new digitized archive well. How many credits are you planning to register for?",
+              "pauseAfterMs": 360
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "Three credits—I hoped to produce a fifteen-page research paper by finals week.",
+              "pauseAfterMs": 360
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Department rules require at least twenty-five pages plus a formal annotated bibliography for three credits; fifteen pages qualifies only for two credits. Also, you must submit the signed reading syllabus to the department chair before Friday’s add-drop deadline.",
+              "pauseAfterMs": 360
+            }
+          ]
+        },
+        {
+          "id": "toefl-ibt-05-aud-3",
+          "kind": "audio",
+          "title": "Lecture 1 · Behavioral Ecology: Waggle Dance Communication in Honeybees",
+          "audioLocale": "en-US",
+          "audioRate": 0.99,
+          "audioAccentLabel": "North American Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT (0.99×)",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "When a foraging honeybee discovers a rich patch of wildflowers two kilometers from her hive, how does she recruit nestmates without leaving a chemical trail in midair? Inside the pitch-dark vertical honeycomb, she performs what Karl von Frisch famously decoded as the waggle dance.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Tracing a tight figure-eight pattern, the scout walks straight forward across the comb while vibrating her abdomen rapidly, then circles back left or right. Two variables encode precise GPS coordinates: the duration of the straight waggle run signals flight distance—roughly seventy-five milliseconds per hundred meters—while the angle of the straight run relative to straight upward on the vertical comb encodes flight direction relative to the Sun’s current azimuth.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Even more astonishing, bees inside a dark hive continuously compensate for the Sun’s apparent movement across the sky using an internal circadian clock, shifting the dance angle by about fifteen degrees per hour even if they remain indoors.",
+              "pauseAfterMs": 380
+            }
+          ]
+        },
+        {
+          "id": "toefl-ibt-05-aud-4",
+          "kind": "audio",
+          "title": "Lecture 2 · Planetary Science: Subsurface Oceans on Europa and Enceladus",
+          "audioLocale": "en-US",
+          "audioRate": 0.99,
+          "audioAccentLabel": "North American Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT (0.99×)",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "For decades, astronomers assumed liquid water could exist only within a planet’s traditional Goldilocks habitable zone—warm enough from sunlight so water neither freezes solid nor boils away. Space probes orbiting Jupiter and Saturn shattered that assumption.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Jupiter’s icy moon Europa and Saturn’s small moon Enceladus sit far beyond the frost line where sunlight is weak, yet both harbor vast global oceans of liquid saltwater beneath fractured ice shells. What keeps them liquid? Tidal flexing.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Because their orbits are slightly elliptical under gravitational tugs from neighboring moons, Jupiter and Saturn repeatedly stretch and squeeze each moon’s rocky core, generating internal frictional heat. On Enceladus, spacecraft literally flew through towering water-vapor plumes erupting from south-polar cracks, detecting simple organic molecules, silica nanoparticles, and molecular hydrogen—strong clues of warm hydrothermal vents on the seafloor.",
+              "pauseAfterMs": 380
+            }
+          ]
+        },
+        {
+          "id": "toefl-ibt-05-aud-5",
+          "kind": "audio",
+          "title": "Lecture 3 · Architectural History: Why Gothic Flying Buttresses Transformed Cathedrals",
+          "audioLocale": "en-US",
+          "audioRate": 0.99,
+          "audioAccentLabel": "North American Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT (0.99×)",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Earlier Romanesque churches relied on massive, thick stone walls with small, narrow windows because heavy barrel-vaulted stone roofs pushed outward as well as downward. Cutting large windows into those supporting walls risked catastrophic structural collapse.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Twelfth-century Gothic master masons solved this weight-distribution dilemma by pairing ribbed pointed vaults with external stone arches called flying buttresses. Instead of letting heavy masonry walls absorb all sideways outward thrust, slender overhead stone flyers leaped outward across open air, channeling lateral vault forces safely into heavy freestanding exterior piers.",
+              "pauseAfterMs": 380
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Once exterior buttresses carried the outward load, interior stone walls no longer needed to be solid load-bearing barriers—freeing builders to soar higher and replace heavy stone expanses with towering stained-glass windows.",
+              "pauseAfterMs": 380
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-ibt-05-q16",
+          "number": 16,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-1",
+          "prompt": "Why does the student visit the campus card office?",
+          "choices": [
+            "She lost her student ID card and needs access for her five o’clock greenhouse lab shift.",
+            "She wants to cancel her campus dining hall meal plan.",
+            "Her shuttle pass expired at the end of last month.",
+            "She found someone else’s card in the science atrium."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kartu ID mahasiswi terjatuh sehingga ia tidak bisa membuka pintu laboratorium rumah kaca untuk jadwal kerjanya pukul 17:00."
+        },
+        {
+          "id": "toefl-ibt-05-q17",
+          "number": 17,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-1",
+          "prompt": "Why does the staff member immediately deactivate the student’s lost card?",
+          "choices": [
+            "To waive the twenty-dollar dining hall surcharge",
+            "To prevent unauthorized people from entering secured laboratories",
+            "To speed up delivery from the Science Building lost-and-found",
+            "Because campus shuttles require digital barcodes"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kartu lama dinonaktifkan seketika agar orang lain tidak dapat masuk ke laboratorium berpengaman."
+        },
+        {
+          "id": "toefl-ibt-05-q18",
+          "number": 18,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-1",
+          "prompt": "What limitation applies to the free forty-eight-hour temporary pass?",
+          "choices": [
+            "It grants building entry only and does not work at dining halls.",
+            "It cannot unlock the greenhouse lab after four p.m.",
+            "It automatically bills twenty dollars if returned late.",
+            "It works only for undergraduate freshman dormitories."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kartu sementara 48 jam gratis hanya berfungsi untuk akses masuk gedung dan tidak berlaku di kantin (dining halls)."
+        },
+        {
+          "id": "toefl-ibt-05-q19",
+          "number": 19,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-2",
+          "prompt": "What primary sources does the student plan to examine in his independent study?",
+          "choices": [
+            "Archival letters written by nineteenth-century railway engineers",
+            "Oral interviews with retired bridge inspectors",
+            "Financial ledgers from coastal shipping companies",
+            "Blueprints of twentieth-century subway tunnels"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Ia berencana meneliti surat-surat arsip abad ke-19 yang ditulis insinyur perkeretaapian."
+        },
+        {
+          "id": "toefl-ibt-05-q20",
+          "number": 20,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-2",
+          "prompt": "Why cannot the student earn three credits with a fifteen-page research paper?",
+          "choices": [
+            "Three credits require at least twenty-five pages plus a formal annotated bibliography.",
+            "Independent studies are capped at one credit during the fall.",
+            "Special Collections forbids printing archival papers.",
+            "Department chairs reject projects using digitized archives."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Aturan jurusan mensyaratkan minimal 25 halaman plus bibliografi beranotasi untuk 3 SKS; 15 halaman hanya setara 2 SKS."
+        },
+        {
+          "id": "toefl-ibt-05-q21",
+          "number": 21,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-2",
+          "prompt": "What must the student submit before Friday’s add-drop deadline?",
+          "choices": [
+            "The first draft of his annotated bibliography",
+            "A signed reading syllabus to the department chair",
+            "A fee waiver from the Special Collections librarian",
+            "Letters of recommendation from two engineering professors"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Silabus bacaan yang telah ditandatangani wajib diserahkan ke ketua jurusan sebelum batas akhir add-drop hari Jumat."
+        },
+        {
+          "id": "toefl-ibt-05-q22",
+          "number": 22,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-3",
+          "prompt": "In a honeybee’s waggle dance, what does the duration of the straight waggle run indicate?",
+          "choices": [
+            "The flight distance from the hive to the flower patch",
+            "The total sugar concentration of the nectar",
+            "The size of the competing bee colony",
+            "The speed of afternoon crosswinds"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Durasi lari lurus sambil bergetar menandakan jarak terbang menuju sumber bunga (sekitar 75 ms per 100 meter)."
+        },
+        {
+          "id": "toefl-ibt-05-q23",
+          "number": 23,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-3",
+          "prompt": "How is flight direction relative to the Sun encoded on the dark vertical honeycomb?",
+          "choices": [
+            "By the angle of the straight waggle run relative to straight upward",
+            "By the loudness of wing vibrations during circling turns",
+            "By whether the scout turns left before or after flying",
+            "By chemical scents rubbed onto the entrance board"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Sudut garis lurus tarian terhadap arah vertikal ke atas di sarang mewakili sudut arah terbang relatif terhadap posisi matahari."
+        },
+        {
+          "id": "toefl-ibt-05-q24",
+          "number": 24,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-3",
+          "prompt": "Why does the professor mention an internal circadian clock in the final part of the lecture?",
+          "choices": [
+            "To explain how bees adjust dance angles by 15 degrees per hour indoors to track the moving Sun",
+            "To show why honeybees stop dancing whenever clouds cover the sky",
+            "To demonstrate that older bees dance slower than young scouts",
+            "To prove bees cannot navigate more than one hundred meters"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Jam sirkadian internal memungkinkan lebah di dalam sarang gelap menggeser sudut tarian ~15° per jam mengikuti pergerakan matahari."
+        },
+        {
+          "id": "toefl-ibt-05-q25",
+          "number": 25,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-4",
+          "prompt": "What energy source keeps liquid saltwater oceans melted beneath the ice of Europa and Enceladus?",
+          "choices": [
+            "Internal frictional heat produced by gravitational tidal flexing",
+            "Reflected infrared heat bouncing off nearby rings",
+            "Surface nuclear reactions triggered by intense sunlight",
+            "Warm solar winds sweeping past Jupiter and Saturn"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Orbit elips menyebabkan inti batuan bulan tertarik-remas oleh gravitasi planet (tidal flexing), menghasilkan panas gesekan internal."
+        },
+        {
+          "id": "toefl-ibt-05-q26",
+          "number": 26,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-4",
+          "prompt": "How did spacecraft analyze water from Enceladus’s subsurface ocean without drilling through the ice?",
+          "choices": [
+            "By flying through towering water-vapor plumes erupting from south-polar cracks",
+            "By dropping thermal submarines into melted equatorial lakes",
+            "By measuring radio signals reflected from sunlit asteroids",
+            "By collecting dust blowing off Saturn’s rocky moons"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Wahana antariksa terbang langsung menembus semburan uap air yang memancar keluar dari rekahan kutub selatan Enceladus."
+        },
+        {
+          "id": "toefl-ibt-05-q27",
+          "number": 27,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-4",
+          "prompt": "What did the detection of silica nanoparticles and molecular hydrogen inside Enceladus’s plumes imply?",
+          "choices": [
+            "Evidence of active warm hydrothermal vents on the ocean floor",
+            "Proof that Enceladus’s surface ice melted completely last century",
+            "Confirmation that no organic molecules exist in outer solar moons",
+            "Evidence that Saturn’s rings supply freshwater rain"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Molekul organik sederhana, nanopartikel silika, dan hidrogen molekuler merupakan petunjuk kuat adanya ventilasi hidrotermal hangat di dasar laut."
+        },
+        {
+          "id": "toefl-ibt-05-q28",
+          "number": 28,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-5",
+          "prompt": "Why did earlier Romanesque churches require thick walls and small windows?",
+          "choices": [
+            "Heavy barrel-vaulted roofs exerted strong outward force against the walls.",
+            "Stained glass had not been imported into Europe yet.",
+            "Narrow openings protected congregations from winter sandstorms.",
+            "Building codes prohibited tall masonry piers near town squares."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Atap kubah batu Romanesque menekan kuat ke samping sekaligus ke bawah sehingga dinding tebal tidak boleh dilubangi jendela besar."
+        },
+        {
+          "id": "toefl-ibt-05-q29",
+          "number": 29,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-5",
+          "prompt": "How did Gothic flying buttresses solve the outward thrust problem?",
+          "choices": [
+            "Exterior stone arches channeled sideways vault forces outward into freestanding outer piers.",
+            "Builders replaced heavy stone vaults with lightweight pine planks.",
+            "Inner columns were doubled in thickness using iron mortar.",
+            "Roofs were lowered below ground level to eliminate wind load."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Lengkungan batu eksternal (flying buttresses) menyalurkan dorongan samping kubah ke pilar luar terpisah."
+        },
+        {
+          "id": "toefl-ibt-05-q30",
+          "number": 30,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-05-aud-5",
+          "prompt": "What architectural transformation became possible once exterior piers supported the outward roof load?",
+          "choices": [
+            "Cathedrals could rise higher and feature expansive stained-glass windows.",
+            "Churches eliminated all interior stone columns completely.",
+            "Exterior stonework no longer required foundations.",
+            "Barrel vaults replaced pointed ribbed arches across France."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Karena dinding dalam tidak lagi menahan seluruh beban lateral, bangunan menjulang lebih tinggi dan dinding dapat dipenuhi kaca patri raksasa."
+        }
+      ]
+    }
+  ]
+}
