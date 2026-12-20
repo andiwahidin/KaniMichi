@@ -33,6 +33,8 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
     submitLangSrsReview,
     resurrectLangSrsItem,
     updateSettings,
+    vocabSessionLaunchIntent,
+    clearVocabSessionLaunchIntent,
   } = useApp();
 
   const [items, setItems] = useState<LangVocabItem[]>([]);
@@ -182,9 +184,10 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
     setMode('lesson');
   };
 
-  const startReviewSession = () => {
+  const startReviewSession = (limit?: number) => {
     if (dueItems.length === 0) return;
-    setQueue([...dueItems]);
+    const cap = limit && limit > 0 ? Math.min(dueItems.length, limit) : dueItems.length;
+    setQueue(dueItems.slice(0, cap));
     setQIdx(0);
     setSelectedChoice(null);
     setSubmitted(false);
@@ -193,6 +196,28 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
     setSessionDone(false);
     setMode('review');
   };
+
+  // Auto-launch requested daily vocabulary session (due review first, then new words)
+  useEffect(() => {
+    if (loading || items.length === 0) return;
+    if (!vocabSessionLaunchIntent || vocabSessionLaunchIntent.lang !== lang) return;
+    const intent = vocabSessionLaunchIntent;
+    clearVocabSessionLaunchIntent();
+    if (intent.mode === 'review' && dueItems.length > 0) {
+      startReviewSession(intent.targetDue);
+    } else if (intent.mode === 'lesson' && newItems.length > 0) {
+      const batchSize = Math.min(10, Math.max(5, intent.targetNew ?? 5));
+      startLessonSession(newItems.slice(0, batchSize));
+    } else if (intent.mode === 'mixed') {
+      if (dueItems.length > 0) {
+        startReviewSession(intent.targetDue);
+      } else if (newItems.length > 0) {
+        const batchSize = Math.min(10, Math.max(5, intent.targetNew ?? 5));
+        startLessonSession(newItems.slice(0, batchSize));
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, items.length, vocabSessionLaunchIntent, lang]);
 
   const startDrillSession = () => {
     const pool = filteredItems.length > 0 ? filteredItems : items;
@@ -870,7 +895,7 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
           <button
             type="button"
             disabled={dueItems.length === 0}
-            onClick={startReviewSession}
+            onClick={() => startReviewSession()}
             className="w-full py-2.5 rounded-lg text-sm font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 disabled:opacity-40 cursor-pointer"
           >
             {dueItems.length > 0 ? `Mulai Ulasan SRS (${dueItems.length})` : 'Belum Ada Ulasan Due'}

@@ -1,8 +1,10 @@
 import type { ActiveView, UserState } from '../types/curriculum';
 import type {
+  AdaptiveScheduleSnapshot,
   DailyDayGateResult,
   DailyDayGateStatus,
   DailyPaceMode,
+  DailyPlanRedistributionNotice,
   DailyPlanUserProgress,
   DailyStudyDay,
   DailyStudyPhaseSummary,
@@ -10,9 +12,11 @@ import type {
   DailyStudyTask,
   DailyTaskEvaluation,
   DailyTaskSkillTag,
+  DailyVocabQuotaSnapshot,
   ExamGuideBlueprint,
   ExamQuestionTypePlaybook,
   ExamSectionBlueprint,
+  ScheduleFeasibilityStatus,
 } from '../types/examGuide';
 import type { ExamVariantId } from '../types/examPackage';
 import type { SupportedLanguageId } from '../types/language';
@@ -100,6 +104,10 @@ const EXAM_TARGET_METRICS: Record<ExamVariantId, ExamTargetMetrics> = {
   'topik-1': { vocabGoal: 1800, vocabUnitLabel: 'Kosakata TOPIK I', grammarGoal: 100, phase0BaseDays: 14 },
   'topik-2': { vocabGoal: 6000, vocabUnitLabel: 'Kosakata & Hanja TOPIK II', grammarGoal: 240, phase0BaseDays: 14 },
 };
+
+export function getExamTargetMetrics(variantId: ExamVariantId): ExamTargetMetrics {
+  return EXAM_TARGET_METRICS[variantId];
+}
 
 export function formatTotalMonthsLabel(totalDays: number): string {
   const months = Math.max(1, Math.round(totalDays / 30));
@@ -1983,20 +1991,394 @@ export function formatCountdownToUnlock(nowTs: number, targetMs: number): string
   return `${Math.max(1, mins)} menit lagi · Besok 00:00`;
 }
 
+function parseLocalDateMs(dateStr: string): number | null {
+  const parsed = new Date(`${dateStr}T00:00:00`).getTime();
+  return Number.isNaN(parsed) ? null : parsed;
+}
+
+function formatDateYmd(ts: number): string {
+  const d = new Date(ts);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+export function diffCalendarDays(fromDateStr: string, toDateStr: string): number {
+  const fromMs = parseLocalDateMs(fromDateStr);
+  const toMs = parseLocalDateMs(toDateStr);
+  if (fromMs === null || toMs === null) return 0;
+  return Math.round((toMs - fromMs) / (24 * 60 * 60 * 1000));
+}
+
+export interface LiveVocabSrsCounts {
+  startedCount: number;
+  masteredCount: number;
+  dueCount: number;
+  dueDoneToday: number;
+  newDoneToday: number;
+}
+
+export function computeVocabDailyCounts(
+  state: UserState,
+  language: SupportedLanguageId,
+  nowTs: number = Date.now()
+): LiveVocabSrsCounts {
+  const todayStartMs = getLocalStartOfDayMs(nowTs);
+  let startedCount = 0;
+  let masteredCount = 0;
+  let dueCount = 0;
+  let dueDoneToday = 0;
+  let newDoneToday = 0;
+  const vacation = Boolean(state.settings.vacationMode);
+
+  if (language === 'ja') {
+    for (const p of Object.values(state.progress ?? {})) {
+      const stage = p.srsStage ?? 0;
+      if (stage >= 1) startedCount += 1;
+      if (stage >= 5) masteredCount += 1;
+      if (
+        !vacation &&
+        stage >= 1 &&
+        stage <= 8 &&
+        p.nextReviewAt !== null &&
+        p.nextReviewAt <= nowTs
+      ) {
+        dueCount += 1;
+      }
+      if (p.startedAt !== null && p.startedAt >= todayStartMs) {
+        newDoneToday += 1;
+      }
+      if (p.lastReviewedAt !== null && p.lastReviewedAt >= todayStartMs) {
+        dueDoneToday += 1;
+      }
+    }
+    for (const k of Object.values(state.kanaVocabProgress ?? {})) {
+      if (k.srsStage >= 1) startedCount += 1;
+      if (k.srsStage >= 5) masteredCount += 1;
+      if (
+        !vacation &&
+        k.srsStage >= 1 &&
+        k.srsStage <= 8 &&
+        k.nextReviewAt !== null &&
+        k.nextReviewAt <= nowTs
+      ) {
+        dueCount += 1;
+      }
+      if (k.startedAt !== null && k.startedAt >= todayStartMs) {
+        newDoneToday += 1;
+      }
+      if (k.lastReviewedAt !== null && k.lastReviewedAt >= todayStartMs) {
+        dueDoneToday += 1;
+      }
+    }
+  } else {
+    for (const v of Object.values(state.langSrsProgress ?? {})) {
+      if (v.lang !== language || v.kind !== 'vocab') continue;
+      if (v.srsStage >= 1) startedCount += 1;
+      if (v.srsStage >= 5) masteredCount += 1;
+      if (
+        !vacation &&
+        v.srsStage >= 1 &&
+        v.srsStage <= 8 &&
+        v.nextReviewAt !== null &&
+        v.nextReviewAt <= nowTs
+      ) {
+        dueCount += 1;
+      }
+      if (v.startedAt !== null && v.startedAt >= todayStartMs) {
+        newDoneToday += 1;
+      }
+      if (v.lastReviewedAt !== null && v.lastReviewedAt >= todayStartMs) {
+        dueDoneToday += 1;
+      }
+    }
+  }
+
+  return {
+    startedCount,
+    masteredCount,
+    dueCount,
+    dueDoneToday,
+    newDoneToday,
+  };
+}
+
+export function computeDailyVocabQuota(params: {
+  state: UserState;
+  plan: DailyStudyPlan;
+  targetMinutesPerDay: number;
+  remainingEffectiveDays: number;
+  nowTs?: number;
+}): DailyVocabQuotaSnapshot {
+  const { state, plan, targetMinutesPerDay, remainingEffectiveDays, nowTs = Date.now() } = params;
+  const metrics = EXAM_TARGET_METRICS[plan.variantId];
+  const live = computeVocabDailyCounts(state, plan.language, nowTs);
+  const progress = state.dailyPlanProgress?.[plan.variantId];
+
+  // Allocate ~32% of daily study budget to vocabulary SRS (clamped cleanly 12–45 min)
+  const vocabMinutesBudget = Math.max(12, Math.min(45, Math.round(targetMinutesPerDay * 0.32)));
+  // Review ceiling prevents post-absence burnout (~2.2 cards/min active pace)
+  const reviewCeiling = Math.max(15, Math.min(60, Math.floor(vocabMinutesBudget * 2.2)));
+  const dueQuotaToday = Math.min(live.dueCount, reviewCeiling);
+
+  // Recovery Mode kicks in if SRS backlog exceeds 1.4x daily ceiling
+  const recoveryModeActive = live.dueCount > Math.round(reviewCeiling * 1.4);
+
+  const remainingVocab = Math.max(0, metrics.vocabGoal - live.startedCount);
+  // Reserve final mock phase (~16% of remaining days) so new words finish BEFORE final full mocks
+  const remainingMaterialDays = Math.max(
+    1,
+    Math.round(remainingEffectiveDays * 0.84)
+  );
+  const rawNewPerDay = Math.ceil(remainingVocab / remainingMaterialDays);
+  const safeNewCap =
+    targetMinutesPerDay >= 110
+      ? 35
+      : targetMinutesPerDay >= 75
+      ? 25
+      : targetMinutesPerDay >= 50
+      ? 18
+      : 12;
+
+  let newQuotaToday = 0;
+  if (remainingVocab > 0) {
+    if (recoveryModeActive) {
+      newQuotaToday = Math.max(3, Math.min(safeNewCap, Math.ceil(rawNewPerDay * 0.5)));
+    } else {
+      newQuotaToday = Math.max(5, Math.min(safeNewCap, rawNewPerDay));
+    }
+  }
+
+  // Estimate realistic minutes needed for today's mixed vocabulary session
+  const estimatedMinutes = Math.max(
+    5,
+    Math.min(
+      55,
+      Math.round(dueQuotaToday * 0.42 + newQuotaToday * 0.85)
+    )
+  );
+
+  // Compare actual vocab progress ratio vs ideal linear progress ratio based on active day
+  const activeDay = Math.min(plan.totalDays, Math.max(1, progress?.activeDay ?? 1));
+  const actualRatio = Math.min(1, live.startedCount / Math.max(1, metrics.vocabGoal));
+  const idealRatio = Math.min(1, activeDay / Math.max(1, plan.totalDays));
+  const onTrackDeltaPct = Math.round((actualRatio - idealRatio) * 100);
+  const progressPct = Math.round(actualRatio * 100);
+  const isQuotaMet = live.dueDoneToday >= dueQuotaToday && live.newDoneToday >= newQuotaToday;
+
+  return {
+    language: plan.language,
+    variantId: plan.variantId,
+    vocabGoal: metrics.vocabGoal,
+    vocabUnitLabel: metrics.vocabUnitLabel,
+    startedCount: live.startedCount,
+    masteredCount: live.masteredCount,
+    dueCount: live.dueCount,
+    dueQuotaToday,
+    dueDoneToday: live.dueDoneToday,
+    newQuotaToday,
+    newDoneToday: live.newDoneToday,
+    recoveryModeActive,
+    estimatedMinutes,
+    onTrackDeltaPct,
+    isQuotaMet,
+    progressPct,
+    remainingVocab,
+  };
+}
+
+export function computeAdaptiveScheduleSnapshot(params: {
+  state: UserState;
+  plan: DailyStudyPlan;
+  progress?: DailyPlanUserProgress;
+  nowTs?: number;
+}): AdaptiveScheduleSnapshot {
+  const { state, plan, progress, nowTs = Date.now() } = params;
+  const todayStr = getTodayDateStr(nowTs);
+  const completedSet = new Set(
+    (progress?.completedDays ?? []).filter((d) => d >= 1 && d <= plan.totalDays)
+  );
+  const remainingPlanDays = Math.max(0, plan.totalDays - completedSet.size);
+  const standardTotalDays = plan.standardTotalDays;
+  const standardMinutesPerDay = 60;
+
+  let daysUntilExam: number | null = null;
+  const targetExamDate = progress?.targetExamDate ?? null;
+  if (targetExamDate) {
+    const targetMs = parseLocalDateMs(targetExamDate);
+    if (targetMs !== null) {
+      const today = new Date(nowTs);
+      today.setHours(0, 0, 0, 0);
+      daysUntilExam = Math.ceil((targetMs - today.getTime()) / (24 * 60 * 60 * 1000));
+    }
+  }
+
+  // Detect missed calendar days since last active/completed interaction
+  const referenceDate =
+    progress?.lastActiveDate && progress.lastActiveDate !== 'placement-skip'
+      ? progress.lastActiveDate
+      : progress?.lastCompletedDayDate && progress.lastCompletedDayDate !== 'placement-skip'
+      ? progress.lastCompletedDayDate
+      : null;
+
+  let missedDaysCount = 0;
+  if (referenceDate) {
+    const gapDays = diffCalendarDays(referenceDate, todayStr);
+    // Gap of 0 = today, 1 = yesterday (consecutive, 0 missed), >= 2 means missed (gap - 1) days
+    missedDaysCount = Math.max(0, gapDays - 1);
+  }
+
+  // Standard remaining workload in minutes based on remaining standard curriculum days
+  const completionRatio = completedSet.size / Math.max(1, plan.totalDays);
+  const remainingStandardDays = Math.max(1, Math.round(standardTotalDays * (1 - completionRatio)));
+  const remainingTotalMinutes = remainingStandardDays * standardMinutesPerDay;
+
+  let rawRequiredMinutesPerDay = plan.avgMinutesPerDay;
+  let targetMinutesPerDay = plan.avgMinutesPerDay;
+  let effectiveTotalDays = plan.totalDays;
+  let feasibility: ScheduleFeasibilityStatus = 'no-date';
+  let feasibilityLabel = 'Belum Atur Tanggal';
+  let feasibilityHint = 'Pilih target tanggal ujian agar beban menit & kosakata harian dihitung otomatis.';
+
+  if (daysUntilExam !== null) {
+    if (daysUntilExam <= 0) {
+      feasibility = 'exam-passed';
+      feasibilityLabel = daysUntilExam === 0 ? 'Hari Ujian Tiba' : 'Tanggal Lewat';
+      feasibilityHint =
+        daysUntilExam === 0
+          ? 'Fokus tenang, tinjau catatan jebakan HOTS inti, dan jaga stamina.'
+          : 'Perbarui target tanggal ujian berikutnya agar jadwal adaptif aktif kembali.';
+      rawRequiredMinutesPerDay = 45;
+      targetMinutesPerDay = 45;
+      effectiveTotalDays = Math.max(1, completedSet.size + 1);
+    } else {
+      rawRequiredMinutesPerDay = Math.ceil(remainingTotalMinutes / Math.max(1, daysUntilExam));
+      targetMinutesPerDay = Math.max(25, Math.min(150, rawRequiredMinutesPerDay));
+      effectiveTotalDays = Math.max(completedSet.size + 1, completedSet.size + daysUntilExam);
+
+      if (rawRequiredMinutesPerDay > 150) {
+        feasibility = 'overload';
+        feasibilityLabel = 'Perlu Penyesuaian Tanggal';
+        feasibilityHint = `Untuk menuntaskan seluruh materi dari progres saat ini dalam ${daysUntilExam} hari dibutuhkan ~${rawRequiredMinutesPerDay} mnt/hari. Kami batasi aman 150 mnt/hari (fokus High-Yield) atau geser tanggal ujian.`;
+      } else if (rawRequiredMinutesPerDay > 105) {
+        feasibility = 'tight';
+        feasibilityLabel = 'Jadwal Padat';
+        feasibilityHint = `Beban disesuaikan ke ~${targetMinutesPerDay} mnt/hari agar selesai sebelum H-0 tanpa mengorbankan simulasi penuh.`;
+      } else {
+        feasibility = 'on-track';
+        feasibilityLabel = 'Sesuai Jadwal';
+        feasibilityHint = `Target realistis ~${targetMinutesPerDay} mnt/hari hingga ${targetExamDate}.`;
+      }
+    }
+  }
+
+  // Protected phase allocation proportional to remaining days (Phase 4 full mocks protected!)
+  const remainingWindow = daysUntilExam !== null && daysUntilExam > 0 ? daysUntilExam : remainingPlanDays;
+  const phaseAllocations = plan.phases.map((p) => {
+    const baseLen = Math.max(1, p.dayEnd - p.dayStart + 1);
+    const ratio = baseLen / Math.max(1, plan.totalDays);
+    let allocated = Math.max(1, Math.round(remainingWindow * ratio));
+    if (p.phase === 4) {
+      allocated = Math.max(
+        Math.min(3, remainingWindow),
+        Math.min(14, Math.round(remainingWindow * 0.16))
+      );
+    }
+    return { phase: p.phase, title: p.title, days: allocated };
+  });
+
+  // Compute recommended realistic exam date at ~60 min/day
+  const recommendedExamDateStr = formatDateYmd(
+    nowTs + Math.max(30, remainingStandardDays) * 24 * 60 * 60 * 1000
+  );
+
+  // Determine whether user is behind schedule & eligible for +1 verified catch-up day today
+  const daysBehindCount =
+    daysUntilExam !== null && daysUntilExam > 0
+      ? Math.max(0, remainingPlanDays - daysUntilExam)
+      : missedDaysCount;
+  const isBehindSchedule = missedDaysCount > 0 || (daysUntilExam !== null && daysUntilExam > 0 && daysUntilExam < remainingPlanDays);
+  const extraUsedToday = progress?.extraDaysCompletedByDate?.[todayStr] ?? 0;
+  const catchUpUsedToday = extraUsedToday >= 1;
+  const canUseCatchUpToday = isBehindSchedule && !catchUpUsedToday && remainingPlanDays > 0;
+
+  const vocabQuota = computeDailyVocabQuota({
+    state,
+    plan,
+    targetMinutesPerDay,
+    remainingEffectiveDays: Math.max(1, remainingWindow),
+    nowTs,
+  });
+
+  // Auto-generate transparent redistribution notice when missed days occurred & not dismissed today
+  let redistributionNotice: DailyPlanRedistributionNotice | null = null;
+  if (
+    missedDaysCount > 0 &&
+    progress?.dismissedRedistributionDate !== todayStr
+  ) {
+    const recoveryText = vocabQuota.recoveryModeActive
+      ? ' Mode pemulihan retensi aktif: kuota kata baru diturunkan sementara agar antrean review SRS tidak menumpuk.'
+      : '';
+    redistributionNotice = {
+      detectedDate: todayStr,
+      missedDaysCount,
+      previousMinutesPerDay: plan.avgMinutesPerDay,
+      adjustedMinutesPerDay: targetMinutesPerDay,
+      adjustedNewWordsPerDay: vocabQuota.newQuotaToday,
+      recoveryModeActive: vocabQuota.recoveryModeActive,
+      message: `Anda absen ${missedDaysCount} hari. Sisa materi dan kosakata otomatis didistribusikan ulang ke sisa waktu (${targetMinutesPerDay} mnt/hari · ${vocabQuota.dueQuotaToday} review + ${vocabQuota.newQuotaToday} kata baru hari ini).${recoveryText}`,
+    };
+  }
+
+  return {
+    hasTargetExamDate: Boolean(targetExamDate),
+    targetExamDate,
+    daysUntilExam,
+    remainingPlanDays,
+    standardMinutesPerDay,
+    targetMinutesPerDay,
+    rawRequiredMinutesPerDay,
+    feasibility,
+    feasibilityLabel,
+    feasibilityHint,
+    missedDaysCount,
+    isBehindSchedule,
+    daysBehindCount,
+    canUseCatchUpToday,
+    catchUpUsedToday,
+    effectiveTotalDays,
+    recommendedExamDateStr,
+    phaseAllocations,
+    vocabQuota,
+    redistributionNotice,
+  };
+}
+
 export function isWaitingForNextCalendarDay(
   progress: DailyPlanUserProgress | undefined,
-  nowTs: number
+  nowTs: number,
+  allowCatchUpBypass = false
 ): boolean {
   if (!progress?.lastCompletedDayDate) return false;
   if (progress.lastCompletedDayDate === 'placement-skip') return false;
   const todayStr = getTodayDateStr(nowTs);
-  return progress.lastCompletedDayDate >= todayStr;
+  if (progress.lastCompletedDayDate < todayStr) return false;
+
+  // Verified catch-up mode: allow at most +1 extra day today when user explicitly enables it & is behind schedule
+  if (allowCatchUpBypass && progress.catchUpModeEnabled) {
+    const extraUsed = progress.extraDaysCompletedByDate?.[todayStr] ?? 0;
+    if (extraUsed < 1) return false;
+  }
+
+  return true;
 }
 
 export function computeDailyPlanStats(
   plan: DailyStudyPlan,
   progress?: DailyPlanUserProgress,
-  nowTs: number = Date.now()
+  nowTs: number = Date.now(),
+  allowCatchUpBypass?: boolean
 ): DailyPlanComputedStats {
   const completedSet = new Set(
     (progress?.completedDays ?? []).filter((d) => d >= 1 && d <= plan.totalDays)
@@ -2008,21 +2390,32 @@ export function computeDailyPlanStats(
 
   let daysUntilExam: number | null = null;
   if (progress?.targetExamDate) {
-    const targetMs = new Date(`${progress.targetExamDate}T00:00:00`).getTime();
-    if (!Number.isNaN(targetMs)) {
+    const targetMs = parseLocalDateMs(progress.targetExamDate);
+    if (targetMs !== null) {
       const today = new Date(nowTs);
       today.setHours(0, 0, 0, 0);
       daysUntilExam = Math.ceil((targetMs - today.getTime()) / (24 * 60 * 60 * 1000));
     }
   }
 
-  const recommendedPace: DailyPaceMode =
-    daysUntilExam !== null && daysUntilExam > 0 && daysUntilExam < remainingDays
-      ? 'intensive'
-      : progress?.paceMode ?? 'normal';
+  const behindByDate = daysUntilExam !== null && daysUntilExam > 0 && daysUntilExam < remainingDays;
+  const todayStr = getTodayDateStr(nowTs);
+  const refDate =
+    progress?.lastActiveDate && progress.lastActiveDate !== 'placement-skip'
+      ? progress.lastActiveDate
+      : progress?.lastCompletedDayDate && progress.lastCompletedDayDate !== 'placement-skip'
+      ? progress.lastCompletedDayDate
+      : null;
+  const missedAny = refDate ? diffCalendarDays(refDate, todayStr) >= 2 : false;
+  const shouldAllowCatchUp = allowCatchUpBypass ?? (behindByDate || missedAny);
+
+  const recommendedPace: DailyPaceMode = behindByDate
+    ? 'intensive'
+    : progress?.paceMode ?? 'normal';
 
   const waitingTomorrow =
-    completedDaysCount < plan.totalDays && isWaitingForNextCalendarDay(progress, nowTs);
+    completedDaysCount < plan.totalDays &&
+    isWaitingForNextCalendarDay(progress, nowTs, shouldAllowCatchUp);
   const unlocksTomorrowAtMs = waitingTomorrow ? getNextLocalMidnightMs(nowTs) : null;
   const countdownLabel =
     unlocksTomorrowAtMs !== null ? formatCountdownToUnlock(nowTs, unlocksTomorrowAtMs) : null;
@@ -2322,6 +2715,27 @@ export function evaluateDailyTask(
         : bestPct !== null
         ? `Skor Studio AI masih ${bestPct}%. Ulangi praktik Writing/Speaking hingga minimal ${minPct}%.`
         : `Selesaikan minimal 1 tugas Writing/Speaking di Studio AI dengan skor ≥ ${minPct}%.`,
+    };
+  }
+
+  if (req.kind === 'vocab-quota') {
+    const live = computeVocabDailyCounts(state, plan.language, nowTs);
+    const dueReq = req.vocabDueQuota ?? Math.min(srsDueCount, 20);
+    const newReq = req.vocabNewQuota ?? 10;
+    const dueMet = live.dueDoneToday >= dueReq;
+    const newMet = live.newDoneToday >= newReq;
+    const met = dueMet && newMet;
+    return {
+      taskId: task.id,
+      isSatisfied: met,
+      canManualToggle: false,
+      isVisited: isVisited || live.dueDoneToday > 0 || live.newDoneToday > 0,
+      statusLabel: met
+        ? `Tuntas · ${live.dueDoneToday}/${dueReq} review · ${live.newDoneToday}/${newReq} kata baru`
+        : `${live.dueDoneToday}/${dueReq} review · ${live.newDoneToday}/${newReq} kata baru`,
+      blockedReason: met
+        ? undefined
+        : `Tuntaskan kuota kosakata hari ini: ${Math.max(0, dueReq - live.dueDoneToday)} review jatuh tempo dan ${Math.max(0, newReq - live.newDoneToday)} kata baru.`,
     };
   }
 

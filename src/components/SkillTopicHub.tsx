@@ -48,7 +48,12 @@ export const SkillTopicHub: React.FC<SkillTopicHubProps> = ({
   archiveLabel = 'Arsip Latihan Bebas',
   archiveContent,
 }) => {
-  const { state, skillTopicLaunchIntent, clearSkillTopicLaunchIntent } = useApp();
+  const {
+    state,
+    skillTopicLaunchIntent,
+    clearSkillTopicLaunchIntent,
+    vocabSessionLaunchIntent,
+  } = useApp();
 
   const topics = useMemo(() => getSkillTopics(language, skill), [language, skill]);
   const domainMeta = useMemo(
@@ -60,6 +65,14 @@ export const SkillTopicHub: React.FC<SkillTopicHubProps> = ({
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
   const [launchStage, setLaunchStage] = useState<TopicLessonStageId | undefined>(undefined);
   const [examFilter, setExamFilter] = useState<ExamVariantId | 'all'>('all');
+
+  // Auto-open SRS Kosakata tab when launched from Program Harian Vocab Block
+  useEffect(() => {
+    if (skill === 'vocab' && vocabSessionLaunchIntent?.lang === language) {
+      setSelectedTopicId(null);
+      setHubMode('archive');
+    }
+  }, [skill, language, vocabSessionLaunchIntent]);
 
   // Consume deep-link launch intent from Program Harian or other pages
   useEffect(() => {

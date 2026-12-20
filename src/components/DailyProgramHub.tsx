@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
+  computeAdaptiveScheduleSnapshot,
   computeDailyPlanStats,
   evaluateDayGate,
   getDailyStudyPlan,
@@ -32,10 +33,16 @@ import {
   PACE_CONFIG,
 } from '../data/dailyCurriculumEngine';
 import { getExamGuideBlueprint } from '../data/examGuides';
-import { EXAM_VARIANT_CATALOG } from '../data/examPackageLoader';
+import { EXAM_VARIANT_CATALOG, loadExamPackageManifest } from '../data/examPackageLoader';
 import type { DailyPaceMode, DailyStudyTask, DailyTaskActionTarget } from '../types/examGuide';
-import type { ExamVariantId } from '../types/examPackage';
+import type { ExamPackageManifestItem, ExamVariantId } from '../types/examPackage';
 import type { ExamTrackId, SupportedLanguageId } from '../types/language';
+import { getTodayDateStr } from '../utils/srs';
+import { computePassReadinessReport } from '../utils/readinessEngine';
+import {
+  DailyReadinessTrio,
+  DailyVocabQuotaCard,
+} from './DailyProgramReadinessPanel';
 import { LiveProficiencyCard } from './LiveProficiencyCard';
 import { PhaseSkipPlacementModal } from './PhaseSkipPlacementModal';
 import { ReadinessSummaryStrip } from './ReadinessSummaryStrip';
@@ -207,6 +214,12 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
             const plan = getDailyStudyPlan(variantId, paceMode);
             const guide = getExamGuideBlueprint(variantId);
             const stats = computeDailyPlanStats(plan, progress, liveNow);
+            const adaptive = computeAdaptiveScheduleSnapshot({
+              state,
+              plan,
+              progress,
+              nowTs: liveNow,
+            });
             const activeDayObj =
               plan.days.find((d) => d.dayNumber === stats.activeDay) ?? plan.days[0];
             const dueCount = srsDueCounts[lang];
@@ -261,11 +274,19 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
                           {activeDayObj.title}
                         </p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 font-mono-num">
-                          Syarat lulus hari ini: {gate.satisfiedCount}/{gate.totalCount} terpenuhi · ±
-                          {activeDayObj.totalMinutes} mnt
+                          Syarat lulus: {gate.satisfiedCount}/{gate.totalCount} · ±
+                          {adaptive.targetMinutesPerDay} mnt/hari
+                          {adaptive.isBehindSchedule
+                            ? ` · Tertinggal ${Math.max(1, adaptive.daysBehindCount)}h`
+                            : ''}
                         </p>
                       </>
                     )}
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 font-mono-num">
+                      Kosakata hari ini: {adaptive.vocabQuota.dueDoneToday}/
+                      {adaptive.vocabQuota.dueQuotaToday} review ·{' '}
+                      {adaptive.vocabQuota.newDoneToday}/{adaptive.vocabQuota.newQuotaToday} baru
+                    </p>
                     {dueCount > 0 && (
                       <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 font-mono-num">
                         + {dueCount} kartu SRS menunggu ulasan
@@ -373,7 +394,13 @@ interface LanguageDailyWorkspaceProps {
   ) => void;
   updateDailyPlanPrefs: (
     variantId: ExamVariantId,
-    prefs: { paceMode?: DailyPaceMode; targetExamDate?: string | null }
+    prefs: Partial<{
+      paceMode: DailyPaceMode;
+      targetExamDate: string | null;
+      catchUpModeEnabled: boolean;
+      dismissedRedistributionDate: string | null;
+      lastActiveDate: string | null;
+    }>
   ) => void;
   skipDailyPhasesUpTo: (
     variantId: ExamVariantId,
@@ -395,9 +422,33 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
   updateDailyPlanPrefs,
   skipDailyPhasesUpTo,
 }) => {
-  const { state, setActiveView, openExamGuide, openReadinessCenter, openScriptBootcamp } = useApp();
+  const {
+    state,
+    dataset,
+    setActiveView,
+    openExamGuide,
+    openExamHubWithIntent,
+    openReadinessCenter,
+    openScriptBootcamp,
+    openVocabSession,
+  } = useApp();
   const cfg = LANG_CONFIG[lang];
   const variants = useMemo(() => getVariantsForLanguage(lang), [lang]);
+  const [manifestItems, setManifestItems] = useState<ExamPackageManifestItem[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    loadExamPackageManifest()
+      .then((m) => {
+        if (active) setManifestItems(m.packages ?? []);
+      })
+      .catch(() => {
+        // Non-blocking fallback when manifest cannot be read
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const defaultVariant = useMemo(
     () => getDefaultVariantForLanguage(lang, activeExamTrack ?? undefined, state.currentLevel),
@@ -429,6 +480,38 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
     () => computeDailyPlanStats(plan, progress, liveNow),
     [plan, progress, liveNow]
   );
+  const adaptive = useMemo(
+    () => computeAdaptiveScheduleSnapshot({ state, plan, progress, nowTs: liveNow }),
+    [state, plan, progress, liveNow]
+  );
+  const readinessReport = useMemo(
+    () =>
+      computePassReadinessReport({
+        state,
+        dataset,
+        language: lang,
+        manifestItems,
+        overrideVariantId: selectedVariant,
+        nowTs: liveNow,
+      }),
+    [state, dataset, lang, manifestItems, selectedVariant, liveNow]
+  );
+  const fullMocksPassedCount = useMemo(
+    () =>
+      (state.fullExamAttempts ?? []).filter(
+        (a) => a.variantId === selectedVariant && a.passed
+      ).length,
+    [state.fullExamAttempts, selectedVariant]
+  );
+
+  // Persist lastActiveDate silently so missed days are accurately detected next visit
+  useEffect(() => {
+    const todayStr = getTodayDateStr(liveNow);
+    if (!progress) return;
+    if (progress.lastActiveDate !== todayStr && adaptive.missedDaysCount === 0) {
+      updateDailyPlanPrefs(selectedVariant, { lastActiveDate: todayStr });
+    }
+  }, [selectedVariant, progress?.lastActiveDate, adaptive.missedDaysCount, liveNow, updateDailyPlanPrefs, progress]);
 
   const [viewedDayNumber, setViewedDayNumber] = useState<number>(stats.activeDay);
   const [selectedMonth, setSelectedMonth] = useState<number>(Math.ceil(stats.activeDay / 30));
@@ -659,14 +742,16 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
               <span className="font-mono-num font-bold text-slate-900 dark:text-white">
                 {stats.completedDaysCount}/{stats.totalDays} hari ({stats.completionPct}%)
               </span>{' '}
-              · Rata-rata{' '}
-              <span className="font-mono-num font-semibold">{plan.avgMinutesPerDay} mnt/hari</span>{' '}
+              · Beban adaptif{' '}
+              <span className="font-mono-num font-semibold text-slate-900 dark:text-white">
+                ±{adaptive.targetMinutesPerDay} mnt/hari
+              </span>{' '}
               · Estimasi siap{' '}
               <span className="font-mono-num font-semibold">{estimatedFinishDateLabel}</span>
             </p>
           </div>
 
-          {/* Target Exam Date & Countdown */}
+          {/* Target Exam Date & Adaptive Feasibility */}
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs">
               <Calendar className="w-3.5 h-3.5 text-slate-500 shrink-0" />
@@ -679,18 +764,61 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
                 onChange={(e) =>
                   updateDailyPlanPrefs(selectedVariant, {
                     targetExamDate: e.target.value || null,
+                    lastActiveDate: getTodayDateStr(liveNow),
                   })
                 }
                 className="bg-transparent text-slate-900 dark:text-white font-mono-num font-bold focus:outline-none cursor-pointer"
               />
             </label>
             {stats.daysUntilExam !== null && (
-              <span className="text-xs font-mono-num font-extrabold text-sky-700 dark:text-sky-400">
-                {stats.daysUntilExam > 0 ? `H-${stats.daysUntilExam} menuju ujian` : 'Hari Ujian Tiba'}
+              <span
+                className={`text-xs font-mono-num font-extrabold ${
+                  adaptive.feasibility === 'overload'
+                    ? 'text-rose-700 dark:text-rose-400'
+                    : adaptive.feasibility === 'tight'
+                    ? 'text-amber-700 dark:text-amber-400'
+                    : 'text-emerald-700 dark:text-emerald-400'
+                }`}
+              >
+                {stats.daysUntilExam > 0 ? `H-${stats.daysUntilExam}` : 'Hari Ujian'} ·{' '}
+                {adaptive.feasibilityLabel}
               </span>
             )}
           </div>
         </div>
+
+        {/* Adaptive Schedule Feasibility Warning (only shown when tight or overload) */}
+        {(adaptive.feasibility === 'overload' || adaptive.feasibility === 'tight') && (
+          <div
+            className={`rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs ${
+              adaptive.feasibility === 'overload'
+                ? 'border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/20 text-rose-900 dark:text-rose-200'
+                : 'border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/20 text-amber-900 dark:text-amber-200'
+            }`}
+          >
+            <div className="flex items-start gap-2.5 min-w-0">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+              <p className="leading-relaxed">
+                <span className="font-bold">{adaptive.feasibilityLabel}:</span>{' '}
+                {adaptive.feasibilityHint}
+              </p>
+            </div>
+            {adaptive.feasibility === 'overload' && (
+              <button
+                type="button"
+                onClick={() =>
+                  updateDailyPlanPrefs(selectedVariant, {
+                    targetExamDate: adaptive.recommendedExamDateStr,
+                    lastActiveDate: getTodayDateStr(liveNow),
+                  })
+                }
+                className="shrink-0 px-3 py-1.5 rounded-lg border border-rose-300 dark:border-rose-800 bg-white dark:bg-slate-900 text-rose-800 dark:text-rose-200 font-bold hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer whitespace-nowrap"
+              >
+                Geser ke {adaptive.recommendedExamDateStr}
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Pace Mode Selector + Variant Switcher Row */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
@@ -778,6 +906,63 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
         </div>
       </section>
 
+      {/* Auto-Redistribution Banner (shown when missed days occurred & not dismissed today) */}
+      {adaptive.redistributionNotice && (
+        <section
+          role="status"
+          className="rounded-2xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/20 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <div className="flex items-start gap-3 min-w-0">
+            <RotateCcw className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
+            <div className="space-y-0.5 text-xs text-amber-950 dark:text-amber-100">
+              <p className="font-extrabold">Jadwal Otomatis Disesuaikan (Redistribusi Hari Terlewat)</p>
+              <p className="leading-relaxed">{adaptive.redistributionNotice.message}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              updateDailyPlanPrefs(selectedVariant, {
+                dismissedRedistributionDate: getTodayDateStr(liveNow),
+                lastActiveDate: getTodayDateStr(liveNow),
+              })
+            }
+            className="shrink-0 px-3.5 py-2 rounded-xl border border-amber-300 dark:border-amber-800 bg-white dark:bg-slate-900 text-xs font-bold text-amber-900 dark:text-amber-200 hover:bg-amber-100/60 dark:hover:bg-amber-950/40 cursor-pointer whitespace-nowrap"
+          >
+            Mengerti
+          </button>
+        </section>
+      )}
+
+      {/* Unified 3-Column Readiness Panel: Skor Prediksi · Progres Target · Penguasaan Komponen */}
+      <DailyReadinessTrio
+        report={readinessReport}
+        completedDaysCount={stats.completedDaysCount}
+        totalDays={stats.totalDays}
+        currentPhaseTitle={viewedDay.phaseTitle}
+        fullMocksPassedCount={fullMocksPassedCount}
+        vocabQuota={adaptive.vocabQuota}
+        isBehindSchedule={adaptive.isBehindSchedule}
+        daysBehindCount={adaptive.daysBehindCount}
+        onOpenDiagnostic={() =>
+          openReadinessCenter({ variantId: selectedVariant, tab: 'diagnostic' }, lang)
+        }
+        onOpenRoadmap={() =>
+          openReadinessCenter({ variantId: selectedVariant, tab: 'roadmap' }, lang)
+        }
+        onDrillWeakSection={(sectionId, subTypeId) =>
+          openExamHubWithIntent(
+            {
+              variantId: selectedVariant,
+              tab: 'drilling',
+              drillSectionId: sectionId,
+              drillSubTypeId: subTypeId,
+            },
+            lang
+          )
+        }
+      />
+
       {/* =================================================================== */}
       {/* HERO STAGE: FOKUS HARI INI (OR WAITING FOR TOMORROW GATE)           */}
       {/* =================================================================== */}
@@ -816,6 +1001,21 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
                   Sambil Menunggu Hari ke-{viewedDay.dayNumber} Besok, Anda Bisa:
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5">
+                  {adaptive.canUseCatchUpToday && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateDailyPlanPrefs(selectedVariant, {
+                          catchUpModeEnabled: true,
+                          lastActiveDate: getTodayDateStr(liveNow),
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
+                    >
+                      <FastForward className="w-3.5 h-3.5" />
+                      Buka 1 Hari Kejar Ketertinggalan Hari Ini
+                    </button>
+                  )}
                   {viewedDay.dayNumber > 1 && (
                     <button
                       type="button"
@@ -828,10 +1028,17 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
                   )}
                   <button
                     type="button"
-                    onClick={() => setActiveView(lang === 'ja' ? 'review' : 'lang-vocab')}
+                    onClick={() =>
+                      openVocabSession(
+                        lang,
+                        'mixed',
+                        adaptive.vocabQuota.dueQuotaToday,
+                        adaptive.vocabQuota.newQuotaToday
+                      )
+                    }
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
                   >
-                    Review SRS ({srsDueCount} due)
+                    Lanjutkan Kosakata ({srsDueCount} due)
                   </button>
                   <button
                     type="button"
@@ -842,6 +1049,11 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
                     Latihan Tambahan di Bank Materi
                   </button>
                 </div>
+                {adaptive.catchUpUsedToday && (
+                  <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    Kuota kejar ketertinggalan (+1 hari ekstra) sudah digunakan hari ini agar ritme retensi SRS tetap aman.
+                  </p>
+                )}
               </div>
             </div>
           ) : (
@@ -911,6 +1123,26 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
                   </p>
                 </div>
               )}
+
+              {/* Dedicated Daily Mixed Vocabulary Quota Block (Review Due + New Words) */}
+              <DailyVocabQuotaCard
+                quota={adaptive.vocabQuota}
+                accentBgClass={cfg.accentBg}
+                onStartMixedSession={() =>
+                  openVocabSession(
+                    lang,
+                    'mixed',
+                    adaptive.vocabQuota.dueQuotaToday,
+                    adaptive.vocabQuota.newQuotaToday
+                  )
+                }
+                onStartReviewOnly={() =>
+                  openVocabSession(lang, 'review', adaptive.vocabQuota.dueQuotaToday)
+                }
+                onStartNewWordsOnly={() =>
+                  openVocabSession(lang, 'lesson', undefined, adaptive.vocabQuota.newQuotaToday)
+                }
+              />
 
               {/* Group A: Materi yang Harus Dipelajari Hari Ini */}
               <div className="space-y-3">

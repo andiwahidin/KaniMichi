@@ -293,8 +293,32 @@ interface AppContextValue {
   ) => void;
   updateDailyPlanPrefs: (
     variantId: ExamVariantId,
-    prefs: Partial<Pick<DailyPlanUserProgress, 'paceMode' | 'targetExamDate'>>
+    prefs: Partial<
+      Pick<
+        DailyPlanUserProgress,
+        | 'paceMode'
+        | 'targetExamDate'
+        | 'catchUpModeEnabled'
+        | 'dismissedRedistributionDate'
+        | 'lastActiveDate'
+        | 'lastRedistribution'
+      >
+    >
   ) => void;
+  vocabSessionLaunchIntent: {
+    lang: SupportedLanguageId;
+    mode: 'mixed' | 'review' | 'lesson';
+    targetDue?: number;
+    targetNew?: number;
+    ts: number;
+  } | null;
+  openVocabSession: (
+    lang: SupportedLanguageId,
+    mode: 'mixed' | 'review' | 'lesson',
+    targetDue?: number,
+    targetNew?: number
+  ) => void;
+  clearVocabSessionLaunchIntent: () => void;
   skipDailyPhasesUpTo: (
     variantId: ExamVariantId,
     targetPhaseNumber: number,
@@ -783,6 +807,32 @@ function mergeCloudAndLocalModules(
           targetExamDate: localNewer
             ? localPlan.targetExamDate ?? remotePlan.targetExamDate
             : remotePlan.targetExamDate ?? localPlan.targetExamDate,
+          lastActiveDate:
+            [remotePlan.lastActiveDate, localPlan.lastActiveDate]
+              .filter((d): d is string => Boolean(d))
+              .sort()
+              .pop() ?? null,
+          catchUpModeEnabled: localNewer
+            ? localPlan.catchUpModeEnabled ?? remotePlan.catchUpModeEnabled
+            : remotePlan.catchUpModeEnabled ?? localPlan.catchUpModeEnabled,
+          extraDaysCompletedByDate: {
+            ...(remotePlan.extraDaysCompletedByDate ?? {}),
+            ...(localPlan.extraDaysCompletedByDate ?? {}),
+          },
+          dismissedRedistributionDate:
+            [remotePlan.dismissedRedistributionDate, localPlan.dismissedRedistributionDate]
+              .filter((d): d is string => Boolean(d))
+              .sort()
+              .pop() ?? null,
+          lastRedistribution: localNewer
+            ? localPlan.lastRedistribution ?? remotePlan.lastRedistribution
+            : remotePlan.lastRedistribution ?? localPlan.lastRedistribution,
+          skippedPhaseNumbers: Array.from(
+            new Set([
+              ...(remotePlan.skippedPhaseNumbers ?? []),
+              ...(localPlan.skippedPhaseNumbers ?? []),
+            ])
+          ).sort((a, b) => a - b),
           lastUpdatedAt: Math.max(remotePlan.lastUpdatedAt ?? 0, localPlan.lastUpdatedAt ?? 0) || null,
         };
         needsCloudPush = true;
@@ -1062,6 +1112,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     useState<TopicDrillLaunchIntent | null>(null);
   const [scriptBootcampLaunchIntent, setScriptBootcampLaunchIntent] =
     useState<ScriptBootcampLaunchIntent | null>(null);
+  const [vocabSessionLaunchIntent, setVocabSessionLaunchIntent] = useState<{
+    lang: SupportedLanguageId;
+    mode: 'mixed' | 'review' | 'lesson';
+    targetDue?: number;
+    targetNew?: number;
+    ts: number;
+  } | null>(null);
 
   const [cloudUser, setCloudUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
@@ -2910,6 +2967,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ...(existing.dayUnlockedAt ?? { 1: ts }),
         [nextDay]: existing.dayUnlockedAt?.[nextDay] ?? ts,
       };
+      const isExtraCatchUpDay = existing.lastCompletedDayDate === todayStr;
+      const prevExtraMap = existing.extraDaysCompletedByDate ?? {};
+      const nextExtraMap = isExtraCatchUpDay
+        ? { ...prevExtraMap, [todayStr]: (prevExtraMap[todayStr] ?? 0) + 1 }
+        : prevExtraMap;
       const activity = updateHistoryAndStreak(prev, 1, 1, 0, ts, 0, 15);
       return {
         ...prev,
@@ -2924,6 +2986,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             visitedTaskIds,
             completedDayDates,
             lastCompletedDayDate: todayStr,
+            lastActiveDate: todayStr,
+            catchUpModeEnabled: false,
+            extraDaysCompletedByDate: nextExtraMap,
             dayUnlockedAt,
             lastUpdatedAt: ts,
           },
@@ -3259,7 +3324,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const updateDailyPlanPrefs = (
     variantId: ExamVariantId,
-    prefs: Partial<Pick<DailyPlanUserProgress, 'paceMode' | 'targetExamDate'>>
+    prefs: Partial<
+      Pick<
+        DailyPlanUserProgress,
+        | 'paceMode'
+        | 'targetExamDate'
+        | 'catchUpModeEnabled'
+        | 'dismissedRedistributionDate'
+        | 'lastActiveDate'
+        | 'lastRedistribution'
+      >
+    >
   ) => {
     const ts = Date.now();
     setState((prev) => {
@@ -3289,6 +3364,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         },
       };
     });
+  };
+
+  const openVocabSession = (
+    lang: SupportedLanguageId,
+    mode: 'mixed' | 'review' | 'lesson',
+    targetDue?: number,
+    targetNew?: number
+  ) => {
+    setVocabSessionLaunchIntent({ lang, mode, targetDue, targetNew, ts: Date.now() });
+    if (lang === 'ja') {
+      const targetView: ActiveView = mode === 'lesson' ? 'lesson' : 'review';
+      if (activeLanguage !== 'ja') {
+        setActiveLanguage('ja', targetView);
+      } else {
+        setActiveView(targetView);
+      }
+    } else {
+      if (activeLanguage !== lang) {
+        setActiveLanguage(lang, 'lang-vocab');
+      } else {
+        setActiveView('lang-vocab');
+      }
+    }
+  };
+
+  const clearVocabSessionLaunchIntent = () => {
+    setVocabSessionLaunchIntent(null);
   };
 
   const saveExamStudyPlan = (plan: ExamStudyPlan) => {
@@ -4324,6 +4426,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setDailyActiveDay,
         completeDailyDayAndAdvance,
         updateDailyPlanPrefs,
+        vocabSessionLaunchIntent,
+        openVocabSession,
+        clearVocabSessionLaunchIntent,
         skipDailyPhasesUpTo,
         scriptBootcampLaunchIntent,
         openScriptBootcamp,

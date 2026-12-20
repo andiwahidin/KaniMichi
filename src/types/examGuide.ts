@@ -181,6 +181,7 @@ export type DailyTaskVerificationKind =
   | 'drilling-score'
   | 'full-exam-score'
   | 'srs-activity'
+  | 'vocab-quota'
   | 'studio-activity';
 
 export interface DailyTaskRequirement {
@@ -189,6 +190,8 @@ export interface DailyTaskRequirement {
   scriptUnitId?: string;
   minScorePct?: number;
   minItems?: number;
+  vocabDueQuota?: number;
+  vocabNewQuota?: number;
   label: string;
 }
 
@@ -237,6 +240,66 @@ export interface DailyDayGateResult {
 }
 
 export type DailyPaceMode = 'relaxed' | 'normal' | 'intensive';
+
+export type ScheduleFeasibilityStatus =
+  | 'on-track'
+  | 'tight'
+  | 'overload'
+  | 'no-date'
+  | 'exam-passed';
+
+export interface DailyPlanRedistributionNotice {
+  detectedDate: string;
+  missedDaysCount: number;
+  previousMinutesPerDay: number;
+  adjustedMinutesPerDay: number;
+  adjustedNewWordsPerDay: number;
+  recoveryModeActive: boolean;
+  message: string;
+}
+
+export interface DailyVocabQuotaSnapshot {
+  language: SupportedLanguageId;
+  variantId: ExamVariantId;
+  vocabGoal: number;
+  vocabUnitLabel: string;
+  startedCount: number;
+  masteredCount: number;
+  dueCount: number;
+  dueQuotaToday: number;
+  dueDoneToday: number;
+  newQuotaToday: number;
+  newDoneToday: number;
+  recoveryModeActive: boolean;
+  estimatedMinutes: number;
+  onTrackDeltaPct: number;
+  isQuotaMet: boolean;
+  progressPct: number;
+  remainingVocab: number;
+}
+
+export interface AdaptiveScheduleSnapshot {
+  hasTargetExamDate: boolean;
+  targetExamDate: string | null;
+  daysUntilExam: number | null;
+  remainingPlanDays: number;
+  standardMinutesPerDay: number;
+  targetMinutesPerDay: number;
+  rawRequiredMinutesPerDay: number;
+  feasibility: ScheduleFeasibilityStatus;
+  feasibilityLabel: string;
+  feasibilityHint: string;
+  missedDaysCount: number;
+  isBehindSchedule: boolean;
+  daysBehindCount: number;
+  canUseCatchUpToday: boolean;
+  catchUpUsedToday: boolean;
+  effectiveTotalDays: number;
+  recommendedExamDateStr: string;
+  phaseAllocations: { phase: number; title: string; days: number }[];
+  vocabQuota: DailyVocabQuotaSnapshot;
+  redistributionNotice: DailyPlanRedistributionNotice | null;
+}
 
 export interface DailyStudyDay {
   dayNumber: number;
@@ -295,6 +358,16 @@ export interface DailyPlanUserProgress {
   skippedPhaseNumbers?: number[];
   paceMode: DailyPaceMode;
   targetExamDate?: string | null;
+  /** Last calendar date (YYYY-MM-DD) the user interacted with this program */
+  lastActiveDate?: string | null;
+  /** Allows at most +1 verified catch-up day per calendar date when behind schedule */
+  catchUpModeEnabled?: boolean;
+  /** Counts extra catch-up days completed per calendar date (YYYY-MM-DD) */
+  extraDaysCompletedByDate?: Record<string, number>;
+  /** Last redistribution date dismissed by the user (YYYY-MM-DD) */
+  dismissedRedistributionDate?: string | null;
+  /** Latest missed-day redistribution snapshot */
+  lastRedistribution?: DailyPlanRedistributionNotice | null;
   lastUpdatedAt: number | null;
 }
 
