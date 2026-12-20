@@ -3,73 +3,319 @@
   "variantId": "jlpt-n1",
   "language": "ja",
   "packageNumber": 4,
-  "title": "JLPT N1 — Paket 4 (Bank Ekspansi)",
-  "subtitle": "Bank Soal Tambahan Resmi N1 (Moji-Goi · Bunpō · ★ · Dokkai · Chōkai)",
-  "difficultyLabel": "JLPT N1 (Mahir · Lulus ≥ 100/180)",
-  "totalQuestions": 28,
-  "totalDurationSec": 4800,
+  "title": "JLPT N1 — Paket 4",
+  "subtitle": "Simulasi penuh Standar Resmi N1 (Set A)",
+  "difficultyLabel": "Resmi JLPT N1",
   "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
   "passingBenchmarkLabel": "Lulus ≥ 100/180 (Cutoff 19/60 tiap seksi)",
   "sections": [
     {
       "id": "gengo-dokkai",
-      "order": 1,
       "title": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
-      "nativeTitle": "言語知識・読解",
-      "timeLimitSec": 3600,
+      "timeLimitSec": 6600,
       "isListening": false,
       "maxAudioPlays": 0,
-      "instructionsId": "Jawab seluruh butir Moji-Goi, Bunpou, Susun Kalimat ★, dan Dokkai sesuai format kertas ujian JLPT resmi.",
       "subTypes": [
         {
           "id": "moji-kanji-read",
           "label": "Cara Baca Kanji (漢字読み)",
-          "count": 8
+          "count": 10
         },
         {
           "id": "moji-kanji-write",
           "label": "Penulisan Kanji (表記)",
-          "count": 3
+          "count": 8
         },
         {
           "id": "moji-context",
           "label": "Kosakata Kontekstual (文脈規定)",
-          "count": 3
+          "count": 10
         },
         {
           "id": "moji-synonym",
           "label": "Sinonim & Makna (言い換え類義)",
-          "count": 2
+          "count": 7
         },
         {
           "id": "bunpou-sentence",
           "label": "Tata Bahasa Kalimat (文の文法)",
-          "count": 8
+          "count": 14
         },
         {
           "id": "bunpou-star",
           "label": "Susun Kalimat ★ (文の組み立て)",
-          "count": 2
+          "count": 5
+        },
+        {
+          "id": "bunpou-passage",
+          "label": "Tata Bahasa Wacana (文章の文法)",
+          "count": 4
         },
         {
           "id": "dokkai-short",
           "label": "Membaca Pendek (短文読解)",
-          "count": 1
+          "count": 15
+        },
+        {
+          "id": "dokkai-info",
+          "label": "Pencarian Informasi (情報検索)",
+          "count": 2
         }
       ],
       "stimuli": [
         {
-          "id": "jlpt-n1-04-read-1",
+          "id": "jlpt-n1-04__stim__1_1",
+          "kind": "passage",
+          "title": "文章の文法：翻訳という行為の本質",
+          "subtitle": "Tata Bahasa Wacana (Cloze)",
+          "paragraphs": [
+            "機械翻訳の精度が飛躍的に向上した今日、「人間の翻訳家は不要になるのではないか」という議論が絶えない。実際、定型的なビジネス文書や技術マニュアルの処理においては、AIの速度と均一性は人間の [ 1 ] ところではない。",
+            "しかし、文学作品や思想書の翻訳となると事情は一変する。そこでは単なる語句の置き換えにとどまらず、行間に潜む文化的背景や書き手の微妙な息遣いまでをも汲み取る力が [ 2 ]。原文のニュアンスを別の言語体系へと移し替える作業は、ある種の再創造にほかならない。",
+            "言語とは単なる情報伝達の道具ではなく、世界を切り取る枠組みそのものである。そう考える [ 3 ]、技術がいかに進展しようとも、異なる文化の架け橋としての人間の翻訳者の役割が完全に失われることは [ 4 ]。"
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_2",
+          "kind": "passage",
+          "title": "文章の文法：翻訳という創造的行為",
+          "subtitle": "Tata Bahasa Wacana (Cloze)",
+          "paragraphs": [
+            "異なる言語間で文章を移し替える翻訳作業は、辞書的な対応語を機械的に置き換えることとは本質的に[ 1 ]。ある語が帯びる文化的背景や響き、文脈上の含意までをも汲み取ったうえで、受け手側の言語体系の中に新たな息吹を吹き込む営みに[ 2 ]。",
+            "近年の機械翻訳の飛躍的な精度向上は目覚ましい[ 3 ]、文体の機微や行間に潜むアイロニーを的確に掬い上げる領域においては、なお人間の翻訳者の感性が不可欠である。原典への深い敬意と母語に対する鋭敏な感覚を併せ持ってこそ、時代を超えて読み継がれる訳文が[ 4 ]のであろう。"
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_3",
           "kind": "passage",
           "title": "短文読解：専門知と市民の対話",
           "paragraphs": [
             "科学技術の高度な専門化が進む現代において、専門家が導き出した最適解が必ずしも社会の合意を得られるとは限らない。重要なのは、専門知を一方的に提示することではなく、不確実性も含めて丁寧に共有し、市民とともに意思決定の過程を築く姿勢である。"
           ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_4",
+          "kind": "passage",
+          "title": "学術研究助成金 公募要領（抜粋）",
+          "subtitle": "Academic Research Grant Call for Proposals (Excerpt)",
+          "paragraphs": [
+            "本財団は、異分野融合による先駆的な基礎研究を支援するため、令和八年度の研究助成を公募いたします。応募資格は国内の研究機関に所属する研究者とし、常勤・非常勤の別を問いません。ただし、同一のテーマで他機関から既に公的助成を受けている場合は、重複申請不可とします。",
+            "助成対象経費は、実験資材費、調査旅費、および研究補助員への謝金に限られ、汎用パソコンの購入費や所属機関への間接経費は認められません。なお、採択決定後であっても、研究計画の大幅な逸脱や不正受給が判明した際には、助成金の全額返還を求めるものとする。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (せんくてき)",
+              "meaningId": "pioneering; trailblazing"
+            },
+            {
+              "term": "undefined (はんよう)",
+              "meaningId": "general-purpose"
+            },
+            {
+              "term": "undefined (いつだつ)",
+              "meaningId": "deviation; departure from"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_5",
+          "kind": "passage",
+          "title": "翻訳不能性が照らす文化の輪郭",
+          "subtitle": "How Untranslatability Illuminates Cultural Contours",
+          "paragraphs": [
+            "ある言語の語彙を別の言語へ完全に一対一で置換することは、原理的に不可能である。たとえば日本語の「木漏れ日」や「懐かしい」といった語が帯びる微細な情調は、説明的な言い換えを施した途端、原文の持つ余韻を零れ落としてしまう。",
+            "しかし、翻訳のこの不完全さこそが、異文化理解の出発点となり得る。ぴたりと重ならない隙間に直面して初めて、私たちは自分の母語が世界をどのように切り取ってきたのかという無意識の枠組みに気づかされるからだ。翻訳とは、差異を消去する作業ではなく、差異の輪郭を浮き彫りにする営みなのである。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (じょうちょう)",
+              "meaningId": "emotional tone; mood"
+            },
+            {
+              "term": "undefined (よいん)",
+              "meaningId": "lingering resonance; aftertaste"
+            },
+            {
+              "term": "undefined (うきぼりにする)",
+              "meaningId": "to throw into sharp relief"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_6",
+          "kind": "passage",
+          "title": "数値目標の独り歩きと現場の萎縮",
+          "subtitle": "When Metric Targets Take on a Life of Their Own",
+          "paragraphs": [
+            "組織運営において、成果を客観的な数値で可視化する手法は広く定着した。曖昧な感覚に頼る評価を改め、透明性を高める点で、指標の導入自体には確かな意義がある。",
+            "しかしながら、「測れるものだけが価値あるものだ」という錯覚に陥った瞬間、指標は本来の目的から乖離し始める。たとえば顧客対応の品質を高めるはずが、一件あたりの通話時間短縮ばかりを評価基準に据えれば、担当者は根本的な問題解決よりも早々に電話を切ることを優先しかねない。",
+            "数値はあくまで現実の一側面を映す計器にすぎず、それ自体が目的地ではない。指標の裏側にこぼれ落ちる定性的な信頼や長期的な学習をすくい上げる視点を欠いた管理は、かえって組織の活力を削ぐ結果を招くのである。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (かいり)",
+              "meaningId": "divergence; estrangement"
+            },
+            {
+              "term": "undefined (すえる)",
+              "meaningId": "to set; establish as standard"
+            },
+            {
+              "term": "undefined (そぐ)",
+              "meaningId": "to chip away; sap; dampen"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_7",
+          "kind": "passage",
+          "title": "公共空間における「寛容さ」の再設計",
+          "subtitle": "Redesigning Tolerance in Public Spaces",
+          "paragraphs": [
+            "近年、公園や駅前広場の看板を見渡すと、「ボール遊び禁止」「大声禁止」「ベンチでの横臥禁止」といった細かい禁止事項がびっしりと並んでいる。その背後には、近隣からの苦情を未然に防ぎたい管理者側の防衛心理があるのだろう。",
+            "だが、あらゆる摩擦の可能性を規則で先回りして封じ込めた空間は、一見秩序正しく見えても、実は誰にとっても居心地の悪い監視の場へと変質する。本来、公共空間とは価値観や世代の異なる他者が偶然居合わせ、些細な譲り合いを通じて共存の作法を学ぶ場であったはずだ。",
+            "危険行為の抑止は必要最小限にとどめ、むしろ「この時間帯なら子どもたちが遊べる」「ここは静かに休める」といった緩やかな棲み分けを地域で話し合うことこそ、生きた公共性を取り戻す鍵となる。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (みぜんにふせぐ)",
+              "meaningId": "to prevent beforehand"
+            },
+            {
+              "term": "undefined (へんしつする)",
+              "meaningId": "to degenerate; alter in nature"
+            },
+            {
+              "term": "undefined (すみわけ)",
+              "meaningId": "compartmentalization; peaceful zoning"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_8",
+          "kind": "passage",
+          "title": "翻訳の不可能性と豊かさ",
+          "subtitle": "The Impossibility and Richness of Translation",
+          "paragraphs": [
+            "ある言語で書かれた文学作品を別の言語へ移し替えるとき、原文の響きや文化的な含意を余すところなく再現することは原理的に不可能である。そのため翻訳はしばしば「裏切り」と評されてきた。",
+            "しかし逆に言えば、完全な置き換えができないからこそ、翻訳者は自国の言葉の限界と向き合い、新たな表現を搾り出さざるを得ない。翻訳とは単なる意味の伝達にとどまらず、受け入れ側の言語そのものを揺さぶり、豊かに耕す創造行為なのである。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (がんい)",
+              "meaningId": "implication / undertone"
+            },
+            {
+              "term": "undefined (にとどまらず)",
+              "meaningId": "not limited to ..."
+            },
+            {
+              "term": "undefined (たがやす)",
+              "meaningId": "to cultivate / enrich"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_9",
+          "kind": "passage",
+          "title": "研究助成金公募要領（抜粋）",
+          "subtitle": "Research Grant Call for Proposals (Excerpt)",
+          "paragraphs": [
+            "【応募区分】A枠（若手個人研究）：応募締切日時点で満三十九歳以下、上限百五十万円、期間二年。B枠（学際共同研究）：年齢制限なし、異なる専門分野の研究者三名以上で構成、上限五百万円、期間三年。",
+            "【重複制限】同一年度内に、研究代表者としてA枠・B枠の両方へ申請することはできない。ただし、A枠の代表者が別課題のB枠に共同研究者（分担者）として参画することは妨げない。",
+            "【使途規定】助成金は実験機器購入、旅費、資料費に充てられるが、申請者本人の人件費および所属機関の間接経費には使用不可とする。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (がくさい)",
+              "meaningId": "interdisciplinary"
+            },
+            {
+              "term": "undefined (さまたげない)",
+              "meaningId": "does not preclude / is permitted"
+            },
+            {
+              "term": "undefined (しと)",
+              "meaningId": "purpose for which funds are used"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_10",
+          "kind": "passage",
+          "title": "文化財のデジタル復元をめぐる議論（統合理解）",
+          "subtitle": "Debating Digital Restoration of Cultural Heritage (Tōgō Rikai)",
+          "paragraphs": [
+            "国宝級の壁画や建築物は、観覧者の呼気や照明によって日々劣化が進む。高精細スキャンとVR技術を用いたデジタル復元は、実物を厳重に保護しつつ、世界中の人々に細部まで公開できる画期的な手段である。",
+            "肉眼では確認困難な筆遣いや、失われた色彩の推定復元まで体感できる点で、デジタル展示は単なる実物の代用品を超えた教育的価値を持っている。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (れっか)",
+              "meaningId": "deterioration / degradation"
+            },
+            {
+              "term": "undefined (きぐをおぼえる)",
+              "meaningId": "to feel apprehension / misgivings"
+            },
+            {
+              "term": "undefined (いけいのねん)",
+              "meaningId": "sense of awe / reverence"
+            },
+            {
+              "term": "undefined (ほかん)",
+              "meaningId": "complement / supplement"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_11",
+          "kind": "passage",
+          "title": "学術誌 査読委員公募および倫理規定（抜粋）",
+          "subtitle": "Call for Peer Reviewers & Ethics Guidelines (Excerpt)",
+          "paragraphs": [
+            "本誌『現代社会研究』では、投稿論文の厳正な審査体制を維持するため、新たに査読委員を募集いたします。応募要件は、博士号を有すること、または過去五年以内に査読付き学術誌へ筆頭著者として二編以上の論文を発表していることとします。",
+            "利益相反の回避：査読依頼を受けた論文の著者と同一研究機関に所属している場合、あるいは過去三年以内に共同研究を行っていた場合は、直ちに編集委員会へ辞退を申し出なければなりません。",
+            "守秘義務：審査過程で知り得た未公刊データや草稿内容を、自身の研究に転用したり外部の生成ツール等へ入力したりする行為は固く禁じます。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (さどく)",
+              "meaningId": "peer review"
+            },
+            {
+              "term": "undefined (りえきそうはん)",
+              "meaningId": "conflict of interest"
+            },
+            {
+              "term": "undefined (てんようする)",
+              "meaningId": "to divert; appropriate for another use"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_12",
+          "kind": "notice",
+          "title": "情報検索：自治体オープンデータ利活用コンテスト 募集要項",
+          "subtitle": "Pencarian Informasi (Jadwal & Pengumuman)",
+          "paragraphs": [
+            "【募集部門】\nA部門（アプリ・サービス開発）：市公開オープンデータセットを2種類以上連携させたWeb/モバイル試作品。\nB部門（データ分析・政策提言）：オープンデータを用いた課題可視化レポートおよび改善施策案（A4・10頁以内）。",
+            "【応募資格・審査基準】個人・チーム（最大5名）不問。営利企業の参加も可とするが、応募作品にはオープンソースライセンス（MITまたはApache 2.0）を付与し、審査通過後はソースコードおよび分析スクリプトを公開することが条件となる。\n【スケジュール】エントリー締切：7月15日 / 作品提出：9月10日17時厳守 / 一次書類審査発表：9月25日 / 最終プレゼン審査：10月18日（オンライン登壇可。ただし最優秀賞受賞チームは11月3日の表彰式への代表者1名以上の現地出席が必須）。"
+          ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__1_13",
+          "kind": "notice",
+          "title": "情報検索：国立近代アーカイブ 貴重資料閲覧・複写規定（抜粋）",
+          "subtitle": "Pencarian Informasi (Jadwal & Pengumuman)",
+          "paragraphs": [
+            "第4条（特別閲覧許可）：明治期以前の原本および劣化が著しい指定資料の閲覧は、学術研究または公的調査を目的とする者に限り許可する。原則として閲覧希望日の14日前までに所属機関の証明書（または紹介状）を添えて申請すること。なお、デジタル化が完了している資料については、原本保存の観点から原則として館内端末での画像閲覧のみとし、紙質・装丁調査など原本確認が不可欠な合理的理由が認められる場合に限り例外的に原本閲覧を許可する。",
+            "第7条（複写および出版掲載）：貴重資料の館内での直接撮影は不可とし、当館専門技師による有料デジタル複写のみ受け付ける（納品まで約3週間）。複写データを学術論文・書籍等へ掲載する際は、別途「掲載許可申請」を行い、刊行後1か月以内に当該刊行物1部を当館へ寄贈するものとする。"
+          ]
         }
       ],
       "questions": [
         {
-          "id": "jlpt-n1-04-q1",
+          "id": "jlpt-n1-04__moji-kanji-read__1_1",
           "number": 1,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -87,7 +333,7 @@
           "explanationId": "「緊迫」 (tegang/genting) dibaca 「きんぱく」."
         },
         {
-          "id": "jlpt-n1-04-q2",
+          "id": "jlpt-n1-04__moji-kanji-read__1_2",
           "number": 2,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -105,7 +351,7 @@
           "explanationId": "「継承」 (mewariskan/melestarikan) dibaca 「けいしょう」."
         },
         {
-          "id": "jlpt-n1-04-q3",
+          "id": "jlpt-n1-04__moji-kanji-read__1_3",
           "number": 3,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -123,7 +369,7 @@
           "explanationId": "「齟齬」 (ketidaksesuaian/inkonsistensi) dibaca 「そご」."
         },
         {
-          "id": "jlpt-n1-04-q4",
+          "id": "jlpt-n1-04__moji-kanji-read__1_4",
           "number": 4,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -141,7 +387,7 @@
           "explanationId": "「緻密」 (cermat/detail/teliti) dibaca 「ちみつ」."
         },
         {
-          "id": "jlpt-n1-04-q5",
+          "id": "jlpt-n1-04__moji-kanji-read__1_5",
           "number": 5,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -159,7 +405,7 @@
           "explanationId": "「伴う」 (disertai/mengiringi) dibaca 「ともなう」."
         },
         {
-          "id": "jlpt-n1-04-q6",
+          "id": "jlpt-n1-04__moji-kanji-read__1_6",
           "number": 6,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -177,7 +423,7 @@
           "explanationId": "「可決」 (mengesahkan/menyetujui RUU) dibaca 「かけつ」."
         },
         {
-          "id": "jlpt-n1-04-q7",
+          "id": "jlpt-n1-04__moji-kanji-read__1_7",
           "number": 7,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -195,7 +441,7 @@
           "explanationId": "「修繕」 (perbaikan/renovasi struktur) dibaca 「しゅうぜん」."
         },
         {
-          "id": "jlpt-n1-04-q8",
+          "id": "jlpt-n1-04__moji-kanji-read__1_8",
           "number": 8,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -213,8 +459,44 @@
           "explanationId": "Idiom 「核心を突く」 (tepat mengenai inti persoalan) dibaca 「つく」 → 「ついて」."
         },
         {
-          "id": "jlpt-n1-04-q9",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>幕府</u>に関する記述がある。",
+          "choices": [
+            "くくる",
+            "ひそむ",
+            "あんか",
+            "ばくふ"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Kosakata JLPT N1 「幕府」 (Keshogunan (Pemerintahan Samurai)) dibaca 「ばくふ」.",
           "number": 9,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-kanji-read__1_9"
+        },
+        {
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>拠点</u>に関する記述がある。",
+          "choices": [
+            "こうてつ",
+            "あいとう",
+            "ぜつえん",
+            "きょてん"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Kosakata JLPT N1 「拠点」 (Basis / Pusat Operasi) dibaca 「きょてん」.",
+          "number": 10,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-kanji-read__1_10"
+        },
+        {
+          "id": "jlpt-n1-04__moji-kanji-write__1_11",
+          "number": 11,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -231,8 +513,8 @@
           "explanationId": "「追及」 berarti menuntut/mengusut pertanggungjawaban, sedangkan 「追求」 berarti mengejar cita-cita/kebenaran."
         },
         {
-          "id": "jlpt-n1-04-q10",
-          "number": 10,
+          "id": "jlpt-n1-04__moji-kanji-write__1_12",
+          "number": 12,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -249,8 +531,8 @@
           "explanationId": "「じつげん」 (terwujud) ditulis 「実現」."
         },
         {
-          "id": "jlpt-n1-04-q11",
-          "number": 11,
+          "id": "jlpt-n1-04__moji-kanji-write__1_13",
+          "number": 13,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -267,8 +549,98 @@
           "explanationId": "「まどわされる」 (terkecoh/terhasut) ditulis 「惑わされる」."
         },
         {
-          "id": "jlpt-n1-04-q12",
-          "number": 12,
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>あくりょく</u>に関する記述がある。",
+          "choices": [
+            "握力",
+            "提唱",
+            "視野",
+            "後悔"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kosakata JLPT N1 「あくりょく」 (Kekuatan Genggaman) ditulis dengan kanji 「握力」.",
+          "number": 14,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-kanji-write__1_14"
+        },
+        {
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>あくとく</u>に関する記述がある。",
+          "choices": [
+            "圧縮",
+            "令嬢",
+            "怠慢",
+            "悪徳"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Kosakata JLPT N1 「あくとく」 (Ketidakjujuran / Perilaku Tercela) ditulis dengan kanji 「悪徳」.",
+          "number": 15,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-kanji-write__1_15"
+        },
+        {
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>あつかい</u>に関する記述がある。",
+          "choices": [
+            "視野",
+            "拠点",
+            "扱い",
+            "後悔"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kosakata JLPT N1 「あつかい」 (Perlakuan / Penanganan) ditulis dengan kanji 「扱い」.",
+          "number": 16,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-kanji-write__1_16"
+        },
+        {
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>みうち</u>に関する記述がある。",
+          "choices": [
+            "拘留",
+            "仰る",
+            "身内",
+            "幕府"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kosakata JLPT N1 「みうち」 (Kerabat Dekat / Orang Dalam) ditulis dengan kanji 「身内」.",
+          "number": 17,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-kanji-write__1_17"
+        },
+        {
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>あねったい</u>に関する記述がある。",
+          "choices": [
+            "亜熱帯",
+            "詐欺師",
+            "遮断機",
+            "悪循環"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kosakata JLPT N1 「あねったい」 (Subtropis) ditulis dengan kanji 「亜熱帯」.",
+          "number": 18,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-kanji-write__1_18"
+        },
+        {
+          "id": "jlpt-n1-04__moji-context__1_19",
+          "number": 19,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -285,8 +657,8 @@
           "explanationId": "Kolokasi 「真っ向から対立する」 berarti bertentangan secara langsung/frontal."
         },
         {
-          "id": "jlpt-n1-04-q13",
-          "number": 13,
+          "id": "jlpt-n1-04__moji-context__1_20",
+          "number": 20,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -303,8 +675,8 @@
           "explanationId": "「早計」 berarti tergesa-gesa / terlalu dini mengambil kesimpulan."
         },
         {
-          "id": "jlpt-n1-04-q14",
-          "number": 14,
+          "id": "jlpt-n1-04__moji-context__1_21",
+          "number": 21,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -321,8 +693,134 @@
           "explanationId": "「両立を図る」 berarti mengupayakan keseimbangan agar kedua hal berjalan beriringan."
         },
         {
-          "id": "jlpt-n1-04-q15",
-          "number": 15,
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "質問が出ると、担当者は（　　　）的確なデータを提示した。",
+          "choices": [
+            "かりに",
+            "すかさず",
+            "おのずと",
+            "まんざら"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「すかさず」 berarti \"instantly; without missing a beat; immediately\". Describes reacting instantaneously to an opening, remark, or sudden event with sharp reflexes.",
+          "number": 22,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-context__1_22"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "念願の合格を果たして、ご両親も（　　　）お喜びのことでしょう。",
+          "choices": [
+            "さぞ",
+            "かりに",
+            "やたらに",
+            "あえて"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「さぞ」 berarti \"surely; no doubt (empathizing with another's feelings)\". Empathizes deeply with how someone else must feel (often pairs with ～だろう / ～でしょう).",
+          "number": 23,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-context__1_23"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "提出した企画案は、会議で（　　　）却下された。",
+          "choices": [
+            "まんざら",
+            "さぞ",
+            "かりに",
+            "ことごとく"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「ことごとく」 berarti \"completely; entirely; every single one\". Formal/literary adverb emphasizing that ALL attempts, expectations, or items met the same fate (often negative).",
+          "number": 24,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-context__1_24"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "そのプロジェクトは、現在Aチームが（　　　）担当している。",
+          "choices": [
+            "ことごとく",
+            "さぞ",
+            "もっぱら",
+            "すかさず"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「もっぱら」 berarti \"exclusively; chiefly; solely\". Indicates devoting almost all time/focus to one thing, or a rumor circulating widely (もっぱらの噂).",
+          "number": 25,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-context__1_25"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "不祥事の原因究明がいつの間にか（　　　）になってしまった。",
+          "choices": [
+            "すっきり",
+            "うんざり",
+            "うやむや",
+            "ずばり"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「うやむや」 berarti \"vague; ambiguous; swept under the rug\". Very common in N1 news/editorials: うやむやにする (cover up / leave unresolved without accountability).",
+          "number": 26,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-context__1_26"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "卒業式の歌を聞いて、みんな（　　　）とした気持ちになった。",
+          "choices": [
+            "ぎっしり",
+            "しんみり",
+            "うんざり",
+            "ずばり"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「しんみり」 berarti \"quietly emotional; wistful; heart-to-heart\". Describes a quiet, tender, reflective atmosphere—such as reminiscing peacefully or talking heart-to-heart.",
+          "number": 27,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-context__1_27"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "本棚には古い専門書が（　　　）並べられていた。",
+          "choices": [
+            "ぎっしり",
+            "あっさり",
+            "しんみり",
+            "うやむや"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「ぎっしり」 berarti \"packed tightly; crammed full\". Describes a space, schedule, or container completely packed with zero empty gaps.",
+          "number": 28,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-context__1_28"
+        },
+        {
+          "id": "jlpt-n1-04__moji-synonym__1_29",
+          "number": 29,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-synonym",
           "subTypeLabel": "Sinonim & Makna (言い換え類義)",
@@ -339,8 +837,8 @@
           "explanationId": "Idiom N1 「枚挙にいとまがない」 berarti terlalu banyak untuk disebutkan satu per satu."
         },
         {
-          "id": "jlpt-n1-04-q16",
-          "number": 16,
+          "id": "jlpt-n1-04__moji-synonym__1_30",
+          "number": 30,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-synonym",
           "subTypeLabel": "Sinonim & Makna (言い換え類義)",
@@ -357,8 +855,98 @@
           "explanationId": "「露呈する」 berarti terungkap/terbongkar ke permukaan."
         },
         {
-          "id": "jlpt-n1-04-q17",
-          "number": 17,
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼の指摘は厳しいが、<u>あながち</u>的外れとも言えない。",
+          "choices": [
+            "oleh sebab itu; karenanya (ragam sastra)",
+            "dan akibatnya; yang pada akhirnya berdampak lebih luas",
+            "di satu sisi; sedangkan di sisi lain",
+            "tidak selalu; belum tentu (dengan negatif)"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「あながち」 bermakna \"tidak selalu; belum tentu (dengan negatif)\".",
+          "number": 31,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-synonym__1_31"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "指導的立場にある者は、<u>すべからく</u>言行を一致させるべきである。",
+          "choices": [
+            "secara blak-blakan; tepat sasaran",
+            "meski begitu; namun tetap saja (dalam dilema)",
+            "muak; bosan sekali dengan ~",
+            "seharusnya; sepantasnya (ragam sastra)"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「すべからく」 bermakna \"seharusnya; sepantasnya (ragam sastra)\".",
+          "number": 32,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-synonym__1_32"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "熟練の技師が一目見ただけで、故障の原因を<u>たちどころに</u>突き止めた。",
+          "choices": [
+            "samar-samar; kabur; mengambang tidak jelas",
+            "haru mendalam dan tenang; berbicara dari hati ke hati",
+            "seketika di tempat; dalam sekejap mata",
+            "penuh sesak; padat merayap"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「たちどころに」 bermakna \"seketika di tempat; dalam sekejap mata\".",
+          "number": 33,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-synonym__1_33"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "相手の巧みな駆け引きに、<u>まんまと</u>乗せられてしまった。",
+          "choices": [
+            "dengan telak; sepenuhnya (tertipu atau berhasil mulus)",
+            "dengan tegas dan tuntas (menolak atau berhenti)",
+            "persis sekali; identik; seluruhnya",
+            "meresap perlahan (rasa hangat atau haru)"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「まんまと」 bermakna \"dengan telak; sepenuhnya (tertipu atau berhasil mulus)\".",
+          "number": 34,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-synonym__1_34"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "効率化は重要である。<u>しかしながら</u>、安全性を損なっては本末転倒だ。",
+          "choices": [
+            "secara berlebihan; membabi buta",
+            "dengan sengaja memilih untuk ~ (meski sulit/berisiko)",
+            "seandainya; andaikata; sekalipun",
+            "namun demikian; walaupun begitu"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「しかしながら」 bermakna \"namun demikian; walaupun begitu\".",
+          "number": 35,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__moji-synonym__1_35"
+        },
+        {
+          "id": "jlpt-n1-04__bunpou-sentence__1_36",
+          "number": 36,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -375,8 +963,8 @@
           "explanationId": "Pola N1 「Vようとも」 (\"bagaimanapun kesulitan yang menanti, tetap...\")."
         },
         {
-          "id": "jlpt-n1-04-q18",
-          "number": 18,
+          "id": "jlpt-n1-04__bunpou-sentence__1_37",
+          "number": 37,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -393,8 +981,8 @@
           "explanationId": "「V辞書形 + や否や」 berarti \"begitu mendengar..., seketika itu juga...\"."
         },
         {
-          "id": "jlpt-n1-04-q19",
-          "number": 19,
+          "id": "jlpt-n1-04__bunpou-sentence__1_38",
+          "number": 38,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -411,8 +999,8 @@
           "explanationId": "「〜傍ら」 berarti \"di sela-sela / sambil menjalankan aktivitas utama\"."
         },
         {
-          "id": "jlpt-n1-04-q20",
-          "number": 20,
+          "id": "jlpt-n1-04__bunpou-sentence__1_39",
+          "number": 39,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -429,8 +1017,8 @@
           "explanationId": "「V辞書形 + べくもない」 (N1) berarti \"mustahil / tidak mungkin bisa diharapkan\"."
         },
         {
-          "id": "jlpt-n1-04-q21",
-          "number": 21,
+          "id": "jlpt-n1-04__bunpou-sentence__1_40",
+          "number": 40,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -447,8 +1035,8 @@
           "explanationId": "「〜をもってすれば」 berarti \"dengan berbekal/mengandalkan (kepribadiannya yang tulus)...\"."
         },
         {
-          "id": "jlpt-n1-04-q22",
-          "number": 22,
+          "id": "jlpt-n1-04__bunpou-sentence__1_41",
+          "number": 41,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -465,8 +1053,8 @@
           "explanationId": "「〜にほかならない」 (N1) berarti \"tidak lain adalah...\" (penegasan mutlak)."
         },
         {
-          "id": "jlpt-n1-04-q23",
-          "number": 23,
+          "id": "jlpt-n1-04__bunpou-sentence__1_42",
+          "number": 42,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -483,8 +1071,8 @@
           "explanationId": "「〜なくしては〜ない」 berarti \"tanpa (pengembangan pariwisata), mustahil membicarakan revitalisasi ekonomi daerah\"."
         },
         {
-          "id": "jlpt-n1-04-q24",
-          "number": 24,
+          "id": "jlpt-n1-04__bunpou-sentence__1_43",
+          "number": 43,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -501,8 +1089,116 @@
           "explanationId": "「〜や否や」 berarti \"begitu mempublikasikan makalahnya, segera diundang menjadi pembicara utama\"."
         },
         {
-          "id": "jlpt-n1-04-q25",
-          "number": 25,
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "プロ並みとはいか（　　　）、人前で弾けるくらいにはなりたい。",
+          "choices": [
+            "ないまでも",
+            "ないものでもない",
+            "ないではおかない",
+            "ないとも限らない"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pola 「～ないまでも」 bermakna \"even if not quite ~ (at least a lower level)\". Struktur: Verb (ない-form) / Noun+とまではいか+ないまでも.",
+          "number": 44,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-sentence__1_44"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "地震の影響で、多くの住民が避難生活（　　　）。",
+          "choices": [
+            "を禁じ得ない",
+            "をよそに",
+            "をものともせず",
+            "を余儀なくされた"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pola 「～を余儀なくされる」 bermakna \"to be forced to ~; to have no alternative but to ~\". Struktur: Noun (action / verbal noun) + を余儀なくされる.",
+          "number": 45,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-sentence__1_45"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "不正行為が発覚し、市民たちは怒り（　　　）。",
+          "choices": [
+            "を皮切りに",
+            "を禁じ得なかった",
+            "を余儀なくされた",
+            "を限りに"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pola 「～を禁じ得ない」 bermakna \"cannot suppress ~; cannot help feeling ~ (strong emotion)\". Struktur: Emotion Noun (驚き / 怒り / 同情 / 涙) + を禁じ得ない.",
+          "number": 46,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-sentence__1_46"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "彼の功績は、まさに称賛（　　　）ものだ。",
+          "choices": [
+            "に及ばない",
+            "に即して",
+            "に堪えない",
+            "に足る"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pola 「～に足る / ～に足りない」 bermakna \"worthy of ~ / not worth ~\". Struktur: Verb (dictionary form) / Noun + に足る / に足りない.",
+          "number": 47,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-sentence__1_47"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "このような不祥事が起きたことは、誠に遺憾（　　　）。",
+          "choices": [
+            "に先立って",
+            "に足る",
+            "に引き換え",
+            "に堪えない"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pola 「～に堪えない」 bermakna \"unbearable to ~; deeply ~ (filled with emotion)\". Struktur: Verb (見る / 聞く) + に堪えない | Emotion Noun (感謝 / 遺憾) + に堪えない.",
+          "number": 48,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-sentence__1_48"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "プロ（　　　）アマチュアであれ、ルールは守らなければならない。",
+          "choices": [
+            "であれ",
+            "とはいえ",
+            "であろうと",
+            "ならまだしも"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pola 「～であれ～であれ」 bermakna \"whether A or B (it makes no difference)\". Struktur: Noun A + であれ + Noun B + であれ / Interrogative + であれ.",
+          "number": 49,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-sentence__1_49"
+        },
+        {
+          "id": "jlpt-n1-04__bunpou-star__1_50",
+          "number": 50,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-star",
           "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
@@ -524,8 +1220,8 @@
           "explanationId": "Urutan tepat: しようとも → 人間の → ★創造性だけは → 完全には (Sebesar apa pun teknologi maju, ada ranah kreativitas manusia yang tidak sepenuhnya tergantikan)."
         },
         {
-          "id": "jlpt-n1-04-q26",
-          "number": 26,
+          "id": "jlpt-n1-04__bunpou-star__1_51",
+          "number": 51,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-star",
           "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
@@ -547,13 +1243,151 @@
           "explanationId": "Urutan tepat: なくして → ★一国の → 努力だけでは → このような (Tanpa kerja sama komunitas internasional, masalah berskala global semacam ini tak dapat diselesaikan oleh upaya satu negara saja)."
         },
         {
-          "id": "jlpt-n1-04-q27",
-          "number": 27,
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "starTemplate": {
+            "before": "こじんの　プライバシーを",
+            "after": "さんせいできない。",
+            "starSlotIndex": 1
+          },
+          "choices": [
+            "だんじて",
+            "しかねない",
+            "しんがい",
+            "そちには"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Urutan gramatikal yang tepat: 1. しんがい → 【★ しかねない】 → 3. そちには → 4. だんじて. Kalimat utuh: 「こじんの　プライバシーを しんがい しかねない そちには だんじて さんせいできない。」 (Saya tegas tidak dapat menyetujui langkah yang berpotensi melanggar privasi individu).",
+          "number": 52,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-star__1_52"
+        },
+        {
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "starTemplate": {
+            "before": "ながねんの　どりょくが",
+            "after": "なった。",
+            "starSlotIndex": 3
+          },
+          "choices": [
+            "じゅしょうの",
+            "むくわれ",
+            "ようやく",
+            "はこびと"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Urutan gramatikal yang tepat: 1. むくわれ → 2. ようやく → 3. じゅしょうの → 【★ はこびと】. Kalimat utuh: 「ながねんの　どりょくが むくわれ ようやく じゅしょうの はこびと なった。」 (Usaha bertahun-tahun terbayar, akhirnya sampai pada tahap penerimaan penghargaan).",
+          "number": 53,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-star__1_53"
+        },
+        {
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "starTemplate": {
+            "before": "きぎょうの　せきにんは",
+            "after": "はいりょにもおよぶ。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "ついきゅうする",
+            "かんきょうへの",
+            "にとどまらず",
+            "りえきを"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Urutan gramatikal yang tepat: 1. りえきを → 2. ついきゅうする → 【★ にとどまらず】 → 4. かんきょうへの. Kalimat utuh: 「きぎょうの　せきにんは りえきを ついきゅうする にとどまらず かんきょうへの はいりょにもおよぶ。」 (Tanggung jawab perusahaan tidak berhenti pada mengejar laba, melainkan meluas pada kepedulian lingkungan).",
+          "number": 54,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-star__1_54"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n1-04__stim__1_1",
+          "prompt": "[ 2 ] に入るいちばんいいものはどれですか。",
+          "choices": [
+            "問いかねない",
+            "問うまでもない",
+            "問わずに済む",
+            "問われる"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Bentuk pasif formal \"力が問われる\" (kemampuan tersebut dipertaruhkan/diuji).",
+          "number": 55,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-passage__1_55"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n1-04__stim__1_1",
+          "prompt": "[ 3 ] に入るいちばんいいものはどれですか。",
+          "choices": [
+            "といえども",
+            "とすれば",
+            "につけ",
+            "ながらも"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Syarat logis \"jika kita memandangnya demikian\" → \"そう考えるとすれば\".",
+          "number": 56,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-passage__1_56"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n1-04__stim__1_1",
+          "prompt": "[ 4 ] に入るいちばんいいものはどれですか。",
+          "choices": [
+            "かねない",
+            "あるまい",
+            "やまない",
+            "おかない"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Bentuk dugaan negatif kuat tingkat N1 \"〜ことはあるまい\" (mustahil/tidak akan terjadi).",
+          "number": 57,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-passage__1_57"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n1-04__stim__1_2",
+          "prompt": "[ 1 ] に入る最もよいものはどれですか。",
+          "choices": [
+            "似通っている",
+            "一線を画す",
+            "軌を一にする",
+            "歩調を合わせる"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"〜とは一線を画す\" bermakna \"berbeda secara mendasar / menarik garis tegas dari...\".",
+          "number": 58,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__bunpou-passage__1_58"
+        },
+        {
+          "id": "jlpt-n1-04__dokkai-short__1_59",
+          "number": 59,
           "sectionId": "gengo-dokkai",
           "subTypeId": "dokkai-short",
           "subTypeLabel": "Membaca Pendek (短文読解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n1-04-read-1",
+          "stimulusId": "jlpt-n1-04__stim__1_3",
           "prompt": "筆者が最も重要だと述べていることは何か。",
           "choices": [
             "科学技術の専門化そのものを制限すること",
@@ -563,28 +1397,914 @@
           ],
           "answerIndex": 2,
           "explanationId": "Penulis menegaskan hal terpenting adalah berbagi informasi termasuk ketidakpastiannya dan membangun proses pengambilan keputusan bersama warga."
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_4",
+          "prompt": "採択後の規定について正しいのはどれですか。",
+          "choices": [
+            "一度採択されれば、計画を大幅に変更しても返還の義務はない。",
+            "計画の大幅な逸脱や不正受給が判明した場合、全額返還を求められる。",
+            "不正が判明した場合、未執行の残額のみ返還すればよい。",
+            "採択後であれば他機関との重複受給が認められる。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: The closing sentence mandates full repayment (全額返還) if major deviation or fraudulent receipt is discovered even after selection.",
+          "number": 60,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_60"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_5",
+          "prompt": "筆者が翻訳の「不完全さ」を肯定的に捉えている理由はどれですか。",
+          "choices": [
+            "言い換えを工夫すれば原文の余韻を百パーセント再現できるから。",
+            "言葉が重ならない隙間を通じて、自らの母語が世界をどう切り取っているかに気づけるから。",
+            "翻訳不能な語彙は日常会話ではほとんど使われないから。",
+            "言語間の差異を完全に消去する手掛かりになるから。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 2 explains that confronting non-overlapping gaps awakens awareness of our native language's unconscious way of framing the world.",
+          "number": 61,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_61"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_5",
+          "prompt": "筆者による「翻訳」の位置づけに最も近いのはどれですか。",
+          "choices": [
+            "言語同士の違いを均質化して無くす技術。",
+            "文化や言語の差異の輪郭を際立たせる営み。",
+            "一対一の辞書的対応を完成させる機械的作業。",
+            "異文化理解を妨げる避けがたい障壁。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: The closing sentence defines translation as an endeavor that brings the contours of difference into relief rather than erasing them.",
+          "number": 62,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_62"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_6",
+          "prompt": "通話時間短縮の例を通じて、筆者は何を指摘しているか。",
+          "choices": [
+            "通話時間を短くするほど顧客満足度は必ず向上するということ。",
+            "数値指標自体が目的化すると、本来の品質向上と逆行する行動を招くということ。",
+            "顧客対応の現場では一切の記録や数値を取るべきではないということ。",
+            "担当者の意欲不足が評価制度の失敗原因だということ。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 2 shows how making a metric (shorter call time) the end goal can induce behavior contrary to the real objective (resolving problems).",
+          "number": 63,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_63"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_6",
+          "prompt": "筆者の主張に最も合致するものはどれか。",
+          "choices": [
+            "数値指標は完全に廃止し、上司の直感による評価へ戻すべきだ。",
+            "数値は一側面を測る計器と心得、定性的な信頼や長期的学習も併せて評価すべきだ。",
+            "透明性を高めるため、すべての信頼関係を点数化して管理すべきだ。",
+            "短期的な効率さえ上がれば、現場の活力は自然に回復する。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 1 acknowledges the value of transparency, while Paragraph 3 stresses treating metrics as instruments rather than destinations and capturing qualitative trust and long-term learning.",
+          "number": 64,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_64"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_7",
+          "prompt": "筆者によれば、禁止事項を増やしすぎることで公共空間はどうなってしまうか。",
+          "choices": [
+            "あらゆる世代が安全かつ自由に交流できるようになる。",
+            "一見秩序あるように見えても、誰にとっても居心地の悪い監視の場へ変質する。",
+            "近隣住民の関心が高まり、地域の対話が活発になる。",
+            "管理者の責任が重くなり、公園の数が減る。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 2 warns that preemptively banning every possible friction transforms public space into an uncomfortable surveillance zone.",
+          "number": 65,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_65"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_7",
+          "prompt": "生きた公共性を取り戻すために、筆者が提案していることは何か。",
+          "choices": [
+            "危険行為を含め、公園の規則をすべて撤廃すること。",
+            "苦情を出した住民の意見だけを全面的に採り入れること。",
+            "禁止は最小限にとどめ、地域での対話によって緩やかな棲み分けを設計すること。",
+            "駅前広場や公園を有料会員制にすること。"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Paragraph 3 proposes keeping bans minimal and creating flexible local zoning through community dialogue.",
+          "number": 66,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_66"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_8",
+          "prompt": "筆者は翻訳の「不可能性」をどのように捉えているか。",
+          "choices": [
+            "文学作品の翻訳自体が無意味であることの証拠",
+            "翻訳先の言語に新たな表現を生み出す契機",
+            "機械翻訳の発達によって早晩解消される技術的課題",
+            "翻訳者の語学力不足から生じる一時的な問題"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 2 reframes impossibility positively (\"完全な置き換えができないからこそ\"): it compels translators to push the limits of the target language and generate new expressive richness.",
+          "number": 67,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_67"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_8",
+          "prompt": "この文章の主張として最も適切なものはどれか。",
+          "choices": [
+            "翻訳は原文への裏切りであるため、原書で読むべきだ",
+            "翻訳は単なる意味の変換ではなく、受け入れ側の言語を鍛え広げる創造行為だ",
+            "文化的な背景を省けば完全な翻訳が可能になる",
+            "翻訳者は原文の響きを無視して自由に創作すべきだ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: The concluding sentence explicitly defines translation as a creative act that challenges and enriches the target language itself.",
+          "number": 68,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_68"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_9",
+          "prompt": "三十五歳の化学研究者X氏の申請パターンとして、規定上認められるものはどれか。",
+          "choices": [
+            "A枠の代表者と、B枠の代表者の両方に応募する",
+            "化学分野のみの同期三名でB枠に応募する",
+            "A枠の代表者として申請しつつ、別課題のB枠に共同研究者として加わる",
+            "A枠で採択された資金を本人の給与と所属大学の間接経費に充てる"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Paragraph 2 explicitly permits a Track A PI to join a separate Track B project as a co-investigator (\"共同研究者として参画することは妨げない\"). Dual PI, single-discipline Track B, and personal salary/overhead are all prohibited.",
+          "number": 69,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_69"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_9",
+          "prompt": "B枠の応募要件として正しい組合せはどれか。",
+          "choices": [
+            "三十九歳以下・期間二年・上限五百万円",
+            "年齢不問・異分野三名以上・期間三年",
+            "年齢不問・同一分野二名以上・上限五百万円",
+            "四十歳以上・異分野三名以上・期間二年"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Track B has no age limit (\"年齢制限なし\"), requires 3+ researchers across different disciplines, runs for 3 years, and caps at 5M yen.",
+          "number": 70,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_70"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_10",
+          "prompt": "デジタル復元の位置づけについて、AとBの立場の違いはどれか。",
+          "choices": [
+            "Aは代用品を超える独自の価値を評価しているのに対し、Bは実物鑑賞を補う補助的役割にとどめるべきだと主張している",
+            "Aは学術研究のみに限定すべきとし、Bは一般公開を全面推進している",
+            "AはVR技術の解像度不足を批判し、Bは実物よりVRのほうが優れていると述べている",
+            "AもBも文化財の実物公開を完全に廃止すべきだという点で一致している"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penjelasan: A emphasizes digital exhibits' unique educational value transcending mere substitutes, whereas B insists digital tools should complement—never replace—controlled viewing of authentic artifacts.",
+          "number": 71,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_71"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_10",
+          "prompt": "AとBが共通して認めている事項はどれか。",
+          "choices": [
+            "実物の前で得られる空気感はVRで完全に再現できる",
+            "デジタル化は文化財の保存に大きな意義がある",
+            "呼気や照明による劣化は科学的根拠がない",
+            "一般観覧者には修復前の傷を見せるべきではない"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Both writers affirm digital technology's huge value for preserving cultural heritage (\"実物を厳重に保護しつつ\" in A; \"保存や学術研究に計り知れない恩恵をもたらす\" in B).",
+          "number": 72,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_72"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_11",
+          "prompt": "次のうち、査読委員に応募でき、かつ担当論文を辞退しなくてよいのはどの人か。",
+          "choices": [
+            "博士号を持つが、著者と同じ大学に所属している研究者。",
+            "博士号はないが、三年前に筆頭著者として査読論文を二編発表しており、著者と四年前に共同研究をした別機関の研究者。",
+            "博士号はなく、二年前に第二著者として論文を三編発表した研究者。",
+            "博士号を持ち、昨年著者と共同研究を行った研究者。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Option 2 meets the alternative requirement (2 first-author peer-reviewed papers within 5 years), is at a different institution, and collaborated 4 years ago (outside the 3-year conflict window).",
+          "number": 73,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-short__1_73"
+        },
+        {
+          "subTypeId": "dokkai-info",
+          "subTypeLabel": "Pencarian Informasi (情報検索)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_12",
+          "prompt": "スケジュールおよび出席要件について、募集要項と合致するものはどれですか。",
+          "choices": [
+            "7月15日までに完成作品を提出しなければならない",
+            "最終プレゼン審査はオンラインでも登壇できるが、最優秀賞受賞時は表彰式に代表者1名以上の現地出席が必要",
+            "B部門のレポートは枚数制限が設けられていない",
+            "1チーム6名まで登録して応募できる"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Presentasi final (18 Okt) bisa online, tetapi peraih penghargaan terbaik wajib mengirim minimal 1 perwakilan hadir langsung di seremoni 3 November.",
+          "number": 74,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-info__1_74"
+        },
+        {
+          "subTypeId": "dokkai-info",
+          "subTypeLabel": "Pencarian Informasi (情報検索)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__1_13",
+          "prompt": "明治期の原本で、すでにデジタル化されている資料の紙質を直接調査したい研究者が取るべき手続きとして、規定に合致するものはどれですか。",
+          "choices": [
+            "デジタル化済みのため、いかなる理由があっても原本は閲覧できない。",
+            "閲覧希望日の14日前までに所属証明書を添え、紙質調査という原本確認の合理的理由を明記して特別閲覧を申請する。",
+            "当日受付で身分証を示し、自分のカメラで紙質を撮影して記録する。",
+            "館内端末の画像のみを閲覧し、3週間後に原本を受け取る。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pasal 4 mengizinkan pengecualian akses naskah asli yang sudah didigitalisasi jika ada alasan rasional seperti penelitian tekstur kertas, dengan permohonan 14 hari sebelumnya + surat keterangan instansi.",
+          "number": 75,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n1-04__dokkai-info__1_75"
         }
       ]
     },
     {
       "id": "choukai",
-      "order": 2,
       "title": "Menyimak (Choukai)",
-      "nativeTitle": "聴解",
-      "timeLimitSec": 1200,
+      "timeLimitSec": 3300,
       "isListening": true,
       "maxAudioPlays": 1,
-      "instructionsId": "Dengarkan rekaman dialog bahasa Jepang dengan saksama lalu pilih jawaban paling tepat.",
       "subTypes": [
+        {
+          "id": "choukai-kadai",
+          "label": "Pemahaman Tugas (課題理解)",
+          "count": 10
+        },
+        {
+          "id": "choukai-point",
+          "label": "Pemahaman Poin Kunci (ポイント理解)",
+          "count": 5
+        },
         {
           "id": "choukai-gaiyou",
           "label": "Pemahaman Garis Besar (概要理解)",
-          "count": 1
+          "count": 9
+        },
+        {
+          "id": "choukai-quick",
+          "label": "Respons Cepat (即時応答)",
+          "count": 6
         }
       ],
       "stimuli": [
         {
-          "id": "jlpt-n1-04-aud-1",
+          "id": "jlpt-n1-04__stim__2_1",
+          "kind": "audio",
+          "title": "新規事業の撤退基準",
+          "subtitle": "Exit Criteria for New Ventures",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "経営企画室で室長と部下が新規プロジェクトの評価方針を議論しています。部下は次回会議までに何を策定しますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "部下",
+              "role": "female",
+              "text": "試作段階のサービスについて、開発現場からは「あと半年投資すれば軌道に乗る」との意見が上がっています。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "室長",
+              "role": "male",
+              "text": "現場の熱意は評価するが、これまでの投資額に引きずられて判断を誤るサンクコストの罠は避けなければならない。感情論を排するため、半年後の継続・撤退を機械的に判定できる定量的なマイルストーン案を次回までに作ってくれ。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "部下は次回会議までに何を作成しますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_2",
+          "kind": "audio",
+          "title": "国際共同研究のデータ共有規約",
+          "subtitle": "International Research Data Agreement",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "大学の研究推進室で二人が海外大学との共同研究契約を確認しています。女の人はまずどこへ照会しますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "男",
+              "role": "male",
+              "text": "欧州の共同研究先から、臨床データの共有プロトコル案が届きました。研究内容自体には異論ありません。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "女",
+              "role": "female",
+              "text": "ただ、欧州の個人情報保護規制と日本のガイドラインでは、匿名加工の要件に微妙な差異がありますね。教授陣へ回す前に、まず法務顧問に越境データ移転の適法性を照会しておきます。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "女の人はまず誰に確認を取りますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_3",
+          "kind": "audio",
+          "title": "サプライチェーンの脱炭素化",
+          "subtitle": "Supply Chain Decarbonization",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "製造業のサステナビリティ推進室で部長と担当者が話しています。担当者はまずどの業務に着手しますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "部長",
+              "role": "male",
+              "text": "自社工場の再生可能エネルギー化はほぼ完了したが、排出量全体の七割は部品調達先であるサプライヤー側にある。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "担当",
+              "role": "female",
+              "text": "中小の取引先からは、そもそも排出量の算定方法がわからないという声が多く寄せられています。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "部長",
+              "role": "male",
+              "text": "一律に削減目標を押し付けても機能しないな。まず主要五十社向けに算定フォーマットを簡素化した支援マニュアルを作り、説明会を企画してくれ。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "担当者はまず何に取り組みますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_4",
+          "kind": "audio",
+          "title": "美術館の収蔵品貸出交渉",
+          "subtitle": "Negotiating Artwork Loans",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "美術館の館長と主任学芸員が海外展への作品貸出を検討しています。主任学芸員は相手館に何を要求しますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "学芸員",
+              "role": "female",
+              "text": "欧州の美術館から当館所蔵の屏風絵の貸出要請が来ています。保険条件と輸送体制は基準を満たしています。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "館長",
+              "role": "male",
+              "text": "あの屏風は湿度変化に極めて繊細だ。現地展示室の過去一年間の温湿度モニタリング記録と、展示期間中の専門修復士の同行受け入れを条件として提示し、回答を待とう。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "相手館へ提示する追加条件はどれですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_5",
+          "kind": "audio",
+          "title": "大型システム障害の事後検証",
+          "subtitle": "Post-Mortem of System Outage",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "IT部門の統括部長と責任者が障害報告書について話しています。責任者は報告書のどこを書き直しますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "部長",
+              "role": "male",
+              "text": "昨日の障害報告書を読んだが、「作業担当者の確認漏れ」で結論づけてしまっているね。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "責任者",
+              "role": "female",
+              "text": "はい、手順書の一部を飛ばしたことが直接の引き金でしたので。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "部長",
+              "role": "male",
+              "text": "個人の不注意に帰責するだけでは、人が変われば同じ事故が再発する。なぜ誤操作が本番環境へそのまま反映されてしまったのか、承認フローと自動検証の欠陥に焦点を当てて再発防止策を書き直してくれ。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "責任者は報告書のどの観点を書き直しますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_6",
+          "kind": "audio",
+          "title": "国際会議の通訳手配",
+          "subtitle": "Arranging Conference Interpreters",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "事務局の二人が国際フォーラムの準備を進めています。男の人は今日中に何を確定させますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "女",
+              "role": "female",
+              "text": "基調講演の同時通訳者二名のスケジュールは仮押さえが完了しました。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "男",
+              "role": "male",
+              "text": "助かります。専門用語が多いパネル討論なので、登壇者の発表スライドを事前に通訳者へ共有できる時期も確認しておきたいですね。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "女",
+              "role": "female",
+              "text": "スライド提出は開催一週間前の予定です。ただ、同時通訳ブースの音響機材の電源容量が会場側で足りるかまだ未確認なので、今日中に会場の技術担当へ確認して確定させてください。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "男の人は今日中に何を確認しますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_7",
+          "kind": "audio",
+          "title": "社内規程の改定告知",
+          "subtitle": "Announcing Policy Revisions",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "法務部と人事部の担当者が副業規程の改定について相談しています。人事担当者はまず何を行いますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "法務",
+              "role": "male",
+              "text": "新しい副業許可ガイドラインの条文自体は、役員会の承認が下りました。来月一日から施行です。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "人事",
+              "role": "female",
+              "text": "では全社員向けにメールで全文を配布しましょうか。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "法務",
+              "role": "male",
+              "text": "条文だけ送ると「競業避止義務」の範囲などで問い合わせが殺到するよ。配布前に、よくある具体例をまとめたQ&A集を作って一緒に添付したほうがいい。まず現場から出そうな質問を洗い出してくれ。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "人事担当者は全文配布の前にまず何をしますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_8",
+          "kind": "audio",
+          "title": "自治体の広域連携協定",
+          "subtitle": "Inter-Municipal Cooperation Agreement",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "市役所の企画課で課長と職員が隣接自治体との連携案を詰めています。職員は次回の協議会までに何を準備しますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "職員",
+              "role": "male",
+              "text": "隣接する三市町との図書館・スポーツ施設の相互利用については、基本合意が得られました。",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "課長",
+              "role": "female",
+              "text": "次は費用分担のルールだね。利用実績に応じて精算するのか、人口比で按分するのかで各自治体の負担額が大きく変わる。両パターンの試算表を作って、次回の実務者協議会で提示できるようにしておいて。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "職員は次回協議会までに何を準備しますか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_9",
+          "kind": "audio",
+          "title": "季刊誌特集記事の修正方針",
+          "subtitle": "Editorial Revisions for a Quarterly Magazine Feature",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "出版社で編集長と記者が話しています。記者は原稿をどのように直すことにしましたか。",
+              "translationId": "An editor-in-chief and a reporter are speaking at a publishing house. How has the reporter agreed to revise the manuscript?",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Editor-in-Chief",
+              "role": "female",
+              "text": "次号の特集「地方移住のリアル」、読ませてもらったわ。取材の丁寧さは伝わるんだけど、全体として移住の良い面ばかりが強調されすぎている気がするのよね。",
+              "translationId": "I read your feature for the next issue, \"The Reality of Regional Relocation.\" The care in your reporting comes through, yet overall I feel only the positive aspects of relocating are overemphasized.",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "Reporter",
+              "role": "male",
+              "text": "なるほど。確かに、冬の生活費や交通の不便さについては、紙面の都合でだいぶ削ってしまいました。",
+              "translationId": "I see. Admittedly, due to page space constraints, I cut quite a bit about winter living costs and transportation inconvenience.",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "Editor-in-Chief",
+              "role": "female",
+              "text": "読者が本当に知りたいのは、成功談だけじゃなくて壁にぶつかった時の対処法なのよ。ただ、今から新たな取材に回る時間はないでしょう？",
+              "translationId": "What readers truly want to know isn't just success stories, but how people cope when they hit obstacles. Still, there's no time to go out for new interviews now, is there?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "Reporter",
+              "role": "male",
+              "text": "はい、締め切りが明後日ですので。幸い、今回取材した方々から失敗談も十分に聞き取ってあります。写真を二点ほど絞ってスペースを作り、そこを盛り込み直します。",
+              "translationId": "Right, since the deadline is the day after tomorrow. Fortunately, I already gathered plenty of accounts of setbacks from the people I interviewed. I'll trim about two photos to free up space and weave those back in.",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "Editor-in-Chief",
+              "role": "female",
+              "text": "それがベストね。バランスがぐっと良くなるわ。よろしく頼むわね。",
+              "translationId": "That's the best approach. The balance will improve dramatically. I'm counting on you.",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "記者は原稿をどのように直すことにしましたか。",
+              "translationId": "How did the reporter decide to revise the manuscript?",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_10",
+          "kind": "audio",
+          "title": "即時応答（ビジネスでの遠慮・確認）",
+          "subtitle": "Quick Response: Navigating N1 Diplomatic Workplace Idioms",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "文を聞いて、一から三の中から、いちばんいいものを一つ選んでください。",
+              "translationId": "Listen to the utterance and choose the single best response from 1 to 3.",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Senior Colleague",
+              "role": "male",
+              "text": "この日程だと、現場にかなりの無理を強いることになりかねないんじゃないかな。",
+              "translationId": "With this schedule, couldn't it very well end up forcing quite an unreasonable burden on the operations team?",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "いちばんいい返事はどれですか。",
+              "translationId": "Which is the best reply?",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_11",
+          "kind": "audio",
+          "title": "行動経済学とナッジの倫理",
+          "subtitle": "Ethics of Behavioral Nudges",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "公共政策の研究者が「ナッジ（行動のそっとした後押し）」について語っています。ナッジが許容されるための決定的な条件は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "研究者",
+              "role": "male",
+              "text": "健康診断の受診率や節電を促す際、罰則ではなく選択肢の提示方法を工夫して望ましい行動へ導くナッジは有効です。ただし、市民に気づかれない形で特定企業の利益へ誘導する「ダークパターン」と紙一重でもあります。透明性を確保し、本人がいつでも容易に別の選択へ切り替えられる自由を残すことこそが倫理的境界線となります。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "ナッジが倫理的に許容されるために不可欠な条件は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_12",
+          "kind": "audio",
+          "title": "予防医療と医療費のパラドックス",
+          "subtitle": "Preventive Care & Healthcare Cost Paradox",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "医療経済学者が健診政策の効果について話しています。学者が指摘している意外な事実とは何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "学者",
+              "role": "male",
+              "text": "予防医療を徹底すれば国の総医療費が劇的に減るという通説がありますが、実証研究では必ずしもそう単純ではありません。早期発見によって重篤化は防げるものの、寿命が延びることで高齢期の別疾患の治療費が発生するためです。予防医療の真の価値は単なるコスト削減ではなく、健康寿命を延ばし生活の質を高める点にこそ見出すべきです。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "学者が主張する予防医療の本質的な価値は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_13",
+          "kind": "audio",
+          "title": "翻訳文学と読者層の変容",
+          "subtitle": "Translated Literature & Shifting Readers",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "出版編集者が海外小説の翻訳動向について語っています。近年アジア圏の翻訳小説が日本で広く読まれている背景は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "編集者",
+              "role": "female",
+              "text": "かつて海外文学といえば欧米の古典やベストセラーが中心でした。ところが近年は、韓国や台湾などの現代小説が若い読者に強く支持されています。受験競争や非正規雇用、家族関係といった同時代的な生きづらさを共有するリアリティが、国境を超えて深い共感を呼んでいるのです。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "アジア圏の現代翻訳小説が日本の若者に支持される背景は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_14",
+          "kind": "audio",
+          "title": "デザイン思考の誤用",
+          "subtitle": "Misuse of Design Thinking",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "デザイン研究者が企業のイノベーション研修について批判的に論じています。形骸化を招く原因は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "研究者",
+              "role": "male",
+              "text": "付箋を大量に貼ってブレインストーミングをすること自体が目的化し、「デザイン思考を導入した」と満足してしまう企業が少なくありません。本来その核心は、現場の観察を通じて顧客自身も言語化できていない潜在的な困りごとを掘り起こす泥臭い調査にあります。手続きだけを模倣しても革新は生まれないのです。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "デザイン思考が成果を生まない原因として指摘されているのはどれですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_15",
+          "kind": "audio",
+          "title": "記憶の書き換えと証言の信頼性",
+          "subtitle": "Memory Reconstruction & Eyewitness Reliability",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "認知心理学者が目撃証言について講演しています。証言が歪みやすい心理的メカニズムは何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "学者",
+              "role": "male",
+              "text": "人間の記憶はビデオカメラのように固定された映像ではありません。思い出すたびに、後から見聞きしたニュースや質問者の誘導的な言葉が無意識に混ざり込み、本人には「確かに見た」という強い確信を伴ったまま記憶が再構成されてしまうのです。自信の強さと正確さは必ずしも比例しません。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "学者が目撃証言について強調している性質はどれですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_16",
           "kind": "audio",
           "title": "Chōkai N1 · Komentar Ekonomi Regional",
           "audioLocale": "ja-JP",
@@ -599,17 +2319,650 @@
               "pauseAfterMs": 420
             }
           ]
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_17",
+          "kind": "audio",
+          "title": "伝統工芸の継承と革新",
+          "subtitle": "Preservation and Innovation in Crafts",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "工芸評論家が伝統産業の未来について論じています。評論家の見解に最も合致するものはどれですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "評論家",
+              "role": "male",
+              "text": "伝統を守るとは、過去の意匠をそのまま凍結保存することではありません。時代ごとの暮らしに寄り添って形を変え続けてきたからこそ数百年残ったのです。素材と技の核を揺るがさずに現代の生活様式へ接続する試みこそが、真の継承と呼ぶにふさわしいでしょう。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "評論家の見解に最も近いものはどれですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_18",
+          "kind": "audio",
+          "title": "科学的合意と不確実性の伝達",
+          "subtitle": "Communicating Scientific Uncertainty",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "科学コミュニケーターが専門家の情報発信について話しています。話者が指摘しているジレンマは何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "話者",
+              "role": "female",
+              "text": "科学には常に一定の不確実性が伴います。ところが専門家が誠実に「まだ確定できない」と語ると、社会からは「専門家のくせに頼りない」と不信を買いやすい。かといって不確実性を隠して断定すれば、状況が変わった際に信頼を根底から失います。だからこそ、現時点で分かっている範囲と限界を段階的に説明する対話力が問われているのです。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "話者が指摘している専門家の発信における課題は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_19",
+          "kind": "audio",
+          "title": "アーカイブ資料のデジタル化の落とし穴",
+          "subtitle": "Pitfalls of Archival Digitization",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "図書館情報学の教授が歴史資料のデジタル化について話しています。教授が懸念している点は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "教授",
+              "role": "female",
+              "text": "古文書をデジタル化すれば誰でも検索でき、破損リスクも減ります。しかし、保存媒体やファイル形式は数十年で陳腐化するため、継続的なデータ移行の予算と人材を確保しない限り、皮肉にも和紙よりはるかに短い寿命で記録が失われる危険をはらんでいます。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "教授が懸念しているデジタル化の課題は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_20",
+          "kind": "audio",
+          "title": "生成AI時代の著作権議論",
+          "subtitle": "Copyright in the Generative AI Era",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "法学者が生成AIと著作権のバランスについて講演しています。法学者が提唱する方向性はどれですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "法学者",
+              "role": "male",
+              "text": "学習データの利用を一律に禁止すれば技術革新が停滞する一方、無制限な利用を放置すれば創作者の創作意欲と経済基盤が損なわれます。技術発展と文化の多様性を両立させるには、学習への利用可否を創作者が選択でき、商業利用時には適切な対価が還元される透明な枠組みの構築が不可欠です。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "法学者が提唱している方向性はどれですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_21",
+          "kind": "audio",
+          "title": "熟練技能の暗黙知と継承",
+          "subtitle": "Passing Down Tacit Craft Knowledge",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "工学教授がものづくり現場の技術継承について語っています。教授が述べている課題と解決の方向性は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "教授",
+              "role": "male",
+              "text": "熟練工が音や手触りで金属の微妙な変化を見抜く「暗黙知」は、言語化が難しくマニュアルだけでは伝わりません。そこで近年は、職人の視線や力加減をセンサーで計測し、若手が見て体感できる形で可視化する試みが進んでいます。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "教授が紹介している技術継承の新しい試みは何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_22",
+          "kind": "audio",
+          "title": "生物多様性と経済評価の限界",
+          "subtitle": "Limits of Valuing Biodiversity",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "生態経済学者が自然資本の貨幣価値換算について論じています。学者の結論に最も近いものはどれですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "学者",
+              "role": "male",
+              "text": "湿地や森林の防災・浄化機能を金額に換算する手法は、政策決定者に自然保護の重要性を理解させるうえで有効です。しかし、一度絶滅した固有種はどれほど資金を積んでも買い戻せません。経済評価はあくまで補助線であり、不可逆な損失を防ぐ倫理的・科学的基準と併用すべきなのです。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "学者の主張に最も合致するものはどれですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_23",
+          "kind": "audio",
+          "title": "アルゴリズム推薦と情報の蛸壺化",
+          "subtitle": "Algorithmic Recommendations & Echo Chambers",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "情報社会学者がSNSの推薦アルゴリズムについて講演しています。学者が最も危惧している点は何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "学者",
+              "role": "male",
+              "text": "利用者の閲覧履歴を学習して好みに合う記事を提示する仕組みは、情報探索の労力を劇的に軽減しました。しかしその結果、異論や不快な事実に触れる機会が意図せず遮断され、同じ価値観だけが反響し合う空間に閉じ込められる危険性が高まっています。健全な公共空間を保つには、あえて異質な視点に出会わせる設計思想が問われています。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "学者が推薦アルゴリズムに関して最も危惧していることは何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_24",
+          "kind": "audio",
+          "title": "法制度と技術革新のタイムラグ",
+          "subtitle": "Legal Lag Behind Technology",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "法学者が生成AIや自動運転をめぐる規制のあり方を論じています。学者が提唱している規制アプローチは何ですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "学者",
+              "role": "female",
+              "text": "技術の進化速度に比べ、法律の制定には長い審議を要します。細部まで厳格な禁止規定を先回りして設ければイノベーションの芽を摘みかねず、かといって放置すれば深刻な権利侵害が生じます。ゆえに、大枠の倫理原則を法律で定めつつ、技術進展に応じて機動的に改定できるガイドラインや実証特区を併用する「アジャイルな規制」が現実的です。",
+              "pauseAfterMs": 480
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "学者が提唱している規制のあり方に最も近いものはどれですか。",
+              "rateOverride": 1.04,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.1,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N1 · Native Cepat (1.10×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_25",
+          "kind": "audio",
+          "title": "即時応答 #2",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "前任者の方針をそのまま踏襲するだけでよいものでしょうか。",
+              "pauseAfterMs": 280
+            }
+          ],
+          "audioRate": 1.14,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N1 · Respons Cepat (1.14×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_26",
+          "kind": "audio",
+          "title": "即時応答 #3",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "female",
+              "text": "先方の提示額、こちらの想定を大幅に下回っているんですが。",
+              "pauseAfterMs": 280
+            }
+          ],
+          "audioRate": 1.14,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N1 · Respons Cepat (1.14×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_27",
+          "kind": "audio",
+          "title": "即時応答 #4",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "この件、部長の決裁を仰がずとも課内で判断して差し支えないでしょうか。",
+              "pauseAfterMs": 280
+            }
+          ],
+          "audioRate": 1.14,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N1 · Respons Cepat (1.14×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_28",
+          "kind": "audio",
+          "title": "即時応答 #5",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "female",
+              "text": "新事業の立ち上げ、リスクを恐れていては機を逸しかねませんよ。",
+              "pauseAfterMs": 280
+            }
+          ],
+          "audioRate": 1.14,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N1 · Respons Cepat (1.14×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_29",
+          "kind": "audio",
+          "title": "即時応答 #6",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "彼の発言、言葉尻を捉えれば誤解を招きかねない表現でしたね。",
+              "pauseAfterMs": 280
+            }
+          ],
+          "audioRate": 1.14,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N1 · Respons Cepat (1.14×)"
+        },
+        {
+          "id": "jlpt-n1-04__stim__2_30",
+          "kind": "audio",
+          "title": "即時応答 #1",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "female",
+              "text": "今回の改革案、現場の反発も少なくないようですが、いかがご覧になりますか。",
+              "pauseAfterMs": 280
+            }
+          ],
+          "audioRate": 1.14,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N1 · Respons Cepat (1.14×)"
         }
       ],
       "questions": [
         {
-          "id": "jlpt-n1-04-q28",
-          "number": 28,
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_1",
+          "prompt": "部下は次回会議までに何を作成しますか。",
+          "choices": [
+            "即時の事業撤退を命じる通達文",
+            "継続・撤退を客観的に判定する定量的なマイルストーン案",
+            "今後三年間の追加投資予算案",
+            "開発チームの人員削減リスト"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Untuk menghindari bias sunk cost, bawahan diminta merancang milestone kuantitatif guna menilai kelanjutan atau penghentian proyek.",
+          "number": 1,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-kadai__2_1"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_2",
+          "prompt": "女の人はまず誰に確認を取りますか。",
+          "choices": [
+            "欧州の共同研究先の教授",
+            "法務顧問",
+            "倫理審査委員会の学生代表",
+            "助成金財団の会計担当"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Sebelum diedarkan ke para profesor, ia akan berkonsultasi dengan penasihat hukum (法務顧問) terkait legalitas transfer data lintas negara.",
+          "number": 2,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-kadai__2_2"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_3",
+          "prompt": "担当者はまず何に取り組みますか。",
+          "choices": [
+            "排出量の多い取引先との契約を即時解除する",
+            "主要五十社向けに算定支援マニュアル作成と説明会を企画する",
+            "自社工場の発電設備をすべて撤去する",
+            "海外の認証機関へ監査だけを丸投げする"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Alih-alih memaksakan target sepihak, langkah awal adalah membuat panduan perhitungan sederhana dan sosialisasi bagi 50 pemasok utama.",
+          "number": 3,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-kadai__2_3"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_4",
+          "prompt": "相手館へ提示する追加条件はどれですか。",
+          "choices": [
+            "貸出期間の倍増と入場料の分配",
+            "展示室の過去一年間の温湿度記録と専門修復士の同行受け入れ",
+            "保険契約の免除",
+            "作品の写真撮影の全面許可"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Karena layar lipat sensitif terhadap kelembapan, museum mensyaratkan catatan suhu-kelembapan setahun terakhir serta pendampingan konservator.",
+          "number": 4,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-kadai__2_4"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_5",
+          "prompt": "責任者は報告書のどの観点を書き直しますか。",
+          "choices": [
+            "作業担当者の処分内容を厳しく書き加える",
+            "承認フローや自動検証など仕組み側の欠陥と再発防止策に焦点を当てる",
+            "障害が発生した時刻を省略する",
+            "顧客への謝罪文を削除する"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Menyalahkan kelalaian individu tidak mencegah pengulangan; laporan harus menyoroti kelemahan alur persetujuan dan validasi otomatis.",
+          "number": 5,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-kadai__2_5"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_6",
+          "prompt": "男の人は今日中に何を確認しますか。",
+          "choices": [
+            "同時通訳者の増員",
+            "会場における通訳ブース用音響機材の電源容量",
+            "登壇者のホテル予約",
+            "参加者の昼食メニュー"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Prioritas hari ini adalah memastikan kecukupan kapasitas daya listrik peralatan audio bilik penerjemah bersama teknisi gedung.",
+          "number": 6,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-kadai__2_6"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_7",
+          "prompt": "人事担当者は全文配布の前にまず何をしますか。",
+          "choices": [
+            "役員会へ再承認を求める",
+            "具体例をまとめたQ&A集のために想定質問を洗い出す",
+            "来月一日の施行を半年延期する",
+            "副業を希望する社員の面談を全員分行う"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Sebelum mengedarkan pasal aturan baru, HR diminta menyusun daftar pertanyaan potensial untuk membuat Q&A dengan contoh konkret.",
+          "number": 7,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-kadai__2_7"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_8",
+          "prompt": "職員は次回協議会までに何を準備しますか。",
+          "choices": [
+            "各自治体の住民投票の実施要項",
+            "利用実績精算と人口比按分の両パターンによる費用負担試算表",
+            "新しいスポーツ施設の建設設計図",
+            "基本合意の撤回通知書"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Staf diminta menyiapkan simulasi pembagian biaya untuk dua skema: berdasarkan pemakaian aktual vs rasio populasi.",
+          "number": 8,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-kadai__2_8"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_9",
+          "prompt": "記者は原稿をどのように直すことにしましたか。",
+          "choices": [
+            "新たに別の移住者へ追加取材を行う",
+            "特集のページ数を増やして成功談を足す",
+            "写真を減らし、取材済みの苦労話や対処法を加える",
+            "記事のテーマを交通問題に変更して書き直す"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Because the deadline is two days away, new interviews are ruled out. Instead, the reporter will trim two photos to create space (\"写真を二点ほど絞ってスペースを作り\") and reinsert the setbacks/coping accounts already collected during interviews.",
+          "number": 9,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-kadai__2_9"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_10",
+          "prompt": "いちばんいい返事はどれですか。",
+          "choices": [
+            "おっしゃる通りです。現場の負担を見直して調整します。",
+            "そうですね、現場には無理がかからないということですね。",
+            "ご指摘ありがとうございます。では、このまま進めさせていただきます。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penjelasan: The N1 grammar \"〜かねない\" means \"could easily lead to (an undesirable outcome)\". Here the colleague is warning that the schedule risks overburdening the team. Option 1 acknowledges the risk and commits to adjusting the schedule; Options 2 and 3 misread the negative warning.",
+          "number": 10,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-kadai__2_10"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_11",
+          "prompt": "ナッジが倫理的に許容されるために不可欠な条件は何ですか。",
+          "choices": [
+            "利用者に仕組みを一切知らせないこと",
+            "透明性を保ち、本人が容易に別選択へ切り替えられる自由を残すこと",
+            "従わない市民に罰金を科すこと",
+            "民間企業のみが使用を許可されること"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Batas etisnya adalah transparansi penuh serta kebebasan mudah bagi individu untuk memilih opsi lain.",
+          "number": 11,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-point__2_11"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_12",
+          "prompt": "学者が主張する予防医療の本質的な価値は何ですか。",
+          "choices": [
+            "総医療費を必ず半分以下に削減できること",
+            "健康寿命を延ばし人々の生活の質を高めること",
+            "病院の数を大幅に減らせること",
+            "高齢期の治療が完全に不要になること"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Nilai hakiki pengobatan preventif bukan sekadar menekan total biaya, melainkan memperpanjang usia sehat dan kualitas hidup.",
+          "number": 12,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-point__2_12"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_13",
+          "prompt": "アジア圏の現代翻訳小説が日本の若者に支持される背景は何ですか。",
+          "choices": [
+            "欧米の小説よりページ数が短いから",
+            "同時代的な社会課題や生きづらさに対する強い共感があるから",
+            "学校の教科書にすべて採用されたから",
+            "価格が国内小説の半額だから"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Karya kontemporer Asia menyentuh problem sosial serupa (persaingan ujian, kerja kontrak, dinamika keluarga) yang membangkitkan empati.",
+          "number": 13,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-point__2_13"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_14",
+          "prompt": "デザイン思考が成果を生まない原因として指摘されているのはどれですか。",
+          "choices": [
+            "付箋の色が少なすぎること",
+            "現場観察による潜在課題の発掘を省き、手続きの模倣だけで満足していること",
+            "会議時間が長すぎること",
+            "デザイナー以外の社員が参加すること"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Banyak perusahaan meniru ritual tempel sticky note tanpa melakukan observasi lapangan mendalam untuk menggali kebutuhan laten.",
+          "number": 14,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-point__2_14"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_15",
+          "prompt": "学者が目撃証言について強調している性質はどれですか。",
+          "choices": [
+            "本人が強い確信を持っていれば記憶は常に正確だ",
+            "想起のたびに事後情報や誘導が混入し、確信を伴ったまま書き換わり得る",
+            "時間が経つほど細部の記憶が鮮明になる",
+            "ビデオ映像よりも人間の記憶のほうが客観的だ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Ingatan manusia bersifat rekonstruktif; informasi lanjutan bisa menyusup tanpa sadar walau saksi merasa sangat yakin.",
+          "number": 15,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-point__2_15"
+        },
+        {
+          "id": "jlpt-n1-04__choukai-gaiyou__2_16",
+          "number": 16,
           "sectionId": "choukai",
           "subTypeId": "choukai-gaiyou",
           "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n1-04-aud-1",
+          "stimulusId": "jlpt-n1-04__stim__2_16",
           "prompt": "専門家が地方活性化に不可欠だと述べていることは何か。",
           "choices": [
             "外部から大企業を誘致することだけに集中する政策",
@@ -619,9 +2972,257 @@
           ],
           "answerIndex": 3,
           "explanationId": "Pakar menekankan perlunya ekosistem agar UKM lokal memanfaatkan sumber daya daerah guna meningkatkan nilai tambah secara berkelanjutan."
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_17",
+          "prompt": "評論家の見解に最も近いものはどれですか。",
+          "choices": [
+            "伝統工芸は過去のデザインを一ミリも変えてはならない",
+            "技と素材の核を保ちつつ現代の暮らしに適合させ続けることこそ真の継承だ",
+            "大量生産に切り替えない限り伝統産業は滅びる",
+            "海外市場向けだけに特化すべきだ"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Pewarisan sejati berarti mempertahankan inti material/teknik sembari terus menyesuaikan diri dengan gaya hidup masa kini.",
+          "number": 17,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-gaiyou__2_17"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_18",
+          "prompt": "話者が指摘している専門家の発信における課題は何ですか。",
+          "choices": [
+            "科学には不確実性がないため常に断定すべきだ",
+            "不確実性を語れば頼りなく見え、隠して断定すれば変化時に信頼を失うため、限界を含めた丁寧な対話が必要だ",
+            "一般市民には研究結果を一切公開しないほうがよい",
+            "専門用語を増やすことで信頼性が高まる"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Dilema komunikasi sains: mengakui ketidakpastian bisa dianggap ragu, menyembunyikannya menghancurkan kepercayaan saat data berubah.",
+          "number": 18,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-gaiyou__2_18"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_19",
+          "prompt": "教授が懸念しているデジタル化の課題は何ですか。",
+          "choices": [
+            "デジタル化すると検索性が低下すること",
+            "媒体や形式の陳腐化に対応した継続的移行体制がなければ、紙より早く失われる恐れがあること",
+            "和紙は10年ほどで自然に劣化してしまうこと",
+            "デジタル資料は研究者が閲覧できないこと"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Tanpa anggaran dan SDM migrasi data berkelanjutan, format digital cepat usang dan berisiko lebih singkat umurnya daripada kertas washi.",
+          "number": 19,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-gaiyou__2_19"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_20",
+          "prompt": "法学者が提唱している方向性はどれですか。",
+          "choices": [
+            "AIによるデータ学習をすべて全面禁止する",
+            "創作者の選択権と商業利用時の対価還元を備えた透明な枠組みを作る",
+            "著作権制度そのものを廃止する",
+            "AIが生成した作品にのみ著作権を認める"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Ahli hukum mengusulkan kerangka transparan dengan hak pilih kreator (opt-in/out) serta kompensasi adil untuk pemanfaatan komersial.",
+          "number": 20,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-gaiyou__2_20"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_21",
+          "prompt": "教授が紹介している技術継承の新しい試みは何ですか。",
+          "choices": [
+            "熟練工の仕事をすべて廃止すること",
+            "センサーで職人の視線や力加減を計測し若手が体感できるよう可視化すること",
+            "分厚い文字マニュアルだけを配布すること",
+            "海外から職人を招くこと"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Sensor dipakai mengukur arah pandang dan tekanan tangan perajin agar pengetahuan implisit (tacit knowledge) dapat divisualisasikan.",
+          "number": 21,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-gaiyou__2_21"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_22",
+          "prompt": "学者の主張に最も合致するものはどれですか。",
+          "choices": [
+            "自然の価値はすべて金額だけで判断すべきだ",
+            "経済評価は理解促進に有効だが、不可逆な損失を防ぐ倫理的・科学的基準と併用すべきだ",
+            "湿地の浄化機能には経済的価値がない",
+            "固有種が絶滅しても資金があれば復元できる"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Valuasi ekonomi bermanfaat sebagai alat bantu bagi pembuat kebijakan, tetapi harus didampingi standar etis dan ilmiah karena kepunahan bersifat tak terbalikkan.",
+          "number": 22,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-gaiyou__2_22"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_23",
+          "prompt": "学者が推薦アルゴリズムに関して最も危惧していることは何ですか。",
+          "choices": [
+            "記事の読み込み速度が遅くなること",
+            "異論に触れる機会が失われ同質な価値観に閉じ込められること",
+            "利用者の閲覧履歴が保存できなくなること",
+            "ニュースサイトの記事数が減少すること"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Kekhawatiran utamanya adalah hilangnya paparan terhadap sudut pandang berbeda sehingga tercipta ruang gema (echo chamber).",
+          "number": 23,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-gaiyou__2_23"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_24",
+          "prompt": "学者が提唱している規制のあり方に最も近いものはどれですか。",
+          "choices": [
+            "新技術が成熟するまで一切の法整備を見送ること",
+            "あらゆる用途を法律で事前に全面禁止すること",
+            "大枠の原則を法で定め、柔軟に改定できる指針や実証特区を併用すること",
+            "企業ごとの自主判断のみに全面委任すること"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Ia menganjurkan \"regulasi agile\": prinsip pokok dalam undang-undang dipadukan dengan pedoman fleksibel dan zona uji coba.",
+          "number": 24,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-gaiyou__2_24"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_25",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "おっしゃる通り、環境の変化を踏まえて抜本的に見直す時期に来ていますね。",
+            "踏襲したほうが新しい発想が生まれますよ。",
+            "前任者にはまだ会っておりません。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pertanyaan retoris (\"apakah cukup sekadar meniru kebijakan pendahulu?\") dijawab sepakat untuk evaluasi mendasar.",
+          "number": 25,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-quick__2_25"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_26",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "想定より高くて助かりましたね。",
+            "妥協できる線を見極めたうえで、再交渉を打診するほかありませんね。",
+            "そのまま受け入れれば交渉は不要ですね。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Menanggapi tawaran harga jauh di bawah ekspektasi: tentukan batas kompromi lalu ajukan negosiasi ulang.",
+          "number": 26,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-quick__2_26"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_27",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "念のため事後報告は必須ですが、実務判断は任せて問題ありません。",
+            "決裁を仰がないと絶対に認められませんよ。",
+            "部長はすでに承認済みだそうです。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Menjawab pertanyaan wewenang keputusan: boleh diputuskan di tingkat seksi asal tetap melapor sesudahnya.",
+          "number": 27,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-quick__2_27"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_28",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "機を逸したほうが安全ですね。",
+            "確かに慎重論に傾きすぎていました。まずは小規模で実証実験を始めましょう。",
+            "リスクがないので今すぐ撤退しましょう。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Menanggapi dorongan agar tidak kehilangan momentum: setuju memulai uji coba skala kecil terlebih dahulu.",
+          "number": 28,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-quick__2_28"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_29",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "発言しなかったのは残念でした。",
+            "ええ、真意はそこになかったのでしょうが、補足説明を入れたほうが賢明ですね。",
+            "言葉尻が正確だったので誤解は起きませんね。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Menanggapi komentar soal diksi yang rawan salah paham: menyarankan klarifikasi tambahan.",
+          "number": 29,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-quick__2_29"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n1-04__stim__2_30",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "過渡期には付き物ですから、丁寧な対話で理解を広げていくほかありませんね。",
+            "反発がある以上、何一つ議論する必要はありませんね。",
+            "現場の意見など最初から存在しないも同然ですね。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Tanggapan bijak dan bernuansa diplomatis terhadap resistensi pada masa transisi reformasi.",
+          "number": 30,
+          "sectionId": "choukai",
+          "id": "jlpt-n1-04__choukai-quick__2_30"
         }
       ]
     }
   ],
-  "packageKind": "expansion-bank"
+  "totalQuestions": 105,
+  "totalDurationSec": 9900,
+  "packageKind": "full-official"
 }

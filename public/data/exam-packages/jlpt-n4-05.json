@@ -3,49 +3,44 @@
   "variantId": "jlpt-n4",
   "language": "ja",
   "packageNumber": 5,
-  "title": "JLPT N4 — Paket 5 (Bank Ekspansi)",
-  "subtitle": "Bank Soal Tambahan Resmi N4 (Moji・Goi · Bunpō · ★ · Dokkai · Chōkai · Set E)",
-  "difficultyLabel": "JLPT N4 (Dasar–Menengah · Lulus ≥ 90/180)",
-  "totalQuestions": 40,
-  "totalDurationSec": 4800,
+  "title": "JLPT N4 — Paket 5",
+  "subtitle": "Simulasi penuh Standar Resmi N4 (Set A)",
+  "difficultyLabel": "Resmi JLPT N4",
   "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
   "passingBenchmarkLabel": "Lulus ≥ 90/180 (Cutoff 38/120 & 19/60)",
   "sections": [
     {
       "id": "moji-goi",
-      "order": 1,
       "title": "Pengetahuan Bahasa (Moji・Goi)",
-      "nativeTitle": "言語知識（文字・語彙）",
-      "timeLimitSec": 1200,
+      "timeLimitSec": 1500,
       "isListening": false,
       "maxAudioPlays": 0,
-      "instructionsId": "Pilih cara baca kanji, penulisan kanji, kosakata kontekstual, atau sinonim yang paling tepat.",
       "subTypes": [
         {
           "id": "moji-kanji-read",
           "label": "Cara Baca Kanji (漢字読み)",
-          "count": 6
+          "count": 10
         },
         {
           "id": "moji-kanji-write",
           "label": "Penulisan Kanji (表記)",
-          "count": 4
+          "count": 8
         },
         {
           "id": "moji-context",
           "label": "Kosakata Kontekstual (文脈規定)",
-          "count": 4
+          "count": 8
         },
         {
           "id": "moji-synonym",
           "label": "Sinonim & Makna (言い換え類義)",
-          "count": 2
+          "count": 6
         }
       ],
       "stimuli": [],
       "questions": [
         {
-          "id": "jlpt-n4-05-q1",
+          "id": "jlpt-n4-05__moji-kanji-read__1_1",
           "number": 1,
           "sectionId": "moji-goi",
           "subTypeId": "moji-kanji-read",
@@ -63,7 +58,7 @@
           "explanationId": "「予定」 (rencana/jadwal) dibaca 「よてい」."
         },
         {
-          "id": "jlpt-n4-05-q2",
+          "id": "jlpt-n4-05__moji-kanji-read__1_2",
           "number": 2,
           "sectionId": "moji-goi",
           "subTypeId": "moji-kanji-read",
@@ -81,7 +76,7 @@
           "explanationId": "「簡単」 (mudah/sederhana) dibaca 「かんたん」."
         },
         {
-          "id": "jlpt-n4-05-q3",
+          "id": "jlpt-n4-05__moji-kanji-read__1_3",
           "number": 3,
           "sectionId": "moji-goi",
           "subTypeId": "moji-kanji-read",
@@ -99,7 +94,7 @@
           "explanationId": "「返事」 (balasan) dibaca 「へんじ」."
         },
         {
-          "id": "jlpt-n4-05-q4",
+          "id": "jlpt-n4-05__moji-kanji-read__1_4",
           "number": 4,
           "sectionId": "moji-goi",
           "subTypeId": "moji-kanji-read",
@@ -117,7 +112,7 @@
           "explanationId": "「贈る」 (menghadiahkan) dibaca 「おくる」 → 「おくりました」."
         },
         {
-          "id": "jlpt-n4-05-q5",
+          "id": "jlpt-n4-05__moji-kanji-read__1_5",
           "number": 5,
           "sectionId": "moji-goi",
           "subTypeId": "moji-kanji-read",
@@ -135,7 +130,7 @@
           "explanationId": "「産業」 (industri) dibaca 「さんぎょう」, sedangkan 「残業」 (lembur) adalah 「ざんぎょう」."
         },
         {
-          "id": "jlpt-n4-05-q6",
+          "id": "jlpt-n4-05__moji-kanji-read__1_6",
           "number": 6,
           "sectionId": "moji-goi",
           "subTypeId": "moji-kanji-read",
@@ -153,8 +148,80 @@
           "explanationId": "「急ぐ」 (bergegas) dibaca 「いそぐ」 → 「いそいで」."
         },
         {
-          "id": "jlpt-n4-05-q7",
+          "id": "jlpt-n4-05__moji-kanji-read__1_7",
           "number": 7,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "日本へ来てから、自分で料理を<u>作る</u>ようになった。",
+          "choices": [
+            "とどける",
+            "つくる",
+            "はる",
+            "うける"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「作る」 (membuat) dibaca 「つくる」."
+        },
+        {
+          "id": "jlpt-n4-05__moji-kanji-read__1_8",
+          "number": 8,
+          "sectionId": "moji-goi",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この辞書は字が大きくて<u>便利</u>だ。",
+          "choices": [
+            "あんぜん",
+            "かんたん",
+            "べんり",
+            "ふべん"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「便利」 (praktis) dibaca 「べんり」."
+        },
+        {
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "先生に相談したところ、とても<u>親切</u>にアドバイスしてくれた。",
+          "choices": [
+            "びょうき",
+            "しんせつ",
+            "ぎんこう",
+            "しつもん"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kosakata JLPT N4 「親切」 (Ramah / Baik Hati) dibaca 「しんせつ」.",
+          "number": 9,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-kanji-read__1_9"
+        },
+        {
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "ここはとても<u>特別</u>場所です。",
+          "choices": [
+            "とくべつ",
+            "きょねん",
+            "おんがく",
+            "はじめる"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kosakata JLPT N4 「特別」 (Istimewa / Khusus) dibaca 「とくべつ」.",
+          "number": 10,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-kanji-read__1_10"
+        },
+        {
+          "id": "jlpt-n4-05__moji-kanji-write__1_11",
+          "number": 11,
           "sectionId": "moji-goi",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -171,8 +238,8 @@
           "explanationId": "「きめる」 (memutuskan) ditulis dengan kanji 「決める」 → 「決めたい」."
         },
         {
-          "id": "jlpt-n4-05-q8",
-          "number": 8,
+          "id": "jlpt-n4-05__moji-kanji-write__1_12",
+          "number": 12,
           "sectionId": "moji-goi",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -189,8 +256,8 @@
           "explanationId": "「こうつう」 (lalu lintas/transportasi) ditulis 「交通」."
         },
         {
-          "id": "jlpt-n4-05-q9",
-          "number": 9,
+          "id": "jlpt-n4-05__moji-kanji-write__1_13",
+          "number": 13,
           "sectionId": "moji-goi",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -207,8 +274,8 @@
           "explanationId": "「せつめい」 (penjelasan) ditulis 「説明」."
         },
         {
-          "id": "jlpt-n4-05-q10",
-          "number": 10,
+          "id": "jlpt-n4-05__moji-kanji-write__1_14",
+          "number": 14,
           "sectionId": "moji-goi",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -225,8 +292,80 @@
           "explanationId": "「うんどう」 (olahraga) ditulis 「運動」."
         },
         {
-          "id": "jlpt-n4-05-q11",
-          "number": 11,
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "出張がてら、京都に<u>すむ</u>旧友を訪ねるつもりだ。",
+          "choices": [
+            "生物",
+            "歩く",
+            "思う",
+            "住む"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Kosakata JLPT N4 「すむ」 (Tinggal / Menetap) ditulis dengan kanji 「住む」.",
+          "number": 15,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-kanji-write__1_15"
+        },
+        {
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "厳しく叱るのは、あなたのためを<u>おもう</u>からにほかならない。",
+          "choices": [
+            "思う",
+            "病院",
+            "特別",
+            "映画"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kosakata JLPT N4 「おもう」 (Berpikir / Mengira) ditulis dengan kanji 「思う」.",
+          "number": 16,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-kanji-write__1_16"
+        },
+        {
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "毎日、忘れずに<u>うる</u>ようにしています。",
+          "choices": [
+            "仕事",
+            "質問",
+            "売る",
+            "生物"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kosakata JLPT N4 「うる」 (Menjual) ditulis dengan kanji 「売る」.",
+          "number": 17,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-kanji-write__1_17"
+        },
+        {
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "私は朝早く<u>おきる</u>のが苦手です。",
+          "choices": [
+            "起きる",
+            "自転車",
+            "教える",
+            "水曜日"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kosakata JLPT N4 「おきる」 (Bangun Tidur) ditulis dengan kanji 「起きる」.",
+          "number": 18,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-kanji-write__1_18"
+        },
+        {
+          "id": "jlpt-n4-05__moji-context__1_19",
+          "number": 19,
           "sectionId": "moji-goi",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -243,8 +382,8 @@
           "explanationId": "「伝える」 (つたえる) berarti menyampaikan informasi kepada orang lain."
         },
         {
-          "id": "jlpt-n4-05-q12",
-          "number": 12,
+          "id": "jlpt-n4-05__moji-context__1_20",
+          "number": 20,
           "sectionId": "moji-goi",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -261,8 +400,8 @@
           "explanationId": "「めずらしい」 berarti unik/langka/jarang ditemui."
         },
         {
-          "id": "jlpt-n4-05-q13",
-          "number": 13,
+          "id": "jlpt-n4-05__moji-context__1_21",
+          "number": 21,
           "sectionId": "moji-goi",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -279,8 +418,8 @@
           "explanationId": "「しっかり復習する」 berarti mengulang pelajaran dengan sungguh-sungguh dan matang."
         },
         {
-          "id": "jlpt-n4-05-q14",
-          "number": 14,
+          "id": "jlpt-n4-05__moji-context__1_22",
+          "number": 22,
           "sectionId": "moji-goi",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -297,8 +436,80 @@
           "explanationId": "「こわれる」 berarti rusak (benda mekanik/elektronik tidak berfungsi)."
         },
         {
-          "id": "jlpt-n4-05-q15",
-          "number": 15,
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "今度の日曜日、（　　　）うちに遊びに来てください。",
+          "choices": [
+            "たぶん",
+            "ほとんど",
+            "ぜひ",
+            "きっと"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「ぜひ」 berarti \"by all means; definitely (for invitations/wishes)\". JLPT classic: pairs ONLY with wishes (～たい), requests (～てください), or invitations (～ましょう), never plain statements.",
+          "number": 23,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-context__1_23"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "忙しすぎて、今週はテレビを（　　　）見ていません。",
+          "choices": [
+            "すっかり",
+            "ほとんど",
+            "ぜひ",
+            "きっと"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「ほとんど」 berarti \"almost; mostly; hardly (with negative)\". With affirmative means \"almost all\"; with negative means \"hardly / almost not at all\".",
+          "number": 24,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-context__1_24"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "約束の時間だったのに、（　　　）忘れてしまいました。",
+          "choices": [
+            "すっかり",
+            "そろそろ",
+            "たまに",
+            "ようやく"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「すっかり」 berarti \"completely; totally\". Describes a complete change from one state to another (recovering fully, forgetting completely, seasons changing).",
+          "number": 25,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-context__1_25"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "寒くなってきたので、（　　　）コートを出しましょう。",
+          "choices": [
+            "すっかり",
+            "めったに",
+            "わざわざ",
+            "そろそろ"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「そろそろ」 berarti \"soon; about time to ~\". Indicates that the time for an action (leaving, starting, seasonal change) is arriving right now.",
+          "number": 26,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-context__1_26"
+        },
+        {
+          "id": "jlpt-n4-05__moji-synonym__1_27",
+          "number": 27,
           "sectionId": "moji-goi",
           "subTypeId": "moji-synonym",
           "subTypeLabel": "Sinonim & Makna (言い換え類義)",
@@ -315,8 +526,8 @@
           "explanationId": "「ほとんど」 (hampir semua/sebagian besar) paling dekat maknanya dengan 「だいたい」."
         },
         {
-          "id": "jlpt-n4-05-q16",
-          "number": 16,
+          "id": "jlpt-n4-05__moji-synonym__1_28",
+          "number": 28,
           "sectionId": "moji-goi",
           "subTypeId": "moji-synonym",
           "subTypeLabel": "Sinonim & Makna (言い換え類義)",
@@ -331,23 +542,92 @@
           ],
           "answerIndex": 0,
           "explanationId": "「こんでいる」 (混んでいる) berarti ramai/penuh sesak orang."
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "なるほど、<u>それで</u>昨日は道が込んでいたんですね。",
+          "choices": [
+            "kalau begitu; baiklah",
+            "karena itu; maka dari itu",
+            "selain itu; lagi pula; di samping itu",
+            "misalnya; sebagai contoh"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「それで」 bermakna \"karena itu; maka dari itu\".",
+          "number": 29,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-synonym__1_29"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この店は料理がおいしいです。<u>それに</u>、値段も安いです。",
+          "choices": [
+            "berdebar-debar antusias menantikan sesuatu",
+            "selain itu; lagi pula; di samping itu",
+            "jantung berdebar kencang (gugup atau bersemangat)",
+            "kesal; jengkel; tidak sabar"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「それに」 bermakna \"selain itu; lagi pula; di samping itu\".",
+          "number": 30,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-synonym__1_30"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "準備ができましたね。<u>それでは</u>、会議を始めましょう。",
+          "choices": [
+            "tersenyum ramah berseri-seri",
+            "terlelap pulas (tidur)",
+            "tanpa sengaja; karena lalai/lupa",
+            "kalau begitu; baiklah"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「それでは」 bermakna \"kalau begitu; baiklah\".",
+          "number": 31,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-synonym__1_31"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "駅前に二十階建ての新しい<u>マンション</u>が建った。",
+          "choices": [
+            "sebentar lagi; sudah waktunya untuk ~",
+            "sepenuhnya; sama sekali",
+            "hampir; sebagian besar; hampir tidak (dengan negatif)",
+            "apartemen beton modern; kondominium"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「マンション」 bermakna \"apartemen beton modern; kondominium\".",
+          "number": 32,
+          "sectionId": "moji-goi",
+          "id": "jlpt-n4-05__moji-synonym__1_32"
         }
       ]
     },
     {
       "id": "bunpou-dokkai",
-      "order": 2,
       "title": "Tata Bahasa & Membaca (Bunpou・Dokkai)",
-      "nativeTitle": "言語知識（文法）・読解",
-      "timeLimitSec": 2400,
+      "timeLimitSec": 3300,
       "isListening": false,
       "maxAudioPlays": 0,
-      "instructionsId": "Pilih pola tata bahasa, susun urutan kalimat ★, dan pahami bacaan pendek N4.",
       "subTypes": [
         {
           "id": "bunpou-sentence",
           "label": "Tata Bahasa Kalimat (文の文法)",
-          "count": 9
+          "count": 14
         },
         {
           "id": "bunpou-star",
@@ -355,14 +635,45 @@
           "count": 5
         },
         {
+          "id": "bunpou-passage",
+          "label": "Tata Bahasa Wacana (文章の文法)",
+          "count": 4
+        },
+        {
           "id": "dokkai-short",
           "label": "Membaca Pendek (短文読解)",
-          "count": 6
+          "count": 17
+        },
+        {
+          "id": "dokkai-info",
+          "label": "Pencarian Informasi (情報検索)",
+          "count": 2
         }
       ],
       "stimuli": [
         {
-          "id": "jlpt-n4-05-read-1",
+          "id": "jlpt-n4-05__stim__2_1",
+          "kind": "passage",
+          "title": "文章の文法：古い図書館の思い出",
+          "subtitle": "Tata Bahasa Wacana (Cloze)",
+          "paragraphs": [
+            "わたしが子どものころ通っていた町の図書館が、来月取り壊されることに[ 1 ]。建物が古くなって、地震のときに危ない[ 2 ]だそうです。",
+            "先週の土曜日、最後にもう一度その図書館へ行って[ 3 ]。本棚のにおいや静かな空気は昔とまったく変わっていなくて、いろいろな思い出がよみがえってきました。新しい図書館が完成したら、またぜひ[ 4 ]と思っています。"
+          ]
+        },
+        {
+          "id": "jlpt-n4-05__stim__2_2",
+          "kind": "passage",
+          "title": "文章の文法：アルバイトで学んだこと",
+          "subtitle": "Tata Bahasa Wacana (Cloze)",
+          "paragraphs": [
+            "わたしは去年の秋から、駅前のパン屋でアルバイトを始めました。初めのうちは、パンの名前や値段がなかなか [ 1 ]、とても緊張しました。",
+            "しかし、店長が「間違えても大丈夫だから、笑顔であいさつしよう」と声をかけて [ 2 ]、少しずつ仕事に慣れてきました。",
+            "今では常連のお客さんに「ありがとう」と言われる [ 3 ]、やりがいを感じます。この経験は、将来どんな仕事をする [ 4 ] きっと役に立つと思います。"
+          ]
+        },
+        {
+          "id": "jlpt-n4-05__stim__2_3",
           "kind": "passage",
           "title": "自転車のルール",
           "paragraphs": [
@@ -371,19 +682,167 @@
           ]
         },
         {
-          "id": "jlpt-n4-05-read-2",
+          "id": "jlpt-n4-05__stim__2_4",
           "kind": "passage",
           "title": "古い本の寄付",
           "paragraphs": [
             "さくら市民図書館では、家で読まなくなった本を集めています。まだきれいで、ほかの人も読める本があれば、ぜひ一階の受付までお持ちください。",
             "ただし、名前やメモがたくさん書いてある本や、やぶれている本は受け取ることができません。集めた本は来月の「本のリサイクル市」で市民のみなさんに無料でさしあげます。"
           ]
+        },
+        {
+          "id": "jlpt-n4-05__stim__2_5",
+          "kind": "passage",
+          "title": "アルバイトで学んだこと",
+          "subtitle": "What I Learned at My Part-Time Job",
+          "paragraphs": [
+            "わたしは去年の秋から、駅の近くのパン屋でアルバイトをしています。働き始めたころは、パンの名前や値段を覚えるのが大変で、よくレジで失敗してしまいました。",
+            "でも、店長や先輩がいつも親切に教えてくれました。わたしもメモを取って、家で毎日声に出して練習するようにしました。",
+            "今ではお客さまに笑顔で「ありがとうございました」と言えるようになり、仕事がとても楽しいです。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (しっぱいする)",
+              "meaningId": "to fail; make a mistake"
+            },
+            {
+              "term": "undefined (せんぱい)",
+              "meaningId": "senior coworker"
+            },
+            {
+              "term": "undefined (こえにだす)",
+              "meaningId": "to say out loud"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n4-05__stim__2_6",
+          "kind": "passage",
+          "title": "睡眠とスマートフォン",
+          "subtitle": "Sleep and Smartphones",
+          "paragraphs": [
+            "最近、「夜なかなか眠れない」と悩んでいる若い人が増えているそうです。その大きな原因の一つは、寝る前のスマートフォンの使いすぎだと言われています。",
+            "暗い部屋で明るい画面を見続けると、脳が「まだ昼だ」とかんちがいしてしまい、眠りにくくなるのです。",
+            "ぐっすり眠るためには、寝る一時間前には画面を見るのをやめて、温かいお茶を飲んだり、静かな音楽を聞いたりするほうがいいでしょう。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (なやむ)",
+              "meaningId": "to worry; be troubled by"
+            },
+            {
+              "term": "undefined (げんいん)",
+              "meaningId": "cause; reason"
+            },
+            {
+              "term": "undefined (かんちがいする)",
+              "meaningId": "to misunderstand; mistake"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n4-05__stim__2_7",
+          "kind": "passage",
+          "title": "図書館のシステム点検のお知らせ",
+          "subtitle": "Library System Maintenance Notice",
+          "paragraphs": [
+            "来週の水曜日、コンピュータの点検のため、図書館のウェブサイトが午前九時から午後三時まで使えなくなります。",
+            "その間、インターネットでの本の予約や貸出期間の延長はできません。",
+            "なお、図書館の建物は普段どおり開いていますので、館内で本を読んだり、カウンターで借りたり返したりすることはできます。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (てんけん)",
+              "meaningId": "inspection / maintenance"
+            },
+            {
+              "term": "undefined (えんちょう)",
+              "meaningId": "extension (of time)"
+            },
+            {
+              "term": "undefined (ふだんどおり)",
+              "meaningId": "as usual"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n4-05__stim__2_8",
+          "kind": "passage",
+          "title": "アルバイトのシフト交代のお願い",
+          "subtitle": "Part-Time Shift Swap Request",
+          "paragraphs": [
+            "たかしさん、お疲れ様です。急なお願いなんですが、今週の木曜日の夕方のシフトを代わってもらえませんか。",
+            "急に大学のゼミの発表が入ってしまって、五時に店に着けそうもないんです。",
+            "代わりに、来週の日曜日のたかしさんのシフトに入ります。もし大丈夫なら、明日の昼までに返事をくれると助かります。店長には決まってから私が連絡しますね。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (かわってもらえませんか)",
+              "meaningId": "could you cover/switch for me?"
+            },
+            {
+              "term": "undefined (つけそうもない)",
+              "meaningId": "unlikely to make it on time"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n4-05__stim__2_9",
+          "kind": "passage",
+          "title": "自転車通勤を始めて",
+          "subtitle": "Starting to Commute by Bicycle",
+          "paragraphs": [
+            "半年前まで、私は毎日満員電車で会社へ通っていました。朝から疲れてしまい、運動不足も気になっていました。",
+            "そこで、思い切って自転車を買い、片道三十分かけて通うことにしました。最初の一週間は足が痛くて、やめようかと思いました。",
+            "しかし、一か月続けると体が慣れてきて、今では季節の風を感じながら走るのが毎日の楽しみになっています。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (まんいんでんしゃ)",
+              "meaningId": "packed/crowded train"
+            },
+            {
+              "term": "undefined (おもいきって)",
+              "meaningId": "boldly / taking the plunge"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n4-05__stim__2_10",
+          "kind": "passage",
+          "title": "日本のコンビニの便利さ",
+          "subtitle": "The Convenience of Japanese Convenience Stores",
+          "paragraphs": [
+            "日本に来て一番驚いたのは、コンビニでできることの多さです。私の国では、コンビニは飲み物やお菓子を買う場所というイメージでした。",
+            "ところが日本では、電気代や水道代を払ったり、荷物を送ったり、コンサートやバスのチケットを買ったりすることもできます。",
+            "特に助かっているのは、夜遅くに大学のレポートを印刷できることです。家にプリンターがなくても困りません。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (ところが)",
+              "meaningId": "however / contrary to expectation"
+            },
+            {
+              "term": "undefined (いんさつする)",
+              "meaningId": "to print"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n4-05__stim__2_11",
+          "kind": "notice",
+          "title": "情報検索：中央図書館 特別セミナー「古い地図で見る東京」",
+          "subtitle": "Pencarian Informasi (Jadwal & Pengumuman)",
+          "paragraphs": [
+            "日時：11月16日（土）13:30〜15:30（開場 13:00）\n場所：中央図書館 3階 多目的ホール\n定員：先着60名（事前申し込みが必要）\n参加費：無料（ただし、資料集を希望する方は当日会場で400円）",
+            "申し込み方法：11月1日（金）午前9時から、図書館ホームページまたは電話で受け付けます。メールでの申し込みはできません。託児サービス（無料・1歳〜未就学児）を利用したい方は、11月10日までに電話で予約してください。"
+          ]
         }
       ],
       "questions": [
         {
-          "id": "jlpt-n4-05-q17",
-          "number": 17,
+          "id": "jlpt-n4-05__bunpou-sentence__2_1",
+          "number": 1,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -400,8 +859,8 @@
           "explanationId": "「Vた + ところ」 berarti 'ketika / setelah saya melakukan V (bertanya pada guru), ternyata...'."
         },
         {
-          "id": "jlpt-n4-05-q18",
-          "number": 18,
+          "id": "jlpt-n4-05__bunpou-sentence__2_2",
+          "number": 2,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -418,8 +877,8 @@
           "explanationId": "「い-Adj / Plain + ように見える」 menyatakan tampak seperti demikian ('terlihat ringan, padahal...')."
         },
         {
-          "id": "jlpt-n4-05-q19",
-          "number": 19,
+          "id": "jlpt-n4-05__bunpou-sentence__2_3",
+          "number": 3,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -436,8 +895,8 @@
           "explanationId": "「〜てしまう」 di sini berarti memakan habis sampai tuntas tanpa sisa."
         },
         {
-          "id": "jlpt-n4-05-q20",
-          "number": 20,
+          "id": "jlpt-n4-05__bunpou-sentence__2_4",
+          "number": 4,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -454,8 +913,8 @@
           "explanationId": "Merendah hati saat menawarkan jasa kepada atasan (謙譲語): 「お + Vます + します」 → 「お持ちします」."
         },
         {
-          "id": "jlpt-n4-05-q21",
-          "number": 21,
+          "id": "jlpt-n4-05__bunpou-sentence__2_5",
+          "number": 5,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -472,8 +931,8 @@
           "explanationId": "「〜かもしれない」 menyatakan kemungkinan ('mungkin akan turun hujan')."
         },
         {
-          "id": "jlpt-n4-05-q22",
-          "number": 22,
+          "id": "jlpt-n4-05__bunpou-sentence__2_6",
+          "number": 6,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -490,8 +949,8 @@
           "explanationId": "「のに」 menyatakan kontras ('padahal sibuk, ia selalu bekerja sambil tersenyum')."
         },
         {
-          "id": "jlpt-n4-05-q23",
-          "number": 23,
+          "id": "jlpt-n4-05__bunpou-sentence__2_7",
+          "number": 7,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -508,8 +967,8 @@
           "explanationId": "Ibu memasukkan sayuran ke masakan = 「入れました」 (transitif, objeknya 野菜 di dalam kalimat)."
         },
         {
-          "id": "jlpt-n4-05-q24",
-          "number": 24,
+          "id": "jlpt-n4-05__bunpou-sentence__2_8",
+          "number": 8,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -526,8 +985,8 @@
           "explanationId": "Ketetapan jadwal kerja resmi diumumkan dengan 「〜ことになりました」."
         },
         {
-          "id": "jlpt-n4-05-q25",
-          "number": 25,
+          "id": "jlpt-n4-05__bunpou-sentence__2_9",
+          "number": 9,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -544,8 +1003,98 @@
           "explanationId": "Pola baku 「Aだけでなく、Bも」 ('bukan hanya A, melainkan B juga ada')."
         },
         {
-          "id": "jlpt-n4-05-q26",
-          "number": 26,
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "傘を持た（　　　）出かけたら、雨が降ってきました。",
+          "choices": [
+            "なくて",
+            "ないで",
+            "ないから",
+            "ないのに"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pola 「～ないで (tanpa melakukan)」 bermakna \"without doing ...; instead of doing ...\". Struktur: Verb (ない-form) + で、Clause B.",
+          "number": 10,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__bunpou-sentence__2_10"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この道をまっすぐ行く（　　　）、右側に郵便局があります。",
+          "choices": [
+            "と",
+            "ても",
+            "ながら",
+            "のに"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pola 「～と (kondisional alami / setiap kali)」 bermakna \"whenever ...; if ... (natural/automatic result)\". Struktur: Verb (Dictionary / ない-form) + と、Result.",
+          "number": 11,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__bunpou-sentence__2_11"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "電車に乗っている（　　　）、財布を落としてしまいました。",
+          "choices": [
+            "前に",
+            "間に",
+            "間",
+            "後で"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pola 「～間 / ～間に (あいだ / あいだに)」 bermakna \"while / during the whole time (間) vs. while / at some point during (間に)\". Struktur: Verb (ている) / Noun + の + 間(に).",
+          "number": 12,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__bunpou-sentence__2_12"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "窓を（　　　）まま出かけたので、部屋が雨で濡れました。",
+          "choices": [
+            "開ける",
+            "開けた",
+            "開けて",
+            "開けない"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pola 「～まま (tetap dalam keadaan)」 bermakna \"leaving ... as it is; remaining in the state of ...\". Struktur: Verb (た-form / ない-form) / Noun + の + まま.",
+          "number": 13,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__bunpou-sentence__2_13"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "Pilih pola tata bahasa JLPT N4 yang paling tepat.",
+          "choices": [
+            "ほど",
+            "より",
+            "しか",
+            "だけ"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pola 「～しか～ない」 (JLPT N4) bermakna \"only; nothing but (with negative nuance)\". Struktur: Noun / Counter + しか + Negative Verb.",
+          "number": 14,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__bunpou-sentence__2_14"
+        },
+        {
+          "id": "jlpt-n4-05__bunpou-star__2_15",
+          "number": 15,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-star",
           "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
@@ -567,8 +1116,8 @@
           "explanationId": "Urutan tepat: その → 有名な → ★ニュースを → 知らなかったので (Karena temanku tidak tahu berita terkenal itu, aku terkejut)."
         },
         {
-          "id": "jlpt-n4-05-q27",
-          "number": 27,
+          "id": "jlpt-n4-05__bunpou-star__2_16",
+          "number": 16,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-star",
           "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
@@ -590,8 +1139,8 @@
           "explanationId": "Urutan tepat: 部屋を → ★きれいに → 全部 → 片づけてから (Setelah bangun pagi, bereskan semua kamar dengan rapi baru pergi)."
         },
         {
-          "id": "jlpt-n4-05-q28",
-          "number": 28,
+          "id": "jlpt-n4-05__bunpou-star__2_17",
+          "number": 17,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-star",
           "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
@@ -613,8 +1162,8 @@
           "explanationId": "Urutan tepat: 店で → 買った → ★パンは → とても (Roti yang dibeli di toko depan stasiun sangat enak)."
         },
         {
-          "id": "jlpt-n4-05-q29",
-          "number": 29,
+          "id": "jlpt-n4-05__bunpou-star__2_18",
+          "number": 18,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-star",
           "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
@@ -636,8 +1185,8 @@
           "explanationId": "Urutan tepat: 母に → 何も → ★言わないで → 買い物に (Adik pergi berbelanja tanpa mengatakan apa pun kepada ibu)."
         },
         {
-          "id": "jlpt-n4-05-q30",
-          "number": 30,
+          "id": "jlpt-n4-05__bunpou-star__2_19",
+          "number": 19,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "bunpou-star",
           "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
@@ -659,13 +1208,85 @@
           "explanationId": "Urutan tepat: 毎日 → ★書けば → 書くほど → だんだん (Kanji semakin sering ditulis setiap hari, lambat laun akan hafal)."
         },
         {
-          "id": "jlpt-n4-05-q31",
-          "number": 31,
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n4-05__stim__2_1",
+          "prompt": "[ 3 ] に入るいちばんいいものはどれですか。",
+          "choices": [
+            "みました",
+            "きました",
+            "おきました",
+            "しまいました"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pergi ke suatu tempat lalu kembali lagi → \"行って[きました]\".",
+          "number": 20,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__bunpou-passage__2_20"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n4-05__stim__2_1",
+          "prompt": "[ 4 ] に入るいちばんいいものはどれですか。",
+          "choices": [
+            "通おう",
+            "通うな",
+            "通って",
+            "通った"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pola niat \"〜(よ)うと思っています\" memakai bentuk volisional \"通おう\".",
+          "number": 21,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__bunpou-passage__2_21"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n4-05__stim__2_2",
+          "prompt": "[ 1 ] に入るいちばんいいものはどれですか。",
+          "choices": [
+            "覚えられて",
+            "覚えるのに",
+            "覚えられなくて",
+            "覚えていて"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Bentuk potensial negatif sambung \"tidak bisa menghafal sehingga gugup\" → \"覚えられなくて\".",
+          "number": 22,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__bunpou-passage__2_22"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n4-05__stim__2_2",
+          "prompt": "[ 2 ] に入るいちばんいいものはどれですか。",
+          "choices": [
+            "もらったのに",
+            "くれたわりに",
+            "くれたおかげで",
+            "あげたせいで"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Aksi baik dari manajer untuk pembicara (\"かけてくれた\") + penyebab positif (\"おかげで\").",
+          "number": 23,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__bunpou-passage__2_23"
+        },
+        {
+          "id": "jlpt-n4-05__dokkai-short__2_24",
+          "number": 24,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "dokkai-short",
           "subTypeLabel": "Membaca Pendek (短文読解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n4-05-read-1",
+          "stimulusId": "jlpt-n4-05__stim__2_3",
           "prompt": "夜に自転車に乗るとき、かならずしなければならないことは何ですか。",
           "choices": [
             "ライトをつけること",
@@ -677,13 +1298,13 @@
           "explanationId": "Teks menyatakan: '夜、自転車に乗るときは、必ずライトをつけなければなりません' (wajib menyalakan lampu)."
         },
         {
-          "id": "jlpt-n4-05-q32",
-          "number": 32,
+          "id": "jlpt-n4-05__dokkai-short__2_25",
+          "number": 25,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "dokkai-short",
           "subTypeLabel": "Membaca Pendek (短文読解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n4-05-read-1",
+          "stimulusId": "jlpt-n4-05__stim__2_3",
           "prompt": "この文章の内容と合っているものはどれですか。",
           "choices": [
             "スマートフォンを見ながら自転車に乗ってはいけない。",
@@ -695,13 +1316,13 @@
           "explanationId": "Paragraf 2 melarang mengendarai sepeda sambil melihat ponsel atau memegang payung."
         },
         {
-          "id": "jlpt-n4-05-q33",
-          "number": 33,
+          "id": "jlpt-n4-05__dokkai-short__2_26",
+          "number": 26,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "dokkai-short",
           "subTypeLabel": "Membaca Pendek (短文読解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n4-05-read-1",
+          "stimulusId": "jlpt-n4-05__stim__2_3",
           "prompt": "筆者がこの文章で伝えたいことは何ですか。",
           "choices": [
             "ルールを守って安全に自転車に乗ってほしい。",
@@ -713,13 +1334,13 @@
           "explanationId": "Kalimat penutup menegaskan ajakan mematuhi aturan agar berkendara dengan aman."
         },
         {
-          "id": "jlpt-n4-05-q34",
-          "number": 34,
+          "id": "jlpt-n4-05__dokkai-short__2_27",
+          "number": 27,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "dokkai-short",
           "subTypeLabel": "Membaca Pendek (短文読解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n4-05-read-2",
+          "stimulusId": "jlpt-n4-05__stim__2_4",
           "prompt": "図書館に持って行くことができる本はどれですか。",
           "choices": [
             "まだきれいでほかの人も読める本",
@@ -731,13 +1352,13 @@
           "explanationId": "Hanya buku yang masih bersih/bagus dan layak baca yang diterima."
         },
         {
-          "id": "jlpt-n4-05-q35",
-          "number": 35,
+          "id": "jlpt-n4-05__dokkai-short__2_28",
+          "number": 28,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "dokkai-short",
           "subTypeLabel": "Membaca Pendek (短文読解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n4-05-read-2",
+          "stimulusId": "jlpt-n4-05__stim__2_4",
           "prompt": "集めた本は来月どうなりますか。",
           "choices": [
             "市民に無料でプレゼントされる。",
@@ -749,13 +1370,13 @@
           "explanationId": "Buku yang terkumpul akan dibagikan gratis (無料でさしあげます) kepada warga bulan depan."
         },
         {
-          "id": "jlpt-n4-05-q36",
-          "number": 36,
+          "id": "jlpt-n4-05__dokkai-short__2_29",
+          "number": 29,
           "sectionId": "bunpou-dokkai",
           "subTypeId": "dokkai-short",
           "subTypeLabel": "Membaca Pendek (短文読解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n4-05-read-2",
+          "stimulusId": "jlpt-n4-05__stim__2_4",
           "prompt": "本を持って行く人はどこへ行けばいいですか。",
           "choices": [
             "一階の受付",
@@ -765,38 +1386,274 @@
           ],
           "answerIndex": 0,
           "explanationId": "Teks menyebutkan: '一階の受付までお持ちください' (meja resepsionis lantai 1)."
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_5",
+          "prompt": "働き始めたころ、筆者は何が大変でしたか。",
+          "choices": [
+            "朝早く起きること",
+            "パンを作ること",
+            "パンの名前や値段を覚えること",
+            "店長と話すこと"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Paragraph 1 states memorizing bread names and prices was tough, leading to register mistakes.",
+          "number": 30,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_30"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_5",
+          "prompt": "今の筆者について、正しいのはどれですか。",
+          "choices": [
+            "レジがまだ苦手でやめたがっている。",
+            "お客さまに笑顔で挨拶でき、仕事が楽しい。",
+            "パン屋をやめて別の店へ移った。",
+            "毎日一人でパンを焼いている。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 3 states they can now greet customers with a smile and find the job very enjoyable.",
+          "number": 31,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_31"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_6",
+          "prompt": "寝る前に画面を見続けると、どうして眠りにくくなりますか。",
+          "choices": [
+            "部屋が寒くなるから。",
+            "脳がまだ昼だとかんちがいするから。",
+            "音楽がうるさいから。",
+            "お茶を飲みすぎるから。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 2 explicitly explains that bright screens trick the brain into thinking it is still daytime (脳が「まだ昼だ」とかんちがいしてしまい).",
+          "number": 32,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_32"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_6",
+          "prompt": "ぐっすり眠るために、この文章がすすめていることは何ですか。",
+          "choices": [
+            "部屋を明るくして寝ること",
+            "寝る直前までニュースを読むこと",
+            "寝る一時間前に画面を見るのをやめること",
+            "冷たいコーヒーを飲むこと"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Paragraph 3 advises stopping screen viewing one hour before bedtime.",
+          "number": 33,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_33"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_7",
+          "prompt": "来週の水曜日の午前十一時にできることは何ですか。",
+          "choices": [
+            "ウェブサイトで本を予約する",
+            "インターネットで返却日を延ばす",
+            "図書館のカウンターで本を返す",
+            "図書館が閉まっているので何もできない"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Between 9:00 AM and 3:00 PM only the website is down; the library building is open as usual and books can be borrowed or returned at the counter.",
+          "number": 34,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_34"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_7",
+          "prompt": "ウェブサイトが使えなくなる理由は何ですか。",
+          "choices": [
+            "図書館が休みだから",
+            "コンピュータを点検するから",
+            "新しい本を並べるから",
+            "建物を修理するから"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: The first sentence states \"コンピュータの点検のため\" (due to computer maintenance).",
+          "number": 35,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_35"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_8",
+          "prompt": "ゆかさんはどうしてシフトを代わってほしいのですか。",
+          "choices": [
+            "風邪を引いてしまったから",
+            "大学の発表が急に決まったから",
+            "来週の日曜日に旅行へ行くから",
+            "店長に頼まれたから"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: She explains that a university seminar presentation suddenly came up so she can't arrive by 5:00.",
+          "number": 36,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_36"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_8",
+          "prompt": "たかしさんがシフトを代われる場合、まず何をしますか。",
+          "choices": [
+            "すぐ店長に電話する",
+            "来週の日曜日まで待つ",
+            "明日の昼までにゆかさんへ返事をする",
+            "木曜日の朝に店へ行く"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Yuka asks him to reply to her by noon tomorrow (\"明日の昼までに返事をくれると助かります\") and says she will contact the manager herself afterward.",
+          "number": 37,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_37"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_9",
+          "prompt": "筆者が自転車通勤を始めた理由はどれですか。",
+          "choices": [
+            "会社が近くに引っ越したから",
+            "電車代が高くなったから",
+            "満員電車に疲れ、運動不足も気になっていたから",
+            "友達から自転車をもらったから"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: In paragraph 1, the author cites exhaustion from packed trains and concern over lack of exercise.",
+          "number": 38,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_38"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_9",
+          "prompt": "今、筆者は自転車通勤についてどう思っていますか。",
+          "choices": [
+            "足が痛いのでやめたいと思っている",
+            "体が慣れて毎日の楽しみになっている",
+            "一時間以上かかって大変だ",
+            "電車に戻そうと考えている"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 3 states that after a month their body adapted and riding has become a daily enjoyment (\"毎日の楽しみになっています\").",
+          "number": 39,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_39"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_10",
+          "prompt": "この留学生が特に助かっているサービスは何ですか。",
+          "choices": [
+            "お菓子を安く買えること",
+            "水道代を払えること",
+            "夜遅くにレポートを印刷できること",
+            "家まで荷物を運んでくれること"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: The third paragraph specifically highlights \"特に助かっているのは、夜遅くに大学のレポートを印刷できることです\" (printing university reports late at night).",
+          "number": 40,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-short__2_40"
+        },
+        {
+          "subTypeId": "dokkai-info",
+          "subTypeLabel": "Pencarian Informasi (情報検索)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_11",
+          "prompt": "このセミナーに参加して、資料集もほしい人が正しく申し込む方法はどれですか。",
+          "choices": [
+            "11月1日にメールで申し込み、当日400円払う。",
+            "11月5日にホームページで申し込み、当日会場で400円払う。",
+            "10月30日に電話で申し込み、事前に400円振り込む。",
+            "申し込みをせずに当日13時に直接会場へ行く。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pendaftaran dibuka mulai 1 Nov via web/telepon (bukan email), dan buku materi dibayar 400 yen di lokasi pada hari-H.",
+          "number": 41,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-info__2_41"
+        },
+        {
+          "subTypeId": "dokkai-info",
+          "subTypeLabel": "Pencarian Informasi (情報検索)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__2_11",
+          "prompt": "3歳の子どもを託児サービスに預けたい場合、いつまでにどうやって予約しますか。",
+          "choices": [
+            "11月1日までにメールで予約する",
+            "11月10日までに電話で予約する",
+            "11月16日の開場時に受付で申し込む",
+            "ホームページからいつでも予約できる"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Layanan penitipan anak gratis wajib dipesan lewat telepon paling lambat 10 November (\"11月10日までに電話で予約\").",
+          "number": 42,
+          "sectionId": "bunpou-dokkai",
+          "id": "jlpt-n4-05__dokkai-info__2_42"
         }
       ]
     },
     {
       "id": "choukai",
-      "order": 3,
-      "title": "Menyimak (Chōkai)",
-      "nativeTitle": "聴解",
-      "timeLimitSec": 1200,
+      "title": "Menyimak (Choukai)",
+      "timeLimitSec": 2100,
       "isListening": true,
       "maxAudioPlays": 1,
-      "instructionsId": "Dengarkan dialog dan pilih respons atau tindakan paling tepat.",
       "subTypes": [
         {
           "id": "choukai-kadai",
           "label": "Pemahaman Tugas (課題理解)",
-          "count": 2
+          "count": 12
         },
         {
           "id": "choukai-point",
           "label": "Pemahaman Poin Kunci (ポイント理解)",
-          "count": 1
+          "count": 4
+        },
+        {
+          "id": "choukai-gaiyou",
+          "label": "Pemahaman Garis Besar (概要理解)",
+          "count": 4
         },
         {
           "id": "choukai-quick",
           "label": "Respons Cepat (即時応答)",
-          "count": 1
+          "count": 6
         }
       ],
       "stimuli": [
         {
-          "id": "jlpt-n4-05-aud-1",
+          "id": "jlpt-n4-05__stim__3_1",
           "kind": "audio",
           "title": "課題理解 #1 · Menyiapkan Ruang Rapat",
           "audioLocale": "ja-JP",
@@ -825,7 +1682,7 @@
           ]
         },
         {
-          "id": "jlpt-n4-05-aud-2",
+          "id": "jlpt-n4-05__stim__3_2",
           "kind": "audio",
           "title": "課題理解 #2 · Memilih Oleh-oleh",
           "audioLocale": "ja-JP",
@@ -860,7 +1717,532 @@
           ]
         },
         {
-          "id": "jlpt-n4-05-aud-3",
+          "id": "jlpt-n4-05__stim__3_3",
+          "kind": "audio",
+          "title": "パソコンの修理受付",
+          "subtitle": "Dropping Off a Laptop for Repair",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "電気屋で客と店員が話しています。客は修理に出す前に何をしますか。",
+              "translationId": "A customer and clerk are talking at an electronics shop. What will the customer do before submitting the laptop for repair?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Customer",
+              "role": "male",
+              "text": "すみません、昨日からパソコンの電源がすぐ切れてしまうんですが、修理をお願いできますか。",
+              "translationId": "Excuse me, since yesterday my laptop keeps shutting off right away. Can I ask for a repair?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Clerk",
+              "role": "female",
+              "text": "拝見しますね。バッテリーの故障かもしれません。お預かりすると一週間ほどかかります。",
+              "translationId": "Let me take a look. It might be a battery failure. Keeping it for repair will take about a week.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Customer",
+              "role": "male",
+              "text": "わかりました。中に入っている写真やデータはそのままで大丈夫ですか。",
+              "translationId": "Understood. Will the photos and data inside be okay as they are?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Clerk",
+              "role": "female",
+              "text": "修理の途中でデータが消えてしまうことがあるので、できれば一度お家で別のメモリにコピーしてからお持ちください。",
+              "translationId": "Data can sometimes be erased during repair, so if possible please copy it to another memory drive at home first before bringing it in.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Customer",
+              "role": "male",
+              "text": "それは大変だ！じゃあ、今日は一度帰ってコピーしてから、明日また来ます。",
+              "translationId": "Oh no, that would be bad! Then I'll go home once today, back it up, and come back tomorrow.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "客は修理に出す前に何をしますか。",
+              "translationId": "What will the customer do before turning in the laptop for repair?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_4",
+          "kind": "audio",
+          "title": "即時応答（体調を気遣う）",
+          "subtitle": "Quick Response: Asking About a Friend's Health",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "文を聞いて、一から三の中から、いちばんいいものを一つ選んでください。",
+              "translationId": "Listen to the utterance and choose the single best response from 1 to 3.",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Friend",
+              "role": "female",
+              "text": "あれ、顔色が悪いよ。大丈夫？無理しないでね。",
+              "translationId": "Hey, you look pale. Are you okay? Don't push yourself.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "いちばんいい返事はどれですか。",
+              "translationId": "Which is the best reply?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_5",
+          "kind": "audio",
+          "title": "引っ越し当日の段取り",
+          "subtitle": "Moving Day Coordination",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "夫婦が話しています。夫は引っ越しトラックが来る前に何をしますか。",
+              "translationId": "A married couple are talking. What will the husband do before the moving truck arrives?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Wife",
+              "role": "female",
+              "text": "トラック、十時に来るよね。あと一時間しかないよ。",
+              "translationId": "The truck is coming at 10:00, right? We only have one hour left.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Husband",
+              "role": "male",
+              "text": "箱詰めはもう全部終わったよ。僕、管理人さんに鍵を返しに行って来ようか。",
+              "translationId": "Packing is completely finished. Shall I go return the keys to the building manager?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Wife",
+              "role": "female",
+              "text": "鍵は荷物を全部出してから返すんだよ。それより、冷蔵庫の中が空になっているか確認して、コンセントを抜いておいて。",
+              "translationId": "You return the keys after all the luggage is moved out! Instead, check that the fridge is empty and unplug it beforehand.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Husband",
+              "role": "male",
+              "text": "あっ、そうだった！すぐやるよ。",
+              "translationId": "Oh, right! I'll do it right away.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "夫はトラックが来る前に何をしますか。",
+              "translationId": "What will the husband do before the truck arrives?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_6",
+          "kind": "audio",
+          "title": "図書館のグループ学習室の予約",
+          "subtitle": "Reserving a Library Study Room",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "大学の図書館で学生と係の人が話しています。学生はこれから何をしますか。",
+              "translationId": "A student and a library staff member are talking. What will the student do next?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "すみません、来週の月曜日にグループ学習室を予約したいんですが。",
+              "translationId": "Excuse me, I'd like to reserve a group study room for next Monday.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Librarian",
+              "role": "female",
+              "text": "はい、何人でご利用ですか。三階の部屋は三人以上から予約できます。",
+              "translationId": "Sure, how many people will be using it? Rooms on the 3rd floor can be reserved for three or more people.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "四人で使います。今、このカウンターで申し込めますか。",
+              "translationId": "Four of us will use it. Can I apply here at the counter right now?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Librarian",
+              "role": "female",
+              "text": "実は今月から、予約は図書館のウェブサイトからだけになったんです。ただ、当日鍵を借りるときは学生証を持ってカウンターへ来てください。",
+              "translationId": "Actually, starting this month, reservations can only be made through the library website. However, on the day itself, please bring your student ID to the counter to borrow the key.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "わかりました。じゃあ、今スマホで予約してみます。",
+              "translationId": "Got it. Then I'll try reserving it on my smartphone right now.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "学生はこれから何をしますか。",
+              "translationId": "What will the student do next?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_7",
+          "kind": "audio",
+          "title": "約束に遅れたときの謝罪",
+          "subtitle": "Quick Response: Apologizing for Being Late",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "友達が約束の時間に遅れて来ました。何と返事しますか。",
+              "translationId": "Your friend arrives late to meet you. How should you reply?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Friend",
+              "role": "female",
+              "text": "ごめんね、電車が止まっちゃって、長く待たせちゃった？",
+              "translationId": "Sorry! The train stopped—did I keep you waiting long?",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "何と返事しますか。",
+              "translationId": "What is the most natural response?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_8",
+          "kind": "audio",
+          "title": "雨の日の遠足の持ち物",
+          "subtitle": "Packing for a Rainy School Excursion",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "学校で先生が明日の遠足について話しています。雨のとき、学生が持ってこなくてもいいものはどれですか。",
+              "translationId": "A teacher talks about tomorrow's excursion. If it rains, which item do students NOT need to bring?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Teacher",
+              "role": "male",
+              "text": "みなさん、明日の遠足ですが、雨が降りそうですね。もし雨だったら、山には行かずに科学博物館へ行きます。",
+              "translationId": "Everyone, for tomorrow's excursion it looks like it might rain. If it rains, instead of going to the mountain, we will go to the Science Museum.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Teacher",
+              "role": "male",
+              "text": "お弁当と飲み物は博物館の中で食べるので、必ず持ってきてください。筆記用具もレポートを書くので必要です。",
+              "translationId": "We will eat lunch inside the museum, so be sure to bring your bento and a drink. Writing utensils are also needed for writing a report.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Teacher",
+              "role": "male",
+              "text": "ただし、雨の場合は外に座りませんから、レジャーシートは家に置いてきて構いません。",
+              "translationId": "However, in case of rain we won't sit outside, so you may leave your picnic sheet at home.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "雨のとき、学生が持ってこなくてもいいものはどれですか。",
+              "translationId": "If it rains, what do students NOT need to bring?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_9",
+          "kind": "audio",
+          "title": "引っ越し前の手続き",
+          "subtitle": "Pre-Move Procedures Before Leaving an Apartment",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "男の学生と女の学生が引っ越しについて話しています。男の学生は今日中に何をしなければなりませんか。",
+              "translationId": "A male and female student are talking about moving apartments. What must the male student do before the end of today?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Male Student",
+              "role": "male",
+              "text": "来週の土曜日に引っ越すんですが、何か忘れていることがないか心配で……。",
+              "translationId": "I'm moving next Saturday, and I'm worried I might be forgetting something...",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Female Student",
+              "role": "female",
+              "text": "引っ越し会社と、電気や水道を止める連絡はもう済んだの？",
+              "translationId": "Have you already contacted the moving company and arranged to stop electricity and water?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Male Student",
+              "role": "male",
+              "text": "はい、先週インターネットで申し込みました。あ、ガスだけまだです。",
+              "translationId": "Yes, I applied online last week. Oh, I haven't done gas yet.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Female Student",
+              "role": "female",
+              "text": "ガスは係の人に来てもらう必要がある場合もあるから、遅くとも一週間前に電話しておいたほうがいいよ。今日のうちに連絡しなさい。",
+              "translationId": "For gas, a technician sometimes needs to come in person, so you should call at least a week in advance. Contact them sometime today.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Male Student",
+              "role": "male",
+              "text": "市役所の届けはどうですか。",
+              "translationId": "What about the city hall notification?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Female Student",
+              "role": "female",
+              "text": "それは月曜日に授業の合間に行けば間に合うよ。",
+              "translationId": "You can make it in time if you go on Monday between classes.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "男の学生は今日中に何をしなければなりませんか。",
+              "translationId": "What must the male student do before the end of today?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_10",
+          "kind": "audio",
+          "title": "ホームステイ先での夕食後",
+          "subtitle": "Quick Response: Offering to Help After Dinner",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "ホームステイ先で、ホストマザーが言いました。何と答えますか。",
+              "translationId": "Your host mother speaks to you after dinner. How should you reply?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Host Mother",
+              "role": "female",
+              "text": "あ、お皿を運んでくれてありがとう。あとはわたし一人で洗うから、ゆっくり休んでてね。",
+              "translationId": "Oh, thank you for carrying the plates. I'll wash the rest by myself, so please relax.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "何と答えますか。",
+              "translationId": "What is the most natural reply?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_11",
+          "kind": "audio",
+          "title": "アルバイトのシフト交代",
+          "subtitle": "Swapping a Part-Time Job Shift",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "カフェのアルバイト同士が話しています。女の人は今週のいつ働くことになりましたか。",
+              "translationId": "Two part-time café workers are talking. When will the woman end up working this week?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "佐藤さん、ごめん！今週の金曜日の午後、急にゼミの発表が入っちゃって、代わってもらえないかな。",
+              "translationId": "Sato-san, sorry! A seminar presentation suddenly came up this Friday afternoon—could you cover for me?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "金曜日の午後かあ……わたし、もともと木曜日の午前に入っているんだけど、木曜日と交換してくれるならいいよ。",
+              "translationId": "Friday afternoon, huh... I'm originally scheduled for Thursday morning, so if you swap Thursday with me, that works.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "木曜日の午前ね！うん、その時間は空いてるから、ぜひ代わるよ。本当に助かる！",
+              "translationId": "Thursday morning! Yeah, I'm free then, so I'll definitely take it. That really saves me!",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "よかった。じゃあ店長にも伝えておくね。",
+              "translationId": "Great. I'll let the manager know too.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "女の人は今週のいつ働くことになりましたか。",
+              "translationId": "When will the woman work this week?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_12",
+          "kind": "audio",
+          "title": "留学生交流会の受付準備",
+          "subtitle": "Setting Up the Reception Desk for an Exchange Event",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "大学で男の学生と女の学生が話しています。女の学生はこれから何をしますか。",
+              "translationId": "A male and female student are talking at university. What will the female student do next?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Male Student",
+              "role": "male",
+              "text": "そろそろ交流会が始まるね。椅子はもう全部並べたよ。",
+              "translationId": "The exchange event is about to start. I already lined up all the chairs.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Female Student",
+              "role": "female",
+              "text": "ありがとう！じゃあ、私は受付のテーブルに名前カードとペンを置いておこうか。",
+              "translationId": "Thanks! Then should I put the name cards and pens on the reception table?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Male Student",
+              "role": "male",
+              "text": "あ、それはさっき山田さんがやってくれたよ。それより、会場の入口に案内のポスターを貼るのを忘れてたんだ。お願いできる？",
+              "translationId": "Oh, Yamada-san did that earlier. More importantly, I forgot to put up the directional poster at the venue entrance. Could you do that?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Female Student",
+              "role": "female",
+              "text": "わかった。すぐテープを持って貼りに行くね。飲み物の用意は？",
+              "translationId": "Got it. I'll grab tape and go put it up right away. What about preparing the drinks?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Male Student",
+              "role": "male",
+              "text": "飲み物は僕が冷蔵庫から運んでおくよ。",
+              "translationId": "I'll carry the drinks out from the fridge.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "女の学生はこれから何をしますか。",
+              "translationId": "What will the female student do next?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_13",
           "kind": "audio",
           "title": "ポイント理解 · Alasan Terlambat",
           "audioLocale": "ja-JP",
@@ -883,7 +2265,303 @@
           ]
         },
         {
-          "id": "jlpt-n4-05-aud-4",
+          "id": "jlpt-n4-05__stim__3_14",
+          "kind": "audio",
+          "title": "料理教室の日程変更",
+          "subtitle": "Rescheduling a Cooking Class Lesson",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "料理教室で女の人と受付の人が話しています。女の人はいつ教室に来ますか。",
+              "translationId": "A woman and a receptionist talk at a cooking school. When will the woman attend class?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "すみません、来週の火曜日のクラスを予約しているんですが、急に仕事が入ってしまって…。別の日に変えられますか。",
+              "translationId": "Excuse me, I'm booked for next Tuesday's class, but work suddenly came up... Can I switch to another day?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Receptionist",
+              "role": "female2",
+              "text": "はい、確認しますね。同じメニューのクラスは、木曜日の夜と土曜日の午前があります。",
+              "translationId": "Sure, let me check. Classes with the same menu are on Thursday evening and Saturday morning.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "木曜日の夜がいいんですが、空いていますか。",
+              "translationId": "Thursday evening would be great—are there openings?",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Receptionist",
+              "role": "female2",
+              "text": "申し訳ありません、木曜日はもう満席なんです。土曜日の午前十時からなら、あと二席空いていますよ。",
+              "translationId": "I'm sorry, Thursday is already full. For Saturday morning from 10:00 AM, there are two spots left.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "そうですか。じゃあ、土曜日にお願いします。",
+              "translationId": "I see. Then please put me down for Saturday.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "女の人はいつ教室に来ますか。",
+              "translationId": "When will the woman attend the cooking class?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_15",
+          "kind": "audio",
+          "title": "工場見学の集合時間",
+          "subtitle": "Factory Tour Meeting Time",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "大学の先生が学生に話しています。バスは何時に出発しますか。",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "先生",
+              "role": "male",
+              "text": "あしたの工場見学ですが、バスは9時ちょうどに出発します。点呼をしますので、遅くても8時45分までには正門の前に集まってください。",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "学生は何時までに集まらなければなりませんか。",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_16",
+          "kind": "audio",
+          "title": "アルバイトを変えた理由",
+          "subtitle": "Reason for Changing Job",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "男の学生と女の学生が話しています。男の学生はどうして前のアルバイトをやめましたか。",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "女",
+              "role": "female",
+              "text": "たかし君、コンビニのバイトやめたんだって？時給が安かったの？",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "男",
+              "role": "male",
+              "text": "いや、時給は悪くなかったし、店長も優しかったんだ。ただ、夜おそくまで働くから、朝の授業に起きられなくなってしまってね。",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "男の学生がアルバイトをやめた理由は何ですか。",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_17",
+          "kind": "audio",
+          "title": "新しいカフェのサービス",
+          "subtitle": "New Café Service",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "女の人が最近よく行くカフェについて話しています。このカフェの特徴は何ですか。",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "女",
+              "role": "female",
+              "text": "駅前にできたカフェ、自分のタンブラーを持って行くとコーヒーが五十円引きになるんですよ。環境にも優しいし、お財布にも助かるので毎日利用しています。",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "このカフェで割引を受けるにはどうすればいいですか。",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_18",
+          "kind": "audio",
+          "title": "商店街のスタンプカード",
+          "subtitle": "Shopping Street Stamp Card",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "商店街のアナウンスを聞いています。スタンプを十個ためるとどうなりますか。",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "アナウンサー",
+              "role": "narrator",
+              "text": "今月から商店街共通のスタンプカードが始まりました。五百円お買い上げごとにスタンプを一個差し上げます。十個たまると、次回のお買い物で五百円分の割引券としてお使いいただけます。",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "スタンプが十個たまると何がもらえますか。",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_19",
+          "kind": "audio",
+          "title": "料理教室のお知らせ",
+          "subtitle": "Community Cooking Class Announcement",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "市民センターで係の人が話しています。この料理教室について、正しいのはどれですか。",
+              "translationId": "A staff member is speaking at a community center. Which statement about this cooking class is correct?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Staff",
+              "role": "female",
+              "text": "みなさん、こんにちは。来月の十日に、簡単な日本料理を作る教室を開きます。",
+              "translationId": "Hello everyone. On the 10th of next month, we will hold a class on making simple Japanese dishes.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Staff",
+              "role": "female",
+              "text": "料理をしたことがない人でも大丈夫です。材料はこちらで用意しますので、エプロンだけ持って来てください。",
+              "translationId": "Even people who have never cooked before are welcome. We will prepare the ingredients here, so please just bring an apron.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Staff",
+              "role": "female",
+              "text": "参加費は無料ですが、二十人までですので、参加したい方は今週の土曜日までに受付で申し込んでください。",
+              "translationId": "Participation is free, but it's limited to 20 people, so those who want to join should sign up at the reception desk by this Saturday.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "この料理教室について、正しいのはどれですか。",
+              "translationId": "Which statement is true about this cooking class?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_20",
+          "kind": "audio",
+          "title": "美術館の館内アナウンス",
+          "subtitle": "Art Museum Closing & Photo Rules Announcement",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "美術館でアナウンスが流れています。客に一番伝えたいことは何ですか。",
+              "translationId": "An announcement is playing in an art museum. What is the main thing it wants to tell visitors?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Announcer",
+              "role": "female",
+              "text": "ご来館の皆様にお知らせいたします。当館は午後五時に閉館いたします。",
+              "translationId": "Attention to all visitors. This museum closes at 5:00 PM.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Announcer",
+              "role": "female",
+              "text": "一階のミュージアムショップは四時四十五分まで営業しておりますので、お土産をお買い求めの方はお早めにお越しください。",
+              "translationId": "The first-floor museum shop is open until 4:45, so those wishing to purchase souvenirs should head there early.",
+              "pauseAfterMs": 500
+            },
+            {
+              "speaker": "Announcer",
+              "role": "female",
+              "text": "なお、ロッカーにお預けのお荷物のお忘れ物がないようご注意ください。",
+              "translationId": "Also, please be careful not to leave behind any belongings stored in the lockers.",
+              "pauseAfterMs": 700
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "このアナウンスについて、正しいのはどれですか。",
+              "translationId": "Which statement about this announcement is correct?",
+              "rateOverride": 0.83,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 0.85,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N4 · Dasar-Menengah (0.85×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_21",
           "kind": "audio",
           "title": "即時応答 · Respons Cepat",
           "audioLocale": "ja-JP",
@@ -898,17 +2576,107 @@
               "pauseAfterMs": 400
             }
           ]
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_22",
+          "kind": "audio",
+          "title": "即時応答 #4",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "日本の生活にはもう慣れましたか。",
+              "pauseAfterMs": 440
+            }
+          ],
+          "audioRate": 0.89,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N4 · Respons Cepat (0.89×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_23",
+          "kind": "audio",
+          "title": "即時応答 #5",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "female",
+              "text": "すみません、この近くに郵便局はありませんか。",
+              "pauseAfterMs": 440
+            }
+          ],
+          "audioRate": 0.89,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N4 · Respons Cepat (0.89×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_24",
+          "kind": "audio",
+          "title": "即時応答 #6",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "テスト、難しかったですね。",
+              "pauseAfterMs": 440
+            }
+          ],
+          "audioRate": 0.89,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N4 · Respons Cepat (0.89×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_25",
+          "kind": "audio",
+          "title": "即時応答 #1",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "female",
+              "text": "山田さん、この荷物、重そうですね。持ちましょうか。",
+              "pauseAfterMs": 440
+            }
+          ],
+          "audioRate": 0.89,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N4 · Respons Cepat (0.89×)"
+        },
+        {
+          "id": "jlpt-n4-05__stim__3_26",
+          "kind": "audio",
+          "title": "即時応答 #2",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "明日の飲み会、佐藤さんも来られるんですか。",
+              "pauseAfterMs": 440
+            }
+          ],
+          "audioRate": 0.89,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N4 · Respons Cepat (0.89×)"
         }
       ],
       "questions": [
         {
-          "id": "jlpt-n4-05-q37",
-          "number": 37,
+          "id": "jlpt-n4-05__choukai-kadai__3_1",
+          "number": 1,
           "sectionId": "choukai",
           "subTypeId": "choukai-kadai",
           "subTypeLabel": "Pemahaman Tugas (課題理解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n4-05-aud-1",
+          "stimulusId": "jlpt-n4-05__stim__3_1",
           "prompt": "女の人はまず何をしなければなりませんか。",
           "choices": [
             "いすを並べる",
@@ -920,13 +2688,13 @@
           "explanationId": "Pria berkata: 'テーブルをふく前に、まずいすを並べてください' (sebelum lap meja, susun kursi dulu)."
         },
         {
-          "id": "jlpt-n4-05-q38",
-          "number": 38,
+          "id": "jlpt-n4-05__choukai-kadai__3_2",
+          "number": 2,
           "sectionId": "choukai",
           "subTypeId": "choukai-kadai",
           "subTypeLabel": "Pemahaman Tugas (課題理解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n4-05-aud-2",
+          "stimulusId": "jlpt-n4-05__stim__3_2",
           "prompt": "二人は先生に何を買いますか。",
           "choices": [
             "コーヒーのセット",
@@ -938,13 +2706,190 @@
           "explanationId": "Guru tidak makan kue manis dan sudah banyak mendapat teh Jepang, jadi mereka sepakat memilih paket kopi."
         },
         {
-          "id": "jlpt-n4-05-q39",
-          "number": 39,
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_3",
+          "prompt": "客は修理に出す前に何をしますか。",
+          "choices": [
+            "新しいバッテリーを買う",
+            "家でデータを別のメモリにコピーする",
+            "今すぐパソコンを店に預ける",
+            "写真を全部消す"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Because repair may wipe stored data, the customer decides to go home, copy the data to another drive, and return tomorrow.",
+          "number": 3,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-kadai__3_3"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_4",
+          "prompt": "いちばんいい返事はどれですか。",
+          "choices": [
+            "ありがとう。ちょっと頭が痛いから、早めに帰るよ。",
+            "どういたしまして。顔色がいいでしょう。",
+            "すみません、無理をしてくださいね。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penjelasan: When a friend shows concern (\"大丈夫？無理しないでね\"), thanking them and explaining your condition naturally (\"ありがとう。ちょっと頭が痛いから、早めに帰るよ\") is the right response.",
+          "number": 4,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-kadai__3_4"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_5",
+          "prompt": "夫はトラックが来る前に何をしますか。",
+          "choices": [
+            "残りの荷物を箱に入れる",
+            "管理人さんに鍵を返す",
+            "冷蔵庫を確認してコンセントを抜く",
+            "引っ越し会社に電話する"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Packing is done and keys are returned AFTER moving out. The wife asks him to make sure the fridge is empty and unplug it beforehand.",
+          "number": 5,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-kadai__3_5"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_6",
+          "prompt": "学生はこれから何をしますか。",
+          "choices": [
+            "カウンターで申込書を書く",
+            "ウェブサイトから学習室を予約する",
+            "学生証を見せて鍵を借りる",
+            "三階へ見に行く"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Reservations are now website-only, so the student concludes he will reserve it on his smartphone right now. Showing his ID for the key is only on the day of use (当日).",
+          "number": 6,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-kadai__3_6"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_7",
+          "prompt": "何と返事しますか。",
+          "choices": [
+            "ううん、私も今来たばかりだから大丈夫だよ。",
+            "はい、もうすぐ着くと思います。",
+            "どういたしまして、気にしないで。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penjelasan: \"私も今来たばかりだから大丈夫だよ\" naturally reassures a friend who apologizes for being late. Option 2 answers as if still en route, and Option 3 (\"you're welcome\") responds to thanks, not an apology.",
+          "number": 7,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-kadai__3_7"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_8",
+          "prompt": "雨のとき、学生が持ってこなくてもいいものはどれですか。",
+          "choices": [
+            "お弁当",
+            "飲み物",
+            "筆記用具",
+            "レジャーシート"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Penjelasan: The teacher specifies that bento, drinks, and writing utensils are still required, whereas the picnic sheet (レジャーシート) can be left at home.",
+          "number": 8,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-kadai__3_8"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_9",
+          "prompt": "男の学生は今日中に何をしなければなりませんか。",
+          "choices": [
+            "引っ越し会社を予約する",
+            "電気と水道を止める",
+            "ガス会社に電話する",
+            "市役所へ届けを出す"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: The moving company, electricity, and water are already arranged, and city hall can wait until Monday. He must call the gas company today (今日のうちに連絡しなさい).",
+          "number": 9,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-kadai__3_9"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_10",
+          "prompt": "何と答えますか。",
+          "choices": [
+            "いいえ、わたしに拭かせてください。お皿を拭くくらいならできますから。",
+            "はい、わかりました。早く洗ってくださいね。",
+            "どういたしまして。料理はまずくなかったですよ。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penjelasan: Offering to help dry the dishes (拭かせてください) is polite and warm in a homestay. Options 2 and 3 are rude.",
+          "number": 10,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-kadai__3_10"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_11",
+          "prompt": "女の人は今週のいつ働くことになりましたか。",
+          "choices": [
+            "木曜日の午前",
+            "木曜日の午後",
+            "金曜日の午前",
+            "金曜日の午後"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Penjelasan: She gives her original Thursday morning shift to the man in exchange for taking his Friday afternoon (金曜日の午後) shift.",
+          "number": 11,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-kadai__3_11"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_12",
+          "prompt": "女の学生はこれから何をしますか。",
+          "choices": [
+            "会場の椅子を並べる",
+            "受付に名前カードを置く",
+            "入口に案内のポスターを貼る",
+            "冷蔵庫から飲み物を運ぶ"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Chairs and name cards are already done, and the male student will carry the drinks, so the female student goes to put up the poster at the entrance.",
+          "number": 12,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-kadai__3_12"
+        },
+        {
+          "id": "jlpt-n4-05__choukai-point__3_13",
+          "number": 13,
           "sectionId": "choukai",
           "subTypeId": "choukai-point",
           "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n4-05-aud-3",
+          "stimulusId": "jlpt-n4-05__stim__3_13",
           "prompt": "女の人はなぜ遅れましたか。",
           "choices": [
             "家の鍵を探していて時間がかかったから",
@@ -956,13 +2901,139 @@
           "explanationId": "Kereta tepat waktu, wanita terlambat karena butuh 20 menit mencari kunci rumah (家の鍵が見つからなくて)."
         },
         {
-          "id": "jlpt-n4-05-q40",
-          "number": 40,
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_14",
+          "prompt": "女の人はいつ教室に来ますか。",
+          "choices": [
+            "来週の火曜日",
+            "来週の木曜日の夜",
+            "来週の土曜日の午前",
+            "再来週の火曜日"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Tuesday conflicts with work and Thursday evening is full (満席), so she switches to Saturday morning at 10:00 AM.",
+          "number": 14,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-point__3_14"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_15",
+          "prompt": "学生は何時までに集まらなければなりませんか。",
+          "choices": [
+            "8時30分",
+            "8時45分",
+            "9時00分",
+            "9時15分"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Bus berangkat pukul 9:00, tetapi mahasiswa wajib berkumpul paling lambat pukul 8:45.",
+          "number": 15,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-point__3_15"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_16",
+          "prompt": "男の学生がアルバイトをやめた理由は何ですか。",
+          "choices": [
+            "時給が安かったから",
+            "店長が厳しかったから",
+            "夜おそくて朝の授業に差し支えたから",
+            "店が家から遠すぎたから"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Alasan utamanya adalah kerja hingga larut malam membuatnya tidak bisa bangun untuk kuliah pagi.",
+          "number": 16,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-point__3_16"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_17",
+          "prompt": "このカフェで割引を受けるにはどうすればいいですか。",
+          "choices": [
+            "学生証を見せる",
+            "自分のタンブラーを持参する",
+            "朝七時前に行く",
+            "ケーキを一緒に注文する"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Membawa tumbler sendiri mendapat potongan 50 yen.",
+          "number": 17,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-gaiyou__3_17"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_18",
+          "prompt": "スタンプが十個たまると何がもらえますか。",
+          "choices": [
+            "エコバッグ",
+            "五百円分の割引券",
+            "千円分の商品券",
+            "無料コーヒー券"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Sepuluh stempel dapat dipakai sebagai kupon diskon 500 yen.",
+          "number": 18,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-gaiyou__3_18"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_19",
+          "prompt": "この料理教室について、正しいのはどれですか。",
+          "choices": [
+            "自分で材料を買って持って行く",
+            "料理の経験がないと参加できない",
+            "お金はかからないが、申し込みが必要だ",
+            "当日、直接会場へ行けば参加できる"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: The staff member states participation is free (\"参加費は無料ですが\") and limited to 20 people, requiring sign-up at reception by Saturday. Ingredients are provided and beginners are welcome.",
+          "number": 19,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-gaiyou__3_19"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_20",
+          "prompt": "このアナウンスについて、正しいのはどれですか。",
+          "choices": [
+            "美術館は五時半に閉まる",
+            "ショップは美術館より十五分早く閉まる",
+            "ロッカーは四時四十五分から使えなくなる",
+            "お土産は二階で売っている"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: The museum closes at 5:00 PM, while the first-floor museum shop closes at 4:45 PM — 15 minutes earlier.",
+          "number": 20,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-gaiyou__3_20"
+        },
+        {
+          "id": "jlpt-n4-05__choukai-quick__3_21",
+          "number": 21,
           "sectionId": "choukai",
           "subTypeId": "choukai-quick",
           "subTypeLabel": "Respons Cepat (即時応答)",
           "format": "mcq",
-          "stimulusId": "jlpt-n4-05-aud-4",
+          "stimulusId": "jlpt-n4-05__stim__3_21",
           "prompt": "男の人の言葉に対する返事として最もよいものを一つ選びなさい。",
           "choices": [
             "はい、午後三時までに済ませておきます。",
@@ -972,9 +3043,96 @@
           ],
           "answerIndex": 0,
           "explanationId": "Permintaan memfotokopi materi hari ini ('きょうじゅうに...') dijawab tepat dengan kesiapan waktu ('はい、午後三時までに済ませておきます')."
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_22",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "ええ、おかげさまでだいぶ慣れました。",
+            "いいえ、日本に住んでいませんでした。",
+            "はい、これから慣れる予定です。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Jawaban sopan dan natural atas pertanyaan adaptasi hidup di Jepang: \"おかげさまでだいぶ慣れました\".",
+          "number": 22,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-quick__3_22"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_23",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "いいえ、手紙を出しませんでした。",
+            "はい、午前九時までです。",
+            "この道をまっすぐ行くと、左側にありますよ。"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Menanyakan keberadaan kantor pos di sekitar dijawab petunjuk arah yang jelas.",
+          "number": 23,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-quick__3_23"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_24",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "本当ですね。特に最後のもんだいが大変でした。",
+            "いいえ、とても易しいと思いますよ。",
+            "はい、あしたテストがあります。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Berbagi kesan setelah ujian dijawab senada: \"Betul sekali, terutama soal terakhir berat\".",
+          "number": 24,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-quick__3_24"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_25",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "いいえ、自分で買いました。",
+            "はい、とても軽かったですよ。",
+            "あ、すみません、助かります。"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Tawaran bantuan membawakan barang dijawab penuh terima kasih (\"あ、すみません、助かります\").",
+          "number": 25,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-quick__3_25"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n4-05__stim__3_26",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "ええ、わたしが作りますよ。",
+            "用事があって来られないそうですよ。",
+            "きのう楽しく飲みましたよ。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Ditanya apakah Sato bisa hadir → menyampaikan kabar \"katanya ada urusan jadi tidak bisa datang.\"",
+          "number": 26,
+          "sectionId": "choukai",
+          "id": "jlpt-n4-05__choukai-quick__3_26"
         }
       ]
     }
   ],
-  "packageKind": "expansion-bank"
+  "totalQuestions": 100,
+  "totalDurationSec": 6900,
+  "packageKind": "full-official"
 }

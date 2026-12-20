@@ -3,73 +3,270 @@
   "variantId": "jlpt-n2",
   "language": "ja",
   "packageNumber": 4,
-  "title": "JLPT N2 — Paket 4 (Bank Ekspansi)",
-  "subtitle": "Bank Soal Tambahan Resmi N2 (Moji-Goi · Bunpō · ★ · Dokkai · Chōkai)",
-  "difficultyLabel": "JLPT N2 (Menengah-Atas · Lulus ≥ 90/180)",
-  "totalQuestions": 33,
-  "totalDurationSec": 4800,
+  "title": "JLPT N2 — Paket 4",
+  "subtitle": "Simulasi penuh Standar Resmi N2 (Set A)",
+  "difficultyLabel": "Resmi JLPT N2",
   "officialScaleLabel": "Skala 0–180 (Cutoff Seksi Resmi)",
   "passingBenchmarkLabel": "Lulus ≥ 90/180 (Cutoff 19/60 tiap seksi)",
   "sections": [
     {
       "id": "gengo-dokkai",
-      "order": 1,
       "title": "Pengetahuan Bahasa & Membaca (Moji・Goi・Bunpou・Dokkai)",
-      "nativeTitle": "言語知識・読解",
-      "timeLimitSec": 3600,
+      "timeLimitSec": 6300,
       "isListening": false,
       "maxAudioPlays": 0,
-      "instructionsId": "Jawab seluruh butir Moji-Goi, Bunpou, Susun Kalimat ★, dan Dokkai sesuai format kertas ujian JLPT resmi.",
       "subTypes": [
         {
           "id": "moji-kanji-read",
           "label": "Cara Baca Kanji (漢字読み)",
-          "count": 9
+          "count": 10
         },
         {
           "id": "moji-kanji-write",
           "label": "Penulisan Kanji (表記)",
-          "count": 4
+          "count": 8
         },
         {
           "id": "moji-context",
           "label": "Kosakata Kontekstual (文脈規定)",
-          "count": 4
+          "count": 10
         },
         {
           "id": "moji-synonym",
           "label": "Sinonim & Makna (言い換え類義)",
-          "count": 2
+          "count": 7
         },
         {
           "id": "bunpou-sentence",
           "label": "Tata Bahasa Kalimat (文の文法)",
-          "count": 9
+          "count": 14
         },
         {
           "id": "bunpou-star",
           "label": "Susun Kalimat ★ (文の組み立て)",
-          "count": 3
+          "count": 5
+        },
+        {
+          "id": "bunpou-passage",
+          "label": "Tata Bahasa Wacana (文章の文法)",
+          "count": 4
         },
         {
           "id": "dokkai-short",
           "label": "Membaca Pendek (短文読解)",
-          "count": 1
+          "count": 15
+        },
+        {
+          "id": "dokkai-info",
+          "label": "Pencarian Informasi (情報検索)",
+          "count": 2
         }
       ],
       "stimuli": [
         {
-          "id": "jlpt-n2-04-read-1",
+          "id": "jlpt-n2-04__stim__1_1",
+          "kind": "passage",
+          "title": "文章の文法：都市公園と地域のつながり",
+          "subtitle": "Tata Bahasa Wacana (Cloze)",
+          "paragraphs": [
+            "都市部における公園の役割は、単なる子どもの遊び場や景観の維持に[ 1 ]。災害時の一時避難場所としての機能はもちろん、近年では世代を超えた住民同士が顔を合わせる交流拠点としての価値が再評価されている。",
+            "しかし、予算の制約から維持管理が行き届かず、利用者が減ってしまう公園も後を絶たない。行政だけに管理を委ねるのではなく、地域住民や地元団体と協働して花壇の手入れやイベントを企画する[ 2 ]、公園への愛着が育まれ、防犯性の向上[ 3 ]つながっていく。公園を「与えられる施設」から「みんなで育てる空間」へと捉え直すことが、これからの街づくりに[ 4 ]。"
+          ]
+        },
+        {
+          "id": "jlpt-n2-04__stim__1_2",
           "kind": "passage",
           "title": "短文読解：在宅勤務とコミュニケーション",
           "paragraphs": [
             "在宅勤務の定着により、通勤時間の削減や柔軟な働き方が実現した一方、社員同士の雑談が減り、新たなアイデアが生まれにくくなったという指摘もある。そのため、出社日を設けて対面での対話を促すハイブリッド型へ移行する企業が増えている。"
           ]
+        },
+        {
+          "id": "jlpt-n2-04__stim__1_3",
+          "kind": "passage",
+          "title": "「第三の居場所」としての公共図書館",
+          "subtitle": "Designing Public Libraries as Third Places",
+          "paragraphs": [
+            "かつて公共図書館といえば、静粛が保たれ、本を借りて黙々と読む場所という印象が強かった。ところが近年、カフェを併設したり、子ども連れでも気兼ねなく過ごせる会話可能エリアを設けたりする図書館が増えている。",
+            "この変化の背景には、都市部を中心に、家庭でも職場・学校でもない「第三の居場所」が失われつつあるという課題がある。商業施設とは異なり、図書館は何かを購入しなくても誰もが滞在できる貴重な公共空間なのだ。",
+            "もちろん、静かに研究や読書に集中したい利用者の権利も軽視できない。だからこそ、館内を音のレベルに応じて区域分けする工夫こそが、多様な人々が共存するこれからの図書館に求められている。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (へいせつする)",
+              "meaningId": "to establish alongside; attach"
+            },
+            {
+              "term": "undefined (きがねなく)",
+              "meaningId": "without hesitation; freely"
+            },
+            {
+              "term": "undefined (けいしする)",
+              "meaningId": "to make light of; neglect"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n2-04__stim__1_4",
+          "kind": "passage",
+          "title": "週休三日制の導入をめぐって（A/B比較）",
+          "subtitle": "Debating the Four-Day Workweek (A/B Comparison)",
+          "paragraphs": [
+            "週休三日制は、単なる労働時間の短縮にとどまらず、業務の無駄を見直す絶好の契機となる。実際、試行導入した企業では、会議時間の削減やデジタル化が進み、生産性が維持・向上した事例も少なくない。",
+            "さらに、増えた休日を資格取得や育児・介護に充てることで、離職率の低下や優秀な人材の確保にもつながる。働き方の選択肢を広げる意義は大きい。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (けいき)",
+              "meaningId": "catalyst; turning point"
+            },
+            {
+              "term": "undefined (いちりつに)",
+              "meaningId": "uniformly; across the board"
+            },
+            {
+              "term": "undefined (だいたいよういん)",
+              "meaningId": "replacement personnel"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n2-04__stim__1_5",
+          "kind": "passage",
+          "title": "社内資格取得支援制度の一部改定について",
+          "subtitle": "Partial Revision to the Company Certification Support Program",
+          "paragraphs": [
+            "社員各位\n人事部 研修課",
+            "平素より自己啓発に取り組んでいただき、感謝申し上げます。来月一日より、資格取得支援制度の補助条件を以下のとおり改定いたします。",
+            "従来は対象資格に合格した時点で受験料の全額を支給しておりましたが、今後は事前申請を行った社員に限り、合否にかかわらず受験料の半額を補助し、合格した場合に残りの半額を追加支給いたします。ただし、同一資格への補助は年度内二回までとし、事前申請のない事後請求は対象外となりますのでご注意ください。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (じこけいはつ)",
+              "meaningId": "self-development"
+            },
+            {
+              "term": "undefined (ごうひ)",
+              "meaningId": "pass or fail outcome"
+            },
+            {
+              "term": "undefined (じごせいきゅう)",
+              "meaningId": "retroactive reimbursement claim"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n2-04__stim__1_6",
+          "kind": "passage",
+          "title": "共同セミナー資料の最終確認のお願い",
+          "subtitle": "Final Review Request for Joint Seminar Slides",
+          "paragraphs": [
+            "株式会社みらいテック 営業部 高橋様\nいつも大変お世話になっております。北川商事の山本です。",
+            "来週木曜日に開催予定の共同セミナーにつきまして、先日いただいたご指摘を踏まえ、配布資料の修正版を添付いたしました。主な変更点は、十二ページ目の導入事例グラフを最新データへ差し替えた点と、最終ページの問い合わせ窓口を両社連名に改めた点です。",
+            "印刷会社への入稿締め切りが今週水曜日の正午となっております。お忙しいところ恐縮ですが、火曜日の夕方五時までにご確認いただき、修正の有無をご返信いただけますでしょうか。万一ご連絡がない場合でも、誤字などを見落とさないよう、水曜日の朝にお電話にて最終確認をさせていただきます。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (さしかえる)",
+              "meaningId": "to replace; swap out"
+            },
+            {
+              "term": "undefined (れんめい)",
+              "meaningId": "joint signatures / joint listing"
+            },
+            {
+              "term": "undefined (にゅうこう)",
+              "meaningId": "submitting copy/artwork to printer"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n2-04__stim__1_7",
+          "kind": "passage",
+          "title": "「選択肢が多すぎる」ことの負担",
+          "subtitle": "The Burden of Too Many Choices",
+          "paragraphs": [
+            "商品の種類が豊富であるほど消費者の満足度は高まる——そう考えるのは自然なことだ。ところが、実際の実験では、スーパーで二十四種類のジャムを試食させた場合より、六種類に絞った場合のほうが、購入にいたる割合がはるかに高かったという。",
+            "選択肢が過剰になると、比較検討すること自体が心理的な負担となり、「別のほうを選べばよかったのではないか」という後悔への恐れが判断を鈍らせる。良いサービスとは、単に数を増やすことではなく、利用者が迷わず選べるように適切に整理することなのかもしれない。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (しぼる)",
+              "meaningId": "to narrow down"
+            },
+            {
+              "term": "undefined (かじょう)",
+              "meaningId": "excessive; surplus"
+            },
+            {
+              "term": "undefined (にぶらせる)",
+              "meaningId": "to dull; slow down"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n2-04__stim__1_8",
+          "kind": "passage",
+          "title": "都市の「余白」としての街路樹",
+          "subtitle": "Street Trees as Urban \"Breathing Room\"",
+          "paragraphs": [
+            "都市の再開発が進む中で、維持管理のコストや落葉掃除の手間を理由に、街路樹の伐採が議論される場面が増えている。確かに、老朽化した大木が台風で倒れる危険や、根が歩道を持ち上げてしまう問題は無視できない。",
+            "しかし、街路樹を単なる「景観の飾り」としてだけ評価するのは早計である。真夏のアスファルト舗装の上で木陰が路面温度を十度以上も下げる効果は、高齢者や子どもにとって命を守るインフラにほかならない。",
+            "さらに、季節ごとに葉の色を変える木々の存在は、無機質になりがちなビル街に時間の流れと心理的な余白をもたらしてくれる。目先の管理費だけを見て撤去するのではなく、植え替えや適切な剪定を通じて、都市と緑が共存できる長期的な設計へ投資すべきではないだろうか。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (そうけい)",
+              "meaningId": "rash; premature"
+            },
+            {
+              "term": "undefined (むきしつ)",
+              "meaningId": "inorganic; cold and sterile"
+            },
+            {
+              "term": "undefined (せんてい)",
+              "meaningId": "pruning (trees)"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n2-04__stim__1_9",
+          "kind": "passage",
+          "title": "「ながらスマホ」と注意力の錯覚",
+          "subtitle": "Multitasking on Smartphones & the Illusion of Attention",
+          "paragraphs": [
+            "動画を見ながら勉強したり、歩きながらメッセージを送ったりする「マルチタスク」を得意だと自負する人は少なくない。しかし脳科学の研究によれば、人間の脳は実際には複数の知的作業を同時に処理しているわけではない。",
+            "起きているのは、ごく短い間隔で注意を素早く切り替える作業に過ぎない。しかも、この切り替えのたびに脳は余計なエネルギーを消費するため、一見効率的に見えても、結果的にはミスが増え、作業時間も長引きやすいのである。"
+          ],
+          "glossary": [
+            {
+              "term": "undefined (じふする)",
+              "meaningId": "to pride oneself on"
+            },
+            {
+              "term": "undefined (にすぎない)",
+              "meaningId": "is nothing more than ..."
+            },
+            {
+              "term": "undefined (ながびく)",
+              "meaningId": "to drag on / take longer"
+            }
+          ]
+        },
+        {
+          "id": "jlpt-n2-04__stim__1_10",
+          "kind": "notice",
+          "title": "情報検索：みなと大学 交換留学奨学金（秋期募集要項）",
+          "subtitle": "Pencarian Informasi (Jadwal & Pengumuman)",
+          "paragraphs": [
+            "【応募資格】以下のすべてを満たす学部2・3年生\n1. 直近の通算GPAが3.0以上であること\n2. 派遣先言語の基準を満たすこと（英語圏：TOEFL iBT 80以上またはIELTS 6.5以上／ドイツ語圏：独検2級以上）\n3. 他の給付型海外留学奨学金との併給は原則不可（ただし貸与型奨学金および渡航費補助のみの一時金は併給可）",
+            "【提出書類と締切】\n・申請書、成績証明書、語学スコア証明書の写し、指導教員の推薦書1通\n・締切：5月20日（火）17:00厳守（国際交流課窓口持参または学内ポータルアップロード。郵送不可）\n・面接試験：6月7日（土）※書類選考合格者のみ5月30日にメール通知"
+          ]
         }
       ],
       "questions": [
         {
-          "id": "jlpt-n2-04-q1",
+          "id": "jlpt-n2-04__moji-kanji-read__1_1",
           "number": 1,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -87,7 +284,7 @@
           "explanationId": "「簡略化」 (penyederhanaan) dibaca 「かんりゃくか」."
         },
         {
-          "id": "jlpt-n2-04-q2",
+          "id": "jlpt-n2-04__moji-kanji-read__1_2",
           "number": 2,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -105,7 +302,7 @@
           "explanationId": "「把握」 (memahami/menguasai informasi) dibaca 「はあく」."
         },
         {
-          "id": "jlpt-n2-04-q3",
+          "id": "jlpt-n2-04__moji-kanji-read__1_3",
           "number": 3,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -123,7 +320,7 @@
           "explanationId": "「深刻」 (serius/parah) dibaca 「しんこく」."
         },
         {
-          "id": "jlpt-n2-04-q4",
+          "id": "jlpt-n2-04__moji-kanji-read__1_4",
           "number": 4,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -141,7 +338,7 @@
           "explanationId": "「維持」 (mempertahankan) dibaca 「いじ」."
         },
         {
-          "id": "jlpt-n2-04-q5",
+          "id": "jlpt-n2-04__moji-kanji-read__1_5",
           "number": 5,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -159,7 +356,7 @@
           "explanationId": "「至る」 (mencapai titik) dibaca 「いたる」 → 「いたった」."
         },
         {
-          "id": "jlpt-n2-04-q6",
+          "id": "jlpt-n2-04__moji-kanji-read__1_6",
           "number": 6,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -177,7 +374,7 @@
           "explanationId": "「妥協」 (kompromi) dibaca 「だきょう」."
         },
         {
-          "id": "jlpt-n2-04-q7",
+          "id": "jlpt-n2-04__moji-kanji-read__1_7",
           "number": 7,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -195,7 +392,7 @@
           "explanationId": "「管理」 (pengelolaan) dibaca 「かんり」."
         },
         {
-          "id": "jlpt-n2-04-q8",
+          "id": "jlpt-n2-04__moji-kanji-read__1_8",
           "number": 8,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -213,7 +410,7 @@
           "explanationId": "「余儀なくされる」 (terpaksa) dibaca 「よぎなく」."
         },
         {
-          "id": "jlpt-n2-04-q9",
+          "id": "jlpt-n2-04__moji-kanji-read__1_9",
           "number": 9,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-read",
@@ -231,8 +428,26 @@
           "explanationId": "「課題」 (tantangan/agenda) dibaca 「かだい」."
         },
         {
-          "id": "jlpt-n2-04-q10",
+          "subTypeId": "moji-kanji-read",
+          "subTypeLabel": "Cara Baca Kanji (漢字読み)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>仲介</u>に関する記述がある。",
+          "choices": [
+            "じっきょう",
+            "しゅうとう",
+            "しょうかい",
+            "ちゅうかい"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Kosakata JLPT N2 「仲介」 (Perantara / Mediasi) dibaca 「ちゅうかい」.",
           "number": 10,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-kanji-read__1_10"
+        },
+        {
+          "id": "jlpt-n2-04__moji-kanji-write__1_11",
+          "number": 11,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -249,8 +464,8 @@
           "explanationId": "「おうじて」 (sesuai dengan) ditulis 「応じて」."
         },
         {
-          "id": "jlpt-n2-04-q11",
-          "number": 11,
+          "id": "jlpt-n2-04__moji-kanji-write__1_12",
+          "number": 12,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -267,8 +482,8 @@
           "explanationId": "「ちょうさ」 (penyelidikan/survei) ditulis 「調査」."
         },
         {
-          "id": "jlpt-n2-04-q12",
-          "number": 12,
+          "id": "jlpt-n2-04__moji-kanji-write__1_13",
+          "number": 13,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -285,8 +500,8 @@
           "explanationId": "「さくげん」 (pemangkasan anggaran) ditulis 「削減」."
         },
         {
-          "id": "jlpt-n2-04-q13",
-          "number": 13,
+          "id": "jlpt-n2-04__moji-kanji-write__1_14",
+          "number": 14,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-kanji-write",
           "subTypeLabel": "Penulisan Kanji (表記)",
@@ -303,8 +518,80 @@
           "explanationId": "「きちょう」 (berharga) ditulis 「貴重」."
         },
         {
-          "id": "jlpt-n2-04-q14",
-          "number": 14,
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>いぜん</u>に関する記述がある。",
+          "choices": [
+            "布石",
+            "難航",
+            "依然",
+            "紹介"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kosakata JLPT N2 「いぜん」 (Masih Tetap Seperti Semula) ditulis dengan kanji 「依然」.",
+          "number": 15,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-kanji-write__1_15"
+        },
+        {
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>いらい</u>に関する記述がある。",
+          "choices": [
+            "依頼",
+            "気象",
+            "横幅",
+            "委任"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kosakata JLPT N2 「いらい」 (Permintaan / Permohonan) ditulis dengan kanji 「依頼」.",
+          "number": 16,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-kanji-write__1_16"
+        },
+        {
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>いいん</u>に関する記述がある。",
+          "choices": [
+            "布石",
+            "移転",
+            "難航",
+            "委員"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Kosakata JLPT N2 「いいん」 (Anggota Komite) ditulis dengan kanji 「委員」.",
+          "number": 17,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-kanji-write__1_17"
+        },
+        {
+          "subTypeId": "moji-kanji-write",
+          "subTypeLabel": "Penulisan Kanji (表記)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "資料の中に、<u>かげん</u>に関する記述がある。",
+          "choices": [
+            "加減",
+            "北極",
+            "設立",
+            "命令"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kosakata JLPT N2 「かげん」 (Takaran / Kondisi) ditulis dengan kanji 「加減」.",
+          "number": 18,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-kanji-write__1_18"
+        },
+        {
+          "id": "jlpt-n2-04__moji-context__1_19",
+          "number": 19,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -321,8 +608,8 @@
           "explanationId": "Koordinasi/kolaborasi antardepartemen memakai 「連携」 (れんけい)."
         },
         {
-          "id": "jlpt-n2-04-q15",
-          "number": 15,
+          "id": "jlpt-n2-04__moji-context__1_20",
+          "number": 20,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -339,8 +626,8 @@
           "explanationId": "「裏付ける」 berarti mendukung/membuktikan kebenaran suatu hipotesis."
         },
         {
-          "id": "jlpt-n2-04-q16",
-          "number": 16,
+          "id": "jlpt-n2-04__moji-context__1_21",
+          "number": 21,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -357,8 +644,8 @@
           "explanationId": "「〜を受けて」 dalam bahasa bisnis berarti \"menyikapi / sebagai respons atas...\"."
         },
         {
-          "id": "jlpt-n2-04-q17",
-          "number": 17,
+          "id": "jlpt-n2-04__moji-context__1_22",
+          "number": 22,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-context",
           "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
@@ -375,8 +662,116 @@
           "explanationId": "Melebihi batas waktu yang ditetapkan memakai 「超過」 (ちょうか)."
         },
         {
-          "id": "jlpt-n2-04-q18",
-          "number": 18,
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "遅刻するなら、（　　　）事前に一本連絡を入れてほしかった。",
+          "choices": [
+            "せめて",
+            "かえって",
+            "むしろ",
+            "およそ"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「せめて」 berarti \"at least (modest minimum wish)\". Expresses the speaker's minimum acceptable wish when the ideal cannot be achieved (unlike 少なくとも which is objective).",
+          "number": 23,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-context__1_23"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "駅に着いたときには、最終バスは（　　　）出たあとだった。",
+          "choices": [
+            "せめて",
+            "ようやく",
+            "そろそろ",
+            "とっくに"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「とっくに」 berarti \"long ago; already (well before now)\". Emphasizes that something ended or happened much earlier than the listener realizes.",
+          "number": 24,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-context__1_24"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "ちょっとしたミスなんだから、（　　　）そんなに落ち込む必要はないよ。",
+          "choices": [
+            "とっくに",
+            "およそ",
+            "なにも",
+            "せめて"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「なにも」 berarti \"not necessarily (why go so far as to ~)\". In N2 usage (なにも～ことはない), expresses mild reproach: \"there's no need to go so far as to ~\".",
+          "number": 25,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-context__1_25"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "毎日履いていたスニーカーが、ついに（　　　）になってしまった。",
+          "choices": [
+            "すっきり",
+            "あっさり",
+            "ぼろぼろ",
+            "ぴかぴか"
+          ],
+          "answerIndex": 2,
+          "explanationId": "「ぼろぼろ」 berarti \"worn out; tattered; falling apart\". Used for tattered clothes/books, crumbling objects, or a body/heart completely battered.",
+          "number": 26,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-context__1_26"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "夕日に染まる海の美しさに、思わず（　　　）してしまった。",
+          "choices": [
+            "いらいら",
+            "うっとり",
+            "ぐったり",
+            "がっかり"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「うっとり」 berarti \"enchanted; mesmerized; entranced\". Describes being swept away in admiration by beautiful music, art, or scenery.",
+          "number": 27,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-context__1_27"
+        },
+        {
+          "subTypeId": "moji-context",
+          "subTypeLabel": "Kosakata Kontekstual (文脈規定)",
+          "format": "mcq",
+          "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "出張先の大阪で、大学時代の友人と（　　　）再会した。",
+          "choices": [
+            "ばったり",
+            "あっさり",
+            "ぐったり",
+            "ぴったり"
+          ],
+          "answerIndex": 0,
+          "explanationId": "「ばったり」 berarti \"unexpectedly running into; abruptly stopping\". Collocates heavily with 会う / 出会う (\"bump into someone unexpectedly on the street\").",
+          "number": 28,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-context__1_28"
+        },
+        {
+          "id": "jlpt-n2-04__moji-synonym__1_29",
+          "number": 29,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-synonym",
           "subTypeLabel": "Sinonim & Makna (言い換え類義)",
@@ -393,8 +788,8 @@
           "explanationId": "「簡潔」 berarti ringkas, padat, dan jelas (短くてわかりやすい)."
         },
         {
-          "id": "jlpt-n2-04-q19",
-          "number": 19,
+          "id": "jlpt-n2-04__moji-synonym__1_30",
+          "number": 30,
           "sectionId": "gengo-dokkai",
           "subTypeId": "moji-synonym",
           "subTypeLabel": "Sinonim & Makna (言い換え類義)",
@@ -411,8 +806,98 @@
           "explanationId": "「一時的」 berarti sementara / jangka pendek (その場限りの)."
         },
         {
-          "id": "jlpt-n2-04-q20",
-          "number": 20,
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "一日中引っ越しの荷物を運んで、もう<u>ぐったり</u>だ。",
+          "choices": [
+            "diam tidak bergerak; menatap lekat; menahan sabar",
+            "lemas kehabisan tenaga; lunglai",
+            "sekilas terlintas; mendadak tanpa sengaja",
+            "keahlian praktis; kiat pelaksanaan"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「ぐったり」 bermakna \"lemas kehabisan tenaga; lunglai\".",
+          "number": 31,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-synonym__1_31"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "多様化する消費者の<u>ニーズ</u>に応える商品を開発した。",
+          "choices": [
+            "lebih baik; malahan; justru lebih cocok",
+            "semakin; kian bertambah",
+            "kemungkinan besar (ragam formal)",
+            "kebutuhan; permintaan pasar/pelanggan"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「ニーズ」 bermakna \"kebutuhan; permintaan pasar/pelanggan\".",
+          "number": 32,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-synonym__1_32"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "新しい事業には常に一定の<u>リスク</u>が伴う。",
+          "choices": [
+            "belum tentu; tidak selalu demikian",
+            "risiko; bahaya potensial",
+            "kira-kira; kurang lebih; secara keseluruhan",
+            "setidaknya; paling tidak"
+          ],
+          "answerIndex": 1,
+          "explanationId": "「リスク」 bermakna \"risiko; bahaya potensial\".",
+          "number": 33,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-synonym__1_33"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "利用者からの<u>フィードバック</u>を次のアップデートに活かした。",
+          "choices": [
+            "tidak perlu sampai sebegitunya",
+            "meskipun begitu; namun demikian",
+            "sudah lama sekali; jauh-jauh hari sebelumnya",
+            "umpan balik; tanggapan membangun"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「フィードバック」 bermakna \"umpan balik; tanggapan membangun\".",
+          "number": 34,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-synonym__1_34"
+        },
+        {
+          "subTypeId": "moji-synonym",
+          "subTypeLabel": "Sinonim & Makna (言い換え類義)",
+          "format": "mcq",
+          "prompt": "＿＿＿のことばと意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "<u>そもそも</u>、この調査の目的は何だったでしょうか。",
+          "choices": [
+            "selanjutnya; sebagai catatan tambahan",
+            "yakni; yaitu (ragam formal)",
+            "lalu terjadilah; maka (hasil tak terduga)",
+            "pada dasarnya; sedari awal"
+          ],
+          "answerIndex": 3,
+          "explanationId": "「そもそも」 bermakna \"pada dasarnya; sedari awal\".",
+          "number": 35,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__moji-synonym__1_35"
+        },
+        {
+          "id": "jlpt-n2-04__bunpou-sentence__1_36",
+          "number": 36,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -429,8 +914,8 @@
           "explanationId": "「〜に伴って」 berarti \"seiring dengan perubahan A, terjadi pula perubahan B\"."
         },
         {
-          "id": "jlpt-n2-04-q21",
-          "number": 21,
+          "id": "jlpt-n2-04__bunpou-sentence__1_37",
+          "number": 37,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -447,8 +932,8 @@
           "explanationId": "「〜を問わず」 berarti \"tanpa memandang / tidak mempersoalkan (usia/gender)\"."
         },
         {
-          "id": "jlpt-n2-04-q22",
-          "number": 22,
+          "id": "jlpt-n2-04__bunpou-sentence__1_38",
+          "number": 38,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -465,8 +950,8 @@
           "explanationId": "「〜にもかかわらず」 menyatakan hasil yang bertolak belakang dengan upaya sebelumnya."
         },
         {
-          "id": "jlpt-n2-04-q23",
-          "number": 23,
+          "id": "jlpt-n2-04__bunpou-sentence__1_39",
+          "number": 39,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -483,8 +968,8 @@
           "explanationId": "「〜だけあって」 memuji sesuatu yang memang sepadan dengan status/pengalamannya."
         },
         {
-          "id": "jlpt-n2-04-q24",
-          "number": 24,
+          "id": "jlpt-n2-04__bunpou-sentence__1_40",
+          "number": 40,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -501,8 +986,8 @@
           "explanationId": "「V辞書形 + ほかない」 (\"tidak ada jalan lain selain mengubah kesadaran...\")."
         },
         {
-          "id": "jlpt-n2-04-q25",
-          "number": 25,
+          "id": "jlpt-n2-04__bunpou-sentence__1_41",
+          "number": 41,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -519,8 +1004,8 @@
           "explanationId": "「Vます + かねない」 menyatakan kemungkinan terjadinya hal negatif/berbahaya."
         },
         {
-          "id": "jlpt-n2-04-q26",
-          "number": 26,
+          "id": "jlpt-n2-04__bunpou-sentence__1_42",
+          "number": 42,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -537,8 +1022,8 @@
           "explanationId": "「AはもとよりBも」 berarti \"jangankan A (sudah pasti), B pun juga (dilarang)\"."
         },
         {
-          "id": "jlpt-n2-04-q27",
-          "number": 27,
+          "id": "jlpt-n2-04__bunpou-sentence__1_43",
+          "number": 43,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -555,8 +1040,8 @@
           "explanationId": "「〜に先立って」 berarti \"mendahului / sebelum pelaksanaan (penerapan sistem baru)\"."
         },
         {
-          "id": "jlpt-n2-04-q28",
-          "number": 28,
+          "id": "jlpt-n2-04__bunpou-sentence__1_44",
+          "number": 44,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-sentence",
           "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
@@ -573,8 +1058,98 @@
           "explanationId": "「〜にもかかわらず」 menyatakan kontras kuat (\"meskipun kondisi badan buruk, tetap berlari sampai finis\")."
         },
         {
-          "id": "jlpt-n2-04-q29",
-          "number": 29,
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "この商品が売れているのは、品質が高いから（　　　）。",
+          "choices": [
+            "にかかわらず",
+            "にすぎない",
+            "にくわえて",
+            "にほかならない"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pola 「～にほかならない」 bermakna \"is none other than ~; is precisely because of ~\". Struktur: Noun / Clause + から + にほかならない.",
+          "number": 45,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-sentence__1_45"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "留学生活を始める（　　　）、明確な目標を立てた。",
+          "choices": [
+            "をめぐって",
+            "にかけて",
+            "にわたって",
+            "にあたって"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pola 「～にあたって」 bermakna \"on the occasion of ~; when embarking on ~\". Struktur: Verb (dictionary form) / Noun + にあたって / にあたり.",
+          "number": 46,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-sentence__1_46"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "台風の影響で、全国（　　　）大雨が降った。",
+          "choices": [
+            "にあたって",
+            "にそって",
+            "をめぐって",
+            "にわたって"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pola 「～にわたって」 bermakna \"over / throughout / spanning (time, distance, or fields)\". Struktur: Noun + にわたって / にわたり / にわたる + Noun.",
+          "number": 47,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-sentence__1_47"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "消費税の引き上げ（　　　）、国会で議論が交わされた。",
+          "choices": [
+            "をめぐって",
+            "にもとづいて",
+            "にわたって",
+            "にそって"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pola 「～をめぐって」 bermakna \"concerning ~; surrounding ~ (dispute, debate, or competition)\". Struktur: Noun + をめぐって / をめぐる + Noun.",
+          "number": 48,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-sentence__1_48"
+        },
+        {
+          "subTypeId": "bunpou-sentence",
+          "subTypeLabel": "Tata Bahasa Kalimat (文の文法)",
+          "format": "mcq",
+          "prompt": "次の文の（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "promptSub": "高齢である（　　　）、彼は毎年マラソンを完走する。",
+          "choices": [
+            "にかかわらず",
+            "にしたがって",
+            "にくわえて",
+            "にもかかわらず"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pola 「～にもかかわらず」 bermakna \"in spite of ~; despite ~ (formal)\". Struktur: Plain form (drop だ) / Noun + にもかかわらず.",
+          "number": 49,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-sentence__1_49"
+        },
+        {
+          "id": "jlpt-n2-04__bunpou-star__1_50",
+          "number": 50,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-star",
           "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
@@ -596,8 +1171,8 @@
           "explanationId": "Urutan tepat: をめぐって → ★住民と → 行政 → の間で (Terkait rencana pembangunan ulang kawasan ini, perdebatan antara warga dan pemerintah masih berlanjut)."
         },
         {
-          "id": "jlpt-n2-04-q30",
-          "number": 30,
+          "id": "jlpt-n2-04__bunpou-star__1_51",
+          "number": 51,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-star",
           "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
@@ -619,8 +1194,8 @@
           "explanationId": "Urutan tepat: 努力 → の末に → ★ついに → 最優秀賞を (Berkat usaha gigihnya yang tekun, ia akhirnya berhasil meraih penghargaan terbaik)."
         },
         {
-          "id": "jlpt-n2-04-q31",
-          "number": 31,
+          "id": "jlpt-n2-04__bunpou-star__1_52",
+          "number": 52,
           "sectionId": "gengo-dokkai",
           "subTypeId": "bunpou-star",
           "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
@@ -642,13 +1217,129 @@
           "explanationId": "Urutan tepat: に伴い → 各地で → ★農作物への → 被害が (Seiring kenaikan suhu, kerusakan pada hasil pertanian di berbagai daerah makin parah)."
         },
         {
-          "id": "jlpt-n2-04-q32",
-          "number": 32,
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "starTemplate": {
+            "before": "長年の　研究が",
+            "after": "新薬が開発された。",
+            "starSlotIndex": 1
+          },
+          "choices": [
+            "実を結び",
+            "ついに",
+            "少ない",
+            "副作用の"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Urutan gramatikal yang tepat: 1. 実を結び → 【★ ついに】 → 3. 副作用の → 4. 少ない. Kalimat utuh: 「長年の　研究が 実を結び ついに 副作用の 少ない 新薬が開発された。」 (Penelitian bertahun-tahun membuahkan hasil, akhirnya obat baru minim efek samping dikembangkan).",
+          "number": 53,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-star__1_53"
+        },
+        {
+          "subTypeId": "bunpou-star",
+          "subTypeLabel": "Susun Kalimat ★ (文の組み立て)",
+          "format": "star-order",
+          "prompt": "次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "starTemplate": {
+            "before": "今回の　調査結果を",
+            "after": "見直す方針だ。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "来年度の",
+            "踏まえて",
+            "カリキュラムを",
+            "大幅に"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Urutan gramatikal yang tepat: 1. 踏まえて → 2. 来年度の → 【★ カリキュラムを】 → 4. 大幅に. Kalimat utuh: 「今回の　調査結果を 踏まえて 来年度の カリキュラムを 大幅に 見直す方針だ。」 (Berdasarkan hasil survei kali ini, kebijakan kami adalah meninjau ulang kurikulum tahun depan secara besar-besaran).",
+          "number": 54,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-star__1_54"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n2-04__stim__1_1",
+          "prompt": "[ 1 ] に入る最もよいものはどれですか。",
+          "choices": [
+            "ほかならない",
+            "すぎない",
+            "とどまらない",
+            "かぎらない"
+          ],
+          "answerIndex": 2,
+          "explanationId": "\"単なる〜にとどまらない\" berarti \"tidak terbatas hanya pada...\".",
+          "number": 55,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-passage__1_55"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n2-04__stim__1_1",
+          "prompt": "[ 2 ] に入る最もよいものはどれですか。",
+          "choices": [
+            "わりに",
+            "ものの",
+            "ものを",
+            "ことで"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Menyatakan cara kolaboratif yang menumbuhkan rasa memiliki → \"企画することで\".",
+          "number": 56,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-passage__1_56"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n2-04__stim__1_1",
+          "prompt": "[ 3 ] に入る最もよいものはどれですか。",
+          "choices": [
+            "さえ",
+            "しか",
+            "にも",
+            "ほど"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Menambahkan dampak positif lanjutan (\"bahkan juga berujung pada peningkatan keamanan\") → \"〜にもつながっていく\".",
+          "number": 57,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-passage__1_57"
+        },
+        {
+          "subTypeId": "bunpou-passage",
+          "subTypeLabel": "Tata Bahasa Wacana (文章の文法)",
+          "format": "cloze",
+          "stimulusId": "jlpt-n2-04__stim__1_1",
+          "prompt": "[ 4 ] に入る最もよいものはどれですか。",
+          "choices": [
+            "求めさせている",
+            "求めかねない",
+            "求められている",
+            "求めるわけがない"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kesimpulan objektif yang pasif (\"dibutuhkan/dituntut bagi penataan kota masa depan\") → \"求められている\".",
+          "number": 58,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__bunpou-passage__1_58"
+        },
+        {
+          "id": "jlpt-n2-04__dokkai-short__1_59",
+          "number": 59,
           "sectionId": "gengo-dokkai",
           "subTypeId": "dokkai-short",
           "subTypeLabel": "Membaca Pendek (短文読解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n2-04-read-1",
+          "stimulusId": "jlpt-n2-04__stim__1_2",
           "prompt": "ハイブリッド型勤務へ移行する企業が増えている理由として最も適切なものはどれか。",
           "choices": [
             "通勤時間を増やして社員の健康を管理するため",
@@ -658,28 +1349,898 @@
           ],
           "answerIndex": 1,
           "explanationId": "Perusahaan beralih ke sistem hibrida untuk mengatasi berkurangnya obrolan/ide tatap muka sambil mempertahankan fleksibilitas kerja jarak jauh."
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_3",
+          "prompt": "図書館が商業施設と異なる点として、筆者は何を挙げていますか。",
+          "choices": [
+            "最新の雑誌やカフェメニューが充実している点。",
+            "商品を購入しなくても誰でも滞在できる点。",
+            "二十四時間いつでも利用できる点。",
+            "会話が完全に禁止されている点。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 2 highlights that unlike commercial spaces, anyone can stay in a library without purchasing anything.",
+          "number": 60,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_60"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_3",
+          "prompt": "これからの図書館に求められる工夫とは何ですか。",
+          "choices": [
+            "静粛エリアを廃止し、全館で会話を自由にする。",
+            "音のレベルに応じて区域を分け、多様な利用者が共存できるようにする。",
+            "図書館を商業施設の中に移転させる。",
+            "子ども連れの利用時間を平日のみに制限する。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 3 concludes that zoning by sound level (音のレベルに応じて区域分けする工夫) enables quiet readers and social visitors to coexist.",
+          "number": 61,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_61"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_4",
+          "prompt": "文章Aでは、週休三日制を試行した企業でどのような変化が起きたと述べていますか。",
+          "choices": [
+            "会議が増えて業務が複雑になった。",
+            "無駄の見直しやデジタル化が進み、生産性が維持または向上した例がある。",
+            "給与を二割減らしたことで利益が拡大した。",
+            "すべての社員が副業を始めた。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Passage A notes that cutting meeting time and digitalizing workflows helped maintain or boost productivity.",
+          "number": 62,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_62"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_4",
+          "prompt": "文章Bが指摘している問題点はどれですか。",
+          "choices": [
+            "大企業では絶対に生産性が上がらないこと。",
+            "人手不足の業種での人員確保や、一日の勤務時間圧縮による疲労の懸念。",
+            "社員が休日の過ごし方を見つけられないこと。",
+            "デジタル化にかかる費用が高すぎること。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Passage B warns about staffing shortages in healthcare/retail/care and increased fatigue from compressed 10-hour workdays.",
+          "number": 63,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_63"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_4",
+          "prompt": "子育て世代への影響について、AとBの捉え方の違いはどれですか。",
+          "choices": [
+            "AもBも、子育て世代には必ず悪影響があると考えている。",
+            "Aは休日を育児に充てられる利点を挙げ、Bは一日の勤務圧縮が負担増につながるおそれを指摘している。",
+            "Aは子育て世代を対象外としており、Bは子育て世代のみ導入すべきだとしている。",
+            "両者とも子育てへの影響には触れていない。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Passage A sees the extra day off as helpful for childcare, whereas Passage B warns compressed 10-hour workdays could increase burdens on parenting households.",
+          "number": 64,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_64"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_5",
+          "prompt": "改定後、事前申請をして試験を受けたが不合格だった社員はどうなりますか。",
+          "choices": [
+            "補助は一切受けられない。",
+            "受験料の半額が補助される。",
+            "受験料の全額が補助される。",
+            "来年度まで同じ試験の補助を申請できない。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: With an advance application, half of the fee is subsidized regardless of pass or fail (合否にかかわらず受験料の半額を補助), up to twice per fiscal year.",
+          "number": 65,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_65"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_5",
+          "prompt": "新制度で補助を受けられないケースはどれですか。",
+          "choices": [
+            "事前申請をして同じ資格を年度内に二回目受験した。",
+            "事前申請をせず、合格後に領収書を出して請求した。",
+            "事前申請をして一度目で合格した。",
+            "別の対象資格に事前申請をして受験した。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: The notice warns that retroactive claims without an advance application (事前申請のない事後請求) are ineligible.",
+          "number": 66,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_66"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_6",
+          "prompt": "高橋さんがいつまでに返信するよう頼まれていますか。",
+          "choices": [
+            "今週火曜日の午後五時まで",
+            "今週水曜日の正午まで",
+            "今週水曜日の夕方まで",
+            "来週木曜日の朝まで"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penjelasan: The printer deadline is Wednesday noon, so Yamamoto asks Takahashi to reply by 5:00 PM on Tuesday.",
+          "number": 67,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_67"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_6",
+          "prompt": "火曜日の夕方までに高橋さんから返信がなかった場合、山本さんはどうしますか。",
+          "choices": [
+            "確認なしでそのまま印刷会社へ入稿する。",
+            "水曜日の朝に電話で最終確認をする。",
+            "共同セミナーの開催を延期する。",
+            "十二ページ目のグラフを削除して印刷する。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: The final sentence says Yamamoto will phone Takahashi on Wednesday morning for final confirmation rather than submitting unchecked.",
+          "number": 68,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_68"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_7",
+          "prompt": "選択肢が多すぎると購入が減るのはなぜだと書かれていますか。",
+          "choices": [
+            "種類が多いと一つひとつの品質が必ず落ちるから。",
+            "比較が心理的負担になり、後悔への恐れが判断を鈍らせるから。",
+            "試食だけでお腹がいっぱいになってしまうから。",
+            "値段が高い商品ばかり並んでいるから。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 2 attributes it to the psychological burden of comparing too many items and fear of regret dulling decisions.",
+          "number": 69,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_69"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_7",
+          "prompt": "筆者が考える「良いサービス」に最も近いのはどれですか。",
+          "choices": [
+            "利用者が迷わず選べるように選択肢を適切に整理すること。",
+            "可能な限り多くのバリエーションを全て提示すること。",
+            "商品を一種類だけに限定すること。",
+            "試食や無料体験を廃止すること。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penjelasan: The closing sentence defines good service as appropriately curating options so users can choose without hesitation.",
+          "number": 70,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_70"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_8",
+          "prompt": "筆者が街路樹を「命を守るインフラ」と呼んでいる理由は何ですか。",
+          "choices": [
+            "台風のときに強風を完全に防いでくれるから。",
+            "真夏の路面温度を大きく下げる木陰を作ってくれるから。",
+            "落葉が地域の肥料として売れるから。",
+            "歩道の舗装を丈夫にしてくれるから。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Paragraph 2 points to tree shade lowering midsummer asphalt temperatures by more than 10°C, protecting seniors and children.",
+          "number": 71,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_71"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_8",
+          "prompt": "街路樹の問題に対する筆者の主張はどれですか。",
+          "choices": [
+            "安全のため老朽化した木を含め街路樹はすべて撤去すべきだ。",
+            "管理費を抑えるため、落葉掃除は住民の義務にすべきだ。",
+            "目先のコストだけで撤去せず、植え替えや剪定など共存のための長期設計に投資すべきだ。",
+            "街路樹は公園の中だけに残し、道路沿いには植えないほうがいい。"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: The closing sentence argues against short-sighted removal and favors investing in replanting, pruning, and long-term coexistence.",
+          "number": 72,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_72"
+        },
+        {
+          "subTypeId": "dokkai-short",
+          "subTypeLabel": "Membaca Pendek (短文読解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_9",
+          "prompt": "脳科学の視点から見た「マルチタスク」の実態はどれか。",
+          "choices": [
+            "複数の知的作業を完全に同時進行できる能力",
+            "注意を短時間で頻繁に切り替えている状態",
+            "訓練すれば脳のエネルギー消費を半分にできる技術",
+            "若い世代にだけ備わった新しい集中法"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: The text states the brain is not doing simultaneous processing; it is merely switching attention rapidly (\"ごく短い間隔で注意を素早く切り替える作業に過ぎない\"), burning extra energy and increasing errors.",
+          "number": 73,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-short__1_73"
+        },
+        {
+          "subTypeId": "dokkai-info",
+          "subTypeLabel": "Pencarian Informasi (情報検索)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_10",
+          "prompt": "次の4人の学生のうち、応募資格を満たしているのは誰ですか。",
+          "choices": [
+            "学部2年・GPA 3.2・IELTS 6.5・国の貸与型奨学金を受給中（英語圏希望）",
+            "学部4年・GPA 3.8・TOEFL iBT 95・奨学金なし（英語圏希望）",
+            "学部3年・GPA 2.9・TOEFL iBT 88・奨学金なし（英語圏希望）",
+            "学部2年・GPA 3.5・IELTS 7.0・民間の給付型海外留学奨学金を受給中（英語圏希望）"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Syarat: mahasiswa tahun 2–3, GPA ≥ 3.0, IELTS ≥ 6.5, dan beasiswa pinjaman (貸与型) diperbolehkan rangkap.",
+          "number": 74,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-info__1_74"
+        },
+        {
+          "subTypeId": "dokkai-info",
+          "subTypeLabel": "Pencarian Informasi (情報検索)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__1_10",
+          "prompt": "書類の提出方法と選考スケジュールについて、要項の内容と合っているものはどれですか。",
+          "choices": [
+            "5月20日消印有効で郵送すれば受理される。",
+            "応募者全員が6月7日の面接試験を受ける必要がある。",
+            "5月20日17時までにポータルまたは窓口で提出し、書類合格者のみ6月7日に面接を受ける。",
+            "指導教員の推薦書は面接当日に持参すればよい。"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Pos tidak diterima (\"郵送不可\"), batas 20 Mei pukul 17.00 lewat portal/loket, dan hanya peserta lulus seleksi berkas yang ikut wawancara 7 Juni.",
+          "number": 75,
+          "sectionId": "gengo-dokkai",
+          "id": "jlpt-n2-04__dokkai-info__1_75"
         }
       ]
     },
     {
       "id": "choukai",
-      "order": 2,
       "title": "Menyimak (Choukai)",
-      "nativeTitle": "聴解",
-      "timeLimitSec": 1200,
+      "timeLimitSec": 3000,
       "isListening": true,
       "maxAudioPlays": 1,
-      "instructionsId": "Dengarkan rekaman dialog bahasa Jepang dengan saksama lalu pilih jawaban paling tepat.",
       "subTypes": [
+        {
+          "id": "choukai-kadai",
+          "label": "Pemahaman Tugas (課題理解)",
+          "count": 10
+        },
+        {
+          "id": "choukai-point",
+          "label": "Pemahaman Poin Kunci (ポイント理解)",
+          "count": 5
+        },
         {
           "id": "choukai-gaiyou",
           "label": "Pemahaman Garis Besar (概要理解)",
-          "count": 1
+          "count": 9
+        },
+        {
+          "id": "choukai-quick",
+          "label": "Respons Cepat (即時応答)",
+          "count": 6
         }
       ],
       "stimuli": [
         {
-          "id": "jlpt-n2-04-aud-1",
+          "id": "jlpt-n2-04__stim__2_1",
+          "kind": "audio",
+          "title": "取引先からの会食の誘いを丁重に断る",
+          "subtitle": "Quick Response: Gracefully Declining a Client's Dinner Invitation",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "商談の後、取引先の担当者から食事に誘われました。別の予定があって断るとき、何と言いますか。",
+              "translationId": "After a business meeting, a client invites you to dinner, but you have a prior engagement. How should you reply?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Client",
+              "role": "male",
+              "text": "このあと、よかったら近くで軽くお食事でもいかがですか。",
+              "translationId": "If you're free afterward, how about grabbing a light dinner nearby?",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "別の予定があるとき、何と言いますか。",
+              "translationId": "How should you tactfully decline?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_2",
+          "kind": "audio",
+          "title": "新アプリ公開前の不具合対応",
+          "subtitle": "Handling a Bug Before Launching a New App",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "IT企業で女のマネージャーと男のエンジニアが話しています。男のエンジニアはこれからまず何をしますか。",
+              "translationId": "A female manager and male engineer talk at a tech company. What will the engineer do first?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Engineer",
+              "role": "male",
+              "text": "部長、明日公開予定のアプリなんですが、古い端末で決済画面が崩れる不具合が見つかりました。",
+              "translationId": "Manager, for the app slated for launch tomorrow, we found a bug where the checkout screen layout breaks on older devices.",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Manager",
+              "role": "female",
+              "text": "決済画面は致命的ね。修正にはどのくらいかかりそう？",
+              "translationId": "The checkout screen is critical. How long will the fix take?",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Engineer",
+              "role": "male",
+              "text": "原因は特定できたので、三時間ほどあれば直せます。すぐ修正作業に入りましょうか。それとも広報部に延期の可能性を伝えたほうがいいですか。",
+              "translationId": "I've identified the cause, so I can fix it in about three hours. Should I jump right into fixing it, or tell PR about a possible delay?",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Manager",
+              "role": "female",
+              "text": "広報への連絡とテスト端末の手配は私がやっておくわ。あなたは最優先でコードの修正を進めて。終わり次第、再テストを回しましょう。",
+              "translationId": "I'll handle notifying PR and arranging test devices. You prioritize fixing the code right away. As soon as it's done, let's run re-testing.",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "男のエンジニアはこれからまず何をしますか。",
+              "translationId": "What will the male engineer do first?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_3",
+          "kind": "audio",
+          "title": "取引先からの納期前倒しの相談",
+          "subtitle": "Quick Response: Responding Tactfully to a Rush Deadline Request",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "取引先の担当者から相談されました。何と言いますか。",
+              "translationId": "A client representative asks you a favor. What is the most appropriate business response?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Client",
+              "role": "male",
+              "text": "恐れ入りますが、来週金曜納品の分、なんとか水曜までに前倒ししていただけませんか。",
+              "translationId": "I apologize for asking, but could you possibly move next Friday's delivery forward to Wednesday?",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "何と言いますか。",
+              "translationId": "What is the most appropriate reply?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_4",
+          "kind": "audio",
+          "title": "社内研修プログラムの改定",
+          "subtitle": "Revising Corporate Training",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "人事部の二人が新入社員研修について話しています。女の人はまず何の作業に取りかかりますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "男",
+              "role": "male",
+              "text": "来年度の新人研修、例年の座学中心の構成を見直したいんだ。現場から「実践的な演習を増やしてほしい」という声が強くてね。",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "女",
+              "role": "female",
+              "text": "承知しました。外部講師の選定から進めましょうか。",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "男",
+              "role": "male",
+              "text": "いや、講師を決める前に、まず各部署の配属先にヒアリングして、具体的にどんなスキルが不足しているか洗い出してほしいんだ。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "女の人はまず何をしますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_5",
+          "kind": "audio",
+          "title": "海外取引先との契約交渉",
+          "subtitle": "Overseas Contract Negotiation",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "営業部で課長と社員が話しています。社員は明日の会議までに何を準備しますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "社員",
+              "role": "male",
+              "text": "シンガポール社から納期短縮の要望が来ています。生産ラインを増やせば対応可能ですが、輸送費が15％ほど上がります。",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "課長",
+              "role": "female",
+              "text": "なるほど。先方もコスト増は避けたいはずだから、納期重視案とコスト重視案の二通りの見積もりを作って、明日プレゼンできるようにしておいて。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "社員は明日の会議までに何を準備しますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_6",
+          "kind": "audio",
+          "title": "システム障害の復旧報告",
+          "subtitle": "System Outage Recovery Report",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "IT部門でリーダーと担当者が話しています。担当者はこのあとすぐ何を行いますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "担当",
+              "role": "female",
+              "text": "決済サーバーの障害ですが、バックアップ回線への切り替えが完了し、正常に稼働し始めました。",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "リーダー",
+              "role": "male",
+              "text": "よし、まずは公式サイトに復旧完了のお知らせを掲載してくれ。原因の詳しい分析レポートはその後で構わないから。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "担当者はまず何をしますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_7",
+          "kind": "audio",
+          "title": "社内報のインタビュー企画",
+          "subtitle": "Company Newsletter Interview",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "広報チームで二人が話しています。女の人は今日中に何をする必要がありますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "女",
+              "role": "female",
+              "text": "次号の社内報、新工場の工場長へのインタビュー日程が来週水曜に決まりました。",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "男",
+              "role": "male",
+              "text": "よかった。じゃあ、事前に先方が回答を準備できるよう、質問項目のリストを今日中にメールで送っておいてくれる？カメラマンの手配は僕が進めておくよ。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "女の人は今日中に何をしますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_8",
+          "kind": "audio",
+          "title": "学会ポスターの印刷手配",
+          "subtitle": "Conference Poster Printing",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "研究室で教授と院生が話しています。院生はこのあと何を確認しますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "院生",
+              "role": "male",
+              "text": "学会ポスターのデータが完成しました。大学の印刷センターに発注しようと思います。",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "教授",
+              "role": "female",
+              "text": "布製印刷にすると折りたたんでスーツケースに入れられて便利だよ。ただ、通常より日数がかかるから、出発日に間に合うか納期を先に問い合わせてごらん。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "院生はこのあと何を確認しますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_9",
+          "kind": "audio",
+          "title": "取引先訪問の持ち物",
+          "subtitle": "Client Visit Materials",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "営業部の二人が外出前に話しています。男の人は何をカバンに入れますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "女",
+              "role": "female",
+              "text": "そろそろ出発の時間ですよ。新製品のサンプルと会社案内は持ちましたか。",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "男",
+              "role": "male",
+              "text": "はい、両方入れました。見積書はデータで送ってありますよね？",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "女",
+              "role": "female",
+              "text": "ええ、でも先方の部長は紙で見るのを好まれるので、一応三部だけ印刷して持って行ってください。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "男の人は追加で何を持って行きますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_10",
+          "kind": "audio",
+          "title": "社内アンケートの回収率向上",
+          "subtitle": "Improving Internal Survey Response",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "総務部の二人が従業員アンケートについて話しています。女の人は次に何をしますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "男",
+              "role": "male",
+              "text": "満足度アンケートの回答率がまだ45％しかないんだ。締切まであと三日だよ。",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "女",
+              "role": "female",
+              "text": "メールだけだと埋もれてしまいますね。社内チャットにリマインダーを流して、回答時間が3分で終わることを明記しましょう。",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "男",
+              "role": "male",
+              "text": "いいね、すぐ投稿を頼める？",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "女の人はこれから何をしますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_11",
+          "kind": "audio",
+          "title": "社員食堂のメニュー改革",
+          "subtitle": "Cafeteria Menu Reform",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "健康経営担当者へのインタビューを聞いています。利用率が上がった決め手は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "担当",
+              "role": "female",
+              "text": "最初はカロリー表示を大きく出しましたが、かえって「味気なさそう」と敬遠されました。そこで表示は控えめにし、地元野菜を使った季節限定メニューを前面に出したところ、結果的に健康的な選択をする社員が増えたのです。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "社員食堂の利用率が上がった決め手は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_12",
+          "kind": "audio",
+          "title": "子ども向けプログラミング教育",
+          "subtitle": "Coding Education for Children",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "教育評論家がプログラミング教育の意義について話しています。本来の目的は何だと言っていますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "評論家",
+              "role": "female",
+              "text": "よく誤解されますが、小学校のプログラミング教育は全員をプログラマーに育てることが目的ではありません。課題を小さく分解し、筋道を立てて解決策を組み立てる「論理的思考力」を養うことに真の意義があります。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "評論家が述べるプログラミング教育の本来の目的は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_13",
+          "kind": "audio",
+          "title": "都市養蜂の広がり",
+          "subtitle": "Urban Beekeeping Trend",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "ニュースでビルの屋上で行う養蜂について紹介しています。蜂蜜生産以外のメリットとして挙げられたのは何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "記者",
+              "role": "female",
+              "text": "都心のオフィスビル屋上でミツバチを育てる取り組みが広がっています。採れた蜂蜜を地域ブランドとして販売できるだけでなく、ミツバチが周囲の公園や街路樹の受粉を助けることで、都市全体の生態系が豊かになる効果も確認されています。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "蜂蜜の販売以外に挙げられた都市養蜂のメリットは何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_14",
+          "kind": "audio",
+          "title": "都市型農業の可能性",
+          "subtitle": "Potential of Urban Agriculture",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "テレビ番組で都市農業の専門家が話しています。ビルの屋上農園がもたらす意外な副次効果は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "専門家",
+              "role": "female",
+              "text": "商業ビルの屋上で野菜を育てる取り組みは、新鮮な食材を輸送コストなしで供給できるだけでなく、植物の蒸散作用によって建物の表面温度を下げ、夏場の冷房エネルギーを大幅に抑える効果も確認されています。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "食材供給以外に挙げられている屋上農園の効果は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_15",
+          "kind": "audio",
+          "title": "書店生き残りの工夫",
+          "subtitle": "How Bookstores Survive",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "ラジオで独立系書店の店主がインタビューに答えています。ネット書店にはない強みとして何を挙げていますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "店主",
+              "role": "male",
+              "text": "欲しい本がすでに決まっているならネット通販のほうが速くて便利です。しかし実店舗には、別のテーマを探している途中で思いがけない一冊と出会う「偶然の発見」があります。当店ではジャンルを横断した独自の棚づくりで、その出会いを演出しています。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "店主が実店舗の強みとして挙げている点は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_16",
           "kind": "audio",
           "title": "Chōkai N2 · Kuliah Desain Universal",
           "audioLocale": "ja-JP",
@@ -694,17 +2255,721 @@
               "pauseAfterMs": 420
             }
           ]
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_17",
+          "kind": "audio",
+          "title": "音声コンテンツの成長",
+          "subtitle": "Growth of Audio Content",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "メディア評論家がポッドキャストの普及について話しています。音声メディアが支持される背景は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "評論家",
+              "role": "female",
+              "text": "動画配信サービスが飽和するなか、ポッドキャストなどの音声メディアが急成長しています。最大の理由は「ながら聴き」ができる点です。通勤中や家事の最中など、目と手がふさがっている時間を有効活用したい現代人の生活リズムに見事に合致したと言えます。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "音声メディアが急成長している最大の理由は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_18",
+          "kind": "audio",
+          "title": "図書館の電子貸出",
+          "subtitle": "Public E-Book Lending",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "自治体ニュースで電子図書館の導入効果を紹介しています。特に利用が増えている層はどこですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "キャスター",
+              "role": "female",
+              "text": "スマホやタブレットから24時間本を借りられる電子図書館を導入する自治体が広がっています。文字サイズを自由に拡大できる機能や音声読み上げ機能が好評で、これまで来館が難しかった高齢者や子育て中の保護者の利用が顕著に伸びています。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "電子図書館の導入で特に利用が伸びているのはどのような人々ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_19",
+          "kind": "audio",
+          "title": "歩行者中心の街づくり",
+          "subtitle": "Pedestrian-Centered Urban Planning",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "都市計画の専門家が駅前再開発について話しています。専門家が評価している変化は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "専門家",
+              "role": "female",
+              "text": "高度経済成長期には道路を広げて車の流れを優先する開発が主流でした。しかし近年は、車線を減らしてでも広い歩道やベンチ、街路樹を整備し、人が立ち止まって会話できる空間を増やすことで、結果的に沿道の店舗売上が回復する事例が国内外で相次いでいます。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "広い歩道やベンチを整備した結果、どのような効果が生まれていますか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_20",
+          "kind": "audio",
+          "title": "気象データと小売業",
+          "subtitle": "Weather Data in Retail",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "経済番組でコンビニエンスストアの仕入れ戦略が紹介されています。気象予報を活用する主な目的は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "キャスター",
+              "role": "male",
+              "text": "気温がわずか二度変わるだけで、冷たい麺類と温かいおでんの売れ行きは劇的に変化します。大手小売店ではAIに一時間ごとの気象予測と過去の販売データを組み合わせることで、発注の精度を高め、品切れと廃棄ロスの双方を同時に減らす取り組みを進めています。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "気象データを発注に活用する主な狙いは何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_21",
+          "kind": "audio",
+          "title": "多言語防災アプリ",
+          "subtitle": "Multilingual Disaster App",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "自治体担当者が外国人住民向け防災対策について話しています。新アプリで特に重視した工夫は何ですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "担当",
+              "role": "male",
+              "text": "災害発生時、専門用語の多い日本語の避難情報だけでは外国人住民に危険が伝わりません。新しいアプリでは十二言語への即時翻訳に加え、文字を読まなくても直感的に行動がわかるピクトグラムと、オフラインでも現在地から最寄り避難所を示せる地図機能を搭載しました。",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "新アプリで重視された工夫に含まれないものはどれですか。",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_22",
+          "kind": "audio",
+          "title": "伝統工芸の新しい挑戦",
+          "subtitle": "Radio Interview: Modernizing Traditional Lacquerware",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "ラジオで司会者と漆器の職人が話しています。職人は伝統を守るために何が大切だと言っていますか。",
+              "translationId": "A radio host and a lacquerware artisan are speaking. What does the artisan say is important for preserving tradition?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Host",
+              "role": "female",
+              "text": "森田さんの工房では、最近食洗機で洗える漆器を作って話題ですね。昔ながらのやり方を変えることに迷いはありませんでしたか。",
+              "translationId": "Morita-san, your workshop has been in the news recently for making dishwasher-safe lacquerware. Did you hesitate about changing traditional methods?",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Artisan",
+              "role": "male",
+              "text": "もちろん、最初は「伝統を壊すのではないか」という意見もありました。でも、どんなに立派な器でも、棚の奥にしまわれたままでは意味がないと思うんです。",
+              "translationId": "Of course, at first there were opinions asking if we were destroying tradition. Yet no matter how splendid a vessel is, I think it's meaningless if it stays locked away at the back of a cupboard.",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Artisan",
+              "role": "male",
+              "text": "現代の暮らしに合わせて毎日使ってもらうことこそが、結果的に技を次の世代へつなぐ道だと信じています。",
+              "translationId": "I believe that adapting to modern life so people actually use it every day is ultimately the way to pass the craft on to the next generation.",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "職人は伝統を守るために何が大切だと言っていますか。",
+              "translationId": "What does the artisan say is essential to preserve tradition?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_23",
+          "kind": "audio",
+          "title": "国際シンポジウムの会場選び",
+          "subtitle": "Integrated Comprehension: Choosing a Symposium Venue",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "まず話を聞いてください。それから、質問を聞いて、一から四の中から、いちばんいいものを一つ選んでください。",
+              "translationId": "First listen to the conversation. Then listen to the question and choose the single best answer from 1 to 4.",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Committee A",
+              "role": "female",
+              "text": "来月の国際シンポジウム、参加者が百八十人ほどになる見込みです。候補の会場が四つあります。",
+              "translationId": "For next month's international symposium, we expect around 180 participants. We have four candidate venues.",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Committee B",
+              "role": "male",
+              "text": "まず一番の中央ホールは二百人入って駅直結ですが、同時通訳の設備がありません。海外からの講演者もいるので、通訳設備は必須ですよね。",
+              "translationId": "First, #1 Central Hall holds 200 and connects directly to the station, but it lacks simultaneous interpretation equipment. Since we have overseas speakers, interpretation equipment is essential, right?",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Committee A",
+              "role": "female",
+              "text": "そうですね。二番の港会議場は通訳設備も最新で二百五十人入りますが、予算を大幅に超えてしまいます。",
+              "translationId": "Right. #2 Harbor Convention Hall has the latest interpretation gear and seats 250, but it drastically exceeds our budget.",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Committee B",
+              "role": "male",
+              "text": "うーん、予算オーバーは無理ですね。三番の大学講堂はどうでしょう。通訳設備もあって予算内ですし、二百人収容できます。ただ、駅からバスで十五分かかります。",
+              "translationId": "Hmm, going over budget is impossible. How about #3 University Auditorium? It has interpretation equipment, fits the budget, and holds 200. It just takes 15 minutes by bus from the station.",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Committee A",
+              "role": "female",
+              "text": "四番の市民プラザも通訳設備があって予算内、しかも駅から歩いて五分なんですが、定員が百五十人なんです。",
+              "translationId": "#4 Civic Plaza also has interpretation gear, fits the budget, and is a 5-minute walk from the station, but its capacity is 150 people.",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Committee B",
+              "role": "male",
+              "text": "百八十人入らないのは困りますね。少し遠くても、全員座れて設備も予算もクリアしている所に決めましょう。",
+              "translationId": "Not fitting 180 people won't work. Even if it's a bit farther, let's pick the one where everyone can sit and both equipment and budget are satisfied.",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "二人はどの会場に決めましたか。",
+              "translationId": "Which venue did the two decide on?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_24",
+          "kind": "audio",
+          "title": "「早朝読書会」の広がり",
+          "subtitle": "Trend Report: Early-Morning Book Clubs",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Narrator",
+              "role": "narrator",
+              "text": "ラジオで司会者が話しています。早朝読書会が社会人に支持されている理由として、司会者は何を強調していますか。",
+              "translationId": "A radio host is speaking. What does the host emphasize as the reason early-morning book clubs appeal to working adults?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Host",
+              "role": "female",
+              "text": "出勤前の朝七時からカフェに集まり、読んだ本を紹介し合う「朝活読書会」が都市部で人気です。",
+              "translationId": "Morning book clubs where people gather at a café at 7:00 AM before work to share books they've read are popular in cities.",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Host",
+              "role": "female",
+              "text": "知識を効率よく得られることもありますが、参加者の声で最も多いのは「異業種の人の視点に触れられる刺激」です。",
+              "translationId": "Gaining knowledge efficiently is one part, but the most common comment from participants is the stimulation of encountering perspectives from people in different industries.",
+              "pauseAfterMs": 350
+            },
+            {
+              "speaker": "Host",
+              "role": "female",
+              "text": "同じ一冊を読んでも、立場が違えば感じる箇所は全く異なります。普段の職場では得られない発想に出会えることが、早起きしてでも通いたくなる魅力のようです。",
+              "translationId": "Even reading the same book, people in different roles notice totally different passages. Encountering ideas unavailable in one's usual workplace seems to be the appeal that makes them wake up early to attend.",
+              "pauseAfterMs": 540
+            },
+            {
+              "speaker": "Question",
+              "role": "narrator",
+              "text": "司会者が最も強調している魅力はどれですか。",
+              "translationId": "What appeal does the host emphasize most?",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 350
+            }
+          ],
+          "audioRate": 1.03,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi JLPT N2 · Cepat Alami (1.03×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_25",
+          "kind": "audio",
+          "title": "即時応答 #5",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "female",
+              "text": "アンケート結果を見る限り、若年層への認知度が課題ですね。",
+              "pauseAfterMs": 320
+            }
+          ],
+          "audioRate": 1.07,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N2 · Respons Cepat (1.07×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_26",
+          "kind": "audio",
+          "title": "即時応答 #6",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "急な予定変更でご迷惑をおかけして申し訳ございません。",
+              "pauseAfterMs": 320
+            }
+          ],
+          "audioRate": 1.07,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N2 · Respons Cepat (1.07×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_27",
+          "kind": "audio",
+          "title": "即時応答 #1",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "female",
+              "text": "今度のプロジェクト、リーダーを引き受けていただけませんか。",
+              "pauseAfterMs": 320
+            }
+          ],
+          "audioRate": 1.07,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N2 · Respons Cepat (1.07×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_28",
+          "kind": "audio",
+          "title": "即時応答 #2",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "先方から納期を三日早めてほしいと打診があったんですが。",
+              "pauseAfterMs": 320
+            }
+          ],
+          "audioRate": 1.07,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N2 · Respons Cepat (1.07×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_29",
+          "kind": "audio",
+          "title": "即時応答 #3",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "female",
+              "text": "せっかくご提案いただいたのに、予算の関係で見送りとなり申し訳ありません。",
+              "pauseAfterMs": 320
+            }
+          ],
+          "audioRate": 1.07,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N2 · Respons Cepat (1.07×)"
+        },
+        {
+          "id": "jlpt-n2-04__stim__2_30",
+          "kind": "audio",
+          "title": "即時応答 #4",
+          "subtitle": "Respons Cepat (Quick Response)",
+          "audioLocale": "ja-JP",
+          "audioLines": [
+            {
+              "speaker": "Speaker",
+              "role": "male",
+              "text": "このデータ、集計の前提条件が前回と異なっていませんか。",
+              "pauseAfterMs": 320
+            }
+          ],
+          "audioRate": 1.07,
+          "audioAccentLabel": "Aksen Tokyo (ja-JP)",
+          "audioSpeedLabel": "Tempo Resmi N2 · Respons Cepat (1.07×)"
         }
       ],
       "questions": [
         {
-          "id": "jlpt-n2-04-q33",
-          "number": 33,
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_1",
+          "prompt": "別の予定があるとき、何と言いますか。",
+          "choices": [
+            "せっかくのお誘いなのですが、あいにく今晩は先約がございまして……。また次回、ぜひお願いいたします。",
+            "すみません、疲れているので今日は帰らせていただきます。",
+            "お誘いありがとうございます。でも食事は好きではないので遠慮します。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penjelasan: \"せっかくのお誘いなのですが、あいにく先約がございまして\" is the classic courteous Japanese business refusal, pairing gratitude with openness to a future meeting.",
+          "number": 1,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-kadai__2_1"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_2",
+          "prompt": "男のエンジニアはこれからまず何をしますか。",
+          "choices": [
+            "広報部に公開延期を連絡する",
+            "テスト用の古い端末を手配する",
+            "決済画面の不具合のコードを修正する",
+            "利用者向けのお詫び文を作成する"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: The manager takes over PR outreach and test devices, instructing the engineer to prioritize fixing the code immediately.",
+          "number": 2,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-kadai__2_2"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_3",
+          "prompt": "何と言いますか。",
+          "choices": [
+            "工場の稼働状況を確認のうえ、本日中にお返事いたします。",
+            "水曜は私の休みなので、無理だとおもいます。",
+            "はい、今すぐ私の一存で確定しておきますね。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penjelasan: In Japanese business etiquette, promising to check production capacity and reply within the day (確認のうえ、本日中にお返事いたします) is the standard, professional response.",
+          "number": 3,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-kadai__2_3"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_4",
+          "prompt": "女の人はまず何をしますか。",
+          "choices": [
+            "外部講師の候補を選ぶ",
+            "各部署に不足スキルをヒアリングする",
+            "座学のテキストを印刷する",
+            "研修予算の申請書を書く"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Sebelum memilih instruktur, ia diminta mewawancarai tiap departemen untuk memetakan keterampilan yang kurang.",
+          "number": 4,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-kadai__2_4"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_5",
+          "prompt": "社員は明日の会議までに何を準備しますか。",
+          "choices": [
+            "生産ラインを今すぐ停止する",
+            "納期重視とコスト重視の二通りの見積もりを作る",
+            "契約を白紙に戻す通知を書く",
+            "輸送会社を現地で探す"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Manajer meminta membuat dua versi estimasi: opsi prioritas tenggat dan opsi prioritas biaya.",
+          "number": 5,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-kadai__2_5"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_6",
+          "prompt": "担当者はまず何をしますか。",
+          "choices": [
+            "原因分析レポートを書き上げる",
+            "公式サイトに復旧完了のお知らせを掲載する",
+            "バックアップ回線を停止する",
+            "新しいサーバーを購入する"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Prioritas pertama adalah memasang pengumuman pemulihan di situs resmi sebelum menyusun laporan akar masalah.",
+          "number": 6,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-kadai__2_6"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_7",
+          "prompt": "女の人は今日中に何をしますか。",
+          "choices": [
+            "カメラマンを手配する",
+            "工場長へ質問項目のリストを送る",
+            "インタビュー記事を書き上げる",
+            "新工場を見学しに行く"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Wanita itu harus mengirim daftar pertanyaan kepada kepala pabrik hari ini juga.",
+          "number": 7,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-kadai__2_7"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_8",
+          "prompt": "院生はこのあと何を確認しますか。",
+          "choices": [
+            "布製印刷の納期が出発日に間に合うか",
+            "学会の会場の住所",
+            "スーツケースの重さ制限",
+            "ポスターの英語翻訳"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penjelasan: Profesor menyarankan mengecek terlebih dahulu apakah waktu pengerjaan cetak kain (布製印刷の納期) sempat sebelum keberangkatan.",
+          "number": 8,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-kadai__2_8"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_9",
+          "prompt": "男の人は追加で何を持って行きますか。",
+          "choices": [
+            "新製品のサンプル",
+            "会社案内",
+            "印刷した見積書三部",
+            "ノートパソコンの充電器"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Karena manajer klien lebih suka membaca di kertas, ia diminta mencetak dan membawa 3 rangkap surat penawaran.",
+          "number": 9,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-kadai__2_9"
+        },
+        {
+          "subTypeId": "choukai-kadai",
+          "subTypeLabel": "Pemahaman Tugas (課題理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_10",
+          "prompt": "女の人はこれから何をしますか。",
+          "choices": [
+            "アンケートの設問数を増やす",
+            "社内チャットに所要時間入りのリマインダーを投稿する",
+            "締切を来月に延期する",
+            "紙のアンケート用紙を配る"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Ia akan mengirim pengingat di chat internal sambil mencantumkan durasi isi hanya 3 menit.",
+          "number": 10,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-kadai__2_10"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_11",
+          "prompt": "社員食堂の利用率が上がった決め手は何ですか。",
+          "choices": [
+            "カロリー表示をさらに大きくしたこと",
+            "地元野菜を使った季節限定メニューの魅力を前面に出したこと",
+            "全メニューを無料にしたこと",
+            "揚げ物を完全に廃止したこと"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Alih-alih menonjolkan angka kalori, menonjolkan menu musiman berbahan sayur lokal meningkatkan minat karyawan.",
+          "number": 11,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-point__2_11"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_12",
+          "prompt": "評論家が述べるプログラミング教育の本来の目的は何ですか。",
+          "choices": [
+            "高度な専門言語を暗記させること",
+            "課題を分解し解決策を組み立てる論理的思考力を養うこと",
+            "将来全員をIT企業に就職させること",
+            "タイピング速度を競わせること"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Tujuan sejatinya bukan mencetak programmer, melainkan melatih berpikir logis dan pemecahan masalah terstruktur.",
+          "number": 12,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-point__2_12"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_13",
+          "prompt": "蜂蜜の販売以外に挙げられた都市養蜂のメリットは何ですか。",
+          "choices": [
+            "ビルの冷房費が半減すること",
+            "周辺の公園や街路樹の受粉を助け生態系が豊かになること",
+            "屋上の防水工事が不要になること",
+            "騒音が完全に消えること"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Selain madu, lebah membantu penyerbukan taman dan pohon kota sehingga memperkaya ekosistem urban.",
+          "number": 13,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-point__2_13"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_14",
+          "prompt": "食材供給以外に挙げられている屋上農園の効果は何ですか。",
+          "choices": [
+            "建物の耐震性を高めること",
+            "建物の表面温度を下げて冷房エネルギーを抑えること",
+            "ビルのテナント料を引き下げること",
+            "周囲の騒音を完全に消すこと"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Efek samping positifnya adalah menurunkan suhu permukaan gedung dan menghemat energi pendingin (AC) di musim panas.",
+          "number": 14,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-point__2_14"
+        },
+        {
+          "subTypeId": "choukai-point",
+          "subTypeLabel": "Pemahaman Poin Kunci (ポイント理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_15",
+          "prompt": "店主が実店舗の強みとして挙げている点は何ですか。",
+          "choices": [
+            "ネット通販より必ず安く買えること",
+            "探していた本以外との思いがけない出会いが生まれること",
+            "24時間いつでも注文できること",
+            "すべての本の在庫を百万冊以上持つこと"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Keunggulan toko buku fisik adalah \"penemuan tak terduga\" (serendipity) melalui kurasi rak lintas genre.",
+          "number": 15,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-point__2_15"
+        },
+        {
+          "id": "jlpt-n2-04__choukai-gaiyou__2_16",
+          "number": 16,
           "sectionId": "choukai",
           "subTypeId": "choukai-gaiyou",
           "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
           "format": "mcq",
-          "stimulusId": "jlpt-n2-04-aud-1",
+          "stimulusId": "jlpt-n2-04__stim__2_16",
           "prompt": "講師が説明しているユニバーサルデザインの特徴は何か。",
           "choices": [
             "デザインより製造コストの削減を最優先する点",
@@ -714,9 +2979,257 @@
           ],
           "answerIndex": 1,
           "explanationId": "Pembicara menegaskan inti desain universal adalah merancang sejak awal agar nyaman dipakai semua orang tanpa memandang usia atau disabilitas."
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_17",
+          "prompt": "音声メディアが急成長している最大の理由は何ですか。",
+          "choices": [
+            "映像よりも制作に高額な予算がかかるから",
+            "目や手がふさがっている時間にも「ながら聴き」ができるから",
+            "すべての番組が1分以内に終わるから",
+            "テレビ放送が終了したから"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Media audio cocok dengan ritme hidup modern karena bisa didengarkan sambil beraktivitas tanpa memakai mata dan tangan.",
+          "number": 17,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-gaiyou__2_17"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_18",
+          "prompt": "電子図書館の導入で特に利用が伸びているのはどのような人々ですか。",
+          "choices": [
+            "図書館の近くに毎日通える大学生",
+            "来館が難しかった高齢者や子育て中の保護者",
+            "紙の本を収集する古書コレクター",
+            "海外在住の観光客"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Fitur perbesar huruf dan pembacaan audio sangat membantu lansia serta orang tua pengasuh anak yang sulit datang langsung.",
+          "number": 18,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-gaiyou__2_18"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_19",
+          "prompt": "広い歩道やベンチを整備した結果、どのような効果が生まれていますか。",
+          "choices": [
+            "車の交通量が倍増した",
+            "人が滞在しやすくなり沿道店舗の売上が回復している",
+            "街路樹の管理費がゼロになった",
+            "駅の利用者が減少した"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Ruang pejalan kaki yang nyaman membuat orang betah singgah sehingga omzet toko di sepanjang jalan pulih.",
+          "number": 19,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-gaiyou__2_19"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_20",
+          "prompt": "気象データを発注に活用する主な狙いは何ですか。",
+          "choices": [
+            "店舗の空調設定を自動化すること",
+            "発注精度を高め品切れと食品廃棄を同時に減らすこと",
+            "雨の日に休業日を増やすこと",
+            "商品の価格を毎時間変更すること"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: Tujuannya meminimalkan kehabisan stok (品切れ) sekaligus limbah makanan (廃棄ロス) melalui prediksi pesanan yang akurat.",
+          "number": 20,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-gaiyou__2_20"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_21",
+          "prompt": "新アプリで重視された工夫に含まれないものはどれですか。",
+          "choices": [
+            "十二言語への即時翻訳",
+            "直感的なピクトグラムの採用",
+            "オフラインでも使える避難所地図",
+            "SNSへの自動写真投稿機能"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Penjelasan: Fitur terjemahan 12 bahasa, piktogram, dan peta offline disebutkan; unggah foto otomatis ke SNS tidak termasuk.",
+          "number": 21,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-gaiyou__2_21"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_22",
+          "prompt": "職人は伝統を守るために何が大切だと言っていますか。",
+          "choices": [
+            "昔の製法を一つも変えずに続けること",
+            "高級品として美術館に展示すること",
+            "現代の生活に合わせ、日常的に使ってもらうこと",
+            "若い職人の給料を今より高くすること"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Using the strong N2 emphasis marker \"〜ことこそが\" (precisely doing X is...), the artisan argues that adapting lacquerware for everyday modern use is what truly passes the craft to future generations.",
+          "number": 22,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-gaiyou__2_22"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_23",
+          "prompt": "二人はどの会場に決めましたか。",
+          "choices": [
+            "中央ホール",
+            "港会議場",
+            "大学講堂",
+            "市民プラザ"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Penjelasan: Eliminate each option against the three hard requirements (180+ seats, simultaneous interpretation, within budget): #1 lacks interpretation; #2 exceeds budget; #4 only seats 150. Only #3 University Auditorium (大学講堂) meets all three criteria despite the 15-minute bus ride.",
+          "number": 23,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-gaiyou__2_23"
+        },
+        {
+          "subTypeId": "choukai-gaiyou",
+          "subTypeLabel": "Pemahaman Garis Besar (概要理解)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_24",
+          "prompt": "司会者が最も強調している魅力はどれですか。",
+          "choices": [
+            "朝のカフェはコーヒー代が割引になること",
+            "異業種の人と意見を交わし、普段得られない視点に触れられること",
+            "一か月に十冊以上の本を速読できるようになること",
+            "上司や同僚との人間関係が良くなること"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penjelasan: The host explicitly states \"参加者の声で最も多いのは「異業種の人の視点に触れられる刺激」\" (gaining stimulating perspectives from different industries).",
+          "number": 24,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-gaiyou__2_24"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_25",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "そうですね。SNSを活用した広報戦略を練り直す必要がありそうです。",
+            "アンケートは来月実施する予定です。",
+            "若年層はすでに全員知っていますね。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Menanggapi temuan survei dengan usulan konkret: menyusun ulang strategi promosi lewat SNS.",
+          "number": 25,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-quick__2_25"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_26",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "とんでもございません。日程の再調整、承知いたしました。",
+            "はい、大変迷惑でした。",
+            "予定どおりで結構です。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Balasan bisnis keigo yang santun atas permintaan maaf perubahan jadwal: \"とんでもございません...\"",
+          "number": 26,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-quick__2_26"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_27",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "もうプロジェクトは解散しましたよ。",
+            "私に務まるか不安ですが、精一杯やらせていただきます。",
+            "引き受けるわけにはいくはずがありません。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Respons profesional rendah hati saat ditunjuk menjadi pemimpin proyek.",
+          "number": 27,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-quick__2_27"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_28",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "現場の負担を考えると、すぐには即答しかねますね。",
+            "三日遅らせてほしいなら簡単ですね。",
+            "納期を守らなくても構わないそうですよ。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Menanggapi permintaan percepatan tenggat secara realistis (\"sulit langsung menjawab ya mengingat beban tim\").",
+          "number": 28,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-quick__2_28"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_29",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "予算が余っているなら採用してください。",
+            "いえ、また次の機会にぜひご検討ください。",
+            "提案した覚えはありませんが結構です。"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Menanggapi penolakan proposal akibat anggaran secara elegan dan profesional.",
+          "number": 29,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-quick__2_29"
+        },
+        {
+          "subTypeId": "choukai-quick",
+          "subTypeLabel": "Respons Cepat (即時応答)",
+          "format": "mcq",
+          "stimulusId": "jlpt-n2-04__stim__2_30",
+          "prompt": "文を聞いて、１から３の中から最もよい返事を一つ選びなさい。",
+          "choices": [
+            "ご指摘ありがとうございます。すぐに確認して修正版をお送りします。",
+            "前提が違っていても結果は同じはずです。",
+            "前回のデータはもう捨ててしまいました。"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Menerima koreksi atas perbedaan asumsi data dengan profesional dan sigap.",
+          "number": 30,
+          "sectionId": "choukai",
+          "id": "jlpt-n2-04__choukai-quick__2_30"
         }
       ]
     }
   ],
-  "packageKind": "expansion-bank"
+  "totalQuestions": 105,
+  "totalDurationSec": 9300,
+  "packageKind": "full-official"
 }

@@ -3,33 +3,612 @@
   "variantId": "topik-2",
   "language": "ko",
   "packageNumber": 4,
-  "title": "TOPIK II — Paket 4 (Bank Ekspansi)",
-  "subtitle": "Bank Soal Tambahan TOPIK II (듣기 · 문법 · 읽기 · Set D · Sosial & Akademik)",
-  "difficultyLabel": "Bahasa Korea Menengah–Mahir (3급 ≥ 120 · 4급 ≥ 150)",
-  "totalQuestions": 24,
-  "totalDurationSec": 4200,
-  "officialScaleLabel": "Skala 0–300 (듣기 · 읽기)",
-  "passingBenchmarkLabel": "Lulus 3급 ≥ 120 · 4급 GKS ≥ 150",
+  "packageKind": "full-official",
+  "title": "TOPIK II — Paket 4 (Simulasi Penuh Resmi)",
+  "subtitle": "Simulasi penuh Standar Resmi NIIED · 104 Butir · 180 Menit (50 듣기 · 4 쓰기 · 50 읽기)",
+  "difficultyLabel": "Bahasa Korea Menengah–Mahir (3급 ≥ 120 · 4급 ≥ 150 · 6급 ≥ 230)",
+  "totalQuestions": 104,
+  "totalDurationSec": 10800,
+  "officialScaleLabel": "Skala 0–300 (듣기 100 + 쓰기 100 + 읽기 100)",
+  "passingBenchmarkLabel": "Lulus 3급 ≥ 120 · 4급 GKS ≥ 150 · 5급 ≥ 190 · 6급 ≥ 230",
+  "productiveBridgeNote": "Seksi 쓰기 (No. 51–54: bobot resmi 10 + 10 + 30 + 50 = 100 poin) dinilai dengan Rubrik Resmi TOPIK II oleh Penilai AI.",
   "sections": [
     {
       "id": "topik2-listening",
-      "order": 1,
-      "title": "Seksi 1: 듣기 (Menyimak Menengah–Lanjut)",
-      "nativeTitle": "듣기",
-      "timeLimitSec": 1500,
+      "title": "Seksi 1: 듣기 (Deutgi · Menyimak)",
+      "timeLimitSec": 3600,
       "isListening": true,
-      "maxAudioPlays": 1,
-      "instructionsId": "Dengarkan percakapan kantor, wawancara, berita, dan kuliah akademik lalu pilih jawaban paling tepat.",
+      "maxAudioPlays": 2,
       "subTypes": [
         {
+          "id": "topik2-l-oneshot",
+          "label": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "count": 20
+        },
+        {
           "id": "topik2-l-main",
-          "label": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
-          "count": 8
+          "label": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "count": 30
         }
       ],
       "stimuli": [
         {
-          "id": "topik-2-04-aud-1",
+          "id": "topik-2-04__stim__1_1",
+          "kind": "audio",
+          "title": "기업의 주 4일제 도입 논의 (Diskusi 4 Hari Kerja)",
+          "subtitle": "TOPIK II 듣기 · Gagasan Utama Pembicara (No. 21–30)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "요즘 일부 IT 기업에서 주 4일제를 시범 도입했다고 하는데, 팀장님은 어떻게 생각하세요?",
+              "translationId": "Akhir-akhir ini beberapa perusahaan IT menguji coba sistem 4 hari kerja seminggu, bagaimana pendapat Ketua Tim?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "직원들의 피로를 줄여 준다는 점은 좋지만, 업무량이 그대로인 상태에서 근무일만 줄이면 오히려 남은 나흘 동안 야근이 늘어날 우려가 큽니다.",
+              "translationId": "Sisi baiknya memang mengurangi kelelahan karyawan, tetapi jika hari kerja dikurangi sementara beban kerja tetap sama, ada kekhawatiran besar lembur justru meningkat selama empat hari tersisa.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "그렇다면 생산성을 높이는 준비가 먼저 필요하겠네요.",
+              "translationId": "Kalau begitu diperlukan persiapan peningkatan produktivitas terlebih dahulu ya.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "맞습니다. 불필요한 회의를 줄이고 업무 효율화 체계를 갖춘 뒤에 단계적으로 검토하는 것이 바람직하다고 봅니다.",
+              "translationId": "Benar. Menurut saya lebih ideal jika mengurangi rapat yang tidak perlu dan membangun sistem efisiensi kerja dulu, baru mempertimbangkannya secara bertahap.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_2",
+          "kind": "audio",
+          "title": "도시 열섬 현상과 옥상 정원 (Pulau Panas Kota & Taman Atap)",
+          "subtitle": "TOPIK II 듣기 · Kuliah / Monolog Akademik (No. 33–40)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "교수",
+              "role": "narrator",
+              "text": "여름철 도심의 기온이 주변 교외 지역보다 유독 높게 나타나는 현상을 '도시 열섬 현상'이라고 합니다. 아스팔트 도로와 콘크리트 건물이 낮 동안 태양열을 흡수했다가 밤에도 식지 않고 열기를 내뿜기 때문입니다.",
+              "translationId": "Fenomena suhu pusat kota di musim panas yang jauh lebih tinggi dibanding pinggiran kota disebut 'fenomena pulau panas perkotaan'. Hal ini karena jalan aspal dan gedung beton menyerap panas matahari di siang hari lalu terus memancarkannya di malam hari.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "교수",
+              "role": "narrator",
+              "text": "이를 완화하는 효과적인 대안 중 하나가 건물 옥상에 식물을 심는 '옥상 정원'입니다. 식물의 증산 작용이 주변 온도를 2~3도 낮춰 줄 뿐만 아니라, 건물 냉방 에너지 소비도 크게 줄여 줍니다.",
+              "translationId": "Salah satu solusi efektif untuk meredakannya adalah 'taman atap' dengan menanam tumbuhan di atap gedung. Transpirasi tumbuhan tidak hanya menurunkan suhu sekitar 2–3 derajat, tetapi juga secara signifikan menekan konsumsi energi pendingin ruangan.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_3",
+          "kind": "audio",
+          "title": "환경 캠페인 안내 (Pengumuman Kampanye Lingkungan)",
+          "subtitle": "TOPIK II 듣기 · Monolog Pengumuman (No. 9–16)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "카페에서 일회용 컵 대신 개인 텀블러를 사용하면 환경 보호에 도움이 된다는 건 누구나 압니다. 하지만 막상 출근길에 텀블러를 챙겨 나오는 게 번거로워서 포기하는 분이 많지요. 그래서 저희 구청에서는 관내 카페들과 협력해 매장에 비치된 다회용 컵을 빌려 쓰고 반납할 수 있는 제도를 도입했습니다.",
+              "translationId": "Semua orang tahu memakai tumbler pribadi di kafe membantu menjaga lingkungan. Namun banyak yang menyerah karena repot membawanya saat berangkat kerja. Karena itu kantor distrik kami bekerja sama dengan kafe sekitar untuk menghadirkan sistem pinjam-kembali gelas pakai ulang yang disediakan langsung di kedai.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_4",
+          "kind": "audio",
+          "title": "직장 내 비대면 회의 (Rapat Daring di Kantor)",
+          "subtitle": "TOPIK II 듣기 · Diskusi Bisnis (No. 17–24)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "팀장님, 다음 달 지사 회의를 전부 화상 회의로 진행하면 출장비도 아끼고 효율적이지 않을까요?",
+              "translationId": "Ketua tim, kalau rapat cabang bulan depan seluruhnya dilakukan lewat video call, bukankah hemat biaya perjalanan dinas dan efisien?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "단순 정보 공유나 보고는 화상 회의가 훨씬 효율적이지요. 다만 이해관계가 복잡한 예산 협상까지 화면으로만 진행하면 미묘한 의사를 놓치기 쉬우니 대면과 병행하는 게 좋겠습니다.",
+              "translationId": "Untuk berbagi informasi sederhana rapat video memang jauh lebih efisien. Namun jika negosiasi anggaran yang kompleks pun hanya lewat layar, nuansa halus mudah terlewat, jadi sebaiknya dipadukan dengan tatap muka.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_5",
+          "kind": "audio",
+          "title": "대중교통 무인 안내기 (Kios Informasi Transportasi Publik)",
+          "subtitle": "TOPIK II 듣기 · Masalah Sosial (No. 21–28)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "요즘 식당이나 터미널마다 무인 주문기가 늘어서 줄이 짧아진 건 편한데, 고령층 어르신들이 화면 조작을 어려워하시는 모습을 자주 봐요.",
+              "translationId": "Akhir-akhir ini kios pemesanan mandiri bertambah di restoran dan terminal sehingga antrean pendek itu praktis, tapi saya sering melihat lansia kesulitan mengoperasikan layarnya.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "맞아요. 글씨 크기도 작고 영어가 섞여 있어서 처음 쓰는 사람은 당황하기 쉽죠. 큰 글씨 모드나 음성 안내 기능을 기본으로 넣어야 합니다.",
+              "translationId": "Benar sekali. Ukuran hurufnya kecil dan bercampur bahasa Inggris sehingga pemula mudah panik. Seharusnya mode huruf besar atau panduan suara dijadikan fitur standar.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_6",
+          "kind": "audio",
+          "title": "도시 열섬 현상 완화 (Mengurangi Urban Heat Island)",
+          "subtitle": "TOPIK II 듣기 · Kuliah Sains/Lingkungan (No. 29–36)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "강연자",
+              "role": "narrator",
+              "text": "여름철 대도시의 기온이 주변 농촌보다 유독 높게 나타나는 이유 중 하나는 아스팔트 도로와 콘크리트 건물이 낮 동안 열을 흡수했다가 밤에도 식지 않고 방출하기 때문입니다. 최근에는 건물 옥상에 흙과 식물을 덮는 옥상 녹화나 햇빛을 반사하는 차열 도료를 도로에 칠하는 방식이 주목받고 있습니다. 실제로 이러한 조치를 적용한 구역에서는 한낮 노면 온도가 최대 10도 가까이 낮아지는 효과가 확인되었습니다.",
+              "translationId": "Salah satu alasan suhu kota besar lebih tinggi daripada pedesaan di musim panas adalah aspal dan beton menyerap panas siang hari lalu melepaskannya di malam hari. Belakangan metode penghijauan atap (옥상 녹화) dan cat pemantul panas di jalan mulai diminati, terbukti menurunkan suhu permukaan jalan hingga hampir 10 derajat.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_7",
+          "kind": "audio",
+          "title": "독서 습관과 뇌 과학 (Kebiasaan Membaca & Ilmu Saraf)",
+          "subtitle": "TOPIK II 듣기 · Wawancara Peneliti (No. 33–40)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "진행자",
+              "role": "female",
+              "text": "박사님, 짧은 영상 콘텐츠에 익숙해진 요즘 세대에게 종이책 읽기가 여전히 중요한 이유가 있을까요?",
+              "translationId": "Doktor, apakah membaca buku cetak masih penting bagi generasi masa kini yang terbiasa dengan konten video pendek?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "박사",
+              "role": "male",
+              "text": "물론입니다. 영상은 자극이 빠르고 수동적으로 받아들이기 쉽지만, 긴 글은 독자가 스스로 문맥을 연결하고 앞뒤 논리를 추론해야 합니다. 이 과정에서 전두엽의 집중력과 비판적 사고 회로가 깊게 활성화되기 때문에 하루 20분이라도 긴 호흡의 독서를 유지하는 것이 좋습니다.",
+              "translationId": "Tentu saja. Video memberi rangsangan cepat yang mudah diterima secara pasif, sedangkan teks panjang menuntut pembaca menghubungkan konteks dan menalar logika secara aktif. Proses ini mengaktifkan konsentrasi dan sirkuit berpikir kritis di lobus frontal.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_8",
+          "kind": "audio",
+          "title": "전통 시장의 디지털 전환 (Transformasi Digital Pasar Tradisional)",
+          "subtitle": "TOPIK II 듣기 · Laporan Ekonomi (No. 37–44)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "기자",
+              "role": "female",
+              "text": "대형 마트와 온라인 쇼핑에 밀려 침체되었던 한 전통 시장이 최근 젊은 고객들로 북적이고 있습니다. 상인들이 공동으로 모바일 배송 앱에 입점해 두 시간 내 근거리 배달을 시작하고, 시장 고유의 수제 반찬과 신선 식재료를 소량 포장해 1인 가구의 수요를 정확히 겨냥했기 때문입니다.",
+              "translationId": "Sebuah pasar tradisional yang sempat lesu akibat supermarket besar dan belanja daring kini ramai pengunjung muda. Para pedagang bergabung bersama di aplikasi pengiriman untuk pengantaran jarak dekat dua jam, serta mengemas lauk buatan tangan dan bahan segar dalam porsi kecil khusus menyasar rumah tangga satu orang.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_9",
+          "kind": "audio",
+          "title": "수면의 질과 빛 공해 (Kualitas Tidur & Polusi Cahaya)",
+          "subtitle": "TOPIK II 듣기 · Kuliah Kesehatan (No. 41–50)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "교수",
+              "role": "male",
+              "text": "수면 부족을 겪는 현대인 중에는 잠자는 시간의 총량만 늘리면 피로가 풀릴 거라고 생각하는 분이 많습니다. 그러나 수면의 질을 결정짓는 핵심 호르몬인 멜라토닌은 잠들기 직전 노출되는 스마트폰의 푸른 빛에 극도로 민감합니다. 아무리 일찍 자리에 누워도 침대 위에서 화면을 오래 본다면 깊은 수면 단계에 진입하기 어렵다는 점을 잊지 말아야 합니다.",
+              "translationId": "Banyak orang modern yang kurang tidur mengira menambah total jam tidur saja akan menghilangkan lelah. Namun melatonin, hormon penentu kualitas tidur, sangat sensitif terhadap cahaya biru ponsel tepat sebelum tidur. Seawal apa pun berbaring, bila lama menatap layar di tempat tidur, sulit masuk ke fase tidur lelap.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_10",
+          "kind": "audio",
+          "title": "카페에서 주문하기 (Memesan di Kafe)",
+          "subtitle": "TOPIK I 듣기 · Dialog Pendek (No. 1–10)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.92,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "직원",
+              "role": "female",
+              "text": "어서 오세요. 무엇을 드릴까요?",
+              "translationId": "Selamat datang. Mau pesan apa?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "손님",
+              "role": "male",
+              "text": "따뜻한 아메리카노 한 잔하고 치즈 케이크 하나 주세요.",
+              "translationId": "Tolong satu gelas Americano hangat dan satu cheesecake.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "직원",
+              "role": "female",
+              "text": "네, 여기서 드시고 가세요, 아니면 포장해 드릴까요?",
+              "translationId": "Baik, diminum di sini atau dibungkus bawa pulang?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "손님",
+              "role": "male",
+              "text": "시간이 없어서 가지고 갈게요.",
+              "translationId": "Karena tidak ada waktu, saya bawa pulang saja.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_11",
+          "kind": "audio",
+          "title": "약속 시간 변경 (Mengubah Jam Pertemuan)",
+          "subtitle": "TOPIK I 듣기 · Pemahaman Detail (No. 11–20)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.92,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "수진",
+              "role": "female",
+              "text": "민호 씨, 내일 두 시에 시청역 앞에서 만나기로 했지요?",
+              "translationId": "Minho, besok kita janji bertemu jam dua di depan Stasiun Balai Kota, kan?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "민호",
+              "role": "male",
+              "text": "죄송해요, 수진 씨. 내일 갑자기 회사 회의가 생겨서 두 시는 좀 어려울 것 같아요.",
+              "translationId": "Maaf, Sujin. Besok mendadak ada rapat kantor jadi jam dua sepertinya sulit.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "수진",
+              "role": "female",
+              "text": "그래요? 그럼 몇 시가 괜찮아요?",
+              "translationId": "Begitu ya? Kalau begitu jam berapa yang bisa?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "민호",
+              "role": "male",
+              "text": "회의가 세 시 반에 끝나니까 네 시에 만나면 어떨까요?",
+              "translationId": "Karena rapat selesai jam 3.30, bagaimana kalau kita bertemu jam 4?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "수진",
+              "role": "female",
+              "text": "좋아요, 그럼 내일 네 시에 같은 장소에서 봐요.",
+              "translationId": "Baiklah, kalau begitu besok jam 4 kita bertemu di tempat yang sama.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_12",
+          "kind": "audio",
+          "title": "우체국에서 소포 보내기 (Mengirim Paket di Kantor Pos)",
+          "subtitle": "TOPIK I 듣기 · Lokasi & Tindakan (No. 15–25)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.92,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "저기요, 이 상자를 인도네시아로 보내고 싶은데요. 얼마나 걸릴까요?",
+              "translationId": "Permisi, saya ingin mengirim kotak ini ke Indonesia. Kira-kira berapa lama?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "항공 우편으로 보내시면 보통 일주일 정도 걸립니다. 안에 깨지기 쉬운 물건이 있나요?",
+              "translationId": "Kalau dikirim lewat pos udara biasanya sekitar satu minggu. Apakah di dalamnya ada barang mudah pecah?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "아니요, 한국 과자하고 옷만 들어 있어요.",
+              "translationId": "Tidak, hanya ada camilan Korea dan pakaian.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "알겠습니다. 그럼 먼저 저쪽 책상에서 받는 분 주소와 전화번호를 적어 오세요.",
+              "translationId": "Baik. Kalau begitu, silakan tulis dulu alamat dan nomor telepon penerima di meja sebelah sana.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_13",
+          "kind": "audio",
+          "title": "도서관 좌석 예약 (Memesan Kursi Perpustakaan)",
+          "subtitle": "TOPIK I 듣기 · Dialog Layanan (No. 5–10)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.92,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "저기요, 열람실 자리를 예약하려고 하는데 학생증이 꼭 필요해요?",
+              "translationId": "Permisi, saya mau memesan kursi ruang baca, apakah harus memakai kartu mahasiswa?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "아니요, 학생증이 없으시면 도서관 모바일 앱으로 로그인해서 좌석을 선택하실 수 있습니다.",
+              "translationId": "Tidak, kalau tidak membawa kartu mahasiswa, Anda bisa masuk lewat aplikasi seluler perpustakaan untuk memilih kursi.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_14",
+          "kind": "audio",
+          "title": "병원 진료 접수 (Mendaftar Periksa di Klinik)",
+          "subtitle": "TOPIK I 듣기 · Lokasi & Konteks (No. 11–16)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.92,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "어제부터 목이 너무 아프고 열도 조금 나는 것 같아요.",
+              "translationId": "Sejak kemarin tenggorokan saya sangat sakit dan sepertinya agak demam juga.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "그럼 먼저 신분증을 주시고 이 접수표에 이름과 연락처를 써 주세요. 십 분쯤 기다리시면 의사 선생님이 부르실 겁니다.",
+              "translationId": "Kalau begitu serahkan kartu identitas dulu lalu tulis nama dan nomor kontak di formulir pendaftaran ini. Tunggu sekitar sepuluh menit, dokter akan memanggil.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_15",
+          "kind": "audio",
+          "title": "지하철 갈아타기 (Transit Subway)",
+          "subtitle": "TOPIK I 듣기 · Arah & Transportasi (No. 11–18)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.92,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "민수 씨, 여기서 내리면 안 돼요. 다음 역인 시청역에서 내려서 1호선으로 갈아타야 해요.",
+              "translationId": "Minsu, jangan turun di sini. Kita harus turun di stasiun berikutnya, Stasiun Balai Kota, lalu transit ke jalur 1.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "아, 그렇군요! 노선도를 잘못 봤네요. 고마워요.",
+              "translationId": "Oh, begitu! Saya salah melihat peta jalur. Terima kasih.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_16",
+          "kind": "audio",
+          "title": "주말 등산 계획 변경 (Perubahan Rencana Naik Gunung)",
+          "subtitle": "TOPIK I 듣기 · Tindakan Lanjutan (No. 17–24)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.92,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "지연 씨, 이번 토요일에 같이 산에 가기로 했잖아요. 그런데 일기 예보에서 주말 내내 비가 온대요.",
+              "translationId": "Jiyeon, kita janji naik gunung Sabtu ini kan. Tapi prakiraan cuaca bilang akan hujan sepanjang akhir pekan.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "비 오는 날 산에 가면 위험하니까 다음 주로 미루고, 이번 주말에는 실내 미술관에 가는 게 어때요?",
+              "translationId": "Kalau hujan naik gunung berbahaya, jadi bagaimana kalau kita tunda minggu depan dan akhir pekan ini pergi ke museum seni dalam ruangan?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "좋은 생각이에요. 그럼 토요일 오후에 미술관 앞에서 만나요.",
+              "translationId": "Ide bagus. Kalau begitu kita bertemu di depan museum seni Sabtu sore.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_17",
+          "kind": "audio",
+          "title": "백화점 상품 교환 (Menukar Barang di Department Store)",
+          "subtitle": "TOPIK I 듣기 · Percakapan Belanja (No. 18–25)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.92,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "어제 여기서 산 셔츠가 생각보다 좀 작아서 한 치수 큰 것으로 바꾸고 싶은데요.",
+              "translationId": "Kemeja yang saya beli di sini kemarin agak lebih kecil dari dugaan, saya ingin menukarnya dengan satu ukuran lebih besar.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "네, 손님. 영수증을 가지고 오셨나요? 상표가 그대로 붙어 있으면 바로 교환해 드립니다.",
+              "translationId": "Baik, Pak. Apakah Bapak membawa struknya? Jika label harga masih terpasang, langsung kami tukarkan.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "여기 영수증 있고, 입어 보지도 않아서 상표도 그대로 있어요.",
+              "translationId": "Ini struknya ada, dan belum dicoba pakai jadi labelnya juga masih utuh.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_18",
+          "kind": "audio",
+          "title": "기차역 방송 안내 (Pengumuman Stasiun Kereta)",
+          "subtitle": "TOPIK I 듣기 · Pengumuman Publik (No. 26–30)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.92,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "안내원",
+              "role": "female",
+              "text": "승객 여러분께 안내 말씀 드립니다. 오전 10시 20분에 대전으로 출발할 예정이었던 무궁화호 열차가 선로 점검으로 인해 15분 지연되어 10시 35분에 출발하겠습니다. 이용에 불편을 드려 죄송합니다.",
+              "translationId": "Pengumuman bagi para penumpang. Kereta Mugunghwa tujuan Daejeon yang dijadwalkan berangkat pukul 10.20 pagi tertunda 15 menit karena pemeriksaan rel dan akan berangkat pukul 10.35.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_19",
+          "kind": "audio",
+          "title": "박물관 관람 예절 안내 (Pengumuman Museum)",
+          "subtitle": "TOPIK I 듣기 · Aturan & Larangan (No. 25–30)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.92,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "안내원",
+              "role": "male",
+              "text": "관람객 여러분, 지금 보시는 조선 시대 도자기는 매우 오래되고 귀중한 유물입니다. 사진 촬영은 가능하지만 유물 보호를 위해 카메라의 플래시는 반드시 꺼 주시고, 전시 유리창을 손으로 만지지 말아 주시기 바랍니다.",
+              "translationId": "Para pengunjung, keramik era Joseon yang sedang Anda lihat ini adalah peninggalan sangat tua dan berharga. Mengambil foto diperbolehkan, tetapi demi melindungi artefak harap matikan lampu kilat kamera dan jangan menyentuh kaca etalase dengan tangan.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_20",
+          "kind": "audio",
+          "title": "지하철 분실물 안내 방송 (Pengumuman Barang Hilang di Subway)",
+          "subtitle": "TOPIK II 듣기 · Pengumuman Publik (No. 9–16)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 1× (No. 1–20)",
+          "audioLines": [
+            {
+              "speaker": "안내원",
+              "role": "narrator",
+              "text": "승객 여러분께 안내 말씀 드립니다. 조금 전 2호선 강남역에서 신촌 방면으로 향하는 열차 안에 검은색 노트북 가방을 두고 내리신 승객이 계십니다.",
+              "translationId": "Pengumuman bagi para penumpang. Baru saja ada penumpang yang tertinggal tas laptop berwarna hitam di dalam kereta Jalur 2 dari Stasiun Gangnam menuju Sinchon.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "안내원",
+              "role": "narrator",
+              "text": "현재 해당 가방은 역무실에서 안전하게 보관 중이오니, 주인께서는 신분증을 지참하셔서 시청역 유실물 센터를 방문해 주시기 바랍니다.",
+              "translationId": "Saat ini tas tersebut disimpan dengan aman di kantor stasiun, jadi pemilik harap membawa kartu identitas dan mengunjungi Pusat Barang Hilang di Stasiun Balai Kota.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 1
+        },
+        {
+          "id": "topik-2-04__stim__1_21",
           "kind": "audio",
           "title": "듣기 #1 · Rencana Pameran Seni Daerah",
           "audioLocale": "ko-KR",
@@ -49,10 +628,11 @@
               "text": "물론 유명 작가 작품도 좋지만, 지역 청소년과 신진 작가들의 작품을 함께 전시하면 시민들이 훨씬 친근하게 느끼고 참여도도 높아질 겁니다.",
               "pauseAfterMs": 420
             }
-          ]
+          ],
+          "maxAudioPlays": 2
         },
         {
-          "id": "topik-2-04-aud-2",
+          "id": "topik-2-04__stim__1_22",
           "kind": "audio",
           "title": "듣기 #2 · Pengumuman Aplikasi Transportasi",
           "audioLocale": "ko-KR",
@@ -66,10 +646,11 @@
               "text": "이번 주말부터 야간 심야 버스의 실시간 도착 정보를 교통 안내 앱에서 10초 단위로 확인하실 수 있습니다. 또한 정류장 전광판의 글자 크기를 키워 밤에도 멀리서 쉽게 알아보실 수 있도록 개선했습니다.",
               "pauseAfterMs": 420
             }
-          ]
+          ],
+          "maxAudioPlays": 2
         },
         {
-          "id": "topik-2-04-aud-3",
+          "id": "topik-2-04__stim__1_23",
           "kind": "audio",
           "title": "듣기 #3 · Diskusi Kemasan Ramah Lingkungan",
           "audioLocale": "ko-KR",
@@ -89,10 +670,11 @@
               "text": "방향 자체는 동의합니다. 다만 습기에 약한 냉장 식품은 종이 포장이 젖어 파손될 우려가 있으니, 우선 상온 제품부터 단계적으로 적용해 봅시다.",
               "pauseAfterMs": 420
             }
-          ]
+          ],
+          "maxAudioPlays": 2
         },
         {
-          "id": "topik-2-04-aud-4",
+          "id": "topik-2-04__stim__1_24",
           "kind": "audio",
           "title": "듣기 #4 · Kuliah Sejarah Arsitektur Tradisional",
           "audioLocale": "ko-KR",
@@ -106,10 +688,11 @@
               "text": "한국의 전통 가옥인 한옥은 계절 변화에 맞춰 설계된 과학적인 건축물입니다. 여름철에는 처마의 길이를 길게 내어 강렬한 직사광선을 가려 시원한 그늘을 만들고, 반대로 태양 고도가 낮은 겨울철에는 햇빛이 방 깊숙이 들어오도록 하여 자연스럽게 실내 온도를 유지합니다.",
               "pauseAfterMs": 420
             }
-          ]
+          ],
+          "maxAudioPlays": 2
         },
         {
-          "id": "topik-2-04-aud-5",
+          "id": "topik-2-04__stim__1_25",
           "kind": "audio",
           "title": "듣기 #5 · Wawancara Penulis Buku Anak",
           "audioLocale": "ko-KR",
@@ -129,10 +712,11 @@
               "text": "어른의 시각에서 교훈을 억지로 가르치려 하지 않는 것입니다. 아이들이 스스로 주인공의 감정에 공감하고 고민해 볼 여백을 남겨 두어야 이야기가 오래 기억에 남는다고 믿습니다.",
               "pauseAfterMs": 420
             }
-          ]
+          ],
+          "maxAudioPlays": 2
         },
         {
-          "id": "topik-2-04-aud-6",
+          "id": "topik-2-04__stim__1_26",
           "kind": "audio",
           "title": "듣기 #6 · Berita Ekonomi Pertanian Pintar",
           "audioLocale": "ko-KR",
@@ -146,10 +730,11 @@
               "text": "농촌의 고령화와 일손 부족을 해결하기 위해 정보 통신 기술을 접목한 '스마트 팜'이 빠르게 보급되고 있습니다. 스마트폰으로 온실의 온도와 습도, 물 공급량을 원격 제어할 수 있어 수확량이 안정적으로 늘어나고 있으며, 초기 비용 부담으로 망설이던 청년 창업농의 유입도 증가하는 추세입니다.",
               "pauseAfterMs": 420
             }
-          ]
+          ],
+          "maxAudioPlays": 2
         },
         {
-          "id": "topik-2-04-aud-7",
+          "id": "topik-2-04__stim__1_27",
           "kind": "audio",
           "title": "듣기 #7 · Psikologi Pengambilan Keputusan",
           "audioLocale": "ko-KR",
@@ -163,10 +748,11 @@
               "text": "선택지가 많으면 소비자가 항상 만족할 거라고 여기기 쉽지만, 심리학 실험에 따르면 지나치게 많은 대안이 주어질 때 오히려 결정을 미루고 선택 후에도 후회할 가능성이 높아집니다. 이를 '선택의 역설'이라고 합니다.",
               "pauseAfterMs": 420
             }
-          ]
+          ],
+          "maxAudioPlays": 2
         },
         {
-          "id": "topik-2-04-aud-8",
+          "id": "topik-2-04__stim__1_28",
           "kind": "audio",
           "title": "듣기 #8 · Kebijakan Jam Kerja Fleksibel",
           "audioLocale": "ko-KR",
@@ -186,18 +772,787 @@
               "text": "좋네요. 다만 전 직원이 같은 시간대에 모여야 하는 협업 회의 시간만 명확히 정해 둔다면 업무 공백 없이 만족도가 높을 것 같습니다.",
               "pauseAfterMs": 420
             }
-          ]
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_29",
+          "kind": "audio",
+          "title": "듣기 #3 · Fenomena Pulau Panas Kota & Taman Atap",
+          "subtitle": "강연 듣기 (2문항)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "교수",
+              "role": "narrator",
+              "text": "여름철 도심의 기온이 주변 교외보다 유독 높아지는 현상을 도시 열섬 현상이라고 합니다. 아스팔트와 콘크리트가 낮에 흡수한 태양열을 밤에도 계속 방출하기 때문입니다. 이를 완화하기 위해 건물 옥상에 식물을 심는 옥상 정원이 주목받고 있습니다. 식물의 증산 작용이 주변 온도를 2~3도 낮춰 줄 뿐만 아니라 건물의 냉방 에너지 소비도 크게 줄여 줍니다.",
+              "translationId": "Suhu pusat kota di musim panas yang jauh lebih tinggi daripada pinggiran disebut fenomena pulau panas kota karena aspal dan beton terus melepaskan panas matahari hingga malam. Untuk meredakannya, taman atap banyak disorot karena transpirasi tumbuhan menurunkan suhu 2–3 derajat sekaligus menekan konsumsi energi pendingin gedung.",
+              "pauseAfterMs": 450
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_30",
+          "kind": "audio",
+          "title": "듣기 #4 · Berita Ekonomi: Konsumsi Produk Ramah Lingkungan",
+          "subtitle": "뉴스 보도 (2문항)",
+          "audioLocale": "ko-KR",
+          "audioRate": 1,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "앵커",
+              "role": "female",
+              "text": "최근 가격보다 가치와 환경을 중시하는 가치 소비 문화가 확산되면서 친환경 포장재를 도입하는 유통 기업이 크게 늘고 있습니다. 초기 도입 비용은 다소 높지만, 소비자 신뢰도 향상과 장기적인 브랜드 가치 상승으로 이어지고 있다는 평가가 나옵니다.",
+              "translationId": "Seiring meluasnya budaya konsumsi berbasis nilai yang mengutamakan lingkungan dibanding harga semata, perusahaan ritel yang mengadopsi kemasan ramah lingkungan meningkat pesat. Meskipun biaya awal agak tinggi, langkah ini dinilai meningkatkan kepercayaan konsumen dan nilai merek jangka panjang.",
+              "pauseAfterMs": 450
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_31",
+          "kind": "audio",
+          "title": "듣기 #5 · Wawancara Kurator Museum Digital",
+          "subtitle": "인터뷰 (2문항)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "기자",
+              "role": "male",
+              "text": "박물관에 가상현실 기술을 도입하신 계기가 무엇인가요?",
+              "translationId": "Apa latar belakang Anda menghadirkan teknologi VR di museum?",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "관장",
+              "role": "female",
+              "text": "유리 진열장 너머로 유물을 보기만 하는 기존 방식에는 한계가 있었습니다. 가상현실 전시를 통해 관람객이 과거 건축물의 내부를 직접 걸어 보듯 체험할 수 있게 되면서 젊은 층의 재방문율이 두 배 가까이 증가했습니다.",
+              "translationId": "Cara lama yang hanya melihat artefak di balik kaca memiliki keterbatasan. Lewat pameran VR pengunjung bisa merasakan berjalan di dalam bangunan sejarah sehingga tingkat kunjungan ulang kaum muda meningkat hampir dua kali lipat.",
+              "pauseAfterMs": 450
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_32",
+          "kind": "audio",
+          "title": "듣기 #1 · Diskusi Kebijakan Kantin Kampus",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.96,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "학생 식당에서 일회용 컵 대신 다회용 컵을 쓰기로 한 후 쓰레기가 많이 줄었네요.",
+              "pauseAfterMs": 440
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "맞아요. 처음에는 반납하는 게 번거롭다는 의견도 있었지만, 보증금 환급기를 건물마다 설치하니까 이용률이 크게 올라갔어요.",
+              "pauseAfterMs": 440
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_33",
+          "kind": "audio",
+          "title": "듣기 #2 · Berita Teknologi Pertanian Cerdas",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.96,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "앵커",
+              "role": "female",
+              "text": "이상 기후로 농작물 수확량이 불안정해지면서 인공지능으로 온도와 습도를 자동 조절하는 스마트 팜이 주목받고 있습니다. 초기 설비 비용이 부담스럽다는 지적도 있으나, 노동력을 절감하고 연중 안정적인 생산이 가능하다는 점에서 청년 농부들의 관심이 높아지고 있습니다.",
+              "pauseAfterMs": 440
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_34",
+          "kind": "audio",
+          "title": "듣기 #3 · Kuliah Psikologi: Efek Zeigarnik",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.96,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "교수",
+              "role": "narrator",
+              "text": "여러분은 끝낸 일보다 끝내지 못한 일이 머릿속에 더 오래 남는 경험을 해 보셨을 겁니다. 심리학에서는 이를 자이가르닉 효과라고 부릅니다. 완료되지 않은 과제는 뇌에 긴장 상태를 유지시켜 기억을 더 선명하게 만들기 때문입니다. 따라서 공부할 때 한 과목을 완전히 끝내기 전에 짧게 쉬고 돌아오면 집중력을 유지하는 데 도움이 될 수 있습니다.",
+              "pauseAfterMs": 440
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_35",
+          "kind": "audio",
+          "title": "듣기 #4 · Wawancara Pelestarian Hanok",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.96,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "기자",
+              "role": "male",
+              "text": "전통 한옥을 현대식 도서관으로 개조할 때 가장 중점을 둔 부분은 무엇입니까?",
+              "pauseAfterMs": 440
+            },
+            {
+              "speaker": "건축가",
+              "role": "female",
+              "text": "처마와 대청마루 같은 한옥 고유의 구조와 자연 채광은 그대로 살리면서도, 겨울철 단열 성능을 높여 시민들이 사계절 쾌적하게 머물 수 있도록 설계했습니다.",
+              "pauseAfterMs": 440
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_36",
+          "kind": "audio",
+          "title": "듣기 #1 · Diskusi Ruang Kerja Bersama",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.96,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "최근 소규모 창업자들이 독립 사무실 대신 공유 오피스를 많이 선택한다고 하던데요.",
+              "pauseAfterMs": 440
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "네, 임대료 부담을 줄일 수 있을 뿐만 아니라 다른 분야의 창업자들과 자연스럽게 교류하며 협업 기회를 얻을 수 있기 때문입니다.",
+              "pauseAfterMs": 440
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_37",
+          "kind": "audio",
+          "title": "듣기 #2 · Kuliah Ekologi Perkotaan",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.96,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "교수",
+              "role": "narrator",
+              "text": "도심 속에 조성된 작은 습지는 단순히 경관을 아름답게 만드는 데 그치지 않습니다. 집중 호우가 내릴 때 빗물을 일시적으로 저장해 침수 피해를 줄여 주고, 다양한 철새와 양서류의 서식지 역할을 수행함으로써 도시의 생물 다양성을 지키는 핵심 기반이 됩니다.",
+              "pauseAfterMs": 440
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_38",
+          "kind": "audio",
+          "title": "듣기 #1 · Efisiensi Rapat 30 Menit",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "박 대리님, 매주 진행하던 주간 회의 시간을 한 시간에서 30분으로 줄이고 자료를 전날 미리 공유해 보니 어떻던가요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "처음엔 빠듯할 줄 알았는데, 안건을 사전에 읽고 오니까 불필요한 현황 설명 시간이 사라져서 오히려 핵심 결정이 훨씬 빨라졌습니다.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_39",
+          "kind": "audio",
+          "title": "듣기 #2 · Layanan Perbaikan Barang Publik",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "기자",
+              "role": "female",
+              "text": "한 자치구에서 운영하는 '생활 물품 수리 센터'가 주민들에게 큰 호응을 얻고 있습니다. 고장 난 우산이나 소형 가전제품을 버리는 대신 저렴한 부품비만 내고 고쳐 쓸 수 있어 폐기물 감축과 가계 절약이라는 일석이조의 효과를 내고 있습니다.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_40",
+          "kind": "audio",
+          "title": "듣기 #3 · Penggunaan Kecerdasan Buatan di Kelas",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "학생들이 과제를 할 때 인공지능 도구를 활용하는 걸 전면 금지해야 하지 않을까요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "무조건 막기보다는 정보의 진위를 스스로 검증하고 자기 논리로 재구성하는 법을 가르치는 편이 미래 역량을 기르는 데 더 현실적이라고 봅니다.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_41",
+          "kind": "audio",
+          "title": "듣기 #4 · Kuliah Biologi Laut: Terumbu Karang",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "교수",
+              "role": "narrator",
+              "text": "산호초는 전체 바다 면적의 1%도 차지하지 않지만, 해양 생물 종의 약 4분의 1이 살아가는 생명의 보고입니다. 그러나 바닷물 수온이 1도만 올라가도 산호가 하얗게 변하며 죽어 가는 백화 현상이 급속히 진행되어 연안 생태계 전체가 연쇄적인 위협을 받고 있습니다.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_42",
+          "kind": "audio",
+          "title": "듣기 #5 · Wawancara Kurator Museum Malam",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "진행자",
+              "role": "male",
+              "text": "금요일마다 박물관 개관 시간을 밤 10시까지 연장하신 뒤에 관람객 구성에 변화가 있었나요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "큐레이터",
+              "role": "female",
+              "text": "네, 낮에는 오기 힘들었던 직장인 관람객 비율이 두 배 이상 늘었고, 조용한 분위기 속에서 작품 설명을 깊이 듣는 야간 해설 프로그램이 특히 인기가 높습니다.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_43",
+          "kind": "audio",
+          "title": "듣기 #6 · Fenomena 'Slow Reading' & Klub Buku",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "강연자",
+              "role": "male",
+              "text": "일정한 분량을 정해 놓고 여럿이 함께 읽으며 생각을 나누는 '함께 읽기' 모임이 확산하고 있습니다. 혼자 읽을 때는 중도에 포기하기 쉬운 고전이나 두꺼운 인문학 서적도 동료들과 질문과 해석을 주고받다 보면 끝까지 완독하게 될 뿐 아니라 시야를 넓힐 수 있습니다.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_44",
+          "kind": "audio",
+          "title": "듣기 #7 · Perencanaan Jalan Ramah Pejalan Kaki",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "상권 주변 차로를 줄이고 보도를 넓히면 자동차 진입이 어려워져 가게 매출이 떨어지지 않을까요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "국내외 연구를 보면 오히려 걷기 편한 거리가 조성될수록 사람들의 체류 시간이 늘어나 상가 매출이 평균 15% 이상 증가한 사례가 많았습니다.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_45",
+          "kind": "audio",
+          "title": "듣기 #8 · Etika Berkomunikasi di Ruang Kerja",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.98,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "업무 메신저를 쓸 때 급한 일이 아니더라도 '지금 괜찮으세요?'라는 짧은 말만 남기고 본론을 한참 뒤에 보내면 상대방은 불안해하며 기다리게 됩니다. 용건과 기한을 첫 메시지에 명확히 정리해 보내는 것이 서로의 집중 시간을 지켜 주는 배려입니다.",
+              "pauseAfterMs": 420
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_46",
+          "kind": "audio",
+          "title": "듣기 #1 · Pengumuman Barang Hilang Subway",
+          "subtitle": "안내 방송 (내용 일치)",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.94,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "안내원",
+              "role": "narrator",
+              "text": "승객 여러분께 안내 말씀 드립니다. 조금 전 2호선 열차 안에 검은색 노트북 가방을 두고 내리신 승객이 계십니다. 주인께서는 신분증을 지참하셔서 시청역 유실물 센터를 방문해 주시기 바랍니다.",
+              "translationId": "Pengumuman bagi penumpang. Baru saja ada penumpang tertinggal tas laptop hitam di kereta Jalur 2. Pemilik harap membawa KTP/identitas ke Pusat Barang Hilang Stasiun Balai Kota.",
+              "pauseAfterMs": 450
+            }
+          ],
+          "maxAudioPlays": 2
+        },
+        {
+          "id": "topik-2-04__stim__1_47",
+          "kind": "audio",
+          "title": "듣기 #2 · Diskusi Sistem 4 Hari Kerja",
+          "subtitle": "중심 생각 고르기",
+          "audioLocale": "ko-KR",
+          "audioRate": 0.96,
+          "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
+          "audioSpeedLabel": "Aturan Resmi TOPIK II: Putar 2× (No. 21–50)",
+          "audioLines": [
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "팀장님, 최근 IT 기업들의 주 4일제 시범 도입에 대해 어떻게 생각하세요?",
+              "translationId": "Ketua Tim, bagaimana pendapat Anda tentang uji coba 4 hari kerja di perusahaan IT belakangan ini?",
+              "pauseAfterMs": 450
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "피로를 줄여 주는 점은 좋지만, 업무량이 그대로인 채 근무일만 줄이면 오히려 야근이 늘 우려가 큽니다. 불필요한 회의를 줄이고 업무 효율화 체계를 갖춘 뒤 단계적으로 검토하는 것이 바람직합니다.",
+              "translationId": "Baik untuk mengurangi lelah, tetapi jika hari kerja berkurang tanpa mengurangi beban kerja, lembur berisiko meningkat. Idealnya rapikan sistem efisiensi kerja dulu lalu kaji bertahap.",
+              "pauseAfterMs": 450
+            }
+          ],
+          "maxAudioPlays": 2
         }
       ],
       "questions": [
         {
-          "id": "topik-2-04-q1",
+          "id": "topik-2-04__topik2-l-oneshot__1_1",
           "number": 1,
           "sectionId": "topik2-listening",
-          "subTypeId": "topik2-l-main",
-          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
           "format": "mcq",
-          "stimulusId": "topik-2-04-aud-1",
+          "stimulusId": "topik-2-04__stim__1_1",
+          "prompt": "남자의 중심 생각으로 가장 알맞은 것은 무엇입니까?",
+          "choices": [
+            "업무 효율화 체계를 먼저 갖춘 뒤 주 4일제를 단계적으로 검토해야 한다.",
+            "모든 기업이 내년부터 즉시 주 4일제를 의무 도입해야 한다.",
+            "주 4일제를 도입하면 직원들의 피로도가 더 커지므로 절대 반대한다.",
+            "야근을 늘리더라도 회의 시간을 두 배로 늘려야 한다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pria menegaskan efisiensi kerja harus dibangun dulu sebelum mengkaji 4 hari kerja secara bertahap (업무 효율화 체계를 갖춘 뒤에 단계적으로 검토)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_2",
+          "number": 2,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_2",
+          "prompt": "강연에서 언급한 '옥상 정원'의 효과로 알맞은 것은 무엇입니까?",
+          "choices": [
+            "도심 온도를 낮추고 건물 냉방 에너지 소비를 줄여 준다.",
+            "콘크리트 건물의 태양열 흡수를 두 배로 높인다.",
+            "교외 지역의 기온을 도심보다 높게 만든다.",
+            "아스팔트 도로를 넓히는 비용을 절감한다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Dosen menyebutkan dua efek utama taman atap: menurunkan suhu 2–3°C (주변 온도를 낮춰 줄 뿐만 아니라) dan menghemat energi pendingin (냉방 에너지 소비도 크게 줄여 줍니다)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_3",
+          "number": 3,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_3",
+          "prompt": "구청이 다회용 컵 대여 제도를 도입한 목적은 무엇입니까?",
+          "choices": [
+            "개인이 텀블러를 휴대하는 번거로움을 줄여 일회용품 사용을 감소시키기 위해",
+            "카페의 커피 가격을 전국적으로 인상하기 위해",
+            "개인 텀블러의 판매량을 크게 늘리기 위해",
+            "출근 시간 카페 영업을 제한하기 위해"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kebijakan ini dibuat karena banyak warga merasa repot membawa tumbler sendiri, sehingga disediakan gelas pakai ulang yang bisa dipinjam dan dikembalikan."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_4",
+          "number": 4,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_4",
+          "prompt": "여자의 의견으로 가장 알맞은 것은 무엇입니까?",
+          "choices": [
+            "회의의 성격에 따라 대면 회의와 화상 회의를 적절히 병행해야 한다.",
+            "모든 사내 회의는 무조건 대면으로만 진행해야 한다.",
+            "출장비를 줄이기 위해 지사 회의를 아예 폐지해야 한다.",
+            "예산 협상은 화상 회의로 할 때 가장 정확하다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Ketua tim menyetujui rapat video untuk laporan rutin, namun menyarankan kombinasi tatap muka (병행) untuk negosiasi anggaran yang rumit."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_5",
+          "number": 5,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_5",
+          "prompt": "두 사람이 무인 주문기와 관련해 개선이 필요하다고 보는 점은 무엇입니까?",
+          "choices": [
+            "고령층도 쉽게 이용할 수 있도록 화면과 안내 방식을 배려하는 것",
+            "식당에서 무인 주문기를 전면 철수하는 것",
+            "이용 요금을 현금으로만 결제하도록 바꾸는 것",
+            "줄이 길어지지 않도록 주문 시간을 1분으로 제한하는 것"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kedua pembicara menyoroti kesulitan lansia dan mengusulkan mode huruf besar serta panduan suara agar ramah semua kalangan."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_6",
+          "number": 6,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_6",
+          "prompt": "강연의 내용과 일치하는 것은 무엇입니까?",
+          "choices": [
+            "옥상 녹화와 차열 도료는 도시 표면 온도를 낮추는 데 실질적인 효과가 있다.",
+            "아스팔트 도로는 낮에 흡수한 열을 즉시 사라지게 만든다.",
+            "농촌 지역은 콘크리트 건물이 많아 도시보다 밤에 더 덥다.",
+            "차열 도료를 칠하면 겨울철 난방비가 크게 증가한다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pembicara menyebut penelitian membuktikan penghijauan atap dan cat reflektif menurunkan suhu permukaan jalan hingga hampir 10 derajat."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_7",
+          "number": 7,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_7",
+          "prompt": "박사가 긴 글 읽기를 권장하는 핵심 근거는 무엇입니까?",
+          "choices": [
+            "맥락을 스스로 추론하는 과정에서 집중력과 비판적 사고력이 강화되기 때문에",
+            "종이책이 영상 콘텐츠보다 제작 비용이 훨씬 저렴하기 때문에",
+            "짧은 영상을 보면 시력이 즉시 저하되기 때문에",
+            "하루 20분 이상 읽지 않으면 정보를 기억할 수 없기 때문에"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Peneliti menekankan bahwa teks panjang melatih penarikan kesimpulan konteks secara aktif, yang memperkuat fokus dan berpikir kritis."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_8",
+          "number": 8,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_8",
+          "prompt": "이 전통 시장이 다시 활기를 되찾은 요인으로 알맞은 것은 무엇입니까?",
+          "choices": [
+            "온라인 근거리 배송과 1인 가구 맞춤형 소포장을 도입한 점",
+            "모든 상점이 대형 마트 건물 안으로 이전한 점",
+            "젊은 고객에게 모든 식재료를 무료로 배포한 점",
+            "오프라인 매장을 닫고 전화 주문만 받은 점"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kebangkitan pasar didorong pengiriman jarak dekat lewat aplikasi (근거리 배달) dan kemasan kecil untuk rumah tangga tunggal (소량 포장)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_9",
+          "number": 9,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_9",
+          "prompt": "교수가 강조하는 깊은 수면을 위한 핵심 조건은 무엇입니까?",
+          "choices": [
+            "잠들기 직전 스마트폰 화면의 푸른 빛 노출을 줄이는 것",
+            "잠자는 시간의 길이만 무조건 10시간 이상으로 늘리는 것",
+            "침대 위에서 밝은 조명을 켜 두고 독서하는 것",
+            "아침보다 밤늦게 격렬한 운동을 하는 것"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Profesor menegaskan cahaya biru ponsel tepat sebelum tidur mengganggu hormon melatonin dan menghalangi tidur dalam."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_10",
+          "number": 10,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_10",
+          "prompt": "남자는 어디에서 커피를 마시겠습니까?",
+          "choices": [
+            "포장해서 가지고 나갈 것이다.",
+            "카페 창가 자리에 앉아서 마실 것이다.",
+            "치즈 케이크만 취소할 것이다.",
+            "차가운 커피로 바꿀 것이다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pria berkata «시간이 없어서 가지고 갈게요» (karena tidak ada waktu, saya bawa pulang = 포장)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_11",
+          "number": 11,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_11",
+          "prompt": "두 사람은 내일 몇 시에 만나기로 했습니까?",
+          "choices": [
+            "네 시",
+            "두 시",
+            "세 시 반",
+            "다섯 시"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Rapat selesai pukul 3.30, lalu keduanya sepakat bertemu pukul 4 (네 시) di tempat yang sama."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_12",
+          "number": 12,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_12",
+          "prompt": "남자가 이어서 할 행동으로 알맞은 것은 무엇입니까?",
+          "choices": [
+            "받는 사람의 주소와 전화번호를 적는다.",
+            "상자 안에 깨지는 물건을 다시 포장한다.",
+            "한국 과자를 사러 마트에 간다.",
+            "일주일 뒤에 다시 우체국에 온다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Petugas meminta pria menulis alamat dan nomor telepon penerima di meja sebelah sana (받는 분 주소와 전화번호를 적어 오세요)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_13",
+          "number": 13,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_13",
+          "prompt": "남자가 열람실 자리를 예약하려면 어떻게 해야 합니까?",
+          "choices": [
+            "도서관 모바일 앱으로 로그인해서 선택한다.",
+            "집에 가서 학생증을 다시 가져온다.",
+            "내일 아침까지 기다렸다가 신청한다.",
+            "안내 데스크에 보증금을 낸다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Petugas menjelaskan bahwa tanpa kartu mahasiswa pun kursi dapat dipilih melalui aplikasi seluler perpustakaan."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_14",
+          "number": 14,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_14",
+          "prompt": "여기는 어디입니까?",
+          "choices": [
+            "병원",
+            "약국",
+            "서점",
+            "은행"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kata kunci 신분증, 접수표 (formulir pendaftaran), dan 의사 선생님 (dokter) menunjukkan lokasi di klinik/rumah sakit (병원)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_15",
+          "number": 15,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_15",
+          "prompt": "두 사람은 지금 무엇을 하고 있습니까?",
+          "choices": [
+            "지하철을 타고 이동하고 있다.",
+            "버스 정류장에서 버스를 기다리고 있다.",
+            "기차역에서 표를 예매하고 있다.",
+            "택시를 타고 집으로 돌아가고 있다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penyebutan 시청역 (stasiun), 1호선 (jalur 1), 갈아타다 (transit), dan 노선도 (peta jalur) menandakan mereka sedang naik subway."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_16",
+          "number": 16,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_16",
+          "prompt": "두 사람은 이번 토요일에 무엇을 하겠습니까?",
+          "choices": [
+            "미술관에 갈 것이다.",
+            "비가 와도 산에 오를 것이다.",
+            "집에서 일기 예보를 볼 것이다.",
+            "다음 주까지 연락하지 않을 것이다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Naik gunung ditunda minggu depan karena hujan, lalu keduanya sepakat bertemu di depan museum seni (미술관) Sabtu sore."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_17",
+          "number": 17,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_17",
+          "prompt": "들은 내용과 같은 것은 무엇입니까?",
+          "choices": [
+            "남자는 셔츠를 더 큰 치수로 교환할 수 있다.",
+            "남자는 영수증을 집에 두고 왔다.",
+            "남자는 어제 산 바지를 환불하려고 한다.",
+            "셔츠의 상표가 이미 떨어져서 교환이 어렵다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pria membawa struk (영수증) dan label masih utuh sehingga kemeja dapat langsung ditukar ke ukuran lebih besar."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_18",
+          "number": 18,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_18",
+          "prompt": "이 열차는 왜 늦게 출발합니까?",
+          "choices": [
+            "선로를 점검하고 있기 때문에",
+            "승객이 아직 다 타지 않아서",
+            "눈이 많이 내려서",
+            "목적지가 대전에서 부산으로 바뀌어서"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pengumuman menyebutkan '선로 점검으로 인해' (akibat pemeriksaan rel kereta)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_19",
+          "number": 19,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_19",
+          "prompt": "관람객이 이 전시실에서 할 수 있는 행동은 무엇입니까?",
+          "choices": [
+            "플래시를 끄고 사진을 찍는다.",
+            "유물 옆 유리창을 만지며 감상한다.",
+            "플래시를 켜서 도자기를 밝게 찍는다.",
+            "도자기를 꺼내어 무게를 들어 본다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pengumuman mengatakan foto boleh diambil asalkan lampu kilat dimatikan (플래시는 반드시 꺼 주시고)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-oneshot__1_20",
+          "number": 20,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-oneshot",
+          "subTypeLabel": "Dialog & Pengumuman Cepat (1× Putar · No. 1–20)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_20",
+          "prompt": "안내 방송의 내용과 같은 것은 무엇입니까?",
+          "choices": [
+            "가방을 찾으려면 신분증을 가지고 시청역 유실물 센터로 가야 한다.",
+            "가방은 아직 열차 안에 그대로 놓여 있다.",
+            "분실된 물건은 흰색 우산과 지갑이다.",
+            "강남역에서만 가방을 돌려받을 수 있다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pengumuman meminta pemilik membawa KTP/ID (신분증을 지참하셔서) ke Pusat Barang Hilang Stasiun Balai Kota (시청역 유실물 센터)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_21",
+          "number": 21,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_21",
           "prompt": "여자가 제안하는 전시 운영 방향은 무엇입니까?",
           "choices": [
             "유명 작가뿐만 아니라 지역 청소년과 신진 작가의 작품도 함께 전시한다.",
@@ -209,13 +1564,13 @@
           "explanationId": "Pembicara wanita menyarankan memamerkan karya remaja setempat dan seniman baru bersama-sama."
         },
         {
-          "id": "topik-2-04-q2",
-          "number": 2,
+          "id": "topik-2-04__topik2-l-main__1_22",
+          "number": 22,
           "sectionId": "topik2-listening",
           "subTypeId": "topik2-l-main",
-          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
           "format": "mcq",
-          "stimulusId": "topik-2-04-aud-2",
+          "stimulusId": "topik-2-04__stim__1_22",
           "prompt": "이 안내의 내용과 일치하는 것은 무엇입니까?",
           "choices": [
             "정류장 전광판의 글자를 더 크게 개선하였다.",
@@ -227,13 +1582,13 @@
           "explanationId": "Pengumuman menyatakan ukuran huruf papan layar halte diperbesar agar mudah dibaca dari jauh pada malam hari."
         },
         {
-          "id": "topik-2-04-q3",
-          "number": 3,
+          "id": "topik-2-04__topik2-l-main__1_23",
+          "number": 23,
           "sectionId": "topik2-listening",
           "subTypeId": "topik2-l-main",
-          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
           "format": "mcq",
-          "stimulusId": "topik-2-04-aud-3",
+          "stimulusId": "topik-2-04__stim__1_23",
           "prompt": "남자가 상온 제품부터 종이 포장을 적용하자고 한 이유는 무엇입니까?",
           "choices": [
             "냉장 식품은 습기 때문에 종이가 젖어 파손될 수 있어서",
@@ -245,13 +1600,13 @@
           "explanationId": "Pria memperingatkan makanan dingin rentan membuat kemasan kertas basah dan rusak akibat kelembapan."
         },
         {
-          "id": "topik-2-04-q4",
-          "number": 4,
+          "id": "topik-2-04__topik2-l-main__1_24",
+          "number": 24,
           "sectionId": "topik2-listening",
           "subTypeId": "topik2-l-main",
-          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
           "format": "mcq",
-          "stimulusId": "topik-2-04-aud-4",
+          "stimulusId": "topik-2-04__stim__1_24",
           "prompt": "교수가 설명하는 한옥 처마의 기능으로 알맞은 것은?",
           "choices": [
             "여름의 강한 햇빛은 막고 겨울 햇빛은 실내로 들여보낸다.",
@@ -263,13 +1618,13 @@
           "explanationId": "Atap (처마) Hanok menghalangi sinar matahari terik musim panas dan membiarkan sinar matahari rendah musim dingin masuk."
         },
         {
-          "id": "topik-2-04-q5",
-          "number": 5,
+          "id": "topik-2-04__topik2-l-main__1_25",
+          "number": 25,
           "sectionId": "topik2-listening",
           "subTypeId": "topik2-l-main",
-          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
           "format": "mcq",
-          "stimulusId": "topik-2-04-aud-5",
+          "stimulusId": "topik-2-04__stim__1_25",
           "prompt": "작가가 동화를 쓸 때 지키는 원칙은 무엇입니까?",
           "choices": [
             "어른의 교훈을 강요하지 않고 아이가 스스로 생각할 여백을 둔다.",
@@ -281,13 +1636,13 @@
           "explanationId": "Penulis menghindari memaksakan pesan moral orang dewasa secara paksa dan menyisakan ruang refleksi bagi anak."
         },
         {
-          "id": "topik-2-04-q6",
-          "number": 6,
+          "id": "topik-2-04__topik2-l-main__1_26",
+          "number": 26,
           "sectionId": "topik2-listening",
           "subTypeId": "topik2-l-main",
-          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
           "format": "mcq",
-          "stimulusId": "topik-2-04-aud-6",
+          "stimulusId": "topik-2-04__stim__1_26",
           "prompt": "보도 내용과 일치하지 않는 것은 무엇입니까?",
           "choices": [
             "스마트 팜 도입 이후 청년 농부들의 유입이 급감하였다.",
@@ -299,13 +1654,13 @@
           "explanationId": "Berita menyatakan minat petani muda justru meningkat (증가하는 추세), bukan turun drastis."
         },
         {
-          "id": "topik-2-04-q7",
-          "number": 7,
+          "id": "topik-2-04__topik2-l-main__1_27",
+          "number": 27,
           "sectionId": "topik2-listening",
           "subTypeId": "topik2-l-main",
-          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
           "format": "mcq",
-          "stimulusId": "topik-2-04-aud-7",
+          "stimulusId": "topik-2-04__stim__1_27",
           "prompt": "'선택의 역설'에 대한 설명으로 알맞은 것은 무엇입니까?",
           "choices": [
             "선택지가 지나치게 많으면 오히려 결정과 만족이 어려워진다.",
@@ -317,13 +1672,13 @@
           "explanationId": "Paradoks pilihan terjadi ketika terlalu banyak opsi membuat orang menunda keputusan dan rentan menyesal."
         },
         {
-          "id": "topik-2-04-q8",
-          "number": 8,
+          "id": "topik-2-04__topik2-l-main__1_28",
+          "number": 28,
           "sectionId": "topik2-listening",
           "subTypeId": "topik2-l-main",
-          "subTypeLabel": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
           "format": "mcq",
-          "stimulusId": "topik-2-04-aud-8",
+          "stimulusId": "topik-2-04__stim__1_28",
           "prompt": "여자가 유연 근무제의 성공 조건으로 강조한 것은 무엇입니까?",
           "choices": [
             "함께 모여야 하는 공통 협업 회의 시간을 분명히 정하는 것",
@@ -333,33 +1688,565 @@
           ],
           "answerIndex": 0,
           "explanationId": "Wanita menekankan penetapan jam rapat kolaborasi bersama yang jelas agar tidak ada kekosongan kerja."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_29",
+          "number": 29,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_29",
+          "prompt": "강연에서 설명한 '도시 열섬 현상'의 주된 원인은 무엇입니까?",
+          "choices": [
+            "아스팔트와 콘크리트가 낮에 흡수한 열을 밤에도 계속 방출하기 때문이다.",
+            "교외 지역의 공장이 여름철에 가동을 중단하기 때문이다.",
+            "옥상 정원이 태양열을 건물 내부로 가두기 때문이다.",
+            "여름철 도심의 강수량이 교외보다 훨씬 많기 때문이다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Dosen menjelaskan aspal dan beton menyerap panas siang hari lalu terus memancarkannya saat malam."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_30",
+          "number": 30,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_29",
+          "prompt": "옥상 정원의 효과로 언급되지 않은 것은?",
+          "choices": [
+            "주변 기온을 2~3도 낮춰 준다.",
+            "건물의 냉방 에너지 소비를 줄여 준다.",
+            "도시 열섬 현상을 완화하는 데 도움이 된다.",
+            "건물 신축 비용을 절반으로 낮춰 준다."
+          ],
+          "answerIndex": 3,
+          "explanationId": "Pengurangan biaya pembangunan gedung baru tidak pernah disebutkan dalam kuliah."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_31",
+          "number": 31,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_30",
+          "prompt": "보도에서 말하는 '가치 소비'의 특징은 무엇입니까?",
+          "choices": [
+            "가격보다 가치와 환경을 중시하는 소비 경향",
+            "무조건 가장 저렴한 제품만 구매하는 습관",
+            "포장재가 화려한 고가 제품만 선호하는 현상",
+            "오프라인 매장 방문을 전면 중단하는 소비 방식"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Anchor mendefinisikan 가치 소비 sebagai konsumsi yang mengutamakan nilai dan lingkungan dibanding harga semata."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_32",
+          "number": 32,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_30",
+          "prompt": "친환경 포장재 도입에 대한 평가로 맞는 것은?",
+          "choices": [
+            "초기 비용은 높지만 소비자 신뢰와 장기적 브랜드 가치를 높인다.",
+            "초기 비용이 전혀 들지 않아 모든 기업이 즉시 흑자를 낸다.",
+            "소비자 신뢰가 하락하여 매출이 크게 감소했다.",
+            "법적 규제 때문에 단기적으로만 사용되고 중단되었다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Meskipun biaya awal agak tinggi, dampaknya positif bagi kepercayaan konsumen dan nilai merek jangka panjang."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_33",
+          "number": 33,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_31",
+          "prompt": "박물관이 가상현실(VR) 전시를 도입한 이유는 무엇입니까?",
+          "choices": [
+            "유리 진열장 너머로만 유물을 보는 기존 방식의 한계를 극복하기 위해서",
+            "박물관 건물이 낡아서 오프라인 전시를 폐쇄했기 때문에",
+            "유물 보관 비용을 줄이고 입장료를 인상하기 위해서",
+            "외국인 관광객의 방문을 제한하기 위해서"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Direktur museum menyebut cara konvensional di balik etalase kaca terbatas sehingga VR dipakai untuk pengalaman imersif."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_34",
+          "number": 34,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_31",
+          "prompt": "가상현실 전시 도입 이후 나타난 변화는 무엇입니까?",
+          "choices": [
+            "젊은 층의 재방문율이 두 배 가까이 증가했다.",
+            "전체 관람객 수가 절반으로 감소했다.",
+            "어린이 관람객의 입장이 금지되었다.",
+            "전시 기간이 일주일로 단축되었다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kalimat penutup menyebutkan tingkat kunjungan ulang generasi muda naik hampir dua kali lipat (재방문율이 두 배 가까이 증가)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_35",
+          "number": 35,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_32",
+          "prompt": "두 사람의 대화 내용과 일치하는 것은 무엇입니까?",
+          "choices": [
+            "보증금 환급기를 여러 건물에 설치한 뒤 다회용 컵 이용이 늘었다.",
+            "다회용 컵 도입 이후에도 일회용 쓰레기 양에는 변화가 없었다.",
+            "보증금 환급기는 학생 식당 입구에만 한 대 설치되어 있다.",
+            "학생들은 처음부터 다회용 컵 반납을 매우 편리하게 여겼다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Setelah mesin pengembalian deposit dipasang di tiap gedung, penggunaan gelas guna ulang meningkat."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_36",
+          "number": 36,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_33",
+          "prompt": "이 뉴스의 중심 내용으로 가장 알맞은 것은 무엇입니까?",
+          "choices": [
+            "농산물 수출 감소로 인한 농촌 인구 유출 대책",
+            "스마트 팜 설비 비용이 전통 농업보다 저렴하다는 분석",
+            "전통 농법이 스마트 팜보다 생산성이 높다는 연구 결과",
+            "기후 변화에 대응하는 스마트 팜의 장점과 청년층의 관심 증가"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Berita menyoroti manfaat smart farm menghadapi perubahan iklim yang menarik minat petani muda."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_37",
+          "number": 37,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_34",
+          "prompt": "교수가 설명하는 자이가르닉 효과의 원인은 무엇입니까?",
+          "choices": [
+            "긴 휴식을 취하면 이전 학습 내용이 모두 삭제되기 때문이다.",
+            "끝나지 않은 과제가 뇌의 긴장 상태를 유지시켜 기억을 선명하게 하기 때문이다.",
+            "완료된 과제일수록 뇌가 보상 호르몬을 더 오래 분비하기 때문이다.",
+            "어려운 과제보다 쉬운 과제가 뇌에 더 강한 인상을 남기기 때문이다."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Tugas yang belum selesai menjaga ketegangan kognitif di otak sehingga ingatan lebih tajam."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_38",
+          "number": 38,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_35",
+          "prompt": "건축가가 한옥 도서관을 설계할 때 중점을 둔 것은 무엇입니까?",
+          "choices": [
+            "자연 채광을 차단하여 조명 에너지 사용을 늘리는 것",
+            "전통 목재 구조를 모두 철거하고 유리 건물로 교체하는 것",
+            "한옥의 전통적 구조를 보존하면서 단열 등 현대적 편의성을 높이는 것",
+            "여름철에만 개방하는 야외 전시 공간으로 운영하는 것"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Arsitek mempertahankan struktur khas hanok sambil meningkatkan insulasi agar nyaman sepanjang empat musim."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_39",
+          "number": 39,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_36",
+          "prompt": "소규모 창업자들이 공유 오피스를 선호하는 이유로 언급되지 않은 것은 무엇입니까?",
+          "choices": [
+            "정부의 세금 감면 혜택을 독점할 수 있기 때문이다.",
+            "임대료 부담을 줄일 수 있기 때문이다.",
+            "협업 기회를 얻을 수 있기 때문이다.",
+            "다른 분야 창업자들과 자연스럽게 교류할 수 있기 때문이다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Insentif pajak pemerintah tidak disebutkan dalam dialog."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_40",
+          "number": 40,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_37",
+          "prompt": "교수가 설명하는 도심 습지의 기능으로 알맞은 것은 무엇입니까?",
+          "choices": [
+            "빗물을 저장해 침수를 완화하고 생물 다양성을 보호한다.",
+            "집중 호우를 막기 위해 빗물을 지하로 전혀 흘려보내지 않는다.",
+            "철새의 도심 유입을 차단해 소음을 줄인다.",
+            "도심의 교통 혼잡을 해소하고 주차 공간을 제공한다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Lahan basah perkotaan menyimpan air hujan untuk meredam banjir dan menjaga keanekaragaman hayati."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_41",
+          "number": 41,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_38",
+          "prompt": "회의 시간 단축 이후 나타난 긍정적 변화는 무엇입니까?",
+          "choices": [
+            "자료 사전 공유로 설명 시간이 줄고 핵심 결정이 빨라졌다.",
+            "직원들이 회의 자료를 읽지 않아도 되어서 편해졌다.",
+            "회의 횟수가 주 1회에서 매일 1회로 늘어났다.",
+            "30분이 지나면 안건을 다음 달로 모두 미루게 되었다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Materi dibagikan sehari sebelumnya sehingga penjelasan status yang tidak perlu hilang dan keputusan inti lebih cepat."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_42",
+          "number": 42,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_39",
+          "prompt": "생활 물품 수리 센터의 운영 효과로 알맞은 것은 무엇입니까?",
+          "choices": [
+            "쓰레기를 줄이고 주민들의 가계 지출도 절약해 준다.",
+            "고장 난 물건을 새 제품 가격으로 보상해 준다.",
+            "대형 가전제품의 생산 공장을 무료로 운영한다.",
+            "수리 비용이 비싸지만 하루 만에 신제품을 만든다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Berita menyebut efek ganda (일석이조): pengurangan limbah (폐기물 감축) sekaligus penghematan biaya rumah tangga."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_43",
+          "number": 43,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_40",
+          "prompt": "여자가 인공지능 도구 활용에 대해 주장하는 바는 무엇입니까?",
+          "choices": [
+            "전면 금지하기보다 정보를 검증하고 재구성하는 능력을 가르쳐야 한다.",
+            "모든 학생의 과제에서 인공지능 사용을 법적으로 처벌해야 한다.",
+            "인공지능이 작성한 답안을 검증 없이 그대로 제출하도록 허용해야 한다.",
+            "과제를 모두 없애고 구술 시험으로만 성적을 평가해야 한다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pembicara wanita berpendapat lebih realistis mengajari cara memverifikasi kebenaran info dan menyusunnya kembali dengan logika sendiri."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_44",
+          "number": 44,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_41",
+          "prompt": "강연 내용과 일치하는 것은 무엇입니까?",
+          "choices": [
+            "바닷물 온도가 1도만 올라도 산호 백화 현상이 빠르게 진행될 수 있다.",
+            "산호초는 전 세계 바다 면적의 약 4분의 1을 차지하고 있다.",
+            "산호가 하얗게 변하는 현상은 다른 해양 생물에는 영향을 주지 않는다.",
+            "수온 상승은 연안 생태계의 생물 다양성을 증가시키는 원인이 된다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Profesor menjelaskan kenaikan suhu air laut 1 derajat saja memicu pemutihan karang secara cepat (백화 현상)."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_45",
+          "number": 45,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_42",
+          "prompt": "야간 개관 확대 이후 나타난 변화로 알맞은 것은?",
+          "choices": [
+            "낮에 방문하기 어려웠던 직장인 관람객 비율이 두 배 이상 늘었다.",
+            "금요일 밤에는 전시 해설 프로그램이 운영되지 않는다.",
+            "주말 낮 관람객이 줄어들어 토요일 개관을 폐지했다.",
+            "박물관 입장료가 평일보다 세 배 비싸졌다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kurator menyatakan proporsi pengunjung pekerja kantoran meningkat lebih dari dua kali lipat."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_46",
+          "number": 46,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_43",
+          "prompt": "강연자가 설명하는 '함께 읽기' 모임의 장점이 아닌 것은?",
+          "choices": [
+            "전문가의 강의를 듣기만 하며 스스로 생각할 필요가 없다.",
+            "두꺼운 책이나 고전도 끝까지 완독하는 데 도움이 된다.",
+            "다른 사람과 질문과 해석을 주고받을 수 있다.",
+            "책을 바라보는 자신의 시야를 넓힐 수 있다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Dalam '함께 읽기', peserta justru aktif bertukar pertanyaan dan tafsiran untuk memperluas sudut pandang, bukan pasif tanpa berpikir."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_47",
+          "number": 47,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_44",
+          "prompt": "여자가 보도를 넓히는 정책에 긍정적인 이유는 무엇입니까?",
+          "choices": [
+            "보행자의 체류 시간이 길어져 상가 매출이 오른 사례가 많아서",
+            "차로를 줄이면 자동차 통행 속도가 훨씬 빨라지기 때문에",
+            "상점들이 매장 앞 도로에 물건을 쌓아 둘 수 있어서",
+            "외국인 관광객의 방문을 제한할 수 있어서"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penelitian menunjukkan jalan ramah pejalan kaki memperpanjang waktu tinggal pengunjung (체류 시간) dan menaikkan omzet toko."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_48",
+          "number": 48,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_45",
+          "prompt": "여자가 권장하는 업무 메신저 사용 예절은 무엇입니까?",
+          "choices": [
+            "첫 메시지에 핵심 용건과 기한을 명확히 적어 보내는 것",
+            "인사말만 먼저 보낸 뒤 답장이 올 때까지 기다리는 것",
+            "긴급하지 않은 일이라도 밤늦게 연속으로 연락하는 것",
+            "기한을 적지 않고 상대방이 스스로 추측하게 하는 것"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pembicara menyarankan menuliskan inti keperluan dan tenggat jelas di pesan pertama demi menghargai waktu fokus rekan kerja."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_49",
+          "number": 49,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_46",
+          "prompt": "안내 방송의 내용과 일치하는 것은 무엇입니까?",
+          "choices": [
+            "가방 주인은 신분증을 가지고 시청역 유실물 센터로 가야 한다.",
+            "분실된 물건은 흰색 서류 가방이다.",
+            "가방은 3호선 열차 안에서 발견되었다.",
+            "신분증 없이도 전화로 바로 배송받을 수 있다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pengumuman menyebutkan tas laptop hitam ditemukan di Jalur 2 dan pemilik perlu membawa identitas ke Pusat Barang Hilang Stasiun Balai Kota."
+        },
+        {
+          "id": "topik-2-04__topik2-l-main__1_50",
+          "number": 50,
+          "sectionId": "topik2-listening",
+          "subTypeId": "topik2-l-main",
+          "subTypeLabel": "Wawancara, Berita & Kuliah (2× Putar · No. 21–50)",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__1_47",
+          "prompt": "남자의 중심 생각으로 가장 알맞은 것은 무엇입니까?",
+          "choices": [
+            "업무 효율화 체계를 먼저 갖춘 뒤 주 4일제를 단계적으로 검토해야 한다.",
+            "내년부터 모든 기업에 주 4일제를 전면 의무화해야 한다.",
+            "회의 시간을 늘려서 업무량을 자연스럽게 줄여야 한다.",
+            "주 4일제는 직원 피로를 오히려 악화시키므로 논의할 가치가 없다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Pria menegaskan efisiensi kerja harus disiapkan terlebih dahulu sebelum mengkaji 4 hari kerja secara bertahap."
+        }
+      ]
+    },
+    {
+      "id": "topik2-writing",
+      "title": "Seksi 2: 쓰기 (Sseugi · Menulis Akademik)",
+      "timeLimitSec": 3000,
+      "isListening": false,
+      "sectionKind": "writing",
+      "maxAudioPlays": 0,
+      "subTypes": [
+        {
+          "id": "topik2-w-51",
+          "label": "쓰기 No. 51 · Melengkapi Surat/Pengumuman Formal (10 Poin)",
+          "count": 1
+        },
+        {
+          "id": "topik2-w-52",
+          "label": "쓰기 No. 52 · Melengkapi Teks Eksposisi Netral (10 Poin)",
+          "count": 1
+        },
+        {
+          "id": "topik2-w-53",
+          "label": "쓰기 No. 53 · Analisis Grafik (30 Poin)",
+          "count": 1
+        },
+        {
+          "id": "topik2-w-54",
+          "label": "쓰기 No. 54 · Esai Argumentatif (50 Poin)",
+          "count": 1
+        }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "subTypeId": "topik2-w-51",
+          "subTypeLabel": "쓰기 No. 51 · Melengkapi Surat/Pengumuman Formal (10 Poin)",
+          "format": "writing",
+          "taskWeight": 10,
+          "minWords": 6,
+          "recommendedMin": 5,
+          "prompt": "[TOPIK II 쓰기 No. 51 · Gaya Sopan -ㅂ니다/습니다]\nLengkapilah bagian ( ㄱ ) dan ( ㄴ ) pada pesan pengembalian barang berikut.\n\n동아리 회원 여러분께.\n지난주 축제 때 사용했던 마이크와 스피커를 찾고 있습니다.\n행사 후 물건을 보관실에 두었다고 했는데 아직 ( ㄱ ).\n혹시 가져가신 분이나 위치를 아시는 분은 저에게 꼭 ( ㄴ ).",
+          "rubricCriteria": [
+            {
+              "id": "grammar",
+              "name": "Ketepatan Tata Bahasa & Register",
+              "description": "Akhiran kalimat sesuai gaya resmi dan partikel tepat."
+            },
+            {
+              "id": "context",
+              "name": "Kesesuaian Konteks",
+              "description": "Isi ( ㄱ ) dan ( ㄴ ) menyambung logis dengan kalimat sebelum dan sesudah."
+            }
+          ],
+          "number": 1,
+          "sectionId": "topik2-writing",
+          "id": "topik-2-04__topik2-w-51__2_1"
+        },
+        {
+          "subTypeId": "topik2-w-52",
+          "subTypeLabel": "쓰기 No. 52 · Melengkapi Teks Eksposisi Netral (10 Poin)",
+          "format": "writing",
+          "taskWeight": 10,
+          "minWords": 6,
+          "recommendedMin": 5,
+          "prompt": "[TOPIK II 쓰기 No. 52 · Gaya Netral 한다체]\nLengkapilah bagian ( ㄱ ) dan ( ㄴ ) pada teks eksposisi berikut dengan gaya 한다체.\n\n외국어를 배울 때 단어를 많이 외우는 것만큼 실제로 말해 보는 연습이 중요하다. 아무리 문법 지식이 풍부해도 입 밖으로 내뱉지 않으면 회화 실력이 쉽게 ( ㄱ ). 그러므로 실수를 두려워하지 말고 매일 조금씩이라도 큰 소리로 따라 ( ㄴ ).",
+          "rubricCriteria": [
+            {
+              "id": "grammar",
+              "name": "Ketepatan Tata Bahasa & Register",
+              "description": "Akhiran kalimat sesuai gaya resmi dan partikel tepat."
+            },
+            {
+              "id": "context",
+              "name": "Kesesuaian Konteks",
+              "description": "Isi ( ㄱ ) dan ( ㄴ ) menyambung logis dengan kalimat sebelum dan sesudah."
+            }
+          ],
+          "number": 2,
+          "sectionId": "topik2-writing",
+          "id": "topik-2-04__topik2-w-52__2_2"
+        },
+        {
+          "subTypeId": "topik2-w-53",
+          "subTypeLabel": "쓰기 No. 53 · Analisis Grafik (30 Poin)",
+          "format": "writing",
+          "taskWeight": 30,
+          "minWords": 45,
+          "recommendedMin": 15,
+          "prompt": "다음 자료를 참고하여 '한국 방문 외국인 관광 목적 변화'에 대한 글을 200~300자로 쓰십시오.\n• 조사 기관: 한국관광공사 (외국인 방문객 3,000명 대상)\n• '한식·전통문화 체험' 응답 비율: 2018년 34% → 2021년 49% → 2024년 63%\n• 증가 원인: ① K-드라마·영화의 세계적 인기 ② 지역 체험 프로그램 확대\n• 과제: 외국어 안내 서비스 강화 및 지방 관광 인프라 개선",
+          "rubricCriteria": [
+            {
+              "id": "content",
+              "name": "Kelengkapan Data (내용)",
+              "description": "Seluruh angka utama, tren, penyebab, dan prospek/saran tercantum akurat."
+            },
+            {
+              "id": "structure",
+              "name": "Struktur Laporan (구조)",
+              "description": "Pengantar → tren → sebab → penutup runtut."
+            },
+            {
+              "id": "language",
+              "name": "Gaya 한다체 & Tata Bahasa (언어)",
+              "description": "Konsisten 한다체 tanpa mencampur -요/-습니다."
+            }
+          ],
+          "number": 3,
+          "sectionId": "topik2-writing",
+          "id": "topik-2-04__topik2-w-53__2_3"
+        },
+        {
+          "subTypeId": "topik2-w-54",
+          "subTypeLabel": "쓰기 No. 54 · Esai Argumentatif (50 Poin)",
+          "format": "writing",
+          "taskWeight": 50,
+          "minWords": 110,
+          "recommendedMin": 25,
+          "prompt": "직업 선택 시 높은 연봉과 개인의 적성 중 무엇을 더 우선시해야 하는지에 대한 논쟁이 이어지고 있습니다. 아래 내용을 포함하여 600~700자로 쓰십시오.\n1. 연봉을 중시하는 이유와 적성을 중시하는 이유는 각각 무엇인가?\n2. 나는 어느 쪽을 더 중요하게 생각하는가?\n3. 자신의 선택을 뒷받침하는 근거와 장기적인 직업관을 서술하시오.",
+          "rubricCriteria": [
+            {
+              "id": "content",
+              "name": "Kedalaman Argumen (내용)",
+              "description": "Ketiga poin panduan dijawab tuntas dengan alasan dan contoh konkret."
+            },
+            {
+              "id": "structure",
+              "name": "Organisasi Esai (구조)",
+              "description": "Paragraf pendahuluan, isi, dan kesimpulan tertata jelas."
+            },
+            {
+              "id": "language",
+              "name": "Gaya 한다체 & Kosakata Akademik (언어)",
+              "description": "Kosakata bervariasi, ejaan (맞춤법) rapi, dan konsisten 한다체."
+            }
+          ],
+          "number": 4,
+          "sectionId": "topik2-writing",
+          "id": "topik-2-04__topik2-w-54__2_4"
         }
       ]
     },
     {
       "id": "topik2-reading",
-      "order": 2,
-      "title": "Seksi 2: 읽기 (Membaca & Tata Bahasa Menengah–Lanjut)",
-      "nativeTitle": "읽기",
-      "timeLimitSec": 2700,
+      "title": "Seksi 3: 읽기 (Ilgi · Membaca Akademik)",
+      "timeLimitSec": 4200,
       "isListening": false,
       "maxAudioPlays": 0,
-      "instructionsId": "Pilih tata bahasa/ekspresi setara yang paling tepat lalu jawab pertanyaan pemahaman wacana TOPIK II.",
       "subTypes": [
         {
           "id": "topik2-r-grammar",
-          "label": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
-          "count": 10
+          "label": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "count": 28
         },
         {
           "id": "topik2-r-main",
-          "label": "Gagasan Utama & Analisis Wacana (읽기)",
-          "count": 6
+          "label": "Gagasan Utama, Detail & Inferensi Teks",
+          "count": 22
         }
       ],
       "stimuli": [
         {
-          "id": "topik-2-04-read-1",
+          "id": "topik-2-04__stim__3_1",
           "kind": "passage",
           "title": "수면과 기억력의 상관관계",
           "paragraphs": [
@@ -368,22 +2255,99 @@
           ]
         },
         {
-          "id": "topik-2-04-read-2",
+          "id": "topik-2-04__stim__3_2",
           "kind": "passage",
           "title": "로컬 브랜드의 부상과 진정성",
           "paragraphs": [
             "최근 지역 고유의 농산물과 역사적 이야기를 결합한 소규모 '로컬 브랜드'가 젊은 소비자들 사이에서 큰 인기를 얻고 있다. 대기업의 획일적인 대량 생산 제품에 피로감을 느낀 소비자들이 지역의 특색과 제작자의 철학이 담긴 상품에 지갑을 열기 시작한 것이다.",
             "전문가들은 로컬 브랜드가 일시적인 유행을 넘어 지속 가능하려면 단순한 감성 마케팅에 그치지 않고 제품 자체의 품질 경쟁력을 철저히 갖추어야 한다고 조언한다."
           ]
+        },
+        {
+          "id": "topik-2-04__stim__3_3",
+          "kind": "passage",
+          "title": "실패를 데이터로 바라보는 조직 문화",
+          "paragraphs": [
+            "혁신적인 기술을 개발하는 과정에서 시행착오는 피할 수 없는 통과의례다. 그럼에도 많은 조직에서는 단 한 번의 실패라도 책임 추궁과 인사상 불이익으로 이어지기 때문에, 구성원들이 위험을 감수한 새로운 도전을 꺼리고 안전한 기존 방식만 답습하게 된다.",
+            "반면 실패의 원인을 개인의 무능이 아니라 다음 시도를 위한 귀중한 '데이터'로 기록하고 공유하는 문화를 정착시킨 기업에서는 실수가 반복되는 비율이 줄고 창의적 성과가 꾸준히 축적된다."
+          ]
+        },
+        {
+          "id": "topik-2-04__stim__3_4",
+          "kind": "passage",
+          "title": "디지털 디톡스와 주의력 회복",
+          "paragraphs": [
+            "수시로 울리는 알림음과 끊임없이 갱신되는 뉴스 피드는 현대인의 주의력을 수십 초 단위로 잘게 쪼개 놓는다. 겉으로는 많은 정보를 빠르게 처리하는 것처럼 보이지만, 실제로는 한 가지 과제에 깊게 몰입하는 인지적 지구력이 서서히 약화되는 것이다.",
+            "하루 중 단 한 시간이라도 전자 기기를 시야에서 치우고 산책이나 명상처럼 자극이 적은 활동에 시간을 할애하면, 분산되었던 주의력이 회복되어 업무와 학업의 질이 눈에 띄게 높아진다."
+          ]
+        },
+        {
+          "id": "topik-2-04__stim__3_5",
+          "kind": "passage",
+          "title": "Teks 1: 공유 자전거와 도시 교통",
+          "paragraphs": [
+            "최근 대도시를 중심으로 스마트폰 앱을 통해 대여하는 공유 자전거 이용자가 꾸준히 증가하고 있다. 공유 자전거는 교통 혼잡을 줄여 줄 뿐만 아니라 도심 대기 질 개선에도 긍정적인 영향을 미친다.",
+            "그러나 이용자가 늘어남에 따라 자전거 전용 도로 부족과 무분별한 주차 문제도 제기되고 있다. 전문가들은 공유 자전거가 지속 가능한 교통수단으로 자리 잡기 위해서는 안전 인프라 확충과 성숙한 시민 의식이 뒷받침되어야 한다고 강조한다."
+          ]
+        },
+        {
+          "id": "topik-2-04__stim__3_6",
+          "kind": "passage",
+          "title": "Teks 2: 디지털 피로와 디지털 디톡스",
+          "paragraphs": [
+            "현대인은 끊임없는 스마트폰 알림과 과도한 정보 유입으로 인해 뇌가 쉴 틈을 잃어버리는 '디지털 피로'를 겪고 있다. 특히 취침 한 시간 전까지 화면을 보는 사람은 수면의 질과 낮 시간대 집중력이 현저히 떨어진다.",
+            "이에 주목받는 '디지털 디톡스'는 기기를 완전히 버리자는 극단적 주장이 아니라, 식사나 취침 전 한 시간만이라도 알림을 끄고 독서나 산책 같은 오프라인 활동에 집중하는 작은 습관을 뜻한다."
+          ]
+        },
+        {
+          "id": "topik-2-04__stim__3_7",
+          "kind": "passage",
+          "title": "Teks 3: 한옥의 온돌과 마루",
+          "paragraphs": [
+            "한국의 전통 가옥인 한옥은 추운 겨울과 무더운 여름이라는 상반된 기후에 적응하기 위해 온돌과 마루를 조화롭게 결합했다. 온돌은 방바닥 아래의 구들장이 열기를 오래 머금고 천천히 방출하여 적은 연료로도 밤새 따뜻함을 유지한다.",
+            "반면에 대청마루는 바닥을 지면에서 띄우고 앞뒤 문을 활짝 열어 바람이 집 안을 관통하게 함으로써 에어컨 없이도 쾌적한 여름을 날 수 있게 해 준다."
+          ]
+        },
+        {
+          "id": "topik-2-04__stim__3_8",
+          "kind": "passage",
+          "title": "디지털 디톡스와 수면의 질",
+          "paragraphs": [
+            "잠들기 직전까지 스마트폰 화면을 보는 습관은 수면 호르몬인 멜라토닌의 분비를 억제해 깊은 잠을 방해한다. 전문가들은 취침 최소 한 시간 전부터 전자 기기 사용을 중단하고 종이책을 읽거나 가벼운 스트레칭을 하는 것이 수면의 질을 회복하는 데 효과적이라고 조언한다."
+          ]
+        },
+        {
+          "id": "topik-2-04__stim__3_9",
+          "kind": "passage",
+          "title": "공유 경제와 자원 순환",
+          "paragraphs": [
+            "필요할 때만 물건을 빌려 쓰는 공유 경제는 소비자의 경제적 부담을 줄여 줄 뿐만 아니라 과잉 생산과 폐기물 발생을 억제하는 환경적 이점도 지닌다. 다만 이용자 간의 신뢰를 유지하고 분쟁을 예방하기 위해서는 명확한 이용 규정과 투명한 평가 체계가 뒷받침되어야 한다."
+          ]
+        },
+        {
+          "id": "topik-2-04__stim__3_10",
+          "kind": "passage",
+          "title": "지역 도서관의 역할 변화",
+          "paragraphs": [
+            "과거의 도서관이 조용히 책을 빌리고 열람하는 공간에 머물렀다면, 오늘날의 지역 도서관은 주민들이 모여 토론하고 문화 강좌에 참여하는 복합 커뮤니티 공간으로 거듭나고 있다. 이러한 변화는 세대 간 소통을 촉진하고 지역 공동체의 결속력을 높이는 데 기여한다."
+          ]
+        },
+        {
+          "id": "topik-2-04__stim__3_11",
+          "kind": "passage",
+          "title": "전통 발효 식품의 과학적 가치",
+          "paragraphs": [
+            "김치와 된장 같은 한국의 전통 발효 식품은 저장 기간을 늘리기 위한 선조들의 지혜에서 비롯되었다. 발효 과정에서 생성되는 유익한 유산균과 아미노산은 장 건강을 증진하고 면역력을 높이는 데 도움을 준다는 사실이 현대 과학을 통해 잇달아 입증되고 있다."
+          ]
         }
       ],
       "questions": [
         {
-          "id": "topik-2-04-q9",
-          "number": 9,
+          "id": "topik-2-04__topik2-r-grammar__3_1",
+          "number": 1,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-grammar",
-          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "기후 위기가 심화됨에 따라 국제 사회의 공동 대응이 그 어느 때보다 절실히 (      ).",
@@ -397,11 +2361,11 @@
           "explanationId": "'Tanggung jawab/respons bersama dituntut dengan sangat mendesak' = 절실히 요구되고 있다."
         },
         {
-          "id": "topik-2-04-q10",
-          "number": 10,
+          "id": "topik-2-04__topik2-r-grammar__3_2",
+          "number": 2,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-grammar",
-          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "이 보고서는 설문 조사 결과를 바탕으로 (      ) 객관적인 분석이 돋보인다.",
@@ -415,11 +2379,11 @@
           "explanationId": "-(으)ㄴ 만큼 menyatakan alasan logis yang sepadan ('karena disusun berdasarkan hasil survei, analisis objektifnya menonjol')."
         },
         {
-          "id": "topik-2-04-q11",
-          "number": 11,
+          "id": "topik-2-04__topik2-r-grammar__3_3",
+          "number": 3,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-grammar",
-          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "외국어 실력을 단기간에 높이기는커녕 매일 조금씩 꾸준히 연습해야 (      ).",
@@ -433,11 +2397,11 @@
           "explanationId": "Harus berlatih konsisten sedikit demi sedikit setiap hari agar kemampuan meningkat (실력이 향상된다)."
         },
         {
-          "id": "topik-2-04-q12",
-          "number": 12,
+          "id": "topik-2-04__topik2-r-grammar__3_4",
+          "number": 4,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-grammar",
-          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "새로운 규칙이 시행되기는 (      ), 혼란만 커졌다는 비판이 나오고 있다.",
@@ -451,11 +2415,11 @@
           "explanationId": "-기는커녕 ('jangankan diterapkan dengan baik, malah kekacauan yang bertambah')."
         },
         {
-          "id": "topik-2-04-q13",
-          "number": 13,
+          "id": "topik-2-04__topik2-r-grammar__3_5",
+          "number": 5,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-grammar",
-          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "겉모습만 보고 사람의 성격을 판단했다가는 큰 오해를 사기 (      ).",
@@ -469,11 +2433,11 @@
           "explanationId": "-기 십상이다 berarti 'sangat mudah berujung pada hal negatif' (salah paham)."
         },
         {
-          "id": "topik-2-04-q14",
-          "number": 14,
+          "id": "topik-2-04__topik2-r-grammar__3_6",
+          "number": 6,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-grammar",
-          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "mcq",
           "prompt": "밑줄 친 부분과 의미가 비슷한 것을 고르십시오.",
           "promptSub": "경제적 지원도 중요하지만 무엇보다 청년들이 스스로 일어설 수 있는 기반을 마련해야 <u>한다</u>.",
@@ -487,11 +2451,11 @@
           "explanationId": "'-아/어야 한다' (harus) setara makna dengan '-(으)ㄹ 필요가 있다' (perlu dilakukan)."
         },
         {
-          "id": "topik-2-04-q15",
-          "number": 15,
+          "id": "topik-2-04__topik2-r-grammar__3_7",
+          "number": 7,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-grammar",
-          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "mcq",
           "prompt": "밑줄 친 부분과 의미가 비슷한 것을 고르십시오.",
           "promptSub": "그 다큐멘터리는 단순한 정보 전달에 그치지 않고 시청자에게 깊은 여운을 <u>남겼다</u>.",
@@ -505,11 +2469,11 @@
           "explanationId": "'-에 그치지 않고' (tidak berhenti pada ... saja) sejalan dengan '-(으)ㄹ 뿐만 아니라'."
         },
         {
-          "id": "topik-2-04-q16",
-          "number": 16,
+          "id": "topik-2-04__topik2-r-grammar__3_8",
+          "number": 8,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-grammar",
-          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "전문가들조차 이번 경기 변동이 일시적인 현상인지 장기 침체의 시작인지 쉽게 단정 (      ).",
@@ -523,11 +2487,11 @@
           "explanationId": "단정 짓기 어렵다 = sulit menyimpulkan secara pasti bahkan bagi para ahli (-조차)."
         },
         {
-          "id": "topik-2-04-q17",
-          "number": 17,
+          "id": "topik-2-04__topik2-r-grammar__3_9",
+          "number": 9,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-grammar",
-          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "바쁜 일정 (      ) 자원봉사 활동에 빠짐없이 참여하는 모습이 인상적이었다.",
@@ -541,11 +2505,11 @@
           "explanationId": "N + 와중에도 berarti 'di tengah kesibukan/kekacauan sekalipun tetap ...'."
         },
         {
-          "id": "topik-2-04-q18",
-          "number": 18,
+          "id": "topik-2-04__topik2-r-grammar__3_10",
+          "number": 10,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-grammar",
-          "subTypeLabel": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "수업 시간에 배운 이론을 실제 상황에 적용해 봄으로써 이해의 폭을 (      ).",
@@ -559,13 +2523,333 @@
           "explanationId": "이해의 폭을 넓히다 = memperluas cakupan pemahaman."
         },
         {
-          "id": "topik-2-04-q19",
+          "id": "topik-2-04__topik2-r-grammar__3_11",
+          "number": 11,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "자료의 출처를 확인하지 않은 (      ) 보고서를 제출했다가 큰 실수를 저질렀다.",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "채",
+            "대로",
+            "만큼",
+            "덕분에"
+          ],
+          "answerIndex": 0,
+          "explanationId": "«-은/는 채(로)» berarti dalam keadaan masih (belum memverifikasi sumber)."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_12",
+          "number": 12,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "오랜 논의 끝에 양측은 서로 조금씩 양보하기로 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "합의했다",
+            "외면했다",
+            "방치했다",
+            "거부했다"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Setelah diskusi panjang kedua pihak sepakat (합의했다) untuk saling mengalah sedikit."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_13",
+          "number": 13,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "기온이 급격히 떨어지는 (      ) 농작물 냉해 피해가 잇따르고 있다.",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "바람에",
+            "김에",
+            "마당에",
+            "덕분에"
+          ],
+          "answerIndex": 0,
+          "explanationId": "«-는 바람에» menunjukkan sebab tak terduga (suhu turun drastis) yang memicu akibat negatif (kerusakan tanaman)."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_14",
+          "number": 14,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "겉모습만 보고 사람을 쉽게 판단하는 것은 바람직하지 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "말다",
+            "없다",
+            "않다",
+            "못하다"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Bentuk negatif standar untuk adjektiva «바람직하다» adalah «바람직하지 않다»."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_15",
+          "number": 15,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "그는 바쁜 일정 속에서도 매주 봉사 활동에 참여할 만큼 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "무관심하다",
+            "소극적이다",
+            "성실하다",
+            "태만하다"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Konteks tetap aktif menjadi relawan di tengah jadwal padat menggambarkan sifat tekun/tulus (성실하다)."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_16",
+          "number": 16,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "이번 연구 결과는 기존의 학설을 뒤집을 (      ) 중요한 발견으로 평가받는다.",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "채한",
+            "듯한",
+            "뻔한",
+            "만한"
+          ],
+          "answerIndex": 3,
+          "explanationId": "«-(으)ㄹ 만하다» berarti \"layak/cukup berbobot untuk (mematahkan teori lama)\"."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_17",
+          "number": 17,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "교통 체증을 해소하기 위해서는 대중교통 이용을 장려하는 정책이 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "무시된다",
+            "축소된다",
+            "요구된다",
+            "중단된다"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Untuk mengatasi kemacetan, kebijakan yang mendorong transportasi umum sangat diperlukan/dituntut (요구된다)."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_18",
+          "number": 18,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «갑작스러운 태풍(   ) 항공편이 모두 취소되었다.»",
+          "choices": [
+            "으로 인해",
+            "기 때문에",
+            "뿐만 아니라",
+            "는 반면에"
+          ],
+          "answerIndex": 0,
+          "explanationId": "태풍 adalah nomina ber-batchim ㅇ → sebab formal melekat pada nomina memakai -(으)로 인해."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_19",
           "number": 19,
           "sectionId": "topik2-reading",
-          "subTypeId": "topik2-r-main",
-          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
           "format": "mcq",
-          "stimulusId": "topik-2-04-read-1",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «20대의 이용률은 크게 증가한 (   ) 50대의 이용률은 소폭 감소했다.»",
+          "choices": [
+            "반면에",
+            "덕분에",
+            "바람에",
+            "통해서"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kontras kenaikan vs penurunan antara dua kelompok usia memakai -(으)ㄴ/는 반면에."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_20",
+          "number": 20,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "(   )에 들어갈 가장 알맞은 것을 고르십시오: «어려운 경제 여건(   ) 연구 개발 투자는 오히려 확대되었다.»",
+          "choices": [
+            "에도 불구하고",
+            "기 위해서",
+            "는 바람에",
+            "에 따라"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Hubungan konsesif formal ('meskipun kondisi ekonomi sulit, investasi justru meningkat') memakai -에도 불구하고."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_21",
+          "number": 21,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "밑줄 친 부분과 의미가 비슷한 것을 고르십시오: «폭설로 도로가 막혀 일정을 취소할 수밖에 없었다.»",
+          "choices": [
+            "취소해야만 했다",
+            "취소할 뻔했다",
+            "취소하는 척했다",
+            "취소할 리가 없었다"
+          ],
+          "answerIndex": 0,
+          "explanationId": "-(으)ㄹ 수밖에 없었다 (mau tidak mau harus...) bermakna paling dekat dengan -아야/어야만 했다."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_22",
+          "number": 22,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "아무리 바쁘더라도 건강을 해치지 않도록 식사는 제때 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "챙겨 먹곤 했다",
+            "챙겨 먹어야 한다",
+            "챙겨 먹는 척한다",
+            "챙겨 먹을 뻔했다"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kalimat keharusan memakai «-아야 한다»."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_23",
+          "number": 23,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "이번 신제품은 디자인이 뛰어날 뿐만 아니라 가격도 합리적이어서 소비자들의 호평을 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "받는 편이 낫다",
+            "받을 리가 없다",
+            "받기 마련이다가",
+            "받고 있다"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Produk baru sedang menerima pujian konsumen («호평을 받고 있다»)."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_24",
+          "number": 24,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "기후 위기를 해결하기 위해서는 정부의 정책뿐 아니라 시민 개개인의 실천이 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "뒤따르곤 한다",
+            "뒤따를 뻔했다",
+            "뒤따라야 한다",
+            "뒤따르는 대신에"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kolokasi TOPIK II «실천이 뒤따라야 한다» (praktik nyata warga harus menyertai)."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_25",
+          "number": 25,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "그는 실패를 두려워하기는커녕 오히려 새로운 도전을 즐길 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "뻔했다",
+            "줄 안다",
+            "리 없다",
+            "수밖에 없다"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kontras dengan «-기는커녕» → tahu cara menikmati tantangan baru («즐길 줄 안다»)."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_26",
+          "number": 26,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "예상치 못한 폭설로 도로가 통제되는 (      ) 회의에 제시간에 도착하지 못했다.",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "만큼",
+            "덕분에",
+            "바람에",
+            "대신에"
+          ],
+          "answerIndex": 2,
+          "explanationId": "«-는 바람에» menyatakan sebab mendadak dengan akibat negatif."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_27",
+          "number": 27,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "새로운 제도를 도입할 때는 현장의 목소리를 충분히 수렴한 뒤에 시행하는 것이 (      ).",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "불가피하다",
+            "바람직하다",
+            "모호하다",
+            "무관하다"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Ekspresi formal TOPIK II «-는 것이 바람직하다» (sebaiknya dilakukan)."
+        },
+        {
+          "id": "topik-2-04__topik2-r-grammar__3_28",
+          "number": 28,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-grammar",
+          "subTypeLabel": "Tata Bahasa Formal & Sinonim (No. 1–4)",
+          "format": "mcq",
+          "prompt": "초기에는 반대가 거셌으나 지속적인 설득 (      ) 주민들의 동의를 이끌어 낼 수 있었다.",
+          "promptSub": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
+          "choices": [
+            "채로",
+            "김에",
+            "탓에",
+            "끝에"
+          ],
+          "answerIndex": 3,
+          "explanationId": "«N + 끝에» berarti setelah melalui proses panjang yang penuh usaha."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_29",
+          "number": 29,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_1",
           "prompt": "이 글의 중심 생각으로 가장 알맞은 것은 무엇입니까?",
           "choices": [
             "학습 내용을 장기 기억으로 저장하려면 충분한 수면이 필수적이다.",
@@ -577,13 +2861,13 @@
           "explanationId": "Gagasan utama teks adalah pentingnya tidur cukup agar memori jangka pendek berpindah menjadi ingatan jangka panjang yang stabil."
         },
         {
-          "id": "topik-2-04-q20",
-          "number": 20,
+          "id": "topik-2-04__topik2-r-main__3_30",
+          "number": 30,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-main",
-          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
           "format": "mcq",
-          "stimulusId": "topik-2-04-read-1",
+          "stimulusId": "topik-2-04__stim__3_1",
           "prompt": "이 글의 내용과 같은 것은 무엇입니까?",
           "choices": [
             "깊은 수면 단계에서 정보가 대뇌 피질로 옮겨져 저장된다.",
@@ -595,13 +2879,13 @@
           "explanationId": "Paragraf 1 menjelaskan informasi dipindahkan ke korteks serebral (대뇌 피질) pada tahap tidur dalam."
         },
         {
-          "id": "topik-2-04-q21",
-          "number": 21,
+          "id": "topik-2-04__topik2-r-main__3_31",
+          "number": 31,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-main",
-          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
           "format": "mcq",
-          "stimulusId": "topik-2-04-read-1",
+          "stimulusId": "topik-2-04__stim__3_1",
           "prompt": "글쓴이가 두 번째 문단에서 강조한 학습 태도는 무엇입니까?",
           "choices": [
             "밤샘 암기보다 적정 수면 시간을 확보하는 균형 잡힌 학습",
@@ -613,13 +2897,13 @@
           "explanationId": "Paragraf 2 menyarankan tidur cukup daripada memaksakan hafalan hingga larut malam."
         },
         {
-          "id": "topik-2-04-q22",
-          "number": 22,
+          "id": "topik-2-04__topik2-r-main__3_32",
+          "number": 32,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-main",
-          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
           "format": "mcq",
-          "stimulusId": "topik-2-04-read-2",
+          "stimulusId": "topik-2-04__stim__3_2",
           "prompt": "젊은 소비자들이 로컬 브랜드에 호감을 느끼는 이유로 언급된 것은?",
           "choices": [
             "대량 생산 제품의 획일성에서 벗어나 지역 특색과 철학을 느낄 수 있어서",
@@ -631,13 +2915,13 @@
           "explanationId": "Paragraf 1 menjelaskan konsumen lelah dengan produk massal seragam dan tertarik pada karakter daerah serta filosofi pembuat."
         },
         {
-          "id": "topik-2-04-q23",
-          "number": 23,
+          "id": "topik-2-04__topik2-r-main__3_33",
+          "number": 33,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-main",
-          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
           "format": "mcq",
-          "stimulusId": "topik-2-04-read-2",
+          "stimulusId": "topik-2-04__stim__3_2",
           "prompt": "전문가들이 로컬 브랜드의 장기적 성공을 위해 제시한 과제는?",
           "choices": [
             "감성 홍보에만 의존하지 말고 제품 자체의 품질 경쟁력을 높이는 것",
@@ -649,13 +2933,13 @@
           "explanationId": "Paragraf 2 menyatakan agar berkelanjutan, merek lokal wajib memperkuat daya saing kualitas produknya (품질 경쟁력)."
         },
         {
-          "id": "topik-2-04-q24",
-          "number": 24,
+          "id": "topik-2-04__topik2-r-main__3_34",
+          "number": 34,
           "sectionId": "topik2-reading",
           "subTypeId": "topik2-r-main",
-          "subTypeLabel": "Gagasan Utama & Analisis Wacana (읽기)",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
           "format": "mcq",
-          "stimulusId": "topik-2-04-read-2",
+          "stimulusId": "topik-2-04__stim__3_2",
           "prompt": "이 글의 제목으로 가장 알맞은 것은 무엇입니까?",
           "choices": [
             "로컬 브랜드의 성장 배경과 지속 가능성 확보 과제",
@@ -665,9 +2949,296 @@
           ],
           "answerIndex": 0,
           "explanationId": "Teks membahas latar belakang naiknya merek lokal (paragraf 1) dan tantangan agar berkelanjutan melalui mutu produk (paragraf 2)."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_35",
+          "number": 35,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_3",
+          "prompt": "실패를 데이터로 공유하는 기업에서 나타나는 결과로 알맞은 것은?",
+          "choices": [
+            "같은 실수의 반복이 줄고 창의적 성과가 축적된다.",
+            "직원들의 도전 의식이 사라지고 이직률이 높아진다.",
+            "실패한 직원을 즉시 해고하여 비용을 절감한다.",
+            "기술 개발 속도가 기존보다 현저히 느려진다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menegaskan pengulangan kesalahan menurun dan hasil kreatif terus terakumulasi."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_36",
+          "number": 36,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_3",
+          "prompt": "이 글의 주제로 가장 알맞은 것은 무엇입니까?",
+          "choices": [
+            "실패를 학습 자산으로 수용하는 조직 문화의 필요성",
+            "인사 평가 시 실패한 직원을 엄격히 징계하는 기준",
+            "기존의 안전한 업무 방식을 영구히 유지하는 방법",
+            "기술 개발 비용을 절감하기 위한 외주화 전략"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks menekankan perlunya budaya organisasi yang memandang kegagalan sebagai data belajar."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_37",
+          "number": 37,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_4",
+          "prompt": "수시로 울리는 알림음이 현대인에게 미치는 부정적 영향은?",
+          "choices": [
+            "주의력을 잘게 쪼개어 한 과제에 깊게 몰입하는 힘을 약화시킨다.",
+            "뉴스 피드 속 정보를 전혀 읽지 못하게 만든다.",
+            "산책과 명상 시간을 지나치게 길게 늘린다.",
+            "컴퓨터의 처리 속도를 물리적으로 떨어뜨린다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menjelaskan notifikasi memecah konsentrasi hingga melemahkan daya tahan kognitif untuk mendalami satu tugas."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_38",
+          "number": 38,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_4",
+          "prompt": "글쓴이가 주의력 회복을 위해 권하는 실천 방법은?",
+          "choices": [
+            "하루 한 시간이라도 기기를 치우고 저자극 활동에 시간을 쓰는 것",
+            "알림음 소리를 최대로 키워 중요한 뉴스를 놓치지 않는 것",
+            "업무와 학업을 동시에 여러 개 처리하며 속도를 높이는 것",
+            "전자 기기를 완전히 폐기하고 직장을 그만두는 것"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menyarankan menjauhkan perangkat minimal satu jam sehari dan melakukan aktivitas minim rangsangan seperti jalan santai atau meditasi."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_39",
+          "number": 39,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_4",
+          "prompt": "이 글의 내용과 일치하는 것은 무엇입니까?",
+          "choices": [
+            "일시적인 기기 거리 두기는 업무와 학업의 질 향상에 기여한다.",
+            "정보를 빠르게 훑어볼수록 깊은 몰입 능력이 자동으로 향상된다.",
+            "산책과 명상은 주의력을 더욱 분산시키는 원인이 된다.",
+            "하루 종일 기기를 보더라도 인지적 지구력은 변하지 않는다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kalimat terakhir menyatakan memulihkan perhatian yang tersebar meningkatkan kualitas kerja dan studi secara nyata."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_40",
+          "number": 40,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_5",
+          "prompt": "이 글의 중심 생각으로 가장 알맞은 것은?",
+          "choices": [
+            "공유 자전거가 정착하려면 안전 인프라 확충과 성숙한 시민 의식이 필요하다.",
+            "공유 자전거는 대기 질을 악화시키므로 운행을 제한해야 한다.",
+            "대도시의 스마트폰 앱 사용률을 줄여야 한다.",
+            "자전거 전용 도로보다 고속도로를 먼저 넓혀야 한다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Kalimat penutup menegaskan syarat keberlanjutan sepeda berbagi adalah infrastruktur aman dan kesadaran warga."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_41",
+          "number": 41,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_5",
+          "prompt": "윗글의 내용과 일치하지 않는 것은?",
+          "choices": [
+            "공유 자전거 이용자가 해마다 급격히 줄어들고 있다.",
+            "교통 혼잡 완화와 대기 질 개선에 도움이 된다.",
+            "전용 도로 부족과 무분별한 주차 문제가 제기된다.",
+            "스마트폰 앱을 통해 대여할 수 있다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menyatakan pengguna terus MENINGKAT (꾸준히 증가), bukan menurun."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_42",
+          "number": 42,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_6",
+          "prompt": "글쓴이가 설명하는 '디지털 디톡스'의 올바른 실천법은?",
+          "choices": [
+            "식사나 취침 전 일정 시간 알림을 끄고 오프라인 활동에 집중하는 것",
+            "모든 디지털 기기를 영구히 폐기하는 것",
+            "취침 직전까지 스마트폰으로 뉴스를 검색하는 것",
+            "업무 시간 중 인터넷 연결을 하루 종일 차단하는 것"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menekankan kebiasaan kecil mematikan notifikasi saat makan atau 1 jam sebelum tidur."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_43",
+          "number": 43,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_6",
+          "prompt": "취침 한 시간 전까지 스마트폰을 사용하는 사람에게 나타나는 경향은?",
+          "choices": [
+            "수면의 질과 낮 시간대 집중력이 현저히 떨어진다.",
+            "뇌의 피로가 빠르게 회복된다.",
+            "독서 습관이 자연스럽게 형성된다.",
+            "정보 검색 능력이 두 배로 향상된다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menyebutkan kualitas tidur dan konsentrasi siang hari menurun secara signifikan (현저히 떨어진다)."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_44",
+          "number": 44,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_7",
+          "prompt": "온돌이 적은 연료로도 밤새 따뜻함을 유지할 수 있는 이유는?",
+          "choices": [
+            "방바닥 아래 구들장이 열기를 오래 머금고 천천히 방출하기 때문이다.",
+            "앞뒤 문을 활짝 열어 바깥 공기를 막기 때문이다.",
+            "바닥을 지면에서 높게 띄웠기 때문이다.",
+            "전기 난방 장치를 바닥에 설치했기 때문이다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menjelaskan batu lantai (구들장) menyimpan panas lama dan melepaskannya perlahan."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_45",
+          "number": 45,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_7",
+          "prompt": "대청마루의 여름철 냉방 원리로 알맞은 것은?",
+          "choices": [
+            "바닥을 띄우고 앞뒤 문을 열어 바람이 집 안을 관통하게 한다.",
+            "방바닥 아래에 불을 피워 습기를 제거한다.",
+            "창문을 모두 밀폐해 외부 공기를 차단한다.",
+            "지붕 위에 얼음을 쌓아 실내 온도를 낮춘다."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 2 menyebutkan lantai ditinggikan dari tanah dan pintu depan-belakang dibuka lebar agar angin mengalir menembus rumah."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_46",
+          "number": 46,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_8",
+          "prompt": "이 글의 중심 생각으로 가장 알맞은 것은 무엇입니까?",
+          "choices": [
+            "종이책을 읽는 것보다 스마트폰으로 뉴스를 보는 것이 수면에 좋다.",
+            "숙면을 위해 취침 전 전자 기기 사용을 줄이는 습관이 필요하다.",
+            "스마트폰 화면의 밝기를 높이면 멜라토닌 분비가 촉진된다.",
+            "잠들기 직전에 격렬한 운동을 하면 깊은 잠을 잘 수 있다."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Gagasan utama adalah perlunya mengurangi pemakaian gawai sebelum tidur demi kualitas tidur."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_47",
+          "number": 47,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_9",
+          "prompt": "글쓴이가 공유 경제의 지속적 발전을 위해 강조한 조건은 무엇입니까?",
+          "choices": [
+            "명확한 이용 규정과 투명한 평가 체계의 마련",
+            "모든 물건의 소유권을 법적으로 금지하는 조치",
+            "소비자 평가 제도를 폐지하고 이용료를 인상하는 방안",
+            "대기업만 참여할 수 있도록 시장을 제한하는 정책"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Syarat penting adalah aturan pakai yang jelas dan sistem evaluasi yang transparan."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_48",
+          "number": 48,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_10",
+          "prompt": "이 글의 내용과 일치하는 것은 무엇입니까?",
+          "choices": [
+            "현대 도서관에서는 책 대출 기능이 완전히 사라졌다.",
+            "도서관의 역할 변화로 인해 세대 간 갈등이 심화되고 있다.",
+            "과거의 도서관은 주로 문화 강좌와 토론회 중심으로 운영되었다.",
+            "오늘날 지역 도서관은 주민 교류와 문화 활동이 이루어지는 복합 공간으로 변화했다."
+          ],
+          "answerIndex": 3,
+          "explanationId": "Perpustakaan daerah kini menjadi ruang komunitas multifungsi untuk diskusi dan kegiatan budaya."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_49",
+          "number": 49,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_11",
+          "prompt": "전통 발효 식품에 대한 설명으로 알맞은 것은 무엇입니까?",
+          "choices": [
+            "원래 저장 기간을 단축하기 위해 개발된 조리법이다.",
+            "아미노산은 발효가 끝난 뒤에 인위적으로 첨가하는 성분이다.",
+            "발효 중 생성되는 유산균 등이 장 건강과 면역력 향상에 도움을 준다.",
+            "현대 과학에서는 전통 발효 식품의 영양적 가치를 부정하고 있다."
+          ],
+          "answerIndex": 2,
+          "explanationId": "Bakteri asam laktat dan asam amino yang terbentuk saat fermentasi membantu kesehatan usus dan imunitas."
+        },
+        {
+          "id": "topik-2-04__topik2-r-main__3_50",
+          "number": 50,
+          "sectionId": "topik2-reading",
+          "subTypeId": "topik2-r-main",
+          "subTypeLabel": "Gagasan Utama, Detail & Inferensi Teks",
+          "format": "mcq",
+          "stimulusId": "topik-2-04__stim__3_3",
+          "prompt": "조직 구성원들이 새로운 도전을 꺼리게 되는 주된 원인은 무엇입니까?",
+          "choices": [
+            "실패했을 때 책임 추궁과 인사상 불이익을 받기 때문에",
+            "기술 개발 과정에서 시행착오가 전혀 발생하지 않기 때문에",
+            "기존 방식이 언제나 가장 높은 수익을 보장하기 때문에",
+            "실패 사례를 데이터로 공유하는 프로그램이 너무 많기 때문에"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 1 menyatakan ketika satu kegagalan berujung pada tuntutan tanggung jawab dan kerugian karier (불이익), anggota menghindari tantangan baru."
         }
       ]
     }
-  ],
-  "packageKind": "expansion-bank"
+  ]
 }

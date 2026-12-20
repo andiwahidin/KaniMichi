@@ -3,37 +3,44 @@
   "variantId": "ielts",
   "language": "en",
   "packageNumber": 4,
-  "title": "IELTS Academic — Paket 4 (Bank Ekspansi)",
-  "subtitle": "Bank Soal Tambahan IELTS Academic (Listening · TFNG · Reading Comprehension)",
-  "difficultyLabel": "IELTS Academic (Target Band ≥ 6.5)",
-  "totalQuestions": 6,
-  "totalDurationSec": 1800,
-  "officialScaleLabel": "Band 0.0–9.0",
+  "title": "IELTS Academic — Paket 4",
+  "subtitle": "Simulasi Lengkap 4 Keterampilan: Listening (40) · Reading (40) · Writing (2) · Speaking (3) · 165 Menit",
+  "difficultyLabel": "IELTS Academic (Band 4.0–9.0)",
+  "officialScaleLabel": "Band 0.0–9.0 (4 Keterampilan Resmi)",
   "passingBenchmarkLabel": "Target Band ≥ 6.5",
   "sections": [
     {
       "id": "ielts-listening",
-      "order": 1,
-      "title": "Listening (Academic & Everyday)",
-      "timeLimitSec": 600,
+      "title": "Section 1: IELTS Listening (Parts 1–4)",
+      "timeLimitSec": 1800,
       "isListening": true,
+      "sectionKind": "objective",
       "maxAudioPlays": 1,
-      "instructionsId": "Listen carefully once and choose the correct answer.",
       "subTypes": [
         {
           "id": "ielts-listen-p1",
-          "label": "Part 1: Transaksi Sehari-hari",
-          "count": 1
+          "label": "Listening Part 1: Dialog Sehari-hari",
+          "count": 10
+        },
+        {
+          "id": "ielts-listen-p2",
+          "label": "Listening Part 2: Monolog Informasi Publik",
+          "count": 10
         },
         {
           "id": "ielts-listen-p3",
-          "label": "Part 3: Diskusi Akademik",
-          "count": 1
+          "label": "Listening Part 3: Diskusi Akademik",
+          "count": 10
+        },
+        {
+          "id": "ielts-listen-p4",
+          "label": "Listening Part 4: Kuliah Akademik",
+          "count": 10
         }
       ],
       "stimuli": [
         {
-          "id": "ielts-04-aud-1",
+          "id": "ielts-04__stim__1_1",
           "kind": "audio",
           "title": "IELTS Listening Part 1 · Community Sports Pass",
           "audioLocale": "en-GB",
@@ -68,7 +75,361 @@
           ]
         },
         {
-          "id": "ielts-04-aud-2",
+          "id": "ielts-04__stim__1_2",
+          "kind": "audio",
+          "title": "Part 1 · Everyday Context #5",
+          "subtitle": "Social & Transactional Dialogue",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "Professor Morales gave us an extra week to revise our field research proposals.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Thank goodness! My survey respondents have barely started sending their forms back.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.96,
+          "audioAccentLabel": "Aksen UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.96×)"
+        },
+        {
+          "id": "ielts-04__stim__1_3",
+          "kind": "audio",
+          "title": "Part 1 · Everyday Context #6",
+          "subtitle": "Social & Transactional Dialogue",
+          "audioLocale": "en-US",
+          "audioLines": [
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Are you planning to drive back home over the long weekend?",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "With my car in the shop for brake repairs, I will be taking the express coach instead.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.96,
+          "audioAccentLabel": "Aksen US (en-US)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.96×)"
+        },
+        {
+          "id": "ielts-04__stim__1_4",
+          "kind": "audio",
+          "title": "Part 1 · Everyday Context #7",
+          "subtitle": "Social & Transactional Dialogue",
+          "audioLocale": "en-AU",
+          "audioLines": [
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "That architecture exhibition at the gallery was much smaller than I expected.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "True, though the hand-built scale models more than made up for the limited floor space.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.96,
+          "audioAccentLabel": "Aksen Australia (en-AU)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.96×)"
+        },
+        {
+          "id": "ielts-04__stim__1_5",
+          "kind": "audio",
+          "title": "Part 1 · Everyday Context #8",
+          "subtitle": "Social & Transactional Dialogue",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Could you lend me your copy of the anthology? Mine is still stuck in shipping.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "I need it for seminar tonight, but you are welcome to photocopy the two chapters we are discussing tomorrow.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.96,
+          "audioAccentLabel": "Aksen UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.96×)"
+        },
+        {
+          "id": "ielts-04__stim__1_6",
+          "kind": "audio",
+          "title": "Part 1 · Everyday Context #9",
+          "subtitle": "Social & Transactional Dialogue",
+          "audioLocale": "en-CA",
+          "audioLines": [
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "Did you hear that the swimming pool is closed all week for tile resurfacing?",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "I just walked over there with my gear bag and saw the padlock on the gate!",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.96,
+          "audioAccentLabel": "Aksen Kanada (en-CA)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.96×)"
+        },
+        {
+          "id": "ielts-04__stim__1_7",
+          "kind": "audio",
+          "title": "Part 1 · Everyday Context #10",
+          "subtitle": "Social & Transactional Dialogue",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Do you think Dr. Chen’s seminar on urban hydrology will be too technical for a geography major?",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "Not at all—she assumes no engineering background and walks through every formula step by step.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.96,
+          "audioAccentLabel": "Aksen UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.96×)"
+        },
+        {
+          "id": "ielts-04__stim__1_8",
+          "kind": "audio",
+          "title": "Part 1 · Everyday Context #1",
+          "subtitle": "Social & Transactional Dialogue",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Did you get a chance to review Professor Chen’s notes before the lab?",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "I barely had time to grab coffee after my history seminar.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.96,
+          "audioAccentLabel": "Aksen UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.96×)"
+        },
+        {
+          "id": "ielts-04__stim__1_9",
+          "kind": "audio",
+          "title": "Part 1 · Everyday Context #2",
+          "subtitle": "Social & Transactional Dialogue",
+          "audioLocale": "en-AU",
+          "audioLines": [
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "I thought the library stayed open until midnight during finals week.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "That’s only the main reading room; the reserve desk closes at ten.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.96,
+          "audioAccentLabel": "Aksen Australia (en-AU)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.96×)"
+        },
+        {
+          "id": "ielts-04__stim__1_10",
+          "kind": "audio",
+          "title": "Part 1 · Everyday Context #3",
+          "subtitle": "Social & Transactional Dialogue",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Man",
+              "role": "male",
+              "text": "Aren’t you going to sign up for the fieldwork trip to the coastal reserve?",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Woman",
+              "role": "female",
+              "text": "I’d jump at the chance if it didn’t overlap with my sister’s graduation.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.96,
+          "audioAccentLabel": "Aksen UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.96×)"
+        },
+        {
+          "id": "ielts-04__stim__1_11",
+          "kind": "audio",
+          "title": "Part 2 · Public Information: Botanical Conservatory Guided Walk",
+          "subtitle": "Everyday Monologue",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Guide",
+              "role": "female",
+              "text": "Welcome everyone to the Riverbend Botanical Conservatory. Before we step into the Alpine Glasshouse, please note that the stone pathways are freshly misted every hour and can be slick, so keep to the rubberized center strip.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Guide",
+              "role": "female",
+              "text": "Our forty-five-minute tour starts in the Fern Pavilion, continues across the suspended cedar bridge, and concludes at the Orchid Terrace where our head horticulturist will demonstrate repotting techniques.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Guide",
+              "role": "female",
+              "text": "Flash photography is welcome in every gallery except the Nocturnal Desert Room, where sudden bright light disturbs our night-blooming cacti. Free lockers for large backpacks are located right beside the coat check.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.97,
+          "audioAccentLabel": "Aksen UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.97×)"
+        },
+        {
+          "id": "ielts-04__stim__1_12",
+          "kind": "audio",
+          "title": "Part 2 · Public Information: Municipal Recreation Center Summer Registration",
+          "subtitle": "Everyday Monologue",
+          "audioLocale": "en-AU",
+          "audioLines": [
+            {
+              "speaker": "Announcer",
+              "role": "male",
+              "text": "Thank you for calling the Oakridge Community Recreation Center information line. Registration for our July and August youth swim lessons and adult pottery workshops opens online this Saturday at eight a.m. for Oakridge residents, and next Wednesday at eight a.m. for non-residents.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Announcer",
+              "role": "male",
+              "text": "Please note that our indoor lap pool will be closed for annual filtration servicing from June twenty-second through June twenty-sixth, though the fitness studio and outdoor tennis courts will remain open during regular hours.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Announcer",
+              "role": "male",
+              "text": "Residents qualifying for our sliding-scale fee discount should upload proof of address to their online account at least twenty-four hours before registration opens so the discount applies automatically at checkout.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.97,
+          "audioAccentLabel": "Aksen Australia (en-AU)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.97×)"
+        },
+        {
+          "id": "ielts-04__stim__1_13",
+          "kind": "audio",
+          "title": "Part 2 · Public Information: Coastal Heritage Ferry Orientation",
+          "subtitle": "Everyday Monologue",
+          "audioLocale": "en-CA",
+          "audioLines": [
+            {
+              "speaker": "Captain",
+              "role": "male",
+              "text": "Good morning passengers aboard the Sea Lark Heritage Ferry bound for Lighthouse Point. Today’s crossing takes fifty minutes, and our naturalist will point out harbor seals resting along the granite shoals about fifteen minutes after departure.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Captain",
+              "role": "male",
+              "text": "Hot chowder, herbal teas, and freshly baked scones are available in the lower cabin galley—please keep all hot drinks off the open upper observation deck during choppy stretches.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Captain",
+              "role": "male",
+              "text": "Once we dock at Lighthouse Point, you have three full hours to explore the maritime museum and cliff trails. Our final return sailing departs promptly at four-fifteen p.m., so please begin boarding by four o’clock.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.97,
+          "audioAccentLabel": "Aksen Kanada (en-CA)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.97×)"
+        },
+        {
+          "id": "ielts-04__stim__1_14",
+          "kind": "audio",
+          "title": "Part 2 · Public Information: City Library Seed-Lending Program Radio Spot",
+          "subtitle": "Everyday Monologue",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Host",
+              "role": "female",
+              "text": "Listeners with a green thumb—or anyone curious about balcony gardening—will want to visit the Central Public Library’s newly expanded Seed Library on the second floor. Any library cardholder may borrow up to five packets of heirloom vegetable, herb, or native wildflower seeds each season completely free of charge.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Host",
+              "role": "female",
+              "text": "At the end of the harvest, gardeners are encouraged—though not required—to dry and return a small portion of seeds from their healthiest plants to replenish the community catalog.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Host",
+              "role": "female",
+              "text": "To kick off spring planting, Master Gardeners will host a free container-gardening clinic this Sunday afternoon from one to three in the library courtyard. Bring a clean recycled jar if you would like to take home starter compost.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.97,
+          "audioAccentLabel": "Aksen UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.97×)"
+        },
+        {
+          "id": "ielts-04__stim__1_15",
+          "kind": "audio",
+          "title": "Part 2 · Public Information: Airport Gate Change Announcement",
+          "subtitle": "Everyday Monologue",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Announcer",
+              "role": "female",
+              "text": "Attention passengers booked on Pacific Air Flight 418 with nonstop service to Seoul Incheon. Due to a late inbound aircraft arrival, our departure gate has been changed from Gate B12 to Gate B24, located at the far end of Concourse B. Boarding will now begin at 3:45 p.m., twenty minutes later than originally scheduled. Passengers requiring wheelchair assistance or traveling with young children are invited to check in with our gate agents at B24 ten minutes prior to boarding.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 0.97,
+          "audioAccentLabel": "Aksen UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (0.97×)"
+        },
+        {
+          "id": "ielts-04__stim__1_16",
           "kind": "audio",
           "title": "IELTS Listening Part 3 · Urban Noise Dissertation",
           "audioLocale": "en-GB",
@@ -95,17 +456,377 @@
               "pauseAfterMs": 400
             }
           ]
+        },
+        {
+          "id": "ielts-04__stim__1_17",
+          "kind": "audio",
+          "title": "Part 3 · Academic Discussion: Archival Map Digitization Fellowship",
+          "subtitle": "University Tutorial / Research Planning",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "Excuse me, Dr. Patel? I saw the notice on the geography bulletin board about the archival map digitization project.",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Librarian",
+              "role": "female",
+              "text": "Hello! Yes, we’re recruiting two graduate assistants to help scan and georeference nineteenth-century maritime charts from our Special Collections vault.",
+              "localeOverride": "en-AU",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "That sounds fascinating. I’ve worked extensively with QGIS for environmental modeling, though I haven’t handled fragile paper manuscripts before.",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Librarian",
+              "role": "female",
+              "text": "Your GIS experience is actually the harder skill to train. Our conservation specialist runs a mandatory two-day workshop on handling linen-backed charts and operating the overhead cradle scanner so nothing gets creased.",
+              "localeOverride": "en-AU",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "What kind of time commitment are you looking for? I have a lab TA shift on Tuesday and Thursday mornings.",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Librarian",
+              "role": "female",
+              "text": "We ask for twelve hours a week, completely flexible between nine and five on weekdays. You’d also get co-authorship credit on the public digital atlas we’re launching in October.",
+              "localeOverride": "en-AU",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "That fits my schedule nicely. What should I include in my application?",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Librarian",
+              "role": "female",
+              "text": "Just a one-page statement of interest, one sample map you’ve georeferenced, and the name of a faculty reference by this Friday at five.",
+              "localeOverride": "en-AU",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 1.01,
+          "audioAccentLabel": "Multi-Aksen UK (en-GB) & Australia (en-AU)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (1.01×)"
+        },
+        {
+          "id": "ielts-04__stim__1_18",
+          "kind": "audio",
+          "title": "Part 3 · Academic Discussion: Revising an Experimental Psychology Survey",
+          "subtitle": "University Tutorial / Research Planning",
+          "audioLocale": "en-CA",
+          "audioLines": [
+            {
+              "speaker": "Student",
+              "role": "female",
+              "text": "Professor Brooks, thanks for meeting with me. The ethics review board sent back comments on my sleep-habits questionnaire.",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Let’s take a look. Usually their first round of feedback is minor—did they flag consent wording or data storage?",
+              "localeOverride": "en-CA",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Student",
+              "role": "female",
+              "text": "Two things actually. First, they noticed I asked for students’ university ID numbers to match the pre- and post-semester surveys, and they said that compromises anonymity.",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Easy fix. Have participants generate their own four-character anonymous code—like the first two letters of their birth month plus the last two digits of their phone number. You can pair the two surveys without ever seeing an identity.",
+              "localeOverride": "en-CA",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Student",
+              "role": "female",
+              "text": "That’s clever. Their second note was about question fourteen, where I asked, \"Don’t you agree that late-night smartphone use harms exam performance?\"",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Ah, yes—that’s a classic leading question. Phrase it neutrally on a five-point scale, such as asking how strongly they agree or disagree with a plain factual statement, or better yet, measure their actual screen-time logs alongside self-reported sleep hours.",
+              "localeOverride": "en-CA",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Student",
+              "role": "female",
+              "text": "If I resubmit the revised protocol by Monday, will we still make the fall recruitment window?",
+              "localeOverride": "en-GB",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Expedited revisions normally clear in five business days, so you’ll be right on schedule.",
+              "localeOverride": "en-CA",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 1.01,
+          "audioAccentLabel": "Multi-Aksen Kanada (en-CA) & UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (1.01×)"
+        },
+        {
+          "id": "ielts-04__stim__1_19",
+          "kind": "audio",
+          "title": "Part 3 · Academic Discussion: Designing a Campus Rain-Garden Pilot",
+          "subtitle": "University Tutorial / Research Planning",
+          "audioLocale": "en-AU",
+          "audioLines": [
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "Maya, did Facilities Management get back to us about the stormwater runoff problem behind the science quad?",
+              "localeOverride": "en-AU",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Coordinator",
+              "role": "female",
+              "text": "They did! Every heavy rainstorm floods the footpath there because the sloped lawn is compacted clay that barely absorbs water.",
+              "localeOverride": "en-US",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "So are they approving our student club’s proposal to convert that strip into a native rain garden?",
+              "localeOverride": "en-AU",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Coordinator",
+              "role": "female",
+              "text": "Conditionally yes. They love that deep-rooted native sedges and irises can filter runoff before it hits the storm drains, and it costs a fraction of digging concrete culverts.",
+              "localeOverride": "en-US",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "What’s the condition?",
+              "localeOverride": "en-AU",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Coordinator",
+              "role": "female",
+              "text": "Two things: first, we have to excavate a shallow basin lined with sandy compost so standing water drains completely within twenty-four hours—that prevents mosquito breeding. Second, our club has to commit to seasonal weeding during the first two summers until the native plants crowd out invasive weeds.",
+              "localeOverride": "en-US",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "We can definitely organize a student volunteer roster for summer maintenance, and the botany department offered to donate starter plugs from their greenhouse.",
+              "localeOverride": "en-AU",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Coordinator",
+              "role": "female",
+              "text": "Even better! Send me the maintenance schedule by Wednesday and I’ll sign off on the soil delivery.",
+              "localeOverride": "en-US",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 1.01,
+          "audioAccentLabel": "Multi-Aksen Australia (en-AU) & US (en-US)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (1.01×)"
+        },
+        {
+          "id": "ielts-04__stim__1_20",
+          "kind": "audio",
+          "title": "Part 4 · Academic Lecture: Roman Concrete and Marine Self-Healing Chemistry",
+          "subtitle": "University Lecture Monologue",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Modern Portland cement structures exposed to saltwater typically begin corroding within fifty years, yet ancient Roman seawalls and breakwaters have endured two millennia of Mediterranean waves. For decades, materials scientists wondered what gave Roman marine concrete its extraordinary durability.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "The recipe combined volcanic ash—specifically pozzolana from near Mount Vesuvius—with quicklime and seawater. Recent high-resolution spectroscopy revealed tiny white mineral clasts called lime clasts embedded throughout the mortar. Previously dismissed as sloppy mixing, these clasts actually formed when builders used hot mixing with quicklime.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Whenever microscopic cracks develop in the seawall, seawater seeps in and dissolves the calcium-rich lime clasts. That calcium-saturated solution then recrystallizes inside the fissures as calcium carbonate or reacts with volcanic ash to form interlocking aluminum tobermorite crystals, literally healing the crack before it can spread.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Engineers today are adapting this hot-mixing chemistry to design longer-lasting coastal infrastructure that also emits less carbon dioxide during manufacturing than conventional Portland cement.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 1,
+          "audioAccentLabel": "Aksen UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (1.00×)"
+        },
+        {
+          "id": "ielts-04__stim__1_21",
+          "kind": "audio",
+          "title": "Part 4 · Academic Lecture: Magnetoreception in Migratory Songbirds",
+          "subtitle": "University Lecture Monologue",
+          "audioLocale": "en-AU",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Every autumn, tiny European robins weighing less than twenty grams navigate thousands of kilometers at night without ever having made the journey before. Alongside star patterns and polarized twilight, these songbirds rely on an internal magnetic compass.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Crucially, a robin’s compass does not distinguish north from south the way a hiker’s bar magnet does. Instead, it is an inclination compass: it senses the angle at which Earth’s magnetic field lines dip toward the ground, distinguishing poleward from equatorward.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Biophysicists believe this sensitivity arises inside light-activated proteins called cryptochromes located in the bird’s retina. When blue light strikes a cryptochrome molecule, it creates a pair of quantum-entangled electrons whose chemical reaction rate shifts subtly depending on the bird’s alignment with Earth’s magnetic field—meaning the bird may literally see magnetic direction overlaid on its vision.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Remarkably, controlled cage experiments show that faint urban radio-frequency noise in the AM broadcast band can disrupt this quantum compass, prompting ecologists to investigate how electromagnetic pollution affects nocturnal migrations.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 1,
+          "audioAccentLabel": "Aksen Australia (en-AU)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (1.00×)"
+        },
+        {
+          "id": "ielts-04__stim__1_22",
+          "kind": "audio",
+          "title": "Part 4 · Academic Lecture: The Economics of Behavioral Nudges in Public Policy",
+          "subtitle": "University Lecture Monologue",
+          "audioLocale": "en-CA",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Traditional policy tools rely either on mandates—forbidding a behavior by law—or on financial incentives like taxes and subsidies. Behavioral economics introduced a third approach popularized as the \"nudge\": subtly reshaping the choice architecture without removing anyone’s freedom to choose.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "One of the clearest illustrations is default enrollment in retirement savings plans. When companies switched from requiring new hires to opt in to automatically enrolling them while allowing effortless opt-out, participation rates routinely jumped from around forty-five percent to over eighty-five percent.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Similarly, utility bills that compare a household’s electricity usage with that of energy-efficient neighbors consistently trim consumption by two to four percent. However, critics caution against treating nudges as a magic cure-all.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Large-scale meta-analyses show that nudge effects often fade once reminders stop, and structural crises—such as underfunded transit networks or high housing costs—cannot be solved merely by clever form design. Most policy scholars therefore view nudges as a low-cost complement to, rather than a substitute for, substantive regulation and investment.",
+              "rateOverride": 0.95,
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 1,
+          "audioAccentLabel": "Aksen Kanada (en-CA)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (1.00×)"
+        },
+        {
+          "id": "ielts-04__stim__1_23",
+          "kind": "audio",
+          "title": "Part 4 · Academic Lecture: Earth Sciences: How Ice Cores Archive Ancient Atmospheres",
+          "subtitle": "University Lecture Monologue",
+          "audioLocale": "en-GB",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "When paleoclimatologists want to reconstruct Earth’s climate hundreds of thousands of years before thermometers existed, they travel to the interior ice sheets of Antarctica and Greenland. Every winter, fresh snow accumulates without melting, gradually compressing under the weight of later snowfall into a porous intermediate layer called firn, and eventually into solid glacial ice.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "What makes these ice cores extraordinary is that tiny pockets of ambient air get sealed off inside the ice as the firn closes up. By carefully crushing or melting sections of a core inside a vacuum chamber, scientists can directly measure ancient concentrations of carbon dioxide and methane rather than merely estimating them indirectly.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "To determine ancient air temperatures at the time the snow fell, researchers analyze the ratio of heavier to lighter oxygen isotopes locked within the frozen water molecules themselves. Cooler polar climates leave snowfall slightly depleted in heavier oxygen-18 isotopes because heavier water vapor condenses and rains out earlier on its journey toward the poles.",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "There is one subtle dating challenge, however: because air continues circulating through porous firn for centuries before the pores seal shut, the trapped gas bubbles are always slightly younger than the surrounding ice crystals. Accounting for this gas-age versus ice-age offset is critical whenever scientists compare rapid greenhouse-gas rises with abrupt temperature shifts.",
+              "pauseAfterMs": 400
+            }
+          ],
+          "audioRate": 1,
+          "audioAccentLabel": "Aksen UK (en-GB)",
+          "audioSpeedLabel": "Tempo Resmi IELTS · Aksen Internasional (1.00×)"
         }
       ],
       "questions": [
         {
-          "id": "ielts-04-q1",
+          "id": "ielts-04__ielts-listen-p1__1_1",
           "number": 1,
           "sectionId": "ielts-listening",
           "subTypeId": "ielts-listen-p1",
-          "subTypeLabel": "Part 1: Transaksi Sehari-hari",
+          "subTypeLabel": "Listening Part 1: Dialog Sehari-hari",
           "format": "mcq",
-          "stimulusId": "ielts-04-aud-1",
+          "stimulusId": "ielts-04__stim__1_1",
           "prompt": "How much will the caller pay per month for the off-peak swimming pass?",
           "choices": [
             "£30",
@@ -117,13 +838,355 @@
           "explanationId": "Tarif baru £35 per bulan dikurangi diskon mahasiswa £5 = £30."
         },
         {
-          "id": "ielts-04-q2",
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Listening Part 1: Dialog Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_2",
+          "prompt": "How does the man feel about the extension?",
+          "choices": [
+            "Frustrated because he already finished early",
+            "Relieved because he is still waiting for survey responses",
+            "Confused about the new submission deadline",
+            "Concerned that the grading rubric has changed"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"Thank goodness!\" menunjukkan rasa lega karena responden surveinya baru mulai mengembalikan formulir.",
           "number": 2,
           "sectionId": "ielts-listening",
-          "subTypeId": "ielts-listen-p3",
-          "subTypeLabel": "Part 3: Diskusi Akademik",
+          "id": "ielts-04__ielts-listen-p1__1_2"
+        },
+        {
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Listening Part 1: Dialog Sehari-hari",
           "format": "mcq",
-          "stimulusId": "ielts-04-aud-2",
+          "stimulusId": "ielts-04__stim__1_3",
+          "prompt": "How will the woman travel home?",
+          "choices": [
+            "By driving her own car",
+            "By riding an express bus",
+            "By sharing a ride with a classmate",
+            "By taking the commuter train"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Karena mobilnya sedang diperbaiki remnya, ia akan pulang naik bus ekspres (\"express coach\").",
+          "number": 3,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p1__1_3"
+        },
+        {
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Listening Part 1: Dialog Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_4",
+          "prompt": "What is the man’s opinion of the exhibition?",
+          "choices": [
+            "It was disappointing because the models were unfinished.",
+            "The high quality of the scale models compensated for its small size.",
+            "The gallery charged too much for admission.",
+            "It should have included more modern skyscrapers."
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"More than made up for\" berarti kualitas maket buatan tangan menutupi ukuran ruangan yang kecil.",
+          "number": 4,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p1__1_4"
+        },
+        {
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Listening Part 1: Dialog Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_5",
+          "prompt": "What does the woman offer to do?",
+          "choices": [
+            "Give him her extra copy to keep for the semester",
+            "Let him copy the specific chapters needed for tomorrow",
+            "Read the chapters aloud together tonight",
+            "Check if the reserve desk has a spare anthology"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Ia membutuhkan bukunya malam ini, tetapi mempersilakan pria memfotokopi dua bab untuk besok.",
+          "number": 5,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p1__1_5"
+        },
+        {
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Listening Part 1: Dialog Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_6",
+          "prompt": "What does the man mean?",
+          "choices": [
+            "He heard about the closure before leaving home.",
+            "He discovered the pool was closed only after arriving there.",
+            "He volunteered to help repair the pool tiles.",
+            "He forgot to bring his swim goggles anyway."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Ia sudah berjalan ke sana membawa tas perlengkapan renang lalu baru melihat gembok di gerbang.",
+          "number": 6,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p1__1_6"
+        },
+        {
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Listening Part 1: Dialog Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_7",
+          "prompt": "What does the woman say about the seminar?",
+          "choices": [
+            "It requires two semesters of civil engineering.",
+            "It is accessible even without an engineering background.",
+            "It focuses exclusively on historical maps.",
+            "It rarely covers any mathematical formulas."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Dosen tidak mensyaratkan latar belakang teknik dan menjelaskan setiap rumus langkah demi langkah.",
+          "number": 7,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p1__1_7"
+        },
+        {
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Listening Part 1: Dialog Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_8",
+          "prompt": "What does the woman mean?",
+          "choices": [
+            "She already finished reading the lab notes.",
+            "She did not have time to look at the notes.",
+            "She spilled coffee on Professor Chen’s handouts.",
+            "She skipped her history seminar to prepare for lab."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Ungkapan \"I barely had time to grab coffee\" menyiratkan ia terlalu sibuk sehingga belum sempat membaca catatan lab.",
+          "number": 8,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p1__1_8"
+        },
+        {
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Listening Part 1: Dialog Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_9",
+          "prompt": "What does the man clarify about the library?",
+          "choices": [
+            "The entire building closes at ten o’clock.",
+            "Only one section remains open until midnight.",
+            "The reserve desk is open twenty-four hours.",
+            "Finals week hours have been canceled this semester."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Hanya ruang baca utama yang buka sampai tengah malam, sedangkan meja buku cadangan tutup pukul sepuluh.",
+          "number": 9,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p1__1_9"
+        },
+        {
+          "subTypeId": "ielts-listen-p1",
+          "subTypeLabel": "Listening Part 1: Dialog Sehari-hari",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_10",
+          "prompt": "What does the woman imply?",
+          "choices": [
+            "She cannot join the trip because of a family event.",
+            "She has no interest in marine fieldwork.",
+            "Her sister is also registering for the trip.",
+            "She already visited the coastal reserve last spring."
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"Jump at the chance\" berarti sangat ingin ikut, namun jadwalnya bentrok dengan wisuda kakaknya.",
+          "number": 10,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p1__1_10"
+        },
+        {
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Listening Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_11",
+          "prompt": "Where will the tour conclude?",
+          "choices": [
+            "At the Alpine Glasshouse",
+            "In the Fern Pavilion",
+            "At the Orchid Terrace",
+            "Inside the Nocturnal Desert Room"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Tur 45 menit berakhir di Orchid Terrace dengan demonstrasi repotting oleh kepala hortikultura.",
+          "number": 11,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p2__1_11"
+        },
+        {
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Listening Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_11",
+          "prompt": "Where is flash photography prohibited?",
+          "choices": [
+            "Throughout the entire conservatory",
+            "On the suspended cedar bridge",
+            "In the Nocturnal Desert Room",
+            "Beside the coat check lockers"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Lampu kilat dilarang khusus di Nocturnal Desert Room agar tidak mengganggu kaktus mekar malam.",
+          "number": 12,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p2__1_12"
+        },
+        {
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Listening Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_12",
+          "prompt": "When can non-residents register for summer workshops?",
+          "choices": [
+            "This Saturday at eight a.m.",
+            "Next Wednesday at eight a.m.",
+            "June twenty-second at eight a.m.",
+            "July first at noon"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Warga setempat daftar Sabtu ini, sedangkan non-warga mulai Rabu depan pukul 08:00.",
+          "number": 13,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p2__1_13"
+        },
+        {
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Listening Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_12",
+          "prompt": "Which facility will close temporarily in late June?",
+          "choices": [
+            "The fitness studio",
+            "The outdoor tennis courts",
+            "The indoor lap pool",
+            "The pottery workshop room"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Kolam renang indoor tutup 22–26 Juni untuk perawatan filtrasi tahunan.",
+          "number": 14,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p2__1_14"
+        },
+        {
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Listening Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_12",
+          "prompt": "What should residents do to receive the sliding-scale discount automatically?",
+          "choices": [
+            "Bring cash to the front desk on Saturday",
+            "Upload proof of address at least 24 hours before registration opens",
+            "Call the center after classes begin",
+            "Register for at least two workshops together"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Mengunggah bukti alamat ke akun daring minimal 24 jam sebelum pendaftaran dibuka.",
+          "number": 15,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p2__1_15"
+        },
+        {
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Listening Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_13",
+          "prompt": "What might passengers spot fifteen minutes into the voyage?",
+          "choices": [
+            "Migrating humpback whales",
+            "Harbor seals resting on granite shoals",
+            "Historic tall ships racing",
+            "A guided lighthouse lighting ceremony"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Naturalis akan menunjukkan anjing laut pelabuhan di gosong granit sekitar 15 menit setelah keberangkatan.",
+          "number": 16,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p2__1_16"
+        },
+        {
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Listening Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_13",
+          "prompt": "What rule applies to the upper observation deck?",
+          "choices": [
+            "Children under twelve may not go upstairs.",
+            "Hot beverages should not be carried onto the open upper deck.",
+            "Binoculars are available only on the lower deck.",
+            "Passengers must remain seated the entire trip."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Minuman panas diminta tidak dibawa ke dek observasi atas yang terbuka.",
+          "number": 17,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p2__1_17"
+        },
+        {
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Listening Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_13",
+          "prompt": "By what time should passengers begin boarding the return ferry?",
+          "choices": [
+            "Three o’clock p.m.",
+            "Four o’clock p.m.",
+            "Four-fifteen p.m.",
+            "Five o’clock p.m."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kapal pulang berangkat tepat 16:15 sehingga penumpang diminta mulai naik pukul 16:00.",
+          "number": 18,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p2__1_18"
+        },
+        {
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Listening Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_14",
+          "prompt": "How many seed packets may a library cardholder borrow per season?",
+          "choices": [
+            "Up to three packets",
+            "Up to five packets",
+            "Up to ten packets",
+            "Unlimited packets for a small fee"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pemegang kartu perpustakaan dapat meminjam gratis hingga 5 bungkus benih per musim.",
+          "number": 19,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p2__1_19"
+        },
+        {
+          "subTypeId": "ielts-listen-p2",
+          "subTypeLabel": "Listening Part 2: Monolog Informasi Publik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_15",
+          "prompt": "What is the main purpose of the announcement?",
+          "choices": [
+            "To cancel Flight 418 due to weather",
+            "To inform passengers of a gate change and slight boarding delay",
+            "To offer travel vouchers for overbooked seats",
+            "To announce lost luggage at Concourse B"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pengumuman mengabarkan perubahan gerbang dari B12 ke B24 dan penundaan boarding 20 menit.",
+          "number": 20,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p2__1_20"
+        },
+        {
+          "id": "ielts-04__ielts-listen-p3__1_21",
+          "number": 21,
+          "sectionId": "ielts-listening",
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Listening Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_16",
           "prompt": "What change did Daniel make to his dissertation methodology?",
           "choices": [
             "He relocated his study from city intersections to rural highways.",
@@ -133,32 +1196,446 @@
           ],
           "answerIndex": 1,
           "explanationId": "Daniel beralih dari wawancara penumpang ke pemasangan sensor desibel di enam persimpangan."
+        },
+        {
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Listening Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_17",
+          "prompt": "What is the main purpose of the conversation?",
+          "choices": [
+            "To complain about restricted access to Special Collections",
+            "To discuss eligibility and responsibilities for a map digitization assistantship",
+            "To request funding for a new QGIS software license",
+            "To reschedule a Tuesday morning lab teaching shift"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Mahasiswa menanyakan syarat, pelatihan, jadwal, dan berkas lamaran untuk posisi asisten digitalisasi peta arsip.",
+          "number": 22,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p3__1_22"
+        },
+        {
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Listening Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_17",
+          "prompt": "Why is the librarian not concerned about the student’s lack of manuscript-handling experience?",
+          "choices": [
+            "Only senior librarians are allowed to touch the maps.",
+            "A conservation specialist provides dedicated hands-on training.",
+            "The charts have already been photocopied onto modern paper.",
+            "The scanner operates automatically without human placement."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Spesialis konservasi menyelenggarakan lokakarya wajib dua hari untuk menangani peta rapuh dan mengoperasikan pemindai.",
+          "number": 23,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p3__1_23"
+        },
+        {
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Listening Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_17",
+          "prompt": "What non-monetary academic benefit does the librarian mention?",
+          "choices": [
+            "Waiver of spring semester tuition",
+            "Co-authorship credit on the upcoming public digital atlas",
+            "Free travel to a maritime museum in London",
+            "Exemption from comprehensive exams"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Asisten akan memperoleh kredit penulis bersama (co-authorship) pada atlas digital publik yang diluncurkan Oktober.",
+          "number": 24,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p3__1_24"
+        },
+        {
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Listening Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_17",
+          "prompt": "Which item is the student required to submit by Friday?",
+          "choices": [
+            "A full undergraduate transcript",
+            "A sample georeferenced map",
+            "Two published journal articles",
+            "A letter from the laboratory director"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Berkas yang diminta: pernyataan minat 1 halaman, satu contoh peta ter-georeferensi, dan nama referensi dosen.",
+          "number": 25,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p3__1_25"
+        },
+        {
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Listening Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_18",
+          "prompt": "Why did the ethics board object to collecting university ID numbers?",
+          "choices": [
+            "ID numbers are too long for the spreadsheet software.",
+            "Collecting them would weaken participant anonymity.",
+            "Not all first-year students have received ID numbers.",
+            "The university forbids matching pre- and post-surveys."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Komite etik menilai pengumpulan nomor induk mahasiswa mengganggu anonimitas peserta.",
+          "number": 26,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p3__1_26"
+        },
+        {
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Listening Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_18",
+          "prompt": "How does the professor propose matching the two surveys safely?",
+          "choices": [
+            "By collecting only participants’ full legal names",
+            "By having participants create a self-generated anonymous code",
+            "By conducting face-to-face interviews instead of surveys",
+            "By assigning seats in the lecture hall"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Profesor menyarankan peserta membuat kode anonim empat karakter sendiri untuk mencocokkan survei awal dan akhir.",
+          "number": 27,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p3__1_27"
+        },
+        {
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Listening Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_18",
+          "prompt": "What flaw did the board identify in question fourteen?",
+          "choices": [
+            "It contained complex medical jargon.",
+            "It was phrased as a leading question that nudges respondents.",
+            "It repeated question two word for word.",
+            "It lacked a Spanish translation."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pertanyaan \"Don’t you agree...\" bersifat mengarahkan (leading question) sehingga harus diubah menjadi netral.",
+          "number": 28,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p3__1_28"
+        },
+        {
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Listening Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_18",
+          "prompt": "How long does the professor expect the revised review to take?",
+          "choices": [
+            "About five business days",
+            "At least six weeks",
+            "Less than twenty-four hours",
+            "Until the end of the spring semester"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Revisi dipercepat (expedited revisions) umumnya disetujui dalam lima hari kerja.",
+          "number": 29,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p3__1_29"
+        },
+        {
+          "subTypeId": "ielts-listen-p3",
+          "subTypeLabel": "Listening Part 3: Diskusi Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_19",
+          "prompt": "Why does the footpath behind the science quad flood during storms?",
+          "choices": [
+            "A nearby underground water pipe is cracked.",
+            "The surrounding compacted clay soil absorbs very little water.",
+            "Fallen autumn leaves permanently block the storm drains.",
+            "The footpath sits below sea level."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Tanah liat yang padat (\"compacted clay\") hampir tidak menyerap air hujan sehingga meluap ke jalur pejalan kaki.",
+          "number": 30,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p3__1_30"
+        },
+        {
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Listening Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_20",
+          "prompt": "How did scientists previously misinterpret the white lime clasts in Roman mortar?",
+          "choices": [
+            "As decorative marble fragments added intentionally",
+            "As evidence of poor or sloppy mixing techniques",
+            "As salt deposits left by modern ocean pollution",
+            "As fossilized shells from ancient reefs"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Sebelumnya gumpalan kapur putih tersebut keliru dianggap sebagai hasil pencampuran yang ceroboh (\"sloppy mixing\").",
+          "number": 31,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p4__1_31"
+        },
+        {
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Listening Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_20",
+          "prompt": "What happens when seawater enters a tiny crack in Roman marine concrete?",
+          "choices": [
+            "It weakens the volcanic ash and widens the fissure.",
+            "It dissolves lime clasts that recrystallize and seal the crack.",
+            "It turns the mortar into liquid clay within weeks.",
+            "It accelerates rust inside iron reinforcement bars."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Air laut melarutkan gumpalan kapur kaya kalsium lalu mengkristal ulang menutup retakan.",
+          "number": 32,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p4__1_32"
+        },
+        {
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Listening Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_20",
+          "prompt": "What environmental advantage could modern adaptations of this technique offer?",
+          "choices": [
+            "Lower carbon dioxide emissions during cement production",
+            "Elimination of all sand mining worldwide",
+            "Immediate removal of plastics from coastal waters",
+            "Zero need for water during mixing"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Adaptasi modernnya berpotensi menghasilkan emisi karbon dioksida lebih rendah dibanding semen Portland konvensional.",
+          "number": 33,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p4__1_33"
+        },
+        {
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Listening Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_21",
+          "prompt": "How does a robin’s magnetic compass differ from a standard hiking compass?",
+          "choices": [
+            "It functions only in complete darkness without light.",
+            "It detects the dip angle of field lines (poleward vs. equatorward) rather than polarity.",
+            "It requires the bird to follow coastlines visually.",
+            "It is located in the bird’s wing feathers rather than its eyes."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kompas burung robin adalah kompas inklinasi yang membaca sudut kemiringan garis medan magnet (ke arah kutub vs ekuator).",
+          "number": 34,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p4__1_34"
+        },
+        {
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Listening Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_21",
+          "prompt": "What role does blue light play in the proposed cryptochrome mechanism?",
+          "choices": [
+            "It blinds nocturnal predators during migration.",
+            "It triggers the formation of electron pairs sensitive to magnetic alignment.",
+            "It warms the bird’s retina in cold northern air.",
+            "It converts star patterns into audible clicks."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Cahaya biru mengaktifkan protein kriptokrom membentuk pasangan elektron terjerat kuantum yang peka terhadap arah medan magnet.",
+          "number": 35,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p4__1_35"
+        },
+        {
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Listening Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_21",
+          "prompt": "What surprising factor disrupted bird orientation in controlled experiments?",
+          "choices": [
+            "Low-frequency ocean waves",
+            "Faint urban radio-frequency noise in the AM band",
+            "Changes in barometric air pressure",
+            "Artificial green streetlights"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Derau frekuensi radio perkotaan lemah pada pita AM mengganggu kompas kuantum burung.",
+          "number": 36,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p4__1_36"
+        },
+        {
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Listening Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_21",
+          "prompt": "According to the lecture, where are cryptochrome proteins found in the bird?",
+          "choices": [
+            "Inside the inner ear",
+            "In the retina of the eye",
+            "Along the upper beak bone",
+            "Within the flight muscles"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Protein kriptokrom berada di retina mata burung sehingga arah magnet kemungkinan terlihat secara visual.",
+          "number": 37,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p4__1_37"
+        },
+        {
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Listening Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_22",
+          "prompt": "What defines a behavioral \"nudge\" in public policy?",
+          "choices": [
+            "Imposing heavy fines on undesirable choices",
+            "Adjusting how options are presented while preserving freedom of choice",
+            "Replacing all government taxes with voluntary donations",
+            "Using subliminal advertising without public disclosure"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Nudge menata ulang arsitektur pilihan secara halus tanpa mencabut kebebasan individu untuk memilih.",
+          "number": 38,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p4__1_38"
+        },
+        {
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Listening Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_22",
+          "prompt": "What happened when companies changed retirement plans to automatic enrollment with easy opt-out?",
+          "choices": [
+            "Employee participation rose sharply from roughly 45% to above 85%.",
+            "Most employees immediately opted out in protest.",
+            "Total savings dropped because employees contributed less.",
+            "Only senior executives remained enrolled."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Tingkat partisipasi melonjak drastis dari sekitar 45% menjadi lebih dari 85%.",
+          "number": 39,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p4__1_39"
+        },
+        {
+          "subTypeId": "ielts-listen-p4",
+          "subTypeLabel": "Listening Part 4: Kuliah Akademik",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__1_23",
+          "prompt": "What is the main topic of the lecture?",
+          "choices": [
+            "How modern glaciers carve coastal fjords",
+            "How polar ice cores preserve direct records of ancient climate and atmosphere",
+            "Why Greenland receives more snowfall than Antarctica",
+            "Techniques for preventing glacial melting"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kuliah menjelaskan bagaimana inti es kutub merekam atmosfer purba (gelembung gas) dan suhu masa lalu (isotop oksigen).",
+          "number": 40,
+          "sectionId": "ielts-listening",
+          "id": "ielts-04__ielts-listen-p4__1_40"
         }
       ]
     },
     {
       "id": "ielts-reading",
-      "order": 2,
-      "title": "Academic Reading (TFNG & Detail)",
-      "timeLimitSec": 1200,
+      "title": "Section 2: IELTS Academic Reading",
+      "timeLimitSec": 3600,
       "isListening": false,
+      "sectionKind": "objective",
       "maxAudioPlays": 0,
-      "instructionsId": "Evaluate statements as TRUE, FALSE, or NOT GIVEN and answer detail questions.",
       "subTypes": [
         {
-          "id": "ielts-reading-tfng",
-          "label": "True / False / Not Given",
-          "count": 3
+          "id": "ielts-reading-main",
+          "label": "Gagasan Utama (Main Idea)",
+          "count": 4
         },
         {
           "id": "ielts-reading-detail",
-          "label": "Pemahaman Detail (MCQ)",
-          "count": 1
+          "label": "Detail Factual & Negatif",
+          "count": 12
+        },
+        {
+          "id": "ielts-reading-vocab",
+          "label": "Kosakata dalam Konteks",
+          "count": 8
+        },
+        {
+          "id": "ielts-reading-inference",
+          "label": "Inferensi & Sikap Penulis",
+          "count": 4
+        },
+        {
+          "id": "ielts-reading-ref",
+          "label": "Rujukan Kata Ganti & Organisasi",
+          "count": 4
+        },
+        {
+          "id": "ielts-reading-tfng",
+          "label": "True / False / Not Given",
+          "count": 4
+        },
+        {
+          "id": "ielts-reading-short",
+          "label": "Isian Singkat (Completion)",
+          "count": 4
         }
       ],
       "stimuli": [
         {
-          "id": "ielts-04-read-1",
+          "id": "ielts-04__stim__2_1",
+          "kind": "passage",
+          "title": "Reading Passage 3: Geothermal District Heating in Volcanic Regions",
+          "subtitle": "Energy Systems · Urban Sustainability (CEFR B2–C1)",
+          "paragraphs": [
+            "Heating homes and commercial buildings accounts for nearly a quarter of global final energy consumption, with natural gas and heating oil still dominating winter demand across northern latitudes. Yet in geologically active regions where molten magma lies relatively close to Earth’s crust, cities can tap virtually carbon-free warmth directly from underground reservoirs. Iceland offers the world’s most comprehensive blueprint: roughly ninety percent of its households rely on municipal geothermal district heating networks rather than individual fossil-fuel boilers.",
+            "Rather than drilling separate wells beneath every house, a district heating system pumps naturally heated groundwater—often between eighty and one hundred fifty degrees Celsius—from deep geothermal fields through heavily insulated underground trunk mains into urban neighborhoods. Heat exchangers transfer thermal energy to clean municipal water loops that circulate through building radiators and underfloor pipes. Once cooled to around thirty-five degrees, the spent water is frequently routed beneath downtown sidewalks to melt winter snow before being reinjected deep underground to sustain reservoir pressure.",
+            "Reinjection is more than an environmental courtesy; early geothermal fields that simply discharged cooled brine into surface rivers suffered steady drops in underground water pressure and risked releasing trace minerals such as silica and hydrogen sulfide into local ecosystems. Closed-loop reinjection maintains hydraulic stability for decades, turning a geothermal reservoir into a genuinely renewable thermal battery as long as extraction rates stay balanced with natural rock recharge.",
+            "Until recently, skeptics argued that geothermal district heating was a geographic luxury limited to volcanic islands like Iceland or New Zealand. Advances in deep directional drilling borrowed from the petroleum industry are changing that assumption. Cities sitting atop deep sedimentary basins—including Paris, Munich, and Budapest—now operate expanding geothermal networks that tap moderately warm aquifers two kilometers down, proving that subterranean heat can play a far broader role in decarbonizing urban winters."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_2",
+          "kind": "passage",
+          "title": "Reading Passage 4: The Economics of Rare Seed Banks and Crop Diversity",
+          "subtitle": "Agricultural Science · Food Security (CEFR B2–C1)",
+          "paragraphs": [
+            "Over the past century, global agriculture achieved astonishing yield gains by concentrating on a handful of high-performing commercial crop varieties bred for uniform ripening and mechanical harvesting. That specialization, however, came with a hidden vulnerability: according to United Nations estimates, roughly three-quarters of agricultural crop genetic diversity disappeared from farmers’ fields during the twentieth century. Today, just three crops—rice, wheat, and maize—supply more than half of all plant-derived calories consumed worldwide.",
+            "Uniformity invites catastrophe whenever new plant pests, fungal blights, or extreme heatwaves strike. In the 1970s, a fungal leaf blight swept across the United States and wiped out fifteen percent of the nation’s maize harvest in a single season because nearly all commercial hybrids shared the same vulnerable cytoplasmic gene. Plant breeders halted the crisis only by turning to conserved wild relatives and traditional heirloom varieties stored in seed banks to locate natural resistance genes.",
+            "To insure humanity against future agricultural shocks, more than seventeen hundred national and regional gene banks preserve millions of distinct seed accessions in cold storage, backed up by the Svalbard Global Seed Vault carved deep inside an Arctic permafrost mountain in Norway. Even if mechanical refrigeration fails at Svalbard, the surrounding frozen rock keeps seed packets cold enough to remain viable for decades. Yet seed banks cannot simply freeze samples and forget them: seeds gradually lose germination vigor over time and must be periodically grown out in test plots to harvest fresh stock.",
+            "Many agronomists emphasize that cold vaults must be paired with \"in situ\" conservation—supporting smallholder farmers who continue cultivating diverse landraces in living fields. Unlike frozen seeds locked in a snapshot of the past, crops grown outdoors evolve continuously alongside shifting rainfall patterns and emerging pests. Maintaining both frozen backup vaults and thriving field diversity represents an essential insurance policy for global food security in a warming century."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_3",
+          "kind": "passage",
+          "title": "Reading Passage 1: Urban Heat Islands and Reflective Infrastructure",
+          "subtitle": "Urban Climatology & Civil Engineering",
+          "paragraphs": [
+            "[1] Metropolitan areas consistently record air temperatures two to five degrees Celsius higher than their surrounding rural landscapes, a phenomenon termed the Urban Heat Island (UHI) effect. The primary driver is the replacement of transpiring vegetation and moist soils with impermeable dark surfaces such as asphalt roadways and bitumen rooftops, which absorb solar radiation throughout the day and release it slowly after sunset.",
+            "[2] Waste heat emitted by air-conditioning units, industrial boilers, and vehicular traffic compounds the thermal load, while densely packed high-rise buildings form \"urban canyons\" that trap longwave infrared radiation and obstruct cooling night breezes. Consequently, the temperature gap between cities and nearby farmland often peaks several hours after dusk rather than at solar noon.",
+            "[3] Municipal planners increasingly turn to high-albedo \"cool materials\" to mitigate extreme urban heat. Coating flat commercial roofs with reflective white elastomeric paint can lower roof surface temperatures by up to thirty degrees Celsius and reduce building cooling electricity demand by fifteen to twenty percent. Yet researchers warn that reflective pavements at street level can produce unintended glare and bounce solar radiation onto pedestrians and adjacent glass facades if applied indiscriminately.",
+            "[4] For this reason, climate-adaptation specialists advocate combining selective albedo upgrades with urban greening. Street tree canopies intercept solar radiation before it strikes pavement while cooling surrounding air through evapotranspiration. Simulations across Mediterranean and Southeast Asian cities indicate that pairing shaded corridors with permeable paving delivers greater pedestrian thermal comfort than reflective coatings alone."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_4",
+          "kind": "passage",
+          "title": "Reading Passage 2: Sleep Spindles and Memory Consolidation",
+          "subtitle": "Cognitive Neuroscience",
+          "paragraphs": [
+            "[1] Far from being a passive interval of neural shutdown, human sleep orchestrates an active reorganization of freshly acquired information. During non-rapid eye movement (NREM) sleep, electroencephalogram (EEG) recordings capture brief bursts of oscillatory brain activity lasting half a second to two seconds, termed sleep spindles. Originating in the thalamic reticular nucleus and broadcasting across the neocortex, these spindles occur most densely during stage N2 sleep.",
+            "[2] Neuroscientists propose a two-stage model of declarative memory consolidation. While we are awake, the hippocampus rapidly encodes episodic details—such as a newly learned vocabulary pair or the layout of an unfamiliar street—but its storage capacity is limited. During deep NREM sleep, slow cortical oscillations synchronize with sleep spindles and rapid hippocampal \"sharp-wave ripples,\" transferring fragile memory traces into distributed neocortical networks for long-term retention.",
+            "[3] Experimental evidence supports a direct functional link rather than mere correlation. In studies where participants memorize word lists before sleeping, individuals with higher spindle density over specific cortical regions consistently recall more items the following morning. Furthermore, targeted memory reactivation—playing a subtle auditory cue linked to a study session during NREM sleep—increases local spindle activity and selectively boosts recall for the cued material without disturbing sleep architecture.",
+            "[4] Age-related declines in sleep spindle amplitude and frequency may partially explain why older adults experience greater difficulty consolidating new episodic memories even when initial encoding remains intact. Clinical researchers are now investigating non-invasive acoustic stimulation timed precisely to slow-wave peaks as a safe strategy to strengthen spindle coupling and preserve cognitive resilience across the lifespan."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_5",
           "kind": "passage",
           "title": "Vertical Farming and Urban Food Resilience",
           "paragraphs": [
@@ -166,17 +1643,687 @@
             "Despite these resource efficiencies, commercial viability remains constrained by electricity demand. Artificial LED lighting and continuous HVAC regulation account for more than half of operating costs in most indoor facilities. Consequently, vertical farms currently excel at producing fast-growing, high-margin leafy greens and culinary herbs rather than calorie-dense staple crops such as wheat, rice, or maize.",
             "Proponents argue that integrating indoor farms with surplus renewable power—such as off-peak wind energy or waste heat from nearby data centers—could gradually lower energy expenses. Nevertheless, agricultural economists caution that vertical farming should be viewed as a complement to, rather than a wholesale replacement for, soil-based farming."
           ]
+        },
+        {
+          "id": "ielts-04__stim__2_6",
+          "kind": "passage",
+          "title": "Reading Passage 1: Mycorrhizal Networks and Underground Forest Communication",
+          "subtitle": "Forest Ecology · Plant Symbiosis (CEFR B2–C1)",
+          "paragraphs": [
+            "Beneath the leaf litter of almost every temperate and boreal forest lies an intricate living web far denser than the root systems of the trees themselves. Fine, hair-like fungal filaments known as hyphae wrap around or penetrate tree root tips, forming symbiotic partnerships called mycorrhizae. Because hyphae are orders of magnitude thinner than plant roots, they can squeeze into microscopic soil pores and extract phosphorus, nitrogen, and water that trees could never reach alone. In return, host trees channel up to thirty percent of the sugars they synthesize through photosynthesis downward to nourish their fungal partners.",
+            "In the late 1990s, forest ecologists demonstrated that these fungal threads do not serve trees solely as isolated pairs; a single fungal network frequently links dozens of neighboring trees, sometimes spanning different species. Using radioactive carbon isotopes, researchers tracked carbon compounds moving from sunlit paper birch trees into shaded Douglas-fir saplings through shared mycorrhizal conduits. During summer months, when birch leaves grew dense and cast deep shade below, carbon flowed predominantly toward the struggling fir seedlings. In autumn, after deciduous birches shed their leaves while evergreen firs kept photosynthesizing, the direction of transfer reversed.",
+            "Popular media quickly dubbed this underground exchange the \"Wood Wide Web,\" often portraying forests as altruistic communities in which mature \"mother trees\" deliberately nurse their offspring. Many soil biologists, however, caution against overly anthropomorphic interpretations. Fungi are independent organisms with their own evolutionary interests: they hoard scarce nutrients in periods of drought and trade more generously with whichever host supplies the highest sugar return. Rather than deliberate parental charity, nutrient flows often reflect physical concentration gradients and fungal market strategies.",
+            "Even with those scientific caveats, recognizing mycorrhizal connectivity has reshaped modern forestry. Clear-cutting entire slopes and replanting monoculture seedlings into sterilized soil severs fungal networks that took decades to mature, leaving young plantations far more vulnerable to drought and root pathogens. Increasingly, sustainable timber managers preserve clusters of older \"legacy trees\" during harvests so their intact underground fungi can rapidly inoculate the next generation of saplings."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_7",
+          "kind": "passage",
+          "title": "Reading Passage 2: Roman Concrete and the Mystery of Self-Healing Harbors",
+          "subtitle": "Materials Science · Ancient Engineering (CEFR B2–C1)",
+          "paragraphs": [
+            "Modern Portland-cement concrete structures exposed to ocean saltwater typically begin cracking and corroding within fifty to eighty years as seawater seeps into microscopic pores and rusts their internal steel reinforcement bars. By contrast, dozens of harbor piers and breakwaters built by Roman engineers more than two millennia ago remain remarkably intact despite relentless Mediterranean surf. For decades, materials scientists assumed that Roman longevity came solely from mixing volcanic ash—known as pozzolana from the Bay of Naples—with slaked lime and crushed rock.",
+            "Closer inspection of ancient Roman mortar samples under high-resolution electron microscopes recently revealed a second, previously overlooked ingredient: tiny, millimeter-scale white mineral chunks called lime clasts. Earlier researchers had dismissed these white flecks as evidence of sloppy mixing or low-quality raw materials. Yet a team of chemists and engineers investigating walls at Privernum in Italy questioned why meticulous Roman builders, who documented strict recipes in treatises like Vitruvius’s De Architectura, would tolerate poorly blended mortar across the entire empire.",
+            "Spectroscopic analysis showed that those lime clasts formed only under extremely high temperatures, proving that Romans frequently employed \"hot mixing\"—blending dry quicklime directly with volcanic ash and water rather than pre-slaking the lime first. The exothermic chemical reaction heated the mortar mixture, accelerated curing times, and deliberately left reactive calcium-rich nodules embedded throughout the cured stone.",
+            "When tiny fissures eventually form in hot-mixed Roman concrete, rainwater or seawater penetrates the cracks and dissolves those embedded lime clasts. The resulting calcium-saturated solution rapidly recrystallizes as calcium carbonate, plugging the micro-cracks before they can widen into structural failures. Inspired by this ancient chemistry, civil engineers are now testing modern self-healing concrete blends that could double the service life of coastal bridges while sharply lowering the heavy carbon emissions associated with frequent cement replacement."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_8",
+          "kind": "passage",
+          "title": "Reading Passage 3: Permafrost Thaw and Arctic Carbon Feedback Loops",
+          "subtitle": "Climatology & Biogeochemistry",
+          "paragraphs": [
+            "[1] Covering nearly a quarter of the Northern Hemisphere’s land surface, permafrost is ground—soil, sediment, or rock—that remains continuously frozen at or below zero degrees Celsius for at least two consecutive years. Locked within these frozen strata across Siberia, Alaska, and northern Canada are an estimated 1,500 billion metric tons of organic carbon: ancient roots, mosses, and animal remains preserved like food in a planetary deep freezer—roughly twice the amount of carbon currently in Earth’s atmosphere.",
+            "[2] Because Arctic regions are warming three to four times faster than the global average, the seasonally thawed \"active layer\" atop permafrost is deepening each summer. Once previously frozen organic matter thaws, dormant soil microbes awaken and begin decomposing it. In well-drained upland soils exposed to oxygen, microbial respiration releases carbon dioxide; in waterlogged thermokarst lakes formed when ice-rich ground collapses, anaerobic microbes emit methane—a greenhouse gas roughly twenty-eight times more potent at trapping heat over a century than carbon dioxide.",
+            "[3] This process creates what climatologists call a positive feedback loop: atmospheric warming thaws permafrost, thawing releases additional greenhouse gases, and those gases amplify further warming. Moreover, thawing ground destabilizes roads, pipelines, and residential foundations across circumpolar towns, forcing expensive engineering retrofits such as thermosyphons—passive heat pipes that draw winter cold deep into the soil.",
+            "[4] Yet estimating the exact pace of permafrost carbon release remains challenging. Warmer Arctic summers also promote taller tundra shrubs whose photosynthesis absorbs a portion of the extra carbon dioxide, partially offsetting emissions in the short term. Still, field measurements across long-term Alaskan monitoring sites indicate that winter soil respiration now frequently outweighs summer plant uptake, turning key tundra ecosystems from net carbon sinks into net carbon sources."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_9",
+          "kind": "passage",
+          "title": "Reading Passage 4: Biomimicry in High-Speed Rail Aerodynamics",
+          "subtitle": "Mechanical Engineering & Applied Biology",
+          "paragraphs": [
+            "[1] When Japan’s Shinkansen bullet trains accelerated past 270 kilometers per hour in the late 1980s, engineers encountered an unexpected acoustic crisis. Whenever a blunt-nosed train plunged into a narrow mountain tunnel, it compressed a column of air ahead of it like a piston. That pressure wave raced down the tunnel at the speed of sound and erupted from the far portal as a thunderous \"tunnel boom\" audible half a kilometer away, violating strict residential noise regulations.",
+            "[2] Eiji Nakatsu, the chief test engineer tasked with redesigning the 500 Series Shinkansen, was also an avid birdwatcher. Rather than tweaking conventional wind-tunnel shapes purely through trial and error, he asked how living organisms transition smoothly between fluids of vastly different densities without generating shockwaves or splash noise.",
+            "[3] His inspiration came from the kingfisher, a small bird that dives headfirst from air into water at forty kilometers per hour while producing barely a ripple. The kingfisher’s wedge-shaped beak widens steadily from tip to head, allowing water to flow cleanly past rather than piling up in front. Modeling the train’s nose after this tapered geometry—extending it to a sleek fifteen meters—eliminated tunnel booms, reduced aerodynamic drag by thirty percent, and cut electricity consumption by fifteen percent even as cruising speed climbed to 300 kilometers per hour.",
+            "[4] Nakatsu’s team applied biological analogues elsewhere on the train as well. Serrated edges modeled on owl wing feathers were etched onto the overhead pantograph—the arm collecting electric current—breaking large noisy air vortices into tiny silent eddies. Together, these innovations established the 500 Series as a landmark showcase of biomimicry: solving complex industrial engineering constraints by studying millions of years of evolutionary optimization."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_10",
+          "kind": "passage",
+          "title": "Passage 2: Why Sleep Spindles Matter for Memory Consolidation",
+          "paragraphs": [
+            "Sleep is far from a uniform period of neural shutdown. Across a typical eight-hour night, the human brain cycles roughly every ninety minutes between rapid-eye-movement (REM) sleep and non-REM stages. During deep non-REM sleep—specifically Stage N2 and slow-wave sleep—electroencephalogram (EEG) recordings reveal brief, half-second bursts of oscillatory brain activity at twelve to fifteen hertz known as sleep spindles.",
+            "Neuroscientists have discovered that sleep spindles act as coordinated relays between the hippocampus, which temporarily holds newly acquired facts and motor sequences, and the neocortex, where durable long-term memories are archived. When an individual learns a new vocabulary set or complex piano fingering before bed, the density of sleep spindles in subsequent N2 sleep correlates strongly with next-day recall accuracy.",
+            "Crucially, this dialogue operates selectively: neural replay strengthens emotionally relevant or intentionally practiced material while allowing trivial daytime clutter—such as where one parked at a supermarket three days earlier—to fade. Aging adults naturally exhibit fewer sleep spindles, a biological shift researchers suspect contributes partly to age-related declines in overnight memory retention, prompting clinical trials on gentle acoustic timing cues that amplify slow oscillations during deep rest."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_11",
+          "kind": "passage",
+          "title": "Reading Passage 3: Acoustic Ecology and Songbird Adaptation in Cities",
+          "subtitle": "Behavioral Ecology & Bioacoustics",
+          "paragraphs": [
+            "[1] For passerine birds, vocalization serves two vital evolutionary functions: defending breeding territories and attracting mates. In pristine forests, low-frequency songs travel efficiently across long distances with minimal scattering by foliage. In modern cities, however, continuous low-frequency rumble from highways, subways, and ventilation fans occupies the exact acoustic band historically used by many songbirds, masking their calls.",
+            "[2] Field recordings comparing urban and rural populations of great tits (Parus major) across European capitals uncovered a striking divergence: city-dwelling males consistently sing at higher minimum frequencies than their woodland counterparts. By shifting melodies upward out of the traffic-noise band, urban birds improve signal detectability without having to expend unsustainable metabolic energy shouting louder.",
+            "[3] Yet acoustic adaptation carries subtle trade-offs. Higher-pitched songs attenuate more rapidly over distance and may convey weaker impressions of male body size or vigor to prospective mates—traits traditionally signaled by deep, resonant notes. Furthermore, researchers debate whether urban pitch shifts arise primarily from immediate behavioral flexibility during an individual bird’s lifetime or from multigenerational genetic selection.",
+            "[4] An unexpected natural experiment during the 2020 pandemic lockdowns shed light on this question. In San Francisco, as bridge traffic noise plummeted to levels not measured since the 1950s, white-crowned sparrows swiftly lowered their song pitch and broadened their vocal bandwidth within a single breeding season, reclaiming the richer acoustic space that had long been drowned out by urban roar."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_12",
+          "kind": "passage",
+          "title": "Reading Passage 4: Perovskite Solar Cells and Tandem Photovoltaics",
+          "subtitle": "Renewable Energy & Applied Physics",
+          "paragraphs": [
+            "[1] For half a century, crystalline silicon has dominated commercial solar panels, steadily driving photovoltaic electricity costs below those of coal and natural gas. Yet single-junction silicon cells face a fundamental physical ceiling known as the Shockley–Queisser limit, which caps their theoretical conversion efficiency at roughly thirty-three percent because silicon cannot efficiently harvest both high-energy blue photons and lower-energy infrared light.",
+            "[2] Over the past decade, a class of synthetic crystal structures called metal-halide perovskites has electrified solar research. Unlike silicon wafers, which require energy-intensive purification in furnaces heated above 1,400 degrees Celsius, perovskite films can be printed from liquid solutions at room temperature onto flexible glass or plastic substrates. Laboratory perovskite cells surged from under four percent efficiency in 2009 to over twenty-six percent in little more than a decade.",
+            "[3] Even more promising is the \"tandem\" architecture, which stacks a semi-transparent perovskite top layer directly over a conventional silicon bottom cell. The perovskite layer absorbs high-energy blue and green wavelengths with minimal heat loss, while letting lower-energy red and infrared light pass straight through to the silicon beneath. Commercial prototypes of silicon-perovskite tandem panels have already surpassed thirty-three percent efficiency.",
+            "[4] Before tandem modules can claim a major share of utility-scale solar farms, engineers must overcome durability hurdles. Early perovskite formulations degraded rapidly when exposed to ambient humidity, ultraviolet light, and thermal cycling, and most top-performing recipes still contain trace quantities of water-soluble lead. Advances in moisture-proof encapsulation and lead-capturing resin layers are now closing the gap toward the twenty-five-year warranties demanded by power utilities."
+          ]
+        },
+        {
+          "id": "ielts-04__stim__2_13",
+          "kind": "passage",
+          "title": "Reading Passage 1: Vertical Farming and Controlled-Environment Agriculture",
+          "subtitle": "Agricultural Engineering & Urban Sustainability",
+          "paragraphs": [
+            "[1] As global urban populations swell and arable land faces erosion and erratic weather, agricultural engineers have turned to vertical farming—cultivating crops in stacked indoor layers under precisely regulated light, humidity, and temperature. Rather than rooting plants in soil, most vertical facilities employ hydroponics, circulating mineral-rich water past bare roots, or aeroponics, misting suspended roots with fine nutrient sprays.",
+            "[2] The water savings are striking. Because moisture transpired by leaves is condensed and recaptured within sealed grow rooms, vertical farms consume up to ninety-five percent less water per kilogram of leafy greens than conventional open-field irrigation. Furthermore, physical barriers keep out agricultural pests, virtually eliminating the need for chemical pesticides and allowing farms to operate inside converted warehouses only kilometers from urban supermarkets.",
+            "[3] Yet critics emphasize a formidable bottleneck: electricity. Sunlight on an open field is free, whereas stacked indoor farms depend entirely on light-emitting diodes (LEDs) and climate-control chillers running around the clock. Unless the local power grid draws heavily from renewable or nuclear sources, the carbon footprint of an indoor head of lettuce can exceed that of field-grown produce transported thousands of kilometers by refrigerated truck.",
+            "[4] For this reason, agronomists increasingly view vertical farming not as a wholesale replacement for traditional agriculture, but as a specialized complement. Calorie-dense staple grains such as wheat, rice, and maize remain economically unviable indoors due to their tall stature and intense energy requirements. Conversely, fast-growing herbs, microgreens, and fragile berries—crops with high retail margins and heavy spoilage rates in long-distance transit—are where controlled-environment agriculture demonstrates clear commercial and ecological promise."
+          ]
         }
       ],
       "questions": [
         {
-          "id": "ielts-04-q3",
+          "subTypeId": "ielts-reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_1",
+          "prompt": "What is the passage primarily about?",
+          "choices": [
+            "How geothermal district heating works, why reinjection matters, and how it is expanding beyond volcanic islands",
+            "Why Iceland exports geothermal electricity to Paris and Munich",
+            "The history of petroleum drilling equipment in New Zealand",
+            "How winter snowfall damages insulated water pipelines"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks menguraikan cara kerja pemanas distrik geotermal, pentingnya reinjeksi air, serta perluasan teknologinya ke kota non-vulkanik.",
+          "number": 1,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-main__2_1"
+        },
+        {
+          "subTypeId": "ielts-reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_2",
+          "prompt": "What is the central argument of the passage?",
+          "choices": [
+            "Protecting global food security requires both cold-storage seed banks and living in-field crop diversity.",
+            "High-yield commercial hybrids should be outlawed worldwide.",
+            "The Svalbard vault eliminates the need for regional seed banks.",
+            "Maize is no longer vulnerable to fungal blights."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks menekankan pentingnya memadukan bank benih beku (seperti Svalbard) dengan konservasi langsung di lahan petani (in situ).",
+          "number": 2,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-main__2_2"
+        },
+        {
+          "subTypeId": "ielts-reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_3",
+          "prompt": "What is the main topic of the passage?",
+          "choices": [
+            "The causes of the Urban Heat Island effect and strategies to mitigate it",
+            "Why rural agriculture requires more water than metropolitan areas",
+            "The architectural history of glass high-rise buildings in Europe",
+            "How vehicular traffic can be completely eliminated from city centers"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks membahas penyebab fenomena Urban Heat Island serta kombinasi strategi mitigasi (material reflektif dan penghijauan kota).",
           "number": 3,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-main__2_3"
+        },
+        {
+          "subTypeId": "ielts-reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_4",
+          "prompt": "What is the passage mainly about?",
+          "choices": [
+            "The role of NREM sleep spindles in stabilizing and transferring memories to long-term storage",
+            "Why REM dreaming causes people to forget newly learned vocabulary",
+            "How electroencephalograms were invented in the twentieth century",
+            "The dietary habits that eliminate age-related sleep disorders"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks berfokus pada mekanisme sleep spindles selama tidur NREM dalam konsolidasi memori deklaratif.",
+          "number": 4,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-main__2_4"
+        },
+        {
+          "id": "ielts-04__ielts-reading-detail__2_5",
+          "number": 5,
+          "sectionId": "ielts-reading",
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_5",
+          "prompt": "What is identified as the primary financial obstacle for commercial vertical farms?",
+          "choices": [
+            "High electricity costs for lighting and climate control",
+            "Difficulty recruiting agricultural economists",
+            "Shortages of hydroponic water pipelines in cities",
+            "Strict government bans on indoor pesticide usage"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Listrik untuk LED dan HVAC menyumbang lebih dari separuh biaya operasional."
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_6",
+          "prompt": "According to paragraph 4, what is a drawback of clear-cutting entire slopes and sterilizing the soil?",
+          "choices": [
+            "It speeds up the growth of paper birch seedlings.",
+            "It destroys mature fungal networks, making new saplings more vulnerable to drought and disease.",
+            "It causes evergreen firs to shed their needles in summer.",
+            "It increases the percentage of sugars trees send underground."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 4 menjelaskan penebangan habis memutus jaringan jamur sehingga bibit baru lebih rentan kekeringan dan patogen akar.",
+          "number": 6,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_6"
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_7",
+          "prompt": "Why do modern marine concrete structures often deteriorate within decades?",
+          "choices": [
+            "Volcanic ash dissolves rapidly in cold seawater.",
+            "Saltwater penetrates pores and corrodes internal steel reinforcement bars.",
+            "Modern builders refuse to use crushed rock aggregate.",
+            "Mediterranean waves are stronger today than in antiquity."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 1 menjelaskan air laut merembes ke pori beton modern dan membuat tulangan baja di dalamnya berkarat.",
+          "number": 7,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_7"
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_7",
+          "prompt": "How did earlier researchers interpret the white lime clasts found in Roman concrete?",
+          "choices": [
+            "As deliberate decorative marble chips",
+            "As accidental defects caused by careless mixing or inferior materials",
+            "As fossilized seashells from Naples harbors",
+            "As remnants of corroded bronze rods"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menyatakan peneliti sebelumnya menganggap bintik putih itu sekadar bukti pencampuran yang ceroboh.",
+          "number": 8,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_8"
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_7",
+          "prompt": "What happens when water enters a small crack in hot-mixed Roman concrete?",
+          "choices": [
+            "It washes away the volcanic ash and widens the gap.",
+            "It dissolves calcium-rich lime clasts, which recrystallize to seal the crack.",
+            "It turns the surrounding stone into soft clay.",
+            "It causes the concrete to expand violently and shatter."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 4 menjelaskan air melarutkan lime clasts yang kemudian mengkristal kembali sebagai kalsium karbonat dan menutup retakan mikro.",
+          "number": 9,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_9"
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_1",
+          "prompt": "In Iceland’s district heating systems, what is cooled geothermal water often used for before reinjection?",
+          "choices": [
+            "Irrigating indoor wheat farms",
+            "Melting winter snow beneath downtown sidewalks",
+            "Cooling natural gas power turbines",
+            "Manufacturing bottled mineral water"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menyatakan air sisa bersuhu ~35°C sering dialirkan di bawah trotoar pusat kota untuk mencairkan salju.",
+          "number": 10,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_10"
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_1",
+          "prompt": "What two problems occurred when early geothermal plants discharged cooled brine into surface rivers?",
+          "choices": [
+            "Higher electricity tariffs and louder pipeline noise",
+            "Declining underground reservoir pressure and mineral contamination of ecosystems",
+            "Freezing of deep magma chambers and volcanic tremors",
+            "Rusting of indoor aluminum radiators"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 3 menyebut penurunan tekanan air bawah tanah serta risiko pelepasan silika dan hidrogen sulfida ke ekosistem sungai.",
+          "number": 11,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_11"
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_1",
+          "prompt": "According to paragraph 3, what condition ensures a geothermal reservoir acts as a renewable thermal battery?",
+          "choices": [
+            "Discharging cooled water into coastal oceans",
+            "Keeping extraction rates balanced with natural rock recharge and reinjection",
+            "Operating the pumps only during January and February",
+            "Mixing fossil-fuel boilers into the trunk mains"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 3 menjelaskan reinjeksi loop tertutup dan keseimbangan laju ekstraksi dengan pengisian panas alami batuan.",
+          "number": 12,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_12"
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_2",
+          "prompt": "Why did the 1970s fungal blight devastate U.S. maize harvests so rapidly?",
+          "choices": [
+            "Farmers stopped using chemical fertilizers that summer.",
+            "Almost all commercial maize hybrids shared a single susceptible gene.",
+            "Seed banks refused to release heirloom varieties.",
+            "Heavy Arctic frost destroyed the national storage silos."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menyatakan hampir seluruh hibrida jagung komersial memiliki gen sitoplasma rentan yang sama.",
+          "number": 13,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_13"
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_2",
+          "prompt": "Why must seed banks periodically plant stored seeds in test plots?",
+          "choices": [
+            "To sell surplus grain to local supermarkets",
+            "Because stored seeds gradually lose germination vigor and require fresh regeneration",
+            "To test whether Arctic permafrost melts faster in summer",
+            "Because legal treaties forbid storing seeds for over five years"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 3 menjelaskan daya kecambah benih menurun seiring waktu sehingga perlu ditanam ulang untuk memperbarui stok.",
+          "number": 14,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_14"
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_2",
+          "prompt": "What unique advantage does in situ field conservation have over frozen seed vaults?",
+          "choices": [
+            "It costs nothing for smallholder farmers to maintain.",
+            "Crops continue adapting and evolving alongside changing climates and new pests.",
+            "It preserves seeds for centuries without harvesting.",
+            "It guarantees uniform ripening for industrial harvesters."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 4 menjelaskan tanaman di lahan hidup terus berevolusi mengikuti pola hujan dan hama baru, tidak beku di masa lalu.",
+          "number": 15,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_15"
+        },
+        {
+          "subTypeId": "ielts-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_3",
+          "prompt": "According to paragraph 2, when does the temperature difference between cities and rural areas often reach its highest point?",
+          "choices": [
+            "Right at solar noon",
+            "Several hours after sunset",
+            "Immediately after a heavy morning rain",
+            "During early winter mornings"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menjelaskan selisih suhu sering memuncak beberapa jam setelah senja (\"several hours after dusk\").",
+          "number": 16,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-detail__2_16"
+        },
+        {
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_1",
+          "prompt": "The word \"subterranean\" in paragraph 4 is closest in meaning to:",
+          "choices": [
+            "located beneath the earth’s surface",
+            "powered by ocean tides",
+            "built exclusively in mountain passes",
+            "subject to seasonal frost"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"subterranean heat\" berarti panas yang berada di bawah permukaan bumi.",
+          "number": 17,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-vocab__2_17"
+        },
+        {
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_1",
+          "prompt": "The word \"blueprint\" in paragraph 1 is closest in meaning to:",
+          "choices": [
+            "model or pioneering example",
+            "legal restriction",
+            "geological fault line",
+            "financial debt"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Islandia menawarkan \"model/cetak biru\" paling menyeluruh untuk pemanas distrik geotermal.",
+          "number": 18,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-vocab__2_18"
+        },
+        {
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_2",
+          "prompt": "The word \"viable\" in paragraph 3 is closest in meaning to:",
+          "choices": [
+            "capable of sprouting and growing",
+            "economically unprofitable",
+            "genetically identical",
+            "resistant to freezing temperatures"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Dalam konteks penyimpanan benih, \"viable\" berarti masih hidup dan mampu berkecambah/tumbuh.",
+          "number": 19,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-vocab__2_19"
+        },
+        {
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_2",
+          "prompt": "The word \"landraces\" in paragraph 4 is closest in meaning to:",
+          "choices": [
+            "locally adapted traditional crop varieties",
+            "commercial harvesting machines",
+            "underground permafrost chambers",
+            "fungal plant diseases"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"diverse landraces\" dalam konteks petani kecil berarti varietas tanaman lokal tradisional yang teradaptasi setempat.",
+          "number": 20,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-vocab__2_20"
+        },
+        {
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_3",
+          "prompt": "The word \"compounds\" in paragraph 2 is closest in meaning to",
+          "choices": [
+            "eliminates",
+            "worsens",
+            "measures",
+            "separates"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"Compounds\" dalam konteks beban panas berarti memperparah/menambah buruk (worsens).",
+          "number": 21,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-vocab__2_21"
+        },
+        {
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_3",
+          "prompt": "The word \"indiscriminately\" in paragraph 3 is closest in meaning to",
+          "choices": [
+            "without careful selection",
+            "at minimal financial cost",
+            "under government supervision",
+            "with permanent durability"
+          ],
+          "answerIndex": 0,
+          "explanationId": "\"Indiscriminately\" berarti secara sembarangan tanpa pemilihan yang cermat.",
+          "number": 22,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-vocab__2_22"
+        },
+        {
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_4",
+          "prompt": "The word \"orchestrates\" in paragraph 1 is closest in meaning to",
+          "choices": [
+            "prevents",
+            "coordinates",
+            "replaces",
+            "simplifies"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"Orchestrates\" berarti mengatur atau mengoordinasikan secara terpadu (coordinates).",
+          "number": 23,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-vocab__2_23"
+        },
+        {
+          "subTypeId": "ielts-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_4",
+          "prompt": "The word \"intact\" in paragraph 4 is closest in meaning to",
+          "choices": [
+            "damaged",
+            "undiminished",
+            "forgotten",
+            "rapid"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"Intact\" berarti masih utuh / tidak berkurang fungsinya (undiminished).",
+          "number": 24,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-vocab__2_24"
+        },
+        {
+          "subTypeId": "ielts-reading-inference",
+          "subTypeLabel": "Inferensi & Sikap Penulis",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_6",
+          "prompt": "What can be inferred about fungi in paragraph 3?",
+          "choices": [
+            "Fungi sacrifice their own survival whenever saplings are shaded.",
+            "Fungi behave according to evolutionary self-interest rather than human-like generosity.",
+            "Fungi cannot survive without deciduous paper birch trees.",
+            "Fungi stop trading nutrients whenever rainfall is abundant."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 3 menegaskan jamur adalah organisme mandiri yang menimbun nutrisi saat kering dan bertransaksi dengan inang yang memberi gula tertinggi.",
+          "number": 25,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-inference__2_25"
+        },
+        {
+          "subTypeId": "ielts-reading-inference",
+          "subTypeLabel": "Inferensi & Sikap Penulis",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_7",
+          "prompt": "Why is self-healing concrete attractive from an environmental perspective?",
+          "choices": [
+            "It absorbs carbon dioxide from volcanic eruptions.",
+            "Extending structure lifespans reduces how often carbon-intensive cement must be replaced.",
+            "It eliminates the need for any mineral aggregates.",
+            "It can only be produced using recycled plastic bottles."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 4 menyebutkan perpanjangan masa pakai jembatan pesisir menekan emisi karbon tinggi dari penggantian semen berulang.",
+          "number": 26,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-inference__2_26"
+        },
+        {
+          "subTypeId": "ielts-reading-inference",
+          "subTypeLabel": "Inferensi & Sikap Penulis",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_1",
+          "prompt": "What can be inferred about Paris, Munich, and Budapest from paragraph 4?",
+          "choices": [
+            "They sit on active volcanic craters similar to Iceland.",
+            "They demonstrate that geothermal district heating is viable in non-volcanic sedimentary basins.",
+            "They abandoned geothermal networks due to high drilling costs.",
+            "They pump water hotter than two hundred degrees from shallow wells."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Ketiga kota di cekungan sedimen tersebut membuktikan pemanas geotermal tidak terbatas pada pulau vulkanik saja.",
+          "number": 27,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-inference__2_27"
+        },
+        {
+          "subTypeId": "ielts-reading-inference",
+          "subTypeLabel": "Inferensi & Sikap Penulis",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_2",
+          "prompt": "Why was an Arctic permafrost mountain chosen for the Svalbard Global Seed Vault?",
+          "choices": [
+            "Because Norway grows the widest variety of tropical rice",
+            "Because frozen rock acts as a natural backup refrigerator if power fails",
+            "Because permafrost accelerates seed germination",
+            "Because pests can only be studied above the Arctic Circle"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 3 menyebut batuan beku sekitar menjaga benih tetap dingin meski pendingin mekanis padam.",
+          "number": 28,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-inference__2_28"
+        },
+        {
+          "subTypeId": "ielts-reading-ref",
+          "subTypeLabel": "Rujukan Kata Ganti & Organisasi",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_8",
+          "prompt": "In paragraph 3, the phrase \"those gases\" refers to",
+          "choices": [
+            "nitrogen and argon found in winter air",
+            "additional greenhouse gases released by thawing permafrost",
+            "coolant fluids sealed inside thermosyphons",
+            "exhaust fumes from Arctic pipelines"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"Those gases\" merujuk pada gas rumah kaca tambahan (\"additional greenhouse gases\") yang dilepaskan permafrost mencair.",
+          "number": 29,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-ref__2_29"
+        },
+        {
+          "subTypeId": "ielts-reading-ref",
+          "subTypeLabel": "Rujukan Kata Ganti & Organisasi",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_9",
+          "prompt": "In paragraph 3, the word \"it\" in \"extending it to a sleek fifteen meters\" refers to",
+          "choices": [
+            "the kingfisher’s beak",
+            "the train’s nose",
+            "the mountain tunnel",
+            "the pressure wave"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"It\" merujuk pada hidung kereta (\"the train’s nose\") yang diperpanjang menjadi 15 meter.",
+          "number": 30,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-ref__2_30"
+        },
+        {
+          "subTypeId": "ielts-reading-ref",
+          "subTypeLabel": "Rujukan Kata Ganti & Organisasi",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_6",
+          "prompt": "In paragraph 4, the word \"their\" in \"their intact underground fungi\" refers to:",
+          "choices": [
+            "sustainable timber managers",
+            "monoculture seedlings",
+            "clusters of older legacy trees",
+            "root pathogens"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Frasa \"preserve clusters of older legacy trees ... so their intact underground fungi\" merujuk pada pohon tua peninggalan (legacy trees).",
+          "number": 31,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-ref__2_31"
+        },
+        {
+          "subTypeId": "ielts-reading-ref",
+          "subTypeLabel": "Rujukan Kata Ganti & Organisasi",
+          "format": "mcq",
+          "stimulusId": "ielts-04__stim__2_7",
+          "prompt": "In paragraph 4, the pronoun \"they\" in \"before they can widen\" refers to:",
+          "choices": [
+            "embedded lime clasts",
+            "civil engineers",
+            "micro-cracks",
+            "coastal bridges"
+          ],
+          "answerIndex": 2,
+          "explanationId": "\"plugging the micro-cracks before they can widen\" — \"they\" merujuk pada retakan mikro (micro-cracks).",
+          "number": 32,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-ref__2_32"
+        },
+        {
+          "id": "ielts-04__ielts-reading-tfng__2_33",
+          "number": 33,
           "sectionId": "ielts-reading",
           "subTypeId": "ielts-reading-tfng",
           "subTypeLabel": "True / False / Not Given",
           "format": "tfng",
-          "stimulusId": "ielts-04-read-1",
+          "stimulusId": "ielts-04__stim__2_5",
           "prompt": "Vertical farms use significantly less water than traditional open-field agriculture.",
           "choices": [
             "TRUE",
@@ -187,13 +2334,13 @@
           "explanationId": "TRUE — Paragraf 1 menegaskan vertical farms dapat mengurangi konsumsi air hingga 95%."
         },
         {
-          "id": "ielts-04-q4",
-          "number": 4,
+          "id": "ielts-04__ielts-reading-tfng__2_34",
+          "number": 34,
           "sectionId": "ielts-reading",
           "subTypeId": "ielts-reading-tfng",
           "subTypeLabel": "True / False / Not Given",
           "format": "tfng",
-          "stimulusId": "ielts-04-read-1",
+          "stimulusId": "ielts-04__stim__2_5",
           "prompt": "Wheat and rice are currently the most profitable crops grown in commercial vertical farms.",
           "choices": [
             "TRUE",
@@ -204,13 +2351,13 @@
           "explanationId": "FALSE — Paragraf 2 menyatakan vertical farms unggul pada sayuran daun dan herba, bukan gandum/beras."
         },
         {
-          "id": "ielts-04-q5",
-          "number": 5,
+          "id": "ielts-04__ielts-reading-tfng__2_35",
+          "number": 35,
           "sectionId": "ielts-reading",
           "subTypeId": "ielts-reading-tfng",
           "subTypeLabel": "True / False / Not Given",
           "format": "tfng",
-          "stimulusId": "ielts-04-read-1",
+          "stimulusId": "ielts-04__stim__2_5",
           "prompt": "Consumers generally report that hydroponic herbs taste fresher than field-grown herbs.",
           "choices": [
             "TRUE",
@@ -221,25 +2368,329 @@
           "explanationId": "NOT GIVEN — Teks tidak membahas perbandingan rasa menurut konsumen."
         },
         {
-          "id": "ielts-04-q6",
-          "number": 6,
+          "id": "ielts-04__ielts-reading-tfng__2_36",
+          "number": 36,
           "sectionId": "ielts-reading",
-          "subTypeId": "ielts-reading-detail",
-          "subTypeLabel": "Pemahaman Detail (MCQ)",
-          "format": "mcq",
-          "stimulusId": "ielts-04-read-1",
-          "prompt": "What is identified as the primary financial obstacle for commercial vertical farms?",
+          "subTypeId": "ielts-reading-tfng",
+          "subTypeLabel": "True / False / Not Given",
+          "format": "tfng",
+          "stimulusId": "ielts-04__stim__2_10",
+          "prompt": "Higher sleep-spindle density after practicing new skills is linked to better recall the next day.",
           "choices": [
-            "High electricity costs for lighting and climate control",
-            "Difficulty recruiting agricultural economists",
-            "Shortages of hydroponic water pipelines in cities",
-            "Strict government bans on indoor pesticide usage"
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
           ],
           "answerIndex": 0,
-          "explanationId": "Listrik untuk LED dan HVAC menyumbang lebih dari separuh biaya operasional."
+          "explanationId": "TRUE — Paragraf 2 menyatakan kepadatan sleep spindles berkorelasi kuat dengan akurasi ingatan keesokan harinya."
+        },
+        {
+          "subTypeId": "ielts-reading-short",
+          "subTypeLabel": "Isian Singkat (Completion)",
+          "format": "short-answer",
+          "stimulusId": "ielts-04__stim__2_4",
+          "prompt": "Write ONE WORD from paragraph 1: Sleep spindles appear most densely during stage ______ sleep.",
+          "choices": [
+            "N2",
+            "REM",
+            "N1",
+            "EEG"
+          ],
+          "answerIndex": 0,
+          "acceptedAnswers": [
+            "N2",
+            "n2"
+          ],
+          "explanationId": "Paragraf 1 menyatakan: \"these spindles occur most densely during stage N2 sleep.\"",
+          "number": 37,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-short__2_37"
+        },
+        {
+          "subTypeId": "ielts-reading-short",
+          "subTypeLabel": "Isian Singkat (Completion)",
+          "format": "short-answer",
+          "stimulusId": "ielts-04__stim__2_11",
+          "prompt": "Write ONE WORD from paragraph 4: During the 2020 lockdowns, white-crowned sparrows broadened their vocal ______.",
+          "choices": [
+            "bandwidth",
+            "foliage",
+            "territory",
+            "resonance"
+          ],
+          "answerIndex": 0,
+          "acceptedAnswers": [
+            "bandwidth"
+          ],
+          "explanationId": "Paragraf 4 menyatakan: \"swiftly lowered their song pitch and broadened their vocal bandwidth\".",
+          "number": 38,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-short__2_38"
+        },
+        {
+          "subTypeId": "ielts-reading-short",
+          "subTypeLabel": "Isian Singkat (Completion)",
+          "format": "short-answer",
+          "stimulusId": "ielts-04__stim__2_12",
+          "prompt": "Write ONE WORD from paragraph 4: Most top-performing perovskite recipes still contain trace quantities of water-soluble ______.",
+          "choices": [
+            "lead",
+            "glass",
+            "resin",
+            "silicon"
+          ],
+          "answerIndex": 0,
+          "acceptedAnswers": [
+            "lead"
+          ],
+          "explanationId": "Paragraf 4 menyebut sebagian besar formula terbaik masih mengandung sedikit timbal larut air (\"water-soluble lead\").",
+          "number": 39,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-short__2_39"
+        },
+        {
+          "subTypeId": "ielts-reading-short",
+          "subTypeLabel": "Isian Singkat (Completion)",
+          "format": "short-answer",
+          "stimulusId": "ielts-04__stim__2_13",
+          "prompt": "Write ONE WORD from paragraph 3: The major operational obstacle limiting vertical farms is their heavy demand for ______.",
+          "choices": [
+            "electricity",
+            "soil",
+            "pesticides",
+            "trucks"
+          ],
+          "answerIndex": 0,
+          "acceptedAnswers": [
+            "electricity"
+          ],
+          "explanationId": "Paragraf 3 menyatakan secara eksplisit: \"Yet critics emphasize a formidable bottleneck: electricity.\"",
+          "number": 40,
+          "sectionId": "ielts-reading",
+          "id": "ielts-04__ielts-reading-short__2_40"
+        }
+      ]
+    },
+    {
+      "id": "ielts-writing",
+      "title": "Section 3: IELTS Academic Writing (Tasks 1–2 · AI Rubric)",
+      "timeLimitSec": 3600,
+      "isListening": false,
+      "sectionKind": "writing",
+      "maxAudioPlays": 0,
+      "subTypes": [
+        {
+          "id": "ielts-write-task1",
+          "label": "Academic Writing Task 1: Data & Trend Report",
+          "count": 1
+        },
+        {
+          "id": "ielts-write-task2",
+          "label": "Academic Writing Task 2: Opinion / Discussion Essay",
+          "count": 1
+        }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "subTypeId": "ielts-write-task1",
+          "subTypeLabel": "Academic Writing Task 1 (Report)",
+          "format": "writing",
+          "taskWeight": 1,
+          "minWords": 150,
+          "recommendedMin": 20,
+          "prompt": "The table below shows the percentage of household electricity generated from solar, wind, and hydro sources in four countries (Norway, Spain, Japan, and Australia) between 2015 and 2024.\n• Norway: Hydro 85%→88%, Wind 3%→10%, Solar 0%→2%\n• Spain: Solar 4%→21%, Wind 18%→26%, Hydro 12%→11%\n• Japan: Solar 3%→12%, Hydro 9%→8%, Wind 1%→3%\n• Australia: Solar 6%→22%, Wind 5%→15%, Hydro 7%→6%\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+          "rubricCriteria": [
+            {
+              "id": "task-achievement",
+              "name": "Task Achievement",
+              "description": "Mencakup ringkasan tren utama (overview), perbandingan data kunci yang akurat, dan memenuhi minimal 150 kata tanpa opini pribadi."
+            },
+            {
+              "id": "coherence-cohesion",
+              "name": "Coherence & Cohesion",
+              "description": "Pengelompokan data secara logis antar paragraf dan penggunaan penghubung perbandingan yang alami."
+            },
+            {
+              "id": "lexical-resource",
+              "name": "Lexical Resource",
+              "description": "Variasi kosakata deskripsi tren/grafik (surge, plateau, proportion, overtake) dengan kolokasi akurat."
+            },
+            {
+              "id": "grammatical-range",
+              "name": "Grammatical Range & Accuracy",
+              "description": "Ragam kalimat majemuk, bentuk lampau/perbandingan yang tepat, dan minim kesalahan tata bahasa."
+            }
+          ],
+          "number": 1,
+          "sectionId": "ielts-writing",
+          "id": "ielts-04__ielts-write-task1__3_1"
+        },
+        {
+          "subTypeId": "ielts-write-task2",
+          "subTypeLabel": "Academic Writing Task 2 (Essay)",
+          "format": "writing",
+          "taskWeight": 2,
+          "minWords": 250,
+          "recommendedMin": 40,
+          "prompt": "Some people believe that governments should invest primarily in public transportation rather than building wider roads to reduce traffic congestion. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+          "rubricCriteria": [
+            {
+              "id": "task-achievement",
+              "name": "Task Achievement",
+              "description": "Mencakup ringkasan tren utama (overview), perbandingan data kunci yang akurat, dan memenuhi minimal 150 kata tanpa opini pribadi."
+            },
+            {
+              "id": "coherence-cohesion",
+              "name": "Coherence & Cohesion",
+              "description": "Pengelompokan data secara logis antar paragraf dan penggunaan penghubung perbandingan yang alami."
+            },
+            {
+              "id": "lexical-resource",
+              "name": "Lexical Resource",
+              "description": "Variasi kosakata deskripsi tren/grafik (surge, plateau, proportion, overtake) dengan kolokasi akurat."
+            },
+            {
+              "id": "grammatical-range",
+              "name": "Grammatical Range & Accuracy",
+              "description": "Ragam kalimat majemuk, bentuk lampau/perbandingan yang tepat, dan minim kesalahan tata bahasa."
+            }
+          ],
+          "number": 2,
+          "sectionId": "ielts-writing",
+          "id": "ielts-04__ielts-write-task2__3_2"
+        }
+      ]
+    },
+    {
+      "id": "ielts-speaking",
+      "title": "Section 4: IELTS Speaking (Parts 1–3 · AI Rubric)",
+      "timeLimitSec": 900,
+      "isListening": false,
+      "sectionKind": "speaking",
+      "maxAudioPlays": 2,
+      "subTypes": [
+        {
+          "id": "ielts-speak-p1",
+          "label": "Speaking Part 1: Introduction & Everyday Interview",
+          "count": 1
+        },
+        {
+          "id": "ielts-speak-p2",
+          "label": "Speaking Part 2: Individual Long Turn (Cue Card)",
+          "count": 1
+        },
+        {
+          "id": "ielts-speak-p3",
+          "label": "Speaking Part 3: Two-Way Academic Discussion",
+          "count": 1
+        }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "subTypeId": "ielts-speak-p1",
+          "subTypeLabel": "Speaking Part 1 · Introduction & Interview",
+          "format": "speaking",
+          "prepTimeSec": 10,
+          "speakTimeSec": 120,
+          "prompt": "Let us talk about daily routines and reading.\n1. Do you prefer studying or working in the morning or at night? Why?\n2. How often do you read books or news articles on a screen compared to paper?\n3. Has your reading habit changed much over the last five years?",
+          "rubricCriteria": [
+            {
+              "id": "fluency-coherence",
+              "name": "Fluency & Coherence",
+              "description": "Berbicara mengalir tanpa jeda panjang, mampu mengembangkan jawaban dengan penanda wacana yang natural."
+            },
+            {
+              "id": "lexical-resource",
+              "name": "Lexical Resource",
+              "description": "Keluwesan penggunaan idiom/kolokasi alami dan kemampuan parafrase saat membahas topik abstrak."
+            },
+            {
+              "id": "grammatical-range",
+              "name": "Grammatical Range & Accuracy",
+              "description": "Kontrol tenses dan struktur kalimat kompleks saat berbicara spontan."
+            },
+            {
+              "id": "pronunciation",
+              "name": "Pronunciation",
+              "description": "Kejelasan artikulasi bunyi, tekanan kata (word stress), dan intonasi kalimat yang mudah dipahami."
+            }
+          ],
+          "number": 1,
+          "sectionId": "ielts-speaking",
+          "id": "ielts-04__ielts-speak-p1__4_1"
+        },
+        {
+          "subTypeId": "ielts-speak-p2",
+          "subTypeLabel": "Speaking Part 2 · Individual Long Turn (Cue Card)",
+          "format": "speaking",
+          "prepTimeSec": 60,
+          "speakTimeSec": 120,
+          "prompt": "Describe a skill you learned outside of school or university that has been useful to you.\nYou should say:\n• what the skill is\n• how and where you learned it\n• why it was challenging at first\nand explain how this skill helps you in your daily life.",
+          "rubricCriteria": [
+            {
+              "id": "fluency-coherence",
+              "name": "Fluency & Coherence",
+              "description": "Berbicara mengalir tanpa jeda panjang, mampu mengembangkan jawaban dengan penanda wacana yang natural."
+            },
+            {
+              "id": "lexical-resource",
+              "name": "Lexical Resource",
+              "description": "Keluwesan penggunaan idiom/kolokasi alami dan kemampuan parafrase saat membahas topik abstrak."
+            },
+            {
+              "id": "grammatical-range",
+              "name": "Grammatical Range & Accuracy",
+              "description": "Kontrol tenses dan struktur kalimat kompleks saat berbicara spontan."
+            },
+            {
+              "id": "pronunciation",
+              "name": "Pronunciation",
+              "description": "Kejelasan artikulasi bunyi, tekanan kata (word stress), dan intonasi kalimat yang mudah dipahami."
+            }
+          ],
+          "number": 2,
+          "sectionId": "ielts-speaking",
+          "id": "ielts-04__ielts-speak-p2__4_2"
+        },
+        {
+          "subTypeId": "ielts-speak-p3",
+          "subTypeLabel": "Speaking Part 3 · Two-way Discussion",
+          "format": "speaking",
+          "prepTimeSec": 15,
+          "speakTimeSec": 150,
+          "prompt": "Follow-up discussion on lifelong learning:\n1. Why do many adults find it harder to learn practical skills compared with children?\n2. Should employers give paid study leave for employees to acquire unrelated skills?\n3. How might artificial intelligence change which practical skills remain valuable in ten years?",
+          "rubricCriteria": [
+            {
+              "id": "fluency-coherence",
+              "name": "Fluency & Coherence",
+              "description": "Berbicara mengalir tanpa jeda panjang, mampu mengembangkan jawaban dengan penanda wacana yang natural."
+            },
+            {
+              "id": "lexical-resource",
+              "name": "Lexical Resource",
+              "description": "Keluwesan penggunaan idiom/kolokasi alami dan kemampuan parafrase saat membahas topik abstrak."
+            },
+            {
+              "id": "grammatical-range",
+              "name": "Grammatical Range & Accuracy",
+              "description": "Kontrol tenses dan struktur kalimat kompleks saat berbicara spontan."
+            },
+            {
+              "id": "pronunciation",
+              "name": "Pronunciation",
+              "description": "Kejelasan artikulasi bunyi, tekanan kata (word stress), dan intonasi kalimat yang mudah dipahami."
+            }
+          ],
+          "number": 3,
+          "sectionId": "ielts-speaking",
+          "id": "ielts-04__ielts-speak-p3__4_3"
         }
       ]
     }
   ],
-  "packageKind": "expansion-bank"
+  "totalQuestions": 85,
+  "totalDurationSec": 9900,
+  "packageKind": "full-official"
 }

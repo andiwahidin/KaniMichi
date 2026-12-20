@@ -3,42 +3,71 @@
   "variantId": "toefl-ibt",
   "language": "en",
   "packageNumber": 4,
-  "title": "TOEFL iBT — Paket 4 (Bank Ekspansi)",
-  "subtitle": "Bank Soal Akademik Tambahan TOEFL iBT (Reading & Listening)",
-  "difficultyLabel": "TOEFL iBT Akademik (Target ≥ 90/120)",
-  "totalQuestions": 5,
-  "totalDurationSec": 1800,
-  "officialScaleLabel": "Skala 0–120",
+  "title": "TOEFL iBT — Paket 4",
+  "subtitle": "Simulasi Lengkap 4 Seksi Resmi: Reading (20) · Listening (28) · Speaking (4) · Writing (2) · 116 Menit",
+  "difficultyLabel": "Akademik Pascasarjana (CEFR B2–C2)",
+  "officialScaleLabel": "Skala 0–120 (4 Seksi Resmi)",
   "passingBenchmarkLabel": "Target ≥ 90 / 120",
   "sections": [
     {
       "id": "ibt-reading",
-      "order": 1,
-      "title": "Reading Section",
-      "timeLimitSec": 900,
+      "title": "Section 1: Academic Reading",
+      "timeLimitSec": 2100,
       "isListening": false,
+      "sectionKind": "objective",
       "maxAudioPlays": 0,
-      "instructionsId": "Read the academic passage and answer each comprehension question.",
       "subTypes": [
         {
+          "id": "ibt-reading-main",
+          "label": "Gagasan Utama (Main Idea)",
+          "count": 2
+        },
+        {
           "id": "ibt-reading-detail",
-          "label": "Factual Detail",
-          "count": 1
+          "label": "Detail Factual & Negatif",
+          "count": 10
         },
         {
           "id": "ibt-reading-vocab",
-          "label": "Vocabulary in Context",
-          "count": 1
+          "label": "Kosakata dalam Konteks",
+          "count": 4
         },
         {
           "id": "ibt-reading-inference",
-          "label": "Inference",
-          "count": 1
+          "label": "Inferensi & Sikap Penulis",
+          "count": 2
+        },
+        {
+          "id": "ibt-reading-ref",
+          "label": "Rujukan Kata Ganti & Organisasi",
+          "count": 2
         }
       ],
       "stimuli": [
         {
-          "id": "toefl-ibt-04-read-1",
+          "id": "toefl-ibt-04__stim__1_1",
+          "kind": "passage",
+          "title": "Echolocation Clutter Control in Fishing Bats",
+          "paragraphs": [
+            "Nocturnal bulldog bats hunt small fish skimming just beneath the water surface of calm tropical lagoons. Unlike aerial bats tracking moths against open night sky, fishing bats face an acoustic hurdle: water surfaces behave like acoustic mirrors, bouncing outgoing ultrasonic clicks back only when emitted at steep angles, while ripples scatter echoes into confusing background noise.",
+            "High-speed infrared video paired with miniature microphone arrays revealed that fishing bats dynamically adjust both wingbeats and sonar pulse timing as they swoop low. In open flight over deep pools, bats emit wide-band calls spaced relatively far apart. The moment a bat detects the faint acoustic ripple of a surfacing minnow, it accelerates into a rapid \"feeding buzz\"—firing up to two hundred ultra-short ultrasonic pulses per second.",
+            "These brief, downward-sweeping chirps prevent outgoing signals from overlapping with returning surface echoes, allowing the bat’s auditory cortex to pinpoint a fish’s protruding dorsal fin within millimeters even in pitch darkness."
+          ]
+        },
+        {
+          "id": "toefl-ibt-04__stim__1_2",
+          "kind": "passage",
+          "title": "Academic Passage 2: Bilingual Executive Control and Cognitive Flexibility",
+          "subtitle": "Cognitive Neuroscience · Psycholinguistics (CEFR B2–C1)",
+          "paragraphs": [
+            "For much of the early twentieth century, educators in several Western nations worried that raising children with two languages would cause \"mental confusion\" and delay academic progress. Modern neuroimaging has overturned that misconception completely. Brain-imaging studies reveal that when a fluent bilingual speaks in one language, the other language does not switch off; instead, both linguistic systems remain simultaneously active in the brain.",
+            "To prevent words or grammatical structures from the non-target language from intruding mid-sentence, bilingual speakers continuously recruit neural circuits in the prefrontal cortex associated with executive control—specifically attention monitoring, conflict resolution, and task switching. Over decades, this constant mental juggling acts as a form of everyday cognitive exercise. In laboratory experiments such as the flanker task, where participants must identify the direction of a central arrow while ignoring distracting arrows pointing the opposite way, lifelong active bilinguals frequently resolve conflicting cues faster than comparable monolinguals.",
+            "Yet contemporary cognitive science has grown more nuanced than earlier headlines proclaiming a universal \"bilingual advantage.\" Large-scale meta-analyses published over the past decade found that differences between young adult bilinguals and monolinguals are often small or inconsistent on simple reaction-time tests, largely because healthy twenty-year-olds already operate near peak executive efficiency. The measurable cognitive benefits appear most consistently at the two ends of the lifespan—in young children developing attentional focus and in older adults resisting age-related decline.",
+            "Crucially, researchers now recognize that bilingualism is not a binary trait but a spectrum shaped by daily interactional context. Someone who uses one language exclusively at home and another at work exercises different control pathways than a speaker in a multilingual city who switches fluently between languages within a single conversation. Studying these varied patterns is helping neuroscientists understand how lifelong mental habits build \"cognitive reserve\"—the brain’s resilience against aging and neurological injury."
+          ]
+        },
+        {
+          "id": "toefl-ibt-04__stim__1_3",
           "kind": "passage",
           "title": "Acoustic Communication in Savanna Elephants",
           "paragraphs": [
@@ -46,17 +75,113 @@
             "Remarkably, elephants perceive these distant signals not only through their ears but also through their feet. Low-frequency rumbles generate seismic Rayleigh waves that travel along the ground surface. Specialized pressure-sensitive nerve endings called Pacinian corpuscles are densely packed in the fatty pads of elephant feet, transmitting ground vibrations up through the limb bones to the inner ear via bone conduction.",
             "Field playback experiments using buried seismic transducers demonstrated that herds frequently freeze, lean forward onto their front feet, and align their bodies perpendicular to an incoming vibration—behaviors that help them triangulate the direction of an approaching thunderstorm or a warning call from another group."
           ]
+        },
+        {
+          "id": "toefl-ibt-04__stim__1_4",
+          "kind": "passage",
+          "title": "Academic Passage 1: Mycorrhizal Networks and Forest Resource Exchange",
+          "subtitle": "Botany & Forest Ecology",
+          "paragraphs": [
+            "[1] Beneath the floor of temperate and boreal forests lies an intricate web of microscopic fungal filaments known as hyphae. When these filaments colonize the roots of trees, they form a symbiotic partnership called mycorrhiza. In this mutually beneficial relationship, trees supply the fungi with up to thirty percent of the carbon sugars they synthesize through photosynthesis, while the fungi deliver phosphorus, nitrogen, and water absorbed from soil pores too narrow for plant roots to penetrate.",
+            "[2] Because a single fungal individual can link the root systems of dozens of neighboring trees, ecologists refer to these underground webs as common mycorrhizal networks (CMNs). Isotope-tracing experiments conducted in Douglas-fir stands during the late 1990s demonstrated that carbon compounds could move from sunlit mature trees into shaded seedlings connected to the same fungal network. This discovery challenged the traditional view of forests purely as arenas of relentless individual competition.",
+            "[3] However, recent meta-analyses urge caution against overly romantic interpretations of forest cooperation. While nutrient transfer unquestionably occurs, the net direction and ecological significance of that flow remain actively debated. Some researchers point out that fungi behave primarily as self-interested traders rather than altruistic mediators: they allocate more phosphorus to host trees that supply the highest returns in carbon, withholding resources from weakened hosts when better partners are available.",
+            "[4] Beyond nutrient exchange, mycorrhizal links also transmit biochemical warning signals. When a tree is attacked by defoliating insects, stress-induced defense enzymes can travel through shared hyphae to adjacent plants, prompting them to upregulate defensive tannins before the pests arrive. Understanding how logging, soil compaction, and rising temperatures disrupt these subterranean networks has therefore become central to sustainable forestry management."
+          ]
+        },
+        {
+          "id": "toefl-ibt-04__stim__1_5",
+          "kind": "passage",
+          "title": "Academic Passage 2: Roman Concrete and Marine Self-Healing Chemistry",
+          "subtitle": "Materials Science & Archaeology",
+          "paragraphs": [
+            "[1] Modern Portland cement concrete used in marine breakwaters typically begins to corrode and fracture within decades of saltwater exposure. Paradoxically, harbor piers and seawalls poured by Roman engineers two thousand years ago have not only survived relentless Mediterranean waves, but in several documented cases have actually grown structurally stronger over time.",
+            "[2] Ancient builders achieved this longevity by blending volcanic ash—known as pozzolana, quarried near Pozzuoli—with quicklime and volcanic tuff aggregates. Until recently, materials scientists attributed the concrete’s durability primarily to the pozzolanic reaction between volcanic ash and lime, dismissing the tiny white millimeter-scale lime clasts visible inside Roman samples as mere signs of sloppy mixing.",
+            "[3] High-resolution spectroscopy published in 2023 overturned that assumption. Researchers discovered that Roman builders likely employed \"hot mixing,\" adding reactive quicklime directly with dry volcanic ash and water. The exothermic reaction generated intense internal heat that accelerated curing and intentionally left behind brittle, calcium-rich lime clasts embedded throughout the mortar matrix.",
+            "[4] When micro-cracks eventually form inside a Roman pier, infiltrating seawater dissolves these embedded lime clasts, producing a calcium-saturated solution that recrystallizes as calcium carbonate or reacts with volcanic ash to seal the fissure automatically. Replicating this self-healing chemistry in contemporary low-carbon concrete could extend infrastructure lifespans dramatically while cutting global cement emissions."
+          ]
+        },
+        {
+          "id": "toefl-ibt-04__stim__1_6",
+          "kind": "passage",
+          "title": "Academic Passage 1: Vertical Farming and Controlled-Environment Agriculture",
+          "subtitle": "Agricultural Engineering & Urban Sustainability",
+          "paragraphs": [
+            "[1] As global urban populations swell and arable land faces erosion and erratic weather, agricultural engineers have turned to vertical farming—cultivating crops in stacked indoor layers under precisely regulated light, humidity, and temperature. Rather than rooting plants in soil, most vertical facilities employ hydroponics, circulating mineral-rich water past bare roots, or aeroponics, misting suspended roots with fine nutrient sprays.",
+            "[2] The water savings are striking. Because moisture transpired by leaves is condensed and recaptured within sealed grow rooms, vertical farms consume up to ninety-five percent less water per kilogram of leafy greens than conventional open-field irrigation. Furthermore, physical barriers keep out agricultural pests, virtually eliminating the need for chemical pesticides and allowing farms to operate inside converted warehouses only kilometers from urban supermarkets.",
+            "[3] Yet critics emphasize a formidable bottleneck: electricity. Sunlight on an open field is free, whereas stacked indoor farms depend entirely on light-emitting diodes (LEDs) and climate-control chillers running around the clock. Unless the local power grid draws heavily from renewable or nuclear sources, the carbon footprint of an indoor head of lettuce can exceed that of field-grown produce transported thousands of kilometers by refrigerated truck.",
+            "[4] For this reason, agronomists increasingly view vertical farming not as a wholesale replacement for traditional agriculture, but as a specialized complement. Calorie-dense staple grains such as wheat, rice, and maize remain economically unviable indoors due to their tall stature and intense energy requirements. Conversely, fast-growing herbs, microgreens, and fragile berries—crops with high retail margins and heavy spoilage rates in long-distance transit—are where controlled-environment agriculture demonstrates clear commercial and ecological promise."
+          ]
+        },
+        {
+          "id": "toefl-ibt-04__stim__1_7",
+          "kind": "passage",
+          "title": "Academic Passage 2: Neuroplasticity and Bilingual Executive Control",
+          "subtitle": "Cognitive Neuroscience & Psycholinguistics",
+          "paragraphs": [
+            "[1] For much of the twentieth century, educators worried that raising children with two languages might confuse developing minds and delay academic progress. Modern neuroimaging has decisively overturned that assumption. Functional MRI scans reveal that in a fluent bilingual brain, both linguistic systems remain simultaneously active—even when the speaker is conversing exclusively in one language.",
+            "[2] Managing this constant dual activation requires the brain’s executive control network, centered in the dorsolateral prefrontal cortex and the anterior cingulate cortex, to continuously select the target vocabulary while inhibiting interference from the non-target language. Over decades, this daily cognitive workout strengthens white-matter integrity linking frontal and parietal regions, an example of experience-dependent neuroplasticity.",
+            "[3] Behavioral studies have frequently—though not uniformly—linked lifelong bilingualism with modest advantages on tasks requiring attention switching and conflict monitoring. More striking is clinical epidemiological evidence from memory clinics in Toronto, Hyderabad, and Edinburgh: bilingual patients diagnosed with Alzheimer’s disease or other dementias tend to exhibit clinical symptoms four to five years later on average than monolingual peers with comparable levels of brain pathology.",
+            "[4] Crucially, neuroscientists emphasize that bilingualism does not prevent physical neurodegeneration itself; rather, it builds \"cognitive reserve\"—denser alternate neural pathways that compensate for damaged circuits longer. Researchers also note that similar reserve benefits appear in adults who actively acquire a second language later in life, demonstrating that linguistic neuroplasticity persists well beyond childhood."
+          ]
+        },
+        {
+          "id": "toefl-ibt-04__stim__1_8",
+          "kind": "passage",
+          "title": "Academic Passage 1: Mycorrhizal Networks and Underground Forest Communication",
+          "subtitle": "Forest Ecology · Plant Symbiosis (CEFR B2–C1)",
+          "paragraphs": [
+            "Beneath the leaf litter of almost every temperate and boreal forest lies an intricate living web far denser than the root systems of the trees themselves. Fine, hair-like fungal filaments known as hyphae wrap around or penetrate tree root tips, forming symbiotic partnerships called mycorrhizae. Because hyphae are orders of magnitude thinner than plant roots, they can squeeze into microscopic soil pores and extract phosphorus, nitrogen, and water that trees could never reach alone. In return, host trees channel up to thirty percent of the sugars they synthesize through photosynthesis downward to nourish their fungal partners.",
+            "In the late 1990s, forest ecologists demonstrated that these fungal threads do not serve trees solely as isolated pairs; a single fungal network frequently links dozens of neighboring trees, sometimes spanning different species. Using radioactive carbon isotopes, researchers tracked carbon compounds moving from sunlit paper birch trees into shaded Douglas-fir saplings through shared mycorrhizal conduits. During summer months, when birch leaves grew dense and cast deep shade below, carbon flowed predominantly toward the struggling fir seedlings. In autumn, after deciduous birches shed their leaves while evergreen firs kept photosynthesizing, the direction of transfer reversed.",
+            "Popular media quickly dubbed this underground exchange the \"Wood Wide Web,\" often portraying forests as altruistic communities in which mature \"mother trees\" deliberately nurse their offspring. Many soil biologists, however, caution against overly anthropomorphic interpretations. Fungi are independent organisms with their own evolutionary interests: they hoard scarce nutrients in periods of drought and trade more generously with whichever host supplies the highest sugar return. Rather than deliberate parental charity, nutrient flows often reflect physical concentration gradients and fungal market strategies.",
+            "Even with those scientific caveats, recognizing mycorrhizal connectivity has reshaped modern forestry. Clear-cutting entire slopes and replanting monoculture seedlings into sterilized soil severs fungal networks that took decades to mature, leaving young plantations far more vulnerable to drought and root pathogens. Increasingly, sustainable timber managers preserve clusters of older \"legacy trees\" during harvests so their intact underground fungi can rapidly inoculate the next generation of saplings."
+          ]
         }
       ],
       "questions": [
         {
-          "id": "toefl-ibt-04-q1",
+          "id": "toefl-ibt-04__ibt-reading-main__1_1",
           "number": 1,
           "sectionId": "ibt-reading",
-          "subTypeId": "ibt-reading-detail",
-          "subTypeLabel": "Factual Detail",
+          "subTypeId": "ibt-reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
           "format": "mcq",
-          "stimulusId": "toefl-ibt-04-read-1",
+          "stimulusId": "toefl-ibt-04__stim__1_1",
+          "prompt": "What is Passage 3 primarily about?",
+          "choices": [
+            "How fishing bats adapt their ultrasonic echolocation signals to detect fish near reflective water surfaces",
+            "Why tropical lagoons attract fewer nocturnal insects than forests",
+            "How infrared cameras track underwater currents at night",
+            "Why minnows swim faster in dark mountain lakes"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks memaparkan cara kelelawar pemancing menyesuaikan pulsa ekolokasi ultrasoniknya agar mampu menangkap ikan di permukaan air."
+        },
+        {
+          "subTypeId": "ibt-reading-main",
+          "subTypeLabel": "Gagasan Utama (Main Idea)",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_2",
+          "prompt": "Which statement best summarizes the passage?",
+          "choices": [
+            "Managing two active languages engages executive brain networks, with nuanced benefits shaped by age and daily language context.",
+            "Early twentieth-century educators correctly predicted that bilingualism slows childhood learning.",
+            "Young adult bilinguals outperform monolinguals on every laboratory reaction-time test.",
+            "Neuroimaging proves that bilinguals store each language in completely separate hemispheres."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Teks menjelaskan aktivasi simultan dua bahasa, keterlibatan kontrol eksekutif, temuan meta-analisis terkait usia, serta peran konteks penggunaan sehari-hari.",
+          "number": 2,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-main__1_2"
+        },
+        {
+          "id": "toefl-ibt-04__ibt-reading-detail__1_3",
+          "number": 3,
+          "sectionId": "ibt-reading",
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_3",
           "prompt": "Why are infrasonic calls especially effective across savanna landscapes?",
           "choices": [
             "They can only be detected during seasonal thunderstorms.",
@@ -68,13 +193,175 @@
           "explanationId": "Gelombang panjang infrasonik jauh lebih sedikit terhambur oleh vegetasi dan kontur tanah."
         },
         {
-          "id": "toefl-ibt-04-q2",
-          "number": 2,
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_2",
+          "prompt": "Select the term from the passage that completes the summary: The brain’s resilience against aging and neurological injury built by lifelong mental habits is called cognitive ______.",
+          "choices": [
+            "reserve",
+            "spectrum",
+            "conflict",
+            "context"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 4 menyatakan: \"build 'cognitive reserve'—the brain’s resilience against aging and neurological injury.\"",
+          "number": 4,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-detail__1_4"
+        },
+        {
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_4",
+          "prompt": "According to paragraph 1, what do trees provide to mycorrhizal fungi?",
+          "choices": [
+            "Nitrogen extracted from deep rock layers",
+            "Carbon sugars produced via photosynthesis",
+            "Defensive tannins against soil bacteria",
+            "Microscopic pores for retaining rainwater"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 1 menyatakan pohon memasok hingga 30% gula karbon hasil fotosintesis kepada jamur.",
+          "number": 5,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-detail__1_5"
+        },
+        {
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_4",
+          "prompt": "What did the late-1990s isotope-tracing experiments in Douglas-fir stands reveal?",
+          "choices": [
+            "Seedlings cannot survive without direct sunlight for more than two weeks",
+            "Carbon compounds can move from mature sunlit trees to shaded seedlings via fungi",
+            "Fungi prevent neighboring trees from sharing water during droughts",
+            "Mature trees absorb phosphorus directly without fungal assistance"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menyebutkan pelacakan isotop membuktikan senyawa karbon berpindah dari pohon dewasa yang terkena matahari ke bibit yang ternaungi.",
+          "number": 6,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-detail__1_6"
+        },
+        {
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_4",
+          "prompt": "Which of the following is NOT mentioned in paragraph 4 as a factor that may disrupt subterranean fungal networks?",
+          "choices": [
+            "Logging",
+            "Soil compaction",
+            "Rising temperatures",
+            "Acid rain"
+          ],
+          "answerIndex": 3,
+          "explanationId": "Paragraf 4 menyebut logging, soil compaction, dan rising temperatures; hujan asam (acid rain) tidak disebutkan.",
+          "number": 7,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-detail__1_7"
+        },
+        {
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_4",
+          "prompt": "Which choice accurately reflects the passage regarding this statement? \"All forest ecologists now agree that nutrient sharing through fungal networks is the primary factor determining seedling survival.\"",
+          "choices": [
+            "Directly confirmed by the passage",
+            "Directly contradicted by the passage",
+            "Not mentioned in the passage",
+            "Presented only as an unverified rumor"
+          ],
+          "answerIndex": 1,
+          "explanationId": "FALSE — Paragraf 3 secara eksplisit menyatakan signifikansi ekologis aliran nutrisi tersebut masih diperdebatkan secara aktif.",
+          "number": 8,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-detail__1_8"
+        },
+        {
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_4",
+          "prompt": "Select the term from the passage that completes the summary: Stress-induced signals prompt neighboring trees to increase defensive ______ before insects arrive.",
+          "choices": [
+            "tannins",
+            "hyphae",
+            "sugars",
+            "enzymes"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Paragraf 4 menyatakan: \"prompting them to upregulate defensive tannins before the pests arrive.\"",
+          "number": 9,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-detail__1_9"
+        },
+        {
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_5",
+          "prompt": "How did materials scientists previously interpret the tiny white lime clasts found in Roman concrete?",
+          "choices": [
+            "As decorative pigments added for harbor aesthetics",
+            "As evidence of careless or uneven mixing",
+            "As fossilized seashells trapped in volcanic tuff",
+            "As deliberate metal reinforcements against corrosion"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 2 menyatakan ilmuwan sebelumnya menganggap serpihan kapur putih itu sekadar tanda pencampuran yang ceroboh (\"sloppy mixing\").",
+          "number": 10,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-detail__1_10"
+        },
+        {
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_5",
+          "prompt": "According to paragraph 3, what did the exothermic reaction during \"hot mixing\" accomplish?",
+          "choices": [
+            "It melted iron bars inside the seawall.",
+            "It sped up curing and left calcium-rich lime clasts embedded in the mortar.",
+            "It removed all volcanic ash from the final mixture.",
+            "It prevented seawater from ever touching the outer surface."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 3 menjelaskan panas reaksi mempercepat pengerasan (curing) dan meninggalkan klasta kapur kaya kalsium di dalam matriks mortar.",
+          "number": 11,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-detail__1_11"
+        },
+        {
+          "subTypeId": "ibt-reading-detail",
+          "subTypeLabel": "Detail Factual & Negatif",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_5",
+          "prompt": "What occurs when seawater enters a micro-crack in Roman marine concrete?",
+          "choices": [
+            "The entire pier collapses within weeks.",
+            "Embedded lime clasts dissolve and recrystallize to seal the crack.",
+            "Volcanic tuff evaporates into harmless gas.",
+            "The concrete turns into modern Portland cement."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Paragraf 4 menjelaskan air laut melarutkan klasta kapur, menghasilkan larutan kaya kalsium yang mengkristal kembali menutup celah.",
+          "number": 12,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-detail__1_12"
+        },
+        {
+          "id": "toefl-ibt-04__ibt-reading-vocab__1_13",
+          "number": 13,
           "sectionId": "ibt-reading",
           "subTypeId": "ibt-reading-vocab",
-          "subTypeLabel": "Vocabulary in Context",
+          "subTypeLabel": "Kosakata dalam Konteks",
           "format": "mcq",
-          "stimulusId": "toefl-ibt-04-read-1",
+          "stimulusId": "toefl-ibt-04__stim__1_3",
           "prompt": "The word \"triangulate\" in paragraph 3 is closest in meaning to ______.",
           "choices": [
             "imitate the frequency of",
@@ -86,13 +373,67 @@
           "explanationId": "Konteks \"align their bodies ... to triangulate the direction\" bermakna menentukan arah secara presisi."
         },
         {
-          "id": "toefl-ibt-04-q3",
-          "number": 3,
+          "subTypeId": "ibt-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_5",
+          "prompt": "The word \"fissure\" in paragraph 4 is closest in meaning to",
+          "choices": [
+            "harbor",
+            "crack",
+            "mineral",
+            "foundation"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"Fissure\" berarti celah atau retakan (crack).",
+          "number": 14,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-vocab__1_14"
+        },
+        {
+          "subTypeId": "ibt-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_6",
+          "prompt": "The word \"erratic\" in paragraph 1 is closest in meaning to",
+          "choices": [
+            "predictable",
+            "unpredictable",
+            "freezing",
+            "abundant"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"Erratic weather\" berarti cuaca yang tidak menentu / sulit diprediksi (unpredictable).",
+          "number": 15,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-vocab__1_15"
+        },
+        {
+          "subTypeId": "ibt-reading-vocab",
+          "subTypeLabel": "Kosakata dalam Konteks",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_6",
+          "prompt": "The word \"formidable\" in paragraph 3 is closest in meaning to",
+          "choices": [
+            "minor",
+            "daunting",
+            "outdated",
+            "temporary"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"Formidable bottleneck\" berarti hambatan yang sangat berat / menantang (daunting).",
+          "number": 16,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-vocab__1_16"
+        },
+        {
+          "id": "toefl-ibt-04__ibt-reading-inference__1_17",
+          "number": 17,
           "sectionId": "ibt-reading",
           "subTypeId": "ibt-reading-inference",
-          "subTypeLabel": "Inference",
+          "subTypeLabel": "Inferensi & Sikap Penulis",
           "format": "mcq",
-          "stimulusId": "toefl-ibt-04-read-1",
+          "stimulusId": "toefl-ibt-04__stim__1_3",
           "prompt": "What does the experiment with buried seismic transducers confirm?",
           "choices": [
             "Bone conduction functions only in juvenile elephants.",
@@ -102,49 +443,85 @@
           ],
           "answerIndex": 2,
           "explanationId": "Eksperimen dengan transduser seismik membuktikan gajah bereaksi langsung terhadap getaran tanah."
+        },
+        {
+          "subTypeId": "ibt-reading-inference",
+          "subTypeLabel": "Inferensi & Sikap Penulis",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_7",
+          "prompt": "Why does the author include the phrase \"though not uniformly\" in paragraph 3?",
+          "choices": [
+            "To acknowledge that behavioral findings on attention switching have not been identical across every study",
+            "To argue that neuroimaging data contradicts all clinical evidence",
+            "To suggest that bilingualism reduces attention span in older adults",
+            "To indicate that memory clinics in Edinburgh used flawed diagnostic tools"
+          ],
+          "answerIndex": 0,
+          "explanationId": "Frasa \"though not uniformly\" mencerminkan sikap ilmiah berimbang bahwa tidak semua studi perilaku menemukan efek identik.",
+          "number": 18,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-inference__1_18"
+        },
+        {
+          "subTypeId": "ibt-reading-ref",
+          "subTypeLabel": "Rujukan Kata Ganti & Organisasi",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_7",
+          "prompt": "In paragraph 4, the word \"it\" in \"rather, it builds cognitive reserve\" refers to",
+          "choices": [
+            "physical neurodegeneration",
+            "bilingualism",
+            "Alzheimer’s disease",
+            "childhood"
+          ],
+          "answerIndex": 1,
+          "explanationId": "\"It\" merujuk pada subjek klausa sebelumnya, yakni \"bilingualism\".",
+          "number": 19,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-ref__1_19"
+        },
+        {
+          "subTypeId": "ibt-reading-ref",
+          "subTypeLabel": "Rujukan Kata Ganti & Organisasi",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__1_8",
+          "prompt": "In paragraph 4, the word \"their\" in \"their intact underground fungi\" refers to:",
+          "choices": [
+            "sustainable timber managers",
+            "monoculture seedlings",
+            "clusters of older legacy trees",
+            "root pathogens"
+          ],
+          "answerIndex": 2,
+          "explanationId": "Frasa \"preserve clusters of older legacy trees ... so their intact underground fungi\" merujuk pada pohon tua peninggalan (legacy trees).",
+          "number": 20,
+          "sectionId": "ibt-reading",
+          "id": "toefl-ibt-04__ibt-reading-ref__1_20"
         }
       ]
     },
     {
       "id": "ibt-listening",
-      "order": 2,
-      "title": "Listening Section",
-      "timeLimitSec": 900,
+      "title": "Section 2: Campus & Lecture Listening",
+      "timeLimitSec": 2160,
       "isListening": true,
+      "sectionKind": "objective",
       "maxAudioPlays": 1,
-      "instructionsId": "Listen to the academic lecture and campus conversation, then choose the best answer.",
       "subTypes": [
-        {
-          "id": "ibt-listen-lecture",
-          "label": "Academic Lecture",
-          "count": 1
-        },
         {
           "id": "ibt-listen-convo",
           "label": "Campus Conversation",
-          "count": 1
+          "count": 8
+        },
+        {
+          "id": "ibt-listen-lecture",
+          "label": "Academic Lecture",
+          "count": 20
         }
       ],
       "stimuli": [
         {
-          "id": "toefl-ibt-04-aud-1",
-          "kind": "audio",
-          "title": "TOEFL iBT Lecture · Mycorrhizal Fungal Networks",
-          "audioLocale": "en-US",
-          "audioRate": 0.98,
-          "audioAccentLabel": "North American Academic (en-US)",
-          "audioSpeedLabel": "Tempo Resmi TOEFL iBT (0.98×)",
-          "audioLines": [
-            {
-              "speaker": "Professor",
-              "role": "narrator",
-              "text": "When we walk through a temperate forest, we tend to view individual trees as isolated competitors for sunlight and water. Yet beneath the forest floor lies an intricate web of mycorrhizal fungi that colonize tree roots. In a mutualistic exchange, trees supply the fungi with carbon-rich sugars produced via photosynthesis, while the fine fungal threads—called hyphae—extend far beyond the root zone to absorb phosphorus and nitrogen that trees cannot reach alone.",
-              "pauseAfterMs": 420
-            }
-          ]
-        },
-        {
-          "id": "toefl-ibt-04-aud-2",
+          "id": "toefl-ibt-04__stim__2_1",
           "kind": "audio",
           "title": "TOEFL iBT Conversation · Undergraduate Research Grant",
           "audioLocale": "en-US",
@@ -165,17 +542,506 @@
               "pauseAfterMs": 420
             }
           ]
+        },
+        {
+          "id": "toefl-ibt-04__stim__2_2",
+          "kind": "audio",
+          "title": "Campus Conversation 2: Campus Archives Digitization Policy",
+          "subtitle": "Service Encounter / Office Hours",
+          "audioLocale": "en-US",
+          "audioLines": [
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "Excuse me, I’m writing a senior paper on nineteenth-century local newspapers, and the catalog says the 1884 volumes are restricted.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Archivist",
+              "role": "female",
+              "text": "Yes, those bound volumes are too fragile for general circulation because the high-acid paper crumbles when folded flat.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "Does that mean I can’t consult them at all?",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Archivist",
+              "role": "female",
+              "text": "Not at all—you can inspect them right here in Special Collections using foam book cradles, or search our newly scanned microfilm database.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "Are the 1884 issues already searchable by keyword?",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Archivist",
+              "role": "female",
+              "text": "January through August are fully indexed with optical character recognition. September through December are still being proofread, so you’ll need to browse those page by page.",
+              "pauseAfterMs": 340
+            }
+          ],
+          "audioRate": 1.04,
+          "audioAccentLabel": "Aksen US (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT · Alami Kampus (1.04×)"
+        },
+        {
+          "id": "toefl-ibt-04__stim__2_3",
+          "kind": "audio",
+          "title": "Campus Conversation 1: Archival Map Digitization Fellowship",
+          "subtitle": "Service Encounter / Office Hours",
+          "audioLocale": "en-US",
+          "audioLines": [
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "Excuse me, Dr. Patel? I saw the notice on the geography bulletin board about the archival map digitization project.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Librarian",
+              "role": "female",
+              "text": "Hello! Yes, we’re recruiting two graduate assistants to help scan and georeference nineteenth-century maritime charts from our Special Collections vault.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "That sounds fascinating. I’ve worked extensively with QGIS for environmental modeling, though I haven’t handled fragile paper manuscripts before.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Librarian",
+              "role": "female",
+              "text": "Your GIS experience is actually the harder skill to train. Our conservation specialist runs a mandatory two-day workshop on handling linen-backed charts and operating the overhead cradle scanner so nothing gets creased.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "What kind of time commitment are you looking for? I have a lab TA shift on Tuesday and Thursday mornings.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Librarian",
+              "role": "female",
+              "text": "We ask for twelve hours a week, completely flexible between nine and five on weekdays. You’d also get co-authorship credit on the public digital atlas we’re launching in October.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Student",
+              "role": "male",
+              "text": "That fits my schedule nicely. What should I include in my application?",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Librarian",
+              "role": "female",
+              "text": "Just a one-page statement of interest, one sample map you’ve georeferenced, and the name of a faculty reference by this Friday at five.",
+              "pauseAfterMs": 340
+            }
+          ],
+          "audioRate": 1.04,
+          "audioAccentLabel": "Aksen US (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT · Alami Kampus (1.04×)"
+        },
+        {
+          "id": "toefl-ibt-04__stim__2_4",
+          "kind": "audio",
+          "title": "TOEFL iBT Lecture · Mycorrhizal Fungal Networks",
+          "audioLocale": "en-US",
+          "audioRate": 0.98,
+          "audioAccentLabel": "North American Academic (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT (0.98×)",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "When we walk through a temperate forest, we tend to view individual trees as isolated competitors for sunlight and water. Yet beneath the forest floor lies an intricate web of mycorrhizal fungi that colonize tree roots. In a mutualistic exchange, trees supply the fungi with carbon-rich sugars produced via photosynthesis, while the fine fungal threads—called hyphae—extend far beyond the root zone to absorb phosphorus and nitrogen that trees cannot reach alone.",
+              "pauseAfterMs": 420
+            }
+          ]
+        },
+        {
+          "id": "toefl-ibt-04__stim__2_5",
+          "kind": "audio",
+          "title": "Academic Lecture 4: Economics: Induced Demand and Urban Highway Expansion",
+          "subtitle": "University Classroom Lecture",
+          "audioLocale": "en-US",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "At first glance, solving traffic congestion seems like straightforward arithmetic: if a four-lane highway is gridlocked every rush hour, adding two extra lanes should increase capacity by fifty percent and keep traffic flowing freely. Yet urban transportation data from cities around the world consistently show that newly widened highways fill right back up within three to five years.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Economists explain this paradox through the concept of induced demand. Expanding road capacity temporarily lowers the time cost of driving. In response, commuters who previously took commuter rail, carpooled, traveled outside peak hours, or avoided discretionary trips altogether shift onto the expanded highway.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Over the longer term, widened corridors also reshape land-use patterns: developers build low-density suburbs farther from the urban core because the commute briefly appears faster, locking in thousands of new car-dependent households.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Consequently, many transport planners now emphasize managing demand rather than endlessly pouring concrete. Strategies such as dynamic congestion pricing—charging modest tolls during peak hours while reinvesting the revenue into frequent bus rapid transit and dedicated rail lines—have achieved lasting reductions in peak-hour delays in cities like Stockholm and Singapore.",
+              "pauseAfterMs": 340
+            }
+          ],
+          "audioRate": 1.01,
+          "audioAccentLabel": "Aksen US (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT · Alami Kampus (1.01×)"
+        },
+        {
+          "id": "toefl-ibt-04__stim__2_6",
+          "kind": "audio",
+          "title": "Academic Lecture 5: Art History: The Forgotten Chemistry of Ultramarine Pigment",
+          "subtitle": "University Classroom Lecture",
+          "audioLocale": "en-US",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "When museum visitors admire Renaissance paintings from Italy, they are often struck by the luminous, unfading blue of ceremonial robes. That extraordinary hue is genuine ultramarine—literally \"beyond the sea\"—and for centuries it was far more expensive ounce for ounce than pure gold.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Unlike common mineral blues that turned greenish or dull over decades, true ultramarine was painstakingly extracted from lapis lazuli mined almost exclusively in the remote Badakhshan mountains of northeastern Afghanistan. Simply grinding lapis lazuli into powder produced a disappointing grayish blue, because the stone contains abundant calcite and pyrite impurities.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Medieval workshop manuals describe a labor-intensive purification trick: artisans kneaded crushed lapis powder into a warm paste of beeswax, pine resin, and linseed oil, then repeatedly washed the dough in weak alkaline lye water. The hydrophobic blue lazurite crystals drifted out into the water while the dull mineral impurities remained trapped inside the waxy lump.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Because the pigment was so costly, patrons frequently specified the exact weight and grade of ultramarine in legal painting contracts, reserving the richest first extraction for the most important figures. That economic barrier ended only in 1826, when French chemist Jean-Baptiste Guimet invented an affordable synthetic ultramarine with the exact same chemical structure.",
+              "pauseAfterMs": 340
+            }
+          ],
+          "audioRate": 1.01,
+          "audioAccentLabel": "Aksen US (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT · Alami Kampus (1.01×)"
+        },
+        {
+          "id": "toefl-ibt-04__stim__2_7",
+          "kind": "audio",
+          "title": "Academic Lecture 1: Bioluminescence in Deep-Sea Ecosystems",
+          "subtitle": "University Classroom Lecture",
+          "audioLocale": "en-US",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "More than seventy-five percent of animals living below two hundred meters in the ocean produce their own light—a biochemical process known as bioluminescence.",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 560
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "The reaction involves luciferin oxidizing in the presence of luciferase. Nearly one hundred percent of the chemical energy converts into cold light with virtually no heat loss.",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Most deep-sea light is blue-green because blue wavelengths travel farthest through seawater. A few dragonfish species emit and detect far-red light, giving them a private searchlight invisible to prey.",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "narrator",
+              "text": "Bioluminescence attracts prey, startles predators with glowing clouds, and enables counter-illumination—where squid match faint overhead sunlight on their bellies to erase their silhouettes.",
+              "rateOverride": 0.98,
+              "pauseAfterMs": 340
+            }
+          ],
+          "audioRate": 1.01,
+          "audioAccentLabel": "Aksen US (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT · Alami Kampus (1.01×)"
+        },
+        {
+          "id": "toefl-ibt-04__stim__2_8",
+          "kind": "audio",
+          "title": "Academic Lecture 2: Roman Concrete and Marine Self-Healing Chemistry",
+          "subtitle": "University Classroom Lecture",
+          "audioLocale": "en-US",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Modern Portland cement exposed to saltwater often corrodes within fifty years, yet two-thousand-year-old Roman harbor piers have grown stronger amid Mediterranean waves.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Roman builders mixed volcanic pozzolana ash with quicklime and seawater. X-ray micro-diffraction revealed that tiny white lime clasts—once dismissed as sloppy mixing—were intentional.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Hot-mixing locked reactive calcium nodules inside the mortar. When micro-cracks form and seawater enters, the lime dissolves and recrystallizes into interlocking minerals that seal the fracture automatically.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Engineers are now adapting hot-mixing to design durable coastal seawalls while reducing cement’s carbon footprint.",
+              "pauseAfterMs": 340
+            }
+          ],
+          "audioRate": 1.01,
+          "audioAccentLabel": "Aksen US (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT · Alami Kampus (1.01×)"
+        },
+        {
+          "id": "toefl-ibt-04__stim__2_9",
+          "kind": "audio",
+          "title": "Academic Lecture 3: Polynesian Wayfinding and Non-Instrument Navigation",
+          "subtitle": "University Classroom Lecture",
+          "audioLocale": "en-US",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Long before compasses or GPS, Polynesian navigators crossed thousands of kilometers of open Pacific Ocean in double-hulled voyaging canoes.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Master wayfinders memorized a star compass—mapping the exact rising and setting points of more than a hundred stars along the horizon.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "During daylight or overcast nights, navigators read long-period ocean swells. Subtle swell refractions bouncing off an unseen island thirty kilometers away can be felt through the hull.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "male",
+              "text": "Near land, seabirds such as terns and boobies served as living signposts: flying out to fish at dawn and returning directly toward nesting islands at dusk.",
+              "pauseAfterMs": 340
+            }
+          ],
+          "audioRate": 1.01,
+          "audioAccentLabel": "Aksen US (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT · Alami Kampus (1.01×)"
+        },
+        {
+          "id": "toefl-ibt-04__stim__2_10",
+          "kind": "audio",
+          "title": "Academic Lecture 4: Mycorrhizal Networks and Forest Nutrient Exchange",
+          "subtitle": "University Classroom Lecture",
+          "audioLocale": "en-US",
+          "audioLines": [
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Beneath forest leaf litter, microscopic fungi link neighboring tree roots into an intricate subterranean exchange network called mycorrhiza.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Trees transfer up to thirty percent of their photosynthesized sugars to fungi. In return, hair-thin fungal filaments reach microscopic soil pores, supplying phosphorus, nitrogen, and water.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Isotope-tracing shows shaded seedlings can receive carbon routed through fungal threads from sunlit canopy trees, boosting seedling survival.",
+              "pauseAfterMs": 340
+            },
+            {
+              "speaker": "Professor",
+              "role": "female",
+              "text": "Forestry managers increasingly retain legacy hub trees during selective harvesting so fungal networks rapidly recolonize new saplings.",
+              "pauseAfterMs": 340
+            }
+          ],
+          "audioRate": 1.01,
+          "audioAccentLabel": "Aksen US (en-US)",
+          "audioSpeedLabel": "Tempo Resmi TOEFL iBT · Alami Kampus (1.01×)"
         }
       ],
       "questions": [
         {
-          "id": "toefl-ibt-04-q4",
+          "id": "toefl-ibt-04__ibt-listen-convo__2_1",
+          "number": 1,
+          "sectionId": "ibt-listening",
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_1",
+          "prompt": "Why does the advisor tell the student not to include software licenses in her budget?",
+          "choices": [
+            "Software expenses are not permitted under university grant rules.",
+            "The student will not need GIS software for her watershed project.",
+            "The department already provides access to the required software.",
+            "The grant deadline has already passed for digital equipment."
+          ],
+          "answerIndex": 2,
+          "explanationId": "Departemen sudah memiliki lisensi GIS tingkat kampus sehingga tidak perlu dimasukkan ke anggaran."
+        },
+        {
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_2",
+          "prompt": "How can the student still view the physical 1884 volumes?",
+          "choices": [
+            "By checking them out overnight",
+            "Inside Special Collections on foam book cradles",
+            "By requesting photocopies at the bookstore",
+            "Only after next year"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Dapat dibaca di ruang Special Collections memakai penyangga busa.",
+          "number": 2,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-convo__2_2"
+        },
+        {
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_2",
+          "prompt": "Which 1884 issues are already keyword-searchable?",
+          "choices": [
+            "All twelve months",
+            "January through August",
+            "September through December",
+            "Only Sunday editions"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Edisi Januari sampai Agustus sudah terindeks OCR penuh.",
+          "number": 3,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-convo__2_3"
+        },
+        {
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_2",
+          "prompt": "How must the student inspect November 1884 digitally?",
+          "choices": [
+            "Wait until next semester",
+            "Browse the scanned pages manually",
+            "Submit a paid transcription request",
+            "Contact the city historical society"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Edisi September–Desember harus ditelusuri halaman demi halaman.",
           "number": 4,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-convo__2_4"
+        },
+        {
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_3",
+          "prompt": "What is the main purpose of the conversation?",
+          "choices": [
+            "To complain about restricted access to Special Collections",
+            "To discuss eligibility and responsibilities for a map digitization assistantship",
+            "To request funding for a new QGIS software license",
+            "To reschedule a Tuesday morning lab teaching shift"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Mahasiswa menanyakan syarat, pelatihan, jadwal, dan berkas lamaran untuk posisi asisten digitalisasi peta arsip.",
+          "number": 5,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-convo__2_5"
+        },
+        {
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_3",
+          "prompt": "Why is the librarian not concerned about the student’s lack of manuscript-handling experience?",
+          "choices": [
+            "Only senior librarians are allowed to touch the maps.",
+            "A conservation specialist provides dedicated hands-on training.",
+            "The charts have already been photocopied onto modern paper.",
+            "The scanner operates automatically without human placement."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Spesialis konservasi menyelenggarakan lokakarya wajib dua hari untuk menangani peta rapuh dan mengoperasikan pemindai.",
+          "number": 6,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-convo__2_6"
+        },
+        {
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_3",
+          "prompt": "What non-monetary academic benefit does the librarian mention?",
+          "choices": [
+            "Waiver of spring semester tuition",
+            "Co-authorship credit on the upcoming public digital atlas",
+            "Free travel to a maritime museum in London",
+            "Exemption from comprehensive exams"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Asisten akan memperoleh kredit penulis bersama (co-authorship) pada atlas digital publik yang diluncurkan Oktober.",
+          "number": 7,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-convo__2_7"
+        },
+        {
+          "subTypeId": "ibt-listen-convo",
+          "subTypeLabel": "Campus Conversation",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_3",
+          "prompt": "Which item is the student required to submit by Friday?",
+          "choices": [
+            "A full undergraduate transcript",
+            "A sample georeferenced map",
+            "Two published journal articles",
+            "A letter from the laboratory director"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Berkas yang diminta: pernyataan minat 1 halaman, satu contoh peta ter-georeferensi, dan nama referensi dosen.",
+          "number": 8,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-convo__2_8"
+        },
+        {
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_9",
+          "number": 9,
           "sectionId": "ibt-listening",
           "subTypeId": "ibt-listen-lecture",
           "subTypeLabel": "Academic Lecture",
           "format": "mcq",
-          "stimulusId": "toefl-ibt-04-aud-1",
+          "stimulusId": "toefl-ibt-04__stim__2_4",
           "prompt": "What does the professor emphasize about the relationship between trees and mycorrhizal fungi?",
           "choices": [
             "Fungi drain carbon from tree roots without offering nutritional support.",
@@ -187,25 +1053,575 @@
           "explanationId": "Hubungan mutualisme: pohon memberi gula karbon, sedangkan hifa jamur menyerap fosfor dan nitrogen."
         },
         {
-          "id": "toefl-ibt-04-q5",
-          "number": 5,
-          "sectionId": "ibt-listening",
-          "subTypeId": "ibt-listen-convo",
-          "subTypeLabel": "Campus Conversation",
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
           "format": "mcq",
-          "stimulusId": "toefl-ibt-04-aud-2",
-          "prompt": "Why does the advisor tell the student not to include software licenses in her budget?",
+          "stimulusId": "toefl-ibt-04__stim__2_5",
+          "prompt": "How does highway expansion affect urban development in the long run?",
           "choices": [
-            "Software expenses are not permitted under university grant rules.",
-            "The student will not need GIS software for her watershed project.",
-            "The department already provides access to the required software.",
-            "The grant deadline has already passed for digital equipment."
+            "It concentrates offices inside historic pedestrian districts.",
+            "It encourages car-dependent suburban sprawl farther from the city center.",
+            "It eliminates the need for regional freight rail.",
+            "It lowers municipal road maintenance costs."
           ],
-          "answerIndex": 2,
-          "explanationId": "Departemen sudah memiliki lisensi GIS tingkat kampus sehingga tidak perlu dimasukkan ke anggaran."
+          "answerIndex": 1,
+          "explanationId": "Pengembang membangun permukiman pinggiran berdensitas rendah yang bergantung pada mobil.",
+          "number": 10,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_10"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_5",
+          "prompt": "What alternative strategy does the professor cite as successful in Stockholm and Singapore?",
+          "choices": [
+            "Offering free downtown parking garages",
+            "Combining peak-hour congestion pricing with investment in public transit",
+            "Removing all traffic signals from arterial avenues",
+            "Requiring odd-even license plate rotations year-round"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Tarif kemacetan dinamis di jam sibuk yang hasilnya diinvestasikan ke bus cepat dan kereta berhasil mengurangi keterlambatan.",
+          "number": 11,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_11"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_6",
+          "prompt": "Why was true ultramarine called \"beyond the sea\" in Europe?",
+          "choices": [
+            "It was harvested from deep Mediterranean coral reefs.",
+            "Its raw mineral, lapis lazuli, was imported from distant mines in Afghanistan.",
+            "Artists mixed the pigment with purified seawater.",
+            "Only Venetian sailors were permitted to paint with it."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Lapis lazuli bahan bakunya ditambang di Badakhshan, Afghanistan, dan dibawa melintasi lautan ke Eropa.",
+          "number": 12,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_12"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_6",
+          "prompt": "Why did simply grinding lapis lazuli fail to yield a bright blue pigment?",
+          "choices": [
+            "Grinding destroyed the stone’s chemical color permanently.",
+            "The raw rock contained pale impurities like calcite and pyrite that dulled the powder.",
+            "Lapis lazuli is naturally green until heated in a kiln.",
+            "Oil binders could not mix with dry stone dust."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Penggerusan langsung menghasilkan biru keabuan karena pengotor kalsit dan pirit masih tercampur.",
+          "number": 13,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_13"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_6",
+          "prompt": "What was the purpose of kneading the crushed stone into wax and resin dough?",
+          "choices": [
+            "To make the pigment dry faster on wooden panels",
+            "To separate pure blue lazurite particles from unwanted impurities during lye-water washing",
+            "To turn the blue mineral into a glossy varnish",
+            "To reduce the weight of pigment shipped across mountains"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Adonan lilin dan resin memerangkap pengotor sementara kristal lazurite biru murni lepas ke air alkali.",
+          "number": 14,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_14"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_6",
+          "prompt": "How did the high cost of ultramarine influence Renaissance art patronage?",
+          "choices": [
+            "Patrons wrote legal contracts specifying exact quantities and grades of ultramarine.",
+            "Painters were forbidden from using blue in religious art.",
+            "Artists substituted synthetic ultramarine starting in the 1400s.",
+            "Guilds forced patrons to mine their own pigments."
+          ],
+          "answerIndex": 0,
+          "explanationId": "Penyandang dana mencantumkan bobot dan mutu ultramarine secara eksplisit di kontrak hukum lukisan.",
+          "number": 15,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_15"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_7",
+          "prompt": "What is the main topic of the lecture?",
+          "choices": [
+            "How currents regulate ocean temperature",
+            "The chemistry and ecological roles of marine bioluminescence",
+            "Why deep-sea fish migrate to coral reefs",
+            "Photographing underwater volcanoes"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Kuliah membahas kimia dan fungsi ekologis bioluminesensi laut dalam.",
+          "number": 16,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_16"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_7",
+          "prompt": "Why is bioluminescence described as \"cold light\"?",
+          "choices": [
+            "It occurs only near polar ice.",
+            "Nearly all chemical energy becomes light without heat loss.",
+            "It cools surrounding seawater.",
+            "It fails above ten degrees Celsius."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Hampir 100% energi kimia berubah menjadi cahaya tanpa panas terbuang.",
+          "number": 17,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_17"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_7",
+          "prompt": "Why is far-red light advantageous for dragonfish?",
+          "choices": [
+            "Red travels deeper than blue.",
+            "Most deep-sea prey cannot see red light.",
+            "It attracts symbiotic bacteria.",
+            "It signals mates kilometers away."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Mangsa laut dalam umumnya tidak bisa melihat cahaya merah jauh.",
+          "number": 18,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_18"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_7",
+          "prompt": "How does counter-illumination protect squid?",
+          "choices": [
+            "Blinding predators with red flashes",
+            "Lighting their undersides to erase their shadows from below",
+            "Mimicking seafloor rocks",
+            "Releasing glowing ink"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Cahaya di perut menyamarkan siluet cumi terhadap cahaya redup permukaan.",
+          "number": 19,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_19"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_8",
+          "prompt": "What contrast opens the talk?",
+          "choices": [
+            "Roman roads versus modern highways",
+            "Modern marine concrete decaying faster than ancient Roman piers",
+            "Greek marble versus Roman brick",
+            "Freshwater bridges versus tunnels"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Membandingkan beton modern yang cepat korosi dengan dermaga Romawi kuno yang makin kuat.",
+          "number": 20,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_20"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_8",
+          "prompt": "What did scientists previously assume about white lime clasts?",
+          "choices": [
+            "Decorative marble chips",
+            "Evidence of poor mixing",
+            "Fossilized shells",
+            "Structural defects added on purpose"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Sebelumnya dianggap hasil pencampuran yang kurang merata.",
+          "number": 21,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_21"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_8",
+          "prompt": "How does Roman concrete self-heal micro-cracks?",
+          "choices": [
+            "Volcanic ash expands in sunlight.",
+            "Seawater dissolves lime nodules that recrystallize to seal cracks.",
+            "Algae coat the fractures.",
+            "Iron rods tighten when rusted."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Air laut melarutkan nodul kapur reaktif yang lalu mengkristal ulang menutup retakan.",
+          "number": 22,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_22"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_8",
+          "prompt": "Why do modern engineers study this recipe?",
+          "choices": [
+            "To restore ancient arenas cheaply",
+            "To build longer-lasting seawalls with lower carbon emissions",
+            "To replace steel in skyscrapers",
+            "To mine ash faster in Italy"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Untuk membangun struktur pesisir awet sekaligus menurunkan emisi karbon semen.",
+          "number": 23,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_23"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_9",
+          "prompt": "What is a \"star compass\"?",
+          "choices": [
+            "A carved wooden tool aligned with Polaris",
+            "A mental map of where stars rise and set on the horizon",
+            "A brass dial traded from Europe",
+            "A lunar eclipse calendar"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Peta mental titik terbit dan terbenam lebih dari seratus bintang di cakrawala.",
+          "number": 24,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_24"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_9",
+          "prompt": "How did navigators steer under overcast skies?",
+          "choices": [
+            "Dropping weighted ropes",
+            "Reading the pattern and refraction of ocean swells",
+            "Anchoring until skies cleared",
+            "Following drifting kelp"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Membaca arah dan pembiasan alun gelombang samudra.",
+          "number": 25,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_25"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_9",
+          "prompt": "How did seabirds help locate islands?",
+          "choices": [
+            "Their calls echoed off cliffs.",
+            "They flew back toward land at dusk after fishing.",
+            "They landed on north-bound canoes.",
+            "They avoided freshwater islands."
+          ],
+          "answerIndex": 1,
+          "explanationId": "Burung laut kembali lurus menuju pulau sarangnya saat senja.",
+          "number": 26,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_26"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_9",
+          "prompt": "How does the speaker characterize Polynesian navigation?",
+          "choices": [
+            "Accidental wind drift",
+            "A systematic empirical science",
+            "Useful only between nearby atolls",
+            "Completely lost before 1900"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Digambarkan sebagai ilmu empiris sistematis.",
+          "number": 27,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_27"
+        },
+        {
+          "subTypeId": "ibt-listen-lecture",
+          "subTypeLabel": "Academic Lecture",
+          "format": "mcq",
+          "stimulusId": "toefl-ibt-04__stim__2_10",
+          "prompt": "What do trees supply to mycorrhizal fungi?",
+          "choices": [
+            "Phosphorus and nitrogen",
+            "Photosynthesized sugars",
+            "Protective resin",
+            "Filtered rainwater"
+          ],
+          "answerIndex": 1,
+          "explanationId": "Pohon menyalurkan hingga 30% gula hasil fotosintesis kepada jamur.",
+          "number": 28,
+          "sectionId": "ibt-listening",
+          "id": "toefl-ibt-04__ibt-listen-lecture__2_28"
+        }
+      ]
+    },
+    {
+      "id": "ibt-speaking",
+      "title": "Section 3: Speaking (4 Tasks · AI Rubric)",
+      "timeLimitSec": 960,
+      "isListening": false,
+      "sectionKind": "speaking",
+      "maxAudioPlays": 1,
+      "subTypes": [
+        {
+          "id": "ibt-speak-independent",
+          "label": "Speaking Task 1: Independent Choice",
+          "count": 1
+        },
+        {
+          "id": "ibt-speak-campus",
+          "label": "Speaking Task 2: Integrated Campus Situation",
+          "count": 1
+        },
+        {
+          "id": "ibt-speak-academic-read",
+          "label": "Speaking Task 3: Integrated Academic Concept",
+          "count": 1
+        },
+        {
+          "id": "ibt-speak-lecture",
+          "label": "Speaking Task 4: Academic Lecture Summary",
+          "count": 1
+        }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "subTypeId": "ibt-speak-independent",
+          "subTypeLabel": "Speaking Task 1 · Independent",
+          "format": "speaking",
+          "prepTimeSec": 15,
+          "speakTimeSec": 45,
+          "prompt": "Some students prefer taking courses with a single major final exam, while others prefer courses with several smaller quizzes and projects throughout the semester. Which grading format do you prefer and why? Use specific reasons and examples.",
+          "rubricCriteria": [
+            {
+              "id": "delivery",
+              "name": "Delivery (Pelafalan & Kelancaran)",
+              "description": "Kejelasan pengucapan, intonasi alami, tempo berbicara stabil, dan minim jeda ragu-ragu."
+            },
+            {
+              "id": "language-use",
+              "name": "Language Use (Tata Bahasa & Kosakata)",
+              "description": "Ketepatan struktur kalimat kompleks, pilihan kata akademik, dan kontrol grammar saat berbicara spontan."
+            },
+            {
+              "id": "topic-development",
+              "name": "Topic Development (Pengembangan & Sintesis)",
+              "description": "Kelengkapan alasan/contoh (Independent) atau akurasi merangkum bacaan dan audio kuliah (Integrated)."
+            }
+          ],
+          "number": 1,
+          "sectionId": "ibt-speaking",
+          "id": "toefl-ibt-04__ibt-speak-independent__3_1"
+        },
+        {
+          "subTypeId": "ibt-speak-campus",
+          "subTypeLabel": "Speaking Task 2 · Integrated (Campus)",
+          "format": "speaking",
+          "prepTimeSec": 30,
+          "speakTimeSec": 60,
+          "prompt": "Campus Proposal: The student union plans to replace printed flyers on bulletin boards with digital screens to reduce paper waste and update events faster.\nStudent Response Summary: The woman disagrees because students glance at paper boards while walking past hallways, smaller clubs cannot easily format digital slides, and electricity use for 24-hour screens may offset the paper savings.\n\nState the woman’s opinion and explain the reasons she gives for holding that opinion.",
+          "rubricCriteria": [
+            {
+              "id": "delivery",
+              "name": "Delivery (Pelafalan & Kelancaran)",
+              "description": "Kejelasan pengucapan, intonasi alami, tempo berbicara stabil, dan minim jeda ragu-ragu."
+            },
+            {
+              "id": "language-use",
+              "name": "Language Use (Tata Bahasa & Kosakata)",
+              "description": "Ketepatan struktur kalimat kompleks, pilihan kata akademik, dan kontrol grammar saat berbicara spontan."
+            },
+            {
+              "id": "topic-development",
+              "name": "Topic Development (Pengembangan & Sintesis)",
+              "description": "Kelengkapan alasan/contoh (Independent) atau akurasi merangkum bacaan dan audio kuliah (Integrated)."
+            }
+          ],
+          "number": 2,
+          "sectionId": "ibt-speaking",
+          "id": "toefl-ibt-04__ibt-speak-campus__3_2"
+        },
+        {
+          "subTypeId": "ibt-speak-academic-read",
+          "subTypeLabel": "Speaking Task 3 · Integrated (Academic Reading + Lecture)",
+          "format": "speaking",
+          "prepTimeSec": 30,
+          "speakTimeSec": 60,
+          "prompt": "Reading Concept — Cognitive Offloading: People often rely on external tools like calendars, notes, or GPS to store information rather than memorizing it, freeing mental capacity for higher-level problem solving.\nLecture Example: A professor describes a field biologist who stopped trying to memorize exact GPS coordinates of 40 bird nests and instead logged them in a tagged tablet map, allowing her to spend mental focus observing subtle feeding behavior differences.",
+          "rubricCriteria": [
+            {
+              "id": "delivery",
+              "name": "Delivery (Pelafalan & Kelancaran)",
+              "description": "Kejelasan pengucapan, intonasi alami, tempo berbicara stabil, dan minim jeda ragu-ragu."
+            },
+            {
+              "id": "language-use",
+              "name": "Language Use (Tata Bahasa & Kosakata)",
+              "description": "Ketepatan struktur kalimat kompleks, pilihan kata akademik, dan kontrol grammar saat berbicara spontan."
+            },
+            {
+              "id": "topic-development",
+              "name": "Topic Development (Pengembangan & Sintesis)",
+              "description": "Kelengkapan alasan/contoh (Independent) atau akurasi merangkum bacaan dan audio kuliah (Integrated)."
+            }
+          ],
+          "number": 3,
+          "sectionId": "ibt-speaking",
+          "id": "toefl-ibt-04__ibt-speak-academic-read__3_3"
+        },
+        {
+          "subTypeId": "ibt-speak-lecture",
+          "subTypeLabel": "Speaking Task 4 · Integrated (Lecture Summary)",
+          "format": "speaking",
+          "prepTimeSec": 20,
+          "speakTimeSec": 60,
+          "prompt": "Lecture Summary Prompt: Explain two ways urban trees reduce city heat islands as described in a lecture.\n1. Shading Effect: Dense tree canopies intercept direct sunlight before it warms asphalt roads and concrete roofs.\n2. Evapotranspiration: Leaves release moisture vapor into the air during photosynthesis, absorbing heat energy from surrounding neighborhoods.",
+          "rubricCriteria": [
+            {
+              "id": "delivery",
+              "name": "Delivery (Pelafalan & Kelancaran)",
+              "description": "Kejelasan pengucapan, intonasi alami, tempo berbicara stabil, dan minim jeda ragu-ragu."
+            },
+            {
+              "id": "language-use",
+              "name": "Language Use (Tata Bahasa & Kosakata)",
+              "description": "Ketepatan struktur kalimat kompleks, pilihan kata akademik, dan kontrol grammar saat berbicara spontan."
+            },
+            {
+              "id": "topic-development",
+              "name": "Topic Development (Pengembangan & Sintesis)",
+              "description": "Kelengkapan alasan/contoh (Independent) atau akurasi merangkum bacaan dan audio kuliah (Integrated)."
+            }
+          ],
+          "number": 4,
+          "sectionId": "ibt-speaking",
+          "id": "toefl-ibt-04__ibt-speak-lecture__3_4"
+        }
+      ]
+    },
+    {
+      "id": "ibt-writing",
+      "title": "Section 4: Writing (2 Tasks · AI Rubric)",
+      "timeLimitSec": 1740,
+      "isListening": false,
+      "sectionKind": "writing",
+      "maxAudioPlays": 1,
+      "subTypes": [
+        {
+          "id": "ibt-write-integrated",
+          "label": "Writing Task 1: Integrated Reading & Lecture",
+          "count": 1
+        },
+        {
+          "id": "ibt-write-discussion",
+          "label": "Writing Task 2: Academic Discussion",
+          "count": 1
+        }
+      ],
+      "stimuli": [],
+      "questions": [
+        {
+          "subTypeId": "ibt-write-integrated",
+          "subTypeLabel": "Writing Task 1 · Integrated (Reading + Lecture)",
+          "format": "writing",
+          "minWords": 150,
+          "recommendedMin": 20,
+          "prompt": "Reading Passage Summary: Proponents argue four-day workweeks (1) boost employee morale, (2) cut office electricity costs, and (3) lower absenteeism.\nLecture Counterarguments: A labor economist cautions that (1) compressing five days of tasks into four increases daily burnout, (2) customer-facing businesses still must keep offices open five days using rotating shifts, and (3) short-term absenteeism drops fade once employees adjust to the new schedule.\n\nSummarize the points made in the lecture, being sure to explain how they cast doubt on specific points made in the reading passage.",
+          "rubricCriteria": [
+            {
+              "id": "task-development",
+              "name": "Task Fulfillment & Synthesis",
+              "description": "Ketepatan menghubungkan argumen kuliah dengan teks bacaan (Integrated) atau kontribusi gagasan orisinal pada diskusi kelas."
+            },
+            {
+              "id": "organization",
+              "name": "Organization & Coherence",
+              "description": "Alur paragraf logis, penggunaan penanda transisi yang tepat, serta kejelasan perkembangan ide."
+            },
+            {
+              "id": "language-accuracy",
+              "name": "Language Use & Mechanics",
+              "description": "Variasi struktur kalimat, ketepatan diksi akademik, tata bahasa, dan ejaan/tanda baca."
+            }
+          ],
+          "number": 1,
+          "sectionId": "ibt-writing",
+          "id": "toefl-ibt-04__ibt-write-integrated__4_1"
+        },
+        {
+          "subTypeId": "ibt-write-discussion",
+          "subTypeLabel": "Writing Task 2 · Academic Discussion",
+          "format": "writing",
+          "minWords": 100,
+          "recommendedMin": 10,
+          "prompt": "Professor Ortiz asks: Should universities require every undergraduate student—regardless of major—to complete a foundational course in data literacy?\n• Claire: Yes, interpreting charts and spotting biased statistics is essential in journalism, healthcare, and business alike.\n• Devon: No, humanities majors already have tight course loads and would benefit more from specialized writing electives.\n\nWrite a post responding to the professor’s question (at least 100 words).",
+          "rubricCriteria": [
+            {
+              "id": "task-development",
+              "name": "Task Fulfillment & Synthesis",
+              "description": "Ketepatan menghubungkan argumen kuliah dengan teks bacaan (Integrated) atau kontribusi gagasan orisinal pada diskusi kelas."
+            },
+            {
+              "id": "organization",
+              "name": "Organization & Coherence",
+              "description": "Alur paragraf logis, penggunaan penanda transisi yang tepat, serta kejelasan perkembangan ide."
+            },
+            {
+              "id": "language-accuracy",
+              "name": "Language Use & Mechanics",
+              "description": "Variasi struktur kalimat, ketepatan diksi akademik, tata bahasa, dan ejaan/tanda baca."
+            }
+          ],
+          "number": 2,
+          "sectionId": "ibt-writing",
+          "id": "toefl-ibt-04__ibt-write-discussion__4_2"
         }
       ]
     }
   ],
-  "packageKind": "expansion-bank"
+  "totalQuestions": 54,
+  "totalDurationSec": 6960,
+  "packageKind": "full-official"
 }

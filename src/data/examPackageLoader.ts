@@ -964,6 +964,19 @@ export function buildDrillingQuestionPool(
   }
 ): DrillingQuestionEntry[] {
   const pool: DrillingQuestionEntry[] = [];
+  const seenSignatures = new Set<string>();
+
+  const questionSignature = (q: ExamPackageQuestion): string =>
+    [
+      q.subTypeId,
+      (q.prompt || '').trim(),
+      (q.promptSub || '').trim(),
+      JSON.stringify(q.choices || []),
+      JSON.stringify(q.errorSentenceParts || []),
+    ].join('||');
+
+  // Collect candidates, keeping previously wrong items first so dedup preserves them
+  const candidates: DrillingQuestionEntry[] = [];
   for (const pkg of packages) {
     for (const sec of pkg.sections) {
       if (options.sectionId && options.sectionId !== 'all' && sec.id !== options.sectionId) continue;
@@ -974,7 +987,7 @@ export function buildDrillingQuestionPool(
         if (options.subTypeId && options.subTypeId !== 'all' && q.subTypeId !== options.subTypeId) continue;
         if (options.filter === 'wrong' && !options.wrongIds.has(q.id)) continue;
         if (options.filter === 'unattempted' && options.attemptedIds.has(q.id)) continue;
-        pool.push({
+        candidates.push({
           packageId: pkg.id,
           packageTitle: pkg.title,
           section: sec,
@@ -985,15 +998,23 @@ export function buildDrillingQuestionPool(
     }
   }
 
-  // Prioritize previously wrong items first, then deterministic shuffle by recency
-  const prioritized = [...pool].sort((a, b) => {
+  // Prioritize previously wrong items first, then random shuffle
+  candidates.sort((a, b) => {
     const aWrong = options.wrongIds.has(a.question.id) ? 1 : 0;
     const bWrong = options.wrongIds.has(b.question.id) ? 1 : 0;
     if (aWrong !== bWrong) return bWrong - aWrong;
     return Math.random() - 0.5;
   });
 
-  return prioritized.slice(0, options.limit);
+  for (const entry of candidates) {
+    const sig = questionSignature(entry.question);
+    if (seenSignatures.has(sig)) continue;
+    seenSignatures.add(sig);
+    pool.push(entry);
+    if (pool.length >= options.limit) break;
+  }
+
+  return pool;
 }
 
 export function classifyWeaknessTier(accuracyPct: number | null): WeaknessTier {

@@ -29,7 +29,6 @@ import {
   clearExamDraft,
   formatExamClock,
   getOfficialAudioRuleLabel,
-  isFullOfficialPackage,
   isProductiveQuestion,
   isQuestionAnswerCorrect,
   saveExamDraft,
@@ -739,16 +738,8 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-8 space-y-6">
           <div className="space-y-2 border-b border-slate-100 dark:border-slate-800 pb-5">
-            <p
-              className={`text-xs font-bold uppercase tracking-wider ${
-                isFullOfficialPackage(examPackage)
-                  ? 'text-sky-600 dark:text-sky-400'
-                  : 'text-amber-600 dark:text-amber-400'
-              }`}
-            >
-              {isFullOfficialPackage(examPackage)
-                ? 'Ujian Proctored Standar Resmi'
-                : 'Bank Ekspansi & Latihan Terarah'}
+            <p className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+              Ujian Proctored Standar Resmi
             </p>
             <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight break-words">
               {examPackage.title}
@@ -757,10 +748,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
               {examPackage.subtitle}
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600 dark:text-slate-300 font-mono-num">
-              <span>
-                {examPackage.totalQuestions}{' '}
-                {isFullOfficialPackage(examPackage) ? 'Soal Utuh' : 'Butir Bank Ekspansi'}
-              </span>
+              <span>{examPackage.totalQuestions} Soal Utuh</span>
               <span className="text-slate-300 dark:text-slate-700">·</span>
               <span>{Math.round(examPackage.totalDurationSec / 60)} Menit Total</span>
               <span className="text-slate-300 dark:text-slate-700">·</span>
