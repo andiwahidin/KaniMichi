@@ -117,7 +117,7 @@
           "kind": "audio",
           "title": "Part 3 · Architecture Tutorial: Timber Acoustic Design",
           "audioLocale": "en-GB",
-          "audioRate": 1.0,
+          "audioRate": 1,
           "audioAccentLabel": "Multi-Aksen UK & Canada",
           "audioSpeedLabel": "Tempo Resmi IELTS (1.00×)",
           "audioLines": [
@@ -156,7 +156,7 @@
           "kind": "audio",
           "title": "Part 4 · Lecture: Biochar and Tropical Soil Retention",
           "audioLocale": "en-GB",
-          "audioRate": 1.0,
+          "audioRate": 1,
           "audioAccentLabel": "UK Academic (en-GB)",
           "audioSpeedLabel": "Tempo Resmi IELTS (1.00×)",
           "audioLines": [
@@ -471,7 +471,11 @@
           "format": "tfng",
           "stimulusId": "ielts-05-read-1",
           "prompt": "Petra depended primarily on a perennial river flowing through the center of the city for its drinking water.",
-          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
           "answerIndex": 1,
           "explanationId": "FALSE — Paragraf 1 menyatakan Petra TIDAK bergantung pada satu sungai, melainkan menangkap air limpasan hujan musiman lewat rekayasa hidrolik."
         },
@@ -484,7 +488,11 @@
           "format": "tfng",
           "stimulusId": "ielts-05-read-1",
           "prompt": "Silt traps were built to filter sand and gravel out of runoff before water reached city storage tanks.",
-          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
           "answerIndex": 0,
           "explanationId": "TRUE — Paragraf 2 menyebutkan air melewati tiered silt traps untuk memperlambat arus dan menyaring pasir serta kerikil sebelum masuk reservoir."
         },
@@ -497,7 +505,11 @@
           "format": "tfng",
           "stimulusId": "ielts-05-read-1",
           "prompt": "Nabataean ceramic water pipes were imported from workshops located in northern Greece.",
-          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
           "answerIndex": 2,
           "explanationId": "NOT GIVEN — Teks menyebut pipa terakota/keramik dipasang dengan mortar kapur, tetapi tidak membahas asal pembuatannya."
         },
@@ -582,7 +594,11 @@
           "format": "tfng",
           "stimulusId": "ielts-05-read-2",
           "prompt": "Sleep spindles appear most prominently during rapid-eye-movement (REM) dream states.",
-          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
           "answerIndex": 1,
           "explanationId": "FALSE — Paragraf 1 menegaskan sleep spindles muncul saat deep non-REM sleep (Stage N2 dan slow-wave sleep), bukan REM."
         },
@@ -595,7 +611,11 @@
           "format": "tfng",
           "stimulusId": "ielts-05-read-2",
           "prompt": "Higher sleep-spindle density after practicing new skills is linked to better recall the next day.",
-          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
           "answerIndex": 0,
           "explanationId": "TRUE — Paragraf 2 menyatakan kepadatan sleep spindles berkorelasi kuat dengan akurasi ingatan keesokan harinya."
         },
@@ -608,7 +628,11 @@
           "format": "tfng",
           "stimulusId": "ielts-05-read-2",
           "prompt": "Listening to loud white noise all night doubles the frequency of sleep spindles in older patients.",
-          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
           "answerIndex": 2,
           "explanationId": "NOT GIVEN — Teks hanya menyebut uji klinis memakai isyarat akustik lembut (gentle acoustic timing cues), tidak menyebut white noise keras atau pelipatgandaan ganda."
         },
@@ -693,7 +717,11 @@
           "format": "tfng",
           "stimulusId": "ielts-05-read-3",
           "prompt": "Asphalt-heavy urban neighborhoods without trees can be up to five to seven degrees Celsius hotter than leafy districts nearby.",
-          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
           "answerIndex": 0,
           "explanationId": "TRUE — Paragraf 1 menegaskan kawasan aspal padat tanpa pohon tercatat 5–7 °C lebih panas dibanding distrik hijau di dekatnya."
         },
@@ -706,7 +734,11 @@
           "format": "tfng",
           "stimulusId": "ielts-05-read-3",
           "prompt": "Planting young saplings directly into compacted roadside soil beneath concrete usually ensures high survival rates without engineering support.",
-          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
           "answerIndex": 1,
           "explanationId": "FALSE — Paragraf 2 menyatakan pohon muda di tanah padat di bawah trotoar justru sering mati lemas akar/dehidrasi dalam 5 tahun tanpa structural soil cells."
         },
@@ -719,7 +751,11 @@
           "format": "tfng",
           "stimulusId": "ielts-05-read-3",
           "prompt": "Satellite thermal imaging maps are provided free of charge to municipal transit agencies in Europe.",
-          "choices": ["TRUE", "FALSE", "NOT GIVEN"],
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
           "answerIndex": 2,
           "explanationId": "NOT GIVEN — Teks menyebut citra termal satelit dan studi di Eropa/Amerika Utara, tetapi tidak menyinggung biaya akses data satelit."
         },
@@ -833,5 +869,6 @@
         }
       ]
     }
-  ]
+  ],
+  "packageKind": "expansion-bank"
 }

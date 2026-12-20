@@ -591,9 +591,9 @@ export const ENGLISH_GUIDES: Record<'toefl-itp' | 'toefl-ibt' | 'ielts' | 'toeic
         'MyBest Scores menggabungkan skor seksi tertinggi Anda dari semua tes resmi dalam 2 tahun terakhir.',
       ],
       benchmarks: [
-        { scoreRange: '4.0 (≈ 72–84 / 120)', label: 'CEFR B2 Awal', usage: 'Syarat minimal program S1 & pertukaran pelajar internasional.' },
-        { scoreRange: '4.5 – 5.0 (≈ 85–104 / 120)', label: 'CEFR B2+ / C1', usage: 'Syarat mayoritas S2/S3 global, LPDP Luar Negeri, & Fulbright.' },
-        { scoreRange: '5.5 – 6.0 (≈ 105–120 / 120)', label: 'CEFR C1+ / C2', usage: 'Kompetitif untuk universitas Ivy League, Oxford/Cambridge, & fellowship riset.' },
+        { scoreRange: '4.0 (≈ 72–85 / 120)', label: 'CEFR B2 Awal', usage: 'Syarat minimal program S1 & pertukaran pelajar internasional.' },
+        { scoreRange: '4.5 – 5.0 (≈ 86–106 / 120)', label: 'CEFR B2+ / C1', usage: 'Syarat mayoritas S2/S3 global, LPDP Luar Negeri, & Fulbright.' },
+        { scoreRange: '5.5 – 6.0 (≈ 107–120 / 120)', label: 'CEFR C1+ / C2', usage: 'Kompetitif untuk universitas Ivy League, Oxford/Cambridge, & fellowship riset.' },
       ],
       calculatorSections: [
         { id: 'r', label: 'Reading (Skala 1.0–6.0)', maxRaw: 60, maxScaled: 6, unitLabel: 'poin (×0.1)' },

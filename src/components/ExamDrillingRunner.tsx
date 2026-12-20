@@ -1068,6 +1068,7 @@ export const ExamDrillingRunner: React.FC<ExamDrillingRunnerProps> = ({
                   }
                   disabled={gradingAi}
                   speechLocale={stim?.audioLocale ?? defaultEnLocale}
+                  variantId={variantId}
                 />
 
                 {aiGradeError && (

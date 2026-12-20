@@ -21,10 +21,26 @@
       "maxAudioPlays": 0,
       "instructionsId": "Pilih cara baca kanji, penulisan kanji, kosakata kontekstual, atau sinonim yang paling tepat.",
       "subTypes": [
-        { "id": "moji-kanji-read", "label": "Cara Baca Kanji (漢字読み)", "count": 6 },
-        { "id": "moji-kanji-write", "label": "Penulisan Kanji (表記)", "count": 4 },
-        { "id": "moji-context", "label": "Kosakata Kontekstual (文脈規定)", "count": 4 },
-        { "id": "moji-synonym", "label": "Sinonim & Makna (言い換え類義)", "count": 2 }
+        {
+          "id": "moji-kanji-read",
+          "label": "Cara Baca Kanji (漢字読み)",
+          "count": 6
+        },
+        {
+          "id": "moji-kanji-write",
+          "label": "Penulisan Kanji (表記)",
+          "count": 4
+        },
+        {
+          "id": "moji-context",
+          "label": "Kosakata Kontekstual (文脈規定)",
+          "count": 4
+        },
+        {
+          "id": "moji-synonym",
+          "label": "Sinonim & Makna (言い換え類義)",
+          "count": 2
+        }
       ],
       "stimuli": [],
       "questions": [
@@ -37,7 +53,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "来週の<u>予定</u>をカレンダーに書きました。",
-          "choices": ["よてい", "ようてい", "よて", "ようじ"],
+          "choices": [
+            "よてい",
+            "ようてい",
+            "よて",
+            "ようじ"
+          ],
           "answerIndex": 0,
           "explanationId": "「予定」 (rencana/jadwal) dibaca 「よてい」."
         },
@@ -50,7 +71,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "この問題は思ったより<u>簡単</u>でした。",
-          "choices": ["かんたん", "しんぱい", "あんぜん", "ていねい"],
+          "choices": [
+            "かんたん",
+            "しんぱい",
+            "あんぜん",
+            "ていねい"
+          ],
           "answerIndex": 0,
           "explanationId": "「簡単」 (mudah/sederhana) dibaca 「かんたん」."
         },
@@ -63,7 +89,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "友だちにメールの<u>返事</u>を送りました。",
-          "choices": ["へんじ", "へんし", "はんじ", "ぶんじ"],
+          "choices": [
+            "へんじ",
+            "へんし",
+            "はんじ",
+            "ぶんじ"
+          ],
           "answerIndex": 0,
           "explanationId": "「返事」 (balasan) dibaca 「へんじ」."
         },
@@ -76,7 +107,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "母の誕生日に花を<u>贈りました</u>。",
-          "choices": ["おくりました", "つくりました", "とりました", "かざりました"],
+          "choices": [
+            "おくりました",
+            "つくりました",
+            "とりました",
+            "かざりました"
+          ],
           "answerIndex": 0,
           "explanationId": "「贈る」 (menghadiahkan) dibaca 「おくる」 → 「おくりました」."
         },
@@ -89,7 +125,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "<u>産業</u>が発達して町がにぎやかになりました。",
-          "choices": ["さんぎょう", "ざんぎょう", "しんぎょう", "そつぎょう"],
+          "choices": [
+            "さんぎょう",
+            "ざんぎょう",
+            "しんぎょう",
+            "そつぎょう"
+          ],
           "answerIndex": 0,
           "explanationId": "「産業」 (industri) dibaca 「さんぎょう」, sedangkan 「残業」 (lembur) adalah 「ざんぎょう」."
         },
@@ -102,7 +143,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "<u>急いで</u>歩いたので、少し疲れました。",
-          "choices": ["いそいで", "およいで", "よろこんで", "はこんで"],
+          "choices": [
+            "いそいで",
+            "およいで",
+            "よろこんで",
+            "はこんで"
+          ],
           "answerIndex": 0,
           "explanationId": "「急ぐ」 (bergegas) dibaca 「いそぐ」 → 「いそいで」."
         },
@@ -115,7 +161,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
           "promptSub": "もっとよく考えてから<u>へんじ</u>を<u>きめたい</u>です。",
-          "choices": ["決めたい", "決みたい", "消めたい", "極めたい"],
+          "choices": [
+            "決めたい",
+            "決みたい",
+            "消めたい",
+            "極めたい"
+          ],
           "answerIndex": 0,
           "explanationId": "「きめる」 (memutuskan) ditulis dengan kanji 「決める」 → 「決めたい」."
         },
@@ -128,7 +179,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
           "promptSub": "<u>こうつう</u>が便利なマンションに引っ越しました。",
-          "choices": ["交通", "行通", "交道", "公通"],
+          "choices": [
+            "交通",
+            "行通",
+            "交道",
+            "公通"
+          ],
           "answerIndex": 0,
           "explanationId": "「こうつう」 (lalu lintas/transportasi) ditulis 「交通」."
         },
@@ -141,7 +197,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
           "promptSub": "日本語の先生に<u>せつめい</u>してもらいました。",
-          "choices": ["説明", "説名", "設明", "話明"],
+          "choices": [
+            "説明",
+            "説名",
+            "設明",
+            "話明"
+          ],
           "answerIndex": 0,
           "explanationId": "「せつめい」 (penjelasan) ditulis 「説明」."
         },
@@ -154,7 +215,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばを漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
           "promptSub": "毎日<u>うんどう</u>をすると体にいいです。",
-          "choices": ["運動", "運働", "遠動", "転動"],
+          "choices": [
+            "運動",
+            "運働",
+            "遠動",
+            "転動"
+          ],
           "answerIndex": 0,
           "explanationId": "「うんどう」 (olahraga) ditulis 「運動」."
         },
@@ -167,7 +233,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "会議の時間が変わったことを、みんなに（　　　）ください。",
-          "choices": ["伝えて", "習って", "集まって", "並んで"],
+          "choices": [
+            "伝えて",
+            "習って",
+            "集まって",
+            "並んで"
+          ],
           "answerIndex": 0,
           "explanationId": "「伝える」 (つたえる) berarti menyampaikan informasi kepada orang lain."
         },
@@ -180,7 +251,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "この美術館の建物はとても（　　　）デザインですね。",
-          "choices": ["めずらしい", "さびしい", "うるさい", "苦い"],
+          "choices": [
+            "めずらしい",
+            "さびしい",
+            "うるさい",
+            "苦い"
+          ],
           "answerIndex": 0,
           "explanationId": "「めずらしい」 berarti unik/langka/jarang ditemui."
         },
@@ -193,7 +269,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "明日は大切なテストがあるので、（　　　）復習しました。",
-          "choices": ["しっかり", "さっぱり", "びっくり", "ゆっくり"],
+          "choices": [
+            "しっかり",
+            "さっぱり",
+            "びっくり",
+            "ゆっくり"
+          ],
           "answerIndex": 0,
           "explanationId": "「しっかり復習する」 berarti mengulang pelajaran dengan sungguh-sungguh dan matang."
         },
@@ -206,7 +287,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "パソコンが（　　　）、レポートが書けなくなってしまいました。",
-          "choices": ["こわれて", "なおって", "つづいて", "たりて"],
+          "choices": [
+            "こわれて",
+            "なおって",
+            "つづいて",
+            "たりて"
+          ],
           "answerIndex": 0,
           "explanationId": "「こわれる」 berarti rusak (benda mekanik/elektronik tidak berfungsi)."
         },
@@ -219,7 +305,12 @@
           "format": "mcq",
           "prompt": "＿＿＿のことばに意味が最も近いものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "<u>ほとんど</u>の人たちがその歌を知っていました。",
-          "choices": ["だいたい", "ぜったい", "すこし", "ときどき"],
+          "choices": [
+            "だいたい",
+            "ぜったい",
+            "すこし",
+            "ときどき"
+          ],
           "answerIndex": 0,
           "explanationId": "「ほとんど」 (hampir semua/sebagian besar) paling dekat maknanya dengan 「だいたい」."
         },
@@ -253,9 +344,21 @@
       "maxAudioPlays": 0,
       "instructionsId": "Pilih pola tata bahasa, susun urutan kalimat ★, dan pahami bacaan pendek N4.",
       "subTypes": [
-        { "id": "bunpou-sentence", "label": "Tata Bahasa Kalimat (文の文法)", "count": 9 },
-        { "id": "bunpou-star", "label": "Susun Kalimat ★ (文の組み立て)", "count": 5 },
-        { "id": "dokkai-short", "label": "Membaca Pendek (短文読解)", "count": 6 }
+        {
+          "id": "bunpou-sentence",
+          "label": "Tata Bahasa Kalimat (文の文法)",
+          "count": 9
+        },
+        {
+          "id": "bunpou-star",
+          "label": "Susun Kalimat ★ (文の組み立て)",
+          "count": 5
+        },
+        {
+          "id": "dokkai-short",
+          "label": "Membaca Pendek (短文読解)",
+          "count": 6
+        }
       ],
       "stimuli": [
         {
@@ -287,7 +390,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "先生に聞いた（　　　）、テストは来週の木曜日だそうです。",
-          "choices": ["ところ", "うちに", "あいだ", "ばかり"],
+          "choices": [
+            "ところ",
+            "うちに",
+            "あいだ",
+            "ばかり"
+          ],
           "answerIndex": 0,
           "explanationId": "「Vた + ところ」 berarti 'ketika / setelah saya melakukan V (bertanya pada guru), ternyata...'."
         },
@@ -300,7 +408,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "この箱は軽い（　　　）見えて、実は中がとても重いのです。",
-          "choices": ["ように", "そうに", "らしい", "ために"],
+          "choices": [
+            "ように",
+            "そうに",
+            "らしい",
+            "ために"
+          ],
           "answerIndex": 0,
           "explanationId": "「い-Adj / Plain + ように見える」 menyatakan tampak seperti demikian ('terlihat ringan, padahal...')."
         },
@@ -313,7 +426,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "おなかがすいていたので、ケーキを全部食べて（　　　）。",
-          "choices": ["しまいました", "みました", "おきました", "ありました"],
+          "choices": [
+            "しまいました",
+            "みました",
+            "おきました",
+            "ありました"
+          ],
           "answerIndex": 0,
           "explanationId": "「〜てしまう」 di sini berarti memakan habis sampai tuntas tanpa sisa."
         },
@@ -326,7 +444,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "社長、よろしければお荷物を私がお持ち（　　　）。",
-          "choices": ["します", "になります", "なさいます", "くださいます"],
+          "choices": [
+            "します",
+            "になります",
+            "なさいます",
+            "くださいます"
+          ],
           "answerIndex": 0,
           "explanationId": "Merendah hati saat menawarkan jasa kepada atasan (謙譲語): 「お + Vます + します」 → 「お持ちします」."
         },
@@ -339,7 +462,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "雨が降る（　　　）ので、傘を持って出かけたほうがいいですよ。",
-          "choices": ["かもしれない", "にちがいない", "はずがない", "しかない"],
+          "choices": [
+            "かもしれない",
+            "にちがいない",
+            "はずがない",
+            "しかない"
+          ],
           "answerIndex": 0,
           "explanationId": "「〜かもしれない」 menyatakan kemungkinan ('mungkin akan turun hujan')."
         },
@@ -352,7 +480,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "彼は忙しい（　　　）、いつも笑顔で仕事をしている。",
-          "choices": ["のに", "から", "ので", "ため"],
+          "choices": [
+            "のに",
+            "から",
+            "ので",
+            "ため"
+          ],
           "answerIndex": 0,
           "explanationId": "「のに」 menyatakan kontras ('padahal sibuk, ia selalu bekerja sambil tersenyum')."
         },
@@ -365,7 +498,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "母は私が野菜を食べないので、小さく切って料理に（　　　）。",
-          "choices": ["入れさせました", "入られました", "入れてあげました", "入れました"],
+          "choices": [
+            "入れさせました",
+            "入られました",
+            "入れてあげました",
+            "入れました"
+          ],
           "answerIndex": 3,
           "explanationId": "Ibu memasukkan sayuran ke masakan = 「入れました」 (transitif, objeknya 野菜 di dalam kalimat)."
         },
@@ -378,7 +516,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "来月から新しい会社で働く（　　　）。",
-          "choices": ["ことになりました", "ようにしました", "ところでした", "ばかりです"],
+          "choices": [
+            "ことになりました",
+            "ようにしました",
+            "ところでした",
+            "ばかりです"
+          ],
           "answerIndex": 0,
           "explanationId": "Ketetapan jadwal kerja resmi diumumkan dengan 「〜ことになりました」."
         },
@@ -391,7 +534,12 @@
           "format": "mcq",
           "prompt": "（　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
           "promptSub": "この店には、日本だけで（　　　）、世界のいろいろな料理があります。",
-          "choices": ["なく", "なくて", "ない", "なし"],
+          "choices": [
+            "なく",
+            "なくて",
+            "ない",
+            "なし"
+          ],
           "answerIndex": 0,
           "explanationId": "Pola baku 「Aだけでなく、Bも」 ('bukan hanya A, melainkan B juga ada')."
         },
@@ -404,8 +552,17 @@
           "format": "star-order",
           "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
           "promptSub": "友だちが　＿＿　＿＿　★　＿＿　おどろきました。",
-          "starTemplate": { "before": "友だちが", "after": "おどろきました。", "starSlotIndex": 2 },
-          "choices": ["知らなかったので", "ニュースを", "有名な", "その"],
+          "starTemplate": {
+            "before": "友だちが",
+            "after": "おどろきました。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "知らなかったので",
+            "ニュースを",
+            "有名な",
+            "その"
+          ],
           "answerIndex": 1,
           "explanationId": "Urutan tepat: その → 有名な → ★ニュースを → 知らなかったので (Karena temanku tidak tahu berita terkenal itu, aku terkejut)."
         },
@@ -418,8 +575,17 @@
           "format": "star-order",
           "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
           "promptSub": "朝起きたら、　＿＿　★　＿＿　＿＿　出かけましょう。",
-          "starTemplate": { "before": "朝起きたら、", "after": "出かけましょう。", "starSlotIndex": 1 },
-          "choices": ["全部", "片づけてから", "きれいに", "部屋を"],
+          "starTemplate": {
+            "before": "朝起きたら、",
+            "after": "出かけましょう。",
+            "starSlotIndex": 1
+          },
+          "choices": [
+            "全部",
+            "片づけてから",
+            "きれいに",
+            "部屋を"
+          ],
           "answerIndex": 2,
           "explanationId": "Urutan tepat: 部屋を → ★きれいに → 全部 → 片づけてから (Setelah bangun pagi, bereskan semua kamar dengan rapi baru pergi)."
         },
@@ -432,8 +598,17 @@
           "format": "star-order",
           "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
           "promptSub": "駅前の　＿＿　＿＿　★　＿＿　おいしかったです。",
-          "starTemplate": { "before": "駅前の", "after": "おいしかったです。", "starSlotIndex": 2 },
-          "choices": ["パンは", "買った", "とても", "店で"],
+          "starTemplate": {
+            "before": "駅前の",
+            "after": "おいしかったです。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "パンは",
+            "買った",
+            "とても",
+            "店で"
+          ],
           "answerIndex": 0,
           "explanationId": "Urutan tepat: 店で → 買った → ★パンは → とても (Roti yang dibeli di toko depan stasiun sangat enak)."
         },
@@ -446,8 +621,17 @@
           "format": "star-order",
           "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
           "promptSub": "妹は　＿＿　＿＿　★　＿＿　行きました。",
-          "starTemplate": { "before": "妹は", "after": "行きました。", "starSlotIndex": 2 },
-          "choices": ["言わないで", "買い物に", "何も", "母に"],
+          "starTemplate": {
+            "before": "妹は",
+            "after": "行きました。",
+            "starSlotIndex": 2
+          },
+          "choices": [
+            "言わないで",
+            "買い物に",
+            "何も",
+            "母に"
+          ],
           "answerIndex": 0,
           "explanationId": "Urutan tepat: 母に → 何も → ★言わないで → 買い物に (Adik pergi berbelanja tanpa mengatakan apa pun kepada ibu)."
         },
@@ -460,8 +644,17 @@
           "format": "star-order",
           "prompt": "次の文の ★ に入る最もよいものを 1・2・3・4 から一つ選びなさい。",
           "promptSub": "漢字は　＿＿　★　＿＿　＿＿　覚えられます。",
-          "starTemplate": { "before": "漢字は", "after": "覚えられます。", "starSlotIndex": 1 },
-          "choices": ["だんだん", "書けば", "書くほど", "毎日"],
+          "starTemplate": {
+            "before": "漢字は",
+            "after": "覚えられます。",
+            "starSlotIndex": 1
+          },
+          "choices": [
+            "だんだん",
+            "書けば",
+            "書くほど",
+            "毎日"
+          ],
           "answerIndex": 1,
           "explanationId": "Urutan tepat: 毎日 → ★書けば → 書くほど → だんだん (Kanji semakin sering ditulis setiap hari, lambat laun akan hafal)."
         },
@@ -564,7 +757,12 @@
           "format": "mcq",
           "stimulusId": "jlpt-n4-05-read-2",
           "prompt": "本を持って行く人はどこへ行けばいいですか。",
-          "choices": ["一階の受付", "二階の会議室", "地下の駐車場", "玄関の外の箱"],
+          "choices": [
+            "一階の受付",
+            "二階の会議室",
+            "地下の駐車場",
+            "玄関の外の箱"
+          ],
           "answerIndex": 0,
           "explanationId": "Teks menyebutkan: '一階の受付までお持ちください' (meja resepsionis lantai 1)."
         }
@@ -580,9 +778,21 @@
       "maxAudioPlays": 1,
       "instructionsId": "Dengarkan dialog dan pilih respons atau tindakan paling tepat.",
       "subTypes": [
-        { "id": "choukai-kadai", "label": "Pemahaman Tugas (課題理解)", "count": 2 },
-        { "id": "choukai-point", "label": "Pemahaman Poin Kunci (ポイント理解)", "count": 1 },
-        { "id": "choukai-quick", "label": "Respons Cepat (即時応答)", "count": 1 }
+        {
+          "id": "choukai-kadai",
+          "label": "Pemahaman Tugas (課題理解)",
+          "count": 2
+        },
+        {
+          "id": "choukai-point",
+          "label": "Pemahaman Poin Kunci (ポイント理解)",
+          "count": 1
+        },
+        {
+          "id": "choukai-quick",
+          "label": "Respons Cepat (即時応答)",
+          "count": 1
+        }
       ],
       "stimuli": [
         {
@@ -594,9 +804,24 @@
           "audioAccentLabel": "Jepang Standar (ja-JP)",
           "audioSpeedLabel": "Tempo Resmi JLPT N4 (0.88×)",
           "audioLines": [
-            { "speaker": "女の人", "role": "female", "text": "山田さん、これから会議室を片づけましょうか。", "pauseAfterMs": 400 },
-            { "speaker": "男の人", "role": "male", "text": "はい。あ、テーブルをふく前に、まずいすを壁のほうに並べてください。私はホワイトボードをきれいにしますから。", "pauseAfterMs": 400 },
-            { "speaker": "女の人", "role": "female", "text": "わかりました。いすですね。", "pauseAfterMs": 400 }
+            {
+              "speaker": "女の人",
+              "role": "female",
+              "text": "山田さん、これから会議室を片づけましょうか。",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "男の人",
+              "role": "male",
+              "text": "はい。あ、テーブルをふく前に、まずいすを壁のほうに並べてください。私はホワイトボードをきれいにしますから。",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "女の人",
+              "role": "female",
+              "text": "わかりました。いすですね。",
+              "pauseAfterMs": 400
+            }
           ]
         },
         {
@@ -608,10 +833,30 @@
           "audioAccentLabel": "Jepang Standar (ja-JP)",
           "audioSpeedLabel": "Tempo Resmi JLPT N4 (0.88×)",
           "audioLines": [
-            { "speaker": "男の人", "role": "male", "text": "田中先生へのお土産、何がいいと思いますか。", "pauseAfterMs": 400 },
-            { "speaker": "女の人", "role": "female", "text": "先生は甘いお菓子はあまり召し上がらないそうですね。それより日本茶はどうですか。", "pauseAfterMs": 400 },
-            { "speaker": "男の人", "role": "male", "text": "あ、日本茶は先月別の方からたくさんいただいたと言っていましたよ。コーヒーは毎日飲むそうです。", "pauseAfterMs": 400 },
-            { "speaker": "女の人", "role": "female", "text": "じゃあ、おいしいコーヒーのセットにしましょう。", "pauseAfterMs": 400 }
+            {
+              "speaker": "男の人",
+              "role": "male",
+              "text": "田中先生へのお土産、何がいいと思いますか。",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "女の人",
+              "role": "female",
+              "text": "先生は甘いお菓子はあまり召し上がらないそうですね。それより日本茶はどうですか。",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "男の人",
+              "role": "male",
+              "text": "あ、日本茶は先月別の方からたくさんいただいたと言っていましたよ。コーヒーは毎日飲むそうです。",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "女の人",
+              "role": "female",
+              "text": "じゃあ、おいしいコーヒーのセットにしましょう。",
+              "pauseAfterMs": 400
+            }
           ]
         },
         {
@@ -623,8 +868,18 @@
           "audioAccentLabel": "Jepang Standar (ja-JP)",
           "audioSpeedLabel": "Tempo Resmi JLPT N4 (0.88×)",
           "audioLines": [
-            { "speaker": "男の人", "role": "male", "text": "すみません、電車が遅れたんですか。", "pauseAfterMs": 400 },
-            { "speaker": "女の人", "role": "female", "text": "いいえ、電車は時間どおりでした。家の鍵が見つからなくて、探すのに二十分もかかってしまったんです。", "pauseAfterMs": 400 }
+            {
+              "speaker": "男の人",
+              "role": "male",
+              "text": "すみません、電車が遅れたんですか。",
+              "pauseAfterMs": 400
+            },
+            {
+              "speaker": "女の人",
+              "role": "female",
+              "text": "いいえ、電車は時間どおりでした。家の鍵が見つからなくて、探すのに二十分もかかってしまったんです。",
+              "pauseAfterMs": 400
+            }
           ]
         },
         {
@@ -636,7 +891,12 @@
           "audioAccentLabel": "Jepang Standar (ja-JP)",
           "audioSpeedLabel": "Tempo Resmi JLPT N4 (0.88×)",
           "audioLines": [
-            { "speaker": "男の人", "role": "male", "text": "この資料、きょうじゅうにコピーしておいてもらえますか。", "pauseAfterMs": 400 }
+            {
+              "speaker": "男の人",
+              "role": "male",
+              "text": "この資料、きょうじゅうにコピーしておいてもらえますか。",
+              "pauseAfterMs": 400
+            }
           ]
         }
       ],
@@ -668,7 +928,12 @@
           "format": "mcq",
           "stimulusId": "jlpt-n4-05-aud-2",
           "prompt": "二人は先生に何を買いますか。",
-          "choices": ["コーヒーのセット", "甘いお菓子", "日本茶", "果物の詰め合わせ"],
+          "choices": [
+            "コーヒーのセット",
+            "甘いお菓子",
+            "日本茶",
+            "果物の詰め合わせ"
+          ],
           "answerIndex": 0,
           "explanationId": "Guru tidak makan kue manis dan sudah banyak mendapat teh Jepang, jadi mereka sepakat memilih paket kopi."
         },
@@ -710,5 +975,6 @@
         }
       ]
     }
-  ]
+  ],
+  "packageKind": "expansion-bank"
 }

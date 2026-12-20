@@ -19,6 +19,7 @@ import {
   EXAM_VARIANT_CATALOG,
   formatExamClock,
   getExamVariantMeta,
+  isFullOfficialPackage,
   loadAllExamDrafts,
   loadExamPackageManifest,
   loadFullExamPackage,
@@ -82,6 +83,7 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
 
   const [selectedVariant, setSelectedVariant] = useState<ExamVariantId>(resolveInitialVariant);
   const [activeTab, setActiveTab] = useState<HubTab>('packages');
+  const [packageFilter, setPackageFilter] = useState<'all' | 'full-official' | 'expansion-bank'>('all');
   const [guideSubTab, setGuideSubTab] = useState<ExamGuideSubTab | undefined>(undefined);
   const [guideSectionId, setGuideSectionId] = useState<string | undefined>(undefined);
 
@@ -170,6 +172,7 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
 
   const handleSelectVariant = (vId: ExamVariantId) => {
     setSelectedVariant(vId);
+    setPackageFilter('all');
     setDrillTarget(null);
     if (
       vId === 'toefl-itp' ||
@@ -232,6 +235,20 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
         .sort((a, b) => a.packageNumber - b.packageNumber),
     [manifest, selectedVariant]
   );
+  const fullOfficialCount = useMemo(
+    () => variantPackages.filter((p) => isFullOfficialPackage(p)).length,
+    [variantPackages]
+  );
+  const expansionCount = variantPackages.length - fullOfficialCount;
+  const filteredVariantPackages = useMemo(() => {
+    if (packageFilter === 'full-official') {
+      return variantPackages.filter((p) => isFullOfficialPackage(p));
+    }
+    if (packageFilter === 'expansion-bank') {
+      return variantPackages.filter((p) => !isFullOfficialPackage(p));
+    }
+    return variantPackages;
+  }, [packageFilter, variantPackages]);
 
   // Full-screen Proctored Exam Runner when active
   if (activeRunner) {
@@ -387,8 +404,39 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
       ) : activeTab === 'packages' ? (
         /* TAB 2: FULL-LENGTH OFFICIAL EXAM PACKAGES */
         <div className="space-y-5">
+          {expansionCount > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex flex-wrap rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-50 dark:bg-slate-950 gap-1">
+                {(
+                  [
+                    ['all', `Semua (${variantPackages.length})`],
+                    ['full-official', `Simulasi Penuh Resmi (${fullOfficialCount})`],
+                    ['expansion-bank', `Bank Ekspansi (${expansionCount})`],
+                  ] as const
+                ).map(([filterId, label]) => (
+                  <button
+                    key={filterId}
+                    type="button"
+                    onClick={() => setPackageFilter(filterId)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      packageFilter === filterId
+                        ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Paket <strong>Simulasi Penuh Resmi</strong> mengikuti jumlah soal, struktur seksi, durasi, dan aturan audio ujian asli.
+              </p>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {variantPackages.map((item) => {
+            {filteredVariantPackages.map((item) => {
+              const isOfficialFull = isFullOfficialPackage(item);
               const draft = draftsMap[item.id] ?? null;
               const attempts = (state.fullExamAttempts ?? []).filter(
                 (a) => a.packageId === item.id
@@ -410,8 +458,15 @@ export const ExamCenterHub: React.FC<ExamCenterHubProps> = ({
                   <div className="space-y-3 min-w-0">
                     <div className="flex items-start justify-between gap-3 min-w-0">
                       <div className="space-y-1 min-w-0">
-                        <div className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-                          Paket {item.packageNumber} · Durasi Penuh Resmi
+                        <div
+                          className={`text-xs font-bold uppercase tracking-wider ${
+                            isOfficialFull
+                              ? 'text-sky-600 dark:text-sky-400'
+                              : 'text-amber-600 dark:text-amber-400'
+                          }`}
+                        >
+                          Paket {item.packageNumber} ·{' '}
+                          {isOfficialFull ? 'Simulasi Penuh Resmi' : 'Bank Ekspansi Latihan'}
                         </div>
                         <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white break-words">
                           {item.title}

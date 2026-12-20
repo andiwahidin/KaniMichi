@@ -88,6 +88,8 @@ export interface ExamStimulus {
   audioAccentLabel?: string;
   /** Optional display label for official exam tempo */
   audioSpeedLabel?: string;
+  /** Optional per-stimulus audio replay override (e.g. TOPIK II No. 1–20 = 1×, No. 21–50 = 2×) */
+  maxAudioPlays?: number;
   /** Optional glossary shown only during post-exam review */
   glossary?: { term: string; meaningId: string }[];
 }
@@ -171,6 +173,8 @@ export interface FullExamPackage {
   title: string;
   subtitle: string;
   difficultyLabel: string;
+  /** Distinguishes exact official full-length exams from supplemental expansion banks */
+  packageKind?: 'full-official' | 'expansion-bank';
   totalQuestions: number;
   totalDurationSec: number;
   officialScaleLabel: string;
@@ -195,6 +199,7 @@ export interface ExamPackageManifestItem {
   packageNumber: number;
   title: string;
   subtitle: string;
+  packageKind?: 'full-official' | 'expansion-bank';
   totalQuestions: number;
   totalDurationMin: number;
   officialScaleLabel: string;
@@ -274,6 +279,8 @@ export interface FullExamAttemptRecord {
   scaledTotal: number;
   scaledMax: number;
   scaledLabel: string;
+  /** Optional secondary official reference (e.g. TOEFL iBT 2026 1.0–6.0 or JLPT Dec 2025 CEFR) */
+  secondaryScaleNote?: string;
   benchmarkLabel: string;
   passed: boolean;
   failedByCutoff?: boolean;

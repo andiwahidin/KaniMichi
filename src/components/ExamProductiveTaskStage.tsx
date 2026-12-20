@@ -192,6 +192,7 @@ interface ExamProductiveTaskStageProps {
   onAudioCaptureChange?: (capture: SpeakingAudioCapture | undefined) => void;
   disabled?: boolean;
   speechLocale?: string;
+  variantId?: ExamVariantId;
 }
 
 interface BrowserSpeechRecognition {
@@ -212,6 +213,7 @@ export const ExamProductiveTaskStage: React.FC<ExamProductiveTaskStageProps> = (
   onAudioCaptureChange,
   disabled = false,
   speechLocale = 'en-US',
+  variantId,
 }) => {
   const [showRubric, setShowRubric] = useState(false);
 
@@ -394,8 +396,28 @@ export const ExamProductiveTaskStage: React.FC<ExamProductiveTaskStageProps> = (
 
   // ---------------- WRITING STAGE ----------------
   if (question.format === 'writing') {
+    const isTopik2 =
+      variantId === 'topik-2' || question.subTypeId.startsWith('topik2-w-');
+    const isTopikShort =
+      question.subTypeId === 'topik2-w-51' || question.subTypeId === 'topik2-w-52';
+    const isTopik53 = question.subTypeId === 'topik2-w-53';
+    const isTopik54 = question.subTypeId === 'topik2-w-54';
+    const charLen = value.trim().length;
     const minWords = question.minWords ?? 150;
-    const metTarget = words >= minWords;
+    const targetCharMin = isTopik53 ? 200 : isTopik54 ? 600 : 0;
+    const targetCharMax = isTopik53 ? 300 : isTopik54 ? 700 : 0;
+    const metTarget =
+      targetCharMin > 0 ? charLen >= targetCharMin : words >= minWords;
+
+    const writingPlaceholder = isTopikShort
+      ? 'Tulis jawaban singkat Bahasa Korea untuk ( ㄱ ) dan ( ㄴ ) di sini...'
+      : isTopik53
+      ? 'Tulis ringkasan data dalam Bahasa Korea formal netral (한다체), 200–300 karakter...'
+      : isTopik54
+      ? 'Tulis esai argumentatif Bahasa Korea formal netral (한다체), 600–700 karakter...'
+      : isTopik2
+      ? 'Tulis jawaban Bahasa Korea Anda di sini...'
+      : `Tulis esai bahasa Inggris Anda di sini (target minimal ${minWords} kata)...`;
 
     return (
       <div className="space-y-4">
@@ -419,9 +441,16 @@ export const ExamProductiveTaskStage: React.FC<ExamProductiveTaskStageProps> = (
             }`}
           >
             {metTarget && <CheckCircle2 className="w-3.5 h-3.5" />}
-            {words} / {minWords}+ kata
+            {targetCharMin > 0
+              ? `${charLen} / ${targetCharMin}–${targetCharMax} 자`
+              : `${words} / ${minWords}+ kata`}
           </span>
-          {question.taskWeight === 2 && (
+          {isTopik2 && typeof question.taskWeight === 'number' && (
+            <span className="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-mono-num">
+              Bobot {question.taskWeight} / 100 poin 쓰기
+            </span>
+          )}
+          {!isTopik2 && question.taskWeight === 2 && (
             <span className="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
               Bobot 2/3 Skor Writing
             </span>
@@ -434,18 +463,28 @@ export const ExamProductiveTaskStage: React.FC<ExamProductiveTaskStageProps> = (
             value={value}
             onChange={(e) => onChange(e.target.value)}
             disabled={disabled}
-            rows={12}
+            rows={isTopikShort ? 6 : 12}
             spellCheck={false}
-            placeholder={`Tulis esai bahasa Inggris Anda di sini (target minimal ${minWords} kata)...`}
-            className="w-full p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-500 resize-y min-h-[240px]"
+            placeholder={writingPlaceholder}
+            className={`w-full p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-500 resize-y ${
+              isTopikShort ? 'min-h-[140px]' : 'min-h-[240px]'
+            }`}
           />
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
             <span>
-              {metTarget
+              {targetCharMin > 0
+                ? charLen < targetCharMin
+                  ? `Tambahkan minimal ${targetCharMin - charLen} karakter lagi untuk memenuhi rentang resmi ${targetCharMin}–${targetCharMax} 자.`
+                  : charLen > targetCharMax
+                  ? `Panjang tulisan melebihi batas atas resmi (${targetCharMax} 자) — pertimbangkan untuk meringkas.`
+                  : `Panjang karakter sudah berada di rentang resmi (${targetCharMin}–${targetCharMax} 자).`
+                : metTarget
                 ? 'Target minimal jumlah kata telah tercapai.'
                 : `Tambahkan minimal ${Math.max(0, minWords - words)} kata lagi untuk memenuhi syarat panjang resmi.`}
             </span>
-            <span className="font-mono-num">{value.length} karakter</span>
+            <span className="font-mono-num">
+              {targetCharMin > 0 ? `${words} kata · ${charLen} 자` : `${value.length} karakter`}
+            </span>
           </div>
         </div>
 

@@ -21,7 +21,11 @@
       "maxAudioPlays": 1,
       "instructionsId": "Dengarkan percakapan kantor, wawancara, berita, dan kuliah akademik lalu pilih jawaban paling tepat.",
       "subTypes": [
-        { "id": "topik2-l-main", "label": "Pengumuman, Gagasan Utama & Kuliah (듣기)", "count": 8 }
+        {
+          "id": "topik2-l-main",
+          "label": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "count": 8
+        }
       ],
       "stimuli": [
         {
@@ -33,8 +37,18 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
           "audioLines": [
-            { "speaker": "남자", "role": "male", "text": "이번 시청 로비 미술 전시는 전문 작가 작품만 모으는 게 어떨까요?", "pauseAfterMs": 420 },
-            { "speaker": "여자", "role": "female", "text": "물론 유명 작가 작품도 좋지만, 지역 청소년과 신진 작가들의 작품을 함께 전시하면 시민들이 훨씬 친근하게 느끼고 참여도도 높아질 겁니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "이번 시청 로비 미술 전시는 전문 작가 작품만 모으는 게 어떨까요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "물론 유명 작가 작품도 좋지만, 지역 청소년과 신진 작가들의 작품을 함께 전시하면 시민들이 훨씬 친근하게 느끼고 참여도도 높아질 겁니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -46,7 +60,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
           "audioLines": [
-            { "speaker": "안내원", "role": "female", "text": "이번 주말부터 야간 심야 버스의 실시간 도착 정보를 교통 안내 앱에서 10초 단위로 확인하실 수 있습니다. 또한 정류장 전광판의 글자 크기를 키워 밤에도 멀리서 쉽게 알아보실 수 있도록 개선했습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "안내원",
+              "role": "female",
+              "text": "이번 주말부터 야간 심야 버스의 실시간 도착 정보를 교통 안내 앱에서 10초 단위로 확인하실 수 있습니다. 또한 정류장 전광판의 글자 크기를 키워 밤에도 멀리서 쉽게 알아보실 수 있도록 개선했습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -58,8 +77,18 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
           "audioLines": [
-            { "speaker": "여자", "role": "female", "text": "온라인 배송에 쓰이는 과도한 비닐 완충재를 종이 소재로 전면 교체하면 어떨까요? 소비자들의 환경 의식이 높아져서 반응이 좋을 텐데요.", "pauseAfterMs": 420 },
-            { "speaker": "남자", "role": "male", "text": "방향 자체는 동의합니다. 다만 습기에 약한 냉장 식품은 종이 포장이 젖어 파손될 우려가 있으니, 우선 상온 제품부터 단계적으로 적용해 봅시다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "온라인 배송에 쓰이는 과도한 비닐 완충재를 종이 소재로 전면 교체하면 어떨까요? 소비자들의 환경 의식이 높아져서 반응이 좋을 텐데요.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "방향 자체는 동의합니다. 다만 습기에 약한 냉장 식품은 종이 포장이 젖어 파손될 우려가 있으니, 우선 상온 제품부터 단계적으로 적용해 봅시다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -71,7 +100,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
           "audioLines": [
-            { "speaker": "교수", "role": "narrator", "text": "한국의 전통 가옥인 한옥은 계절 변화에 맞춰 설계된 과학적인 건축물입니다. 여름철에는 처마의 길이를 길게 내어 강렬한 직사광선을 가려 시원한 그늘을 만들고, 반대로 태양 고도가 낮은 겨울철에는 햇빛이 방 깊숙이 들어오도록 하여 자연스럽게 실내 온도를 유지합니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "교수",
+              "role": "narrator",
+              "text": "한국의 전통 가옥인 한옥은 계절 변화에 맞춰 설계된 과학적인 건축물입니다. 여름철에는 처마의 길이를 길게 내어 강렬한 직사광선을 가려 시원한 그늘을 만들고, 반대로 태양 고도가 낮은 겨울철에는 햇빛이 방 깊숙이 들어오도록 하여 자연스럽게 실내 온도를 유지합니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -83,8 +117,18 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
           "audioLines": [
-            { "speaker": "진행자", "role": "female", "text": "작가님, 어린이 동화를 쓰실 때 가장 중요하게 생각하시는 원칙은 무엇입니까?", "pauseAfterMs": 420 },
-            { "speaker": "작가", "role": "male", "text": "어른의 시각에서 교훈을 억지로 가르치려 하지 않는 것입니다. 아이들이 스스로 주인공의 감정에 공감하고 고민해 볼 여백을 남겨 두어야 이야기가 오래 기억에 남는다고 믿습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "진행자",
+              "role": "female",
+              "text": "작가님, 어린이 동화를 쓰실 때 가장 중요하게 생각하시는 원칙은 무엇입니까?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "작가",
+              "role": "male",
+              "text": "어른의 시각에서 교훈을 억지로 가르치려 하지 않는 것입니다. 아이들이 스스로 주인공의 감정에 공감하고 고민해 볼 여백을 남겨 두어야 이야기가 오래 기억에 남는다고 믿습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -96,7 +140,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
           "audioLines": [
-            { "speaker": "기자", "role": "female", "text": "농촌의 고령화와 일손 부족을 해결하기 위해 정보 통신 기술을 접목한 '스마트 팜'이 빠르게 보급되고 있습니다. 스마트폰으로 온실의 온도와 습도, 물 공급량을 원격 제어할 수 있어 수확량이 안정적으로 늘어나고 있으며, 초기 비용 부담으로 망설이던 청년 창업농의 유입도 증가하는 추세입니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "기자",
+              "role": "female",
+              "text": "농촌의 고령화와 일손 부족을 해결하기 위해 정보 통신 기술을 접목한 '스마트 팜'이 빠르게 보급되고 있습니다. 스마트폰으로 온실의 온도와 습도, 물 공급량을 원격 제어할 수 있어 수확량이 안정적으로 늘어나고 있으며, 초기 비용 부담으로 망설이던 청년 창업농의 유입도 증가하는 추세입니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -108,7 +157,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
           "audioLines": [
-            { "speaker": "강사", "role": "male", "text": "선택지가 많으면 소비자가 항상 만족할 거라고 여기기 쉽지만, 심리학 실험에 따르면 지나치게 많은 대안이 주어질 때 오히려 결정을 미루고 선택 후에도 후회할 가능성이 높아집니다. 이를 '선택의 역설'이라고 합니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "강사",
+              "role": "male",
+              "text": "선택지가 많으면 소비자가 항상 만족할 거라고 여기기 쉽지만, 심리학 실험에 따르면 지나치게 많은 대안이 주어질 때 오히려 결정을 미루고 선택 후에도 후회할 가능성이 높아집니다. 이를 '선택의 역설'이라고 합니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -120,8 +174,18 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.96×)",
           "audioLines": [
-            { "speaker": "남자", "role": "male", "text": "우리 부서도 다음 달부터 출퇴근 시간을 자유롭게 조절하는 유연 근무제를 시범 운영하기로 했대요.", "pauseAfterMs": 420 },
-            { "speaker": "여자", "role": "female", "text": "좋네요. 다만 전 직원이 같은 시간대에 모여야 하는 협업 회의 시간만 명확히 정해 둔다면 업무 공백 없이 만족도가 높을 것 같습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "우리 부서도 다음 달부터 출퇴근 시간을 자유롭게 조절하는 유연 근무제를 시범 운영하기로 했대요.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "좋네요. 다만 전 직원이 같은 시간대에 모여야 하는 협업 회의 시간만 명확히 정해 둔다면 업무 공백 없이 만족도가 높을 것 같습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         }
       ],
@@ -282,8 +346,16 @@
       "maxAudioPlays": 0,
       "instructionsId": "Pilih tata bahasa/ekspresi setara yang paling tepat lalu jawab pertanyaan pemahaman wacana TOPIK II.",
       "subTypes": [
-        { "id": "topik2-r-grammar", "label": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)", "count": 10 },
-        { "id": "topik2-r-main", "label": "Gagasan Utama & Analisis Wacana (읽기)", "count": 6 }
+        {
+          "id": "topik2-r-grammar",
+          "label": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "count": 10
+        },
+        {
+          "id": "topik2-r-main",
+          "label": "Gagasan Utama & Analisis Wacana (읽기)",
+          "count": 6
+        }
       ],
       "stimuli": [
         {
@@ -315,7 +387,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "기후 위기가 심화됨에 따라 국제 사회의 공동 대응이 그 어느 때보다 절실히 (      ).",
-          "choices": ["요구되고 있다", "요구하기 마련이다", "요구할 뻔했다", "요구하는 척한다"],
+          "choices": [
+            "요구되고 있다",
+            "요구하기 마련이다",
+            "요구할 뻔했다",
+            "요구하는 척한다"
+          ],
           "answerIndex": 0,
           "explanationId": "'Tanggung jawab/respons bersama dituntut dengan sangat mendesak' = 절실히 요구되고 있다."
         },
@@ -328,7 +405,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "이 보고서는 설문 조사 결과를 바탕으로 (      ) 객관적인 분석이 돋보인다.",
-          "choices": ["작성된 만큼", "작성한 탓에", "작성하더라도", "작성하기는커녕"],
+          "choices": [
+            "작성된 만큼",
+            "작성한 탓에",
+            "작성하더라도",
+            "작성하기는커녕"
+          ],
           "answerIndex": 0,
           "explanationId": "-(으)ㄴ 만큼 menyatakan alasan logis yang sepadan ('karena disusun berdasarkan hasil survei, analisis objektifnya menonjol')."
         },
@@ -341,7 +423,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "외국어 실력을 단기간에 높이기는커녕 매일 조금씩 꾸준히 연습해야 (      ).",
-          "choices": ["실력이 향상된다", "실력이 줄어든다", "연습을 중단한다", "실력을 포기한다"],
+          "choices": [
+            "실력이 향상된다",
+            "실력이 줄어든다",
+            "연습을 중단한다",
+            "실력을 포기한다"
+          ],
           "answerIndex": 0,
           "explanationId": "Harus berlatih konsisten sedikit demi sedikit setiap hari agar kemampuan meningkat (실력이 향상된다)."
         },
@@ -354,7 +441,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "새로운 규칙이 시행되기는 (      ), 혼란만 커졌다는 비판이 나오고 있다.",
-          "choices": ["커녕", "마련이고", "수록", "뿐더러"],
+          "choices": [
+            "커녕",
+            "마련이고",
+            "수록",
+            "뿐더러"
+          ],
           "answerIndex": 0,
           "explanationId": "-기는커녕 ('jangankan diterapkan dengan baik, malah kekacauan yang bertambah')."
         },
@@ -367,7 +459,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "겉모습만 보고 사람의 성격을 판단했다가는 큰 오해를 사기 (      ).",
-          "choices": ["십상이다", "나름이다", "탓이다", "셈이다"],
+          "choices": [
+            "십상이다",
+            "나름이다",
+            "탓이다",
+            "셈이다"
+          ],
           "answerIndex": 0,
           "explanationId": "-기 십상이다 berarti 'sangat mudah berujung pada hal negatif' (salah paham)."
         },
@@ -434,7 +531,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "바쁜 일정 (      ) 자원봉사 활동에 빠짐없이 참여하는 모습이 인상적이었다.",
-          "choices": ["와중에도", "덕분에도", "셈치고", "탓에라도"],
+          "choices": [
+            "와중에도",
+            "덕분에도",
+            "셈치고",
+            "탓에라도"
+          ],
           "answerIndex": 0,
           "explanationId": "N + 와중에도 berarti 'di tengah kesibukan/kekacauan sekalipun tetap ...'."
         },
@@ -566,5 +668,6 @@
         }
       ]
     }
-  ]
+  ],
+  "packageKind": "expansion-bank"
 }

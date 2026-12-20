@@ -86,8 +86,8 @@ export const EXAM_VARIANT_CATALOG: ExamVariantMeta[] = [
     language: 'en',
     label: 'TOEFL iBT',
     shortLabel: 'TOEFL iBT',
-    officialScaleLabel: 'Skala 0–120',
-    targetScoreLabel: '≥ 90 / 120',
+    officialScaleLabel: 'Skala 0–120 (Konkordansi 2026: 1.0–6.0)',
+    targetScoreLabel: '≥ 90 / 120 (≈ 4.5 / 6.0)',
     hasProductiveSections: true,
   },
   {
@@ -266,28 +266,204 @@ export function isQuestionAnswerCorrect(
 }
 
 function roundHalfBand(val: number): number {
-  return Math.max(0, Math.min(9, Math.round(val * 2) / 2));
+  // Official IELTS / TOEFL 2026 rule: .25 rounds UP to .5, .75 rounds UP to next whole band
+  return Math.max(0, Math.min(9, Math.floor(val * 2 + 0.5 + 1e-9) / 2));
 }
 
-function ratioToItpSection(ratio: number, maxSection: 67 | 68): number {
-  return Math.max(31, Math.min(maxSection, Math.round(31 + ratio * (maxSection - 31))));
+function interpolateCurve(rawPct: number, points: readonly [number, number][]): number {
+  const x = Math.max(0, Math.min(1, rawPct));
+  if (x <= points[0][0]) return points[0][1];
+  for (let i = 1; i < points.length; i += 1) {
+    const [x1, y1] = points[i - 1];
+    const [x2, y2] = points[i];
+    if (x <= x2) {
+      const t = x2 === x1 ? 0 : (x - x1) / (x2 - x1);
+      return y1 + t * (y2 - y1);
+    }
+  }
+  return points[points.length - 1][1];
 }
 
-function ratioToIeltsBand(ratio: number): number {
-  if (ratio >= 0.975) return 9.0;
-  if (ratio >= 0.925) return 8.5;
-  if (ratio >= 0.875) return 8.0;
-  if (ratio >= 0.8) return 7.5;
-  if (ratio >= 0.725) return 7.0;
-  if (ratio >= 0.65) return 6.5;
-  if (ratio >= 0.575) return 6.0;
-  if (ratio >= 0.475) return 5.5;
-  if (ratio >= 0.375) return 5.0;
-  if (ratio >= 0.275) return 4.5;
-  if (ratio >= 0.2) return 4.0;
-  if (ratio >= 0.125) return 3.5;
-  if (ratio > 0) return 3.0;
-  return 0;
+// Calibrated to official ETS TOEFL ITP Level 1 converted score tables (anchors: % correct -> scaled 31–68/67)
+const ITP_LISTENING_CURVE: readonly [number, number][] = [
+  [0, 31],
+  [0.2, 35],
+  [0.3, 41],
+  [0.4, 47],
+  [0.5, 49],
+  [0.6, 52],
+  [0.7, 54],
+  [0.8, 57],
+  [0.9, 63],
+  [0.96, 66],
+  [1, 68],
+];
+const ITP_STRUCTURE_CURVE: readonly [number, number][] = [
+  [0, 31],
+  [0.25, 34],
+  [0.375, 38],
+  [0.5, 44],
+  [0.625, 49],
+  [0.75, 53],
+  [0.875, 58],
+  [0.95, 64],
+  [1, 68],
+];
+const ITP_READING_CURVE: readonly [number, number][] = [
+  [0, 31],
+  [0.2, 35],
+  [0.3, 40],
+  [0.4, 43],
+  [0.5, 46],
+  [0.6, 49],
+  [0.7, 52],
+  [0.8, 55],
+  [0.9, 61],
+  [0.96, 65],
+  [1, 67],
+];
+
+function ratioToItpSection(ratio: number, section: 'listening' | 'structure' | 'reading'): number {
+  const maxSection = section === 'reading' ? 67 : 68;
+  const curve =
+    section === 'listening'
+      ? ITP_LISTENING_CURVE
+      : section === 'structure'
+      ? ITP_STRUCTURE_CURVE
+      : ITP_READING_CURVE;
+  return Math.max(31, Math.min(maxSection, Math.round(interpolateCurve(ratio, curve))));
+}
+
+// Calibrated to official Cambridge/IDP/British Council 40-item IELTS tables
+function ratioToIeltsBand(ratio: number, kind: 'listening' | 'reading' = 'reading'): number {
+  const raw40 = Math.max(0, Math.min(40, Math.round(ratio * 40)));
+  if (kind === 'listening') {
+    if (raw40 >= 39) return 9.0;
+    if (raw40 >= 37) return 8.5;
+    if (raw40 >= 35) return 8.0;
+    if (raw40 >= 32) return 7.5;
+    if (raw40 >= 30) return 7.0;
+    if (raw40 >= 26) return 6.5;
+    if (raw40 >= 23) return 6.0;
+    if (raw40 >= 18) return 5.5;
+    if (raw40 >= 16) return 5.0;
+    if (raw40 >= 13) return 4.5;
+    if (raw40 >= 10) return 4.0;
+    if (raw40 >= 8) return 3.5;
+    if (raw40 >= 6) return 3.0;
+    if (raw40 >= 4) return 2.5;
+    return raw40 > 0 ? 2.0 : 0;
+  }
+  // Academic Reading
+  if (raw40 >= 39) return 9.0;
+  if (raw40 >= 37) return 8.5;
+  if (raw40 >= 35) return 8.0;
+  if (raw40 >= 33) return 7.5;
+  if (raw40 >= 30) return 7.0;
+  if (raw40 >= 27) return 6.5;
+  if (raw40 >= 23) return 6.0;
+  if (raw40 >= 19) return 5.5;
+  if (raw40 >= 15) return 5.0;
+  if (raw40 >= 13) return 4.5;
+  if (raw40 >= 10) return 4.0;
+  if (raw40 >= 8) return 3.5;
+  if (raw40 >= 6) return 3.0;
+  if (raw40 >= 4) return 2.5;
+  return raw40 > 0 ? 2.0 : 0;
+}
+
+// Calibrated to official ETS TOEIC L&R conversion curves (step 5, 5–495)
+const TOEIC_LISTENING_CURVE: readonly [number, number][] = [
+  [0, 5],
+  [0.15, 25],
+  [0.3, 80],
+  [0.45, 165],
+  [0.6, 260],
+  [0.7, 325],
+  [0.8, 395],
+  [0.88, 445],
+  [0.95, 495],
+  [1, 495],
+];
+const TOEIC_READING_CURVE: readonly [number, number][] = [
+  [0, 5],
+  [0.15, 15],
+  [0.3, 60],
+  [0.45, 140],
+  [0.6, 235],
+  [0.7, 295],
+  [0.8, 365],
+  [0.9, 435],
+  [0.97, 490],
+  [1, 495],
+];
+
+function ratioToToeicSection(ratio: number, kind: 'listening' | 'reading'): number {
+  const curve = kind === 'listening' ? TOEIC_LISTENING_CURVE : TOEIC_READING_CURVE;
+  const raw = interpolateCurve(ratio, curve);
+  return Math.max(5, Math.min(495, Math.round(raw / 5) * 5));
+}
+
+function getJlptCefrReference(variantId: string, score: number, passed: boolean): string {
+  if (!passed) return 'Indikator CEFR resmi (Dec 2025) hanya diberikan jika lulus total & seluruh cutoff seksi.';
+  if (variantId === 'jlpt-n5') return score >= 135 ? 'Referensi CEFR (Dec 2025): A2' : 'Referensi CEFR (Dec 2025): A1';
+  if (variantId === 'jlpt-n4') return 'Referensi CEFR (Dec 2025): A2';
+  if (variantId === 'jlpt-n3') return score >= 140 ? 'Referensi CEFR (Dec 2025): B1–B2' : 'Referensi CEFR (Dec 2025): B1';
+  if (variantId === 'jlpt-n2') return score >= 145 ? 'Referensi CEFR (Dec 2025): B2–C1' : 'Referensi CEFR (Dec 2025): B2';
+  if (variantId === 'jlpt-n1') return score >= 142 ? 'Referensi CEFR (Dec 2025): C1' : 'Referensi CEFR (Dec 2025): B2';
+  return '';
+}
+
+function getIbt2026EquivalentNote(score120: number): string {
+  // Official ETS TOEFL iBT 2026 concordance (0–120 total -> 1.0–6.0 overall band & CEFR)
+  const s = Math.max(0, Math.min(120, Math.round(score120)));
+  let band = '1.0';
+  let cefr = 'A1';
+  if (s >= 114) {
+    band = '6.0';
+    cefr = 'C2';
+  } else if (s >= 107) {
+    band = '5.5';
+    cefr = 'C1';
+  } else if (s >= 95) {
+    band = '5.0';
+    cefr = 'C1';
+  } else if (s >= 86) {
+    band = '4.5';
+    cefr = 'B2';
+  } else if (s >= 72) {
+    band = '4.0';
+    cefr = 'B2';
+  } else if (s >= 58) {
+    band = '3.5';
+    cefr = 'B1';
+  } else if (s >= 44) {
+    band = '3.0';
+    cefr = 'B1';
+  } else if (s >= 32) {
+    band = '2.5';
+    cefr = 'A2';
+  } else if (s >= 19) {
+    band = '2.0';
+    cefr = 'A2';
+  } else if (s >= 10) {
+    band = '1.5';
+    cefr = 'A1';
+  }
+  return `Setara skala transisi TOEFL iBT 2026 (ETS): ${band} / 6.0 (CEFR ${cefr})`;
+}
+
+export function getOfficialAudioRuleLabel(variantId: ExamVariantId): string {
+  if (variantId === 'topik-1') return 'Audio diputar maksimal 2 kali (aturan resmi NIIED TOPIK I)';
+  if (variantId === 'topik-2')
+    return 'No. 1–20 diputar 1 kali · No. 21–50 diputar maksimal 2 kali (aturan resmi NIIED TOPIK II)';
+  return 'Audio menyimak diputar maksimal 1 kali (standar resmi ujian)';
+}
+
+export function isFullOfficialPackage(
+  item: Pick<ExamPackageManifestItem, 'packageKind'> | Pick<FullExamPackage, 'packageKind'>
+): boolean {
+  return item.packageKind === 'full-official';
 }
 
 const JLPT_PASS_RULES: Record<
@@ -363,6 +539,7 @@ export function scoreFullExamPackage(
   let scaledTotal = 0;
   let scaledMax = 100;
   let scaledLabel = '';
+  let secondaryScaleNote: string | undefined;
   let benchmarkLabel = '';
   let passed = false;
   let failedByCutoff = false;
@@ -474,15 +651,16 @@ export function scoreFullExamPackage(
     }
     scaledMax = 180;
     scaledLabel = `${scaledTotal} / 180`;
+    secondaryScaleNote = getJlptCefrReference(pkg.variantId, scaledTotal, passed);
     benchmarkLabel = passed
       ? `Lulus ${pkg.variantId.toUpperCase()} (Ambang ${rule.passTotal})`
       : failedByCutoff
       ? `Tidak Lulus (Cutoff Seksi Belum Tercapai)`
       : `Belum Lulus (Butuh ≥ ${rule.passTotal})`;
   } else if (pkg.variantId === 'toefl-itp' || pkg.variantId === 'toafl') {
-    const s1 = ratioToItpSection(rawSections[0]?.ratio ?? 0, 68);
-    const s2 = ratioToItpSection(rawSections[1]?.ratio ?? 0, 68);
-    const s3 = ratioToItpSection(rawSections[2]?.ratio ?? 0, 67);
+    const s1 = ratioToItpSection(rawSections[0]?.ratio ?? 0, 'listening');
+    const s2 = ratioToItpSection(rawSections[1]?.ratio ?? 0, 'structure');
+    const s3 = ratioToItpSection(rawSections[2]?.ratio ?? 0, 'reading');
     const maxArr: (67 | 68)[] = [68, 68, 67];
     const scoreArr = [s1, s2, s3];
     sections = rawSections.map((r, i) => ({
@@ -555,6 +733,7 @@ export function scoreFullExamPackage(
       pendingAiGradingCount > 0
         ? `${scaledTotal} / 120 (${pendingAiGradingCount} tugas menunggu AI)`
         : `${scaledTotal} / 120`;
+    secondaryScaleNote = getIbt2026EquivalentNote(scaledTotal);
     passed = scaledTotal >= 90 && pendingAiGradingCount === 0;
     benchmarkLabel =
       pendingAiGradingCount > 0
@@ -602,7 +781,7 @@ export function scoreFullExamPackage(
         title: r.section.title,
         correct: r.correct,
         total: r.total,
-        scaledScore: ratioToIeltsBand(r.ratio),
+        scaledScore: ratioToIeltsBand(r.ratio, r.section.isListening ? 'listening' : 'reading'),
         scaledMax: 9,
       };
     });
@@ -628,8 +807,8 @@ export function scoreFullExamPackage(
         ? 'Competent / Target S2 (Band 6.5+)'
         : 'Modest User — Perlu Drilling';
   } else if (pkg.variantId === 'toeic') {
-    const listenScore = Math.max(5, Math.min(495, Math.round((5 + (rawSections[0]?.ratio ?? 0) * 490) / 5) * 5));
-    const readScore = Math.max(5, Math.min(495, Math.round((5 + (rawSections[1]?.ratio ?? 0) * 490) / 5) * 5));
+    const listenScore = ratioToToeicSection(rawSections[0]?.ratio ?? 0, 'listening');
+    const readScore = ratioToToeicSection(rawSections[1]?.ratio ?? 0, 'reading');
     sections = rawSections.map((r, i) => ({
       sectionId: r.section.id,
       title: r.section.title,
@@ -748,6 +927,7 @@ export function scoreFullExamPackage(
     scaledTotal,
     scaledMax,
     scaledLabel,
+    ...(secondaryScaleNote ? { secondaryScaleNote } : {}),
     benchmarkLabel,
     passed,
     failedByCutoff,

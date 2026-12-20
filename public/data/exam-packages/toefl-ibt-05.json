@@ -377,7 +377,7 @@
           "kind": "audio",
           "title": "Campus Conversation 1 · Replacing a Lost Campus Keycard",
           "audioLocale": "en-US",
-          "audioRate": 1.0,
+          "audioRate": 1,
           "audioAccentLabel": "US Campus (en-US)",
           "audioSpeedLabel": "Tempo Resmi TOEFL iBT (1.00×)",
           "audioLines": [
@@ -412,7 +412,7 @@
           "kind": "audio",
           "title": "Campus Conversation 2 · Independent Study Proposal",
           "audioLocale": "en-US",
-          "audioRate": 1.0,
+          "audioRate": 1,
           "audioAccentLabel": "US Campus (en-US)",
           "audioSpeedLabel": "Tempo Resmi TOEFL iBT (1.00×)",
           "audioLines": [
@@ -803,5 +803,6 @@
         }
       ]
     }
-  ]
+  ],
+  "packageKind": "expansion-bank"
 }

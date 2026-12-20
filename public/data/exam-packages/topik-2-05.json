@@ -21,7 +21,11 @@
       "maxAudioPlays": 1,
       "instructionsId": "Dengarkan dialog, berita, dan ceramah akademik tingkat lanjut lalu pilih jawaban paling tepat.",
       "subTypes": [
-        { "id": "topik2-l-main", "label": "Pengumuman, Gagasan Utama & Kuliah (듣기)", "count": 8 }
+        {
+          "id": "topik2-l-main",
+          "label": "Pengumuman, Gagasan Utama & Kuliah (듣기)",
+          "count": 8
+        }
       ],
       "stimuli": [
         {
@@ -33,8 +37,18 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
           "audioLines": [
-            { "speaker": "여자", "role": "female", "text": "박 대리님, 매주 진행하던 주간 회의 시간을 한 시간에서 30분으로 줄이고 자료를 전날 미리 공유해 보니 어떻던가요?", "pauseAfterMs": 420 },
-            { "speaker": "남자", "role": "male", "text": "처음엔 빠듯할 줄 알았는데, 안건을 사전에 읽고 오니까 불필요한 현황 설명 시간이 사라져서 오히려 핵심 결정이 훨씬 빨라졌습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "박 대리님, 매주 진행하던 주간 회의 시간을 한 시간에서 30분으로 줄이고 자료를 전날 미리 공유해 보니 어떻던가요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "처음엔 빠듯할 줄 알았는데, 안건을 사전에 읽고 오니까 불필요한 현황 설명 시간이 사라져서 오히려 핵심 결정이 훨씬 빨라졌습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -46,7 +60,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
           "audioLines": [
-            { "speaker": "기자", "role": "female", "text": "한 자치구에서 운영하는 '생활 물품 수리 센터'가 주민들에게 큰 호응을 얻고 있습니다. 고장 난 우산이나 소형 가전제품을 버리는 대신 저렴한 부품비만 내고 고쳐 쓸 수 있어 폐기물 감축과 가계 절약이라는 일석이조의 효과를 내고 있습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "기자",
+              "role": "female",
+              "text": "한 자치구에서 운영하는 '생활 물품 수리 센터'가 주민들에게 큰 호응을 얻고 있습니다. 고장 난 우산이나 소형 가전제품을 버리는 대신 저렴한 부품비만 내고 고쳐 쓸 수 있어 폐기물 감축과 가계 절약이라는 일석이조의 효과를 내고 있습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -58,8 +77,18 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
           "audioLines": [
-            { "speaker": "남자", "role": "male", "text": "학생들이 과제를 할 때 인공지능 도구를 활용하는 걸 전면 금지해야 하지 않을까요?", "pauseAfterMs": 420 },
-            { "speaker": "여자", "role": "female", "text": "무조건 막기보다는 정보의 진위를 스스로 검증하고 자기 논리로 재구성하는 법을 가르치는 편이 미래 역량을 기르는 데 더 현실적이라고 봅니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "학생들이 과제를 할 때 인공지능 도구를 활용하는 걸 전면 금지해야 하지 않을까요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "무조건 막기보다는 정보의 진위를 스스로 검증하고 자기 논리로 재구성하는 법을 가르치는 편이 미래 역량을 기르는 데 더 현실적이라고 봅니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -71,7 +100,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
           "audioLines": [
-            { "speaker": "교수", "role": "narrator", "text": "산호초는 전체 바다 면적의 1%도 차지하지 않지만, 해양 생물 종의 약 4분의 1이 살아가는 생명의 보고입니다. 그러나 바닷물 수온이 1도만 올라가도 산호가 하얗게 변하며 죽어 가는 백화 현상이 급속히 진행되어 연안 생태계 전체가 연쇄적인 위협을 받고 있습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "교수",
+              "role": "narrator",
+              "text": "산호초는 전체 바다 면적의 1%도 차지하지 않지만, 해양 생물 종의 약 4분의 1이 살아가는 생명의 보고입니다. 그러나 바닷물 수온이 1도만 올라가도 산호가 하얗게 변하며 죽어 가는 백화 현상이 급속히 진행되어 연안 생태계 전체가 연쇄적인 위협을 받고 있습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -83,8 +117,18 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
           "audioLines": [
-            { "speaker": "진행자", "role": "male", "text": "금요일마다 박물관 개관 시간을 밤 10시까지 연장하신 뒤에 관람객 구성에 변화가 있었나요?", "pauseAfterMs": 420 },
-            { "speaker": "큐레이터", "role": "female", "text": "네, 낮에는 오기 힘들었던 직장인 관람객 비율이 두 배 이상 늘었고, 조용한 분위기 속에서 작품 설명을 깊이 듣는 야간 해설 프로그램이 특히 인기가 높습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "진행자",
+              "role": "male",
+              "text": "금요일마다 박물관 개관 시간을 밤 10시까지 연장하신 뒤에 관람객 구성에 변화가 있었나요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "큐레이터",
+              "role": "female",
+              "text": "네, 낮에는 오기 힘들었던 직장인 관람객 비율이 두 배 이상 늘었고, 조용한 분위기 속에서 작품 설명을 깊이 듣는 야간 해설 프로그램이 특히 인기가 높습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -96,7 +140,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
           "audioLines": [
-            { "speaker": "강연자", "role": "male", "text": "일정한 분량을 정해 놓고 여럿이 함께 읽으며 생각을 나누는 '함께 읽기' 모임이 확산하고 있습니다. 혼자 읽을 때는 중도에 포기하기 쉬운 고전이나 두꺼운 인문학 서적도 동료들과 질문과 해석을 주고받다 보면 끝까지 완독하게 될 뿐 아니라 시야를 넓힐 수 있습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "강연자",
+              "role": "male",
+              "text": "일정한 분량을 정해 놓고 여럿이 함께 읽으며 생각을 나누는 '함께 읽기' 모임이 확산하고 있습니다. 혼자 읽을 때는 중도에 포기하기 쉬운 고전이나 두꺼운 인문학 서적도 동료들과 질문과 해석을 주고받다 보면 끝까지 완독하게 될 뿐 아니라 시야를 넓힐 수 있습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -108,8 +157,18 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
           "audioLines": [
-            { "speaker": "남자", "role": "male", "text": "상권 주변 차로를 줄이고 보도를 넓히면 자동차 진입이 어려워져 가게 매출이 떨어지지 않을까요?", "pauseAfterMs": 420 },
-            { "speaker": "여자", "role": "female", "text": "국내외 연구를 보면 오히려 걷기 편한 거리가 조성될수록 사람들의 체류 시간이 늘어나 상가 매출이 평균 15% 이상 증가한 사례가 많았습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "상권 주변 차로를 줄이고 보도를 넓히면 자동차 진입이 어려워져 가게 매출이 떨어지지 않을까요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "국내외 연구를 보면 오히려 걷기 편한 거리가 조성될수록 사람들의 체류 시간이 늘어나 상가 매출이 평균 15% 이상 증가한 사례가 많았습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -121,7 +180,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK II (0.98×)",
           "audioLines": [
-            { "speaker": "여자", "role": "female", "text": "업무 메신저를 쓸 때 급한 일이 아니더라도 '지금 괜찮으세요?'라는 짧은 말만 남기고 본론을 한참 뒤에 보내면 상대방은 불안해하며 기다리게 됩니다. 용건과 기한을 첫 메시지에 명확히 정리해 보내는 것이 서로의 집중 시간을 지켜 주는 배려입니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "업무 메신저를 쓸 때 급한 일이 아니더라도 '지금 괜찮으세요?'라는 짧은 말만 남기고 본론을 한참 뒤에 보내면 상대방은 불안해하며 기다리게 됩니다. 용건과 기한을 첫 메시지에 명확히 정리해 보내는 것이 서로의 집중 시간을 지켜 주는 배려입니다.",
+              "pauseAfterMs": 420
+            }
           ]
         }
       ],
@@ -282,8 +346,16 @@
       "maxAudioPlays": 0,
       "instructionsId": "Selesaikan soal tata bahasa formal, hubungan klausa, gagasan utama, dan penentuan sikap penulis.",
       "subTypes": [
-        { "id": "topik2-r-grammar", "label": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)", "count": 10 },
-        { "id": "topik2-r-main", "label": "Gagasan Utama & Analisis Wacana (읽기)", "count": 6 }
+        {
+          "id": "topik2-r-grammar",
+          "label": "Tata Bahasa & Ekspresi Menengah–Lanjut (문법)",
+          "count": 10
+        },
+        {
+          "id": "topik2-r-main",
+          "label": "Gagasan Utama & Analisis Wacana (읽기)",
+          "count": 6
+        }
       ],
       "stimuli": [
         {
@@ -351,7 +423,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "단기적인 이익에만 매달릴 것이 아니라 장기적인 신뢰 구축에 힘써야 할 (      ).",
-          "choices": ["때다", "탓이다", "나름이다", "뻔하다"],
+          "choices": [
+            "때다",
+            "탓이다",
+            "나름이다",
+            "뻔하다"
+          ],
           "answerIndex": 0,
           "explanationId": "-(으)ㄹ 때다 menyatakan 'kini sudah saatnya melakukan X'."
         },
@@ -364,7 +441,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "타인의 비판을 무조건 공격으로 받아들이기 (      ), 자신을 돌아보는 기회로 삼는 태도가 중요하다.",
-          "choices": ["보다는", "마련이고", "수록", "더니"],
+          "choices": [
+            "보다는",
+            "마련이고",
+            "수록",
+            "더니"
+          ],
           "answerIndex": 0,
           "explanationId": "-기보다는 membandingkan dua sikap ('daripada menerima kritik sebagai serangan, lebih penting menjadikannya cermin diri')."
         },
@@ -377,7 +459,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "이번 연구 결과는 기존의 학설을 뒤집을 만큼 학계에 큰 파장을 (      ).",
-          "choices": ["일으켰다", "따랐다", "멈추었다", "제외했다"],
+          "choices": [
+            "일으켰다",
+            "따랐다",
+            "멈추었다",
+            "제외했다"
+          ],
           "answerIndex": 0,
           "explanationId": "Kolokasi baku: 파장을 일으키다 = menimbulkan guncangan/dampak besar."
         },
@@ -426,7 +513,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "작은 오해가 쌓여 갈등이 깊어지기 전에 서로 솔직하게 대화할 필요가 (      ).",
-          "choices": ["대두되고 있다", "불과하다", "무색하다", "마땅하다"],
+          "choices": [
+            "대두되고 있다",
+            "불과하다",
+            "무색하다",
+            "마땅하다"
+          ],
           "answerIndex": 0,
           "explanationId": "필요가 대두되다 = kebutuhan akan suatu hal mulai mengemuka/mendesak."
         },
@@ -439,7 +531,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "그는 남들보다 출발이 늦었을 뿐이지, 실력만큼은 누구에게도 뒤지지 (      ).",
-          "choices": ["않는다", "못하다", "말았다", "없다"],
+          "choices": [
+            "않는다",
+            "못하다",
+            "말았다",
+            "없다"
+          ],
           "answerIndex": 0,
           "explanationId": "Kolokasi negatif baku: 누구에게도 뒤지지 않는다 (tidak kalah dari siapa pun)."
         },
@@ -452,7 +549,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "급변하는 사회 환경 속에서 과거의 성공 방식만을 고집한다면 도태될 (      ).",
-          "choices": ["수밖에 없다", "리가 없다", "척할 뿐이다", "나름이다"],
+          "choices": [
+            "수밖에 없다",
+            "리가 없다",
+            "척할 뿐이다",
+            "나름이다"
+          ],
           "answerIndex": 0,
           "explanationId": "-(으)ㄹ 수밖에 없다 berarti 'mau tidak mau / pasti akan tersingkir' jika tetap bersikeras memakai cara lama."
         },
@@ -566,5 +668,6 @@
         }
       ]
     }
-  ]
+  ],
+  "packageKind": "expansion-bank"
 }

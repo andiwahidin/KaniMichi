@@ -21,8 +21,16 @@
       "maxAudioPlays": 2,
       "instructionsId": "Dengarkan dialog harian dan pengumuman singkat lalu pilih jawaban yang paling tepat.",
       "subTypes": [
-        { "id": "topik1-l-dialog", "label": "Respons & Dialog Singkat (이어질 말)", "count": 5 },
-        { "id": "topik1-l-detail", "label": "Detail, Lokasi & Tindakan Lanjutan", "count": 5 }
+        {
+          "id": "topik1-l-dialog",
+          "label": "Respons & Dialog Singkat (이어질 말)",
+          "count": 5
+        },
+        {
+          "id": "topik1-l-detail",
+          "label": "Detail, Lokasi & Tindakan Lanjutan",
+          "count": 5
+        }
       ],
       "stimuli": [
         {
@@ -34,7 +42,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
           "audioLines": [
-            { "speaker": "남자", "role": "male", "text": "이번 휴가 때 어디에 가려고 해요?", "pauseAfterMs": 420 }
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "이번 휴가 때 어디에 가려고 해요?",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -46,7 +59,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
           "audioLines": [
-            { "speaker": "여자", "role": "female", "text": "오늘 바람이 많이 불어서 밖이 꽤 춥지요?", "pauseAfterMs": 420 }
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "오늘 바람이 많이 불어서 밖이 꽤 춥지요?",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -58,7 +76,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
           "audioLines": [
-            { "speaker": "남자", "role": "male", "text": "저기요, 죄송하지만 저희 사진 한 장만 찍어 주실 수 있어요?", "pauseAfterMs": 420 }
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "저기요, 죄송하지만 저희 사진 한 장만 찍어 주실 수 있어요?",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -70,7 +93,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
           "audioLines": [
-            { "speaker": "여자", "role": "female", "text": "민재 씨는 가족이 몇 명이에요?", "pauseAfterMs": 420 }
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "민재 씨는 가족이 몇 명이에요?",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -82,7 +110,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
           "audioLines": [
-            { "speaker": "여자", "role": "female", "text": "커피 한 잔 더 드실래요?", "pauseAfterMs": 420 }
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "커피 한 잔 더 드실래요?",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -94,8 +127,18 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
           "audioLines": [
-            { "speaker": "남자", "role": "male", "text": "여기 김치찌개하고 불고기 일인분씩 주세요. 그런데 제가 매운 음식을 잘 못 먹어요.", "pauseAfterMs": 420 },
-            { "speaker": "여자", "role": "female", "text": "네, 알겠습니다. 김치찌개는 덜 맵게 만들어 드릴게요.", "pauseAfterMs": 420 }
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "여기 김치찌개하고 불고기 일인분씩 주세요. 그런데 제가 매운 음식을 잘 못 먹어요.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "네, 알겠습니다. 김치찌개는 덜 맵게 만들어 드릴게요.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -107,9 +150,24 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
           "audioLines": [
-            { "speaker": "여자", "role": "female", "text": "준호 씨, 내일이 지수 씨 생일인데 선물을 뭘로 살까요?", "pauseAfterMs": 420 },
-            { "speaker": "남자", "role": "male", "text": "지수 씨가 요즘 요리에 관심이 많으니까 앞치마를 선물하는 게 좋을 것 같아요.", "pauseAfterMs": 420 },
-            { "speaker": "여자", "role": "female", "text": "맞아요! 그럼 제가 퇴근하고 백화점에 들러서 살게요.", "pauseAfterMs": 420 }
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "준호 씨, 내일이 지수 씨 생일인데 선물을 뭘로 살까요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "지수 씨가 요즘 요리에 관심이 많으니까 앞치마를 선물하는 게 좋을 것 같아요.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "맞아요! 그럼 제가 퇴근하고 백화점에 들러서 살게요.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -121,9 +179,24 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
           "audioLines": [
-            { "speaker": "남자", "role": "male", "text": "아침 수영 반에 등록하고 싶은데 자리가 남았나요?", "pauseAfterMs": 420 },
-            { "speaker": "여자", "role": "female", "text": "오전 여섯 시 반은 마감되었고, 일곱 시 반은 아직 두 자리 남았습니다.", "pauseAfterMs": 420 },
-            { "speaker": "남자", "role": "male", "text": "다행이네요. 그럼 일곱 시 반으로 신청하겠습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "아침 수영 반에 등록하고 싶은데 자리가 남았나요?",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "오전 여섯 시 반은 마감되었고, 일곱 시 반은 아직 두 자리 남았습니다.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "다행이네요. 그럼 일곱 시 반으로 신청하겠습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -135,8 +208,18 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
           "audioLines": [
-            { "speaker": "남자", "role": "male", "text": "여보, 내 방 열쇠 못 봤어요? 식탁 위에 둔 것 같은데 안 보이네요.", "pauseAfterMs": 420 },
-            { "speaker": "여자", "role": "female", "text": "아까 현관 신발장 위에 놓아두는 걸 봤어요. 거기 한번 찾아보세요.", "pauseAfterMs": 420 }
+            {
+              "speaker": "남자",
+              "role": "male",
+              "text": "여보, 내 방 열쇠 못 봤어요? 식탁 위에 둔 것 같은데 안 보이네요.",
+              "pauseAfterMs": 420
+            },
+            {
+              "speaker": "여자",
+              "role": "female",
+              "text": "아까 현관 신발장 위에 놓아두는 걸 봤어요. 거기 한번 찾아보세요.",
+              "pauseAfterMs": 420
+            }
           ]
         },
         {
@@ -148,7 +231,12 @@
           "audioAccentLabel": "Korea Standar (Seoul · ko-KR)",
           "audioSpeedLabel": "Tempo Resmi TOPIK I (0.86×)",
           "audioLines": [
-            { "speaker": "안내원", "role": "female", "text": "매월 마지막 주 수요일은 '문화가 있는 날'입니다. 오늘 저녁 여섯 시부터 아홉 시까지 박물관 특별 전시실에 무료로 입장하실 수 있습니다.", "pauseAfterMs": 420 }
+            {
+              "speaker": "안내원",
+              "role": "female",
+              "text": "매월 마지막 주 수요일은 '문화가 있는 날'입니다. 오늘 저녁 여섯 시부터 아홉 시까지 박물관 특별 전시실에 무료로 입장하실 수 있습니다.",
+              "pauseAfterMs": 420
+            }
           ]
         }
       ],
@@ -345,8 +433,16 @@
       "maxAudioPlays": 0,
       "instructionsId": "Pilih kosakata/tata bahasa paling tepat serta pahami iklan dan bacaan pendek.",
       "subTypes": [
-        { "id": "topik1-r-cloze", "label": "Kosakata, Partikel & Tata Bahasa Rumpang", "count": 9 },
-        { "id": "topik1-r-detail", "label": "Iklan, Pengumuman & Pemahaman Teks", "count": 6 }
+        {
+          "id": "topik1-r-cloze",
+          "label": "Kosakata, Partikel & Tata Bahasa Rumpang",
+          "count": 9
+        },
+        {
+          "id": "topik1-r-detail",
+          "label": "Iklan, Pengumuman & Pemahaman Teks",
+          "count": 6
+        }
       ],
       "stimuli": [
         {
@@ -385,7 +481,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "목이 말라서 냉장고에서 시원한 물을 꺼내 (      ).",
-          "choices": ["마셨습니다", "먹었습니다", "씻었습니다", "만들었습니다"],
+          "choices": [
+            "마셨습니다",
+            "먹었습니다",
+            "씻었습니다",
+            "만들었습니다"
+          ],
           "answerIndex": 0,
           "explanationId": "Untuk air minum (물), kata kerjanya wajib 마시다 (마셨습니다)."
         },
@@ -398,7 +499,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "내일 아침 일찍 일어나야 하니까 오늘은 일찍 (      ) 합니다.",
-          "choices": ["자야", "자도", "자면", "자고"],
+          "choices": [
+            "자야",
+            "자도",
+            "자면",
+            "자고"
+          ],
           "answerIndex": 0,
           "explanationId": "-아/어야 하다 menyatakan keharusan ('harus tidur lebih awal')."
         },
@@ -411,7 +517,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "버스를 기다리는 동안 심심해서 휴대 전화로 뉴스를 (      ).",
-          "choices": ["읽었습니다", "들었습니다", "적었습니다", "보냈습니다"],
+          "choices": [
+            "읽었습니다",
+            "들었습니다",
+            "적었습니다",
+            "보냈습니다"
+          ],
           "answerIndex": 0,
           "explanationId": "Membaca berita di ponsel = 뉴스를 읽었습니다."
         },
@@ -424,7 +535,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "도서관 안에서는 다른 사람에게 방해가 되니까 크게 이야기하면 (      ).",
-          "choices": ["안 됩니다", "됩니다", "모릅니다", "없습니다"],
+          "choices": [
+            "안 됩니다",
+            "됩니다",
+            "모릅니다",
+            "없습니다"
+          ],
           "answerIndex": 0,
           "explanationId": "-(으)면 안 되다 menyatakan larangan ('tidak boleh berbicara keras di dalam perpustakaan')."
         },
@@ -437,7 +553,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "어제 산 운동화가 너무 편해서 매일 신고 (      ).",
-          "choices": ["다닙니다", "옵니다", "보냅니다", "기다립니다"],
+          "choices": [
+            "다닙니다",
+            "옵니다",
+            "보냅니다",
+            "기다립니다"
+          ],
           "answerIndex": 0,
           "explanationId": "신고 다니다 berarti pergi ke mana-mana sambil memakai (sepatu)."
         },
@@ -450,7 +571,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "시험 문제가 생각보다 (      ) 금방 다 풀 수 있었습니다.",
-          "choices": ["쉬워서", "어려워서", "무거워서", "복잡해서"],
+          "choices": [
+            "쉬워서",
+            "어려워서",
+            "무거워서",
+            "복잡해서"
+          ],
           "answerIndex": 0,
           "explanationId": "Karena cepat selesai dikerjakan (금방 다 풀 수 있었습니다), soal ujiannya mudah (쉽다 → 쉬워서)."
         },
@@ -463,7 +589,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "지금 밖에 비가 많이 (      ) 우산을 쓰고 나가세요.",
-          "choices": ["오니까", "왔지만", "오거나", "오려면"],
+          "choices": [
+            "오니까",
+            "왔지만",
+            "오거나",
+            "오려면"
+          ],
           "answerIndex": 0,
           "explanationId": "-(으)니까 memberi alasan di depan kalimat perintah ('karena hujan deras, bawalah payung')."
         },
@@ -476,7 +607,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "이번 주말에 고향 친구가 서울에 와서 공항에 (      ) 나갈 예정입니다.",
-          "choices": ["마중", "배웅", "도착", "출발"],
+          "choices": [
+            "마중",
+            "배웅",
+            "도착",
+            "출발"
+          ],
           "answerIndex": 0,
           "explanationId": "마중 나가다 = pergi menjemput kedatangan tamu/teman di bandara (lawannya 배웅 = mengantar pulang)."
         },
@@ -489,7 +625,12 @@
           "format": "cloze",
           "prompt": "(      )에 들어갈 가장 알맞은 것을 고르십시오.",
           "promptSub": "한국어 실력을 빨리 늘리고 싶으면 한국 친구들과 자주 (      ).",
-          "choices": ["이야기해 보세요", "이야기하지 마세요", "이야기할 뻔했어요", "이야기하기 싫어요"],
+          "choices": [
+            "이야기해 보세요",
+            "이야기하지 마세요",
+            "이야기할 뻔했어요",
+            "이야기하기 싫어요"
+          ],
           "answerIndex": 0,
           "explanationId": "-아/어 보세요 memberi saran ('cobalah sering mengobrol dengan teman Korea')."
         },
@@ -520,7 +661,12 @@
           "format": "mcq",
           "stimulusId": "topik-1-05-read-1",
           "prompt": "할인 행사에서 50,000원짜리 운동화를 한 켤레 사면 얼마를 내야 합니까?",
-          "choices": ["40,000원", "45,000원", "35,000원", "50,000원"],
+          "choices": [
+            "40,000원",
+            "45,000원",
+            "35,000원",
+            "50,000원"
+          ],
           "answerIndex": 0,
           "explanationId": "Diskon 20% dari 50.000 won adalah potongan 10.000 won, sehingga bayar 40.000 won."
         },
@@ -598,5 +744,6 @@
         }
       ]
     }
-  ]
+  ],
+  "packageKind": "expansion-bank"
 }

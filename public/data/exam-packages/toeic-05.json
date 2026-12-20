@@ -110,7 +110,7 @@
           "kind": "audio",
           "title": "Part 3 · Reordering Warehouse Packaging Labels",
           "audioLocale": "en-US",
-          "audioRate": 1.0,
+          "audioRate": 1,
           "audioAccentLabel": "Multi-Aksen US & UK",
           "audioSpeedLabel": "Tempo Resmi TOEIC (1.00×)",
           "audioLines": [
@@ -149,7 +149,7 @@
           "kind": "audio",
           "title": "Part 4 · Corporate Briefing: Travel Expense Policy Update",
           "audioLocale": "en-US",
-          "audioRate": 1.0,
+          "audioRate": 1,
           "audioAccentLabel": "US Corporate (en-US)",
           "audioSpeedLabel": "Tempo Resmi TOEIC (1.00×)",
           "audioLines": [
@@ -977,5 +977,6 @@
         }
       ]
     }
-  ]
+  ],
+  "packageKind": "expansion-bank"
 }

@@ -36,22 +36,50 @@ export interface CalculatedExamScoreResult {
   statusDetail: string;
 }
 
-function rawToIeltsBand(raw: number, maxRaw: number): number {
-  const ratio = maxRaw > 0 ? Math.max(0, Math.min(1, raw / maxRaw)) : 0;
-  // Calibrated to official IELTS Academic Listening/Reading raw-to-band curve
-  if (ratio >= 0.975) return 9.0;
-  if (ratio >= 0.9) return 8.5;
-  if (ratio >= 0.85) return 8.0;
-  if (ratio >= 0.775) return 7.5;
-  if (ratio >= 0.725) return 7.0;
-  if (ratio >= 0.65) return 6.5;
-  if (ratio >= 0.575) return 6.0;
-  if (ratio >= 0.475) return 5.5;
-  if (ratio >= 0.375) return 5.0;
-  if (ratio >= 0.3) return 4.5;
-  if (ratio >= 0.225) return 4.0;
-  if (ratio >= 0.15) return 3.5;
-  return 3.0;
+function rawToIeltsBand(raw: number, maxRaw: number, kind: 'listening' | 'reading' = 'reading'): number {
+  const raw40 = maxRaw > 0 ? Math.max(0, Math.min(40, Math.round((raw / maxRaw) * 40))) : 0;
+  if (kind === 'listening') {
+    if (raw40 >= 39) return 9.0;
+    if (raw40 >= 37) return 8.5;
+    if (raw40 >= 35) return 8.0;
+    if (raw40 >= 32) return 7.5;
+    if (raw40 >= 30) return 7.0;
+    if (raw40 >= 26) return 6.5;
+    if (raw40 >= 23) return 6.0;
+    if (raw40 >= 18) return 5.5;
+    if (raw40 >= 16) return 5.0;
+    if (raw40 >= 13) return 4.5;
+    if (raw40 >= 10) return 4.0;
+    if (raw40 >= 8) return 3.5;
+    if (raw40 >= 6) return 3.0;
+    if (raw40 >= 4) return 2.5;
+    return raw40 > 0 ? 2.0 : 0;
+  }
+  if (raw40 >= 39) return 9.0;
+  if (raw40 >= 37) return 8.5;
+  if (raw40 >= 35) return 8.0;
+  if (raw40 >= 33) return 7.5;
+  if (raw40 >= 30) return 7.0;
+  if (raw40 >= 27) return 6.5;
+  if (raw40 >= 23) return 6.0;
+  if (raw40 >= 19) return 5.5;
+  if (raw40 >= 15) return 5.0;
+  if (raw40 >= 13) return 4.5;
+  if (raw40 >= 10) return 4.0;
+  if (raw40 >= 8) return 3.5;
+  if (raw40 >= 6) return 3.0;
+  if (raw40 >= 4) return 2.5;
+  return raw40 > 0 ? 2.0 : 0;
+}
+
+function interpPts(x: number, pts: readonly [number, number][]): number {
+  const v = Math.max(0, Math.min(1, x));
+  for (let i = 1; i < pts.length; i += 1) {
+    const [x1, y1] = pts[i - 1];
+    const [x2, y2] = pts[i];
+    if (v <= x2) return y1 + ((v - x1) / (x2 - x1 || 1)) * (y2 - y1);
+  }
+  return pts[pts.length - 1][1];
 }
 
 export function calculateInteractiveScore(
@@ -66,7 +94,14 @@ export function calculateInteractiveScore(
     if (scoring.mode === 'jlpt-irt-180') {
       scaledScore = Math.round(ratio * sec.maxScaled);
     } else if (scoring.mode === 'scaled-677') {
-      scaledScore = Math.round(31 + ratio * (sec.maxScaled - 31));
+      const idLow = sec.id.toLowerCase();
+      const curve: readonly [number, number][] =
+        idLow.includes('struct') || idLow.includes('tarakib')
+          ? [[0, 31], [0.25, 34], [0.375, 38], [0.5, 44], [0.625, 49], [0.75, 53], [0.875, 58], [0.95, 64], [1, 68]]
+          : idLow.includes('read') || idLow.includes('qira') || idLow.includes('maqru')
+          ? [[0, 31], [0.2, 35], [0.3, 40], [0.4, 43], [0.5, 46], [0.6, 49], [0.7, 52], [0.8, 55], [0.9, 61], [0.96, 65], [1, 67]]
+          : [[0, 31], [0.2, 35], [0.3, 41], [0.4, 47], [0.5, 49], [0.6, 52], [0.7, 54], [0.8, 57], [0.9, 63], [0.96, 66], [1, 68]];
+      scaledScore = Math.max(31, Math.min(sec.maxScaled, Math.round(interpPts(ratio, curve))));
     } else if (scoring.mode === 'ibt-adaptive-2026') {
       // raw 0..60 maps to 1.0..6.0 in 0.5 increments
       const exact = 1.0 + (raw / 60) * 5.0;
@@ -75,13 +110,18 @@ export function calculateInteractiveScore(
       if (sec.maxRaw === 18) {
         scaledScore = Math.min(9.0, Math.max(0, Math.round((raw / 2) * 2) / 2));
       } else {
-        scaledScore = rawToIeltsBand(raw, sec.maxRaw);
+        const isListen = sec.id.toLowerCase().includes('listen');
+        scaledScore = rawToIeltsBand(raw, sec.maxRaw, isListen ? 'listening' : 'reading');
       }
     } else if (scoring.mode === 'topik-200' || scoring.mode === 'topik-300') {
       scaledScore = Math.round(ratio * sec.maxScaled);
     } else {
-      // toeic-990 (5..495 in steps of 5)
-      scaledScore = Math.min(495, Math.max(5, Math.round((5 + ratio * 490) / 5) * 5));
+      // toeic-990 (5..495 in steps of 5, calibrated ETS curve)
+      const isListen = sec.id.toLowerCase().includes('listen');
+      const curve: readonly [number, number][] = isListen
+        ? [[0, 5], [0.15, 25], [0.3, 80], [0.45, 165], [0.6, 260], [0.7, 325], [0.8, 395], [0.88, 445], [0.95, 495], [1, 495]]
+        : [[0, 5], [0.15, 15], [0.3, 60], [0.45, 140], [0.6, 235], [0.7, 295], [0.8, 365], [0.9, 435], [0.97, 490], [1, 495]];
+      scaledScore = Math.min(495, Math.max(5, Math.round(interpPts(ratio, curve) / 5) * 5));
     }
 
     const sectionPassed =
@@ -113,15 +153,27 @@ export function calculateInteractiveScore(
     const avg =
       sectionResults.reduce((acc, s) => acc + s.scaledScore, 0) /
       Math.max(1, sectionResults.length);
-    totalScore = Math.round(avg * 2) / 2;
-    const equiv120 = Math.min(120, Math.max(0, Math.round(((totalScore - 1) / 5) * 120)));
+    totalScore = Math.min(6.0, Math.max(1.0, Math.floor(avg * 2 + 0.5 + 1e-9) / 2));
+    const ETS_CONCORDANCE: Record<string, string> = {
+      '6.0': '114–120 / 120 (CEFR C2)',
+      '5.5': '107–113 / 120 (CEFR C1)',
+      '5.0': '95–106 / 120 (CEFR C1)',
+      '4.5': '86–94 / 120 (CEFR B2)',
+      '4.0': '72–85 / 120 (CEFR B2)',
+      '3.5': '58–71 / 120 (CEFR B1)',
+      '3.0': '44–57 / 120 (CEFR B1)',
+      '2.5': '32–43 / 120 (CEFR A2)',
+      '2.0': '19–31 / 120 (CEFR A2)',
+      '1.5': '10–18 / 120 (CEFR A1)',
+      '1.0': '0–9 / 120 (CEFR A1)',
+    };
     totalDisplay = `${totalScore.toFixed(1)} / 6.0`;
-    secondaryDisplay = `Setara transisi ≈ ${equiv120} / 120`;
+    secondaryDisplay = `Setara konkordansi ETS: ${ETS_CONCORDANCE[totalScore.toFixed(1)] ?? '0–120 / 120'}`;
   } else if (scoring.mode === 'ielts-band-9') {
     const avg =
       sectionResults.reduce((acc, s) => acc + s.scaledScore, 0) /
       Math.max(1, sectionResults.length);
-    totalScore = Math.round(avg * 2) / 2;
+    totalScore = Math.min(9.0, Math.max(0, Math.floor(avg * 2 + 0.5 + 1e-9) / 2));
     totalDisplay = `Band ${totalScore.toFixed(1)}`;
   } else if (scoring.mode === 'topik-200') {
     totalScore = sectionResults.reduce((acc, s) => acc + s.scaledScore, 0);

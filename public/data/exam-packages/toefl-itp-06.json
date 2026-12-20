@@ -585,15 +585,37 @@
           "prompt": "A series of volcanic <u>eruptions</u> (A) in the Pacific Rim <u>have</u> (B) altered regional atmospheric temperatures <u>for</u> (C) several <u>months</u> (D).",
           "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
           "errorSentenceParts": [
-            { "text": "A series of volcanic " },
-            { "text": "eruptions", "segment": "A" },
-            { "text": " in the Pacific Rim " },
-            { "text": "have", "segment": "B" },
-            { "text": " altered regional atmospheric temperatures " },
-            { "text": "for", "segment": "C" },
-            { "text": " several " },
-            { "text": "months", "segment": "D" },
-            { "text": "." }
+            {
+              "text": "A series of volcanic "
+            },
+            {
+              "text": "eruptions",
+              "segment": "A"
+            },
+            {
+              "text": " in the Pacific Rim "
+            },
+            {
+              "text": "have",
+              "segment": "B"
+            },
+            {
+              "text": " altered regional atmospheric temperatures "
+            },
+            {
+              "text": "for",
+              "segment": "C"
+            },
+            {
+              "text": " several "
+            },
+            {
+              "text": "months",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
           ],
           "choices": [
             "(A) eruptions",
@@ -614,15 +636,37 @@
           "prompt": "The curator insisted that each fragile manuscript <u>is stored</u> (A) in an acid-free folder <u>inside</u> (B) a climate-controlled <u>vault</u> (C) <u>at all times</u> (D).",
           "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
           "errorSentenceParts": [
-            { "text": "The curator insisted that each fragile manuscript " },
-            { "text": "is stored", "segment": "A" },
-            { "text": " in an acid-free folder " },
-            { "text": "inside", "segment": "B" },
-            { "text": " a climate-controlled " },
-            { "text": "vault", "segment": "C" },
-            { "text": " " },
-            { "text": "at all times", "segment": "D" },
-            { "text": "." }
+            {
+              "text": "The curator insisted that each fragile manuscript "
+            },
+            {
+              "text": "is stored",
+              "segment": "A"
+            },
+            {
+              "text": " in an acid-free folder "
+            },
+            {
+              "text": "inside",
+              "segment": "B"
+            },
+            {
+              "text": " a climate-controlled "
+            },
+            {
+              "text": "vault",
+              "segment": "C"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "at all times",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
           ],
           "choices": [
             "(A) is stored",
@@ -643,15 +687,37 @@
           "prompt": "Modern geothermal turbines convert underground steam <u>into</u> (A) electricity more <u>quiet</u> (B) and <u>consistently</u> (C) than wind <u>installations</u> (D).",
           "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
           "errorSentenceParts": [
-            { "text": "Modern geothermal turbines convert underground steam " },
-            { "text": "into", "segment": "A" },
-            { "text": " electricity more " },
-            { "text": "quiet", "segment": "B" },
-            { "text": " and " },
-            { "text": "consistently", "segment": "C" },
-            { "text": " than wind " },
-            { "text": "installations", "segment": "D" },
-            { "text": "." }
+            {
+              "text": "Modern geothermal turbines convert underground steam "
+            },
+            {
+              "text": "into",
+              "segment": "A"
+            },
+            {
+              "text": " electricity more "
+            },
+            {
+              "text": "quiet",
+              "segment": "B"
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "consistently",
+              "segment": "C"
+            },
+            {
+              "text": " than wind "
+            },
+            {
+              "text": "installations",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
           ],
           "choices": [
             "(A) into",
@@ -672,15 +738,37 @@
           "prompt": "Alike <u>their</u> (A) nocturnal relatives, desert tortoises <u>retreat</u> (B) into cool burrows <u>during</u> (C) the hottest <u>hours</u> (D) of midday.",
           "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
           "errorSentenceParts": [
-            { "text": "" },
-            { "text": "Alike their", "segment": "A" },
-            { "text": " nocturnal relatives, desert tortoises " },
-            { "text": "retreat", "segment": "B" },
-            { "text": " into cool burrows " },
-            { "text": "during", "segment": "C" },
-            { "text": " the hottest " },
-            { "text": "hours", "segment": "D" },
-            { "text": " of midday." }
+            {
+              "text": ""
+            },
+            {
+              "text": "Alike their",
+              "segment": "A"
+            },
+            {
+              "text": " nocturnal relatives, desert tortoises "
+            },
+            {
+              "text": "retreat",
+              "segment": "B"
+            },
+            {
+              "text": " into cool burrows "
+            },
+            {
+              "text": "during",
+              "segment": "C"
+            },
+            {
+              "text": " the hottest "
+            },
+            {
+              "text": "hours",
+              "segment": "D"
+            },
+            {
+              "text": " of midday."
+            }
           ],
           "choices": [
             "(A) Alike their",
@@ -701,15 +789,37 @@
           "prompt": "The economic historian compiled <u>a large amount</u> (A) of medieval shipping <u>records</u> (B) to estimate <u>annual</u> (C) grain <u>imports</u> (D).",
           "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
           "errorSentenceParts": [
-            { "text": "The economic historian compiled " },
-            { "text": "a large amount", "segment": "A" },
-            { "text": " of medieval shipping " },
-            { "text": "records", "segment": "B" },
-            { "text": " to estimate " },
-            { "text": "annual", "segment": "C" },
-            { "text": " grain " },
-            { "text": "imports", "segment": "D" },
-            { "text": "." }
+            {
+              "text": "The economic historian compiled "
+            },
+            {
+              "text": "a large amount",
+              "segment": "A"
+            },
+            {
+              "text": " of medieval shipping "
+            },
+            {
+              "text": "records",
+              "segment": "B"
+            },
+            {
+              "text": " to estimate "
+            },
+            {
+              "text": "annual",
+              "segment": "C"
+            },
+            {
+              "text": " grain "
+            },
+            {
+              "text": "imports",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
           ],
           "choices": [
             "(A) a large amount",
@@ -730,15 +840,37 @@
           "prompt": "Founded in 1898, the coastal marine station <u>is</u> (A) one of the <u>oldest</u> (B) continuously operating <u>laboratory</u> (C) in North <u>America</u> (D).",
           "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
           "errorSentenceParts": [
-            { "text": "Founded in 1898, the coastal marine station " },
-            { "text": "is", "segment": "A" },
-            { "text": " one of the " },
-            { "text": "oldest", "segment": "B" },
-            { "text": " continuously operating " },
-            { "text": "laboratory", "segment": "C" },
-            { "text": " in North " },
-            { "text": "America", "segment": "D" },
-            { "text": "." }
+            {
+              "text": "Founded in 1898, the coastal marine station "
+            },
+            {
+              "text": "is",
+              "segment": "A"
+            },
+            {
+              "text": " one of the "
+            },
+            {
+              "text": "oldest",
+              "segment": "B"
+            },
+            {
+              "text": " continuously operating "
+            },
+            {
+              "text": "laboratory",
+              "segment": "C"
+            },
+            {
+              "text": " in North "
+            },
+            {
+              "text": "America",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
           ],
           "choices": [
             "(A) is",
@@ -759,15 +891,37 @@
           "prompt": "<u>Because</u> (A) the copper alloy lacked sufficient tin, early bronze chisels bent <u>easy</u> (B) when workers struck <u>granite</u> (C) blocks with heavy <u>mallets</u> (D).",
           "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
           "errorSentenceParts": [
-            { "text": "" },
-            { "text": "Because", "segment": "A" },
-            { "text": " the copper alloy lacked sufficient tin, early bronze chisels bent " },
-            { "text": "easy", "segment": "B" },
-            { "text": " when workers struck " },
-            { "text": "granite", "segment": "C" },
-            { "text": " blocks with heavy " },
-            { "text": "mallets", "segment": "D" },
-            { "text": "." }
+            {
+              "text": ""
+            },
+            {
+              "text": "Because",
+              "segment": "A"
+            },
+            {
+              "text": " the copper alloy lacked sufficient tin, early bronze chisels bent "
+            },
+            {
+              "text": "easy",
+              "segment": "B"
+            },
+            {
+              "text": " when workers struck "
+            },
+            {
+              "text": "granite",
+              "segment": "C"
+            },
+            {
+              "text": " blocks with heavy "
+            },
+            {
+              "text": "mallets",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
           ],
           "choices": [
             "(A) Because",
@@ -788,15 +942,37 @@
           "prompt": "The telescope mirror must <u>be polished</u> (A) to microscopic smoothness so that incoming starlight <u>scatters</u> (B) <u>as few</u> (C) as <u>possible</u> (D).",
           "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
           "errorSentenceParts": [
-            { "text": "The telescope mirror must " },
-            { "text": "be polished", "segment": "A" },
-            { "text": " to microscopic smoothness so that incoming starlight " },
-            { "text": "scatters", "segment": "B" },
-            { "text": " " },
-            { "text": "as few", "segment": "C" },
-            { "text": " as " },
-            { "text": "possible", "segment": "D" },
-            { "text": "." }
+            {
+              "text": "The telescope mirror must "
+            },
+            {
+              "text": "be polished",
+              "segment": "A"
+            },
+            {
+              "text": " to microscopic smoothness so that incoming starlight "
+            },
+            {
+              "text": "scatters",
+              "segment": "B"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "as few",
+              "segment": "C"
+            },
+            {
+              "text": " as "
+            },
+            {
+              "text": "possible",
+              "segment": "D"
+            },
+            {
+              "text": "."
+            }
           ],
           "choices": [
             "(A) be polished",
@@ -817,15 +993,37 @@
           "prompt": "Astronomers <u>have</u> (A) discovered an exoplanet <u>whose</u> (B) dense atmosphere consists <u>primarily</u> (C) <u>with</u> (D) silicate vapor.",
           "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
           "errorSentenceParts": [
-            { "text": "Astronomers " },
-            { "text": "have", "segment": "A" },
-            { "text": " discovered an exoplanet " },
-            { "text": "whose", "segment": "B" },
-            { "text": " dense atmosphere consists " },
-            { "text": "primarily", "segment": "C" },
-            { "text": " " },
-            { "text": "with", "segment": "D" },
-            { "text": " silicate vapor." }
+            {
+              "text": "Astronomers "
+            },
+            {
+              "text": "have",
+              "segment": "A"
+            },
+            {
+              "text": " discovered an exoplanet "
+            },
+            {
+              "text": "whose",
+              "segment": "B"
+            },
+            {
+              "text": " dense atmosphere consists "
+            },
+            {
+              "text": "primarily",
+              "segment": "C"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "with",
+              "segment": "D"
+            },
+            {
+              "text": " silicate vapor."
+            }
           ],
           "choices": [
             "(A) have",
@@ -846,15 +1044,37 @@
           "prompt": "<u>Had</u> (A) the irrigation canals <u>been maintained</u> (B) regularly, the oasis settlement <u>would not</u> (C) <u>abandon</u> (D) in the fourteenth century.",
           "promptSub": "Identify the one underlined word or phrase (A), (B), (C), or (D) that must be changed for the sentence to be correct.",
           "errorSentenceParts": [
-            { "text": "" },
-            { "text": "Had", "segment": "A" },
-            { "text": " the irrigation canals " },
-            { "text": "been maintained", "segment": "B" },
-            { "text": " regularly, the oasis settlement " },
-            { "text": "would not", "segment": "C" },
-            { "text": " " },
-            { "text": "abandon", "segment": "D" },
-            { "text": " in the fourteenth century." }
+            {
+              "text": ""
+            },
+            {
+              "text": "Had",
+              "segment": "A"
+            },
+            {
+              "text": " the irrigation canals "
+            },
+            {
+              "text": "been maintained",
+              "segment": "B"
+            },
+            {
+              "text": " regularly, the oasis settlement "
+            },
+            {
+              "text": "would not",
+              "segment": "C"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "abandon",
+              "segment": "D"
+            },
+            {
+              "text": " in the fourteenth century."
+            }
           ],
           "choices": [
             "(A) Had",
@@ -1107,5 +1327,6 @@
         }
       ]
     }
-  ]
+  ],
+  "packageKind": "expansion-bank"
 }

@@ -28,6 +28,8 @@ import { useApp } from '../context/AppContext';
 import {
   clearExamDraft,
   formatExamClock,
+  getOfficialAudioRuleLabel,
+  isFullOfficialPackage,
   isProductiveQuestion,
   isQuestionAnswerCorrect,
   saveExamDraft,
@@ -737,8 +739,16 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-8 space-y-6">
           <div className="space-y-2 border-b border-slate-100 dark:border-slate-800 pb-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-              Ujian Proctored Standar Resmi
+            <p
+              className={`text-xs font-bold uppercase tracking-wider ${
+                isFullOfficialPackage(examPackage)
+                  ? 'text-sky-600 dark:text-sky-400'
+                  : 'text-amber-600 dark:text-amber-400'
+              }`}
+            >
+              {isFullOfficialPackage(examPackage)
+                ? 'Ujian Proctored Standar Resmi'
+                : 'Bank Ekspansi & Latihan Terarah'}
             </p>
             <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight break-words">
               {examPackage.title}
@@ -747,7 +757,10 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
               {examPackage.subtitle}
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600 dark:text-slate-300 font-mono-num">
-              <span>{examPackage.totalQuestions} Soal Utuh</span>
+              <span>
+                {examPackage.totalQuestions}{' '}
+                {isFullOfficialPackage(examPackage) ? 'Soal Utuh' : 'Butir Bank Ekspansi'}
+              </span>
               <span className="text-slate-300 dark:text-slate-700">·</span>
               <span>{Math.round(examPackage.totalDurationSec / 60)} Menit Total</span>
               <span className="text-slate-300 dark:text-slate-700">·</span>
@@ -784,7 +797,11 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                       : sec.sectionKind === 'speaking'
                       ? 'Rekam Suara / Transkrip · Penilaian Rubrik AI'
                       : sec.isListening
-                      ? 'Audio 1× putar · Kunci otomatis'
+                      ? examPackage.variantId === 'topik-2'
+                        ? 'Audio 1× (No. 1–20) / 2× (No. 21–50) · Kunci otomatis'
+                        : sec.maxAudioPlays === 2
+                        ? 'Audio 2× putar · Kunci otomatis'
+                        : 'Audio 1× putar · Kunci otomatis'
                       : 'Timer ketat · Kunci per seksi'}
                   </div>
                 </div>
@@ -823,7 +840,11 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                           : sec.sectionKind === 'speaking'
                           ? 'Rekam Suara / Transkrip · Penilaian Rubrik AI'
                           : sec.isListening
-                          ? 'Audio 1× putar · Kunci otomatis'
+                          ? examPackage.variantId === 'topik-2'
+                            ? 'Audio 1× (No. 1–20) / 2× (No. 21–50) · Kunci otomatis'
+                            : sec.maxAudioPlays === 2
+                            ? 'Audio 2× putar · Kunci otomatis'
+                            : 'Audio 1× putar · Kunci otomatis'
                           : 'Timer ketat · Kunci per seksi'}
                       </td>
                     </tr>
@@ -841,7 +862,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                 Aturan Proctored Ketat
               </div>
               <p className="leading-relaxed">
-                Setiap seksi memiliki timer mandiri dan langsung terkunci setelah diselesaikan atau waktu habis. Audio menyimak hanya diputar <strong>1 kali</strong>. Kunci jawaban &amp; pembahasan baru dibuka setelah seluruh seksi tuntas.
+                Setiap seksi memiliki timer mandiri dan langsung terkunci setelah diselesaikan atau waktu habis. {getOfficialAudioRuleLabel(examPackage.variantId)}. Kunci jawaban &amp; pembahasan baru dibuka setelah seluruh seksi tuntas.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/70 dark:border-sky-900/60 space-y-1.5">
@@ -1046,6 +1067,11 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
               <div className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white font-mono-num tracking-tight break-words">
                 {completedAttempt.scaledLabel}
               </div>
+              {completedAttempt.secondaryScaleNote && (
+                <p className="text-xs sm:text-sm font-semibold text-sky-700 dark:text-sky-400">
+                  {completedAttempt.secondaryScaleNote}
+                </p>
+              )}
               <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
                 {completedAttempt.passed ? (
                   <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
@@ -1641,7 +1667,8 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
   const currentAnswer = answers[currentQuestion.id];
   const isCurrentFlagged = flaggedIds.includes(currentQuestion.id);
   const audioPlaysUsed = currentStimulus ? audioPlayCounts[currentStimulus.id] ?? 0 : 0;
-  const effectiveMaxAudioPlays = currentSection.maxAudioPlays ?? 0;
+  const effectiveMaxAudioPlays =
+    currentStimulus?.maxAudioPlays ?? currentSection.maxAudioPlays ?? 0;
   const isAudioLocked = Boolean(
     hasAudioStimulus && effectiveMaxAudioPlays > 0 && audioPlaysUsed >= effectiveMaxAudioPlays
   );
@@ -2032,6 +2059,7 @@ export const ProctoredExamRunner: React.FC<ProctoredExamRunnerProps> = ({
                   })
                 }
                 speechLocale={currentStimulus?.audioLocale ?? defaultEnLocale}
+                variantId={examPackage.variantId}
               />
             ) : currentQuestion.format === 'short-answer' ? (
               <div className="space-y-2">
