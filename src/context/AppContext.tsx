@@ -28,6 +28,7 @@ import {
   CurriculumItem,
   CurriculumOverride,
   ExtraStudyMode,
+  ReviewHistoryEntry,
   SrsMode,
   SrsStage,
   UserProfile,
@@ -74,6 +75,7 @@ import type {
 import type {
   AdaptivePlacementRecord,
   AiGeneratedQuestionItem,
+  ProficiencySnapshot,
   ProficiencySnapshotSource,
 } from '../types/proficiency';
 import type {
@@ -479,6 +481,69 @@ function mergeCloudAndLocalModules(
 
   let needsCloudPush = false;
 
+  // Merge core JA SRS item progress so local/offline items are never wiped when logging in on another device
+  const jaProgress = mergeRecordByRecency(
+    remote.progress,
+    local.progress,
+    (p) =>
+      (p.lastReviewedAt ?? p.startedAt ?? p.unlockedAt ?? 0) +
+      (p.srsStage ?? 0) * 1000 +
+      (p.meaningCorrect + p.meaningIncorrect + p.readingCorrect + p.readingIncorrect) * 10
+  );
+  if (jaProgress.localContributed) needsCloudPush = true;
+
+  // Merge review history by calendar date keeping max counts per day
+  const historyMap = new Map<string, ReviewHistoryEntry>();
+  for (const h of remote.history ?? []) {
+    historyMap.set(h.date, h);
+  }
+  for (const h of local.history ?? []) {
+    const existing = historyMap.get(h.date);
+    if (!existing) {
+      historyMap.set(h.date, h);
+      needsCloudPush = true;
+    } else {
+      const reviewsCompleted = Math.max(existing.reviewsCompleted, h.reviewsCompleted);
+      const correctCount = Math.max(existing.correctCount, h.correctCount);
+      const lessonsCompleted = Math.max(existing.lessonsCompleted, h.lessonsCompleted);
+      const reviewMinutes = Math.max(existing.reviewMinutes ?? 0, h.reviewMinutes ?? 0) || undefined;
+      const studyMinutes = Math.max(existing.studyMinutes ?? 0, h.studyMinutes ?? 0) || undefined;
+      if (
+        reviewsCompleted > existing.reviewsCompleted ||
+        correctCount > existing.correctCount ||
+        lessonsCompleted > existing.lessonsCompleted ||
+        (reviewMinutes ?? 0) > (existing.reviewMinutes ?? 0) ||
+        (studyMinutes ?? 0) > (existing.studyMinutes ?? 0)
+      ) {
+        historyMap.set(h.date, {
+          date: h.date,
+          reviewsCompleted,
+          correctCount,
+          lessonsCompleted,
+          reviewMinutes,
+          studyMinutes,
+        });
+        needsCloudPush = true;
+      }
+    }
+  }
+  const mergedHistory = Array.from(historyMap.values()).sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  const currentLevel = Math.max(remote.currentLevel ?? 1, local.currentLevel ?? 1);
+  if (currentLevel > (remote.currentLevel ?? 1)) needsCloudPush = true;
+  const totalReviewsDone = Math.max(remote.totalReviewsDone ?? 0, local.totalReviewsDone ?? 0);
+  if (totalReviewsDone > (remote.totalReviewsDone ?? 0)) needsCloudPush = true;
+  const lastActiveDate =
+    [remote.lastActiveDate, local.lastActiveDate]
+      .filter((d): d is string => Boolean(d))
+      .sort()
+      .pop() ?? null;
+  if (lastActiveDate && lastActiveDate !== remote.lastActiveDate) needsCloudPush = true;
+  const streakDays = Math.max(remote.streakDays ?? 0, local.streakDays ?? 0);
+  if (streakDays > (remote.streakDays ?? 0)) needsCloudPush = true;
+
   const grammar = mergeRecordByRecency(
     remote.grammarProgress,
     local.grammarProgress,
@@ -612,12 +677,13 @@ function mergeCloudAndLocalModules(
     needsCloudPush = true;
   }
 
-  let mergedSettings = remote.settings;
-  if (!remote.settings?.aiTutorProfile && local.settings?.aiTutorProfile) {
-    mergedSettings = {
-      ...remote.settings,
-      aiTutorProfile: local.settings.aiTutorProfile,
-    };
+  let mergedSettings = { ...remote.settings };
+  if (!mergedSettings.aiTutorProfile && local.settings?.aiTutorProfile) {
+    mergedSettings.aiTutorProfile = local.settings.aiTutorProfile;
+    needsCloudPush = true;
+  }
+  if (!mergedSettings.browserVoiceOverrides && local.settings?.browserVoiceOverrides) {
+    mergedSettings.browserVoiceOverrides = local.settings.browserVoiceOverrides;
     needsCloudPush = true;
   }
 
@@ -1002,9 +1068,60 @@ function mergeCloudAndLocalModules(
     (a, b) => b.savedAt - a.savedAt
   );
 
+  // Merge proficiencyHistory per language by date (latest recordedAt wins)
+  const proficiencyHistory: Partial<Record<SupportedLanguageId, ProficiencySnapshot[]>> = {};
+  for (const langKey of ['ja', 'en', 'ar', 'ko'] as SupportedLanguageId[]) {
+    const snapMap = new Map<string, ProficiencySnapshot>();
+    for (const s of remote.proficiencyHistory?.[langKey] ?? []) snapMap.set(s.date, s);
+    for (const s of local.proficiencyHistory?.[langKey] ?? []) {
+      const existing = snapMap.get(s.date);
+      if (!existing || s.recordedAt > existing.recordedAt) {
+        snapMap.set(s.date, s);
+        needsCloudPush = true;
+      }
+    }
+    const arr = Array.from(snapMap.values())
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(-90);
+    if (arr.length > 0) proficiencyHistory[langKey] = arr;
+  }
+
+  // Merge adaptivePlacementHistory by id
+  const placementMap = new Map<string, AdaptivePlacementRecord>();
+  for (const item of remote.adaptivePlacementHistory ?? []) placementMap.set(item.id, item);
+  for (const item of local.adaptivePlacementHistory ?? []) {
+    if (!placementMap.has(item.id)) {
+      placementMap.set(item.id, item);
+      needsCloudPush = true;
+    }
+  }
+  const adaptivePlacementHistory = Array.from(placementMap.values())
+    .sort((a, b) => b.completedAt - a.completedAt)
+    .slice(0, 40);
+
+  // Merge aiQuestionBank by id (keeping latest 150)
+  const aiBankMap = new Map<string, AiGeneratedQuestionItem>();
+  for (const item of remote.aiQuestionBank ?? []) aiBankMap.set(item.id, item);
+  for (const item of local.aiQuestionBank ?? []) {
+    const existing = aiBankMap.get(item.id);
+    if (!existing || item.timesPracticed > existing.timesPracticed) {
+      aiBankMap.set(item.id, item);
+      needsCloudPush = true;
+    }
+  }
+  const aiQuestionBank = Array.from(aiBankMap.values())
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .slice(0, 150);
+
   return {
     merged: {
       ...remote,
+      currentLevel,
+      progress: jaProgress.merged,
+      history: mergedHistory,
+      streakDays,
+      lastActiveDate,
+      totalReviewsDone,
       settings: mergedSettings,
       grammarProgress: grammar.merged,
       kanaVocabProgress: kanaVocab.merged,
@@ -1025,6 +1142,9 @@ function mergeCloudAndLocalModules(
       diagnosticHistory,
       activeLabHistory,
       dailyMissionProgress,
+      proficiencyHistory,
+      adaptivePlacementHistory,
+      aiQuestionBank,
       examGuideProgress,
       dailyPlanProgress,
       topicMasteryProgress,
@@ -4290,6 +4410,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const signOutCloud = async () => {
     if (!supabase) return;
+    // Flush any pending debounced cloud write BEFORE signing out so recent progress is never lost
+    if (
+      cloudUser &&
+      cloudHydratedUserRef.current === cloudUser.id &&
+      hasPendingCloudSaveRef.current &&
+      stateRef.current
+    ) {
+      hasPendingCloudSaveRef.current = false;
+      try {
+        await saveCloudSrsState(cloudUser.id, stateRef.current);
+      } catch {
+        // Proceed with sign-out even if network is temporarily offline
+      }
+    }
     await supabase.auth.signOut();
     cloudHydratedUserRef.current = null;
     setCloudUser(null);
@@ -4308,9 +4442,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCloudSyncing(true);
     setCloudError(null);
     try {
-      await saveCloudSrsState(cloudUser.id, state);
+      // Pull & merge remote state first so clicking Sync on a fresh device NEVER overwrites cloud data
+      const remoteState = await fetchCloudSrsState(cloudUser.id);
+      let stateToSave = stateRef.current ?? state;
+      if (remoteState) {
+        const { merged } = mergeCloudAndLocalModules(remoteState, stateToSave);
+        stateToSave = baseDataset
+          ? reconcileUnlocksAndLevelUp(merged, baseDataset).nextState
+          : merged;
+        skipNextCloudSaveRef.current = true;
+        setState(stateToSave);
+      }
+      if (stateToSave) {
+        hasPendingCloudSaveRef.current = false;
+        await saveCloudSrsState(cloudUser.id, stateToSave);
+      }
+      cloudHydratedUserRef.current = cloudUser.id;
       setLastCloudSyncAt(Date.now());
-      return { ok: true, message: 'Progres berhasil disinkronkan ke Supabase.' };
+      return { ok: true, message: 'Seluruh progres berhasil disinkronkan dua arah dengan Supabase.' };
     } catch (err) {
       const msg =
         err instanceof Error ? err.message : 'Gagal menyinkronkan ke Supabase.';

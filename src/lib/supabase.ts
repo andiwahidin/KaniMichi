@@ -197,6 +197,24 @@ interface CloudModuleProgressPayload {
   langStudioHistory?: UserState['langStudioHistory'];
   langMockExamHistory?: UserState['langMockExamHistory'];
   aiTutorHistory?: UserState['aiTutorHistory'];
+  // Previously omitted fields (caused progress loss on new device / cleared cache!)
+  fullExamAttempts?: UserState['fullExamAttempts'];
+  examComponentStats?: UserState['examComponentStats'];
+  examDrillingHistory?: UserState['examDrillingHistory'];
+  examWrongQuestionIds?: UserState['examWrongQuestionIds'];
+  examStudyPlans?: UserState['examStudyPlans'];
+  diagnosticHistory?: UserState['diagnosticHistory'];
+  activeLabHistory?: UserState['activeLabHistory'];
+  dailyMissionProgress?: UserState['dailyMissionProgress'];
+  proficiencyHistory?: UserState['proficiencyHistory'];
+  adaptivePlacementHistory?: UserState['adaptivePlacementHistory'];
+  aiQuestionBank?: UserState['aiQuestionBank'];
+  examGuideProgress?: UserState['examGuideProgress'];
+  dailyPlanProgress?: UserState['dailyPlanProgress'];
+  topicMasteryProgress?: UserState['topicMasteryProgress'];
+  topicDrillProgress?: UserState['topicDrillProgress'];
+  scriptBootcampProgress?: UserState['scriptBootcampProgress'];
+  savedGlossaryWords?: UserState['savedGlossaryWords'];
 }
 
 type CloudSettingsRow = UserState['settings'] & {
@@ -286,6 +304,37 @@ export async function fetchCloudSrsState(
     aiTutorHistory: Array.isArray(modules?.aiTutorHistory)
       ? modules.aiTutorHistory
       : undefined,
+    fullExamAttempts: Array.isArray(modules?.fullExamAttempts)
+      ? modules.fullExamAttempts
+      : undefined,
+    examComponentStats: modules?.examComponentStats,
+    examDrillingHistory: Array.isArray(modules?.examDrillingHistory)
+      ? modules.examDrillingHistory
+      : undefined,
+    examWrongQuestionIds: modules?.examWrongQuestionIds,
+    examStudyPlans: modules?.examStudyPlans,
+    diagnosticHistory: Array.isArray(modules?.diagnosticHistory)
+      ? modules.diagnosticHistory
+      : undefined,
+    activeLabHistory: Array.isArray(modules?.activeLabHistory)
+      ? modules.activeLabHistory
+      : undefined,
+    dailyMissionProgress: modules?.dailyMissionProgress,
+    proficiencyHistory: modules?.proficiencyHistory,
+    adaptivePlacementHistory: Array.isArray(modules?.adaptivePlacementHistory)
+      ? modules.adaptivePlacementHistory
+      : undefined,
+    aiQuestionBank: Array.isArray(modules?.aiQuestionBank)
+      ? modules.aiQuestionBank
+      : undefined,
+    examGuideProgress: modules?.examGuideProgress,
+    dailyPlanProgress: modules?.dailyPlanProgress,
+    topicMasteryProgress: modules?.topicMasteryProgress,
+    topicDrillProgress: modules?.topicDrillProgress,
+    scriptBootcampProgress: modules?.scriptBootcampProgress,
+    savedGlossaryWords: Array.isArray(modules?.savedGlossaryWords)
+      ? modules.savedGlossaryWords
+      : undefined,
     history: Array.isArray(row.history) ? row.history : [],
     settings: {
       lessonBatchSize: rawSettings.lessonBatchSize ?? 5,
@@ -301,6 +350,9 @@ export async function fetchCloudSrsState(
       activeLanguage: rawSettings.activeLanguage ?? 'all',
       englishAccent: rawSettings.englishAccent ?? 'en-US',
       arabicShowHarakat: rawSettings.arabicShowHarakat ?? true,
+      listeningVoiceEngine: rawSettings.listeningVoiceEngine ?? 'neural-free',
+      listeningPrefetchNext: rawSettings.listeningPrefetchNext ?? true,
+      browserVoiceOverrides: rawSettings.browserVoiceOverrides,
       aiTutorProfile: rawSettings.aiTutorProfile,
     },
     streakDays: row.streak_days ?? 0,
@@ -315,19 +367,44 @@ export async function saveCloudSrsState(
   state: UserState
 ): Promise<void> {
   if (!supabase) return;
+  const cappedProficiency: UserState['proficiencyHistory'] = {};
+  for (const [langKey, snaps] of Object.entries(state.proficiencyHistory ?? {})) {
+    if (Array.isArray(snaps)) {
+      cappedProficiency[langKey as keyof NonNullable<UserState['proficiencyHistory']>] =
+        snaps.slice(-90);
+    }
+  }
+
   const moduleProgress: CloudModuleProgressPayload = {
     grammarProgress: state.grammarProgress ?? {},
     kanaVocabProgress: state.kanaVocabProgress ?? {},
     readingProgress: state.readingProgress ?? {},
     listeningProgress: state.listeningProgress ?? {},
-    mockExamHistory: state.mockExamHistory ?? [],
+    mockExamHistory: (state.mockExamHistory ?? []).slice(0, 30),
     writingProgress: state.writingProgress ?? {},
     pronunciationProgress: state.pronunciationProgress,
     langSrsProgress: state.langSrsProgress ?? {},
     langPracticeProgress: state.langPracticeProgress ?? {},
-    langStudioHistory: state.langStudioHistory ?? [],
-    langMockExamHistory: state.langMockExamHistory ?? [],
+    langStudioHistory: (state.langStudioHistory ?? []).slice(0, 50),
+    langMockExamHistory: (state.langMockExamHistory ?? []).slice(0, 50),
     aiTutorHistory: (state.aiTutorHistory ?? []).slice(-40),
+    fullExamAttempts: (state.fullExamAttempts ?? []).slice(0, 60),
+    examComponentStats: state.examComponentStats ?? {},
+    examDrillingHistory: (state.examDrillingHistory ?? []).slice(0, 80),
+    examWrongQuestionIds: state.examWrongQuestionIds ?? {},
+    examStudyPlans: state.examStudyPlans ?? {},
+    diagnosticHistory: (state.diagnosticHistory ?? []).slice(0, 60),
+    activeLabHistory: (state.activeLabHistory ?? []).slice(0, 100),
+    dailyMissionProgress: state.dailyMissionProgress ?? {},
+    proficiencyHistory: cappedProficiency,
+    adaptivePlacementHistory: (state.adaptivePlacementHistory ?? []).slice(0, 40),
+    aiQuestionBank: (state.aiQuestionBank ?? []).slice(-150),
+    examGuideProgress: state.examGuideProgress ?? {},
+    dailyPlanProgress: state.dailyPlanProgress ?? {},
+    topicMasteryProgress: state.topicMasteryProgress ?? {},
+    topicDrillProgress: state.topicDrillProgress ?? {},
+    scriptBootcampProgress: state.scriptBootcampProgress ?? {},
+    savedGlossaryWords: (state.savedGlossaryWords ?? []).slice(0, 300),
   };
 
   const payload: UserSrsRow = {
@@ -350,6 +427,9 @@ export async function saveCloudSrsState(
       activeLanguage: state.settings.activeLanguage ?? 'all',
       englishAccent: state.settings.englishAccent ?? 'en-US',
       arabicShowHarakat: state.settings.arabicShowHarakat ?? true,
+      listeningVoiceEngine: state.settings.listeningVoiceEngine ?? 'neural-free',
+      listeningPrefetchNext: state.settings.listeningPrefetchNext ?? true,
+      browserVoiceOverrides: state.settings.browserVoiceOverrides,
       aiTutorProfile: state.settings.aiTutorProfile,
       _moduleProgress: moduleProgress,
     },
