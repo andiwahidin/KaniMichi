@@ -13,6 +13,10 @@ import {
 } from '../utils/srs';
 import { useAutoTranslateCurriculumItems } from '../utils/idTranslator';
 import { useVocabEnrichment } from '../utils/vocabEnricher';
+import {
+  formatDualLabelLine,
+  getDualLabelForJaCurriculum,
+} from '../utils/dualLabel';
 
 interface CurriculumBrowserProps {
   mode: 'levels' | 'radicals' | 'kanji' | 'vocabulary';
@@ -570,7 +574,10 @@ export const CurriculumBrowser: React.FC<CurriculumBrowserProps> = ({ mode }) =>
                       {item.primaryMeaning}
                     </div>
                     <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                      <span className="font-jp">{item.readings?.[0]}</span> · {itemMeta.jlpt} Bab {itemMeta.unitInTier}
+                      <span className="font-jp">{item.readings?.[0]}</span> · {formatDualLabelLine(getDualLabelForJaCurriculum(item))}
+                    </div>
+                    <div className="text-[11px] text-slate-400 dark:text-slate-500 truncate">
+                      {itemMeta.jlpt} Bab {itemMeta.unitInTier}
                     </div>
                   </div>
                 </div>

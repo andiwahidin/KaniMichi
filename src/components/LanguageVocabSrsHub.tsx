@@ -14,6 +14,13 @@ import {
 import { useApp } from '../context/AppContext';
 import { getLangVocabLoader } from '../data/langPackLoader';
 import type { LangVocabItem, NonJaLanguageId } from '../types/language';
+import type { CefrLevel, UsageScope } from '../types/foundation';
+import {
+  CEFR_ORDER,
+  formatDualLabelLine,
+  getDualLabelForLangVocab,
+  USAGE_SCOPE_LABEL,
+} from '../utils/dualLabel';
 import { formatArabicDisplay } from '../utils/arabic';
 import { speakText, stopSpeech } from '../utils/audio';
 import { SRS_STAGE_NAMES, formatRelativeTime } from '../utils/srs';
@@ -44,6 +51,8 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
   const [mode, setMode] = useState<HubMode>('overview');
   const [search, setSearch] = useState('');
   const [trackFilter, setTrackFilter] = useState<string>('all');
+  const [usageScopeFilter, setUsageScopeFilter] = useState<'all' | UsageScope>('all');
+  const [cefrFilter, setCefrFilter] = useState<'all' | CefrLevel>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'new' | 'due' | 'learning' | 'burned'>(
     'all'
   );
@@ -146,6 +155,9 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
     const q = search.trim().toLowerCase();
     return items.filter((item) => {
       if (trackFilter !== 'all' && !item.tracks.includes(trackFilter)) return false;
+      const dual = getDualLabelForLangVocab(item);
+      if (usageScopeFilter !== 'all' && dual.usageScope !== usageScopeFilter) return false;
+      if (cefrFilter !== 'all' && dual.cefrLevel !== cefrFilter) return false;
       const p = progressMap[item.id];
       if (statusFilter === 'new' && p && p.srsStage > 0) return false;
       if (
@@ -165,7 +177,7 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
         item.category.toLowerCase().includes(q)
       );
     });
-  }, [items, trackFilter, statusFilter, search, progressMap, now]);
+  }, [items, trackFilter, usageScopeFilter, cefrFilter, statusFilter, search, progressMap, now]);
 
   const displayWord = (text: string) => (isAr ? formatArabicDisplay(text, showHarakat) : text);
 
@@ -943,6 +955,32 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
 
         <div className="flex flex-wrap items-center gap-2">
           <select
+            value={usageScopeFilter}
+            onChange={(e) => setUsageScopeFilter(e.target.value as 'all' | UsageScope)}
+            className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200"
+          >
+            <option value="all">Semua Kegunaan</option>
+            {(['umum-dasar', 'umum-dan-ujian', 'khusus-ujian'] as UsageScope[]).map((s) => (
+              <option key={s} value={s}>
+                {USAGE_SCOPE_LABEL[s]}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={cefrFilter}
+            onChange={(e) => setCefrFilter(e.target.value as 'all' | CefrLevel)}
+            className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200"
+          >
+            <option value="all">Semua CEFR</option>
+            {CEFR_ORDER.map((lvl) => (
+              <option key={lvl} value={lvl}>
+                CEFR {lvl}
+              </option>
+            ))}
+          </select>
+
+          <select
             value={trackFilter}
             onChange={(e) => setTrackFilter(e.target.value)}
             className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200"
@@ -986,8 +1024,8 @@ export const LanguageVocabSrsHub: React.FC<LanguageVocabSrsHubProps> = ({ lang }
               <div className="space-y-2.5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                      {item.category} · {item.tracks.map((t) => t.toUpperCase()).join(' · ')}
+                    <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      {formatDualLabelLine(getDualLabelForLangVocab(item))} · {item.category}
                     </div>
                     <div
                       dir={isAr ? 'rtl' : 'ltr'}

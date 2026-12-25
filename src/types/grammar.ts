@@ -1,4 +1,5 @@
 import { SrsStage } from './curriculum';
+import type { CefrLevel, GrammarTier, UsageScope } from './foundation';
 
 export type JlptLevel = 5 | 4 | 3 | 2 | 1;
 
@@ -36,6 +37,10 @@ export interface GrammarPoint {
   usageNuanceId?: string;
   /** Jebakan HOTS di soal JLPT asli */
   hotsTrapId?: string;
+  usageScope?: UsageScope;
+  cefrLevel?: CefrLevel;
+  examLevelLabel?: string | null;
+  grammarTier?: GrammarTier;
   examples: GrammarExample[];
   quiz: GrammarQuiz;
 }

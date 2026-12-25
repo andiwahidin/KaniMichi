@@ -41,6 +41,11 @@ import type {
   ScriptBootcampProgress,
 } from './scriptBootcamp';
 import type { TopicDrillProgressRecord } from './topicDrill';
+import type {
+  CefrLevel,
+  FoundationGrammarProgress,
+  UsageScope,
+} from './foundation';
 
 export type ItemType = 'radical' | 'kanji' | 'vocabulary';
 
@@ -91,6 +96,10 @@ export interface CurriculumItem {
   strokes?: number;
   /** JLPT level (N5=5 .. N1=1) */
   jlpt?: number;
+  usageScope?: UsageScope;
+  cefrLevel?: CefrLevel;
+  examLevelLabel?: string | null;
+  frequencyRank?: number;
   /** Example context sentences (for Vocabulary) */
   contextSentences?: ContextSentence[];
 }
@@ -279,6 +288,8 @@ export interface UserState {
   topicDrillProgress?: Record<string, TopicDrillProgressRecord>;
   /** Per-unit Script & Foundation Bootcamp completion (JA Kana, AR Hijaiyah, EN Phonics/Syntax) */
   scriptBootcampProgress?: Record<string, ScriptBootcampProgress>;
+  /** Per-unit Foundation Grammar & 3-Mode Sentence-Building Lab progress across all 4 languages */
+  foundationGrammarProgress?: Record<string, FoundationGrammarProgress>;
   /** Words bookmarked by user via Interactive Click-to-Define Word Glossary */
   savedGlossaryWords?: SavedGlossaryWord[];
   history: ReviewHistoryEntry[];
@@ -317,6 +328,8 @@ export type ActiveView =
   | 'material-bank'
   | 'topic-drill'
   | 'script-bootcamp'
+  | 'roadmap'
+  | 'sentence-lab'
   | 'profile'
   | 'admin';
 

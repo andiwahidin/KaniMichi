@@ -136,6 +136,16 @@ const TopicDrillHub = lazy(() =>
     default: m.TopicDrillHub,
   }))
 );
+const ZeroToExpertRoadmapView = lazy(() =>
+  import('./components/ZeroToExpertRoadmapView').then((m) => ({
+    default: m.ZeroToExpertRoadmapView,
+  }))
+);
+const SentenceBuilderLab = lazy(() =>
+  import('./components/SentenceBuilderLab').then((m) => ({
+    default: m.SentenceBuilderLab,
+  }))
+);
 
 const ModuleLoadingFallback: React.FC = () => (
   <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -235,6 +245,8 @@ const AppShell: React.FC = () => {
           {activeView === 'material-bank' && <MaterialBankHub />}
           {activeView === 'topic-drill' && <TopicDrillHub />}
           {activeView === 'script-bootcamp' && <ScriptBootcampHub />}
+          {activeView === 'roadmap' && <ZeroToExpertRoadmapView />}
+          {activeView === 'sentence-lab' && <SentenceBuilderLab />}
 
           {/* Multi-language workspace views (English, Arabic & Korean) — Topic-First Guided Mastery */}
           {activeView === 'lang-vocab' && (

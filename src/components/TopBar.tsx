@@ -32,40 +32,44 @@ const LANGUAGE_OPTIONS: {
     id: 'ja',
     label: 'Bahasa Jepang',
     shortLabel: 'Jepang',
-    subtitle: 'JLPT N5–N1 · 4–24 Bulan',
+    subtitle: '0→Ahli · JLPT N5–N1 (6–26 bln)',
     accentDot: 'bg-[#E11D48]',
   },
   {
     id: 'en',
     label: 'Bahasa Inggris',
     shortLabel: 'Inggris',
-    subtitle: 'TOEFL · IELTS · TOEIC',
+    subtitle: '0→Ahli · A1–C1 · TOEFL/IELTS/TOEIC',
     accentDot: 'bg-[#2563EB]',
   },
   {
     id: 'ar',
     label: 'Bahasa Arab',
     shortLabel: 'Arab',
-    subtitle: 'TOAFL · 8 Bulan Fusha',
+    subtitle: '0→Ahli · Fusha & TOAFL (10 bln)',
     accentDot: 'bg-[#059669]',
   },
   {
     id: 'ko',
     label: 'Bahasa Korea',
     shortLabel: 'Korea',
-    subtitle: 'TOPIK I & II · 4–10 Bulan',
+    subtitle: '0→Ahli · TOPIK I & II (6–13 bln)',
     accentDot: 'bg-[#4F46E5]',
   },
 ];
 
-const JA_MATERIAL_VIEWS: ActiveView[] = [
-  'material-bank',
-  'script-bootcamp',
-  'levels',
-  'radicals',
-  'kanji',
+const JA_VOCAB_VIEWS: ActiveView[] = [
   'vocabulary',
   'kana-vocab',
+  'kanji',
+  'radicals',
+  'levels',
+  'material-bank',
+  'script-bootcamp',
+];
+
+const JA_GRAMMAR_VIEWS: ActiveView[] = [
+  'sentence-lab',
   'grammar',
   'reading',
   'listening',
@@ -74,55 +78,64 @@ const JA_MATERIAL_VIEWS: ActiveView[] = [
   'lang-studio',
 ];
 
-const LANG_MATERIAL_VIEWS: ActiveView[] = [
+const LANG_VOCAB_VIEWS: ActiveView[] = [
+  'lang-vocab',
   'material-bank',
   'script-bootcamp',
-  'lang-vocab',
+];
+
+const LANG_GRAMMAR_VIEWS: ActiveView[] = [
+  'sentence-lab',
   'lang-grammar',
   'lang-reading',
   'lang-listening',
   'lang-studio',
 ];
 
+const EXAM_VIEWS: ActiveView[] = [
+  'mock-exam',
+  'lang-exam',
+  'exam-guide',
+  'topic-drill',
+  'readiness',
+];
+
 function getNavItemsForScope(scope: ActiveLanguageScope): NavLinkItem[] {
   switch (scope) {
     case 'ja':
       return [
-        { id: 'dashboard', label: 'Program Harian' },
-        { id: 'exam-guide', label: 'Panduan Ujian' },
-        { id: 'material-bank', label: 'Bank Materi', matchViews: JA_MATERIAL_VIEWS },
-        { id: 'topic-drill', label: 'Drilling Topik' },
-        { id: 'mock-exam', label: 'Pusat Ujian', matchViews: ['mock-exam', 'readiness'] },
+        { id: 'dashboard', label: 'Hari Ini' },
+        { id: 'roadmap', label: 'Peta 0→Ahli' },
+        { id: 'vocabulary', label: 'Kosakata', matchViews: JA_VOCAB_VIEWS },
+        { id: 'sentence-lab', label: 'Grammar', matchViews: JA_GRAMMAR_VIEWS },
+        { id: 'mock-exam', label: 'Ujian', matchViews: EXAM_VIEWS },
       ];
     case 'en':
-      return [
-        { id: 'lang-home', label: 'Program Harian', matchViews: ['lang-home', 'dashboard'] },
-        { id: 'exam-guide', label: 'Panduan Ujian' },
-        { id: 'material-bank', label: 'Bank Materi', matchViews: LANG_MATERIAL_VIEWS },
-        { id: 'topic-drill', label: 'Drilling Topik' },
-        { id: 'lang-exam', label: 'Pusat Ujian', matchViews: ['lang-exam', 'readiness'] },
-      ];
     case 'ar':
     case 'ko':
       return [
-        { id: 'lang-home', label: 'Program Harian', matchViews: ['lang-home', 'dashboard'] },
-        { id: 'exam-guide', label: 'Panduan Ujian' },
-        { id: 'material-bank', label: 'Bank Materi', matchViews: LANG_MATERIAL_VIEWS },
-        { id: 'topic-drill', label: 'Drilling Topik' },
-        { id: 'lang-exam', label: 'Pusat Ujian', matchViews: ['lang-exam', 'readiness'] },
+        { id: 'lang-home', label: 'Hari Ini', matchViews: ['lang-home', 'dashboard'] },
+        { id: 'roadmap', label: 'Peta 0→Ahli' },
+        { id: 'lang-vocab', label: 'Kosakata', matchViews: LANG_VOCAB_VIEWS },
+        { id: 'sentence-lab', label: 'Grammar', matchViews: LANG_GRAMMAR_VIEWS },
+        { id: 'lang-exam', label: 'Ujian', matchViews: EXAM_VIEWS },
       ];
     case 'all':
     default:
       return [
-        { id: 'dashboard', label: 'Program Harian', targetLang: 'all' },
-        { id: 'exam-guide', label: 'Panduan Ujian' },
+        { id: 'dashboard', label: 'Hari Ini', targetLang: 'all' },
+        { id: 'roadmap', label: 'Peta 0→Ahli' },
         {
           id: 'material-bank',
-          label: 'Bank Materi',
-          matchViews: [...JA_MATERIAL_VIEWS, ...LANG_MATERIAL_VIEWS],
+          label: 'Kosakata',
+          matchViews: [...JA_VOCAB_VIEWS, ...LANG_VOCAB_VIEWS],
         },
-        { id: 'topic-drill', label: 'Drilling Topik' },
-        { id: 'mock-exam', label: 'Pusat Ujian', targetLang: 'ja', matchViews: ['mock-exam', 'lang-exam', 'readiness'] },
+        {
+          id: 'sentence-lab',
+          label: 'Grammar',
+          matchViews: [...JA_GRAMMAR_VIEWS, ...LANG_GRAMMAR_VIEWS],
+        },
+        { id: 'mock-exam', label: 'Ujian', targetLang: 'ja', matchViews: EXAM_VIEWS },
       ];
   }
 }

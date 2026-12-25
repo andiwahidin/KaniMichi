@@ -97,6 +97,7 @@ import type {
   TopicLessonStageId,
   TopicMasteryProgress,
 } from '../types/skillTopic';
+import type { FoundationGrammarProgress } from '../types/foundation';
 import { getSkillTopicById } from '../data/skillTopics';
 import { getDailyStudyPlan } from '../data/dailyCurriculumEngine';
 import {
@@ -330,6 +331,15 @@ interface AppContextValue {
   openScriptBootcamp: (language: SupportedLanguageId, unitId?: string) => void;
   clearScriptBootcampLaunchIntent: () => void;
   recordScriptBootcampScore: (unitId: string, pct: number, passMinPct: number) => void;
+  sentenceLabLaunchIntent: { lang: SupportedLanguageId; unitId?: string; ts: number } | null;
+  openSentenceLab: (lang: SupportedLanguageId, unitId?: string) => void;
+  clearSentenceLabLaunchIntent: () => void;
+  recordFoundationGrammarProgress: (payload: {
+    unitId: string;
+    lang: SupportedLanguageId;
+    mode?: 'concept' | 'assemble' | 'fill' | 'fix';
+    scorePct?: number;
+  }) => void;
   toggleSavedGlossaryWord: (entry: GlossaryEntry) => void;
   skillTopicLaunchIntent: SkillTopicLaunchIntent | null;
   openSkillTopic: (topicId: string, initialStage?: TopicLessonStageId) => void;
@@ -1054,6 +1064,13 @@ function mergeCloudAndLocalModules(
     }
   }
 
+  const foundationGrammar = mergeRecordByRecency(
+    remote.foundationGrammarProgress,
+    local.foundationGrammarProgress,
+    (f) => (f.lastPracticedAt ?? 0) + f.overallBestPct * 10 + f.attempts * 5
+  );
+  if (foundationGrammar.localContributed) needsCloudPush = true;
+
   const savedGlossaryMap = new Map<string, SavedGlossaryWord>();
   for (const w of remote.savedGlossaryWords ?? []) {
     savedGlossaryMap.set(w.id, w);
@@ -1150,6 +1167,7 @@ function mergeCloudAndLocalModules(
       topicMasteryProgress,
       topicDrillProgress,
       scriptBootcampProgress,
+      foundationGrammarProgress: foundationGrammar.merged,
       savedGlossaryWords,
       aiTutorHistory,
     },
@@ -1237,6 +1255,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     mode: 'mixed' | 'review' | 'lesson';
     targetDue?: number;
     targetNew?: number;
+    ts: number;
+  } | null>(null);
+  const [sentenceLabLaunchIntent, setSentenceLabLaunchIntent] = useState<{
+    lang: SupportedLanguageId;
+    unitId?: string;
     ts: number;
   } | null>(null);
 
@@ -3513,6 +3536,82 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setVocabSessionLaunchIntent(null);
   };
 
+  const openSentenceLab = (lang: SupportedLanguageId, unitId?: string) => {
+    setSentenceLabLaunchIntent({ lang, unitId, ts: Date.now() });
+    if (activeLanguage !== lang) {
+      setActiveLanguage(lang, 'sentence-lab');
+    } else {
+      setActiveView('sentence-lab');
+    }
+  };
+
+  const clearSentenceLabLaunchIntent = () => {
+    setSentenceLabLaunchIntent(null);
+  };
+
+  const recordFoundationGrammarProgress = (payload: {
+    unitId: string;
+    lang: SupportedLanguageId;
+    mode?: 'concept' | 'assemble' | 'fill' | 'fix';
+    scorePct?: number;
+  }) => {
+    const ts = Date.now();
+    setNow(ts);
+    setState((prev) => {
+      if (!prev) return prev;
+      const existing: FoundationGrammarProgress = prev.foundationGrammarProgress?.[payload.unitId] ?? {
+        unitId: payload.unitId,
+        lang: payload.lang,
+        conceptStudied: false,
+        assembleBestPct: 0,
+        fillBlankBestPct: 0,
+        spotFixBestPct: 0,
+        overallBestPct: 0,
+        attempts: 0,
+        passed: false,
+        lastPracticedAt: ts,
+      };
+      const pct = payload.scorePct !== undefined ? Math.max(0, Math.min(100, Math.round(payload.scorePct))) : undefined;
+      const conceptStudied = existing.conceptStudied || payload.mode === 'concept';
+      const assembleBestPct =
+        payload.mode === 'assemble' && pct !== undefined
+          ? Math.max(existing.assembleBestPct, pct)
+          : existing.assembleBestPct;
+      const fillBlankBestPct =
+        payload.mode === 'fill' && pct !== undefined
+          ? Math.max(existing.fillBlankBestPct, pct)
+          : existing.fillBlankBestPct;
+      const spotFixBestPct =
+        payload.mode === 'fix' && pct !== undefined
+          ? Math.max(existing.spotFixBestPct, pct)
+          : existing.spotFixBestPct;
+      const scores = [assembleBestPct, fillBlankBestPct, spotFixBestPct].filter((s) => s > 0);
+      const overallBestPct = Math.max(
+        existing.overallBestPct,
+        scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0,
+        pct ?? 0
+      );
+      const next: FoundationGrammarProgress = {
+        ...existing,
+        conceptStudied,
+        assembleBestPct,
+        fillBlankBestPct,
+        spotFixBestPct,
+        overallBestPct,
+        attempts: existing.attempts + (payload.mode && payload.mode !== 'concept' ? 1 : 0),
+        passed: existing.passed || overallBestPct >= 75,
+        lastPracticedAt: ts,
+      };
+      return {
+        ...prev,
+        foundationGrammarProgress: {
+          ...(prev.foundationGrammarProgress ?? {}),
+          [payload.unitId]: next,
+        },
+      };
+    });
+  };
+
   const saveExamStudyPlan = (plan: ExamStudyPlan) => {
     const ts = Date.now();
     setNow(ts);
@@ -4583,6 +4682,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         openScriptBootcamp,
         clearScriptBootcampLaunchIntent,
         recordScriptBootcampScore,
+        sentenceLabLaunchIntent,
+        openSentenceLab,
+        clearSentenceLabLaunchIntent,
+        recordFoundationGrammarProgress,
         toggleSavedGlossaryWord,
         skillTopicLaunchIntent,
         openSkillTopic,

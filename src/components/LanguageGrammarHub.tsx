@@ -17,6 +17,12 @@ import { useApp } from '../context/AppContext';
 import { makeLangGrammarDrillTopicKey } from '../data/topicDrillCatalog';
 import { getLangGrammarLoader } from '../data/langPackLoader';
 import type { LangGrammarItem, NonJaLanguageId } from '../types/language';
+import type { UsageScope } from '../types/foundation';
+import {
+  formatDualLabelLine,
+  getDualLabelForLangGrammar,
+  USAGE_SCOPE_LABEL,
+} from '../utils/dualLabel';
 import { formatArabicDisplay } from '../utils/arabic';
 import { speakText, stopSpeech } from '../utils/audio';
 import { SRS_STAGE_NAMES, formatRelativeTime } from '../utils/srs';
@@ -44,6 +50,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
     resurrectLangSrsItem,
     updateSettings,
     openTopicDrill,
+    openSentenceLab,
   } = useApp();
 
   const [items, setItems] = useState<LangGrammarItem[]>([]);
@@ -53,6 +60,7 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
   const [mode, setMode] = useState<GrammarMode>('browse');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [trackFilter, setTrackFilter] = useState('all');
+  const [usageScopeFilter, setUsageScopeFilter] = useState<'all' | UsageScope>('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [activeTierById, setActiveTierById] = useState<Record<string, number>>({});
 
@@ -144,9 +152,12 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
     return items.filter((item) => {
       if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
       if (trackFilter !== 'all' && !item.tracks.includes(trackFilter)) return false;
+      if (usageScopeFilter !== 'all' && getDualLabelForLangGrammar(item).usageScope !== usageScopeFilter) {
+        return false;
+      }
       return true;
     });
-  }, [items, categoryFilter, trackFilter]);
+  }, [items, categoryFilter, trackFilter, usageScopeFilter]);
 
   const renderText = (text: string) => (isAr ? formatArabicDisplay(text, showHarakat) : text);
 
@@ -607,6 +618,13 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
           )}
           <button
             type="button"
+            onClick={() => openSentenceLab(lang)}
+            className="px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#161A22] text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            Lab Grammar Dasar (Susun · Lengkapi · Koreksi)
+          </button>
+          <button
+            type="button"
             disabled={dueItems.length === 0}
             onClick={startSrsReview}
             className="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 disabled:opacity-40 cursor-pointer"
@@ -635,6 +653,19 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={usageScopeFilter}
+            onChange={(e) => setUsageScopeFilter(e.target.value as 'all' | UsageScope)}
+            className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200"
+          >
+            <option value="all">Semua Kegunaan</option>
+            {(['umum-dasar', 'umum-dan-ujian', 'khusus-ujian'] as UsageScope[]).map((s) => (
+              <option key={s} value={s}>
+                {USAGE_SCOPE_LABEL[s]}
+              </option>
+            ))}
+          </select>
+
           <select
             value={trackFilter}
             onChange={(e) => setTrackFilter(e.target.value)}
@@ -690,8 +721,8 @@ export const LanguageGrammarHub: React.FC<LanguageGrammarHubProps> = ({ lang }) 
                 className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors cursor-pointer"
               >
                 <div className="min-w-0 space-y-1">
-                  <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                    {item.category} · {item.tracks.map((t) => t.toUpperCase()).join(' · ')}
+                  <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                    {formatDualLabelLine(getDualLabelForLangGrammar(item))} · {item.category}
                     {stage > 0 && ` · ${SRS_STAGE_NAMES[stage]}`}
                   </div>
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">

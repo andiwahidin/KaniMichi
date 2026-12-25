@@ -1,5 +1,6 @@
 import { SrsStage } from './curriculum';
 import { JlptLevel } from './grammar';
+import type { CefrLevel, UsageScope } from './foundation';
 
 export type KanaVocabCategory =
   | 'adverb'
@@ -35,6 +36,10 @@ export interface KanaVocabItem {
   acceptedMeanings: string[];
   /** Nuance, register, or false-friend explanation in English */
   usageNote: string;
+  usageScope?: UsageScope;
+  cefrLevel?: CefrLevel;
+  examLevelLabel?: string | null;
+  frequencyRank?: number;
   example: KanaVocabExample;
   quiz: KanaVocabQuiz;
 }

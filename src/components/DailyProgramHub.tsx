@@ -33,6 +33,10 @@ import {
   PACE_CONFIG,
 } from '../data/dailyCurriculumEngine';
 import { getExamGuideBlueprint } from '../data/examGuides';
+import {
+  FOUNDATION_UNIT_IDS_BY_LANG,
+  getFoundationGrammarMetaSummary,
+} from '../data/foundation';
 import { EXAM_VARIANT_CATALOG, loadExamPackageManifest } from '../data/examPackageLoader';
 import type { DailyPaceMode, DailyStudyTask, DailyTaskActionTarget } from '../types/examGuide';
 import type { ExamPackageManifestItem, ExamVariantId } from '../types/examPackage';
@@ -123,6 +127,7 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
     openReadinessCenter,
     openSkillTopic,
     openScriptBootcamp,
+    openSentenceLab,
     toggleDailyTaskDone,
     markDailyTaskVisited,
     completeDailyDayAndAdvance,
@@ -174,15 +179,32 @@ export const DailyProgramHub: React.FC<DailyProgramHubProps> = ({ scope }) => {
         {/* Hero Header */}
         <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="space-y-1.5 min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-              Program Harian Bertahap · Wajib Lulus Sebelum Lanjut Besok
+            <p className="text-xs font-semibold text-sky-600 dark:text-sky-400">
+              Akademi Bahasa Terpadu · 0 ke Ahli &amp; Siap Ujian
             </p>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Jadwal Belajar &amp; Latihan Ujian Hari Ini
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+              Fokus Belajar Hari Ini
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-              Selesaikan seluruh materi, kuis (min. 80%), dan latihan drilling (min. 75%) di hari aktif Anda. Hari berikutnya akan terbuka otomatis keesokan harinya pukul 00:00.
+              Mulai dari nol tanpa bingung: aksara, kosakata umum berlabel CEFR &amp; ujian, grammar dasar merangkai kalimat (Susun · Lengkapi · Koreksi), hingga simulasi ujian resmi.
             </p>
+            <div className="flex flex-wrap items-center gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setActiveView('roadmap')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold cursor-pointer"
+              >
+                Buka Peta 0→Ahli
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => openSentenceLab('ja')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                Lab Merangkai Kalimat
+              </button>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm shrink-0">
             <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
@@ -430,6 +452,7 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
     openExamHubWithIntent,
     openReadinessCenter,
     openScriptBootcamp,
+    openSentenceLab,
     openVocabSession,
   } = useApp();
   const cfg = LANG_CONFIG[lang];
@@ -933,6 +956,133 @@ const LanguageDailyWorkspace: React.FC<LanguageDailyWorkspaceProps> = ({
           </button>
         </section>
       )}
+
+      {/* Ordered Zero-to-A2 Foundation Journey Strip (Steps 1 -> 2 -> 3 -> 4) */}
+      {(() => {
+        const fIds = FOUNDATION_UNIT_IDS_BY_LANG[lang];
+        const fPassed = fIds.filter((id) => state.foundationGrammarProgress?.[id]?.passed).length;
+        const fMeta = getFoundationGrammarMetaSummary(lang);
+        const suggestedUnitId =
+          fIds.find((id) => !state.foundationGrammarProgress?.[id]?.passed) ?? fIds[0];
+
+        if (stats.activeDay > 14 && fPassed >= fIds.length) {
+          return (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <span>
+                Fondasi 0→A2 tuntas ({fPassed}/{fIds.length} unit grammar dasar) · {fMeta.label}
+              </span>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => openSentenceLab(lang, suggestedUnitId)}
+                  className="font-semibold text-slate-900 dark:text-white hover:underline cursor-pointer"
+                >
+                  Buka Lab Kalimat
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveView('roadmap')}
+                  className={`font-semibold hover:underline cursor-pointer ${cfg.accentText}`}
+                >
+                  Peta 0→Ahli →
+                </button>
+              </div>
+            </div>
+          );
+        }
+
+        return (
+          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161A22] p-5 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div className="space-y-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {cfg.name} · Mulai dari Nol · {fMeta.label}
+                </p>
+                <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                  Urutan Belajar Fondasi Hari ke-{stats.activeDay}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveView('roadmap')}
+                className={`text-xs font-semibold hover:underline self-start sm:self-auto cursor-pointer ${cfg.accentText}`}
+              >
+                Lihat Peta 0→Ahli (6 Fase) →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+              <button
+                type="button"
+                onClick={() => openScriptBootcamp(lang)}
+                className="p-4 text-left hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors space-y-1 cursor-pointer"
+              >
+                <div className="text-[11px] font-mono-num text-slate-500 dark:text-slate-400">
+                  01 · ±10 mnt
+                </div>
+                <div className="text-sm font-semibold text-slate-900 dark:text-white">
+                  Aksara &amp; Bunyi
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  Kenali huruf &amp; pelafalan dasar
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  lang === 'ja'
+                    ? setActiveView('vocabulary')
+                    : setActiveView('lang-vocab')
+                }
+                className="p-4 text-left hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors space-y-1 cursor-pointer"
+              >
+                <div className="text-[11px] font-mono-num text-slate-500 dark:text-slate-400">
+                  02 · ±10 mnt
+                </div>
+                <div className="text-sm font-semibold text-slate-900 dark:text-white">
+                  Kosakata Pertama
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  Label ganda: Umum/Dasar · A1
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => openSentenceLab(lang, suggestedUnitId)}
+                className="p-4 text-left hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors space-y-1 cursor-pointer"
+              >
+                <div className="text-[11px] font-mono-num text-slate-500 dark:text-slate-400">
+                  03 · ±12 mnt
+                </div>
+                <div className="text-sm font-semibold text-slate-900 dark:text-white">
+                  Grammar Dasar ({fPassed}/{fIds.length})
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  Rumus &amp; bedah kalimat kata demi kata
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => openSentenceLab(lang, suggestedUnitId)}
+                className="p-4 text-left hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors space-y-1 cursor-pointer"
+              >
+                <div className="text-[11px] font-mono-num text-slate-500 dark:text-slate-400">
+                  04 · ±13 mnt
+                </div>
+                <div className="text-sm font-semibold text-slate-900 dark:text-white">
+                  Lab Merangkai Kalimat
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  Susun · Lengkapi · Koreksi salah
+                </div>
+              </button>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Unified 3-Column Readiness Panel: Skor Prediksi · Progres Target · Penguasaan Komponen */}
       <DailyReadinessTrio

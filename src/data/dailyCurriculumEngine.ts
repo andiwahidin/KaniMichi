@@ -31,18 +31,18 @@ import { getSkillTopicById, getTopicsForVariantAndSkill } from './skillTopics';
  * Scaled automatically for Santai (×1.5, ~40 mnt/hr) and Intensif (×0.65, ~95 mnt/hr).
  */
 export const DAILY_PROGRAM_DAYS_MAP: Record<ExamVariantId, number> = {
-  'jlpt-n5': 120, // 4 Bulan (dari 0: Hiragana/Katakana + ~100 Kanji + ~800 Kosakata)
-  'jlpt-n4': 210, // 7 Bulan (~300 Kanji + ~1.500 Kosakata)
-  'jlpt-n3': 360, // 12 Bulan / 1 Tahun (~650 Kanji + ~3.700 Kosakata)
-  'jlpt-n2': 540, // 18 Bulan / 1,5 Tahun (~1.000 Kanji + ~6.000 Kosakata)
-  'jlpt-n1': 720, // 24 Bulan / 2 Tahun (~2.136 Kanji + ~10.000 Kosakata)
-  toeic: 150, // 5 Bulan (Fonetik + ~2.500 Kosakata Bisnis + Speed Reading/Listening)
-  'toefl-itp': 180, // 6 Bulan (Fonetik + Structure + ~3.000 Academic Vocab + Reading)
-  'toefl-ibt': 240, // 8 Bulan (4 Skills + Integrated Speaking/Writing + ~4.000 Vocab)
-  ielts: 270, // 9 Bulan (4 Skills + Essay/Graph/Interview + ~4.500 Academic Vocab)
-  toafl: 240, // 8 Bulan (Hijaiyah + Harakat + Gundul Bridge + Nahwu-Sharaf + ~3.000 Mufradat)
-  'topik-1': 120, // 4 Bulan (dari 0: Hangul & Batchim + ~1.800 Kosakata + 듣기/읽기 TOPIK I)
-  'topik-2': 300, // 10 Bulan (Hangul/Hanja + ~6.000 Kosakata + 쓰기 No. 51–54 + 듣기/읽기 TOPIK II)
+  'jlpt-n5': 180, // 6 Bulan (0 → Pra-N5 + Kana + Rangkai Kalimat + N5 + Simulasi)
+  'jlpt-n4': 270, // 9 Bulan (+ A2 Harian + N4 Lengkap)
+  'jlpt-n3': 420, // 14 Bulan (+ B1 Mandiri + N3 + Reading/Listening)
+  'jlpt-n2': 600, // 20 Bulan (+ B2 Akademik/Bisnis + N2)
+  'jlpt-n1': 780, // 26 Bulan (+ C1 Nuansa Formal/Sastra + N1)
+  toeic: 240, // 8 Bulan (A1–A2 General + B1–B2 Bisnis + TOEIC)
+  'toefl-itp': 270, // 9 Bulan (A1–A2 Dasar + B1–C1 Akademik + ITP)
+  'toefl-ibt': 330, // 11 Bulan (A1–A2 Dasar + 4 Skills Akademik + iBT)
+  ielts: 360, // 12 Bulan (A1–A2 Dasar + B1–C1 + Essay/Speaking + IELTS)
+  toafl: 300, // 10 Bulan (Hijaiyah + A1–A2 Harian + Nahwu-Sharaf + TOAFL)
+  'topik-1': 180, // 6 Bulan (Hangul/Batchim + A1–A2 Harian + TOPIK I)
+  'topik-2': 390, // 13 Bulan (+ B1–C1 Formal + Hanja Inti + 쓰기 + TOPIK II)
 };
 
 export const PACE_CONFIG: Record<

@@ -214,6 +214,7 @@ interface CloudModuleProgressPayload {
   topicMasteryProgress?: UserState['topicMasteryProgress'];
   topicDrillProgress?: UserState['topicDrillProgress'];
   scriptBootcampProgress?: UserState['scriptBootcampProgress'];
+  foundationGrammarProgress?: UserState['foundationGrammarProgress'];
   savedGlossaryWords?: UserState['savedGlossaryWords'];
 }
 
@@ -332,6 +333,7 @@ export async function fetchCloudSrsState(
     topicMasteryProgress: modules?.topicMasteryProgress,
     topicDrillProgress: modules?.topicDrillProgress,
     scriptBootcampProgress: modules?.scriptBootcampProgress,
+    foundationGrammarProgress: modules?.foundationGrammarProgress,
     savedGlossaryWords: Array.isArray(modules?.savedGlossaryWords)
       ? modules.savedGlossaryWords
       : undefined,
@@ -404,6 +406,7 @@ export async function saveCloudSrsState(
     topicMasteryProgress: state.topicMasteryProgress ?? {},
     topicDrillProgress: state.topicDrillProgress ?? {},
     scriptBootcampProgress: state.scriptBootcampProgress ?? {},
+    foundationGrammarProgress: state.foundationGrammarProgress ?? {},
     savedGlossaryWords: (state.savedGlossaryWords ?? []).slice(0, 300),
   };
 

@@ -101,6 +101,7 @@ export const GrammarHub: React.FC = () => {
     resurrectGrammarItem,
     fastForwardTime,
     openTopicDrill,
+    openSentenceLab,
   } = useApp();
 
   const srsPolicy = getSrsPolicy(resolveSrsMode(state.settings));
@@ -1365,7 +1366,7 @@ export const GrammarHub: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div className="text-xs text-slate-500 dark:text-slate-400 font-mono-num">
-            Tahap 1 · Persiapan JLPT N5–N1
+            CEFR A1–C1 · JLPT N5–N1 · Umum/Dasar s.d. Khusus Ujian
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight mt-1">
             Tata Bahasa JLPT (Bunpō SRS N5–N1)
@@ -1374,6 +1375,13 @@ export const GrammarHub: React.FC = () => {
             {totals.total} pola tata bahasa inti JLPT dengan penjelasan bahasa Inggris otentik, jebakan soal ujian, dan jadwal review SRS yang tersinkronisasi otomatis ke akunmu.
           </p>
         </div>
+        <button
+          type="button"
+          onClick={() => openSentenceLab('ja')}
+          className="px-4 py-2.5 min-h-[42px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#161A22] text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 shrink-0 cursor-pointer"
+        >
+          Lab Grammar Dasar Pra-N5 (Susun · Lengkapi · Koreksi)
+        </button>
       </div>
 
       {/* N5 - N1 Level Selector Cards */}

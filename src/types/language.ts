@@ -1,5 +1,6 @@
 import type { SrsStage } from './curriculum';
 import type { SpeakerRole } from './listening';
+import type { CefrLevel, GrammarTier, UsageScope } from './foundation';
 
 export type SupportedLanguageId = 'ja' | 'en' | 'ar' | 'ko';
 export type NonJaLanguageId = Exclude<SupportedLanguageId, 'ja'>;
@@ -78,6 +79,10 @@ export interface LangVocabItem {
   plural?: string;
   exampleSentence: string;
   exampleTranslationId: string;
+  usageScope?: UsageScope;
+  cefrLevel?: CefrLevel;
+  examLevelLabel?: string | null;
+  frequencyRank?: number;
   quiz: LangVocabQuiz;
 }
 
@@ -123,6 +128,10 @@ export interface LangGrammarItem {
     wrongAssumption: string;
     realRule: string;
   };
+  usageScope?: UsageScope;
+  cefrLevel?: CefrLevel;
+  examLevelLabel?: string | null;
+  grammarTier?: GrammarTier;
   examples: LangGrammarExample[];
   quiz: LangGrammarQuiz;
 }
